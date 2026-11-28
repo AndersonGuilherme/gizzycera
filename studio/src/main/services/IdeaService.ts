@@ -1,7 +1,8 @@
 import type { GeneratedScript, IdeaFields, Portraits, Presets, ScriptEstimate, ScriptProgress } from '../../shared/projects.ts';
-import { GenerationFailure, type ScriptCore, type TextProviderName } from '../ports/ScriptCore.ts';
+import type { ScriptCore, TextProviderName } from '../ports/ScriptCore.ts';
 import { translate } from '../text.ts';
 import { StudioError } from './StudioError.ts';
+import { OneRun } from './textAiRuns.ts';
 
 /**
  * `provider`: the text AI chosen in Settings; `keyOf` reads its key inside the main process (undefined: none saved);
@@ -20,20 +21,16 @@ type Dependencies = Readonly<{
   progress: (progress: ScriptProgress) => void;
 }>;
 
-function failureOfGeneration(error: unknown, signal: AbortSignal): unknown {
-  if (signal.aborted) return new StudioError('cancelled', translate('errors.generationCancelled'));
-  if (!(error instanceof GenerationFailure)) return error;
-  return new StudioError('failed', translate('errors.scriptNotValid'), { details: error.problems, path: error.draft });
-}
-
 /** The Idea stage: the ready characters and scenes, their portraits, and the script written by the text AI. */
 export class IdeaService {
   readonly #dependencies: Dependencies;
   #portraits: Promise<Portraits | null> | undefined;
-  #running: AbortController | undefined;
+  readonly #runs: OneRun;
 
-  constructor(dependencies: Dependencies) {
+  /** `runs`: shared with the Script tab's AI, so one text AI run goes at a time (the progress event is shared too). */
+  constructor(dependencies: Dependencies, runs: OneRun = new OneRun()) {
     this.#dependencies = dependencies;
+    this.#runs = runs;
   }
 
   presets(): Promise<Presets> {
@@ -56,22 +53,12 @@ export class IdeaService {
    * One generation at a time, until core has settled (a cancelled one too); `cancel` aborts the call in flight and
    * answers at once, and nothing is saved.
    */
-  async generate(idea: IdeaFields): Promise<GeneratedScript> {
-    if (this.#running) throw new StudioError('busy', translate('errors.generationBusy'));
-    const controller = new AbortController();
-    this.#running = controller;
-    const work = this.#generate(idea, controller.signal);
-    void work.catch(() => undefined).then(() => (this.#running === controller ? (this.#running = undefined) : undefined));
-    try {
-      return await untilAborted(work, controller.signal);
-    } catch (error) {
-      throw failureOfGeneration(error, controller.signal);
-    }
+  generate(idea: IdeaFields): Promise<GeneratedScript> {
+    return this.#runs.run((signal) => this.#generate(idea, signal));
   }
 
   cancel(): boolean {
-    this.#running?.abort();
-    return this.#running !== undefined;
+    return this.#runs.cancel();
   }
 
   async #generate(idea: IdeaFields, signal: AbortSignal): Promise<GeneratedScript> {
@@ -93,10 +80,4 @@ export class IdeaService {
     if (needsKey && key === undefined) throw new StudioError('invalid-request', translate('errors.noTextKey', { provider }));
     return key;
   }
-}
-
-// A cancel answers at once: the call in flight is left to finish on its own, and core saves nothing after the abort.
-function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
-  const aborted = new Promise<never>((_done, fail) => signal.addEventListener('abort', () => fail(signal.reason), { once: true }));
-  return Promise.race([work, aborted]);
 }

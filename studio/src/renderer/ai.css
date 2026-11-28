@@ -1,0 +1,27 @@
+/* The Script tab's "Gerar com IA" (its button, dialog and notice) and the AI drafts on the home screen. */
+.ai-button { border-color: var(--chalk-yellow); color: var(--chalk-yellow); }
+.ai-form { display: grid; gap: 14px; }
+.ai-form > p { margin: 0; }
+.ai-kinds { border: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ai-kinds legend { margin-bottom: 6px; }
+.ai-kind { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); cursor: pointer; }
+.ai-kind.on { border-color: var(--chalk-yellow); background: rgba(242, 193, 78, 0.08); }
+.ai-kind input { margin-top: 3px; accent-color: var(--chalk-yellow); }
+.ai-kind span { display: grid; gap: 3px; }
+.ai-kind small { color: var(--chalk-dim); font-size: 12.5px; line-height: 1.35; }
+.ai-count .chalk-input { width: 90px; }
+.ai-lines { border: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 190px; overflow: auto; }
+.ai-line { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.ai-line:hover { background: rgba(255, 255, 255, 0.04); }
+.ai-line input { accent-color: var(--chalk-yellow); }
+.ai-line b { color: var(--chalk-yellow); font-weight: 700; }
+.ai-instruction { display: grid; gap: 6px; }
+.ai-applied { flex-basis: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; border: 1.5px dashed var(--chalk-yellow); color: var(--chalk-yellow); font-size: 14px; }
+.ai-applied span { margin-right: auto; }
+.drafts { display: grid; gap: 10px; padding: 16px 18px; border-radius: 16px; border: 2px dashed var(--line-strong); }
+.drafts h3 { margin: 0; font-size: 17px; }
+.drafts > p { margin: 0; color: var(--chalk-dim); font-size: 14px; line-height: 1.5; }
+.draft-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.draft-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.12); }
+.draft-row strong { margin-right: auto; }
+.draft-row .muted { font-size: 13px; }

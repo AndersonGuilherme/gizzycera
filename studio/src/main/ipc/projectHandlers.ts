@@ -1,4 +1,6 @@
+import type { DraftsService } from '../services/DraftsService.ts';
 import type { IdeaService } from '../services/IdeaService.ts';
+import type { RevisionService } from '../services/RevisionService.ts';
 import type { ProjectService } from '../services/ProjectService.ts';
 import type { ProjectsService } from '../services/ProjectsService.ts';
 import type { ScriptService } from '../services/ScriptService.ts';
@@ -43,5 +45,19 @@ export function scriptHandlers(ideas: IdeaService, script: ScriptService): Pick<
     'script.check': ({ folder }) => script.check(folder),
     'script.vocabulary': () => script.vocabulary(),
     'script.checkScene': ({ scene }) => script.checkScene(scene),
+  };
+}
+
+type ScriptAiChannels = 'scriptAi.estimate' | 'scriptAi.run' | 'scriptAi.cancel' | 'drafts.list' | 'drafts.open' | 'drafts.trash';
+
+/** "Gerar com IA" inside the Script tab, and the drafts a failed AI run leaves. */
+export function scriptAiHandlers(scriptAi: RevisionService, drafts: DraftsService): Pick<Handlers, ScriptAiChannels> {
+  return {
+    'scriptAi.estimate': (request) => scriptAi.estimate(request),
+    'scriptAi.run': (request) => scriptAi.run(request),
+    'scriptAi.cancel': async () => scriptAi.cancel(),
+    'drafts.list': () => drafts.list(),
+    'drafts.open': ({ folder }) => drafts.open(folder),
+    'drafts.trash': ({ folder }) => drafts.trash(folder),
   };
 }

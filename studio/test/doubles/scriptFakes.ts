@@ -1,6 +1,7 @@
 import { dirname, join } from 'node:path';
 import type { OpenedFolders, ProjectDisk, Trash } from '../../src/main/ports/ProjectDisk.ts';
-import type { Generation, GenerationJob, ScriptCore, TextProviderName, Validation } from '../../src/main/ports/ScriptCore.ts';
+import type { Generation, GenerationJob, RevisionJob, ScriptCore, TextProviderName, Validation } from '../../src/main/ports/ScriptCore.ts';
+import type { RevisedScript, RevisionRequest } from '../../src/shared/scriptAi.ts';
 import type { IdeaFields, Portraits, Presets, ScriptEstimate, StageBrief } from '../../src/shared/projects.ts';
 import type { SceneProblem, Vocabulary } from '../../src/shared/script.ts';
 
@@ -102,6 +103,7 @@ export class MemoryOpened implements OpenedFolders {
 }
 
 type Generate = (idea: IdeaFields, job: GenerationJob) => Promise<Generation>;
+type Revise = (request: RevisionRequest, job: RevisionJob) => Promise<RevisedScript>;
 
 /** Core's script stage, answering fixed data; `generate` can be replaced to drive progress, cancel and failures. */
 export class FakeScriptCore implements ScriptCore {
@@ -111,6 +113,8 @@ export class FakeScriptCore implements ScriptCore {
   portraitsFail = false;
   portraitCalls = 0;
   generator: Generate = async () => ({ repairs: 0, calls: 1 });
+  reviser: Revise = async (request) => ({ script: request.script, repairs: 0, calls: 1 });
+  readonly revisionEstimates: Array<{ request: RevisionRequest; provider: TextProviderName }> = [];
   stagesFail = new Set<string>();
 
   async stages(folder: string): Promise<readonly StageBrief[]> {
@@ -143,6 +147,15 @@ export class FakeScriptCore implements ScriptCore {
 
   generate(idea: IdeaFields, job: GenerationJob): Promise<Generation> {
     return this.generator(idea, job);
+  }
+
+  async reviseEstimate(request: RevisionRequest, provider: TextProviderName): Promise<ScriptEstimate> {
+    this.revisionEstimates.push({ request, provider });
+    return { provider, model: 'modelo', firstCall: 0.02, maximum: 0.2, calls: 4, repairs: 3 };
+  }
+
+  revise(request: RevisionRequest, job: RevisionJob): Promise<RevisedScript> {
+    return this.reviser(request, job);
   }
 
   async vocabulary(): Promise<Vocabulary> {

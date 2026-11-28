@@ -6,6 +6,7 @@ import { useTranslate } from '../../i18n.ts';
 import { useProjects } from '../../state/useProjects.ts';
 import { ConfirmDialog } from '../common/ConfirmDialog.tsx';
 import { FailurePanel } from '../FailurePanel.tsx';
+import { DraftsShelf } from './DraftsShelf.tsx';
 import { ProjectTile } from './ProjectTile.tsx';
 
 type Props = Readonly<{ api: GizzyApi; onOpen: (folder: string) => void; onNew: () => void }>;
@@ -62,6 +63,7 @@ export function ProjectsScreen({ api, onOpen, onNew }: Props) {
       <Toolbar count={projects?.length ?? null} onNew={onNew} onPick={pick} />
       {failure && <FailurePanel failure={failure} />}
       <ProjectList projects={projects} actions={actions} onNew={onNew} />
+      <DraftsShelf api={api} />
       {trashing && <TrashQuestion project={trashing} onNo={() => setTrashing(null)} onYes={() => [trash(trashing.folder), setTrashing(null)]} />}
     </main>
   );

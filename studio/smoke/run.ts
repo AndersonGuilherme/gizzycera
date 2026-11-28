@@ -18,6 +18,7 @@ import { castRepairs } from './bugs1Steps.ts';
 import { videoStage } from './videoSteps.ts';
 import { firstTour, foldedLines, tourAgain, tourInEnglish } from './s6Steps.ts';
 import { brokenScript, duplicateAndTrash, editLines, failAndCancel, generateWithAi, inEnglish, projectsList, undoMoveAndScene, writeByHand } from './scriptSteps.ts';
+import { scriptAi, scriptAiInEnglish } from './w3Steps.ts';
 
 const STUDIO = fileURLToPath(new URL('..', import.meta.url));
 const FOLDER = resolve(STUDIO, '../core/examples/coupon-lesson/pt-BR');
@@ -54,7 +55,7 @@ const S3_VIEW = { width: 1280, height: 860 };
 
 async function shoot(page: Page, name: string): Promise<void> {
   const file = join(SHOTS, `${name}.png`);
-  await page.screenshot(file, /^(s[3456]b?|bugs1)-/.test(name) ? S3_VIEW : undefined);
+  await page.screenshot(file, /^(s[3456]b?|bugs1|w3)-/.test(name) ? S3_VIEW : undefined);
   shots.push(file);
 }
 
@@ -215,6 +216,7 @@ async function scriptStage(page: Page): Promise<void> {
   await brokenScript(context);
   await generateWithAi(context);
   await failAndCancel(context);
+  await scriptAi(context);
 }
 
 // S4: the cast, the scenarios and the voices of a story (in pt-BR, before Settings switches to English).
@@ -270,6 +272,7 @@ async function smoke(): Promise<void> {
   await secondLaunch(page);
   await settings(page);
   await tourInEnglish(context);
+  await scriptAiInEnglish(context);
   await inEnglish({ page, shoot, home: HOME });
   // The packaged page has the strict policy (no inline style or script): nothing it shows may need what it refuses.
   if (PACKAGED) assert.deepEqual(page.violations, [], 'the packaged page breaks none of its Content-Security-Policy');

@@ -21,3 +21,5 @@ export const coreIdea = (): Promise<CoreIdea> => import('gizzycera-core/src/doma
 export const coreCost = (): Promise<CoreCost> => import('gizzycera-core/src/domain/ai/CostEstimate.ts');
 export type CoreGeneration = typeof import('gizzycera-core/src/application/use-cases/script/GenerateScript.ts');
 export const coreGeneration = (): Promise<CoreGeneration> => import('gizzycera-core/src/application/use-cases/script/GenerateScript.ts');
+export type CoreRevision = typeof import('gizzycera-core/src/domain/idea/ScriptRevision.ts');
+export const coreRevision = (): Promise<CoreRevision> => import('gizzycera-core/src/domain/idea/ScriptRevision.ts');

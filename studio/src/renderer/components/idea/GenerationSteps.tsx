@@ -21,8 +21,24 @@ export function GenerationRunning({ progress, onCancel }: Readonly<{ progress: S
   );
 }
 
-/** The readable failure: what was wrong with the last answer, and where that answer was kept. */
-export function GenerationFailed({ failure, onClose }: Readonly<{ failure: Failure; onClose: () => void }>) {
+type FailedProps = Readonly<{ failure: Failure; onClose: () => void; onOpenDraft?: (folder: string) => void; onRetry?: () => void }>;
+
+// Open the kept draft (when there is one and a way to open it), change the request, or close.
+function FailedActions({ failure, onClose, onOpenDraft, onRetry }: FailedProps) {
+  const translate = useTranslate();
+  const draft = failure.path;
+  return (
+    <div className="dialog-actions">
+      {draft && onOpenDraft && <button type="button" className="chalk-button quiet" data-testid="open-draft" onClick={() => onOpenDraft(draft)}>{translate('scriptAi.openDraft')}</button>}
+      {onRetry && <button type="button" className="chalk-button" data-testid="generate-retry" onClick={onRetry}>{translate('scriptAi.tryAgain')}</button>}
+      <button type="button" className="chalk-button" data-testid="generate-close" onClick={onClose}>{translate('common.close')}</button>
+    </div>
+  );
+}
+
+/** The readable failure: what was wrong with the last answer, where that answer was kept (and a way to open it). */
+export function GenerationFailed(props: FailedProps) {
+  const { failure } = props;
   const translate = useTranslate();
   const rest = failure.details.length - SHOWN_PROBLEMS;
   return (
@@ -31,7 +47,7 @@ export function GenerationFailed({ failure, onClose }: Readonly<{ failure: Failu
       {failure.details.length > 0 && <ul className="problem-list">{failure.details.slice(0, SHOWN_PROBLEMS).map((detail) => <li key={detail}>{detail}</li>)}</ul>}
       {rest > 0 && <p className="muted small">{translate('idea.moreProblems', { count: rest })}</p>}
       {failure.path && <p>{translate('idea.draftKept')} <code className="path" data-testid="draft-path">{failure.path}</code></p>}
-      <div className="dialog-actions"><button type="button" className="chalk-button" onClick={onClose}>{translate('common.close')}</button></div>
+      <FailedActions {...props} />
     </div>
   );
 }

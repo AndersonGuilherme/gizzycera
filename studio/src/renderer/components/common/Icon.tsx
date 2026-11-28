@@ -11,6 +11,8 @@ const PATHS = {
   unfold: 'M8 9l4-4 4 4M8 15l4 4 4-4',
   fold: 'M8 5l4 4 4-4M8 19l4-4 4 4',
   help: 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.6 9.4a2.5 2.5 0 014.8 1c0 1.6-2.4 2-2.4 3.6M12 17.2v.1',
+  sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z',
+  folder: 'M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z',
 } as const;
 
 export type IconName = keyof typeof PATHS;

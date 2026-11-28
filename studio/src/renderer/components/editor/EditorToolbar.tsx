@@ -6,6 +6,8 @@ import { addLine } from '../../editor/scriptEdits.ts';
 import { ChaptersPanel } from './ChaptersPanel.tsx';
 import { useEditorTools } from './EditorContext.ts';
 import { useFolding } from './FoldingContext.ts';
+import { useScriptAi, type ScriptAi } from '../../state/useScriptAi.ts';
+import { ScriptAiDialog, ScriptAiNotice } from './ScriptAiDialog.tsx';
 
 /** "Expandir todas" opens every line (then each folds alone); "Recolher todas" folds them and brings back one at a time. */
 function FoldButtons() {
@@ -19,22 +21,36 @@ function FoldButtons() {
   );
 }
 
-/** Undo, redo, the chapters, open or fold every line, and a new line at the end. */
+/** "Gerar com IA" (the tour's step 8 points at it) and "+ Fala", a new line at the end. */
+function Writing({ ai }: Readonly<{ ai: ScriptAi }>) {
+  const translate = useTranslate();
+  const { edit } = useEditorTools();
+  return (
+    <div className="row">
+      <button type="button" className="chalk-button small ai-button" data-testid="ai-open" data-tour="generate" title={translate('scriptAi.openTitle')} onClick={ai.open}><Icon name="sparkle" /> {translate('scriptAi.open')}</button>
+      <button type="button" className="chalk-button small primary" data-testid="add-line" data-tour="add-line" onClick={() => edit((current) => addLine(current, current.lines.length - 1, translate('editor.newLineText')))}><Icon name="plus" /> {translate('editor.addLine')}</button>
+    </div>
+  );
+}
+
+/** Undo, redo, the chapters, open or fold every line, the text AI, and a new line at the end. */
 export function EditorToolbar({ editor }: Readonly<{ editor: Editor }>) {
   const translate = useTranslate();
-  const { script, edit } = useEditorTools();
+  const tools = useEditorTools();
   const [chapters, setChapters] = useState(false);
-  const history = editor.history;
+  const [ai, history] = [useScriptAi(tools), editor.history];
   return (
     <div className="editor-toolbar">
       <div className="row">
         <button type="button" className="chalk-button small" data-testid="undo" disabled={!history?.past.length} onClick={editor.undo} title="Ctrl+Z"><Icon name="undo" /> {translate('editor.undo')}</button>
         <button type="button" className="chalk-button small" data-testid="redo" disabled={!history?.future.length} onClick={editor.redo} title="Ctrl+Shift+Z"><Icon name="redo" /> {translate('editor.redo')}</button>
-        <button type="button" className="chalk-button small" data-testid="toggle-chapters" aria-expanded={chapters} onClick={() => setChapters(!chapters)}>{translate('editor.chapters', { count: script.chapters.length })}</button>
+        <button type="button" className="chalk-button small" data-testid="toggle-chapters" aria-expanded={chapters} onClick={() => setChapters(!chapters)}>{translate('editor.chapters', { count: tools.script.chapters.length })}</button>
         <FoldButtons />
       </div>
-      <button type="button" className="chalk-button small primary" data-testid="add-line" data-tour="add-line" onClick={() => edit((current) => addLine(current, current.lines.length - 1, translate('editor.newLineText')))}><Icon name="plus" /> {translate('editor.addLine')}</button>
+      <Writing ai={ai} />
+      <ScriptAiNotice ai={ai} onUndo={editor.undo} />
       {chapters && <ChaptersPanel />}
+      <ScriptAiDialog ai={ai} />
     </div>
   );
 }

@@ -24,7 +24,7 @@
   "tour.script.check.title": "The check",
   "tour.script.check.text": "The script is checked at every save. Red is an error: fix it before the video. Yellow is a suggestion. “Line N” takes you straight to it.",
   "tour.script.generate.title": "Generate a script with AI",
-  "tour.script.generate.text": "Want a ready draft? In Projects → New project, “Generate with AI” writes the script from your idea. Before calling the AI it shows what it may cost and waits for your confirmation.",
+  "tour.script.generate.text": "“Generate with AI” writes the whole script from the idea, continues the story, rewrites the chosen lines or suggests scenes and gestures. Before calling the AI it shows what it may cost and waits for your confirmation; the result comes in as one step you can undo.",
   "tour.script.next.title": "Next steps",
   "tour.script.next.text": "With the script ready, follow the tabs above: Cast → Scenarios → Voices → Video.",
   "tour.script.noLine": "There is no open line yet. Add one with “+ Line” and it shows here.",

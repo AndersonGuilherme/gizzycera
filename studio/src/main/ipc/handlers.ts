@@ -1,4 +1,6 @@
+import type { DraftsService } from '../services/DraftsService.ts';
 import type { IdeaService } from '../services/IdeaService.ts';
+import type { RevisionService } from '../services/RevisionService.ts';
 import type { KeyService } from '../services/KeyService.ts';
 import type { ProjectService } from '../services/ProjectService.ts';
 import type { ProjectsService } from '../services/ProjectsService.ts';
@@ -15,7 +17,7 @@ import type { ServedFolders } from '../services/media/ServedFolders.ts';
 import { FolderJobs } from '../services/FolderJobs.ts';
 import { folderJobsGuard } from './folderJobsGuard.ts';
 import { mediaHandlers } from './mediaHandlers.ts';
-import { projectHandlers, scriptHandlers } from './projectHandlers.ts';
+import { projectHandlers, scriptAiHandlers, scriptHandlers } from './projectHandlers.ts';
 import { videoHandlers } from './videoHandlers.ts';
 import type { Handlers } from './registry.ts';
 
@@ -24,6 +26,10 @@ export type Services = Readonly<{
   listing: ProjectsService;
   ideas: IdeaService;
   script: ScriptService;
+  /** "Gerar com IA" inside the Script tab. */
+  scriptAi: RevisionService;
+  /** The drafts failed AI runs leave in the projects folder. */
+  drafts: DraftsService;
   video: RenderService;
   videoStage: VideoService;
   keys: KeyService;
@@ -45,6 +51,7 @@ export function handlersOf(services: Services): Handlers {
     ...mediaHandlers(services),
     ...projectHandlers(projects, listing),
     ...scriptHandlers(ideas, script),
+    ...scriptAiHandlers(services.scriptAi, services.drafts),
     ...videoHandlers(video, services.videoStage),
     ...keyHandlers(keys),
     ...settingsHandlers(settings),

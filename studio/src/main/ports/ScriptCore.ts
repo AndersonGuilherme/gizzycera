@@ -1,6 +1,7 @@
 import type { TEXT_PROVIDERS } from '../../shared/settings.ts';
 import type { IdeaFields, Portraits, Presets, ScriptEstimate, StageBrief } from '../../shared/projects.ts';
 import type { SceneProblem, Vocabulary } from '../../shared/script.ts';
+import type { RevisedScript, RevisionRequest } from '../../shared/scriptAi.ts';
 
 export type TextProviderName = (typeof TEXT_PROVIDERS)[number];
 
@@ -20,6 +21,8 @@ export type GenerationJob = Readonly<{
   onCall: (call: number, most: number) => void;
 }>;
 export type Generation = Readonly<{ repairs: number; calls: number }>;
+/** A revision's job: as a generation's, and `draftNear` (a failed run keeps its last answer in `<draftNear>.draft`). */
+export type RevisionJob = Omit<GenerationJob, 'folder'> & Readonly<{ draftNear?: string }>;
 
 /** The text AI did not reach a valid script: the last problems and where its last answer was kept. */
 export class GenerationFailure extends Error {
@@ -47,6 +50,10 @@ export interface ScriptCore {
   estimate(idea: IdeaFields, provider: TextProviderName): Promise<ScriptEstimate>;
   /** Throws a GenerationFailure when the AI never reached a valid script; an AbortError when cancelled. */
   generate(idea: IdeaFields, job: GenerationJob): Promise<Generation>;
+  /** The cost of a revision of the script in the editor (core's ReviseScript); a readable error before any call. */
+  reviseEstimate(request: RevisionRequest, provider: TextProviderName): Promise<ScriptEstimate>;
+  /** The revised script, never saved; a GenerationFailure when the AI never reached a valid one, an AbortError when cancelled. */
+  revise(request: RevisionRequest, job: RevisionJob): Promise<RevisedScript>;
   vocabulary(): Promise<Vocabulary>;
   checkScene(scene: unknown): Promise<readonly SceneProblem[]>;
 }

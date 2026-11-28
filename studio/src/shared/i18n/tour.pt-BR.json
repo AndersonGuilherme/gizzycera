@@ -24,7 +24,7 @@
   "tour.script.check.title": "A verificação",
   "tour.script.check.text": "A cada salvamento o roteiro é conferido. Vermelho é erro: precisa corrigir antes do vídeo. Amarelo é sugestão. “Fala N” leva você direto até ela.",
   "tour.script.generate.title": "Gerar roteiro com IA",
-  "tour.script.generate.text": "Quer um rascunho pronto? Em Projetos → Novo projeto, “Gerar com IA” escreve o roteiro a partir da sua ideia. Antes de chamar a IA, ele mostra quanto pode custar e espera a sua confirmação.",
+  "tour.script.generate.text": "“Gerar com IA” escreve o roteiro inteiro a partir da ideia, continua a história, reescreve as falas escolhidas ou sugere cenas e gestos. Antes de chamar a IA, mostra quanto pode custar e espera a sua confirmação; o resultado entra como um passo que dá para desfazer.",
   "tour.script.next.title": "Próximos passos",
   "tour.script.next.text": "Com o roteiro pronto, siga as abas de cima: Elenco → Cenários → Vozes → Vídeo.",
   "tour.script.noLine": "Ainda não há uma fala aberta. Adicione uma com “+ Fala” e ela aparece aqui.",

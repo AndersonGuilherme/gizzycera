@@ -1,34 +1,17 @@
 import type { ReactNode } from 'react';
 import type { ScriptEstimate } from '../../../shared/projects.ts';
 import type { GenerationState } from '../../idea/generation.ts';
-import { formatDollars } from '../../format.ts';
 import { useTranslate } from '../../i18n.ts';
-import { serviceName } from '../../labels.ts';
-import { useSetup } from '../../state/SetupContext.ts';
 import type { IdeaWizard } from '../../state/useIdeaWizard.ts';
 import { Modal } from '../common/Modal.tsx';
+import { CostConfirm } from './CostConfirm.tsx';
 import { GenerationFailed, GenerationRunning } from './GenerationSteps.tsx';
 
 type Ai = IdeaWizard['ai'];
 
 function Estimate({ estimate, ai }: Readonly<{ estimate: ScriptEstimate; ai: Ai }>) {
   const translate = useTranslate();
-  const { language } = useSetup().settings;
-  const cost = (dollars: number | null) => (dollars === null ? translate('idea.costUnknown') : formatDollars(dollars, language));
-  return (
-    <div data-testid="generate-estimate">
-      <p>{translate('idea.estimateService', { provider: serviceName(estimate.provider), model: estimate.model })}</p>
-      <dl className="facts costs">
-        <div><dt>{translate('idea.firstCall')}</dt><dd>{translate('idea.upTo', { cost: cost(estimate.firstCall) })}</dd></div>
-        <div><dt>{translate('idea.worstCase', { calls: estimate.calls, repairs: estimate.repairs })}</dt><dd data-testid="worst-case">{translate('idea.upTo', { cost: cost(estimate.maximum) })}</dd></div>
-      </dl>
-      <p className="muted small">{translate('idea.estimateNote', { provider: serviceName(estimate.provider) })}</p>
-      <div className="dialog-actions">
-        <button type="button" className="chalk-button quiet" onClick={ai.close}>{translate('common.cancel')}</button>
-        <button type="button" className="chalk-button primary" data-testid="generate-confirm" onClick={ai.generate}>{translate('idea.confirmGenerate')}</button>
-      </div>
-    </div>
-  );
+  return <CostConfirm estimate={estimate} confirm={translate('idea.confirmGenerate')} onCancel={ai.close} onConfirm={ai.generate} />;
 }
 
 function Cancelled({ ai }: Readonly<{ ai: Ai }>) {
@@ -54,7 +37,7 @@ const STEPS: Steps = {
   estimating: () => <Estimating />,
   confirm: ({ estimate }, ai) => <Estimate estimate={estimate} ai={ai} />,
   running: ({ progress }, ai) => <GenerationRunning progress={progress} onCancel={ai.cancel} />,
-  failed: ({ failure }, ai) => <GenerationFailed failure={failure} onClose={ai.close} />,
+  failed: ({ failure }, ai) => <GenerationFailed failure={failure} onClose={ai.close} onOpenDraft={ai.openDraft} />,
   cancelled: (_state, ai) => <Cancelled ai={ai} />,
 };
 

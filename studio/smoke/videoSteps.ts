@@ -150,7 +150,8 @@ async function outputs({ page, shoot, home }: Context, folder: string): Promise<
   await page.untilText('[data-testid="video-note"]', /legenda \(SRT\) foi copiada/);
   await page.click('[data-testid="video-export-captions"]');
   await page.untilText('[data-testid="video-note"]', /Legenda salva em/);
-  const log = await desktopLog(home);
+  // The last three requests (the Script tab's AI opened a draft folder earlier in the run).
+  const log = (await desktopLog(home)).slice(-3);
   assert.equal(log[0]?.open, join(folder, 'output'));
   assert.match(log[1]?.copied ?? '', /-->/);
   assert.ok((await stat(join(home, 'exported', `${SLUG}.srt`))).size > 10);

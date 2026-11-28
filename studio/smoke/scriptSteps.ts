@@ -45,7 +45,7 @@ export async function openLine(page: Page, index: number): Promise<void> {
 
 const savedAndChecked = (page: Page) => page.until('[data-testid="save-status"][data-status="saved"]');
 
-async function fillIdea(page: Page, theme: string): Promise<void> {
+export async function fillIdea(page: Page, theme: string): Promise<void> {
   await page.click('[data-testid="new-project"]');
   await page.until('[data-testid="new-project"] [data-testid="cast-picker"]');
   await page.type('[data-testid="idea-theme"]', theme);
@@ -193,7 +193,7 @@ export async function failAndCancel({ page, shoot }: Context): Promise<void> {
   await page.click('[data-testid="generate-confirm"]');
   await page.untilText('[data-testid="draft-path"]', /um-teste-ensaio-falha\.draft$/);
   await shoot(page, 's3-12-falha');
-  await page.click('[data-testid="generate-failed"] button');
+  await page.click('[data-testid="generate-close"]');
   await page.click('[data-testid="generate-ai"]');
   await page.click('[data-testid="generate-confirm"]');
   await page.until('[data-testid="generate-cancel"]');

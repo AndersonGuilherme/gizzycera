@@ -8,6 +8,7 @@ import './screens.css';
 import './stages.css';
 import './video.css';
 import './guides.css';
+import './ai.css';
 
 const root = document.getElementById('root');
 // The boundary's title is fixed text: when it shows, the translations may be what broke.

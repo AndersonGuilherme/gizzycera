@@ -6,6 +6,7 @@ import type { GeneratedScript, IdeaFields, Portraits, Presets, ProjectListing, S
 import type { EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary } from './script.ts';
 
 import type { MediaApi } from './mediaApi.ts';
+import type { AiDraft, RevisedScript, RevisionRequest } from './scriptAi.ts';
 import type { VideoDocument } from './video.ts';
 
 type Reply<T> = Promise<Result<T>>;
@@ -38,6 +39,18 @@ export type GizzyApi = MediaApi & Readonly<{
     check(folder: string): Reply<EditorReport>;
     vocabulary(): Reply<Vocabulary>;
     checkScene(scene: unknown): Reply<readonly SceneProblem[]>;
+  }>;
+  /** "Gerar com IA" in the Script tab (progress on `script.onProgress`, one text AI run at a time). */
+  scriptAi: Readonly<{
+    estimate(request: RevisionRequest): Reply<ScriptEstimate>;
+    run(request: RevisionRequest): Reply<RevisedScript>;
+    cancel(): Reply<boolean>;
+  }>;
+  /** The drafts failed AI runs leave in the projects folder. */
+  drafts: Readonly<{
+    list(): Reply<readonly AiDraft[]>;
+    open(folder: string): Reply<true>;
+    trash(folder: string): Reply<true>;
   }>;
   video: Readonly<{
     render(folder: string, aspect: Aspect): Reply<RenderedFiles>;

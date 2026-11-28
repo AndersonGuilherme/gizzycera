@@ -1,10 +1,12 @@
 import type { IdeaFields, Presets, ScriptEstimate, StageBrief } from '../../shared/projects.ts';
 import type { SceneProblem, Vocabulary } from '../../shared/script.ts';
-import { GenerationFailure, type Generation, type GenerationJob, type ScriptCore, type TextProviderName, type Validation } from '../ports/ScriptCore.ts';
+import type { RevisedScript, RevisionRequest } from '../../shared/scriptAi.ts';
+import { GenerationFailure, type Generation, type GenerationJob, type RevisionJob, type ScriptCore, type TextProviderName, type Validation } from '../ports/ScriptCore.ts';
 import { translate } from '../text.ts';
 import { coreComposition, coreCost, coreEditing, coreGeneration, coreIdea, coreScript, coreStatus } from './coreModules.ts';
 import { drawnPortraits } from './portraitsFile.ts';
 import { RehearsalTextProvider } from './rehearsal/RehearsalTextProvider.ts';
+import { revisedScript, revisionEstimate } from './revisionCore.ts';
 import { validationOf } from './validation.ts';
 
 type Generator = Awaited<ReturnType<typeof generatorOf>>;
@@ -19,7 +21,7 @@ const keysWith = (provider: TextProviderName, key: string | undefined) => ({
 async function generatorOf(idea: IdeaFields, provider: TextProviderName, options: Readonly<{ key?: string; rehearsal: boolean }>) {
   const script = await coreScript();
   if (!options.rehearsal) return script.scriptGenerator(provider, { keys: keysWith(provider, options.key) });
-  const text = new RehearsalTextProvider(idea, (await coreCost()).CostEstimate);
+  const text = new RehearsalTextProvider({ idea }, (await coreCost()).CostEstimate);
   return { generate: script.scriptGeneratorWith(text), model: translate('ideas.rehearsalModel') };
 }
 
@@ -76,6 +78,14 @@ export class GizzyScriptCore implements ScriptCore {
     const { Idea } = await coreIdea();
     const { generate } = await generatorOf(idea, job.provider, { key: job.key, rehearsal: this.#rehearsal });
     return run(generate, Idea.fromJson(idea), job);
+  }
+
+  reviseEstimate(request: RevisionRequest, provider: TextProviderName): Promise<ScriptEstimate> {
+    return revisionEstimate(request, provider, this.#rehearsal);
+  }
+
+  revise(request: RevisionRequest, job: RevisionJob): Promise<RevisedScript> {
+    return revisedScript(request, job, this.#rehearsal);
   }
 
   async vocabulary(): Promise<Vocabulary> {

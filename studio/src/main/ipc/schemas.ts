@@ -5,7 +5,7 @@ import { DEVICES, IMAGE_PROVIDERS, INTERFACE_LANGUAGES, REMOTION_LICENSES, TEXT_
 import { SETUP_TASKS } from '../../shared/setup.ts';
 import { MEDIA_SCHEMAS } from './mediaSchemas.ts';
 import { VIDEO_SCHEMAS } from './videoSchemas.ts';
-import { IDEA_REQUEST, SCENE_REQUEST, SCRIPT_REQUEST } from './scriptSchemas.ts';
+import { IDEA_REQUEST, REVISION_REQUEST, SCENE_REQUEST, SCRIPT_REQUEST } from './scriptSchemas.ts';
 
 // zod's own messages (wrong type, unknown key, invalid option) in the interface language, following its changes.
 const ZOD_LOCALES = { 'pt-BR': z.locales.ptBR, en: z.locales.en } as const;
@@ -61,4 +61,10 @@ export const REQUEST_SCHEMAS: { readonly [Name in ChannelName]: z.ZodType<Reques
   'script.check': z.object({ folder }).strict(),
   'script.vocabulary': nothing,
   'script.checkScene': SCENE_REQUEST,
+  'scriptAi.estimate': REVISION_REQUEST,
+  'scriptAi.run': REVISION_REQUEST,
+  'scriptAi.cancel': nothing,
+  'drafts.list': nothing,
+  'drafts.open': z.object({ folder }).strict(),
+  'drafts.trash': z.object({ folder }).strict(),
 };

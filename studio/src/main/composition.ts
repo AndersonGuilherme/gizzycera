@@ -4,32 +4,23 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { app, type BrowserWindow } from 'electron';
 import { migrateFormerSetup } from 'gizzycera-core/src/infrastructure/config/formerNames.ts';
-import { SCRIPT_PROGRESS_EVENT } from '../shared/projects.ts';
 import { SETUP_PROGRESS_EVENT } from '../shared/setup.ts';
 import { ConfigFolderKeyFiles } from './adapters/ConfigFolderKeyFiles.ts';
 import { CoreKeyChecker } from './adapters/CoreKeyChecker.ts';
 import { CoreSetupTools } from './adapters/CoreSetupTools.ts';
 import { DialogFolderPicker } from './adapters/DialogFolderPicker.ts';
-import { DiskProjects } from './adapters/DiskProjects.ts';
 import { formerUserDataIn, migrateFormerUserData } from './formerUserData.ts';
 import { GizzyConfigStore } from './adapters/GizzyConfigStore.ts';
-import { GizzyScriptCore } from './adapters/GizzyScriptCore.ts';
 import { JsonAppConfig } from './adapters/JsonAppConfig.ts';
 import { JsonKeyVault } from './adapters/JsonKeyVault.ts';
-import { JsonOpenedFolders } from './adapters/JsonOpenedFolders.ts';
 import { RehearsalKeyChecker } from './adapters/rehearsal/RehearsalKeyChecker.ts';
 import { RehearsalSetupTools } from './adapters/rehearsal/RehearsalSetupTools.ts';
-import { RehearsalTrash } from './adapters/rehearsal/RehearsalTrash.ts';
 import { SafeStorageCipher } from './adapters/SafeStorageCipher.ts';
-import { ShellTrash } from './adapters/ShellTrash.ts';
 import type { Services } from './ipc/handlers.ts';
 import { launchFolderOf } from './launchFolder.ts';
 import { FolderGrants } from './services/FolderGrants.ts';
-import { IdeaService } from './services/IdeaService.ts';
 import { KeyService } from './services/KeyService.ts';
 import { ProjectService } from './services/ProjectService.ts';
-import { ProjectsService } from './services/ProjectsService.ts';
-import { ScriptService } from './services/ScriptService.ts';
 import { FolderQueue } from './services/FolderQueue.ts';
 import { SettingsService } from './services/SettingsService.ts';
 import { SetupService } from './services/SetupService.ts';
@@ -41,6 +32,7 @@ import type { VoiceModel } from '../shared/settings.ts';
 import { mediaServicesOf, voiceWorkOf } from './composition/media.ts';
 import { restartingAfterConfig, restartingAfterSetup } from './adapters/media/voiceRestarts.ts';
 import { videoServicesOf } from './composition/video.ts';
+import { scriptServicesOf } from './composition/script.ts';
 
 export const STUDIO_PATHS = studioPathsOf(process.env, homedir());
 
@@ -94,26 +86,6 @@ function keysOf(): KeyService {
   return new KeyService({ cipher: new SafeStorageCipher(), vault, files, checker });
 }
 
-// Rehearsal mode moves a deleted project into the isolated home, never into the system trash.
-const trashOf = () => (STUDIO_PATHS.rehearsal ? new RehearsalTrash(join(STUDIO_PATHS.home, '.trash')) : new ShellTrash());
-
-type ScriptParts = Readonly<{ grants: FolderGrants; settings: SettingsService; keys: KeyService; slot: WindowSlot<BrowserWindow>; saves: FolderQueue }>;
-
-/** The home screen, the Idea and the Script stages, on core's script use cases. */
-function scriptServicesOf({ grants, settings, keys, slot, saves }: ScriptParts): Pick<Services, 'listing' | 'ideas' | 'script'> {
-  const core = new GizzyScriptCore({ rehearsal: STUDIO_PATHS.rehearsal });
-  const disk = new DiskProjects();
-  const userData = app.getPath('userData');
-  const projectsFolder = async () => (await settings.get()).projectsFolder;
-  const opened = new JsonOpenedFolders(join(userData, 'projects.json'));
-  const listing = new ProjectsService({ core, disk, trash: trashOf(), grants, opened, projectsFolder });
-  const provider = async () => (await settings.get()).providers.text;
-  const progress = sendTo(slot, SCRIPT_PROGRESS_EVENT);
-  const folders = { newFolder: (theme: string) => listing.newFolder(theme), release: (folder: string) => listing.release(folder) };
-  const ideas = new IdeaService({ core, provider, keyOf: (name) => keys.keyOf(name), needsKey: !STUDIO_PATHS.rehearsal, ...folders, portraitsFolder: join(userData, 'portraits'), progress });
-  return { listing, ideas, script: new ScriptService({ core, disk, grants, saves }) };
-}
-
 // gizzycera.config.json and the setup tools. The voice worker reads the install config and the models once, so a model setup
 // or a voice setting closes it (the next voice job opens a new one).
 function machineOf(restartVoices: () => void) {
@@ -137,7 +109,7 @@ export function createServices(slot: WindowSlot<BrowserWindow>): Services {
   const media = mediaServicesOf({ grants, settings, keys, slot, saves, voices, localVoiceReady, rehearsal: STUDIO_PATHS.rehearsal });
   return {
     projects: new ProjectService({ picker, grants, launchFolder: launchFolderIn(grants) }),
-    ...scriptServicesOf({ grants, settings, keys, slot, saves }),
+    ...scriptServicesOf({ grants, settings, keys, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
     ...videoServicesOf({ grants, served: media.served, slot, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
     keys,
     settings,

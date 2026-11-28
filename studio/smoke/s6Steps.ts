@@ -78,8 +78,9 @@ export async function tourAgain({ page, shoot }: Context): Promise<void> {
   }
   await shoot(page, 's6-06-tour-7-verificacao');
   await page.click('[data-testid="tour-next"]');
-  await tourStep(page, 'generate', true);
-  await shoot(page, 's6-07-tour-8-ia-centralizado');
+  await tourStep(page, 'generate', false);
+  assert.equal(await page.evaluate(`document.querySelector('[data-tour="generate"]')?.dataset.testid`), 'ai-open', 'step 8 points at the real button');
+  await shoot(page, 'w3-01-tour-8-gerar-com-ia');
   await page.click('[data-testid="tour-next"]');
   await page.untilText('[data-testid="tour-next"]', /Começar/);
   await page.click('[data-testid="tour-next"]');

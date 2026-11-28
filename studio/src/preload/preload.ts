@@ -44,6 +44,16 @@ const gizzy: GizzyApi = {
     vocabulary: () => call('script.vocabulary', {}),
     checkScene: (scene) => call('script.checkScene', { scene }),
   },
+  scriptAi: {
+    estimate: (request) => call('scriptAi.estimate', request),
+    run: (request) => call('scriptAi.run', request),
+    cancel: () => call('scriptAi.cancel', {}),
+  },
+  drafts: {
+    list: () => call('drafts.list', {}),
+    open: (folder) => call('drafts.open', { folder }),
+    trash: (folder) => call('drafts.trash', { folder }),
+  },
   video: {
     render: (folder, aspect) => call('video.render', { folder, aspect }),
     cancel: (folder) => call('video.cancel', { folder }),
