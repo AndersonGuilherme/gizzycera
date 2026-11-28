@@ -66,17 +66,31 @@ function choiceProblems(lines: readonly Fields[], revision: ScriptRevision): str
   const missing = revision.lineIds().filter((id) => !ids.includes(id)).map((id) => `a resposta precisa da fala "${id}" (devolva cada fala pedida, com o mesmo id)`);
   const asked = revision.lineIds().join(', ');
   const extra = ids.filter((id) => !revision.touchesLine(id)).map((id) => `a fala "${id}" não foi pedida: devolva só as falas ${asked}`);
-  return [...missing, ...extra];
+  const twice = [...new Set(ids.filter((id, index) => ids.indexOf(id) < index))].map((id) => `a fala "${id}" aparece duas vezes na resposta: devolva cada fala uma vez só`);
+  return [...missing, ...extra, ...twice];
 }
 
-function replaced(lines: readonly Fields[], current: ScriptShape): ScriptShape {
-  const byId = new Map(lines.map((line) => [String(line.id), line as ScriptLine]));
-  return { ...current, lines: current.lines.map((line) => byId.get(line.id) ?? line) };
+type LinePick = (line: ScriptLine, answer: Fields) => ScriptLine;
+
+const without = (line: Fields, fields: readonly string[]) => Object.fromEntries(Object.entries(line).filter(([key]) => !fields.includes(key)));
+const only = (line: Fields, fields: readonly string[]) => Object.fromEntries(Object.entries(line).filter(([key]) => fields.includes(key)));
+
+// Staging decides how a line is shown; who says it, what is heard and when stay as the person wrote them.
+const STAGE_FIELDS = ['scene', 'pose', 'expression', 'look', 'reaction', 'beats', 'text'];
+// A rewrite changes what is said; the timing and the sound effect stay unless the answer sets them.
+const KEPT_ON_REWRITE = ['holdAfter', 'reading', 'sfx'];
+
+const stagedLine: LinePick = (line, answer) => ({ ...without(line, STAGE_FIELDS), ...only(answer, STAGE_FIELDS), id: line.id });
+const rewrittenLine: LinePick = (line, answer) => ({ ...only(line, KEPT_ON_REWRITE), ...answer, id: line.id });
+
+function replaced(lines: readonly Fields[], current: ScriptShape, pick: LinePick): ScriptShape {
+  const byId = new Map(lines.map((line) => [String(line.id), line]));
+  return { ...current, lines: current.lines.map((line) => (byId.has(line.id) ? pick(line, byId.get(line.id)!) : line)) };
 }
 
 const rewritten: Merge = ({ lines }, revision, current) => {
   const problems = choiceProblems(lines, revision);
-  return problems.length > 0 ? { problems } : { script: replaced(lines, current), problems: [] };
+  return problems.length > 0 ? { problems } : { script: replaced(lines, current, rewrittenLine), problems: [] };
 };
 
 // The words without the [brackets] that mark the beats: staging may add brackets, never change what is said.
@@ -90,7 +104,7 @@ function wordProblems(lines: readonly Fields[], current: ScriptShape): string[] 
 
 const staged: Merge = (answer, revision, current) => {
   const problems = [...choiceProblems(answer.lines, revision), ...wordProblems(answer.lines, current)];
-  return problems.length > 0 ? { problems } : { script: replaced(answer.lines, current), problems: [] };
+  return problems.length > 0 ? { problems } : { script: replaced(answer.lines, current, stagedLine), problems: [] };
 };
 
 const MERGES: Readonly<Record<RevisionKind, Merge>> = { whole, continue: continued, rewrite: rewritten, stage: staged };

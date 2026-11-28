@@ -6,10 +6,11 @@ import { Language } from '../../../domain/values/Language.ts';
 import type { StoredProject } from '../../ports/ProjectFolder.ts';
 import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 import type { TextAnswer, TextProvider, TextRequest, TokenUsage } from '../../ports/TextProvider.ts';
-import { draftErrors, type Reviewers } from './draftReview.ts';
+import { draftReview, type DraftReview, type Reviewers } from './draftReview.ts';
 import type { ScriptEstimate, ScriptUsage } from './GenerateScript.ts';
 import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { revisedScript, scriptShapeOf, type ScriptShape } from './revisionMerge.ts';
+import { readableProblems, requireLoadable } from './revisionProblems.ts';
 import { revisionRequest } from './revisionPrompt.ts';
 import { jsonText } from './scriptDraft.ts';
 import { ScriptGenerationError, shownProblems } from './ScriptGenerationError.ts';
@@ -23,24 +24,21 @@ type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: Script
 export type RevisionTarget = Readonly<{ folder: string; script: unknown; draftNear?: string; onCall?: (call: number, most: number) => void; signal?: AbortSignal }>;
 export type RevisionResult = Readonly<{ script: ScriptShape; repairs: number; usage: ScriptUsage }>;
 
-type Prepared = Readonly<{ request: TextRequest; stored: StoredProject; current: ScriptShape }>;
-type Context = Prepared & Readonly<{ revision: ScriptRevision; target: RevisionTarget; before: readonly string[] }>;
+/** `before`: the check errors the script already had (a partial revision does not answer for them). */
+type Prepared = Readonly<{ request: TextRequest; stored: StoredProject; current: ScriptShape; before: readonly string[] }>;
+type Context = Prepared & Readonly<{ revision: ScriptRevision; target: RevisionTarget }>;
 type Attempt = Readonly<{ request: TextRequest; repairs: number; usage: ScriptUsage }>;
 type Review = Readonly<{ script?: ScriptShape; problems: readonly string[] }>;
 
 const NO_USAGE: ScriptUsage = { calls: 0, inputTokens: 0, outputTokens: 0 };
 const added = (usage: ScriptUsage, call: TokenUsage): ScriptUsage => ({ calls: usage.calls + 1, inputTokens: usage.inputTokens + call.inputTokens, outputTokens: usage.outputTokens + call.outputTokens });
 
-// The idea is what "write it all again" writes from; the other kinds only use it as context, when it reads.
+// The idea is what "write it all again" writes from; the other kinds use it as context when there is one. An idea.json
+// that is there but invalid is a readable error for every kind.
 function ideaOf(stored: StoredProject, revision: ScriptRevision): Idea | undefined {
-  const whole = revision.kind() === 'whole';
-  if (whole && stored.idea === undefined) throw new DomainError('este projeto não tem idea.json: a IA escreve o roteiro inteiro a partir da ideia; escolha outra opção');
-  if (whole) return Idea.fromJson(stored.idea);
-  try {
-    return stored.idea === undefined ? undefined : Idea.fromJson(stored.idea);
-  } catch {
-    return undefined;
-  }
+  if (stored.idea !== undefined) return Idea.fromJson(stored.idea);
+  if (revision.kind() === 'whole') throw new DomainError('este projeto não tem idea.json: a IA escreve o roteiro inteiro a partir da ideia; escolha outra opção');
+  return undefined;
 }
 
 /** Changes the script of a project with a text AI, checked as `gizzy check` does, with up to 3 repairs; never saves. */
@@ -60,8 +58,7 @@ export class ReviseScript {
   /** The revised script, valid where it changed (an error the script already had is left to the person). */
   async run(revision: ScriptRevision, target: RevisionTarget): Promise<RevisionResult> {
     const prepared = await this.#prepared(revision, target);
-    const before = revision.kind() === 'whole' ? [] : await this.#errors(prepared.stored, prepared.current);
-    const context = { ...prepared, revision, target, before };
+    const context = { ...prepared, revision, target };
     return this.#attempt(context, { request: prepared.request, repairs: 0, usage: NO_USAGE });
   }
 
@@ -71,10 +68,13 @@ export class ReviseScript {
     revision.requireLines(current.lines.map(({ id }) => id));
     const stored = await folder.storedProject(target.folder);
     const idea = ideaOf(stored, revision);
+    const review = await this.#review(stored, current);
+    requireLoadable(review, revision.kind(), current);
     const language = Language.of(String(stored.project.language));
     const [guide, scenePresets] = await Promise.all([materials.guide(stored.project.format as Format, language), materials.scenePresets()]);
     const sources = { project: stored.project, cast: stored.cast, script: current, guide, reference: materials.answerReference(), scenePresets };
-    return { request: revisionRequest(revision, idea ? { ...sources, idea } : sources), stored, current };
+    const before = revision.kind() === 'whole' ? [] : review.check;
+    return { request: revisionRequest(revision, idea ? { ...sources, idea } : sources), stored, current, before };
   }
 
   async #attempt(context: Context, attempt: Attempt): Promise<RevisionResult> {
@@ -100,14 +100,16 @@ export class ReviseScript {
   async #reviewed(text: string, context: Context): Promise<Review> {
     const revised = revisedScript(text, context.revision, context.current);
     if (!revised.script) return revised;
-    const problems = (await this.#errors(context.stored, revised.script)).filter((problem) => !context.before.includes(problem));
-    return problems.length > 0 ? { problems } : revised;
+    const review = await this.#review(context.stored, revised.script);
+    // A load problem is always new (the script loaded before); a check error counts unless the script already had it.
+    const problems = review.load.length > 0 ? review.load : review.check.filter((problem) => !context.before.includes(problem));
+    return problems.length > 0 ? { problems: readableProblems(problems, revised.script) } : revised;
   }
 
   // The script with the project's own project.json and cast, loaded and checked from a scratch folder.
-  #errors(stored: StoredProject, script: ScriptShape): Promise<string[]> {
+  #review(stored: StoredProject, script: ScriptShape): Promise<DraftReview> {
     const idea = stored.idea === undefined ? {} : { idea: stored.idea as IdeaJson };
-    return draftErrors({ ...idea, project: stored.project, cast: stored.cast, script }, this.#dependencies);
+    return draftReview({ ...idea, project: stored.project, cast: stored.cast, script }, this.#dependencies);
   }
 
   async #failed(target: RevisionTarget, last: Readonly<{ answer: string; problems: readonly string[]; repairs: number }>): Promise<never> {

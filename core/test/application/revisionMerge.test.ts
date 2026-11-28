@@ -7,7 +7,7 @@ const CURRENT = scriptShapeOf({
   chapters: ['Começo'],
   lines: [
     { id: '01', chapter: 1, speaker: 'bia', text: 'Oi, gente.', scene: { type: 'scenario', background: { vector: 'room' } } },
-    { id: '02', chapter: 1, speaker: 'caio', text: 'Olha só isso aqui.' },
+    { id: '02', chapter: 1, speaker: 'caio', text: 'Olha só isso aqui.', pronunciation: 'Ólha só isso aqui', holdAfter: 0.5, sfx: 'pop', reading: 'devagar' },
     { id: '03', chapter: 1, speaker: 'bia', text: 'Que coisa estranha.' },
   ],
 });
@@ -63,4 +63,29 @@ test('stage: the words of each line stay; brackets for beats may be added', () =
   assert.deepEqual(revisedScript(answer(changed), revision({ kind: 'stage', lineIds: ['02'] }), CURRENT).problems, [
     'fala 02: o texto mudou ("Veja isto."); aqui só mude cena, pose, expressão, olhar e beats (pode pôr [colchetes] nas palavras)',
   ]);
+});
+
+test('stage takes only the scene, pose, expression, look, reaction, beats and the bracketed text; every other field stays', () => {
+  const answer = { lines: [{ id: '02', chapter: 2, speaker: 'bia', text: 'Olha só [isso] aqui.', pose: 'point', look: 'viewer', reaction: { expression: 'happy' }, beats: [{ expression: 'surprised' }], pronunciation: 'outra', holdAfter: 3 }] };
+  const { script, problems } = revisedScript(JSON.stringify(answer), revision({ kind: 'stage', lineIds: ['02'] }), CURRENT);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(script!.lines[1], {
+    id: '02', chapter: 1, speaker: 'caio', text: 'Olha só [isso] aqui.', pronunciation: 'Ólha só isso aqui', holdAfter: 0.5, sfx: 'pop', reading: 'devagar',
+    pose: 'point', look: 'viewer', reaction: { expression: 'happy' }, beats: [{ expression: 'surprised' }],
+  });
+});
+
+test('rewrite keeps holdAfter, reading and sfx unless the answer sets them', () => {
+  const kept = { lines: [{ id: '02', chapter: 1, speaker: 'caio', text: 'Veja.' }] };
+  assert.deepEqual(revisedScript(JSON.stringify(kept), revision({ kind: 'rewrite', lineIds: ['02'] }), CURRENT).script!.lines[1], {
+    id: '02', chapter: 1, speaker: 'caio', text: 'Veja.', holdAfter: 0.5, sfx: 'pop', reading: 'devagar',
+  });
+  const set = { lines: [{ id: '02', chapter: 1, speaker: 'caio', text: 'Veja.', holdAfter: 1, sfx: 'ding' }] };
+  const line = revisedScript(JSON.stringify(set), revision({ kind: 'rewrite', lineIds: ['02'] }), CURRENT).script!.lines[1]!;
+  assert.deepEqual([line.holdAfter, line.sfx, line.reading], [1, 'ding', 'devagar']);
+});
+
+test('a line that comes twice in the answer is a problem sent back', () => {
+  const twice = { lines: [{ id: '02', chapter: 1, speaker: 'caio', text: 'A.' }, { id: '02', chapter: 1, speaker: 'caio', text: 'B.' }] };
+  assert.deepEqual(revisedScript(JSON.stringify(twice), revision({ kind: 'rewrite', lineIds: ['02'] }), CURRENT).problems, ['a fala "02" aparece duas vezes na resposta: devolva cada fala uma vez só']);
 });

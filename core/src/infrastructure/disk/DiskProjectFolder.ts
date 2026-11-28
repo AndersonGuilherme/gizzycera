@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import type { CastFile, FailedDraft, ProjectFiles, ProjectFolder, StoredProject } from '../../application/ports/ProjectFolder.ts';
@@ -21,6 +21,25 @@ async function readJson(path: string): Promise<unknown> {
   } catch (error) {
     throw readFailure(path, error);
   }
+}
+
+// Only a missing idea.json means "no idea" (a project written by hand); a broken one is a readable error.
+async function ideaIn(folder: string): Promise<unknown> {
+  const path = realPathInside(folder, IDEA);
+  const text = await readFile(path, 'utf8').catch((error: NodeJS.ErrnoException) => (error.code === 'ENOENT' ? undefined : Promise.reject(readFailure(path, error))));
+  if (text === undefined) return undefined;
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw readFailure(path, error);
+  }
+}
+
+// The first `<folder>.draft`, `<folder>-2.draft`… that does not exist yet: a draft never overwrites an earlier one.
+async function freeDraft(base: string, attempt = 1): Promise<string> {
+  const target = `${base}${attempt === 1 ? '' : `-${attempt}`}.draft`;
+  const taken = await access(target).then(() => true, () => false);
+  return taken ? freeDraft(base, attempt + 1) : target;
 }
 
 const castIdsOf = (project: Readonly<Record<string, unknown>>) => (Array.isArray(project.cast) ? project.cast.filter((id): id is string => typeof id === 'string') : []);
@@ -60,7 +79,7 @@ export class DiskProjectFolder implements ProjectFolder {
     const inside = async (path: string) => readJson(realPathInside(folder, relative(folder, path)));
     const project = (await inside(join(folder, 'project.json'))) as Readonly<Record<string, unknown>>;
     const cast = (await Promise.all(castIdsOf(project).map((id) => inside(castPath(folder, { id }))))) as CastFile[];
-    const idea = await inside(join(folder, IDEA)).catch(() => undefined);
+    const idea = await ideaIn(folder);
     return { ...(idea === undefined ? {} : { idea }), project, cast };
   }
 
@@ -87,11 +106,10 @@ export class DiskProjectFolder implements ProjectFolder {
     return writeFiles(folder, files);
   }
 
-  /** `<folder>.draft/`: the last answer (answer.json, or answer.txt when it is not JSON) and problems.txt. */
+  /** `<folder>.draft/` (or `<folder>-2.draft/`…): the last answer (answer.json, or answer.txt when it is not JSON) and problems.txt. */
   async keepFailed(folder: string, draft: FailedDraft): Promise<string> {
-    const target = `${folder.replace(/[/\\]+$/, '')}.draft`;
+    const target = await freeDraft(folder.replace(/[/\\]+$/, ''));
     const answer = answerFile(draft.answer);
-    await rm(target, { recursive: true, force: true });
     await mkdir(target, { recursive: true });
     await writeFile(join(target, answer.name), answer.content);
     await writeFile(join(target, 'problems.txt'), `${draft.problems.join('\n')}\n`);

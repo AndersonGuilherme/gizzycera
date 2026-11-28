@@ -79,9 +79,11 @@ test('a failed draft goes beside the folder: the JSON answer indented, or the te
     assert.equal(path, `${target}.draft`);
     assert.equal(await readFile(join(path, 'answer.json'), 'utf8'), '{\n  "a": 1\n}\n');
     assert.equal(await readFile(join(path, 'problems.txt'), 'utf8'), 'p1\np2\n');
-    await folder.keepFailed(target, { answer: 'não é JSON', problems: ['p'] });
-    assert.equal(await readFile(join(path, 'answer.txt'), 'utf8'), 'não é JSON');
-    assert.equal(await exists(join(path, 'answer.json')), false, 'the older answer is replaced');
+    const second = await folder.keepFailed(target, { answer: 'não é JSON', problems: ['p'] });
+    assert.equal(second, `${target}-2.draft`, 'a later draft never overwrites an earlier one');
+    assert.equal(await readFile(join(second, 'answer.txt'), 'utf8'), 'não é JSON');
+    assert.equal(await readFile(join(path, 'answer.json'), 'utf8'), '{\n  "a": 1\n}\n', 'the earlier draft is kept');
+    assert.equal(await folder.keepFailed(target, { answer: '{}', problems: [] }), `${target}-3.draft`);
     assert.equal(await exists(target), false, 'the project folder is never created');
   } finally {
     await rm(parent, { recursive: true, force: true });
@@ -97,6 +99,9 @@ test('storedProject reads project.json, its cast files and idea.json when there 
     await rm(join(target, 'idea.json'));
     assert.equal((await folder.storedProject(target)).idea, undefined, 'a project written by hand may have no idea.json');
     await assert.rejects(folder.storedProject(join(parent, 'nada')), /nada\/project\.json: arquivo não encontrado/);
+    await writeFile(join(target, 'idea.json'), '{ quebrado');
+    await assert.rejects(folder.storedProject(target), /idea\.json: JSON inválido/, 'only a missing idea.json means "no idea"');
+    await rm(join(target, 'idea.json'));
     await writeFile(join(target, 'project.json'), JSON.stringify({ title: 'sem elenco' }));
     assert.deepEqual((await folder.storedProject(target)).cast, []);
   } finally {

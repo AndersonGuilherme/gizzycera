@@ -86,23 +86,52 @@ test('rewrite: an invalid answer gets its problems back from the real check, and
     const result = await revise.run(revision({ kind: 'rewrite', lineIds: ['03'] }), { folder, script: SCRIPT, onCall: (call, most) => calls.push(`${call}/${most}`) });
     assert.equal(result.repairs, 1);
     assert.deepEqual(calls, ['1/4', '2/4']);
-    assert.match(text.requests[1]!.prompt, /- script\.json › lines\[2\]\.pose: "dance" inválido/);
+    assert.match(text.requests[1]!.prompt, /- Fala 3 › pose: "dance" inválido/, 'problems name the line as the editor does');
     assert.ok(text.requests[1]!.prompt.startsWith(text.requests[0]!.prompt));
     assert.equal(result.script.lines[2]!.text, 'O meu quer um advogado!');
     assert.deepEqual(result.script.lines.slice(0, 2), SCRIPT.lines.slice(0, 2));
   });
 });
 
-test('a partial revision answers only for what it changed: an error the script already had does not stop it', async () => {
+// A check error (a [span] without its beat) the person has not fixed yet, on line 03.
+function withCheckError(): typeof SCRIPT {
+  const script = structuredClone(SCRIPT);
+  script.lines[2].text = 'O meu pediu um [advogado].';
+  return script;
+}
+
+test('a partial revision answers only for what it changed: a check error the script already had does not stop it', async () => {
   await withProject(async (folder) => {
-    const broken = structuredClone(SCRIPT);
-    broken.lines[2].pose = 'dance';
+    const unfinished = withCheckError();
     const staged = { lines: [{ ...SCRIPT.lines[0], text: 'Imagine: todos os [gatos] acordam falando.', beats: [{ expression: 'surprised' }] }] };
     const { text, revise } = reviser([staged]);
-    const result = await revise.run(revision({ kind: 'stage', lineIds: ['01'] }), { folder, script: broken });
+    const result = await revise.run(revision({ kind: 'stage', lineIds: ['01'] }), { folder, script: unfinished });
     assert.equal(text.requests.length, 1);
-    assert.equal(result.script.lines[2]!.pose, 'dance', 'the person fixes that one, as before');
+    assert.equal(result.script.lines[2]!.text, 'O meu pediu um [advogado].', 'the person fixes that one, as before');
     assert.deepEqual(result.script.lines[0]!.beats, [{ expression: 'surprised' }]);
+  });
+});
+
+test('a new problem is never hidden by an old one: a new unknown speaker goes back to the AI', async () => {
+  await withProject(async (folder) => {
+    const unfinished = withCheckError();
+    const zeca = { lines: [{ ...SCRIPT.lines[1], speaker: 'zeca' }] };
+    const { text, revise } = reviser([zeca, { lines: [SCRIPT.lines[1]] }]);
+    const result = await revise.run(revision({ kind: 'rewrite', lineIds: ['02'] }), { folder, script: unfinished });
+    assert.equal(result.repairs, 1);
+    assert.match(text.requests[1]!.prompt, /zeca/);
+  });
+});
+
+test('a script that does not load (a schema error) is refused before the estimate, listing what to fix first', async () => {
+  await withProject(async (folder) => {
+    const broken = withCheckError();
+    broken.lines[1].pose = 'dance';
+    const { text, revise } = reviser([{ lines: [SCRIPT.lines[0]] }]);
+    const refused = /corrija primeiro.*\n- Fala 2 › pose: "dance" inválido/s;
+    await assert.rejects(revise.estimate(revision({ kind: 'stage', lineIds: ['01'] }), { folder, script: broken }), refused);
+    await assert.rejects(revise.run(revision({ kind: 'continue', count: 1 }), { folder, script: broken }), refused);
+    assert.equal(text.requests.length, 0);
   });
 });
 
@@ -153,7 +182,7 @@ test('still invalid after 3 repairs: the readable error, the last answer kept as
     const draftNear = join(folder, '..', 'rascunhos', 'gatos');
     await assert.rejects(revise.run(revision({ kind: 'stage', lineIds: ['02'] }), { folder, script: SCRIPT, draftNear }), (error: Error & { draft?: string }) => {
       assert.equal(error.name, 'ScriptGenerationError');
-      assert.match(error.message, /lines\[1\]\.pose: "dance" inválido/);
+      assert.match(error.message, /Fala 2 › pose: "dance" inválido/);
       assert.equal(error.draft, `${draftNear}.draft`);
       return true;
     });
@@ -172,6 +201,26 @@ test('an aborted signal stops before the next call; the signal reaches the provi
     await assert.rejects(revise.run(revision({ kind: 'stage', lineIds: ['02'] }), { folder, script: SCRIPT, onCall, signal: controller.signal }), { name: 'AbortError' });
     assert.equal(text.requests.length, 1);
     assert.equal(text.signals[0], controller.signal);
+  });
+});
+
+test('whole: the project and cast are checked before the estimate; a broken script does not matter, it is replaced', async () => {
+  await withProject(async (folder) => {
+    const broken = structuredClone(SCRIPT);
+    broken.lines[1].pose = 'dance';
+    const { revise } = reviser([{}]);
+    assert.ok((await revise.estimate(revision({ kind: 'whole' }), { folder, script: broken })).firstCall.dollars()! > 0);
+    const bia = await readJson(folder, 'cast/bia.json');
+    await writeFile(join(folder, 'cast', 'bia.json'), JSON.stringify({ ...bia, rig: 'nenhum' }));
+    await assert.rejects(revise.estimate(revision({ kind: 'whole' }), { folder, script: SCRIPT }), /corrija primeiro.*cast\/bia\.json/s);
+  });
+});
+
+test('a broken idea.json is a readable error, not "no idea"', async () => {
+  await withProject(async (folder) => {
+    await writeFile(join(folder, 'idea.json'), '{ quebrado');
+    const { revise } = reviser([{}]);
+    await assert.rejects(revise.estimate(revision({ kind: 'continue', count: 1 }), { folder, script: SCRIPT }), /idea\.json: JSON inválido/);
   });
 });
 

@@ -20,15 +20,27 @@ function checkProblems(project: Project, check: CheckProject): string[] {
   return errors.map(({ line, message }) => (line ? `fala ${line}: ${message}` : message));
 }
 
-async function reviewed(path: string, reviewers: Reviewers): Promise<string[]> {
+/**
+ * What kept a draft from being valid: `load`, the problems that kept it from loading at all (schemas, cast, speakers:
+ * the check could not run), or `check`, the check's errors once it loaded. Never both.
+ */
+export type DraftReview = Readonly<{ load: readonly string[]; check: readonly string[] }>;
+
+async function reviewed(path: string, reviewers: Reviewers): Promise<DraftReview> {
   try {
-    return checkProblems(await reviewers.repository.load(path), reviewers.check);
+    return { load: [], check: checkProblems(await reviewers.repository.load(path), reviewers.check) };
   } catch (error) {
-    return loadProblems(error);
+    return { load: loadProblems(error), check: [] };
   }
 }
 
-/** The errors of a draft (the warnings do not stop it), loaded from a scratch folder that is removed afterwards. */
-export function draftErrors(files: ProjectFiles, reviewers: Reviewers): Promise<string[]> {
+/** The draft loaded and checked from a scratch folder that is removed afterwards (the warnings do not count). */
+export function draftReview(files: ProjectFiles, reviewers: Reviewers): Promise<DraftReview> {
   return reviewers.folder.staged(files, (path) => reviewed(path, reviewers));
+}
+
+/** The errors of a draft, whatever kept it from being valid. */
+export async function draftErrors(files: ProjectFiles, reviewers: Reviewers): Promise<string[]> {
+  const { load, check } = await draftReview(files, reviewers);
+  return [...load, ...check];
 }
