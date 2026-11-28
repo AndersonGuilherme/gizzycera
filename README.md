@@ -32,7 +32,7 @@ são opcionais: cada uma só é usada se você guardar a chave dela em **Configu
 |---|---|---|---|
 | **Roteiro** | você escreve no editor do aplicativo | rascunho por IA de textos: Claude (Anthropic), GPT (OpenAI) ou Gemini (Google) | de menos de um centavo a algumas dezenas de centavos de dólar por roteiro, conforme o modelo |
 | **Cenários** | fundos vetoriais prontos, ou a sua imagem (enviar e recortar) | imagem gerada: gpt-image (OpenAI), Gemini ou FLUX (fal) | de ~US$ 0,03 a ~US$ 0,17 por imagem, conforme o modelo e o tamanho |
-| **Vozes** | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 0.6B ou 1.7B (modelo aberto da Alibaba, Apache-2.0) na CPU ou na GPU NVIDIA, ou a sua gravação | ElevenLabs ou Fish Audio | ElevenLabs: US$ 0,04 a 0,08 por mil caracteres; Fish Audio: US$ 0,015 a 0,05 por mil bytes de texto |
+| **Vozes** | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 0.6B ou 1.7B (modelo aberto da Alibaba, Apache-2.0) na CPU ou na GPU NVIDIA, ou a sua gravação; só em pt-BR, também o [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0, ~330 MB, só na CPU, pela linha de comando: `voice.provider: "kokoro"`) | ElevenLabs ou Fish Audio | ElevenLabs: US$ 0,04 a 0,08 por mil caracteres; Fish Audio: US$ 0,015 a 0,05 por mil bytes de texto |
 | **Animação e vídeo** | [Remotion](https://remotion.dev): desenha cada quadro com código React (não é IA) | — | grátis para pessoa física e empresa de até 3 pessoas; acima disso, licença paga do Remotion |
 | **Boca dos personagens** | espeak-ng: o texto vira fonemas, e cada fonema vira uma forma de boca | — | grátis |
 | **Alinhar as falas e conferir a pronúncia** (opcional) | Whisper small (modelo aberto da OpenAI, MIT), local | — | grátis |
@@ -154,6 +154,11 @@ barra do alto: **Roteiro → Elenco → Cenários → Vozes → Vídeo**. Cada m
 5. **Vozes.** Cada fala com a sua voz: a **local** (Qwen3-TTS, na GPU ou na CPU, grátis), uma **paga** (ElevenLabs
    ou Fish Audio; **Gerar todas as pendentes** mostra o custo e pede confirmação) ou **gravar minha voz** no
    microfone. Ouça, gere de novo só uma fala ou volte à voz do projeto. Só as falas que mudaram são refeitas.
+   Desde esta versão, as falas da voz local (Qwen) são refeitas uma vez com instruções de emoção (a expressão, a pose
+   e a pontuação de cada fala); para manter as gravações antigas, ponha `"emotion": false` no `voice` do
+   `project.json`. Com o Whisper instalado, uma fala que sai com palavras faltando é gerada de novo (até 3 vezes), e
+   os números em pt-BR ("R$ 39,90", "4.521") são lidos por extenso. Os detalhes (`voice.pace`, `voice.linePause`,
+   `voice.emotion`, o `voice.pitch` de cada personagem) estão no [`core/README.md`](core/README.md).
 6. **Vídeo.** A **prévia** do vídeo inteiro, montada com as vozes e os cenários de agora; a **verificação** na
    proporção escolhida; o **render** em **9:16** ou **16:9** (cada proporção tem o seu arquivo); e a **legenda SRT**
    para copiar ou exportar. O vídeo fica na pasta `output/` do projeto.

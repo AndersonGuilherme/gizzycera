@@ -59,6 +59,8 @@ meu-video/
 O `gizzy` cria sozinho, dentro da pasta:
 
 - `voice/`: as vozes geradas, uma por fala (`<id>.wav` e as palavras com tempo). Só as falas que mudaram são geradas de novo.
+  Desde esta versão, as falas `qwen` são refeitas uma vez com as instruções de emoção (veja `voice.emotion`); use
+  `"voice": { "emotion": false }` para manter as gravações antigas.
 - `output/`: `video.mp4`, `captions.srt` e, com `build`, `props.json`.
 - `recordings/`: você cria esta pasta só se for gravar a própria voz (veja `voice.provider`). Com qualquer outra voz, uma fala que tenha a sua gravação (`recordings/<id-da-fala>.wav`) usa a gravação, e as demais usam a voz do projeto; apagar a gravação volta a fala para a voz do projeto.
 
@@ -79,7 +81,7 @@ ou `node src/presentation/cli/gizzy.ts <comando> ...`).
 | Comando | O que faz |
 |---|---|
 | `check <pasta>` | Valida os JSON e confere cada fala: texto que não cabe, caixas sobrepostas, algo fora da área segura, número de `[trechos]` diferente do número de `beats`, personagem fora do elenco. Sai com código 1 se houver erro. |
-| `voice <pasta>` | Gera as vozes que faltam ou que mudaram e alinha as palavras (Whisper). |
+| `voice <pasta>` | Gera as vozes que faltam ou que mudaram e alinha as palavras (Whisper). Com o Whisper instalado, cada fala Qwen é ouvida: se faltarem palavras (o fim engolido, um trecho pulado), ela é gerada de novo com outra semente, até 3 vezes; fica a mais completa, com um aviso. |
 | `build <pasta>` | Monta a linha do tempo e grava `output/props.json`. |
 | `render <pasta>` | Renderiza `output/video.mp4` e `output/captions.srt` com as vozes que já existem. |
 | `produce <pasta>` | Faz tudo em ordem: `check`, vozes, linha do tempo, render e legendas. Para no primeiro erro do `check`. |
@@ -166,15 +168,18 @@ npx remotion still src/presentation/remotion/index.ts Video quadro.png \
 | `language` | sim | `pt-BR`, `en` | O idioma da voz, da legenda e dos rótulos fixos do vídeo. |
 | `aspect` | sim | `9:16` (1080×1920), `16:9` (1920×1080) | A proporção. O vídeo sai a 30 quadros por segundo. |
 | `captionStyle` | não | `words`, `blocks` | O estilo da legenda (seção 9). Sem ele, `story` usa `words` e `lesson` usa `blocks`. |
-| `captionCase` | não | `upper`, `asWritten` | Como a legenda `words` escreve as palavras. Sem ele, `upper`: em maiúsculas, mas uma palavra com maiúscula no meio (`iPhone`, `YouTube`) ou com ponto ou barra entre letras (`gizzycera.com`) fica como no roteiro. `asWritten`: todas como no roteiro (marcas como `Tchr`). |
+| `captionCase` | não | `upper`, `asWritten` | Como a legenda `words` escreve as palavras. Sem ele, `upper`: em maiúsculas, mas uma palavra com maiúscula no meio (`iPhone`, `YouTube`) ou com ponto ou barra entre letras (`gizzycera.com`) fica como no roteiro. `asWritten`: todas como no roteiro (marcas como `GizMo`). |
 | `brand` | não | texto | Uma marca no canto superior esquerdo. Só aparece em aula 16:9. |
 | `motion` | não | `standard`, `gentle` | Quanto a câmera se mexe (seção 10.1). Sem ele, `standard`, que já é seguro. `gentle`: sem tremor, zoom e panorâmica na metade da velocidade, sempre suaves; para crianças e quem é sensível a movimento. |
 | `lessonFrame` | não | `true`, `false` | A moldura da aula 16:9, como no motor antigo: o título embaixo da marca, uma barra de progresso por capítulo no pé da tela e o nome de cada apresentador embaixo dele (o de quem fala em destaque). Ligada por padrão em `lesson`; `false` desliga. Não existe em `story` nem em 9:16. |
 | `cast` | sim | lista de ids | Quem participa. Cada id precisa de um `cast/<id>.json`. |
-| `voice.provider` | sim | `qwen`, `recording`, `elevenlabs`, `fish` | `qwen`: voz local gerada na GPU (ou CPU). `recording`: você grava cada fala em `recordings/<id-da-fala>.wav` (WAV PCM de 16 bits); o `check` avisa sobre gravação ausente ou inválida, e uma gravação refeita gera a fala de novo. `elevenlabs` e `fish`: os serviços pagos (veja abaixo). |
+| `voice.provider` | sim | `qwen`, `kokoro`, `recording`, `elevenlabs`, `fish` | `qwen`: voz local gerada na GPU (ou CPU). `kokoro`: voz local só em pt-BR ([Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0), leve e só na CPU; baixa ~330 MB na primeira fala, e as vozes são `pf_dora` (feminina), `pm_alex` e `pm_santa` (masculinas). `recording`: você grava cada fala em `recordings/<id-da-fala>.wav` (WAV PCM de 16 bits); o `check` avisa sobre gravação ausente ou inválida, e uma gravação refeita gera a fala de novo. `elevenlabs` e `fish`: os serviços pagos (veja abaixo). |
 | `style` | não | `painted-2d`, `flat-vector`, `watercolor`, `chalk` | O estilo dos cenários gerados por IA (`gizzy images`), igual em todas as cenas. Sem ele, `painted-2d`. |
 | `imageProvider` | não | `openai`, `gemini`, `fal` | A IA de imagem do projeto, para o `gizzy images`. |
 | `voice.model` | não | `0.6b`, `1.7b` | O modelo Qwen. O `1.7b` é mais natural e é o único que segue o `style` da voz. Sem ele, vale o `gizzycera.config.json`. Trocar o modelo aqui gera as vozes de novo. |
+| `voice.pace` | não | `0.5` a `1.5` | A velocidade da fala no `kokoro` (1 = o ritmo da voz; 1.2 = 20% mais rápida). As outras vozes não usam. |
+| `voice.linePause` | não | `0` a `3` (segundos) | O silêncio depois de cada fala. Sem ele, 0,5 s. As pausas dentro da fala acompanham. |
+| `voice.emotion` | não | `true`, `false` | No `qwen` (modelo `1.7b`), cada fala ganha uma instrução de como dizê-la, tirada da própria fala: a expressão (`com surpresa`), a pose (`baixinho, como quem conta um segredo`) e a pontuação (uma pergunta sobe o tom no fim; `!` dá ênfase; `...` hesita), junto do `style` do personagem. Ligada por padrão; `false` desliga e mantém as falas como antes. |
 
 **Serviços de voz pagos.** Com `elevenlabs` ou `fish`, o `voice.id` de cada personagem é o id da voz no serviço. A
 chave vem de `ELEVENLABS_API_KEY` / `FISH_API_KEY` ou de `~/.config/gizzycera/elevenlabs.key` / `~/.config/gizzycera/fish.key`
@@ -183,6 +188,11 @@ até 3. Na ElevenLabs, cada fim de frase e dois-pontos ganha uma pausa `<break>`
 vírgula: `GIZZY_COMMA_PAUSE`, 0 por padrão). O modelo: `GIZZY_ELEVENLABS_MODEL` (padrão `eleven_multilingual_v2`) e
 `GIZZY_FISH_MODEL` (padrão `s1`). Os nomes antigos do motor (`ELEVEN_MODEL`, `FISH_MODEL`, `PAUSA_PONTO`,
 `PAUSA_VIRGULA`) também valem. Trocar modelo ou pausa gera as vozes de novo.
+
+**Números em pt-BR.** As vozes locais leem mal números escritos com algarismos ("4521", "R$ 39,90"), então o que a
+voz recebe (nunca a legenda) é reescrito por extenso: `4.521` → "quatro mil quinhentos e vinte e um", `R$ 39,90` →
+"trinta e nove reais e noventa centavos", `2,5%` → "dois vírgula cinco por cento", e `site.com.br` → "site ponto com
+ponto br". Um número muito longo (acima de 999.999.999.999) é lido algarismo por algarismo. Em inglês, nada muda.
 
 **Dicionário de pronúncia.** Cada serviço tem o seu, na pasta do projeto: `pronunciation.json` (Qwen),
 `pronunciation.elevenlabs.json` e `pronunciation.fish.json` — um objeto `{"palavra": "grafia para a voz"}`. A
@@ -215,7 +225,8 @@ Para o Qwen dizer o nome do projeto, use `{"Gizzycera": "giz de céra"}` num ví
 | `name` | sim | O nome que aparece na legenda do `.srt`. |
 | `rig` | não | O desenho do corpo (seção 6). Sem `rig`, o personagem é só voz, como um narrador, e não pode entrar em cena. |
 | `parameters` | não | A aparência, conforme o rig. Os que faltam usam o padrão do rig. |
-| `voice.id` | sim | A voz Qwen: `serena`, `vivian`, `uncle_fu`, `ryan`, `aiden`, `ono_anna`, `sohee`, `eric` ou `dylan`. As mesmas vozes falam pt-BR e inglês (o idioma vem do projeto). Com `"provider": "qwen"`, outro valor é erro do `check`; com `elevenlabs` ou `fish`, é o id da voz no serviço. |
+| `voice.id` | sim | A voz Qwen: `vivian`, `aiden`, `ono_anna`, `ryan`, `sohee` e `uncle_fu` são as mais claras em pt-BR (medidas com o Whisper); `serena`, `eric` e `dylan` também existem, mas falam pt-BR com menos clareza (ou perguntas que descem no fim) e nunca são o padrão. As mesmas vozes falam pt-BR e inglês (o idioma vem do projeto). Com `"provider": "kokoro"`: `pf_dora`, `pm_alex` ou `pm_santa`. Com `"provider": "qwen"` ou `"kokoro"`, outro valor é erro do `check`; com `elevenlabs` ou `fish`, é o id da voz no serviço. |
+| `voice.pitch` | não | Quantos semitons a voz sobe (+) ou desce (−) depois de gerada, sem mudar o timbre: de `-6` a `6`. Serve para diferenciar dois personagens com a mesma voz, ou fazer uma voz mais aguda para um personagem pequeno. |
 | `voice.style` | não | Uma instrução de como falar (sotaque, ritmo, humor). Só o modelo `1.7b` a segue. Em pt-BR, peça o sotaque brasileiro. |
 | `personality` | não | Uma nota para quem escreve o roteiro. O vídeo não usa. |
 | `defaultExpression` | sim | A expressão de quando ninguém pede outra (seção 7). |
