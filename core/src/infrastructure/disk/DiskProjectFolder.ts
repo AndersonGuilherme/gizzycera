@@ -1,18 +1,29 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import type { CastFile, FailedDraft, ProjectFiles, ProjectFolder } from '../../application/ports/ProjectFolder.ts';
+import { join, relative } from 'node:path';
+import type { CastFile, FailedDraft, ProjectFiles, ProjectFolder, StoredProject } from '../../application/ports/ProjectFolder.ts';
 import type { ProjectVoice } from '../../domain/project/Project.ts';
 import { CharacterId } from '../../domain/values/CharacterId.ts';
+import { realPathInside } from './insideProject.ts';
 
 const IDEA = 'idea.json';
 
 const asJson = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 
-function readFailure(folder: string, error: unknown): Error {
+function readFailure(path: string, error: unknown): Error {
   const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
-  return new Error(missing ? `${join(folder, IDEA)}: arquivo não encontrado` : `${join(folder, IDEA)}: JSON inválido (${(error as Error).message})`);
+  return new Error(missing ? `${path}: arquivo não encontrado` : `${path}: JSON inválido (${(error as Error).message})`);
 }
+
+async function readJson(path: string): Promise<unknown> {
+  try {
+    return JSON.parse(await readFile(path, 'utf8'));
+  } catch (error) {
+    throw readFailure(path, error);
+  }
+}
+
+const castIdsOf = (project: Readonly<Record<string, unknown>>) => (Array.isArray(project.cast) ? project.cast.filter((id): id is string => typeof id === 'string') : []);
 
 // Defence in depth: the id becomes a file name, so only a valid character id (no "/", no "..") is ever written.
 function castPath(folder: string, character: CastFile): string {
@@ -23,7 +34,8 @@ async function writeFiles(folder: string, files: ProjectFiles): Promise<void> {
   const castPaths = files.cast.map((character) => castPath(folder, character));
   await mkdir(join(folder, 'cast'), { recursive: true });
   const cast = files.cast.map((character, index) => writeFile(castPaths[index]!, asJson(character)));
-  const main = [writeFile(join(folder, IDEA), asJson(files.idea)), writeFile(join(folder, 'project.json'), asJson(files.project))];
+  const idea = files.idea === undefined ? [] : [writeFile(join(folder, IDEA), asJson(files.idea))];
+  const main = [...idea, writeFile(join(folder, 'project.json'), asJson(files.project))];
   await Promise.all([...main, writeFile(join(folder, 'script.json'), asJson(files.script)), ...cast]);
 }
 
@@ -38,12 +50,18 @@ function answerFile(answer: string): Readonly<{ name: string; content: string }>
 
 /** Project folders on disk; the drafts go to a temporary folder, a failed one next to the project. */
 export class DiskProjectFolder implements ProjectFolder {
-  async readIdea(folder: string): Promise<unknown> {
-    try {
-      return JSON.parse(await readFile(join(folder, IDEA), 'utf8'));
-    } catch (error) {
-      throw readFailure(folder, error);
-    }
+  readIdea(folder: string): Promise<unknown> {
+    return readJson(join(folder, IDEA));
+  }
+
+  // The cast ids name files: only valid character ids are read (a "../" never leaves the folder), each at its real path
+  // inside the project (a link out of it is refused: what is read here goes to the text AI).
+  async storedProject(folder: string): Promise<StoredProject> {
+    const inside = async (path: string) => readJson(realPathInside(folder, relative(folder, path)));
+    const project = (await inside(join(folder, 'project.json'))) as Readonly<Record<string, unknown>>;
+    const cast = (await Promise.all(castIdsOf(project).map((id) => inside(castPath(folder, { id }))))) as CastFile[];
+    const idea = await inside(join(folder, IDEA)).catch(() => undefined);
+    return { ...(idea === undefined ? {} : { idea }), project, cast };
   }
 
   // A missing or broken project.json keeps nothing: the regenerated project is validated anyway.

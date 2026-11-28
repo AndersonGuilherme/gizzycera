@@ -1,12 +1,11 @@
-import { CHARACTERS_PER_TOKEN } from '../../../domain/ai/ModelPrice.ts';
 import type { CostEstimate } from '../../../domain/ai/CostEstimate.ts';
 import type { Idea } from '../../../domain/idea/Idea.ts';
-import { grownOutputTokens } from '../../../domain/idea/speechPace.ts';
 import type { ProjectVoice } from '../../../domain/project/Project.ts';
 import type { ProjectFiles } from '../../ports/ProjectFolder.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
 import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 import type { TextAnswer, TextProvider, TextRequest, TokenUsage } from '../../ports/TextProvider.ts';
+import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { draftErrors, type Reviewers } from './draftReview.ts';
 import { checkIdeaChoices } from './ideaChoices.ts';
 import { rigReference } from './rigReference.ts';
@@ -14,8 +13,7 @@ import { draftOf, jsonText, type DraftContext } from './scriptDraft.ts';
 import { ScriptGenerationError, shownProblems } from './ScriptGenerationError.ts';
 import { repairRequest, scriptRequest } from './scriptPrompt.ts';
 
-/** After the first answer, at most this many rounds send the problems back for a corrected version. */
-export const MAX_REPAIRS = 3;
+export { MAX_REPAIRS } from './repairRounds.ts';
 // A new project speaks with the local voice; `gizzy script` keeps the voice the project already has.
 const DEFAULT_VOICE: ProjectVoice = { provider: 'qwen' };
 
@@ -41,25 +39,6 @@ function added(usage: ScriptUsage, call: TokenUsage): ScriptUsage {
   return { calls: usage.calls + 1, inputTokens: usage.inputTokens + call.inputTokens, outputTokens: usage.outputTokens + call.outputTokens };
 }
 
-// The worst repairs: each previous answer as long as its whole limit and cut there, so each limit grows.
-function worstRepairs(request: TextRequest): TextRequest[] {
-  const repairs: TextRequest[] = [];
-  let limit = request.maxTokens ?? 0;
-  for (let round = 0; round < MAX_REPAIRS; round++) {
-    const grown = grownOutputTokens(limit);
-    repairs.push(repairRequest(request, { answer: ' '.repeat(limit * CHARACTERS_PER_TOKEN), maxTokens: grown }, []));
-    limit = grown;
-  }
-  return repairs;
-}
-
-// A cut answer is a problem of its own, and the repair gets more room to answer whole.
-function afterCut(answer: TextAnswer, limit: number, problems: readonly string[]): Readonly<{ problems: readonly string[]; maxTokens: number }> {
-  if (!answer.truncated) return { problems, maxTokens: limit };
-  const cut = `a resposta foi cortada no limite de ${limit} tokens de saída: responda com o JSON inteiro, mais enxuto`;
-  return { problems: [cut, ...problems], maxTokens: grownOutputTokens(limit) };
-}
-
 /** Writes a project from an idea with a text AI: prompt, validation as `gizzy check` does, and up to 3 repairs. */
 export class GenerateScript {
   readonly #dependencies: Dependencies;
@@ -71,8 +50,8 @@ export class GenerateScript {
   async estimate(idea: Idea): Promise<ScriptEstimate> {
     const { text } = this.#dependencies;
     const { request } = await this.#prepared(idea);
-    const firstCall = text.estimate(request);
-    return { firstCall, maximum: worstRepairs(request).reduce((sum, repair) => sum.plus(text.estimate(repair)), firstCall) };
+    const [firstCall, ...repairs] = worstCalls(request).map((call) => text.estimate(call));
+    return { firstCall: firstCall!, maximum: repairs.reduce((sum, repair) => sum.plus(repair), firstCall!) };
   }
 
   /** The valid project is saved into `target.folder`; nothing is written there while the answers are invalid. */

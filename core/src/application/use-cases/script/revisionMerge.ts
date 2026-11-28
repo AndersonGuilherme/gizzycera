@@ -1,0 +1,103 @@
+import { DomainError } from '../../../domain/DomainError.ts';
+import type { RevisionKind, ScriptRevision } from '../../../domain/idea/ScriptRevision.ts';
+import { jsonText } from './scriptDraft.ts';
+
+type Fields = Readonly<Record<string, unknown>>;
+/** A line of script.json as JSON: its id, and every other field as it is. */
+export type ScriptLine = Fields & Readonly<{ id: string }>;
+/** A script.json as JSON, with the fields a revision needs. */
+export type ScriptShape = Readonly<{ chapters: readonly unknown[]; lines: readonly ScriptLine[] }>;
+/** The script after the AI's answer, or the problems that kept it from being one (sent back to the AI). */
+export type Revised = Readonly<{ script?: ScriptShape; problems: readonly string[] }>;
+
+type Answer = Readonly<{ fields: Fields; lines: readonly Fields[] }>;
+type Merge = (answer: Answer, revision: ScriptRevision, current: ScriptShape) => Revised;
+
+const isObject = (value: unknown): value is Fields => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** The script the person is editing, refused when it is not a script.json with lines that have ids. */
+export function scriptShapeOf(json: unknown): ScriptShape {
+  if (!isObject(json) || !Array.isArray(json.lines)) throw new DomainError('o roteiro atual precisa de "lines" (uma lista de falas)');
+  const nameless = json.lines.findIndex((line) => !isObject(line) || typeof line.id !== 'string');
+  if (nameless >= 0) throw new DomainError(`lines[${nameless}]: cada fala precisa de um "id" (um texto)`);
+  return { ...json, chapters: Array.isArray(json.chapters) ? json.chapters : [], lines: json.lines as ScriptLine[] };
+}
+
+function parsed(text: string): unknown {
+  try {
+    return JSON.parse(jsonText(text));
+  } catch (error) {
+    return new Error(`a resposta não é um JSON válido (${(error as Error).message})`);
+  }
+}
+
+function answerOf(text: string): Answer | string {
+  const json = parsed(text);
+  if (json instanceof Error) return json.message;
+  if (!isObject(json) || !Array.isArray(json.lines)) return 'a resposta precisa de "lines" (uma lista de falas)';
+  return { fields: json, lines: json.lines.map((line) => (isObject(line) ? line : {})) };
+}
+
+// Numbered ids ("01", "02"...) go on counting with the same width, as the editor's "+ Fala" does.
+function freshIds(current: ScriptShape, count: number): string[] {
+  const numbers = current.lines.map(({ id }) => id).filter((id) => /^\d+$/.test(id));
+  const width = Math.max(2, ...numbers.map((id) => id.length));
+  const last = Math.max(0, ...numbers.map(Number));
+  return Array.from({ length: count }, (_value, index) => String(last + index + 1).padStart(width, '0'));
+}
+
+const whole: Merge = ({ fields, lines }) => {
+  const chapters = fields.chapters;
+  const named = Array.isArray(chapters) && chapters.length > 0 && chapters.every((chapter) => typeof chapter === 'string');
+  if (!named) return { problems: ['a resposta precisa de "chapters" (uma lista de nomes de capítulo)'] };
+  return { script: { chapters, lines: lines as ScriptLine[] }, problems: [] };
+};
+
+const continued: Merge = ({ lines }, revision, current) => {
+  const count = revision.count();
+  if (lines.length !== count) return { problems: [`a resposta precisa de exatamente ${count} fala(s) nova(s) em "lines" (vieram ${lines.length})`] };
+  const ids = freshIds(current, count);
+  const added = lines.map((line, index) => ({ ...line, id: ids[index]! }));
+  return { script: { ...current, lines: [...current.lines, ...added] }, problems: [] };
+};
+
+function choiceProblems(lines: readonly Fields[], revision: ScriptRevision): string[] {
+  const ids = lines.map(({ id }) => String(id));
+  const missing = revision.lineIds().filter((id) => !ids.includes(id)).map((id) => `a resposta precisa da fala "${id}" (devolva cada fala pedida, com o mesmo id)`);
+  const asked = revision.lineIds().join(', ');
+  const extra = ids.filter((id) => !revision.touchesLine(id)).map((id) => `a fala "${id}" não foi pedida: devolva só as falas ${asked}`);
+  return [...missing, ...extra];
+}
+
+function replaced(lines: readonly Fields[], current: ScriptShape): ScriptShape {
+  const byId = new Map(lines.map((line) => [String(line.id), line as ScriptLine]));
+  return { ...current, lines: current.lines.map((line) => byId.get(line.id) ?? line) };
+}
+
+const rewritten: Merge = ({ lines }, revision, current) => {
+  const problems = choiceProblems(lines, revision);
+  return problems.length > 0 ? { problems } : { script: replaced(lines, current), problems: [] };
+};
+
+// The words without the [brackets] that mark the beats: staging may add brackets, never change what is said.
+const wordsOf = (text: unknown) => String(text ?? '').replace(/[[\]]/g, '').split(/\s+/).filter(Boolean).join(' ');
+
+function wordProblems(lines: readonly Fields[], current: ScriptShape): string[] {
+  const before = new Map(current.lines.map((line) => [line.id, wordsOf(line.text)]));
+  const changed = lines.filter((line) => before.has(String(line.id)) && before.get(String(line.id)) !== wordsOf(line.text));
+  return changed.map((line) => `fala ${String(line.id)}: o texto mudou (${JSON.stringify(line.text)}); aqui só mude cena, pose, expressão, olhar e beats (pode pôr [colchetes] nas palavras)`);
+}
+
+const staged: Merge = (answer, revision, current) => {
+  const problems = [...choiceProblems(answer.lines, revision), ...wordProblems(answer.lines, current)];
+  return problems.length > 0 ? { problems } : { script: replaced(answer.lines, current), problems: [] };
+};
+
+const MERGES: Readonly<Record<RevisionKind, Merge>> = { whole, continue: continued, rewrite: rewritten, stage: staged };
+
+/** The answer of the AI put into the script as the revision says; nothing is checked here but the answer's shape. */
+export function revisedScript(text: string, revision: ScriptRevision, current: ScriptShape): Revised {
+  const answer = answerOf(text);
+  if (typeof answer === 'string') return { problems: [answer] };
+  return MERGES[revision.kind()](answer, revision, current);
+}

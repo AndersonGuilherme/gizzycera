@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ProjectFiles } from '../../../src/application/ports/ProjectFolder.ts';
@@ -86,4 +86,39 @@ test('a failed draft goes beside the folder: the JSON answer indented, or the te
   } finally {
     await rm(parent, { recursive: true, force: true });
   }
+});
+
+test('storedProject reads project.json, its cast files and idea.json when there is one; a missing project is readable', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'gizzy-folder-'));
+  try {
+    const target = join(parent, 'feito');
+    await folder.save(target, { ...FILES, project: { version: 2, title: 'T', cast: ['bia'] } });
+    assert.deepEqual(await folder.storedProject(target), { idea: FILES.idea, project: { version: 2, title: 'T', cast: ['bia'] }, cast: FILES.cast });
+    await rm(join(target, 'idea.json'));
+    assert.equal((await folder.storedProject(target)).idea, undefined, 'a project written by hand may have no idea.json');
+    await assert.rejects(folder.storedProject(join(parent, 'nada')), /nada\/project\.json: arquivo não encontrado/);
+    await writeFile(join(target, 'project.json'), JSON.stringify({ title: 'sem elenco' }));
+    assert.deepEqual((await folder.storedProject(target)).cast, []);
+  } finally {
+    await rm(parent, { recursive: true, force: true });
+  }
+});
+
+test('storedProject never reads a cast file that a link takes out of the project folder', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'gizzy-folder-'));
+  try {
+    const target = join(parent, 'feito');
+    await folder.save(target, { ...FILES, project: { version: 2, title: 'T', cast: ['bia'] } });
+    await writeFile(join(parent, 'segredo.json'), JSON.stringify({ id: 'bia', name: 'segredo' }));
+    await rm(join(target, 'cast', 'bia.json'));
+    await symlink(join(parent, 'segredo.json'), join(target, 'cast', 'bia.json'));
+    await assert.rejects(folder.storedProject(target), /cast\/bia\.json leva para fora da pasta do projeto/);
+  } finally {
+    await rm(parent, { recursive: true, force: true });
+  }
+});
+
+test('a draft without an idea is staged without idea.json', async () => {
+  const written = await folder.staged({ ...FILES, idea: undefined }, async (path) => exists(join(path, 'idea.json')));
+  assert.equal(written, false);
 });

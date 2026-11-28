@@ -1,0 +1,66 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { revisedScript, scriptShapeOf } from '../../src/application/use-cases/script/revisionMerge.ts';
+import { ScriptRevision } from '../../src/domain/idea/ScriptRevision.ts';
+
+const CURRENT = scriptShapeOf({
+  chapters: ['Começo'],
+  lines: [
+    { id: '01', chapter: 1, speaker: 'bia', text: 'Oi, gente.', scene: { type: 'scenario', background: { vector: 'room' } } },
+    { id: '02', chapter: 1, speaker: 'caio', text: 'Olha só isso aqui.' },
+    { id: '03', chapter: 1, speaker: 'bia', text: 'Que coisa estranha.' },
+  ],
+});
+
+const revision = (json: unknown) => ScriptRevision.fromJson(json);
+const answer = (json: unknown) => JSON.stringify(json);
+
+test('the current script must be a script.json with lines that have ids', () => {
+  assert.throws(() => scriptShapeOf({ chapters: [] }), /o roteiro atual precisa de "lines"/);
+  assert.throws(() => scriptShapeOf({ lines: [{ text: 'sem id' }] }), /lines\[0\]: cada fala precisa de um "id"/);
+  assert.deepEqual(scriptShapeOf({ lines: [] }).chapters, []);
+});
+
+test('whole: the answer is the new script, chapters and lines', () => {
+  const next = { chapters: ['Um', 'Dois'], lines: [{ id: '01', chapter: 1, speaker: 'bia', text: 'Novo.' }] };
+  assert.deepEqual(revisedScript(`Aqui está:\n${answer(next)}`, revision({ kind: 'whole' }), CURRENT), { script: next, problems: [] });
+  assert.deepEqual(revisedScript(answer({ lines: [] }), revision({ kind: 'whole' }), CURRENT).problems, ['a resposta precisa de "chapters" (uma lista de nomes de capítulo)']);
+});
+
+test('an answer that is not a JSON object with "lines" is a problem', () => {
+  assert.match(revisedScript('nada disso', revision({ kind: 'whole' }), CURRENT).problems[0]!, /^a resposta não é um JSON válido/);
+  assert.deepEqual(revisedScript(answer({ falas: [] }), revision({ kind: 'continue', count: 1 }), CURRENT).problems, ['a resposta precisa de "lines" (uma lista de falas)']);
+});
+
+test('continue: exactly the lines asked for go at the end, with new ids after the last number', () => {
+  const lines = [{ id: 'x', chapter: 1, speaker: 'caio', text: 'E então?' }, { chapter: 1, speaker: 'bia', text: 'Fim.' }];
+  const { script, problems } = revisedScript(answer({ lines }), revision({ kind: 'continue', count: 2 }), CURRENT);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(script!.lines.map(({ id }) => id), ['01', '02', '03', '04', '05']);
+  assert.equal(script!.lines[4]!.text, 'Fim.');
+  assert.deepEqual(script!.chapters, ['Começo']);
+  assert.deepEqual(revisedScript(answer({ lines }), revision({ kind: 'continue', count: 3 }), CURRENT).problems, ['a resposta precisa de exatamente 3 fala(s) nova(s) em "lines" (vieram 2)']);
+});
+
+test('rewrite: the chosen lines are replaced in place, by id; a missing or extra line is a problem', () => {
+  const rewritten = { lines: [{ id: '03', chapter: 1, speaker: 'bia', text: 'Estranho!' }, { id: '01', chapter: 1, speaker: 'bia', text: 'Olá!' }] };
+  const { script, problems } = revisedScript(answer(rewritten), revision({ kind: 'rewrite', lineIds: ['01', '03'] }), CURRENT);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(script!.lines.map(({ text }) => text), ['Olá!', 'Olha só isso aqui.', 'Estranho!']);
+  const wrong = { lines: [{ id: '01', chapter: 1, speaker: 'bia', text: 'Olá!' }, { id: '02', chapter: 1, speaker: 'caio', text: 'Ei.' }] };
+  assert.deepEqual(revisedScript(answer(wrong), revision({ kind: 'rewrite', lineIds: ['01', '03'] }), CURRENT).problems, [
+    'a resposta precisa da fala "03" (devolva cada fala pedida, com o mesmo id)',
+    'a fala "02" não foi pedida: devolva só as falas 01, 03',
+  ]);
+});
+
+test('stage: the words of each line stay; brackets for beats may be added', () => {
+  const staged = { lines: [{ id: '02', chapter: 1, speaker: 'caio', text: 'Olha só [isso] aqui.', pose: 'point', beats: [{ expression: 'surprised' }] }] };
+  const { script, problems } = revisedScript(answer(staged), revision({ kind: 'stage', lineIds: ['02'] }), CURRENT);
+  assert.deepEqual(problems, []);
+  assert.equal(script!.lines[1]!.pose, 'point');
+  const changed = { lines: [{ id: '02', chapter: 1, speaker: 'caio', text: 'Veja isto.', pose: 'point' }] };
+  assert.deepEqual(revisedScript(answer(changed), revision({ kind: 'stage', lineIds: ['02'] }), CURRENT).problems, [
+    'fala 02: o texto mudou ("Veja isto."); aqui só mude cena, pose, expressão, olhar e beats (pode pôr [colchetes] nas palavras)',
+  ]);
+});
