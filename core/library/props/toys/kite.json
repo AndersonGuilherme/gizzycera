@@ -1,0 +1,13 @@
+{
+  "id": "kite",
+  "names": { "pt-BR": "pipa", "en": "kite" },
+  "group": "toys",
+  "tags": { "pt-BR": ["brinquedo", "vento", "papagaio", "céu"], "en": ["toy", "wind", "sky"] },
+  "size": 0.45,
+  "ground": { "x": 32, "y": 108 },
+  "anchors": { "grip": { "x": 32, "y": 34 }, "top": { "x": 32, "y": 2 } },
+  "colors": { "main": "#7a5cc7", "accent": "#f6e7c8", "tail": "#e8553f" },
+  "motions": { "flutter": { "parts": ["tail"] }, "sway": {} },
+  "wind": "flutter",
+  "layer": "front"
+}

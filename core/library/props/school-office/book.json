@@ -1,0 +1,12 @@
+{
+  "id": "book",
+  "names": { "pt-BR": "livro", "en": "book" },
+  "group": "school-office",
+  "tags": { "pt-BR": ["escola", "leitura", "história", "estudo"], "en": ["school", "reading", "story", "study"] },
+  "size": 0.15,
+  "ground": { "x": 40, "y": 97 },
+  "anchors": { "grip": { "x": 40, "y": 60 } },
+  "colors": { "cover": "#3d6fb0", "pages": "#f6efdc" },
+  "motions": { "open": { "parts": ["cover"], "squeeze": 0.1 } },
+  "layer": "front"
+}

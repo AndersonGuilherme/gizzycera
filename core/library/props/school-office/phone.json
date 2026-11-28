@@ -1,0 +1,12 @@
+{
+  "id": "phone",
+  "names": { "pt-BR": "celular", "en": "phone" },
+  "group": "school-office",
+  "tags": { "pt-BR": ["telefone", "mensagem", "tela", "smartphone"], "en": ["mobile", "message", "screen", "smartphone"] },
+  "size": 0.1,
+  "ground": { "x": 25, "y": 88 },
+  "anchors": { "grip": { "x": 25, "y": 66 } },
+  "colors": { "body": "#3f4a55", "screen": "#8fd3f0" },
+  "motions": { "light": { "parts": ["screen"] } },
+  "layer": "front"
+}

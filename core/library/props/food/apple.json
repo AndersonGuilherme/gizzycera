@@ -1,0 +1,12 @@
+{
+  "id": "apple",
+  "names": { "pt-BR": "maçã", "en": "apple" },
+  "group": "food",
+  "tags": { "pt-BR": ["comida", "fruta", "lanche", "escola"], "en": ["food", "fruit", "snack", "school"] },
+  "size": 0.08,
+  "ground": { "x": 25, "y": 53 },
+  "anchors": { "grip": { "x": 25, "y": 32 } },
+  "colors": { "main": "#d94436", "leaf": "#5aa05a" },
+  "motions": {},
+  "layer": "front"
+}

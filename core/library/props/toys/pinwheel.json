@@ -1,0 +1,13 @@
+{
+  "id": "pinwheel",
+  "names": { "pt-BR": "cata-vento", "en": "pinwheel" },
+  "group": "toys",
+  "tags": { "pt-BR": ["brinquedo", "vento", "girar"], "en": ["toy", "wind", "spin"] },
+  "size": 0.4,
+  "ground": { "x": 30, "y": 118 },
+  "anchors": { "grip": { "x": 30, "y": 96 } },
+  "colors": { "main": "#f2b134", "accent": "#e8553f", "stick": "#a8743f" },
+  "motions": { "spin": { "parts": ["wheel"] } },
+  "wind": "spin",
+  "layer": "front"
+}

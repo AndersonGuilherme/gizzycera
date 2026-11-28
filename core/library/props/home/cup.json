@@ -1,0 +1,41 @@
+{
+  "id": "cup",
+  "names": {
+    "pt-BR": "caneca",
+    "en": "cup"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "xícara",
+      "copo",
+      "café",
+      "chá",
+      "cozinha"
+    ],
+    "en": [
+      "mug",
+      "coffee",
+      "tea",
+      "kitchen",
+      "drink"
+    ]
+  },
+  "size": 0.1,
+  "ground": {
+    "x": 31,
+    "y": 62
+  },
+  "anchors": {
+    "grip": {
+      "x": 62,
+      "y": 32
+    }
+  },
+  "colors": {
+    "main": "#e8735a",
+    "accent": "#f6e7c8"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 64">
+  <!-- A chunky mug with a round handle and a heart on the front, a warm drink inside. -->
+  <path d="M52 18 C68 16 72 26 70 34 C68 44 60 48 52 46 L52 39 C58 40 62 37 63 32 C64 26 60 24 52 25 Z" fill="var(--c-main)"/>
+  <path d="M6 10 L56 10 L52 58 Q51.5 62 47 62 L15 62 Q10.5 62 10 58 Z" fill="var(--c-main)"/>
+  <path d="M48 12 L56 10 L52 58 Q51.5 62 47 62 L44 62 Q48 60 48.5 56 Z" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <path d="M30 46 C22 40 18 36 20 31 C22 27 27 27 30 31 C33 27 38 27 40 31 C42 36 38 40 30 46 Z" fill="var(--c-accent)" data-chalk="none"/>
+  <ellipse cx="31" cy="10" rx="25" ry="5" fill="var(--c-main)"/>
+  <ellipse cx="31" cy="10.5" rx="20.5" ry="3.3" fill="#5a3a22" data-chalk="none"/>
+</svg>

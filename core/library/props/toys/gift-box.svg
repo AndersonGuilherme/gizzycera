@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 100 92">
+  <!-- A wrapped present: the box with its ribbon, and a lid with a bow that hinges open from its left edge. -->
+  <rect x="10" y="44" width="80" height="54" rx="3" fill="var(--c-main)"/>
+  <rect x="44" y="44" width="12" height="54" fill="var(--c-ribbon)" data-chalk="none"/>
+  <rect x="74" y="44" width="16" height="54" rx="3" fill="#000000" opacity="0.13" data-chalk="none"/>
+  <!-- the dark inside of the box, hidden under the lid until it opens -->
+  <rect x="13" y="45" width="74" height="5" fill="#2a2420" opacity="0.85" data-chalk="none"/>
+  <g id="lid" data-pivot="6 50">
+    <rect x="6" y="33" width="88" height="17" rx="3" fill="var(--c-main)"/>
+    <rect x="44" y="33" width="12" height="17" fill="var(--c-ribbon)" data-chalk="none"/>
+    <rect x="80" y="33" width="14" height="17" rx="3" fill="#000000" opacity="0.13" data-chalk="none"/>
+    <path d="M50 33 C38 10 18 13 24 27 C27 33 41 35 50 33 Z" fill="var(--c-ribbon)"/>
+    <path d="M50 33 C62 10 82 13 76 27 C73 33 59 35 50 33 Z" fill="var(--c-ribbon)"/>
+    <circle cx="50" cy="30.5" r="5.5" fill="var(--c-ribbon)"/>
+  </g>
+</svg>

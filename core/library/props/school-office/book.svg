@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 100">
+  <!-- A closed hardback seen from the front. Its cover folds away towards the spine (a squeeze) to show the first page. -->
+  <rect x="10" y="6" width="63" height="91" rx="2" fill="var(--c-pages)"/>
+  <path d="M18 24 L62 24" fill="none" stroke="#b9ae94" stroke-width="1.6"/>
+  <path d="M18 34 L62 34" fill="none" stroke="#b9ae94" stroke-width="1.6"/>
+  <path d="M18 44 L54 44" fill="none" stroke="#b9ae94" stroke-width="1.6"/>
+  <path d="M18 58 L62 58" fill="none" stroke="#b9ae94" stroke-width="1.6"/>
+  <path d="M18 68 L58 68" fill="none" stroke="#b9ae94" stroke-width="1.6"/>
+  <path d="M18 78 L46 78" fill="none" stroke="#b9ae94" stroke-width="1.6"/>
+  <g id="cover" data-pivot="4 50">
+    <rect x="4" y="2" width="66" height="92" rx="4" fill="var(--c-cover)"/>
+    <rect x="4" y="2" width="11" height="92" rx="3" fill="#000000" opacity="0.2" data-chalk="none"/>
+    <rect x="25" y="18" width="34" height="20" rx="3" fill="var(--c-pages)" data-chalk="none"/>
+    <path d="M42 54 L44.47 60.6 L51.51 60.91 L45.99 65.3 L47.88 72.09 L42 68.2 L36.12 72.09 L38.01 65.3 L32.49 60.91 L39.53 60.6 Z" fill="var(--c-pages)" data-chalk="none"/>
+  </g>
+</svg>

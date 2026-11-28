@@ -3,6 +3,103 @@ import type { PropAsset } from '../PropArt.ts';
 
 export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
   {
+    "id": "apple",
+    "names": {
+      "pt-BR": "maçã",
+      "en": "apple"
+    },
+    "group": "food",
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "fruta",
+        "lanche",
+        "escola"
+      ],
+      "en": [
+        "food",
+        "fruit",
+        "snack",
+        "school"
+      ]
+    },
+    "size": 0.08,
+    "ground": {
+      "x": 25,
+      "y": 53
+    },
+    "anchors": {
+      "grip": {
+        "x": 25,
+        "y": 32
+      }
+    },
+    "colors": {
+      "main": "#d94436",
+      "leaf": "#5aa05a"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 50,
+      "height": 56
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M25,14 C31,9 44,10 46,24 C48,38 38,54 30,53 C27,52.5 26,51 25,51 C24,51 23,52.5 20,53 C12,54 2,38 4,24 C6,10 19,9 25,14 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M44,28 C43,40 36,50 30,52 C38,46 42,38 44,28 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.16
+        },
+        {
+          "d": "M16,25 C16,28.31 14.66,31 13,31 C11.34,31 10,28.31 10,25 C10,21.69 11.34,19 13,19 C14.66,19 16,21.69 16,25 Z",
+          "fill": {
+            "color": "#ffffff"
+          },
+          "chalk": false,
+          "opacity": 0.4
+        },
+        {
+          "d": "M24.5,13 C24.17,9 25.17,5.5 27.5,2.5",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#6b3f22"
+            },
+            "width": 3.2
+          }
+        },
+        {
+          "d": "M27,8.5 C30,1.5 40,0 47,3 C42,10 33,12 27,8.5 Z",
+          "fill": {
+            "slot": "leaf"
+          },
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#2f6a33"
+            },
+            "width": 1.4
+          }
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
     "id": "ball",
     "names": {
       "pt-BR": "bola",
@@ -138,6 +235,1503 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
           "parts": []
         }
       ]
+    }
+  },
+  {
+    "id": "balloon",
+    "names": {
+      "pt-BR": "balão",
+      "en": "balloon"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "festa",
+        "bexiga",
+        "aniversário"
+      ],
+      "en": [
+        "toy",
+        "party",
+        "birthday"
+      ]
+    },
+    "size": 0.5,
+    "ground": {
+      "x": 28,
+      "y": 138
+    },
+    "anchors": {
+      "grip": {
+        "x": 28,
+        "y": 138
+      }
+    },
+    "colors": {
+      "main": "#f07aa0",
+      "string": "#f3efe2"
+    },
+    "motions": {
+      "bob": {},
+      "sway": {}
+    },
+    "wind": "sway",
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 140
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M28,63 C34,78 22,92 28,106 C33,118 25,128 28,138",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 1.4
+          }
+        },
+        {
+          "d": "M28,2 C44,2 54,14 54,29 C54,44 40,56 30,58 L26,58 C16,56 2,44 2,29 C2,14 12,2 28,2 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M23.5,63 L28,57 L32.5,63 C29.5,64.33 26.5,64.33 23.5,63 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M51,33 C49,46 39,54 29,56 C41,50 48,43 51,33 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.16
+        },
+        {
+          "d": "M20.5,19 C20.5,23.42 18.49,27 16,27 C13.51,27 11.5,23.42 11.5,19 C11.5,14.58 13.51,11 16,11 C18.49,11 20.5,14.58 20.5,19 Z",
+          "fill": {
+            "color": "#ffffff"
+          },
+          "chalk": false,
+          "opacity": 0.45
+        },
+        {
+          "d": "M25,9 C25,10.1 24.1,11 23,11 C21.9,11 21,10.1 21,9 C21,7.9 21.9,7 23,7 C24.1,7 25,7.9 25,9 Z",
+          "fill": {
+            "color": "#ffffff"
+          },
+          "chalk": false,
+          "opacity": 0.55
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
+    "id": "book",
+    "names": {
+      "pt-BR": "livro",
+      "en": "book"
+    },
+    "group": "school-office",
+    "tags": {
+      "pt-BR": [
+        "escola",
+        "leitura",
+        "história",
+        "estudo"
+      ],
+      "en": [
+        "school",
+        "reading",
+        "story",
+        "study"
+      ]
+    },
+    "size": 0.15,
+    "ground": {
+      "x": 40,
+      "y": 97
+    },
+    "anchors": {
+      "grip": {
+        "x": 40,
+        "y": 60
+      }
+    },
+    "colors": {
+      "cover": "#3d6fb0",
+      "pages": "#f6efdc"
+    },
+    "motions": {
+      "open": {
+        "parts": [
+          "cover"
+        ],
+        "squeeze": 0.1
+      }
+    },
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 76,
+      "height": 100
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M12,6 L71,6 C72.1,6 73,6.9 73,8 L73,95 C73,96.1 72.1,97 71,97 L12,97 C10.9,97 10,96.1 10,95 L10,8 C10,6.9 10.9,6 12,6 Z",
+          "fill": {
+            "slot": "pages"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M18,24 L62,24",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M18,34 L62,34",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M18,44 L54,44",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M18,58 L62,58",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M18,68 L58,68",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M18,78 L46,78",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 1.6
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "cover",
+          "pivot": {
+            "x": 4,
+            "y": 50
+          },
+          "shapes": [
+            {
+              "d": "M8,2 L66,2 C68.21,2 70,3.79 70,6 L70,90 C70,92.21 68.21,94 66,94 L8,94 C5.79,94 4,92.21 4,90 L4,6 C4,3.79 5.79,2 8,2 Z",
+              "fill": {
+                "slot": "cover"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M7,2 L12,2 C13.66,2 15,3.34 15,5 L15,91 C15,92.66 13.66,94 12,94 L7,94 C5.34,94 4,92.66 4,91 L4,5 C4,3.34 5.34,2 7,2 Z",
+              "fill": {
+                "color": "#000000"
+              },
+              "chalk": false,
+              "opacity": 0.2
+            },
+            {
+              "d": "M28,18 L56,18 C57.66,18 59,19.34 59,21 L59,35 C59,36.66 57.66,38 56,38 L28,38 C26.34,38 25,36.66 25,35 L25,21 C25,19.34 26.34,18 28,18 Z",
+              "fill": {
+                "slot": "pages"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M42,54 L44.47,60.6 L51.51,60.91 L45.99,65.3 L47.88,72.09 L42,68.2 L36.12,72.09 L38.01,65.3 L32.49,60.91 L39.53,60.6 L42,54 Z",
+              "fill": {
+                "slot": "pages"
+              },
+              "chalk": false
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "cake",
+    "names": {
+      "pt-BR": "bolo",
+      "en": "cake"
+    },
+    "group": "food",
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "festa",
+        "aniversário",
+        "doce",
+        "vela"
+      ],
+      "en": [
+        "food",
+        "party",
+        "birthday",
+        "dessert",
+        "candle"
+      ]
+    },
+    "size": 0.2,
+    "ground": {
+      "x": 50,
+      "y": 95
+    },
+    "anchors": {
+      "grip": {
+        "x": 50,
+        "y": 72
+      }
+    },
+    "colors": {
+      "main": "#e9c08a",
+      "frosting": "#f7a8c4",
+      "candle": "#5fb3c9"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 96
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M96,89 C96,92.31 75.41,95 50,95 C24.59,95 4,92.31 4,89 C4,85.69 24.59,83 50,83 C75.41,83 96,85.69 96,89 Z",
+          "fill": {
+            "color": "#f3efe2"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M18,44 L82,44 C84.21,44 86,45.79 86,48 L86,84 C86,86.21 84.21,88 82,88 L18,88 C15.79,88 14,86.21 14,84 L14,48 C14,45.79 15.79,44 18,44 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M14,65 L86,65 L86,70 L14,70 L14,65 Z",
+          "fill": {
+            "slot": "frosting"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M76,44 L82,44 C84.21,44 86,45.79 86,48 L86,84 C86,86.21 84.21,88 82,88 L76,88 C73.79,88 72,86.21 72,84 L72,48 C72,45.79 73.79,44 76,44 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.1
+        },
+        {
+          "d": "M12,46 C12,38 22,36 50,36 C78,36 88,38 88,46 L88,51 C88,55 86.5,57 83.5,57 C80.5,57 79,55 79,51 L79,49 L72,49 L72,55 C72,58.33 70.5,60 67.5,60 C64.5,60 63,58.33 63,55 L63,49 L46,49 L46,53 C46,56.33 44.5,58 41.5,58 C38.5,58 37,56.33 37,53 L37,49 L28,49 L28,56 C28,59.33 26.5,61 23.5,61 C20.5,61 19,59.33 19,56 L19,49 C14.33,49.67 12,48.67 12,46 Z",
+          "fill": {
+            "slot": "frosting"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M29.4,42 C29.4,42.77 28.77,43.4 28,43.4 C27.23,43.4 26.6,42.77 26.6,42 C26.6,41.23 27.23,40.6 28,40.6 C28.77,40.6 29.4,41.23 29.4,42 Z",
+          "fill": {
+            "color": "#f2b134"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M41.4,40 C41.4,40.77 40.77,41.4 40,41.4 C39.23,41.4 38.6,40.77 38.6,40 C38.6,39.23 39.23,38.6 40,38.6 C40.77,38.6 41.4,39.23 41.4,40 Z",
+          "fill": {
+            "color": "#5fb3c9"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M62.4,40.5 C62.4,41.27 61.77,41.9 61,41.9 C60.23,41.9 59.6,41.27 59.6,40.5 C59.6,39.73 60.23,39.1 61,39.1 C61.77,39.1 62.4,39.73 62.4,40.5 Z",
+          "fill": {
+            "color": "#f3efe2"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M73.4,43 C73.4,43.77 72.77,44.4 72,44.4 C71.23,44.4 70.6,43.77 70.6,43 C70.6,42.23 71.23,41.6 72,41.6 C72.77,41.6 73.4,42.23 73.4,43 Z",
+          "fill": {
+            "color": "#f2b134"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M55.4,45 C55.4,45.77 54.77,46.4 54,46.4 C53.23,46.4 52.6,45.77 52.6,45 C52.6,44.23 53.23,43.6 54,43.6 C54.77,43.6 55.4,44.23 55.4,45 Z",
+          "fill": {
+            "color": "#5fb3c9"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M21.4,45 C21.4,45.77 20.77,46.4 20,46.4 C19.23,46.4 18.6,45.77 18.6,45 C18.6,44.23 19.23,43.6 20,43.6 C20.77,43.6 21.4,44.23 21.4,45 Z",
+          "fill": {
+            "color": "#f3efe2"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M47,18 L53,18 C54.38,18 55.5,19.12 55.5,20.5 L55.5,35.5 C55.5,36.88 54.38,38 53,38 L47,38 C45.62,38 44.5,36.88 44.5,35.5 L44.5,20.5 C44.5,19.12 45.62,18 47,18 Z",
+          "fill": {
+            "slot": "candle"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M44.5,25 L55.5,20 L55.5,23.5 L44.5,28.5 L44.5,25 Z",
+          "fill": {
+            "color": "#ffffff"
+          },
+          "chalk": false,
+          "opacity": 0.5
+        },
+        {
+          "d": "M44.5,33 L55.5,28 L55.5,31.5 L44.5,36.5 L44.5,33 Z",
+          "fill": {
+            "color": "#ffffff"
+          },
+          "chalk": false,
+          "opacity": 0.5
+        },
+        {
+          "d": "M50,0 C56,6 58,11 54,14.5 C52,16.5 48,16.5 46,14.5 C42,11 44,6 50,0 Z",
+          "fill": {
+            "color": "#f2b134"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M52.4,11 C52.4,12.88 51.33,14.4 50,14.4 C48.67,14.4 47.6,12.88 47.6,11 C47.6,9.12 48.67,7.6 50,7.6 C51.33,7.6 52.4,9.12 52.4,11 Z",
+          "fill": {
+            "color": "#fff3c4"
+          },
+          "chalk": false
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
+    "id": "cup",
+    "names": {
+      "pt-BR": "caneca",
+      "en": "cup"
+    },
+    "group": "home",
+    "tags": {
+      "pt-BR": [
+        "xícara",
+        "copo",
+        "café",
+        "chá",
+        "cozinha"
+      ],
+      "en": [
+        "mug",
+        "coffee",
+        "tea",
+        "kitchen",
+        "drink"
+      ]
+    },
+    "size": 0.1,
+    "ground": {
+      "x": 31,
+      "y": 62
+    },
+    "anchors": {
+      "grip": {
+        "x": 62,
+        "y": 32
+      }
+    },
+    "colors": {
+      "main": "#e8735a",
+      "accent": "#f6e7c8"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 76,
+      "height": 64
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M52,18 C68,16 72,26 70,34 C68,44 60,48 52,46 L52,39 C58,40 62,37 63,32 C64,26 60,24 52,25 L52,18 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M6,10 L56,10 L52,58 C51.67,60.67 50,62 47,62 L15,62 C12,62 10.33,60.67 10,58 L6,10 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M48,12 L56,10 L52,58 C51.67,60.67 50,62 47,62 L44,62 C46.67,60.67 48.17,58.67 48.5,56 L48,12 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.12
+        },
+        {
+          "d": "M30,46 C22,40 18,36 20,31 C22,27 27,27 30,31 C33,27 38,27 40,31 C42,36 38,40 30,46 Z",
+          "fill": {
+            "slot": "accent"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M56,10 C56,12.76 44.81,15 31,15 C17.19,15 6,12.76 6,10 C6,7.24 17.19,5 31,5 C44.81,5 56,7.24 56,10 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M51.5,10.5 C51.5,12.32 42.32,13.8 31,13.8 C19.68,13.8 10.5,12.32 10.5,10.5 C10.5,8.68 19.68,7.2 31,7.2 C42.32,7.2 51.5,8.68 51.5,10.5 Z",
+          "fill": {
+            "color": "#5a3a22"
+          },
+          "chalk": false
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
+    "id": "flower",
+    "names": {
+      "pt-BR": "flor",
+      "en": "flower"
+    },
+    "group": "nature",
+    "tags": {
+      "pt-BR": [
+        "planta",
+        "jardim",
+        "margarida",
+        "primavera"
+      ],
+      "en": [
+        "plant",
+        "garden",
+        "daisy",
+        "spring"
+      ]
+    },
+    "size": 0.2,
+    "ground": {
+      "x": 32,
+      "y": 99
+    },
+    "anchors": {
+      "grip": {
+        "x": 32,
+        "y": 90
+      }
+    },
+    "colors": {
+      "petals": "#ef6f8a",
+      "center": "#f2b134",
+      "stem": "#5aa05a"
+    },
+    "motions": {
+      "sway": {}
+    },
+    "wind": "sway",
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 100
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M32,40 C29,58 36,76 32,99",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "stem"
+            },
+            "width": 4.5
+          }
+        },
+        {
+          "d": "M31.5,74 C22,63 10,63 4,70 C11,79 22,81 31.5,74 Z",
+          "fill": {
+            "slot": "stem"
+          },
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#2f6a33"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M33,62 C39,50 52,48 58,52 C53,62 42,66 33,62 Z",
+          "fill": {
+            "slot": "stem"
+          },
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#2f6a33"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M43,13 C43,19.08 38.08,24 32,24 C25.92,24 21,19.08 21,13 C21,6.92 25.92,2 32,2 C38.08,2 43,6.92 43,13 Z",
+          "fill": {
+            "slot": "petals"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M55.36,21.98 C55.36,28.06 50.44,32.98 44.36,32.98 C38.28,32.98 33.36,28.06 33.36,21.98 C33.36,15.9 38.28,10.98 44.36,10.98 C50.44,10.98 55.36,15.9 55.36,21.98 Z",
+          "fill": {
+            "slot": "petals"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M50.64,36.52 C50.64,42.6 45.72,47.52 39.64,47.52 C33.56,47.52 28.64,42.6 28.64,36.52 C28.64,30.44 33.56,25.52 39.64,25.52 C45.72,25.52 50.64,30.44 50.64,36.52 Z",
+          "fill": {
+            "slot": "petals"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M35.36,36.52 C35.36,42.6 30.44,47.52 24.36,47.52 C18.28,47.52 13.36,42.6 13.36,36.52 C13.36,30.44 18.28,25.52 24.36,25.52 C30.44,25.52 35.36,30.44 35.36,36.52 Z",
+          "fill": {
+            "slot": "petals"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M30.64,21.98 C30.64,28.06 25.72,32.98 19.64,32.98 C13.56,32.98 8.64,28.06 8.64,21.98 C8.64,15.9 13.56,10.98 19.64,10.98 C25.72,10.98 30.64,15.9 30.64,21.98 Z",
+          "fill": {
+            "slot": "petals"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M41,26 C41,30.97 36.97,35 32,35 C27.03,35 23,30.97 23,26 C23,21.03 27.03,17 32,17 C36.97,17 41,21.03 41,26 Z",
+          "fill": {
+            "slot": "center"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M31.4,23 C31.4,24.33 30.33,25.4 29,25.4 C27.67,25.4 26.6,24.33 26.6,23 C26.6,21.67 27.67,20.6 29,20.6 C30.33,20.6 31.4,21.67 31.4,23 Z",
+          "fill": {
+            "color": "#ffffff"
+          },
+          "chalk": false,
+          "opacity": 0.45
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
+    "id": "gift-box",
+    "names": {
+      "pt-BR": "caixa de presente",
+      "en": "gift box"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "festa",
+        "aniversário",
+        "surpresa"
+      ],
+      "en": [
+        "present",
+        "gift",
+        "party",
+        "birthday",
+        "surprise"
+      ]
+    },
+    "size": 0.25,
+    "ground": {
+      "x": 50,
+      "y": 98
+    },
+    "anchors": {
+      "grip": {
+        "x": 50,
+        "y": 72
+      }
+    },
+    "colors": {
+      "main": "#5b8fd6",
+      "ribbon": "#f2b134"
+    },
+    "motions": {
+      "open": {
+        "parts": [
+          "lid"
+        ],
+        "angle": -110
+      }
+    },
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 8,
+      "width": 100,
+      "height": 92
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M13,44 L87,44 C88.66,44 90,45.34 90,47 L90,95 C90,96.66 88.66,98 87,98 L13,98 C11.34,98 10,96.66 10,95 L10,47 C10,45.34 11.34,44 13,44 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M44,44 L56,44 L56,98 L44,98 L44,44 Z",
+          "fill": {
+            "slot": "ribbon"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M77,44 L87,44 C88.66,44 90,45.34 90,47 L90,95 C90,96.66 88.66,98 87,98 L77,98 C75.34,98 74,96.66 74,95 L74,47 C74,45.34 75.34,44 77,44 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.13
+        },
+        {
+          "d": "M13,45 L87,45 L87,50 L13,50 L13,45 Z",
+          "fill": {
+            "color": "#2a2420"
+          },
+          "chalk": false,
+          "opacity": 0.85
+        }
+      ],
+      "parts": [
+        {
+          "id": "lid",
+          "pivot": {
+            "x": 6,
+            "y": 50
+          },
+          "shapes": [
+            {
+              "d": "M9,33 L91,33 C92.66,33 94,34.34 94,36 L94,47 C94,48.66 92.66,50 91,50 L9,50 C7.34,50 6,48.66 6,47 L6,36 C6,34.34 7.34,33 9,33 Z",
+              "fill": {
+                "slot": "main"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M44,33 L56,33 L56,50 L44,50 L44,33 Z",
+              "fill": {
+                "slot": "ribbon"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M83,33 L91,33 C92.66,33 94,34.34 94,36 L94,47 C94,48.66 92.66,50 91,50 L83,50 C81.34,50 80,48.66 80,47 L80,36 C80,34.34 81.34,33 83,33 Z",
+              "fill": {
+                "color": "#000000"
+              },
+              "chalk": false,
+              "opacity": 0.13
+            },
+            {
+              "d": "M50,33 C38,10 18,13 24,27 C27,33 41,35 50,33 Z",
+              "fill": {
+                "slot": "ribbon"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M50,33 C62,10 82,13 76,27 C73,33 59,35 50,33 Z",
+              "fill": {
+                "slot": "ribbon"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M55.5,30.5 C55.5,33.54 53.04,36 50,36 C46.96,36 44.5,33.54 44.5,30.5 C44.5,27.46 46.96,25 50,25 C53.04,25 55.5,27.46 55.5,30.5 Z",
+              "fill": {
+                "slot": "ribbon"
+              },
+              "chalk": true
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "kite",
+    "names": {
+      "pt-BR": "pipa",
+      "en": "kite"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "vento",
+        "papagaio",
+        "céu"
+      ],
+      "en": [
+        "toy",
+        "wind",
+        "sky"
+      ]
+    },
+    "size": 0.45,
+    "ground": {
+      "x": 32,
+      "y": 108
+    },
+    "anchors": {
+      "grip": {
+        "x": 32,
+        "y": 34
+      },
+      "top": {
+        "x": 32,
+        "y": 2
+      }
+    },
+    "colors": {
+      "main": "#7a5cc7",
+      "accent": "#f6e7c8",
+      "tail": "#e8553f"
+    },
+    "motions": {
+      "flutter": {
+        "parts": [
+          "tail"
+        ]
+      },
+      "sway": {}
+    },
+    "wind": "flutter",
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 110
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M32,2 C42.67,8.67 52,16.67 60,26 C52,39.33 42.67,52 32,64 C21.33,52 12,39.33 4,26 C12,16.67 21.33,8.67 32,2 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M32,2 C42.67,8.67 52,16.67 60,26 L32,26 L32,2 Z",
+          "fill": {
+            "slot": "accent"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M32,26 L32,64 C21.33,52 12,39.33 4,26 L32,26 Z",
+          "fill": {
+            "slot": "accent"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M32,4 L32,62",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#f3efe2"
+            },
+            "width": 1.4
+          }
+        },
+        {
+          "d": "M6,26 L58,26",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#f3efe2"
+            },
+            "width": 1.4
+          }
+        },
+        {
+          "d": "M60,26 C52,39.33 42.67,52 32,64 C41.33,50.67 48.67,38.67 54,28 L60,26 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.15
+        }
+      ],
+      "parts": [
+        {
+          "id": "tail",
+          "pivot": {
+            "x": 32,
+            "y": 64
+          },
+          "shapes": [
+            {
+              "d": "M32,64 C40,72 24,80 32,88 C40,96 26,102 32,108",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "color": "#f3efe2"
+                },
+                "width": 1.4
+              }
+            },
+            {
+              "d": "M32,76 L23,71 L23,81 L32,76 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M32,76 L41,71 L41,81 L32,76 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M33,98 L24,93 L24,103 L33,98 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M33,98 L42,93 L42,103 L33,98 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "letter",
+    "names": {
+      "pt-BR": "carta",
+      "en": "letter"
+    },
+    "group": "school-office",
+    "tags": {
+      "pt-BR": [
+        "envelope",
+        "correio",
+        "mensagem",
+        "convite"
+      ],
+      "en": [
+        "envelope",
+        "mail",
+        "message",
+        "invitation"
+      ]
+    },
+    "size": 0.1,
+    "ground": {
+      "x": 50,
+      "y": 63
+    },
+    "anchors": {
+      "grip": {
+        "x": 50,
+        "y": 46
+      }
+    },
+    "colors": {
+      "paper": "#f6efdc",
+      "seal": "#c9433a"
+    },
+    "motions": {
+      "open": {
+        "parts": [
+          "flap"
+        ],
+        "angle": -160
+      }
+    },
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 66
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M6,3 L94,3 C95.66,3 97,4.34 97,6 L97,60 C97,61.66 95.66,63 94,63 L6,63 C4.34,63 3,61.66 3,60 L3,6 C3,4.34 4.34,3 6,3 Z",
+          "fill": {
+            "slot": "paper"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M5,5 L50,40 L95,5 L5,5 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.28
+        },
+        {
+          "d": "M6,60 L40,35",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 2
+          }
+        },
+        {
+          "d": "M94,60 L60,35",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9ae94"
+            },
+            "width": 2
+          }
+        }
+      ],
+      "parts": [
+        {
+          "id": "flap",
+          "pivot": {
+            "x": 50,
+            "y": 3
+          },
+          "shapes": [
+            {
+              "d": "M4,4 L96,4 L54,37 C51.33,39 48.67,39 46,37 L4,4 Z",
+              "fill": {
+                "slot": "paper"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "color": "#a89c80"
+                },
+                "width": 2.2
+              }
+            },
+            {
+              "d": "M59.5,34 C59.5,39.25 55.25,43.5 50,43.5 C44.75,43.5 40.5,39.25 40.5,34 C40.5,28.75 44.75,24.5 50,24.5 C55.25,24.5 59.5,28.75 59.5,34 Z",
+              "fill": {
+                "slot": "seal"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "color": "#7e2620"
+                },
+                "width": 1.6
+              }
+            },
+            {
+              "d": "M55,34 C55,36.76 52.76,39 50,39 C47.24,39 45,36.76 45,34 C45,31.24 47.24,29 50,29 C52.76,29 55,31.24 55,34 Z",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "color": "#000000"
+                },
+                "width": 1.4
+              },
+              "opacity": 0.25
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "phone",
+    "names": {
+      "pt-BR": "celular",
+      "en": "phone"
+    },
+    "group": "school-office",
+    "tags": {
+      "pt-BR": [
+        "telefone",
+        "mensagem",
+        "tela",
+        "smartphone"
+      ],
+      "en": [
+        "mobile",
+        "message",
+        "screen",
+        "smartphone"
+      ]
+    },
+    "size": 0.1,
+    "ground": {
+      "x": 25,
+      "y": 88
+    },
+    "anchors": {
+      "grip": {
+        "x": 25,
+        "y": 66
+      }
+    },
+    "colors": {
+      "body": "#3f4a55",
+      "screen": "#8fd3f0"
+    },
+    "motions": {
+      "light": {
+        "parts": [
+          "screen"
+        ]
+      }
+    },
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 50,
+      "height": 90
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M12,2 L38,2 C43.52,2 48,6.48 48,12 L48,78 C48,83.52 43.52,88 38,88 L12,88 C6.48,88 2,83.52 2,78 L2,12 C2,6.48 6.48,2 12,2 Z",
+          "fill": {
+            "slot": "body"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M20.25,8.5 L29.75,8.5 C30.44,8.5 31,9.06 31,9.75 L31,9.75 C31,10.44 30.44,11 29.75,11 L20.25,11 C19.56,11 19,10.44 19,9.75 L19,9.75 C19,9.06 19.56,8.5 20.25,8.5 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.35
+        },
+        {
+          "d": "M19.5,78.5 L30.5,78.5 C31.33,78.5 32,79.17 32,80 L32,80 C32,80.83 31.33,81.5 30.5,81.5 L19.5,81.5 C18.67,81.5 18,80.83 18,80 L18,80 C18,79.17 18.67,78.5 19.5,78.5 Z",
+          "fill": {
+            "color": "#ffffff"
+          },
+          "chalk": false,
+          "opacity": 0.3
+        }
+      ],
+      "parts": [
+        {
+          "id": "screen",
+          "shapes": [
+            {
+              "d": "M13,15 L37,15 C38.66,15 40,16.34 40,18 L40,70 C40,71.66 38.66,73 37,73 L13,73 C11.34,73 10,71.66 10,70 L10,18 C10,16.34 11.34,15 13,15 Z",
+              "fill": {
+                "slot": "screen"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M13,21 L30,21 C32,21 33,22 33,24 L33,29 C33,31 32,32 30,32 L17,32 L13.5,35 L14.5,32 C13.5,32 13,31 13,29 L13,21 Z",
+              "fill": {
+                "color": "#ffffff"
+              },
+              "chalk": false,
+              "opacity": 0.75
+            },
+            {
+              "d": "M37,40 L21,40 C19,40 18,41 18,43 L18,48 C18,50 19,51 21,51 L33,51 L36.5,54 L35.5,51 C36.5,51 37,50 37,48 L37,40 Z",
+              "fill": {
+                "color": "#ffffff"
+              },
+              "chalk": false,
+              "opacity": 0.55
+            },
+            {
+              "d": "M35,65 C35,66.93 30.52,68.5 25,68.5 C19.48,68.5 15,66.93 15,65 C15,63.07 19.48,61.5 25,61.5 C30.52,61.5 35,63.07 35,65 Z",
+              "fill": {
+                "color": "#ffffff"
+              },
+              "chalk": false,
+              "opacity": 0.3
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "pinwheel",
+    "names": {
+      "pt-BR": "cata-vento",
+      "en": "pinwheel"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "vento",
+        "girar"
+      ],
+      "en": [
+        "toy",
+        "wind",
+        "spin"
+      ]
+    },
+    "size": 0.4,
+    "ground": {
+      "x": 30,
+      "y": 118
+    },
+    "anchors": {
+      "grip": {
+        "x": 30,
+        "y": 96
+      }
+    },
+    "colors": {
+      "main": "#f2b134",
+      "accent": "#e8553f",
+      "stick": "#a8743f"
+    },
+    "motions": {
+      "spin": {
+        "parts": [
+          "wheel"
+        ]
+      }
+    },
+    "wind": "spin",
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 60,
+      "height": 120
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M30,30 L30,30 C31.66,30 33,31.34 33,33 L33,115 C33,116.66 31.66,118 30,118 L30,118 C28.34,118 27,116.66 27,115 L27,33 C27,31.34 28.34,30 30,30 Z",
+          "fill": {
+            "slot": "stick"
+          },
+          "chalk": true
+        }
+      ],
+      "parts": [
+        {
+          "id": "wheel",
+          "pivot": {
+            "x": 30,
+            "y": 30
+          },
+          "shapes": [
+            {
+              "d": "M30,30 L30,3 C43.33,3 51.5,8.2 54.5,18.6 L30,30 Z",
+              "fill": {
+                "slot": "main"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M30,30 L54.5,18.6 C47.5,19.53 42,21.67 38,25 L30,30 Z",
+              "fill": {
+                "color": "#000000"
+              },
+              "chalk": false,
+              "opacity": 0.18
+            },
+            {
+              "d": "M30,30 L57,30 C57,43.33 51.8,51.5 41.4,54.5 L30,30 Z",
+              "fill": {
+                "slot": "accent"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M30,30 L41.4,54.5 C40.47,47.5 38.33,42 35,38 L30,30 Z",
+              "fill": {
+                "color": "#000000"
+              },
+              "chalk": false,
+              "opacity": 0.18
+            },
+            {
+              "d": "M30,30 L30,57 C16.67,57 8.5,51.8 5.5,41.4 L30,30 Z",
+              "fill": {
+                "slot": "main"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M30,30 L5.5,41.4 C12.5,40.47 18,38.33 22,35 L30,30 Z",
+              "fill": {
+                "color": "#000000"
+              },
+              "chalk": false,
+              "opacity": 0.18
+            },
+            {
+              "d": "M30,30 L3,30 C3,16.67 8.2,8.5 18.6,5.5 L30,30 Z",
+              "fill": {
+                "slot": "accent"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M30,30 L18.6,5.5 C19.53,12.5 21.67,18 25,22 L30,30 Z",
+              "fill": {
+                "color": "#000000"
+              },
+              "chalk": false,
+              "opacity": 0.18
+            },
+            {
+              "d": "M33.5,30 C33.5,31.93 31.93,33.5 30,33.5 C28.07,33.5 26.5,31.93 26.5,30 C26.5,28.07 28.07,26.5 30,26.5 C31.93,26.5 33.5,28.07 33.5,30 Z",
+              "fill": {
+                "color": "#f3efe2"
+              },
+              "chalk": true
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "umbrella",
+    "names": {
+      "pt-BR": "guarda-chuva",
+      "en": "umbrella"
+    },
+    "group": "home",
+    "tags": {
+      "pt-BR": [
+        "chuva",
+        "sombrinha",
+        "tempo"
+      ],
+      "en": [
+        "rain",
+        "parasol",
+        "weather"
+      ]
+    },
+    "size": 0.6,
+    "ground": {
+      "x": 58,
+      "y": 119
+    },
+    "anchors": {
+      "grip": {
+        "x": 65,
+        "y": 106
+      }
+    },
+    "colors": {
+      "canopy": "#f2b134",
+      "handle": "#b5793f"
+    },
+    "motions": {
+      "sway": {}
+    },
+    "wind": "sway",
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 130,
+      "height": 122
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M65,52 L65,104",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#b9b2a4"
+            },
+            "width": 3
+          }
+        },
+        {
+          "d": "M65,101 L65,110 C65,120 52,121 51,111",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "handle"
+            },
+            "width": 6
+          }
+        },
+        {
+          "d": "M5,54 C5,24 32,8 65,8 C98,8 125,24 125,54 C115,48.67 105,48.67 95,54 C85,48.67 75,48.67 65,54 C55,48.67 45,48.67 35,54 C25,48.67 15,48.67 5,54 Z",
+          "fill": {
+            "slot": "canopy"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M65,8 C32,8 5,24 5,54 C15,48.67 25,48.67 35,54 C40,34 52,18 65,8 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.14
+        },
+        {
+          "d": "M65,8 C78,18 90,34 95,54 C85,48.67 75,48.67 65,54 L65,8 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.14
+        },
+        {
+          "d": "M30,22 C38,15 48,12 56,11",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#ffffff"
+            },
+            "width": 2.5
+          },
+          "opacity": 0.4
+        },
+        {
+          "d": "M65,1 L65,1 C66.1,1 67,1.9 67,3 L67,8 C67,9.1 66.1,10 65,10 L65,10 C63.9,10 63,9.1 63,8 L63,3 C63,1.9 63.9,1 65,1 Z",
+          "fill": {
+            "slot": "handle"
+          },
+          "chalk": true
+        }
+      ],
+      "parts": []
     }
   }
 ];

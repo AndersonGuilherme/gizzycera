@@ -33,3 +33,10 @@ test('the ball is in the library, found by id', () => {
   assert.equal(propAsset('ball')?.group, 'toys');
   assert.equal(propAsset('no-such-thing'), undefined);
 });
+
+test('every id of the objects batch A sheet is in the library', async () => {
+  const sheet = JSON.parse(await readFile(fileURLToPath(new URL('../../../library/sheets/objects-a.json', import.meta.url)), 'utf8')) as { ids: string[] };
+  const ids = new Set(PROP_ASSETS.map(({ id }) => id));
+  assert.equal(sheet.ids.length, 13);
+  sheet.ids.forEach((id) => assert.ok(ids.has(id), id));
+});

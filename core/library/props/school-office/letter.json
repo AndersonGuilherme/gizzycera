@@ -1,0 +1,12 @@
+{
+  "id": "letter",
+  "names": { "pt-BR": "carta", "en": "letter" },
+  "group": "school-office",
+  "tags": { "pt-BR": ["envelope", "correio", "mensagem", "convite"], "en": ["envelope", "mail", "message", "invitation"] },
+  "size": 0.1,
+  "ground": { "x": 50, "y": 63 },
+  "anchors": { "grip": { "x": 50, "y": 46 } },
+  "colors": { "paper": "#f6efdc", "seal": "#c9433a" },
+  "motions": { "open": { "parts": ["flap"], "angle": -160 } },
+  "layer": "front"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "gift-box",
+  "names": { "pt-BR": "caixa de presente", "en": "gift box" },
+  "group": "toys",
+  "tags": { "pt-BR": ["presente", "festa", "aniversário", "surpresa"], "en": ["present", "gift", "party", "birthday", "surprise"] },
+  "size": 0.25,
+  "ground": { "x": 50, "y": 98 },
+  "anchors": { "grip": { "x": 50, "y": 72 } },
+  "colors": { "main": "#5b8fd6", "ribbon": "#f2b134" },
+  "motions": { "open": { "parts": ["lid"], "angle": -110 } },
+  "layer": "front"
+}

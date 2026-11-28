@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100">
+  <!-- A simple garden flower: five round petals around a big centre, on a curved stem with two leaves. -->
+  <path d="M32 40 C29 58 36 76 32 99" fill="none" stroke="var(--c-stem)" stroke-width="4.5"/>
+  <path d="M31.5 74 C22 63 10 63 4 70 C11 79 22 81 31.5 74 Z" fill="var(--c-stem)" stroke="#2f6a33" stroke-width="1.6"/>
+  <path d="M33 62 C39 50 52 48 58 52 C53 62 42 66 33 62 Z" fill="var(--c-stem)" stroke="#2f6a33" stroke-width="1.6"/>
+  <circle cx="32" cy="13" r="11" fill="var(--c-petals)"/>
+  <circle cx="44.36" cy="21.98" r="11" fill="var(--c-petals)"/>
+  <circle cx="39.64" cy="36.52" r="11" fill="var(--c-petals)"/>
+  <circle cx="24.36" cy="36.52" r="11" fill="var(--c-petals)"/>
+  <circle cx="19.64" cy="21.98" r="11" fill="var(--c-petals)"/>
+  <circle cx="32" cy="26" r="9" fill="var(--c-center)"/>
+  <circle cx="29" cy="23" r="2.4" fill="#ffffff" opacity="0.45" data-chalk="none"/>
+</svg>

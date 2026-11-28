@@ -1,0 +1,43 @@
+{
+  "id": "flower",
+  "names": {
+    "pt-BR": "flor",
+    "en": "flower"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "planta",
+      "jardim",
+      "margarida",
+      "primavera"
+    ],
+    "en": [
+      "plant",
+      "garden",
+      "daisy",
+      "spring"
+    ]
+  },
+  "size": 0.2,
+  "ground": {
+    "x": 32,
+    "y": 99
+  },
+  "anchors": {
+    "grip": {
+      "x": 32,
+      "y": 90
+    }
+  },
+  "colors": {
+    "petals": "#ef6f8a",
+    "center": "#f2b134",
+    "stem": "#5aa05a"
+  },
+  "motions": {
+    "sway": {}
+  },
+  "wind": "sway",
+  "layer": "front"
+}

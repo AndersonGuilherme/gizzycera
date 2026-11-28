@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 110">
+  <!-- A diamond kite with bowed edges: two panels in each colour, crossed by two fine spars. The tail flutters from the bottom tip. -->
+  <path d="M32 2 Q48 12 60 26 Q48 46 32 64 Q16 46 4 26 Q16 12 32 2 Z" fill="var(--c-main)"/>
+  <path d="M32 2 Q48 12 60 26 L32 26 Z" fill="var(--c-accent)" data-chalk="none"/>
+  <path d="M32 26 L32 64 Q16 46 4 26 Z" fill="var(--c-accent)" data-chalk="none"/>
+  <path d="M32 4 L32 62" fill="none" stroke="#f3efe2" stroke-width="1.4"/>
+  <path d="M6 26 L58 26" fill="none" stroke="#f3efe2" stroke-width="1.4"/>
+  <path d="M60 26 Q48 46 32 64 Q46 44 54 28 Z" fill="#000000" opacity="0.15" data-chalk="none"/>
+  <g id="tail" data-pivot="32 64">
+    <path d="M32 64 C40 72 24 80 32 88 C40 96 26 102 32 108" fill="none" stroke="#f3efe2" stroke-width="1.4"/>
+    <path d="M32 76 L23 71 L23 81 Z" fill="var(--c-tail)"/>
+    <path d="M32 76 L41 71 L41 81 Z" fill="var(--c-tail)"/>
+    <path d="M33 98 L24 93 L24 103 Z" fill="var(--c-tail)"/>
+    <path d="M33 98 L42 93 L42 103 Z" fill="var(--c-tail)"/>
+  </g>
+</svg>

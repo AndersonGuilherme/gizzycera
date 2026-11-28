@@ -1,0 +1,13 @@
+{
+  "id": "umbrella",
+  "names": { "pt-BR": "guarda-chuva", "en": "umbrella" },
+  "group": "home",
+  "tags": { "pt-BR": ["chuva", "sombrinha", "tempo"], "en": ["rain", "parasol", "weather"] },
+  "size": 0.6,
+  "ground": { "x": 58, "y": 119 },
+  "anchors": { "grip": { "x": 65, "y": 106 } },
+  "colors": { "canopy": "#f2b134", "handle": "#b5793f" },
+  "motions": { "sway": {} },
+  "wind": "sway",
+  "layer": "front"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cake",
+  "names": { "pt-BR": "bolo", "en": "cake" },
+  "group": "food",
+  "tags": { "pt-BR": ["comida", "festa", "aniversário", "doce", "vela"], "en": ["food", "party", "birthday", "dessert", "candle"] },
+  "size": 0.2,
+  "ground": { "x": 50, "y": 95 },
+  "anchors": { "grip": { "x": 50, "y": 72 } },
+  "colors": { "main": "#e9c08a", "frosting": "#f7a8c4", "candle": "#5fb3c9" },
+  "motions": {},
+  "layer": "front"
+}

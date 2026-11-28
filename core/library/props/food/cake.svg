@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96">
+  <!-- A round party cake on a plate: dripping frosting with sprinkles, a cream filling and one striped candle. -->
+  <ellipse cx="50" cy="89" rx="46" ry="6" fill="#f3efe2"/>
+  <rect x="14" y="44" width="72" height="44" rx="4" fill="var(--c-main)"/>
+  <rect x="14" y="65" width="72" height="5" fill="var(--c-frosting)" data-chalk="none"/>
+  <rect x="72" y="44" width="14" height="44" rx="4" fill="#000000" opacity="0.1" data-chalk="none"/>
+  <path d="M12 46 C12 38 22 36 50 36 C78 36 88 38 88 46 L88 51 Q88 57 83.5 57 Q79 57 79 51 L79 49 L72 49 L72 55 Q72 60 67.5 60 Q63 60 63 55 L63 49 L46 49 L46 53 Q46 58 41.5 58 Q37 58 37 53 L37 49 L28 49 L28 56 Q28 61 23.5 61 Q19 61 19 56 L19 49 Q12 50 12 46 Z" fill="var(--c-frosting)"/>
+  <circle cx="28" cy="42" r="1.4" fill="#f2b134" data-chalk="none"/>
+  <circle cx="40" cy="40" r="1.4" fill="#5fb3c9" data-chalk="none"/>
+  <circle cx="61" cy="40.5" r="1.4" fill="#f3efe2" data-chalk="none"/>
+  <circle cx="72" cy="43" r="1.4" fill="#f2b134" data-chalk="none"/>
+  <circle cx="54" cy="45" r="1.4" fill="#5fb3c9" data-chalk="none"/>
+  <circle cx="20" cy="45" r="1.4" fill="#f3efe2" data-chalk="none"/>
+  <rect x="44.5" y="18" width="11" height="20" rx="2.5" fill="var(--c-candle)"/>
+  <path d="M44.5 25 L55.5 20 L55.5 23.5 L44.5 28.5 Z" fill="#ffffff" opacity="0.5" data-chalk="none"/>
+  <path d="M44.5 33 L55.5 28 L55.5 31.5 L44.5 36.5 Z" fill="#ffffff" opacity="0.5" data-chalk="none"/>
+  
+  <path d="M50 0 C56 6 58 11 54 14.5 C52 16.5 48 16.5 46 14.5 C42 11 44 6 50 0 Z" fill="#f2b134"/>
+  <ellipse cx="50" cy="11" rx="2.4" ry="3.4" fill="#fff3c4" data-chalk="none"/>
+</svg>
