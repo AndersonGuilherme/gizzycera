@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CheckProject } from '../../../src/application/use-cases/CheckProject.ts';
+import { safeMoveMinimums } from '../../../src/application/use-cases/check/elementMotionRules.ts';
 import { estimatedRuns } from '../../../src/application/use-cases/check/stageTracks.ts';
 import { CAPTION_LAYOUTS } from '../../../src/domain/caption/captionLayouts.ts';
 import { createLayoutRegistry } from '../../../src/domain/layout/defaultLayoutRegistry.ts';
@@ -22,6 +23,15 @@ test('a move asked faster than 0.6 frame widths per second is an error with the 
   assert.match(messages(errors), /tire "duration" ou use 1\.7 ou mais/);
   const followed = check(stageProject([{ scene: BALL_FIELD, moves: [{ who: 'ball', path: 'exit-right', duration: 1.7 }] }]));
   assert.deepEqual(followed.errors, []);
+});
+
+test('the safe minimum of each move of a line, rounded up as the check shows it; a beat\'s move is not the line\'s', () => {
+  const facts = { rigs: new FakeRigCatalog(), library: new FakeSceneLibrary() };
+  const project = stageProject([{ scene: BALL_FIELD }, { text: 'Olha só o que tem [aqui] no campo hoje.', moves: [{ who: 'ball', path: 'exit-right' }], beats: [{ moves: [{ who: 'nina', path: 'exit-left' }] }] }]);
+  assert.deepEqual(safeMoveMinimums(project, facts), [{ line: '2', who: 'ball', seconds: 1.7 }]);
+  // asked faster or not, the minimum is the same: it is what the check accepts
+  const asked = stageProject([{ scene: BALL_FIELD, moves: [{ who: 'ball', path: 'exit-right', duration: 0.2 }] }]);
+  assert.deepEqual(safeMoveMinimums(asked, facts), [{ line: '1', who: 'ball', seconds: 1.7 }]);
 });
 
 test('near the limit is a warning; at a comfortable duration there is nothing', () => {

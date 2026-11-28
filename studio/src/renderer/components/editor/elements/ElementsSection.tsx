@@ -8,7 +8,11 @@ import { useEditorTools } from '../EditorContext.ts';
 import { useLine } from '../lineAccess.ts';
 import { ElementGallery } from './ElementGallery.tsx';
 import { ElementRow } from './ElementRow.tsx';
+import { InteractionFields } from './InteractionFields.tsx';
+import { MoveFields } from './MoveFields.tsx';
+import { ReactionFields } from './ReactionFields.tsx';
 import { ScenePlacer } from './ScenePlacer.tsx';
+import { useStageMoment } from './useStageMoment.ts';
 
 const entryOf = (item: ElementItem): LibraryEntry | undefined => LIBRARY_ENTRIES.find(({ kind, id }) => kind === item.kind && id === item.libraryId);
 // Where a picked item first stands: a prop in the middle, an animal at the far left (it walks in from there).
@@ -80,6 +84,26 @@ function ElementList(props: ListProps) {
   );
 }
 
+const MOMENT_FIELDS = ['moves', 'hold', 'give', 'throw', 'point', 'wind', 'lights', 'open'];
+
+// "Neste momento": starts open on a line that already makes something happen; then the person opens and closes it.
+function MomentFold({ index }: Readonly<{ index: number }>) {
+  const translate = useTranslate();
+  const moment = useStageMoment(index);
+  const [open, setOpen] = useState(() => MOMENT_FIELDS.some((field) => moment.line[field] !== undefined));
+  return (
+    <details className="fold moment" open={open} onToggle={(event) => setOpen(event.currentTarget.open)} data-testid={`moment-${index}`}>
+      <summary>{translate('editor.moment')}</summary>
+      <p className="muted small">{translate('editor.momentHint')}</p>
+      <div className="moment-groups">
+        <MoveFields moment={moment} index={index} />
+        <InteractionFields moment={moment} index={index} />
+        <ReactionFields moment={moment} index={index} />
+      </div>
+    </details>
+  );
+}
+
 function ElementsFold({ index }: Readonly<{ index: number }>) {
   const translate = useTranslate();
   const { line, document, vocabulary } = useLine(index);
@@ -101,8 +125,17 @@ function ElementsFold({ index }: Readonly<{ index: number }>) {
   );
 }
 
-/** "Elementos da cena" of an open line in a scenario: the small preview to drag on, a row per element and the gallery. */
+/**
+ * "Elementos da cena" of an open line in a scenario: the small preview to drag on, a row per element and the gallery;
+ * then "Neste momento", what the line makes happen on stage (its own fold, open even when the elements are folded).
+ */
 export function ElementsSection({ index }: Readonly<{ index: number }>) {
   const { script } = useEditorTools();
-  return sceneAt(script.lines, index)?.scene.type === 'scenario' ? <ElementsFold index={index} /> : null;
+  if (sceneAt(script.lines, index)?.scene.type !== 'scenario') return null;
+  return (
+    <>
+      <ElementsFold index={index} />
+      <MomentFold index={index} />
+    </>
+  );
 }

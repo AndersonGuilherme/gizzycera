@@ -37,7 +37,7 @@ export class GizzyScriptCore implements ScriptCore {
   }
 
   async validate(folder: string): Promise<Validation> {
-    return validationOf(folder, await coreComposition());
+    return validationOf(folder, await coreComposition(), await coreEditing());
   }
 
   async start(idea: IdeaFields, folder: string): Promise<void> {

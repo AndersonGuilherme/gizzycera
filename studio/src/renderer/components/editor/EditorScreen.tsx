@@ -32,14 +32,14 @@ function useLocal(): Local {
   return useMemo(() => ({ selected, select, unsaved: drafts.size > 0, markDraft }), [selected, drafts, markDraft]);
 }
 
-const NO_PROBLEMS = { errors: [], warnings: [] } as const;
+const NO_PROBLEMS = { errors: [], warnings: [], moves: [] } as const;
 
 function useTools(api: GizzyApi, editor: Editor, selection: Local): EditorTools | null {
   const { loaded, history, report, edit } = editor;
   return useMemo(() => {
     if (!loaded || !history) return null;
-    const { errors, warnings } = report ?? NO_PROBLEMS;
-    return { api, document: loaded.document, vocabulary: loaded.vocabulary, script: history.present, errors, warnings, edit, ...selection };
+    const { errors, warnings, moves = [] } = report ?? NO_PROBLEMS;
+    return { api, document: loaded.document, vocabulary: loaded.vocabulary, script: history.present, errors, warnings, moves, edit, ...selection };
   }, [api, loaded, history, report, edit, selection]);
 }
 

@@ -21,8 +21,10 @@ export type ScriptDocument = Readonly<{
 
 /** A problem of the check: `line` is the index of the line (null: the whole project), `field` the line's field, if known. */
 export type EditorProblem = Readonly<{ line: number | null; field: string | null; message: string }>;
-/** After each save: the check (errors and warnings) and the stages (core's ProjectStages). */
-export type EditorReport = Readonly<{ errors: readonly EditorProblem[]; warnings: readonly EditorProblem[]; stages: readonly StageBrief[] }>;
+/** The safe minimum, in seconds, of the move of `who` a line asks (rounded up as the check shows it: following it passes). */
+export type MoveMinimum = Readonly<{ line: number; who: string; seconds: number }>;
+/** After each save: the check (errors and warnings), the stages (core's ProjectStages) and the moves' safe minimums. */
+export type EditorReport = Readonly<{ errors: readonly EditorProblem[]; warnings: readonly EditorProblem[]; stages: readonly StageBrief[]; moves?: readonly MoveMinimum[] }>;
 
 /** One problem of a scene checked alone: the field inside the scene and the message. */
 export type SceneProblem = Readonly<{ path: string; message: string }>;
@@ -46,4 +48,5 @@ export type Vocabulary = Readonly<{
   paths: readonly string[];
   lights: readonly string[];
   propLayers: readonly string[];
+  windSides: readonly string[];
 }>;

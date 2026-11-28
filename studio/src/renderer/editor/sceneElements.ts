@@ -5,25 +5,26 @@ import { ELEMENT_POSITIONS } from 'gizzycera-core/src/presentation/studio/stageP
 import type { LineJson } from '../../shared/script.ts';
 import { isScene, type SceneJson } from './sceneTemplates.ts';
 
-type Kind = LibraryEntry['kind'];
-type Json = Readonly<Record<string, unknown>>;
+export type Kind = LibraryEntry['kind'];
+export type Json = Readonly<Record<string, unknown>>;
 
 /** One element of a line: `libraryId` is the library item ('' for a change of an element placed above). */
 export type ElementItem = Readonly<{ kind: Kind; id: string; libraryId: string; place?: unknown; motion?: string; colors?: Readonly<Record<string, string>>; layer?: string }>;
 export type Addition = Readonly<{ entry: LibraryEntry; place: unknown; taken?: readonly string[] }>;
 type Box = Readonly<{ left: number; top: number; width: number; height: number }>;
 
-const KINDS: readonly Kind[] = ['prop', 'animal'];
-const LISTS: Readonly<Record<Kind, 'props' | 'extras'>> = { prop: 'props', animal: 'extras' };
+export const KINDS: readonly Kind[] = ['prop', 'animal'];
+export const LISTS: Readonly<Record<Kind, 'props' | 'extras'>> = { prop: 'props', animal: 'extras' };
 
 const textOf = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
-const isScenario = (scene: unknown): scene is SceneJson => isScene(scene) && scene.type === 'scenario';
-const listOf = (holder: Json, kind: Kind): readonly Json[] => (Array.isArray(holder[LISTS[kind]]) ? (holder[LISTS[kind]] as Json[]) : []);
+export const isScenario = (scene: unknown): scene is SceneJson => isScene(scene) && scene.type === 'scenario';
+export const listOf = (holder: Json, kind: Kind): readonly Json[] => (Array.isArray(holder[LISTS[kind]]) ? (holder[LISTS[kind]] as Json[]) : []);
 // As core: an element without an `id` is called by its library item.
-const idOf = (kind: Kind, element: Json): string => textOf(element.id) ?? textOf(element[kind]) ?? '';
+export const idOf = (kind: Kind, element: Json): string => textOf(element.id) ?? textOf(element[kind]) ?? '';
 const holderOf = (line: LineJson): Json => (isScenario(line.scene) ? line.scene : line);
 
-function withKey(holder: Json, key: string, value: unknown): Json {
+/** The object without `key`, or with it set to `value` (undefined: without it). */
+export function withKey(holder: Json, key: string, value: unknown): Json {
   const rest = Object.fromEntries(Object.entries(holder).filter(([name]) => name !== key));
   return value === undefined ? rest : { ...rest, [key]: value };
 }
@@ -70,18 +71,14 @@ export function withElementAmong(line: LineJson, { entry, place, taken = [] }: A
 export const withElement = (line: LineJson, entry: LibraryEntry, place: unknown): LineJson => withElementAmong(line, { entry, place });
 
 const kindOf = (line: LineJson, id: string): Kind | undefined => KINDS.find((kind) => listOf(holderOf(line), kind).some((element) => idOf(kind, element) === id));
-// Of an element the line does not hold: the one list the line already has (an inherited element's change goes there).
-const onlyListOf = (line: LineJson): Kind | undefined => {
-  const present = KINDS.filter((kind) => Array.isArray(holderOf(line)[LISTS[kind]]));
-  return present.length === 1 ? present[0] : undefined;
-};
 
 /**
  * Takes an element out: dropped from the scene or from the line's additions; any other change of the line, or an
- * element placed above, becomes `{ id, remove: true }`. `kind`: of an element placed above (else it is looked up in the
- * line); not known, nothing changes.
+ * element placed above, becomes `{ id, remove: true }`. The line's own list says the kind of an id it holds; an element
+ * placed above needs `kind` (never guessed): without it, nothing changes.
  */
-export function withoutElement(line: LineJson, id: string, kind = kindOf(line, id) ?? onlyListOf(line)): LineJson {
+export function withoutElement(line: LineJson, id: string, placedAbove?: Kind): LineJson {
+  const kind = kindOf(line, id) ?? placedAbove;
   if (!kind) return line;
   const others = (list: readonly Json[]) => list.filter((element) => idOf(kind, element) !== id);
   const added = listOf(holderOf(line), kind).some((element) => idOf(kind, element) === id && element[kind] !== undefined);

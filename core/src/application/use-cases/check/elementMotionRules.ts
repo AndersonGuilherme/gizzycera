@@ -57,6 +57,17 @@ const cutShort: Judge = ({ move, run }, project) => {
   return `o movimento de "${move.who}" leva ${secondsText(move.frames / FPS)} s e a cena muda antes de ele terminar`;
 };
 
+/** The safe minimum of a move a line asks (seconds, rounded up to a tenth as the check shows it: following it passes). */
+export type MoveMinimum = Readonly<{ line: string; who: string; seconds: number }>;
+
+// The line's own moves start where it starts (a beat's start later).
+const startsItsLine = ({ move, run }: Judged): boolean => run.ends.includes(move.start) || move.start === 0;
+
+/** The standard safe minimum of each move a line asks at its start, for the editor to show before a duration is typed. */
+export function safeMoveMinimums(project: Project, facts: StageFacts): readonly MoveMinimum[] {
+  return judgedMoves(project, facts).filter(startsItsLine).map(({ move, line, standard }) => ({ line, who: move.who, seconds: Number(ceilingText(standard)) }));
+}
+
 /** A move asked faster than the standard safe minimum (the engine would stretch it): errors. */
 export function moveSpeedRule(dependencies: StageFacts): ProjectRule {
   return moveRule(dependencies, [tooFast]);

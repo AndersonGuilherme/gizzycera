@@ -27,7 +27,7 @@ const job = (folder: string, calls: Array<[number, number]>, signal = new AbortC
 test('a hand-written project starts valid; a change in its script shows up as a line error', async () => {
   await withFolder(async (folder) => {
     await core.start(IDEA, folder);
-    assert.deepEqual(await core.validate(folder), { errors: [], warnings: [] });
+    assert.deepEqual(await core.validate(folder), { errors: [], warnings: [], moves: [] });
     const stages = await core.stages(folder);
     assert.deepEqual(stages.map(({ stage, state }) => `${stage}:${state}`).slice(0, 3), ['idea:done', 'script:done', 'cast:done']);
     const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
@@ -36,6 +36,21 @@ test('a hand-written project starts valid; a change in its script shows up as a 
     const { errors } = await core.validate(folder);
     assert.equal(errors.length, 1);
     assert.equal(errors[0]!.lineId, '01');
+  });
+});
+
+test('a move a line asks comes with its safe minimum, rounded up as the check shows it', async () => {
+  await withFolder(async (folder) => {
+    await core.start(IDEA, folder);
+    const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
+    script.lines[0].scene = { type: 'scenario', background: { vector: 'field' }, characters: [], props: [{ prop: 'ball', position: 'center' }] };
+    script.lines[0].moves = [{ who: 'ball', path: 'exit-right', duration: 0.2 }];
+    await writeFile(join(folder, 'script.json'), JSON.stringify(script));
+    const { errors, moves } = await core.validate(folder);
+    const [move] = moves ?? [];
+    assert.equal(`${move?.lineId} ${move?.who}`, '01 ball');
+    // the check refuses the asked 0.2 s and names the same minimum
+    assert.ok(errors.some(({ message }) => message.includes(`o mais rápido seguro é ${move!.seconds.toFixed(1)} s`)), JSON.stringify(errors));
   });
 });
 

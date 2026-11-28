@@ -72,6 +72,7 @@ test('save writes script.json, then answers the check placed on its lines and th
   core.validation = {
     errors: [{ lineId: '02', message: '2 trecho(s) [..] mas 1 beat(s)' }, { file: 'script.json', path: 'lines[0].pose', message: '"dance" inválido' }],
     warnings: [{ message: 'imagem ausente' }],
+    moves: [{ lineId: '02', who: 'kite', seconds: 1.7 }, { lineId: '99', who: 'ball', seconds: 1 }],
   };
   const report = await service.save(FOLDER, SCRIPT);
   assert.deepEqual(disk.writes, [`${FOLDER}/script.json`]);
@@ -79,6 +80,8 @@ test('save writes script.json, then answers the check placed on its lines and th
     errors: [{ line: 1, field: null, message: '2 trecho(s) [..] mas 1 beat(s)' }, { line: 0, field: 'pose', message: '"dance" inválido' }],
     warnings: [{ line: null, field: null, message: 'imagem ausente' }],
     stages: STAGES,
+    // a move's minimum goes to its line by id (a line the script no longer has is left out)
+    moves: [{ line: 1, who: 'kite', seconds: 1.7 }],
   });
 });
 

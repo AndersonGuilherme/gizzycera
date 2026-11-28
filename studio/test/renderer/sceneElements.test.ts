@@ -13,7 +13,7 @@ test('an element added to a line that opens a scenario goes into its scene, with
 test('on a line that inherits the scene, adding and removing are line changes', () => {
   const added = withElement(INHERITING, KITE, 'sky-left');
   assert.deepEqual(added.props, [{ id: 'kite', prop: 'kite', position: 'sky-left' }]);
-  assert.deepEqual(withoutElement({ ...INHERITING, props: [] }, 'ball').props, [{ id: 'ball', remove: true }]);
+  assert.deepEqual(withoutElement({ ...INHERITING, props: [] }, 'ball', 'prop').props, [{ id: 'ball', remove: true }]);
 });
 
 test('a dragged point is a frame fraction with two decimals, kept inside the frame', () => {
@@ -75,8 +75,10 @@ test('the ids taken at a line are those of its whole scene run (later lines too)
   assert.deepEqual(takenIdsAt([withElement(OPENING, KITE, 'center'), INHERITING, later, next], 1), ['kite', 'ball']);
 });
 
-test('removing looks up the kind: an inherited animal becomes an extras removal; an unknown id with no list changes nothing', () => {
+test('removing looks up the kind: an inherited animal becomes an extras removal; an id the line does not hold, without its kind, changes nothing', () => {
   assert.deepEqual(withoutElement(INHERITING, 'cat', 'animal').extras, [{ id: 'cat', remove: true }]);
-  assert.deepEqual(withoutElement({ ...INHERITING, extras: [] }, 'cat').extras, [{ id: 'cat', remove: true }]);
+  // an id the line does not hold needs its kind: one list of the line is no guess
+  const listed: LineJson = { ...INHERITING, extras: [] };
+  assert.equal(withoutElement(listed, 'cat'), listed);
   assert.equal(withoutElement(INHERITING, 'cat'), INHERITING);
 });

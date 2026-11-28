@@ -1,5 +1,5 @@
-import type { EditorProblem, ScriptJson } from '../../shared/script.ts';
-import type { ValidationProblem } from '../ports/ScriptCore.ts';
+import type { EditorProblem, MoveMinimum, ScriptJson } from '../../shared/script.ts';
+import type { Validation, ValidationProblem } from '../ports/ScriptCore.ts';
 
 // `lines[3].beats[0].pose` → the line 3, its field `beats` and the rest of the path inside it, `[0].pose`.
 const LINE_PATH = /^lines\[(\d+)\]\.?((\w+)?.*)$/;
@@ -31,4 +31,12 @@ function wholeProject(problem: ValidationProblem): EditorProblem {
 /** Where a problem of the check goes in the editor: next to its line (by id or by path) or in the project panel. */
 export function editorProblemOf(problem: ValidationProblem, script: ScriptJson): EditorProblem {
   return byLineId(problem, script) ?? byPath(problem) ?? wholeProject(problem);
+}
+
+/** The moves' safe minimums by line index (a line id the script no longer has is left out). */
+export function movesOf(validation: Validation, script: ScriptJson): readonly MoveMinimum[] {
+  return (validation.moves ?? []).flatMap(({ lineId, who, seconds }) => {
+    const line = script.lines.findIndex(({ id }) => id === lineId);
+    return line < 0 ? [] : [{ line, who, seconds }];
+  });
 }

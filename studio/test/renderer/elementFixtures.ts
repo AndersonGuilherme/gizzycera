@@ -8,3 +8,7 @@ export const CAT: LibraryEntry = { kind: 'animal', id: 'cat', names: { 'pt-BR': 
 export const OPENING: LineJson = { id: '01', chapter: 1, speaker: 'nina', text: 'Oi.', scene: { type: 'scenario', background: { vector: 'field' }, characters: [] } };
 /** A line that goes on with the scene before. */
 export const INHERITING: LineJson = { id: '02', chapter: 1, speaker: 'nina', text: 'Olha.' };
+/** A prop that opens and no hand can hold. */
+export const DOOR: LibraryEntry = { kind: 'prop', id: 'door', names: { 'pt-BR': 'porta', en: 'door' }, group: 'home', tags: { 'pt-BR': ['casa'], en: ['house'] }, motions: ['open'], colors: ['main'], holdable: false };
+/** A prop with its own light. */
+export const LAMP: LibraryEntry = { kind: 'prop', id: 'lamp', names: { 'pt-BR': 'abajur', en: 'lamp' }, group: 'home', tags: { 'pt-BR': ['luz'], en: ['light'] }, motions: ['light'], colors: ['main'], holdable: true };

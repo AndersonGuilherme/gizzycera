@@ -10,7 +10,10 @@ export type TextProviderName = (typeof TEXT_PROVIDERS)[number];
  * (`lineId`: core's check, by line id); neither for the whole project.
  */
 export type ValidationProblem = Readonly<{ file?: string; path?: string; lineId?: string; message: string }>;
-export type Validation = Readonly<{ errors: readonly ValidationProblem[]; warnings: readonly ValidationProblem[] }>;
+/** The safe minimum of a move a line asks, by line id (core's MoveMinimum). */
+export type ValidationMove = Readonly<{ lineId: string; who: string; seconds: number }>;
+/** `moves`: of a project that loads (none for one with schema problems). */
+export type Validation = Readonly<{ errors: readonly ValidationProblem[]; warnings: readonly ValidationProblem[]; moves?: readonly ValidationMove[] }>;
 
 /** `key`: the text AI key, read by the main process (absent in rehearsal mode); `onCall` before each call (1 of 4...). */
 export type GenerationJob = Readonly<{

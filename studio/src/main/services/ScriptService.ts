@@ -1,7 +1,7 @@
 import type { EditorCastMember, EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary } from '../../shared/script.ts';
 import type { ProjectDisk } from '../ports/ProjectDisk.ts';
 import type { ScriptCore } from '../ports/ScriptCore.ts';
-import { editorProblemOf } from './editorProblems.ts';
+import { editorProblemOf, movesOf } from './editorProblems.ts';
 import type { FolderQueue } from './FolderQueue.ts';
 import { SCRIPT_FILE, scriptIn } from './scriptFile.ts';
 import type { FolderGrants } from './FolderGrants.ts';
@@ -77,7 +77,7 @@ export class ScriptService {
     const { core } = this.#dependencies;
     const [validation, stages] = await Promise.all([core.validate(folder), core.stages(folder)]);
     const place = (problems: typeof validation.errors) => problems.map((problem) => editorProblemOf(problem, script));
-    return { errors: place(validation.errors), warnings: place(validation.warnings), stages };
+    return { errors: place(validation.errors), warnings: place(validation.warnings), stages, moves: movesOf(validation, script) };
   }
 
   async #cast(folder: string, ids: unknown): Promise<readonly EditorCastMember[]> {

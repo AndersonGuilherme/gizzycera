@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import type { ScenePreviewProps } from 'gizzycera-core/src/presentation/studio/index.ts';
 import type { GizzyApi } from '../../../../shared/GizzyApi.ts';
 import { drawableParameters } from '../../../cast/characterDraft.ts';
+import { sharedLoad } from '../../../editor/sharedLoad.ts';
 
 type Cast = ScenePreviewProps['cast'];
 type CastLoader = () => Promise<Cast>;
@@ -9,19 +10,17 @@ type CastLoader = () => Promise<Cast>;
 const NO_CAST: Cast = [];
 const CastContext = createContext<CastLoader | null>(null);
 
-// The project's characters with a body, drawn with what their rig can draw; a failed read draws the scene without them.
+// The project's characters with a body, drawn with what their rig can draw; a failed read throws (the scene is drawn
+// without them, and the next preview reads again).
 async function castOf(api: GizzyApi, folder: string): Promise<Cast> {
   const [document, catalog] = await Promise.all([api.cast.read(folder), api.cast.catalog()]);
-  if (!document.ok || !catalog.ok) return NO_CAST;
+  if (!document.ok || !catalog.ok) throw new Error('the cast could not be read');
   return document.value.members.flatMap(({ file }) => catalog.value.rigs.filter(({ id }) => id === file.rig).map((rig) => ({ id: file.id, rig: rig.id, parameters: drawableParameters(file, rig).parameters })));
 }
 
-/** The cast the editor's scene previews draw, read once per opened project, when the first preview asks for it. */
+/** The cast the editor's scene previews draw, read once per opened project when the first preview asks (again after a failure). */
 export function PlacerCastProvider({ api, folder, children }: Readonly<{ api: GizzyApi; folder: string; children: ReactNode }>) {
-  const loader = useMemo(() => {
-    let pending: Promise<Cast> | undefined;
-    return () => (pending ??= castOf(api, folder).catch(() => NO_CAST));
-  }, [api, folder]);
+  const loader = useMemo(() => sharedLoad(() => castOf(api, folder), NO_CAST), [api, folder]);
   return <CastContext.Provider value={loader}>{children}</CastContext.Provider>;
 }
 

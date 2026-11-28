@@ -29,3 +29,15 @@
 .gallery-tools { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
 .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); max-height: 46vh; overflow: auto; }
 .gallery-choice .element-still { width: 80px; height: 80px; }
+/* "Neste momento": the moves, interactions and reactions a line starts with. */
+.moment-groups { display: flex; flex-direction: column; gap: 10px; }
+.moment-group { border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.moment-group > legend { padding: 0 4px; font-size: 12px; font-weight: 800; color: var(--chalk-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+.moment-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.moment-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; width: 100%; }
+.moment-row > .field { width: 150px; }
+.moment-row > .field:has(.segmented) { width: auto; }
+.moment-row > p { flex-basis: 100%; margin: 0; }
+.moment-name { width: 64px; font-size: 13px; font-weight: 700; color: var(--chalk); padding-bottom: 8px; }
+.move-duration { width: 170px; }
+.move-duration .chalk-input.seconds { width: 100%; }
