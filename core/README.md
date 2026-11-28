@@ -824,7 +824,9 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   nome do arquivo é o `id`). O SVG usa só `<svg viewBox>`, `<g id="<parte>" data-pivot="x y">` (aninháveis),
   `<path d>` (só `M L H V C Q Z` absolutos, um `M` por forma), `<ellipse>`, `<circle>` e `<rect rx?>`. A cor é
   `fill`/`stroke` com `var(--c-<cor>)`, `#rrggbb` ou `none`; uma linha é `fill="none"` com `stroke` e `stroke-width`;
-  `data-chalk="none"` tira o contorno de giz e `opacity` vale. Sem texto, imagem, gradiente nem `transform`. O giz não vai
+  uma forma preenchida que também tem `stroke` ganha essa linha no lugar do contorno de giz; `data-chalk="none"` tira o
+  contorno de giz e `opacity` (de 0 a 1) vale. Medidas (`r`, `rx`, `ry`, `width`, `height`, `stroke-width`) são maiores que 0,
+  o id de uma parte usa a-z, 0-9 e "-", e o desenho tem no máximo 200 KB, 500 formas, 8 níveis de `g` e 20000 caracteres por `path`. Sem texto, imagem, gradiente nem `transform`. O giz não vai
   no desenho: o `PropView` traça o `ChalkLine` na hora, com semente por instância. O `.json` (estrito) traz `id`, `names`
   (pt-BR/en), `group`, `tags` (pt-BR/en), `size` (× a altura de uma pessoa desenhada), `ground`, `anchors` (`grip` é onde a
   mão segura), `colors` (o valor padrão de cada cor do desenho), `motions` (`{ "spin": { "parts": ["ball"] } }`), e

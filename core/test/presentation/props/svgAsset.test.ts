@@ -41,3 +41,41 @@ test('broken structure is refused: no view box, unclosed or duplicate parts, str
   assert.throws(() => parsePropSvg('<svg viewBox="0 0 10 10"><g id="lid"></g><g id="lid"></g></svg>', 'twice.svg'), /twice\.svg: .*"lid"/);
   assert.throws(() => parsePropSvg('<svg viewBox="0 0 10 10">oi</svg>', 'stray.svg'), /stray\.svg/);
 });
+
+const svg = (body: string) => `<svg viewBox="0 0 100 100">${body}</svg>`;
+
+test('element names that are object prototype keys are refused like any other element', () => {
+  assert.throws(() => parsePropSvg(svg('<constructor fill="none"/>'), 'proto.svg'), /proto\.svg: constructor não é aceito/);
+  assert.throws(() => parsePropSvg(svg('<toString fill="#ffffff"/>'), 'proto.svg'), /proto\.svg: toString não é aceito/);
+  assert.throws(() => parsePropSvg(svg('<path d="M0 0 L5 5 Z" fill="none" constructor="1"/>'), 'proto.svg'), /proto\.svg: atributo "constructor" não é aceito em path/);
+});
+
+test('a part id is lower-case letters, digits and "-"', () => {
+  assert.throws(() => parsePropSvg(svg('<g id="Lid 2"></g>'), 'id.svg'), /id\.svg: .*"Lid 2".*a-z, 0-9/);
+  assert.doesNotThrow(() => parsePropSvg(svg('<g id="lid-2"></g>'), 'id.svg'));
+});
+
+test('lengths are above 0 and opacity goes from 0 to 1', () => {
+  const refused = [
+    '<circle cx="5" cy="5" r="0" fill="none"/>',
+    '<ellipse cx="5" cy="5" rx="-1" ry="2" fill="none"/>',
+    '<ellipse cx="5" cy="5" rx="1" ry="0" fill="none"/>',
+    '<rect x="0" y="0" width="0" height="5" fill="none"/>',
+    '<rect x="0" y="0" width="5" height="-5" fill="none"/>',
+    '<rect x="0" y="0" width="5" height="5" rx="0" fill="none"/>',
+    '<path d="M0 0 L5 5" fill="none" stroke="#ffffff" stroke-width="0"/>',
+    '<path d="M0 0 L5 5 Z" fill="#ffffff" opacity="1.5"/>',
+    '<path d="M0 0 L5 5 Z" fill="#ffffff" opacity="-0.1"/>',
+  ];
+  refused.forEach((body) => assert.throws(() => parsePropSvg(svg(body), 'size.svg'), /size\.svg: /, body));
+});
+
+test('size limits: file, shapes, nesting depth and path data, each naming the file', () => {
+  assert.throws(() => parsePropSvg(svg(`<!--${'x'.repeat(205 * 1024)}-->`), 'big.svg'), /big\.svg: .*200 KB/);
+  assert.throws(() => parsePropSvg(svg('<circle cx="5" cy="5" r="1" fill="none"/>'.repeat(501)), 'many.svg'), /many\.svg: .*500 formas/);
+  const nested = (depth: number) => Array.from({ length: depth }, (_, i) => `<g id="p${i}">`).join('') + '</g>'.repeat(depth);
+  assert.doesNotThrow(() => parsePropSvg(svg(nested(8)), 'deep.svg'));
+  assert.throws(() => parsePropSvg(svg(nested(9)), 'deep.svg'), /deep\.svg: .*8 níveis/);
+  const long = `M0 0 ${'L1 1 '.repeat(4100)}Z`;
+  assert.throws(() => parsePropSvg(svg(`<path d="${long}" fill="none"/>`), 'long.svg'), /long\.svg: .*20000 caracteres/);
+});

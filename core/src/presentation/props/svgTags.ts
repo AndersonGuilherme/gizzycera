@@ -12,6 +12,11 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   rect: ['x', 'y', 'width', 'height', 'rx', ...PAINT],
 };
 
+/** The largest drawing file the library reads. */
+const MOST_BYTES = 200 * 1024;
+
+const allowedFor = (name: string): readonly string[] | undefined => (Object.hasOwn(ALLOWED, name) ? ALLOWED[name] : undefined);
+
 // Comments and the XML declaration an editor may write are skipped.
 const SKIPPED = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>/g;
 const TAG = /<(\/?)([a-zA-Z][\w:-]*)([^<>]*?)(\/?)>/g;
@@ -23,14 +28,14 @@ export function svgError(file: string, message: string): Error {
 }
 
 function checkedName(name: string, file: string): string {
-  if (!ALLOWED[name]) throw svgError(file, `${name} não é aceito (use g, path, ellipse, circle, rect)`);
+  if (!allowedFor(name)) throw svgError(file, `${name} não é aceito (use g, path, ellipse, circle, rect)`);
   return name;
 }
 
 function attributesOf(source: string, name: string, file: string): Record<string, string> {
   const found = [...source.matchAll(ATTRIBUTE)];
   if (source.replace(ATTRIBUTE, '').trim() !== '') throw svgError(file, `os atributos de ${name} não estão no formato nome="valor"`);
-  const refused = found.find(([, attribute]) => !ALLOWED[name]!.includes(attribute!));
+  const refused = found.find(([, attribute]) => !allowedFor(name)!.includes(attribute!));
   if (refused) throw svgError(file, `atributo "${refused[1]}" não é aceito em ${name}`);
   return Object.fromEntries(found.map(([, attribute, value]) => [attribute!, value!]));
 }
@@ -48,6 +53,7 @@ function tagOf(match: RegExpMatchArray, file: string): SvgTag {
 
 /** The tags of a drawing in order, each checked against the subset (elements, attributes, no loose text). */
 export function svgTagsOf(text: string, file: string): SvgTag[] {
+  if (new TextEncoder().encode(text).length > MOST_BYTES) throw svgError(file, 'o desenho passa de 200 KB (simplifique as formas)');
   const source = text.replace(SKIPPED, '');
   let end = 0;
   const tags = [...source.matchAll(TAG)].map((match) => {

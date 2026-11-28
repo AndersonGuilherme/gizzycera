@@ -57,15 +57,30 @@ async function groupsOf(folder: string): Promise<string[]> {
   return entries.filter((entry) => entry.isDirectory()).map(({ name }) => name);
 }
 
+// The drawings of a group; a sidecar without its drawing is an error (an svg without its sidecar fails in readSidecar).
 async function drawingsOf(folder: string, group: string): Promise<string[]> {
-  return (await readdir(join(folder, group))).filter((name) => name.endsWith('.svg'));
+  const names = await readdir(join(folder, group));
+  const orphan = names.find((name) => name.endsWith('.json') && !names.includes(`${basename(name, '.json')}.svg`));
+  if (orphan) throw new Error(`${join(folder, group, orphan)}: falta o desenho ${basename(orphan, '.json')}.svg ao lado`);
+  return names.filter((name) => name.endsWith('.svg'));
 }
 
-/** Every item of a library folder (`<group>/<id>.svg` + `<id>.json`), sorted by id. */
+function checkUnique(pairs: readonly (readonly [string, string])[]): void {
+  const ids = pairs.map(([, name]) => basename(name, '.svg'));
+  const repeated = ids.find((id, index) => ids.indexOf(id) !== index);
+  if (repeated === undefined) return;
+  const groups = pairs.filter((_pair, index) => ids[index] === repeated).map(([group]) => group).sort();
+  throw new Error(`o objeto "${repeated}" aparece em mais de um grupo (${groups.join(', ')})`);
+}
+
+const byId = (first: PropAsset, second: PropAsset) => Number(first.id > second.id) - Number(first.id < second.id);
+
+/** Every item of a library folder (`<group>/<id>.svg` + `<id>.json`), sorted by id (ids are unique across groups). */
 export async function readLibrary(folder: string): Promise<PropAsset[]> {
   const pairs = await Promise.all((await groupsOf(folder)).map(async (group) => (await drawingsOf(folder, group)).map((name) => [group, name] as const)));
+  checkUnique(pairs.flat());
   const assets = await Promise.all(pairs.flat().map(([group, name]) => readAsset(folder, group, name)));
-  return assets.sort((first, second) => (first.id < second.id ? -1 : 1));
+  return assets.sort(byId);
 }
 
 /** The text of `propLibrary.generated.ts` for these assets. */

@@ -3,13 +3,14 @@ import {
   ANIMAL_MOTIONS, ELEMENT_POSITIONS, LIGHTS, MOVE_EASINGS, PATH_KINDS, PROP_LAYERS, PROP_MOTIONS, WIND_SIDES,
 } from '../../domain/script/StageElements.ts';
 import { pointSchema } from './sceneElementSchemas.ts';
-import { characterIdSchema, colorSchema, nonEmptyText } from './refinements.ts';
+import { characterIdSchema, nonEmptyText } from './refinements.ts';
 
 const place = z.union([z.enum(ELEMENT_POSITIONS), pointSchema]);
 // A string that is not a position name is an element id.
 const target = z.union([z.enum(ELEMENT_POSITIONS), characterIdSchema]);
 const scale = z.number().positive().max(3);
-const colors = z.record(z.string(), colorSchema);
+// A slot colour of a library item: #rrggbb only (the drawings and the darker/lighter shades work on six digits).
+const colors = z.record(z.string(), z.string().regex(/^#[0-9a-fA-F]{6}$/, 'cor inválida (use #rrggbb)'));
 
 const attachmentSchema = z.object({ of: characterIdSchema, anchor: nonEmptyText.optional() }).strict();
 

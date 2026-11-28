@@ -4,9 +4,16 @@ import type { Paint, PropArt, PropPart, PropShape } from './PropArt.ts';
 import { isShape, numbersOf, shapeOf } from './svgShapes.ts';
 import { svgError, svgTagsOf, type SvgTag } from './svgTags.ts';
 
+const PART_ID = /^[a-z0-9-]+$/;
+// Limits that keep a drawing light enough to trace in chalk every frame.
+const MOST_SHAPES = 500;
+const DEEPEST_PART = 8;
+
 type Group = { id: string; pivot?: Point; shapes: PropShape[]; parts: PropPart[] };
 type Open = Readonly<{ name: string; group: Group }>;
-type Reading = { file: string; stack: Open[]; root?: Group; viewBox?: Rectangle; done: boolean; parts: string[]; slots: Set<string> };
+type Reading = {
+  file: string; stack: Open[]; root?: Group; viewBox?: Rectangle; done: boolean; parts: string[]; slots: Set<string>; shapes: number;
+};
 
 export type ParsedPropSvg = Readonly<{ viewBox: Rectangle; art: PropArt; parts: readonly string[]; slots: readonly string[] }>;
 
@@ -23,10 +30,16 @@ function openSvg(tag: SvgTag, reading: Reading): Group {
   return reading.root;
 }
 
+function checkPart(id: string | undefined, reading: Reading): asserts id is string {
+  if (!id) throw svgError(reading.file, 'todo g precisa de id (o nome da parte)');
+  if (!PART_ID.test(id)) throw svgError(reading.file, `id de parte "${id}" inválido (use a-z, 0-9 e "-")`);
+  if (reading.stack.length > DEEPEST_PART) throw svgError(reading.file, `a parte "${id}" passa de ${DEEPEST_PART} níveis de g dentro de g`);
+  if (reading.parts.includes(id)) throw svgError(reading.file, `a parte "${id}" aparece mais de uma vez`);
+}
+
 function openGroup(tag: SvgTag, reading: Reading, parent: Group): Group {
   const { id, 'data-pivot': pivot } = tag.attributes;
-  if (!id) throw svgError(reading.file, 'todo g precisa de id (o nome da parte)');
-  if (reading.parts.includes(id)) throw svgError(reading.file, `a parte "${id}" aparece mais de uma vez`);
+  checkPart(id, reading);
   reading.parts.push(id);
   const [x, y] = pivot === undefined ? [] : numbersOf(pivot, 2, reading.file);
   const group: Group = { id, ...(pivot !== undefined && { pivot: { x: x!, y: y! } }), shapes: [], parts: [] };
@@ -35,6 +48,8 @@ function openGroup(tag: SvgTag, reading: Reading, parent: Group): Group {
 }
 
 function addShape(tag: SvgTag, reading: Reading, parent: Group): Group {
+  reading.shapes += 1;
+  if (reading.shapes > MOST_SHAPES) throw svgError(reading.file, `o desenho passa de ${MOST_SHAPES} formas (simplifique)`);
   const shape = shapeOf(tag, reading.file);
   [...slotOf(shape.fill), ...slotOf(shape.stroke?.paint)].forEach((slot) => reading.slots.add(slot));
   parent.shapes.push(shape);
@@ -72,7 +87,7 @@ function step(tag: SvgTag, reading: Reading): void {
  * art as absolute path data, its part ids (in order) and the colour slots it uses. Anything else names the file.
  */
 export function parsePropSvg(text: string, file: string): ParsedPropSvg {
-  const reading: Reading = { file, stack: [], done: false, parts: [], slots: new Set() };
+  const reading: Reading = { file, stack: [], done: false, parts: [], slots: new Set(), shapes: 0 };
   svgTagsOf(text, file).forEach((tag) => step(tag, reading));
   if (!reading.done || !reading.root || !reading.viewBox) throw svgError(file, 'o svg não foi fechado (falta </svg> ou um </g>)');
   const { shapes, parts } = reading.root;

@@ -6,6 +6,7 @@ import { svgError, type SvgTag } from './svgTags.ts';
 
 const SLOT = /^var\(--c-([a-z0-9-]+)\)$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
+const MOST_PATH_CHARACTERS = 20000;
 
 /** A required number attribute of a tag. */
 export function numberOf(tag: SvgTag, name: string, file: string): number {
@@ -14,6 +15,26 @@ export function numberOf(tag: SvgTag, name: string, file: string): number {
   const value = Number(text);
   if (text.trim() === '' || !Number.isFinite(value)) throw svgError(file, `${name} "${text}" não é um número em ${tag.name}`);
   return value;
+}
+
+/** A length attribute: a number above 0. */
+export function lengthOf(tag: SvgTag, name: string, file: string): number {
+  const value = numberOf(tag, name, file);
+  if (value <= 0) throw svgError(file, `${name} "${value}" em ${tag.name} precisa ser maior que 0`);
+  return value;
+}
+
+function opacityOf(tag: SvgTag, file: string): number | undefined {
+  if (tag.attributes.opacity === undefined) return undefined;
+  const value = numberOf(tag, 'opacity', file);
+  if (value < 0 || value > 1) throw svgError(file, `opacity "${value}" em ${tag.name} vai de 0 a 1`);
+  return value;
+}
+
+function pathData(tag: SvgTag, file: string): string {
+  const data = tag.attributes.d ?? '';
+  if (data.length > MOST_PATH_CHARACTERS) throw svgError(file, `um path passa de ${MOST_PATH_CHARACTERS} caracteres (divida ou simplifique a forma)`);
+  return data;
 }
 
 /** Numbers separated by spaces or commas (`viewBox`, `data-pivot`), exactly `count` of them. */
@@ -38,14 +59,14 @@ function plainRectangle({ x, y, width, height }: Rectangle): Silhouette {
 
 const center = (tag: SvgTag, file: string): Point => ({ x: numberOf(tag, 'cx', file), y: numberOf(tag, 'cy', file) });
 const rectangle = (tag: SvgTag, file: string): Rectangle =>
-  ({ x: numberOf(tag, 'x', file), y: numberOf(tag, 'y', file), width: numberOf(tag, 'width', file), height: numberOf(tag, 'height', file) });
+  ({ x: numberOf(tag, 'x', file), y: numberOf(tag, 'y', file), width: lengthOf(tag, 'width', file), height: lengthOf(tag, 'height', file) });
 
 // Each shape element as one outline: ellipses, circles and rectangles become path data.
 const OUTLINES: Readonly<Record<string, (tag: SvgTag, file: string) => Silhouette>> = {
-  path: (tag) => Silhouette.parse(tag.attributes.d ?? ''),
-  ellipse: (tag, file) => Silhouette.ellipse(center(tag, file), numberOf(tag, 'rx', file), numberOf(tag, 'ry', file)),
-  circle: (tag, file) => Silhouette.ellipse(center(tag, file), numberOf(tag, 'r', file), numberOf(tag, 'r', file)),
-  rect: (tag, file) => (tag.attributes.rx === undefined ? plainRectangle(rectangle(tag, file)) : Silhouette.roundedRect(rectangle(tag, file), numberOf(tag, 'rx', file))),
+  path: (tag, file) => Silhouette.parse(pathData(tag, file)),
+  ellipse: (tag, file) => Silhouette.ellipse(center(tag, file), lengthOf(tag, 'rx', file), lengthOf(tag, 'ry', file)),
+  circle: (tag, file) => Silhouette.ellipse(center(tag, file), lengthOf(tag, 'r', file), lengthOf(tag, 'r', file)),
+  rect: (tag, file) => (tag.attributes.rx === undefined ? plainRectangle(rectangle(tag, file)) : Silhouette.roundedRect(rectangle(tag, file), lengthOf(tag, 'rx', file))),
 };
 
 // A path the domain refuses (relative or arc commands, two "M") gets the file's name in front.
@@ -56,7 +77,7 @@ function named(error: unknown, tag: SvgTag, file: string): Error {
 
 function outlineOf(tag: SvgTag, file: string): string {
   try {
-    return OUTLINES[tag.name]!(tag, file).path();
+    return OUTLINES[tag.name]!(tag, file).path(); // isShape (an own key) was checked when the tag opened
   } catch (error) {
     throw named(error, tag, file);
   }
@@ -64,7 +85,7 @@ function outlineOf(tag: SvgTag, file: string): string {
 
 function strokeOf(tag: SvgTag, file: string): PropShape['stroke'] {
   if (tag.attributes.stroke === undefined) return undefined;
-  return { paint: paintOf(tag, 'stroke', file), width: numberOf(tag, 'stroke-width', file) };
+  return { paint: paintOf(tag, 'stroke', file), width: lengthOf(tag, 'stroke-width', file) };
 }
 
 function chalkOf(tag: SvgTag, file: string): boolean {
@@ -74,13 +95,13 @@ function chalkOf(tag: SvgTag, file: string): boolean {
 }
 
 /** Whether this element draws a shape (and so has no children). */
-export const isShape = (name: string): boolean => name in OUTLINES;
+export const isShape = (name: string): boolean => Object.hasOwn(OUTLINES, name);
 
 /** One shape element as path data with its paints. */
 export function shapeOf(tag: SvgTag, file: string): PropShape {
   if (tag.attributes.fill === undefined) throw svgError(file, `${tag.name} precisa de "fill" (var(--c-<cor>), #rrggbb ou none)`);
   const shape: PropShape = { 'd': outlineOf(tag, file), fill: paintOf(tag, 'fill', file), chalk: chalkOf(tag, file) };
   const stroke = strokeOf(tag, file);
-  const opacity = tag.attributes.opacity === undefined ? undefined : numberOf(tag, 'opacity', file);
+  const opacity = opacityOf(tag, file);
   return { ...shape, ...(stroke && { stroke }), ...(opacity !== undefined && { opacity }) };
 }

@@ -48,3 +48,12 @@ test('unknown keys in a prop, an extra or a move are refused', () => {
   assert.equal(scenario({ props: [{ prop: 'ball', position: 'left', speed: 3 }] }).success, false);
   assert.equal(line({ moves: [{ who: 'ball', path: 'fall', fast: true }] }).success, false);
 });
+
+test('a prop or extra colour is #rrggbb: a short #rgb, a name or a slot reference is refused', () => {
+  assert.equal(scenario({ props: [{ prop: 'ball', position: 'left', colors: { main: '#E8553F' } }] }).success, true);
+  for (const color of ['#e85', 'red', 'var(--c-main)']) {
+    assert.equal(scenario({ props: [{ prop: 'ball', position: 'left', colors: { main: color } }] }).success, false, color);
+    assert.equal(scenario({ extras: [{ animal: 'cat', position: 'left', colors: { fur: color } }] }).success, false, color);
+  }
+  assert.match(messages(scenario({ props: [{ prop: 'ball', position: 'left', colors: { main: '#e85' } }] })), /#rrggbb/);
+});

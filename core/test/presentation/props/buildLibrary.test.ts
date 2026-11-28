@@ -46,6 +46,20 @@ test('an svg without a sidecar is an error', async () => {
   await assert.rejects(readLibrary(folder), /lonely\.json/);
 });
 
+test('the same id in two groups is refused', async () => {
+  const folder = await brokenLibrary({});
+  await mkdir(join(folder, 'food'));
+  await copyFile(join(SAMPLE, 'sample.svg'), join(folder, 'food', 'sample.svg'));
+  await writeFile(join(folder, 'food', 'sample.json'), JSON.stringify({ ...JSON.parse(await readFile(join(SAMPLE, 'sample.json'), 'utf8')), group: 'food' }));
+  await assert.rejects(readLibrary(folder), /"sample" aparece em mais de um grupo \(food, toys\)/);
+});
+
+test('a sidecar without its drawing is an error', async () => {
+  const folder = await brokenLibrary({});
+  await copyFile(join(SAMPLE, 'sample.json'), join(folder, 'toys', 'orphan.json'));
+  await assert.rejects(readLibrary(folder), /orphan\.json: .*orphan\.svg/);
+});
+
 test('the generated module is the sorted assets under a do-not-edit header', async () => {
   const assets = await readLibrary(FIXTURE_LIBRARY);
   const text = libraryModule(assets);
