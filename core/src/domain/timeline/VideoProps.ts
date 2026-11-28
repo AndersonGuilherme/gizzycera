@@ -2,6 +2,7 @@ import type { Expression, Pose } from '../cast/PoseAndExpression.ts';
 import type { ParameterValue } from '../cast/Character.ts';
 import type { WordJson } from '../speech/WordJson.ts';
 import type { CaptionStyle, Format } from '../project/Project.ts';
+import type { CaptionCase } from '../caption/CaptionCase.ts';
 import type { Scene } from '../script/Scene.ts';
 import type { SoundEffect, Gaze, HoldAfter } from '../script/Line.ts';
 
@@ -56,6 +57,8 @@ export type VideoProps = {
   language: string;
   format: Format;
   captionStyle: CaptionStyle;
+  /** Absent in props from before the option: upper case. */
+  captionCase?: CaptionCase;
   brand?: string;
   title: string;
   chapters: string[];

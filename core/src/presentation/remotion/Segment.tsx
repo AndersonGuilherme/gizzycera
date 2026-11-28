@@ -18,7 +18,10 @@ const SegmentCaption: FC<SegmentProps> = ({ segment, plan }) => {
     return <HoldLabelView drawing={HoldLabel.for(segment.holdAfter.label, aspect, props.format)} secondsLeft={secondsLeft} />;
   }
   return (
-    <CaptionView style={props.captionStyle} format={props.format} words={segment.words} lineDuration={segment.lineDuration} aspect={aspect} frame={Frame.of(frame)} />
+    <CaptionView
+      style={props.captionStyle} captionCase={props.captionCase} format={props.format} words={segment.words} lineDuration={segment.lineDuration}
+      aspect={aspect} frame={Frame.of(frame)}
+    />
   );
 };
 

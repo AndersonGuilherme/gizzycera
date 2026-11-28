@@ -211,3 +211,8 @@ test('the project profile and the cast go in the props', async () => {
   assert.equal(props.segments[0]!.audio, 'voice/1.wav');
   assert.equal(props.segments[0]!.visemes, 'A'.repeat(30));
 });
+
+test('the props carry the caption case of the project', async () => {
+  const props = await build([voice('1', 30)]).run(project([withScene('1', 'Oi.')]));
+  assert.equal(props.captionCase, 'upper');
+});

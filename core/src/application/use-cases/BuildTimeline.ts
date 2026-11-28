@@ -32,7 +32,8 @@ function profileToJson(project: Project) {
   const brand = project.brand();
   return {
     fps: Fps.DEFAULT.value(), width: aspect.width(), height: aspect.height(), language: language.code(), format: project.format(),
-    captionStyle: project.captionStyle(), ...(brand === undefined ? {} : { brand }), title: project.title(), chapters: [...script.chapters()],
+    captionStyle: project.captionStyle(), captionCase: project.captionCase(), ...(brand === undefined ? {} : { brand }),
+    title: project.title(), chapters: [...script.chapters()],
   };
 }
 

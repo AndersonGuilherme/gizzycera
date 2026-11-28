@@ -5,6 +5,7 @@ import type { AspectRatio } from '../values/AspectRatio.ts';
 import { Lexicon } from '../speech/Lexicon.ts';
 import type { ImageProviderName } from '../ai/ImageProviderName.ts';
 import { DEFAULT_IMAGE_STYLE, type ImageStyle } from '../scenario/ImageStyle.ts';
+import { captionCaseOf, type CaptionCase } from '../caption/CaptionCase.ts';
 
 export const FORMATS = ['story', 'lesson'] as const;
 export type Format = (typeof FORMATS)[number];
@@ -37,6 +38,8 @@ export type ProjectProfile = Readonly<{
   brand?: string;
   /** Optional: without it, `captionStyleOf` picks the default of the format. */
   captionStyle?: CaptionStyle;
+  /** Optional: without it, word captions are in capitals. */
+  captionCase?: CaptionCase;
   voice: ProjectVoice;
   /** Optional: the style of the AI-generated scenarios (without it, `DEFAULT_IMAGE_STYLE`). */
   style?: ImageStyle;
@@ -92,6 +95,11 @@ export class Project {
   /** The resolved style (declared, or the default of the format). */
   captionStyle(): CaptionStyle {
     return captionStyleOf(this.#profile.format, this.#profile.captionStyle);
+  }
+
+  /** How word captions write their words (declared, or upper case). */
+  captionCase(): CaptionCase {
+    return captionCaseOf(this.#profile.captionCase);
   }
 
   voice(): ProjectVoice {

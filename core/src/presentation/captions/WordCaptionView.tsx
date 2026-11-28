@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { CAPTION_LAYOUTS } from '../../domain/caption/captionLayouts.ts';
+import { captionCaseOf, casedWord } from '../../domain/caption/CaptionCase.ts';
 import { captionWords } from '../../domain/caption/captionWords.ts';
 import { ACTIVE_WORD_SCALE, activeWordMargin, WORD_CAPTION_FONT } from '../../domain/caption/WordCaption.ts';
 import { TEXT_FONT } from '../scenes/fonts.ts';
@@ -24,7 +25,7 @@ const Word: FC<Readonly<{ text: string; active: boolean; size: number }>> = ({ t
 );
 
 /** The word-by-word caption: the group and the active word come from `WordCaption`; this only draws them. */
-export const WordCaptionView: FC<CaptionProps> = ({ words, lineDuration, aspect, format, frame }) => {
+export const WordCaptionView: FC<CaptionProps> = ({ words, lineDuration, aspect, format, frame, captionCase }) => {
   const caption = LAYOUT.caption(captionWords(words, lineDuration), aspect, format);
   const group = caption.groupAt(frame);
   const size = caption.sizeAt(frame);
@@ -34,10 +35,10 @@ export const WordCaptionView: FC<CaptionProps> = ({ words, lineDuration, aspect,
       style={{
         position: 'absolute', left: rectangle.x, top: rectangle.y, width: rectangle.width, height: rectangle.height,
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.32em', whiteSpace: 'nowrap',
-        fontFamily: TEXT_FONT, fontWeight: 900, fontSize: size, lineHeight: WORD_CAPTION_FONT.lineHeight(), textTransform: 'uppercase',
+        fontFamily: TEXT_FONT, fontWeight: 900, fontSize: size, lineHeight: WORD_CAPTION_FONT.lineHeight(),
       }}
     >
-      {group.words.map((text, index) => <Word key={`${index}-${text}`} text={text} active={index === group.active} size={size} />)}
+      {group.words.map((text, index) => <Word key={`${index}-${text}`} text={casedWord(text, captionCaseOf(captionCase))} active={index === group.active} size={size} />)}
     </div>
   );
 };

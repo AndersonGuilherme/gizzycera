@@ -34,6 +34,7 @@ export function projectToDomain(json: ProjectJson, content: ProjectContent): Pro
     aspect: AspectRatio.of(json.aspect),
     brand: json.brand,
     captionStyle: json.captionStyle,
+    captionCase: json.captionCase,
     voice: json.voice,
     style: json.style,
     imageProvider: json.imageProvider,
