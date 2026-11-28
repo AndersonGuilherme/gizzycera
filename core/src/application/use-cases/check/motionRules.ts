@@ -7,7 +7,7 @@ import { cameraPaceProblems, isFastMove } from './cameraPace.ts';
 
 // Shaking the whole frame and rushing it around are what makes viewers with photosensitive epilepsy, vestibular
 // disorders or motion sickness unwell; the engine already keeps the camera safe, the check says when a script asks for more.
-const HARM = 'enjoo e crises em quem tem fotossensibilidade ou labirintite';
+export const HARM = 'enjoo e crises em quem tem fotossensibilidade ou labirintite';
 // About a second: a shake and a move closer than this add up.
 const TOGETHER_SECONDS = 1;
 

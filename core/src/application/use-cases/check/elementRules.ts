@@ -4,7 +4,7 @@ import { closeMatches } from '../../../domain/stage/closeMatches.ts';
 import type { StageState } from '../../../domain/stage/StageState.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import type { LineRule, ProjectRule } from './CheckRule.ts';
-import { addedProblems, changesOf, stageWalk, type StagedLine } from './stageWalk.ts';
+import { addedProblems, changesOf, stagedLine, stageWalk, type StagedLine } from './stageWalk.ts';
 
 type ItemKind = 'prop' | 'animal';
 /** A library item a line names: its library id (`named` when the line wrote it), the colours and the motion it asks for. */
@@ -50,9 +50,9 @@ function unknownMessage(library: SceneLibrary, item: Named): string {
 }
 
 function colorMessages(noun: string, item: Named, facts: ItemFacts): string[] {
-  const slots = facts.colors.join(', ') || 'nenhuma cor';
+  const hint = facts.colors.length > 0 ? `use ${facts.colors.join(', ')}` : `o ${noun} não tem cores`;
   const unknown = Object.keys(item.colors ?? {}).filter((key) => !facts.colors.includes(key));
-  return unknown.map((key) => `cor "${key}" desconhecida no ${noun} "${item.id}" (use ${slots})`);
+  return unknown.map((key) => `cor "${key}" desconhecida no ${noun} "${item.id}" (${hint})`);
 }
 
 function motionMessages(noun: string, item: Named, facts: ItemFacts): string[] {
@@ -95,7 +95,7 @@ function sceneItems(line: Line): Named[] {
 /** Every prop and extra a line places or changes (in its scene, its own changes and its beats) must be in the library. */
 export function elementIdRule(library: SceneLibrary): LineRule {
   return ({ project, line }) => {
-    const staged = stageWalk(project).find((each) => each.line === line);
+    const staged = stagedLine(project, line);
     const stages = staged === undefined ? [] : [staged.before, staged.after];
     const items = [...sceneItems(line), ...changesOf(line).flatMap((changes) => changedItems(changes, stages))];
     return [...new Set(items.flatMap((item) => itemMessages(library, item)))];

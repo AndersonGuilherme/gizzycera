@@ -1,6 +1,7 @@
 import type { Project } from '../../../domain/project/Project.ts';
-import type { Beat, Line } from '../../../domain/script/Line.ts';
-import { STAGE_CHANGE_FIELDS, type StageChanges } from '../../../domain/script/StageElements.ts';
+import type { Line } from '../../../domain/script/Line.ts';
+import type { StageChanges } from '../../../domain/script/StageElements.ts';
+import { stageEventsOf } from '../../../domain/stage/StageEvents.ts';
 import { StageState } from '../../../domain/stage/StageState.ts';
 
 /**
@@ -11,17 +12,13 @@ export type StagedLine = Readonly<{ line: Line; index: number; before: StageStat
 
 type Walk = Readonly<{ stage: StageState | undefined; staged: readonly StagedLine[] }>;
 
-const STAGE_FIELDS: ReadonlySet<string> = new Set(STAGE_CHANGE_FIELDS);
-
-// Only the stage fields of a beat: its scene, expression, pose and sound fields are not stage changes.
-const stageFieldsOf = (beat: Beat): StageChanges =>
-  Object.fromEntries(Object.entries(beat).filter(([field]) => STAGE_FIELDS.has(field))) as StageChanges;
-
-const hasChanges = (changes: StageChanges): boolean => Object.keys(changes).length > 0;
-
-/** The line's own stage changes, then each beat's, leaving out the empty ones. */
+/**
+ * The line's own stage changes, then each beat's, leaving out the empty ones: the events the renderer folds
+ * (`stageEventsOf`), in their order, without their frames.
+ */
 export function changesOf(line: Line): StageChanges[] {
-  return [line.stageChanges(), ...line.beats().map(stageFieldsOf)].filter(hasChanges);
+  const beats = line.beats().map((beat) => ({ frame: 0, changes: beat as Record<string, unknown> }));
+  return stageEventsOf(line, beats).map(({ changes }) => changes);
 }
 
 // A line opening a scenario starts from its scene; one opening a lesson scene clears the stage; any other inherits it.
@@ -41,17 +38,29 @@ function stepper(project: Project) {
   };
 }
 
-const cache = new WeakMap<Project, StagedLine[]>();
+type Walked = Readonly<{ staged: readonly StagedLine[]; byLine: ReadonlyMap<Line, StagedLine> }>;
 
-/** The scenario lines of the project, each with its stage (worked out once per project). */
-export function stageWalk(project: Project): StagedLine[] {
+const cache = new WeakMap<Project, Walked>();
+
+function walked(project: Project): Walked {
   const known = cache.get(project);
   if (known !== undefined) return known;
   const script = project.script();
   const lines = script.lines().each();
-  const walk = lines.reduce<Walk>(stepper(project), { stage: undefined, staged: [] });
-  cache.set(project, [...walk.staged]);
-  return [...walk.staged];
+  const { staged } = lines.reduce<Walk>(stepper(project), { stage: undefined, staged: [] });
+  const walk = { staged, byLine: new Map(staged.map((each) => [each.line, each])) };
+  cache.set(project, walk);
+  return walk;
+}
+
+/** The scenario lines of the project, each with its stage (worked out once per project). */
+export function stageWalk(project: Project): StagedLine[] {
+  return [...walked(project).staged];
+}
+
+/** The stage of one line of the project; `undefined` for a line not on a scenario. */
+export function stagedLine(project: Project, line: Line): StagedLine | undefined {
+  return walked(project).byLine.get(line);
 }
 
 /** The stage problems the line adds: all of an opening line's (its scene's too), the new ones of an inheriting line. */

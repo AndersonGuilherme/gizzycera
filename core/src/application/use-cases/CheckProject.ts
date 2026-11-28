@@ -9,6 +9,8 @@ import { beatRule, firstSceneRule, presenterRule, storyOpeningRule } from './che
 import { presenterCoverRule, scenarioCoverRule } from './check/coverRules.ts';
 import { elementIdRule, stageReferenceRule } from './check/elementRules.ts';
 import { handRule } from './check/handRules.ts';
+import { lightsBlinkRule, moveComfortRule, moveSpeedRule, waitingTargetRule } from './check/elementMotionRules.ts';
+import { pathFrameRule, pathPeakRule } from './check/pathFrameRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
@@ -46,10 +48,13 @@ export class CheckProject {
 
   constructor(dependencies: Dependencies) {
     const { rigs, library } = dependencies;
+    const stage = { library, rigs };
     this.#rules = {
-      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs)],
-      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library)],
-      projectWarnings: [presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule],
+      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule],
+      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule],
+      projectWarnings: [
+        presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
+      ],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule],
     };
   }

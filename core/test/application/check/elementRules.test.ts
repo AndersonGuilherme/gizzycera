@@ -23,6 +23,8 @@ test('a colour key or a motion the item does not have is an error listing what i
   const errors = errorsOf(stageProject([{ scene: FIELD({ props: [{ prop: 'ball', position: 'center', colors: { body: '#ffffff' }, motion: 'spin' }] }) }]));
   assert.ok(errors.includes('1: cor "body" desconhecida no objeto "ball" (use main)'), errors.join('\n'));
   assert.ok(errors.includes('1: o objeto "ball" não tem o movimento "spin" (tem: nenhum)'), errors.join('\n'));
+  const plain = errorsOf(stageProject([{ scene: FIELD({ props: [{ prop: 'door', position: 'center', colors: { leaf: '#ffffff' } }] }) }]));
+  assert.ok(plain.includes('1: cor "leaf" desconhecida no objeto "door" (o objeto não tem cores)'), plain.join('\n'));
 });
 
 test('ids not on stage, duplicates and position names are errors on the line that uses them', () => {
