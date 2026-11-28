@@ -12,20 +12,22 @@ const SCRIPT: ScriptJson = { chapters: ['Um'], lines: [{ id: '01', chapter: 1, s
 
 function setup() {
   const disk = new MemoryDisk();
-  disk.put(FOLDER, 'project.json', { title: 'Gatos', format: 'story', aspect: '9:16', language: 'pt-BR', cast: ['bia', 'narrator', '../../etc/passwd'] });
+  disk.put(FOLDER, 'project.json', { title: 'Gatos', format: 'story', aspect: '9:16', language: 'pt-BR', cast: ['bia', 'miau', 'narrator', '../../etc/passwd'] });
   disk.put(FOLDER, 'cast/bia.json', { id: 'bia', name: 'Bia', rig: 'gizzy' });
+  disk.put(FOLDER, 'cast/miau.json', { id: 'miau', name: 'Miau', rig: 'quadruped' });
   disk.put(FOLDER, 'cast/narrator.json', { id: 'narrator', name: 'Narrador', voice: { id: 'ryan' } });
   disk.put(FOLDER, 'script.json', SCRIPT);
   const core = new FakeScriptCore();
   return { disk, core, service: new ScriptService({ core, disk, grants: grantsFor('/projetos'), saves: new FolderQueue() }) };
 }
 
-test('read gives the profile, the cast (who has a body) and the script; an id that is a path is never read', async () => {
+test('read gives the profile, the cast (who has a body, who has hands) and the script; an id that is a path is never read', async () => {
   const { service } = setup();
   const document = await service.read(FOLDER);
   assert.deepEqual(document, {
     folder: FOLDER, title: 'Gatos', format: 'story', aspect: '9:16', language: 'pt-BR',
-    cast: [{ id: 'bia', name: 'Bia', body: true }, { id: 'narrator', name: 'Narrador', body: false }], script: SCRIPT,
+    cast: [{ id: 'bia', name: 'Bia', body: true, hands: true }, { id: 'miau', name: 'Miau', body: true, hands: false }, { id: 'narrator', name: 'Narrador', body: false, hands: false }],
+    script: SCRIPT,
   });
 });
 
@@ -72,16 +74,18 @@ test('save writes script.json, then answers the check placed on its lines and th
   core.validation = {
     errors: [{ lineId: '02', message: '2 trecho(s) [..] mas 1 beat(s)' }, { file: 'script.json', path: 'lines[0].pose', message: '"dance" inválido' }],
     warnings: [{ message: 'imagem ausente' }],
-    moves: [{ lineId: '02', who: 'kite', seconds: 1.7 }, { lineId: '99', who: 'ball', seconds: 1 }],
+    moves: [{ lineId: '02', who: 'kite', seconds: 1.7 }, { lineId: '02', who: 'ball', seconds: 1 }, { lineId: '99', who: 'ball', seconds: 1 }],
   };
-  const report = await service.save(FOLDER, SCRIPT);
+  const moving: ScriptJson = { ...SCRIPT, lines: [SCRIPT.lines[0]!, { ...SCRIPT.lines[1]!, moves: [{ who: 'kite', path: 'arc', to: 'sky-center' }] }] };
+  const report = await service.save(FOLDER, moving);
   assert.deepEqual(disk.writes, [`${FOLDER}/script.json`]);
   assert.deepEqual(report, {
     errors: [{ line: 1, field: null, message: '2 trecho(s) [..] mas 1 beat(s)' }, { line: 0, field: 'pose', message: '"dance" inválido' }],
     warnings: [{ line: null, field: null, message: 'imagem ausente' }],
     stages: STAGES,
-    // a move's minimum goes to its line by id (a line the script no longer has is left out)
-    moves: [{ line: 1, who: 'kite', seconds: 1.7 }],
+    // a move's minimum goes to its line by id, with the path and target the check saw (a line or a move the script no
+    // longer has is left out)
+    moves: [{ line: 1, who: 'kite', path: 'arc', to: 'sky-center', seconds: 1.7 }],
   });
 });
 

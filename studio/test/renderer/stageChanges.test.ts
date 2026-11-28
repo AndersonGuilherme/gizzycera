@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  holdableIds, lightableIds, litOf, movableIds, movesOf, openableIds, stageSceneAt, withMove, withoutMove, withPropLit, withStageField,
+  filled, handsOn, holdableIds, lightableIds, litChoiceOf, litOf, movableIds, movesOf, onPath, openableIds, stageElementsOf, stageSceneAt, standingOf,
+  withMove, withoutMove, withPropLit, withStageField,
 } from '../../src/renderer/editor/stageChanges.ts';
 import type { LineJson } from '../../src/shared/script.ts';
 import { DOOR, INHERITING, KITE, LAMP, OPENING } from './elementFixtures.ts';
@@ -63,4 +64,53 @@ test("a prop's light: a change of the line (or of its scene's prop), unset leave
   const opening = { ...OPENING, scene: { ...(OPENING.scene as object), props: [{ prop: 'lamp', position: 'right' }] } } as LineJson;
   assert.deepEqual((withPropLit(opening, 'lamp', false).scene as { props: unknown }).props, [{ prop: 'lamp', position: 'right', lit: false }]);
   assert.equal(withPropLit(INHERITING, 'lamp', undefined), INHERITING);
+});
+
+test('only characters with hands hold, give and throw: an animal cast member points but holds nothing', () => {
+  const scene = { type: 'scenario', characters: [{ character: 'nina', position: 'left' }, { character: 'miau', position: 'right' }, { character: 'narrator', position: 'center' }] };
+  const cast = [{ id: 'nina', name: 'Nina', body: true, hands: true }, { id: 'miau', name: 'Miau', body: true, hands: false }, { id: 'narrator', name: 'Narrador', body: false, hands: false }];
+  assert.deepEqual(handsOn({ ...OPENING, scene }, scene, cast), ['nina']);
+  const lists = { hands: ['nina'], characters: ['nina', 'miau'], holdable: ['kite'], targets: ['center', 'kite'] };
+  assert.deepEqual(filled('hold', { character: 'nina' }, lists), { character: 'nina', prop: 'kite' });
+  // with nobody else with hands, a give has no receiver to offer (the check then says what is missing)
+  assert.deepEqual(filled('give', { from: 'nina' }, lists), { from: 'nina', prop: 'kite' });
+  assert.deepEqual(filled('give', { from: 'nina' }, { ...lists, hands: ['nina', 'pino'] }), { from: 'nina', to: 'pino', prop: 'kite' });
+  // a throw's target may stay empty; a point's must not
+  assert.deepEqual(filled('throw', { character: 'nina' }, lists), { character: 'nina', prop: 'kite' });
+  assert.deepEqual(filled('point', { character: 'miau' }, lists), { character: 'miau', at: 'center' });
+});
+
+test('what went off screen (exit-*) on an earlier line is not on stage; an entrance brings it back', () => {
+  const opening: LineJson = { ...OPENING, scene: { ...(OPENING.scene as object), characters: [{ character: 'nina', position: 'left' }], props: [{ prop: 'kite', position: 'left' }, { prop: 'ball', position: 'center' }] }, moves: [{ who: 'ball', path: 'exit-right' }] };
+  const lines: LineJson[] = [opening, { ...INHERITING, moves: [{ who: 'nina', path: 'exit-left' }, { who: 'ball', path: 'enter-left' }] }, { ...INHERITING, id: '03' }];
+  assert.deepEqual(stageElementsOf(INHERITING, stageSceneAt(lines, 1)).map(({ id }) => id), ['kite']);
+  const third = stageSceneAt(lines, 2);
+  assert.deepEqual(stageElementsOf(INHERITING, third), [{ kind: 'prop', id: 'kite', libraryId: 'kite' }, { kind: 'prop', id: 'ball', libraryId: 'ball' }]);
+  assert.deepEqual(third?.characters, []);
+  // the line's own exit fires at its start: what leaves now can still be moved on it
+  assert.deepEqual(movableIds(opening, undefined, [{ id: 'nina', name: 'Nina', body: true }]), ['kite', 'ball', 'nina']);
+});
+
+test('another path keeps the target where it aims, gives one where it must, drops it where it has none', () => {
+  assert.deepEqual(onPath({ who: 'kite', path: 'fall' }, 'arc'), { who: 'kite', path: 'arc', to: 'center' });
+  assert.deepEqual(onPath({ who: 'kite', path: 'arc', to: 'sky-left' }, 'bounce'), { who: 'kite', path: 'bounce', to: 'sky-left' });
+  assert.deepEqual(onPath({ who: 'kite', path: 'fall' }, 'enter-left'), { who: 'kite', path: 'enter-left' });
+  assert.deepEqual(onPath({ who: 'kite', path: 'arc', to: 'left', duration: 2 }, 'exit-right'), { who: 'kite', path: 'exit-right', duration: 2 });
+});
+
+test('a duration against the checked minimum: automatic, stale while the check saw another aim, safe or below', () => {
+  const checked = [{ line: 1, who: 'kite', path: 'arc', to: 'sky-center', seconds: 1.6 }];
+  const move = { who: 'kite', path: 'arc', to: 'sky-center' };
+  assert.deepEqual(standingOf(checked, 1, move), { state: 'safe', seconds: 1.6 });
+  assert.deepEqual(standingOf(checked, 1, { ...move, duration: 0.2 }), { state: 'below', seconds: 1.6 });
+  assert.deepEqual(standingOf(checked, 1, { ...move, duration: 1.6 }), { state: 'safe', seconds: 1.6 });
+  assert.deepEqual(standingOf(checked, 1, { ...move, to: 'sky-left', duration: 0.2 }), { state: 'pending' });
+  assert.deepEqual(standingOf(checked, 1, { ...move, path: 'bounce' }), { state: 'pending' });
+  assert.deepEqual(standingOf(checked, 0, move), { state: 'automatic' });
+});
+
+test("a prop's light as a choice: lit, put out, or left", () => {
+  assert.equal(litChoiceOf(INHERITING, 'lamp'), 'unset');
+  assert.equal(litChoiceOf(withPropLit(INHERITING, 'lamp', true), 'lamp'), 'on');
+  assert.equal(litChoiceOf(withPropLit(INHERITING, 'lamp', false), 'lamp'), 'off');
 });

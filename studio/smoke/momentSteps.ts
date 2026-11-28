@@ -76,6 +76,13 @@ export async function stageMoment(context: Context): Promise<void> {
   await page.evaluate(`document.querySelector('[data-testid="move-duration-0-kite"]').blur()`);
   await page.evaluate(`document.body.style.paddingBottom = ''`);
   await until(async () => (await kiteMove(home))?.duration === Number(minimum), `leaving the field raises 0.2 s to the safe ${minimum} s`);
+  // A farther target makes the kept duration too fast: once the check has planned the new arc, the field says so and
+  // "usar X s" raises it (it never clamps on a stale minimum).
+  await choose(page, '[data-testid="move-to-0-kite"]', 'far-left');
+  await page.untilText('[data-testid="move-minimum-0-kite"]', /Abaixo do mínimo seguro \(\d+\.\d s\)/);
+  const farther = String(await page.evaluate(`document.querySelector('[data-testid="move-minimum-0-kite"]').innerText`)).match(/(\d+\.\d) s/)![1]!;
+  await page.click('[data-testid="move-use-minimum-0-kite"]');
+  await until(async () => (await kiteMove(home))?.duration === Number(farther), `"usar ${farther} s" raises the duration`);
   await page.until('[data-testid="save-status"][data-status="saved"]');
   await page.click('[data-testid="go-home"]');
   await page.click('[data-testid="project-um-robo-aprende-a-cozinhar"] [data-testid="project-open"]');

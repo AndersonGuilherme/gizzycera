@@ -82,11 +82,13 @@ export class ScriptService {
 
   async #cast(folder: string, ids: unknown): Promise<readonly EditorCastMember[]> {
     const plain = (Array.isArray(ids) ? ids : []).map(textOf).filter((id) => PLAIN_ID.test(id));
-    return Promise.all(plain.map((id) => this.#member(folder, id)));
+    const handed = await this.#dependencies.core.rigsWithHands();
+    return Promise.all(plain.map((id) => this.#member(folder, id, handed)));
   }
 
-  async #member(folder: string, id: string): Promise<EditorCastMember> {
+  async #member(folder: string, id: string, handed: readonly string[]): Promise<EditorCastMember> {
     const json = (await this.#dependencies.disk.readJson(folder, `cast/${id}.json`).catch(() => ({}))) as Json;
-    return { id, name: textOf(json.name) || id, body: typeof json.rig === 'string' || isObject(json.parameters) };
+    const body = typeof json.rig === 'string' || isObject(json.parameters);
+    return { id, name: textOf(json.name) || id, body, hands: body && handed.includes(textOf(json.rig)) };
   }
 }

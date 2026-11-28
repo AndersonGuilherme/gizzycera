@@ -58,5 +58,7 @@ export interface ScriptCore {
   /** The revised script, never saved; a GenerationFailure when the AI never reached a valid one, an AbortError when cancelled. */
   revise(request: RevisionRequest, job: RevisionJob): Promise<RevisedScript>;
   vocabulary(): Promise<Vocabulary>;
+  /** The rigs whose characters have hands. */
+  rigsWithHands(): Promise<readonly string[]>;
   checkScene(scene: unknown): Promise<readonly SceneProblem[]>;
 }

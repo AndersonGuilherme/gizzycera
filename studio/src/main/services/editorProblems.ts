@@ -1,4 +1,4 @@
-import type { EditorProblem, MoveMinimum, ScriptJson } from '../../shared/script.ts';
+import type { CheckedMove, EditorProblem, ScriptJson } from '../../shared/script.ts';
 import type { Validation, ValidationProblem } from '../ports/ScriptCore.ts';
 
 // `lines[3].beats[0].pose` → the line 3, its field `beats` and the rest of the path inside it, `[0].pose`.
@@ -33,10 +33,18 @@ export function editorProblemOf(problem: ValidationProblem, script: ScriptJson):
   return byLineId(problem, script) ?? byPath(problem) ?? wholeProject(problem);
 }
 
-/** The moves' safe minimums by line index (a line id the script no longer has is left out). */
-export function movesOf(validation: Validation, script: ScriptJson): readonly MoveMinimum[] {
+type Move = Readonly<{ who?: unknown; path?: unknown; to?: unknown }>;
+const moveIn = (moves: unknown, who: string): Move | undefined => (Array.isArray(moves) ? (moves as Move[]).find((move) => move?.who === who) : undefined);
+
+/**
+ * The moves' safe minimums by line index, with the path and target of the move as the checked script wrote it (the
+ * editor compares them with the move as it is now); a line or a move the script no longer has is left out.
+ */
+export function movesOf(validation: Validation, script: ScriptJson): readonly CheckedMove[] {
   return (validation.moves ?? []).flatMap(({ lineId, who, seconds }) => {
     const line = script.lines.findIndex(({ id }) => id === lineId);
-    return line < 0 ? [] : [{ line, who, seconds }];
+    const move = moveIn(script.lines[line]?.moves, who);
+    if (move === undefined) return [];
+    return [{ line, who, path: String(move.path), ...(move.to === undefined ? {} : { to: move.to }), seconds }];
   });
 }

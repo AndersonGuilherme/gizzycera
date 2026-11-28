@@ -1,9 +1,9 @@
 // "Neste momento": what a line makes happen on stage when it starts — the moves, a hold, give, throw or point, the
 // wind, the lights, a prop opening or its own light. Each is a field of the line (core's StageChanges).
-import type { LibraryEntry } from 'gizzycera-core/src/presentation/studio/index.ts';
-import type { EditorCastMember, LineJson } from '../../shared/script.ts';
-import { idOf, isScenario, KINDS, LISTS, listOf, sceneAt, withElementPatch, withKey, type Json, type Kind } from './sceneElements.ts';
-import type { SceneJson } from './sceneTemplates.ts';
+import type { CheckedMove, LineJson } from '../../shared/script.ts';
+import { idOf, isScenario, listOf, withElementPatch, withKey, type Json } from './sceneElements.ts';
+
+export { charactersOn, handsOn, holdableIds, lightableIds, movableIds, openableIds, stageElementsOf, stageSceneAt } from './stageCast.ts';
 
 export type StageField = 'moves' | 'hold' | 'give' | 'throw' | 'point' | 'wind' | 'lights' | 'open';
 /** A move as the script writes it (`duration` in seconds; none: the engine's safe, comfortable pace). */
@@ -31,61 +31,59 @@ export const withoutMove = (line: LineJson, who: string): LineJson => withMoves(
 /** The line with an interaction or a reaction set (undefined removes the field). */
 export const withStageField = (line: LineJson, field: Exclude<StageField, 'moves'>, value: unknown): LineJson => withKey(line, field, value) as LineJson;
 
-// A list after a line's changes: what it takes out goes, what it adds (it names a library item) comes; a patch changes no id.
-function changedList(kind: Kind, base: readonly Json[], changes: readonly Json[]): readonly Json[] {
-  const removed = new Set(changes.filter((change) => change.remove === true).map((change) => idOf(kind, change)));
-  return [...base.filter((element) => !removed.has(idOf(kind, element))), ...changes.filter((change) => change[kind] !== undefined && change.remove !== true)];
+// The paths that aim somewhere: an arc and a bounce must (core refuses them without `to`), an entrance may.
+const AIMED: Readonly<Record<string, 'required' | 'optional'>> = { arc: 'required', bounce: 'required', 'enter-left': 'optional', 'enter-right': 'optional' };
+/** Where a new move or a required target aims first. */
+export const FIRST_TARGET = 'center';
+
+/** Whether a path aims at a target: one it must have, one it may have, or none. */
+export const aimOf = (path: string): 'required' | 'optional' | undefined => AIMED[path];
+
+/** The move on another path: a target kept where the path aims, given where it must, dropped where it has none. */
+export function onPath(move: MoveJson, path: string): MoveJson {
+  const aim = aimOf(path);
+  const to = aim && (move.to ?? (aim === 'required' ? FIRST_TARGET : undefined));
+  return withKey({ ...move, path }, 'to', to) as MoveJson;
 }
 
-const changedScene = (scene: SceneJson, line: Json): SceneJson =>
-  KINDS.reduce((current, kind) => withKey(current, LISTS[kind], changedList(kind, listOf(current, kind), listOf(line, kind))) as SceneJson, scene);
+/**
+ * How a move's duration stands against the safe minimum of the last check: `automatic` (no minimum known: empty is the
+ * engine's own pace), `pending` (the check saw another path or target: its minimum is stale), `safe` or `below`.
+ */
+export type Standing = Readonly<{ state: 'automatic' | 'pending' | 'safe' | 'below'; seconds?: number }>;
 
-/** The stage a line starts from: its scenario with the elements the lines above it (in the same scene) added or took out. */
-export function stageSceneAt(lines: readonly LineJson[], index: number): SceneJson | undefined {
-  const at = sceneAt(lines, index);
-  if (!isScenario(at?.scene)) return undefined;
-  return lines.slice(at.index + 1, index).reduce(changedScene, at.scene);
+const sameAim = (checked: CheckedMove, move: MoveJson): boolean => checked.path === move.path && JSON.stringify(checked.to) === JSON.stringify(move.to);
+
+export function standingOf(checked: readonly CheckedMove[], index: number, move: MoveJson): Standing {
+  const mine = checked.filter(({ line, who }) => line === index && who === move.who);
+  if (mine.length === 0) return { state: 'automatic' };
+  if (!mine.every((known) => sameAim(known, move))) return { state: 'pending' };
+  const seconds = Math.max(...mine.map((known) => known.seconds));
+  return { state: move.duration !== undefined && move.duration < seconds ? 'below' : 'safe', seconds };
 }
 
-// What stands on stage while the line plays: the scenario it opens, or `scene` (the stage above it) after its own changes.
-const stageOf = (line: LineJson, scene: unknown): SceneJson | undefined => {
-  if (isScenario(line.scene)) return line.scene;
-  return isScenario(scene) ? changedScene(scene, line) : undefined;
+export type Interaction = 'hold' | 'give' | 'throw' | 'point';
+/** The lists "Neste momento" offers: characters with hands, any character with a body, holdable props, aims. */
+export type StageLists = Readonly<Record<'hands' | 'characters' | 'holdable' | 'targets', readonly string[]>>;
+/** One field of an interaction and the list it picks from; `optional` may stay empty (a throw without a target). */
+export type Slot = Readonly<{ key: string; list: keyof StageLists; optional?: true }>;
+
+/** The fields of each interaction; the first is who does it (empty: the interaction goes). Holding needs hands. */
+export const INTERACTIONS: Readonly<Record<Interaction, readonly Slot[]>> = {
+  hold: [{ key: 'character', list: 'hands' }, { key: 'prop', list: 'holdable' }],
+  give: [{ key: 'from', list: 'hands' }, { key: 'to', list: 'hands' }, { key: 'prop', list: 'holdable' }],
+  throw: [{ key: 'character', list: 'hands' }, { key: 'prop', list: 'holdable' }, { key: 'to', list: 'targets', optional: true }],
+  point: [{ key: 'character', list: 'characters' }, { key: 'at', list: 'targets' }],
 };
 
-const charactersOf = (scene: SceneJson | undefined): readonly string[] =>
-  (Array.isArray(scene?.characters) ? (scene.characters as Json[]) : []).flatMap(({ character }) => (typeof character === 'string' ? [character] : []));
-
-/** The characters with a body on stage during the line (`scene`: the stage above it, for a line that does not open one). */
-export function charactersOn(line: LineJson, scene: unknown, cast: readonly EditorCastMember[]): readonly string[] {
-  return charactersOf(stageOf(line, scene)).filter((id) => cast.some((member) => member.id === id && member.body));
+/** The interaction with each empty required field set to the first option no other field already uses. */
+export function filled(kind: Interaction, current: Json, lists: StageLists): Json {
+  return INTERACTIONS[kind].reduce((value, slot) => {
+    if (value[slot.key] !== undefined || slot.optional) return value;
+    const taken = Object.values(value);
+    return withKey(value, slot.key, lists[slot.list].find((option) => !taken.includes(option)));
+  }, current);
 }
-
-/** What can move during the line: the elements on stage for it, then the characters with a body. */
-export function movableIds(line: LineJson, scene: unknown, cast: readonly EditorCastMember[]): readonly string[] {
-  const stage = stageOf(line, scene);
-  const elements = stage ? KINDS.flatMap((kind) => listOf(stage, kind).map((element) => idOf(kind, element))) : [];
-  return [...elements, ...charactersOn(line, scene, cast)];
-}
-
-type EntryTest = (entry: LibraryEntry) => boolean;
-
-// The props on stage whose library item passes `test`.
-function propIdsWhere(stage: SceneJson | undefined, entries: readonly LibraryEntry[], test: EntryTest): readonly string[] {
-  const props = listOf(stage ?? {}, 'prop');
-  const passes = (element: Json) => entries.some((entry) => entry.kind === 'prop' && entry.id === element.prop && test(entry));
-  return props.filter(passes).map((element) => idOf('prop', element));
-}
-
-/** The props a hand can hold during the line (`scene`: the stage above it; the line's own scene by default). */
-export const holdableIds = (line: LineJson, entries: readonly LibraryEntry[], scene: unknown = line.scene): readonly string[] =>
-  propIdsWhere(stageOf(line, scene), entries, (entry) => entry.holdable);
-/** The props that open and close. */
-export const openableIds = (line: LineJson, entries: readonly LibraryEntry[], scene: unknown = line.scene): readonly string[] =>
-  propIdsWhere(stageOf(line, scene), entries, (entry) => entry.motions.includes('open'));
-/** The props with a light of their own (a lamp, a screen). */
-export const lightableIds = (line: LineJson, entries: readonly LibraryEntry[], scene: unknown = line.scene): readonly string[] =>
-  propIdsWhere(stageOf(line, scene), entries, (entry) => entry.motions.includes('light'));
 
 const ownProp = (line: LineJson, id: string): Json | undefined => listOf(isScenario(line.scene) ? line.scene : line, 'prop').find((element) => idOf('prop', element) === id);
 
@@ -107,3 +105,10 @@ export function withPropLit(line: LineJson, id: string, lit: boolean | undefined
   if (lit === undefined) return line;
   return { ...line, props: [...listOf(line, 'prop'), { id, lit }] };
 }
+
+/** A prop's own light as the choice shows it: lit, put out, or left as it was. */
+export type LitChoice = 'on' | 'off' | 'unset';
+const LIT_CHOICES: Readonly<Record<LitChoice, boolean | undefined>> = { on: true, off: false, unset: undefined };
+export const LIT_CHOICE_ORDER = Object.keys(LIT_CHOICES) as LitChoice[];
+export const litChoiceOf = (line: LineJson, id: string): LitChoice => LIT_CHOICE_ORDER.find((choice) => LIT_CHOICES[choice] === litOf(line, id))!;
+export const litOfChoice = (choice: LitChoice): boolean | undefined => LIT_CHOICES[choice];

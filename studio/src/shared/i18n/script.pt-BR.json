@@ -372,7 +372,6 @@
   "interactionSlot.prop": "objeto",
   "interactionSlot.at": "para onde",
   "editor.reactions": "Reações",
-  "editor.wind": "vento",
   "editor.windOn": "O vento muda nesta fala",
   "editor.windStrength": "força: {strength}",
   "editor.windFrom": "vem da",
@@ -380,7 +379,6 @@
   "editor.lights": "luzes",
   "editor.lightsHint": "Uma mudança por vez: deixe ao menos 1 s entre uma e outra (luz piscando pode fazer mal).",
   "editor.open": "abre/fecha",
-  "editor.openProp": "objeto",
   "editor.openClosed": "fecha",
   "editor.propLight": "luz de {name}",
   "light.on": "acesas",
@@ -398,5 +396,9 @@
   "path.fly-across": "atravessa voando",
   "path.fall": "cai",
   "path.bounce": "quica",
-  "path.points": "por pontos"
+  "path.points": "por pontos",
+  "editor.moveCalculating": "calculando…",
+  "editor.moveBelowSafe": "Abaixo do mínimo seguro ({seconds} s)",
+  "editor.useMinimum": "usar {seconds} s",
+  "editor.nobodyWithHands": "Ninguém com mãos em cena: só quem tem mãos segura, entrega ou joga."
 }

@@ -34,10 +34,14 @@
 .moment-group { border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .moment-group > legend { padding: 0 4px; font-size: 12px; font-weight: 800; color: var(--chalk-dim); text-transform: uppercase; letter-spacing: 0.04em; }
 .moment-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; }
-.moment-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; width: 100%; }
+.moment-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; width: 100%; }
+.moment-row .field-label { white-space: nowrap; }
 .moment-row > .field { width: 150px; }
 .moment-row > .field:has(.segmented) { width: auto; }
 .moment-row > p { flex-basis: 100%; margin: 0; }
-.moment-name { width: 64px; font-size: 13px; font-weight: 700; color: var(--chalk); padding-bottom: 8px; }
-.move-duration { width: 170px; }
+.moment-row > .chalk-button.quiet { margin-top: 22px; }
+.moment-name { width: 64px; font-size: 13px; font-weight: 700; color: var(--chalk); padding-top: 26px; }
+.moment-row > .move-duration { width: 190px; display: flex; flex-direction: column; gap: 4px; }
+/* The hint keeps its room (up to two lines), so the row does not jump as it changes. */
+.move-hint { min-height: 2.7em; line-height: 1.35; }
 .move-duration .chalk-input.seconds { width: 100%; }

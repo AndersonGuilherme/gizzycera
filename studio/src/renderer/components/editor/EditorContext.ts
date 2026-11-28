@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
-import type { EditorProblem, MoveMinimum, ScriptDocument, ScriptJson, Vocabulary } from '../../../shared/script.ts';
+import type { EditorProblem, CheckedMove, ScriptDocument, ScriptJson, Vocabulary } from '../../../shared/script.ts';
 
 /** What every part of the editor reads and how it changes the script (`key`: what is typed, for one undo step). */
 export type EditorTools = Readonly<{
@@ -11,7 +11,7 @@ export type EditorTools = Readonly<{
   errors: readonly EditorProblem[];
   warnings: readonly EditorProblem[];
   /** The safe minimum of each move a line asks, from the last check. */
-  moves: readonly MoveMinimum[];
+  moves: readonly CheckedMove[];
   edit: (change: (script: ScriptJson) => ScriptJson, key?: string) => void;
   selected: number | null;
   select: (line: number | null) => void;

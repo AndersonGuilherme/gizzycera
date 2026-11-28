@@ -158,6 +158,10 @@ export class FakeScriptCore implements ScriptCore {
     return this.reviser(request, job);
   }
 
+  async rigsWithHands(): Promise<readonly string[]> {
+    return ['gizzy'];
+  }
+
   async vocabulary(): Promise<Vocabulary> {
     return { poses: ['neutral'], expressions: [], looks: [], sounds: [], sceneTypes: ['talk'], backgrounds: [], positions: [], directions: [], cameraMoves: [], effects: [], cardVariants: [], terminalTones: [], elementPositions: [], paths: [], lights: [], propLayers: [], windSides: [] };
   }

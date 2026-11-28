@@ -32,7 +32,12 @@ export function checkScene(scene: unknown): readonly Problem[] {
 
 export type { MoveMinimum };
 
+const RIGS = new RigCatalogFromRegistry(rigRegistry);
+
 /** The safe minimum of each move a line asks (the editor shows it next to the move's duration). */
 export function moveMinimums(project: Project): readonly MoveMinimum[] {
-  return safeMoveMinimums(project, { library: SCENE_LIBRARY, rigs: new RigCatalogFromRegistry(rigRegistry) });
+  return safeMoveMinimums(project, { library: SCENE_LIBRARY, rigs: RIGS });
 }
+
+/** The rigs whose characters have hands (only they hold, give and throw). */
+export const rigsWithHands = (): readonly string[] => RIGS.ids().filter((rig) => RIGS.hand(rig, 'neutral') !== undefined);

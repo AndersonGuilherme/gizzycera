@@ -6,7 +6,8 @@ export type LineJson = Readonly<Record<string, unknown>> & Readonly<{ id: string
 export type ScriptJson = Readonly<{ chapters: readonly string[]; lines: readonly LineJson[] }>;
 
 /** Someone of the cast: `body` false for a voice without a body (the narrator). */
-export type EditorCastMember = Readonly<{ id: string; name: string; body: boolean }>;
+/** `hands`: its rig has hands (it can hold, give and throw); an animal or the narrator has none. */
+export type EditorCastMember = Readonly<{ id: string; name: string; body: boolean; hands: boolean }>;
 
 /** What the editor opens: the project's profile, its cast and its script as JSON (a broken script still opens). */
 export type ScriptDocument = Readonly<{
@@ -21,10 +22,13 @@ export type ScriptDocument = Readonly<{
 
 /** A problem of the check: `line` is the index of the line (null: the whole project), `field` the line's field, if known. */
 export type EditorProblem = Readonly<{ line: number | null; field: string | null; message: string }>;
-/** The safe minimum, in seconds, of the move of `who` a line asks (rounded up as the check shows it: following it passes). */
-export type MoveMinimum = Readonly<{ line: number; who: string; seconds: number }>;
+/**
+ * A move the last check planned: the line, who, the path and target it saw (to tell when it is stale) and its safe
+ * minimum in seconds (rounded up as the check shows it: following it passes). Core's own type is `MoveMinimum`.
+ */
+export type CheckedMove = Readonly<{ line: number; who: string; path: string; to?: unknown; seconds: number }>;
 /** After each save: the check (errors and warnings), the stages (core's ProjectStages) and the moves' safe minimums. */
-export type EditorReport = Readonly<{ errors: readonly EditorProblem[]; warnings: readonly EditorProblem[]; stages: readonly StageBrief[]; moves?: readonly MoveMinimum[] }>;
+export type EditorReport = Readonly<{ errors: readonly EditorProblem[]; warnings: readonly EditorProblem[]; stages: readonly StageBrief[]; moves?: readonly CheckedMove[] }>;
 
 /** One problem of a scene checked alone: the field inside the scene and the message. */
 export type SceneProblem = Readonly<{ path: string; message: string }>;

@@ -83,6 +83,10 @@ export class GizzyScriptCore implements ScriptCore {
     return revisedScript(request, job, this.#rehearsal);
   }
 
+  async rigsWithHands(): Promise<readonly string[]> {
+    return [...(await coreEditing()).rigsWithHands()];
+  }
+
   async vocabulary(): Promise<Vocabulary> {
     return structuredClone((await coreEditing()).scriptVocabulary());
   }
