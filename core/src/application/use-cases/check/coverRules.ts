@@ -25,7 +25,8 @@ function figureOf(spot: Spot, stance: Stance): Figure {
   return { id: spot.character, head, body };
 }
 
-function figuresOf(project: Project, spots: readonly Spot[], rigs: RigCatalog): Figure[] {
+/** The characters of the spots that have a rig: each one's head and body, as its rig draws it there. */
+export function figuresOf(project: Project, spots: readonly Spot[], rigs: RigCatalog): Figure[] {
   return spots.flatMap((spot) => {
     const stance = stanceOf(project, spot, rigs);
     return stance ? [figureOf(spot, stance)] : [];

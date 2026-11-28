@@ -17,8 +17,8 @@ const BALL_FIELD: ScenarioScene = { type: 'scenario', background: { vector: 'fie
 // exit-right from center in 16:9 travels 0.65 frame widths: the safe minimum (smooth) is 1.5 × 0.65 / 0.6 = 1.625 s
 test('a move asked faster than 0.6 frame widths per second is an error with the safe duration', () => {
   const { errors } = check(stageProject([{ scene: BALL_FIELD, moves: [{ who: 'ball', path: 'exit-right', duration: 0.5 }] }]));
-  assert.match(messages(errors), /o movimento de "ball" pede 0\.5 s, mas o mais rápido seguro é 1\.6 s/);
-  // the suggestion rounds up, so following it passes: 1.625 → "use 1.7 ou mais"
+  assert.match(messages(errors), /o movimento de "ball" pede 0\.5 s, mas o mais rápido seguro é 1\.7 s/);
+  // the minimum shown rounds up (both places), so following it passes: 1.625 → 1.7
   assert.match(messages(errors), /tire "duration" ou use 1\.7 ou mais/);
   const followed = check(stageProject([{ scene: BALL_FIELD, moves: [{ who: 'ball', path: 'exit-right', duration: 1.7 }] }]));
   assert.deepEqual(followed.errors, []);

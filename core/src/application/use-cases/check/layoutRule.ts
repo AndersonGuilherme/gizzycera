@@ -66,6 +66,15 @@ export function textBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine
   return sceneBoxes(dependencies.layouts, placed).plus(overlayBoxes(placed)).with(captionBox(dependencies, placed));
 }
 
+/**
+ * What a line of a scene run shows of text: the scene's text boxes and the frame of the line that opened the run (a line
+ * that inherits the scene still shows them), and the line's own caption.
+ */
+export function runTextBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine, opening: Line): Boxes {
+  const opened = { ...placed, line: opening };
+  return sceneBoxes(dependencies.layouts, opened).plus(overlayBoxes(opened)).with(captionBox(dependencies, placed));
+}
+
 // During the hold the label takes the caption place, so it is checked against the scene and the frame, not the caption.
 function holdMessages({ project, line, sceneType }: PlacedLine, others: Boxes, safeArea: Box): string[] {
   const hold = lineHold(line, line.scene(), project.language());

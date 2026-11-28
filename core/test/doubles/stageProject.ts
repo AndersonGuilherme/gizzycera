@@ -3,7 +3,8 @@ import { Cast } from '../../src/domain/cast/Cast.ts';
 import { Character } from '../../src/domain/cast/Character.ts';
 import { Project } from '../../src/domain/project/Project.ts';
 import { Chapter } from '../../src/domain/script/Chapter.ts';
-import { Line, type Beat } from '../../src/domain/script/Line.ts';
+import type { Pose } from '../../src/domain/cast/PoseAndExpression.ts';
+import { Line, type Beat, type Reaction } from '../../src/domain/script/Line.ts';
 import { Lines } from '../../src/domain/script/Lines.ts';
 import type { Scene } from '../../src/domain/script/Scene.ts';
 import { Script } from '../../src/domain/script/Script.ts';
@@ -12,7 +13,7 @@ import { AspectRatio } from '../../src/domain/values/AspectRatio.ts';
 import { CharacterId } from '../../src/domain/values/CharacterId.ts';
 import { Language } from '../../src/domain/values/Language.ts';
 
-export type StageTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[] } & StageChanges>;
+export type StageTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[]; pose?: Pose; reaction?: Reaction } & StageChanges>;
 
 const TEXT = 'Olha só o que tem aqui no campo hoje.';
 

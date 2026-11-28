@@ -36,9 +36,9 @@ function moveRule(facts: StageFacts, judges: readonly Judge[]): ProjectRule {
 
 const tooFast: Judge = ({ move, standard }) => {
   if (move.asked === undefined || move.asked >= standard) return undefined;
-  // The suggestion rounds up, so a duration that follows it passes.
-  const [asked, minimum, suggested] = [secondsText(move.asked), secondsText(standard), ceilingText(standard)];
-  return `o movimento de "${move.who}" pede ${asked} s, mas o mais rápido seguro é ${minimum} s (até 0.6 da largura do quadro por segundo; arremessos até 1.0 por 0.4 s): mais rápido pode causar ${HARM}; tire "duration" ou use ${suggested} ou mais`;
+  // The minimum rounds up, so the value shown is itself safe and a duration that follows it passes.
+  const [asked, minimum] = [secondsText(move.asked), ceilingText(standard)];
+  return `o movimento de "${move.who}" pede ${asked} s, mas o mais rápido seguro é ${minimum} s (até 0.6 da largura do quadro por segundo; arremessos até 1.0 por 0.4 s): mais rápido pode causar ${HARM}; tire "duration" ou use ${minimum} ou mais`;
 };
 
 const nearLimit: Judge = ({ move, standard }) => {

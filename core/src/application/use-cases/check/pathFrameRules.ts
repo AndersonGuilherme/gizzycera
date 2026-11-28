@@ -1,12 +1,11 @@
 import type { Project } from '../../../domain/project/Project.ts';
-import { Stance } from '../../../domain/scenario/Stance.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
 import type { StageChanges, Target } from '../../../domain/script/StageElements.ts';
-import { PropFrame } from '../../../domain/stage/PropFrame.ts';
+import { ElementBoxes } from '../../../domain/stage/ElementBoxes.ts';
 import type { StageFrames } from '../../../domain/stage/StageFrames.ts';
 import type { PlannedMove, StageView } from '../../../domain/stage/StageView.ts';
 import type { LineRule, Problem, ProjectRule } from './CheckRule.ts';
-import { plannedRun, type StageFacts } from './checkAnchors.ts';
+import { animalStances, plannedRun, type StageFacts } from './checkAnchors.ts';
 import { estimatedRuns, lineAt } from './stageTracks.ts';
 import { changesOf } from './stageWalk.ts';
 
@@ -45,23 +44,11 @@ const SAMPLES = 64;
 type Span = Readonly<{ top: number; bottom: number }>;
 type Planned = Readonly<{ project: Project; frames: StageFrames; facts: StageFacts }>;
 
-const spanOfBox = (box: Readonly<{ y: number; height: number }>): Span => ({ top: box.y, bottom: box.y + box.height });
-
-function propSpan(view: StageView, who: string, facts: StageFacts): Span | undefined {
-  const prop = view.props.find(({ id }) => id === who);
-  const propFacts = prop && facts.library.prop(prop.prop);
-  return propFacts && spanOfBox(PropFrame.of(propFacts).rectangleFor(prop!.ground, prop!.height));
-}
-
-function extraSpan(view: StageView, who: string, facts: StageFacts): Span | undefined {
-  const extra = view.extras.find(({ id }) => id === who);
-  const animal = extra && facts.library.animal(extra.animal);
-  const stance = animal && facts.rigs.stance(animal.rig, animal.parameters);
-  return stance && spanOfBox(Stance.of(stance).boxFor(extra!.spot));
-}
-
 /** The top and bottom of the element's drawing in this frame; none when it is not drawn (or is a character). */
-const spanOf = (view: StageView, who: string, facts: StageFacts): Span | undefined => propSpan(view, who, facts) ?? extraSpan(view, who, facts);
+function spanOf(view: StageView, who: string, facts: StageFacts): Span | undefined {
+  const drawn = ElementBoxes.of(view, facts.library, animalStances(facts.rigs)).find(({ id }) => id === who);
+  return drawn && { top: drawn.box.y, bottom: drawn.box.y + drawn.box.height };
+}
 
 function offFrame(point: Point, project: Project): boolean {
   const aspect = project.aspect();

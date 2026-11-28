@@ -4,6 +4,7 @@ import type { Stance } from '../../../domain/scenario/Stance.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
 import type { ScenarioScene } from '../../../domain/script/Scene.ts';
 import type { CharacterAnchor } from '../../../domain/script/StageElements.ts';
+import type { AnimalStances } from '../../../domain/stage/ElementBoxes.ts';
 import { StageFrames } from '../../../domain/stage/StageFrames.ts';
 import type { AnchorResolver, StageContext } from '../../../domain/stage/StageView.ts';
 import { CharacterId } from '../../../domain/values/CharacterId.ts';
@@ -24,7 +25,8 @@ const ANCHORS: Readonly<Record<CharacterAnchor, (figure: Figure) => Point | unde
   feet: ({ spot }) => ({ x: spot.x, y: spot.y }),
 };
 
-function rigOf(project: Project, character: string): string | undefined {
+/** The rig of a cast member (`undefined`: not in the cast, or without a body). */
+export function rigOf(project: Project, character: string): string | undefined {
   const cast = project.cast();
   const id = CharacterId.of(character);
   return cast.contains(id) ? cast.character(id).rig() : undefined;
@@ -55,6 +57,9 @@ export function checkAnchors(project: Project, scene: ScenarioScene, rigs: RigCa
 }
 
 export type StageFacts = Readonly<{ library: SceneLibrary; rigs: RigCatalog }>;
+
+/** Where each animal's rig draws it, for `ElementBoxes`. */
+export const animalStances = (rigs: RigCatalog): AnimalStances => (animal) => rigs.stance(animal.rig, animal.parameters);
 
 function contextOf(project: Project, run: EstimatedRun, facts: StageFacts): StageContext {
   return { aspect: project.aspect(), motion: project.motion(), facts: facts.library, anchorOf: checkAnchors(project, run.base, facts.rigs) };

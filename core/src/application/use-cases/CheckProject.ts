@@ -11,6 +11,8 @@ import { elementIdRule, stageReferenceRule } from './check/elementRules.ts';
 import { handRule } from './check/handRules.ts';
 import { lightsBlinkRule, moveComfortRule, moveSpeedRule, waitingTargetRule } from './check/elementMotionRules.ts';
 import { pathFrameRule, pathPeakRule } from './check/pathFrameRules.ts';
+import { elementCoverRule, elementFrameRule } from './check/elementCoverRules.ts';
+import { heldFaceRule } from './check/heldPropRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
@@ -55,7 +57,7 @@ export class CheckProject {
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
       ],
-      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule],
+      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldFaceRule(stage)],
     };
   }
 
