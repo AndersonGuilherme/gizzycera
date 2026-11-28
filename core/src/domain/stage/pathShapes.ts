@@ -5,7 +5,8 @@ import type { Point } from '../script/SceneElements.ts';
 import type { PathKind } from '../script/StageElements.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 
-export type PathRequest = Readonly<{ kind: PathKind; from: Point; to?: Point; points?: readonly Point[]; aspect: AspectRatio }>;
+/** `here`: a fly-across starts at `from` (the element is on stage) instead of the edge nearest to it. */
+export type PathRequest = Readonly<{ kind: PathKind; from: Point; to?: Point; points?: readonly Point[]; aspect: AspectRatio; here?: boolean }>;
 /** A path as a polyline of `SAMPLES + 1` points (a `points` path is as dense as its curve needs). */
 export type PathShape = (request: PathRequest) => Point[];
 
@@ -42,9 +43,10 @@ function arc(request: PathRequest): Point[] {
   return sampled((progress) => lerp(lerp(from, control, progress), lerp(control, to, progress), progress));
 }
 
-function flyAcross({ from, aspect }: PathRequest): Point[] {
+function flyAcross({ from, aspect, here }: PathRequest): Point[] {
   const { width, height } = { width: aspect.width(), height: aspect.height() };
-  const [near, far] = from.x <= width / 2 ? [-MARGIN * width, (1 + MARGIN) * width] : [(1 + MARGIN) * width, -MARGIN * width];
+  const [edge, far] = from.x <= width / 2 ? [-MARGIN * width, (1 + MARGIN) * width] : [(1 + MARGIN) * width, -MARGIN * width];
+  const near = here ? from.x : edge;
   const wave = (progress: number) => (progress === 1 ? 0 : WAVE * height * Math.sin(2 * Math.PI * progress));
   return sampled((progress) => ({ x: near + (far - near) * progress, y: from.y + wave(progress) }));
 }

@@ -145,6 +145,15 @@ test('a prop switched off fades over the light ramp (0.8 s), eased, never in one
   assert.ok(ball(view.at(11)).lit > 0.95);
   assert.equal(ball(view.at(10 + 24)).lit, 0);
 });
+test('a lit prop added mid-run fades in over the light ramp (no flash); one added at the run start is lit at once', () => {
+  const view = frames([{ frame: 10, changes: { props: [{ id: 'lamp', prop: 'ball', position: 'left' }] } }]);
+  const lamp = (frame: number) => view.at(frame).props.find(({ id }) => id === 'lamp')!.lit;
+  assert.equal(lamp(10), 0);
+  assert.ok(lamp(22) > 0.2 && lamp(22) < 0.8, `${lamp(22)}`);
+  assert.equal(lamp(10 + 24), 1);
+  const opening = frames([{ frame: 0, changes: { props: [{ id: 'lamp', prop: 'ball', position: 'left' }] } }]);
+  assert.equal(opening.at(0).props.find(({ id }) => id === 'lamp')!.lit, 1);
+});
 test('extras stand on their spot and walk along their moves', () => {
   const scene: ScenarioScene = { ...BASE, extras: [{ animal: 'cat', position: 'far-right' }] };
   const view = StageFrames.of({ base: scene, events: [{ frame: 0, changes: { moves: [{ who: 'cat', path: 'exit-right' }] } }] }, context());

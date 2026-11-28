@@ -1,7 +1,6 @@
 import { useState, type ComponentProps, type FC } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { BackgroundSource } from '../../../domain/scenario/BackgroundSource.ts';
-import { Placement } from '../../../domain/scenario/Placement.ts';
 import { SceneCamera } from '../../../domain/scenario/SceneCamera.ts';
 import type { Background, ScenarioScene } from '../../../domain/script/Scene.ts';
 import type { AspectRatio } from '../../../domain/values/AspectRatio.ts';
@@ -70,7 +69,7 @@ export const ScenarioView: FC<SceneProps<ScenarioScene>> = (props) => {
   const { scene, aspect, camera: clock, motion } = props;
   const { choice, onImageError } = useBackgroundChoice(scene.background);
   const stage = useStageWorld(props);
-  const camera = SceneCamera.of(scene.camera, { spots: Placement.for(scene.characters, aspect), aspect }, motion).framingAt(clock);
+  const camera = SceneCamera.of(scene.camera, { spots: stage.spots, aspect }, motion).framingAt(clock);
   const background = { choice, camera, aspect, onImageError, sway: stage.sway };
   const effects = { effects: scene.effects ?? [], aspect, frame: Frame.of(useCurrentFrame()) };
   return (

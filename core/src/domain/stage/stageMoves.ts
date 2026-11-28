@@ -4,7 +4,7 @@ import type { Point } from '../script/SceneElements.ts';
 import type { MoveKind } from './MoveTiming.ts';
 import type { StageEventJson } from './StageEvents.ts';
 import type { StageState } from './StageState.ts';
-import { extraIn, kindIn, propIn, type StageScene } from './elementList.ts';
+import { extraIdOf, extraIn, kindIn, propIdOf, propIn, type StageScene } from './elementList.ts';
 import { fitted, planned, reaimed } from './flightPlans.ts';
 import { cutAt, placeKey, stageOf, type Aim, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
 import { drawnPoint, momentOf, type Moment } from './stageLayout.ts';
@@ -87,14 +87,27 @@ function handedOff(link: Link, handOff: HandOff | undefined, replay: Replay): Li
   return withFlight(link, { next, spec, start }, replay);
 }
 
+/** The line's moves, and the elements already drawn before its event (on stage in an earlier frame of the run). */
+type Moves = Readonly<{ moves: readonly MoveJson[]; shown: ReadonlySet<string> }>;
+
+// A fly-across of an element already drawn starts where it is; one that opens the run, or of an element the line adds,
+// comes in from the edge.
+const fromHere = (spec: MoveSpec, shown: ReadonlySet<string>): MoveSpec => (spec.path === 'fly-across' && shown.has(spec.who) ? { ...spec, here: true } : spec);
+
 /** The line's moves, each from where its element is drawn when the line's moves begin, each ending in the state it leaves. */
-function moved(link: Link, moves: readonly MoveJson[], replay: Replay): Link {
+function moved(link: Link, { moves, shown }: Moves, replay: Replay): Link {
   return moves.reduce<Link>((current, move) => {
     const next = current.state.apply({ moves: [move] });
     if (!accepted(current.state, next)) return { ...current, state: next };
     const start = momentAt({ ...current, state: link.state }, replay);
-    return withFlight(current, { next, spec: moveSpec(move, start, endOf(start, next, replay)), start }, replay);
+    return withFlight(current, { next, spec: fromHere(moveSpec(move, start, endOf(start, next, replay)), shown), start }, replay);
   }, link);
+}
+
+// What was on stage before the event, when anything was drawn before it (the run's first frame shows nothing earlier).
+function shownBefore(state: StageState, frame: number): ReadonlySet<string> {
+  const scene = state.toScene();
+  return new Set(frame > 0 ? [...(scene.props ?? []).map(propIdOf), ...(scene.extras ?? []).map(extraIdOf), ...scene.characters.map(({ character }) => character)] : []);
 }
 
 const drawnTarget = (moment: Moment, at: Target): Point | undefined =>
@@ -122,6 +135,6 @@ export function eventPlan(event: StageEventJson, before: Readonly<{ state: Stage
   const given = handedOff(staged, give && { prop: give.prop, kind: 'travel', changes: { give } }, replay);
   const tossed = handedOff(given, thrown && { prop: thrown.prop, kind: 'throw', changes: { throw: thrown } }, replay);
   const reacted = pointed({ ...tossed, state: tossed.state.apply(reactions) }, point, replay);
-  const last = moved(reacted, moves ?? [], replay);
+  const last = moved(reacted, { moves: moves ?? [], shown: shownBefore(before.state, event.frame) }, replay);
   return { frame: event.frame, after: last.state, flights: last.flights, ...(last.pointing && { pointing: last.pointing }) };
 }

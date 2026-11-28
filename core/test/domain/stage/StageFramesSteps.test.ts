@@ -78,3 +78,10 @@ test('a held prop that exits on its own is drawn once while it flies, and not ag
   assert.deepEqual(left.at(exit.start + exit.frames + 1).props, []);
   assert.ok(left.moves().some(({ who, start, frames }) => who === 'nina' && start + frames > exit.start + exit.frames + 1), 'nina still walks after the ball has left');
 });
+
+test('a fly-across asked later in the run starts where the element is drawn; at the run start it comes in from the edge', () => {
+  const later = track([{ frame: 30, changes: { moves: [{ who: 'ball', path: 'fly-across' }] } }], '16:9', { ...BASE, props: [{ prop: 'ball', position: { x: 0.7, y: 0.4 } }] });
+  assert.ok(worstShare(later, BASE, ['ball']) <= SAFE, `ball steps ${worstShare(later, BASE, ['ball']).toFixed(2)}× its cap`);
+  const opening = track([{ frame: 0, changes: { moves: [{ who: 'ball', path: 'fly-across' }] } }], '16:9', { ...BASE, props: [{ prop: 'ball', position: { x: 0.7, y: 0.4 } }] });
+  assert.ok(opening.at(0).props[0]!.ground.x > 1920, 'it flies in from off screen');
+});

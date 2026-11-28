@@ -23,7 +23,7 @@ function unlessDomainError(error: unknown): undefined {
 function pathOf(spec: MoveSpec, replay: Replay): MovePath | undefined {
   if (spec.from === undefined) return undefined;
   try {
-    return MovePath.of({ kind: spec.path, from: spec.from, to: spec.to, points: spec.points, aspect: replay.context.aspect });
+    return MovePath.of({ kind: spec.path, from: spec.from, to: spec.to, points: spec.points, aspect: replay.context.aspect, here: spec.here });
   } catch (error) {
     return unlessDomainError(error);
   }

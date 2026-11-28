@@ -17,12 +17,15 @@ type LevelRamp = Ramp<number> & Readonly<{ id: string }>;
 /** How the wind, the lights and each prop's opening and own light ease from one value to the next, in run frames. */
 export type Ramps = Readonly<{ wind: readonly WindRamp[]; lights: readonly Ramp<number>[]; open: readonly LevelRamp[]; lit: readonly LevelRamp[] }>;
 
-/** A prop's level from 0 to 1 (how open, how lit) and how long a change of it eases. */
-type Level = Readonly<{ of: (prop: PropInScene) => number; seconds: number }>;
+/**
+ * A prop's level from 0 to 1 (how open, how lit) and how long a change of it eases; `added`: the level a prop the run
+ * adds after its first frame eases in from (a lamp fades in, it never flashes on).
+ */
+type Level = Readonly<{ of: (prop: PropInScene) => number; seconds: number; added?: number }>;
 
 // A door or a book opens (or closes) over 0.6 s, eased like every move; a lamp or a screen fades like the room lights.
 const OPEN: Level = { of: (prop) => Number(prop.open === true), seconds: 0.6 };
-const LIT: Level = { of: (prop) => Number(prop.lit !== false), seconds: LIGHT_LIMITS.rampSeconds };
+const LIT: Level = { of: (prop) => Number(prop.lit !== false), seconds: LIGHT_LIMITS.rampSeconds, added: 0 };
 const ALWAYS = Number.NEGATIVE_INFINITY;
 
 const latest = <T extends Readonly<{ frame: number }>>(ramps: readonly T[], frame: number): T | undefined => ramps.filter((ramp) => ramp.frame <= frame).at(-1);
@@ -70,14 +73,24 @@ function levelFrom({ ramps, level }: LevelTrack, frame: number, prop: PropInScen
   return ramp === undefined ? level.of(prop) : eased(ramp, frame, level);
 }
 
+/** The props an event after the run's first frame adds whose level differs from `added`: they ease in from it. */
+function addedRamps({ frame, before, after }: SceneChange, level: Level): LevelRamp[] {
+  const from = level.added;
+  if (from === undefined || frame <= 0) return [];
+  const known = new Set((before.props ?? []).map(propIdOf));
+  const added = (after.props ?? []).filter((prop) => !known.has(propIdOf(prop)) && level.of(prop) !== from);
+  return added.map((prop) => ({ id: propIdOf(prop), frame, from, to: level.of(prop) }));
+}
+
 /** A prop that opens or closes, or switches its light, eases from its level at that instant. */
 function levelRamps(changes: readonly SceneChange[], level: Level): LevelRamp[] {
-  return changes.reduce<LevelRamp[]>((ramps, { frame, before, after }) => {
+  return changes.reduce<LevelRamp[]>((ramps, change) => {
+    const { frame, before, after } = change;
     const turned = (before.props ?? []).flatMap((prop) => {
       const to = levelIn(after, propIdOf(prop), level);
       return to === undefined || to === level.of(prop) ? [] : [{ id: propIdOf(prop), frame, from: levelFrom({ ramps, level }, frame, prop), to }];
     });
-    return [...ramps, ...turned];
+    return [...ramps, ...turned, ...addedRamps(change, level)];
   }, []);
 }
 

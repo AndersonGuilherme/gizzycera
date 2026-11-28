@@ -29,6 +29,8 @@ export type MoveSpec = Readonly<{
   points?: readonly Point[];
   /** A hold easing the prop into this character's hand: it is already held (drawn `heldBy` it) while it eases. */
   grasp?: string;
+  /** A fly-across that starts where the element is drawn (not at the edge): it was on stage before. */
+  here?: boolean;
 }>;
 /**
  * The flight follows `holder`'s hand: the whole path is carried along by how far the holder walked since `shift` was
