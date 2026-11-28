@@ -25,4 +25,5 @@ test('lines under 3 words (an interjection, a sneeze) are never judged: Whisper 
 
 test('a Whisper hallucination (one letter repeated on and on, heard on a long "Psiu!") is not judged', () => {
   assert.equal(speechCoverage('Psiu! O meu espirro é tão forte que derruba tudo.', `Ps${'s'.repeat(80)}`).complete, true);
+  assert.equal(speechCoverage('Então como uma consulta de frete disparou três mil e-mails?', `Então como uma consulta de frete disparou 3 mil${' e'.repeat(40)}`).complete, true);
 });
