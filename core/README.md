@@ -733,7 +733,10 @@ O texto da legenda é sempre o `text` da fala, com os colchetes removidos. Não 
   logo abaixo dos pés dos personagens, sem cobrir pernas nem rostos. É o padrão de `story`. `captionCase` (seção 4)
   escolhe entre maiúsculas e o texto como está no roteiro.
 - **`blocks`**: blocos de até 90 caracteres numa faixa escura, um bloco por vez. É o padrão de `lesson`. Numa aula
-  9:16 fica entre o conteúdo e as cabeças dos apresentadores; em 16:9, embaixo do conteúdo, acima da barra de capítulos.
+  9:16 fica entre o conteúdo e as cabeças dos apresentadores, com até 3 linhas (antes eram 5); em 16:9, embaixo do
+  conteúdo, acima da barra de capítulos, com até 2 linhas (antes eram 3). Numa história cabem 2 linhas nas duas
+  proporções. Um cenário dentro de uma aula 9:16 usa o lugar da legenda das histórias, embaixo dos pés. Um bloco que
+  não cabe nessas linhas encolhe a letra, e o `check` avisa quando nem assim cabe: escreva falas mais curtas.
 
 ```json
 { "format": "story", "captionStyle": "words" }
