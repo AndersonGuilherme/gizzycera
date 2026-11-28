@@ -216,3 +216,7 @@ test('the props carry the caption case of the project', async () => {
   const props = await build([voice('1', 30)]).run(project([withScene('1', 'Oi.')]));
   assert.equal(props.captionCase, 'upper');
 });
+test('the props say whether the lesson frame shows', async () => {
+  const props = await build([voice('1', 30)]).run(project([withScene('1', 'Oi.')]));
+  assert.equal(props.lessonFrame, true);
+});

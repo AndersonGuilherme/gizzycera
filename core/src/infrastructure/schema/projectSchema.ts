@@ -17,6 +17,7 @@ export const projectSchema = z
     brand: nonEmptyText.optional(),
     captionStyle: z.enum(CAPTION_STYLES).optional(),
     captionCase: z.enum(CAPTION_CASES).optional(),
+    lessonFrame: z.boolean().optional(),
     cast: z.array(characterIdSchema).min(1),
     voice: z.object({ provider: z.enum(VOICE_PROVIDERS), model: z.enum(VOICE_MODELS).optional() }).strict(),
     // The look of the AI-generated scenarios and the image AI that makes them (both optional).

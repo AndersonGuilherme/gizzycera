@@ -56,3 +56,58 @@ test('in the video the frame follows the segment on screen: its chapter name and
   const onStage = OverlayLayout.forVideo(video, runs.sceneAt(second!, 5));
   assert.equal(onStage.chapter, undefined);
 });
+
+const PRESENTERS = [{ id: 'lia', name: 'Lia' }, { id: 'teo', name: 'Téo' }];
+const FRAME = { chapters: ['O problema', 'O teste', 'A correção'], chapter: 2, presenters: PRESENTERS, speaker: 'teo' };
+
+test('the lesson frame adds the title under the brand, as the motor did, above the chapter', () => {
+  const overlay = OverlayLayout.for(wide, 'lesson', { brand: 'gizzycera', title: 'O cupom que deixava mais caro', chapter: 'O teste', sceneType: 'card', frame: FRAME });
+  assert.ok(overlay.brand && overlay.title && overlay.chapter);
+  assert.ok(overlay.title.rectangle.y >= overlay.brand.bottom() && overlay.chapter.rectangle.y >= overlay.title.bottom());
+  assert.deepEqual(overlay.boxes().outsideOf(SafeArea.for(wide)), []);
+});
+test('the lesson frame shows a progress bar per chapter at the base of the safe area: done, current and next', () => {
+  const overlay = OverlayLayout.for(wide, 'lesson', { chapter: 'O teste', sceneType: 'card', frame: FRAME });
+  const progress = overlay.progress!;
+  assert.deepEqual(progress.map((part) => part.state), ['done', 'current', 'next']);
+  assert.deepEqual(progress.map((part) => part.label?.fit.lines[0]), ['O PROBLEMA', 'O TESTE', 'A CORREÇÃO']);
+  const safeArea = SafeArea.for(wide);
+  assert.ok(progress.every((part) => part.bar.y + part.bar.height <= safeArea.y + safeArea.height));
+  assert.ok(progress[0]!.bar.x + progress[0]!.bar.width < progress[1]!.bar.x);
+  assert.deepEqual(overlay.boxes().with(Box.of('legenda', { x: 600, y: 846, width: 1224, height: 138 })).overlappingPairs(), []);
+});
+test('too many chapters for their names: the bars stay, the names hide', () => {
+  const chapters = Array.from({ length: 12 }, (_empty, index) => `Capítulo longo número ${index + 1}`);
+  const overlay = OverlayLayout.for(wide, 'lesson', { chapter: 'x', sceneType: 'card', frame: { ...FRAME, chapters } });
+  assert.equal(overlay.progress!.length, 12);
+  assert.ok(overlay.progress!.every((part) => part.label === undefined));
+  assert.deepEqual(overlay.boxes().overflowingTexts(), []);
+});
+test('the lesson frame puts a name tag under each presenter; the one speaking is marked', () => {
+  for (const sceneType of ['card', 'talk'] as const) {
+    const overlay = OverlayLayout.for(wide, 'lesson', { chapter: 'O teste', sceneType, frame: FRAME });
+    assert.deepEqual(overlay.tags!.map((tag) => [tag.block.fit.lines[0], tag.speaking]), [['Lia', false], ['Téo', true]], sceneType);
+    const caption = Box.of('legenda', { x: 600, y: 846, width: 1224, height: 138 });
+    assert.deepEqual(overlay.boxes().with(caption).overlappingPairs(), [], sceneType);
+    assert.deepEqual(overlay.boxes().outsideOf(SafeArea.for(wide)), [], sceneType);
+  }
+});
+test('without the lesson frame (or in 9:16) there is no title, progress nor name tags', () => {
+  const off = OverlayLayout.for(wide, 'lesson', { brand: 'gizzycera', title: 'T', chapter: 'A', sceneType: 'card' });
+  const tallFrame = OverlayLayout.for(tall, 'lesson', { title: 'T', chapter: 'A', sceneType: 'card', frame: FRAME });
+  for (const overlay of [off, tallFrame]) {
+    assert.equal(overlay.title, undefined);
+    assert.equal(overlay.progress, undefined);
+    assert.equal(overlay.tags, undefined);
+  }
+});
+test('in the video the frame comes from the props: title, chapters, presenters with a body and the speaker of the segment', () => {
+  const cast = [{ id: 'lia', name: 'Lia', rig: 'lia-style', parameters: {}, defaultExpression: 'happy' as const }, { id: 'narrator', name: 'Narrador', parameters: {}, defaultExpression: 'neutral' as const }];
+  const video = props([segment({ speaker: 'lia', scene: { type: 'quote', text: 'x' } })], { lessonFrame: true, cast, title: 'Cupons' });
+  const runs = SceneRuns.of(video, VideoClock.of(video.totalFrames));
+  const overlay = OverlayLayout.forVideo(video, runs.sceneAt(runs.each()[0]!, 10));
+  assert.deepEqual(overlay.title?.fit.lines, ['Cupons']);
+  assert.deepEqual(overlay.tags!.map((tag) => [tag.block.fit.lines[0], tag.speaking]), [['Lia', true]]);
+  assert.equal(overlay.progress!.length, 2);
+  assert.equal(OverlayLayout.forVideo({ ...video, lessonFrame: false }, runs.sceneAt(runs.each()[0]!, 10)).tags, undefined);
+});

@@ -59,6 +59,8 @@ export type VideoProps = {
   captionStyle: CaptionStyle;
   /** Absent in props from before the option: upper case. */
   captionCase?: CaptionCase;
+  /** The lesson frame (title, chapter progress, name tags); absent in props from before the option: off. */
+  lessonFrame?: boolean;
   brand?: string;
   title: string;
   chapters: string[];

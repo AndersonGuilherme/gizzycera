@@ -35,6 +35,7 @@ export function projectToDomain(json: ProjectJson, content: ProjectContent): Pro
     brand: json.brand,
     captionStyle: json.captionStyle,
     captionCase: json.captionCase,
+    lessonFrame: json.lessonFrame,
     voice: json.voice,
     style: json.style,
     imageProvider: json.imageProvider,

@@ -38,6 +38,9 @@ function spotsOf(ids: readonly string[], arrangement: Arrangement, aspect: Aspec
 
 /** Where the presenters of a lesson stand: beside the content (16:9 left column, 9:16 below) or on the talk stage. */
 export class LessonPresenters {
+  /** How many presenters with a body a lesson takes. */
+  static readonly MAXIMUM = MAXIMUM;
+
   static beside(ids: readonly string[], aspect: AspectRatio): Spot[] {
     return spotsOf(ids, aspect.vertical() ? VERTICAL_BESIDE : HORIZONTAL_BESIDE, aspect);
   }

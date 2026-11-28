@@ -40,6 +40,8 @@ export type ProjectProfile = Readonly<{
   captionStyle?: CaptionStyle;
   /** Optional: without it, word captions are in capitals. */
   captionCase?: CaptionCase;
+  /** Optional: the lesson frame (title, chapter progress, name tags); a lesson shows it unless this is `false`. */
+  lessonFrame?: boolean;
   voice: ProjectVoice;
   /** Optional: the style of the AI-generated scenarios (without it, `DEFAULT_IMAGE_STYLE`). */
   style?: ImageStyle;
@@ -100,6 +102,11 @@ export class Project {
   /** How word captions write their words (declared, or upper case). */
   captionCase(): CaptionCase {
     return captionCaseOf(this.#profile.captionCase);
+  }
+
+  /** Whether the video shows the lesson frame: on by default in a lesson, never in a story. */
+  lessonFrame(): boolean {
+    return this.#profile.format === 'lesson' && this.#profile.lessonFrame !== false;
   }
 
   voice(): ProjectVoice {

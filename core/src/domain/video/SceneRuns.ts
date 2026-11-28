@@ -10,7 +10,8 @@ export type SceneRun = Readonly<{ key: number; from: number; duration: number; s
  * that changed a scene field; 0 when none did), `progress` (0 at the run start, 1 at its last frame) and the timeline
  * frame (for the character states) and the chapter of the segment on screen.
  */
-export type SceneOnScreen = Readonly<{ scene: ResolvedScene; changedAt: number; progress: number; timelineFrame: number; chapter: number }>;
+/** `speaker`: who says the line on screen. */
+export type SceneOnScreen = Readonly<{ scene: ResolvedScene; changedAt: number; progress: number; timelineFrame: number; chapter: number; speaker: string }>;
 
 function groupByKey(segments: readonly SegmentJson[]): SegmentJson[][] {
   return segments.reduce<SegmentJson[][]>((groups, segment) => {
@@ -64,7 +65,7 @@ export class SceneRuns {
     const beats = Beats.fromJson(segment.beats);
     const scene = beats.appliedUntil(segment.scene, timelineFrame - segment.start);
     const progress = run.duration > 1 ? frame / (run.duration - 1) : 0;
-    return { scene, changedAt: this.#changedAt(run, timelineFrame), progress, timelineFrame, chapter: segment.chapter };
+    return { scene, changedAt: this.#changedAt(run, timelineFrame), progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker };
   }
 
   // The beats of the run's segments up to the frame; the changes of an earlier segment carry on (its scene was inherited).

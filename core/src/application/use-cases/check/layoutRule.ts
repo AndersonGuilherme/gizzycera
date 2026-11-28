@@ -7,7 +7,8 @@ import type { CaptionStyle, Project } from '../../../domain/project/Project.ts';
 import type { Line } from '../../../domain/script/Line.ts';
 import { lineHold } from '../../../domain/timeline/ReadingHold.ts';
 import { HoldLabel } from '../../../domain/video/HoldLabel.ts';
-import { OverlayLayout } from '../../../domain/video/OverlayLayout.ts';
+import type { Presenter } from '../../../domain/video/NameTags.ts';
+import { OverlayLayout, type LessonFrameContent } from '../../../domain/video/OverlayLayout.ts';
 import { refusalMessage, type LineRule, type PlacedLine } from './CheckRule.ts';
 
 /** `captions`: the caption layout of each style, the same one the renderer draws with. */
@@ -26,11 +27,23 @@ function chapterName(project: Project, line: Line): string | undefined {
   return script.chapters()[chapter.number() - 1];
 }
 
+function presentersOf(project: Project): Presenter[] {
+  const cast = project.cast();
+  return cast.each().filter((character) => character.rig() !== undefined).map((character) => ({ id: character.id().text(), name: character.name() }));
+}
+
+// The lesson frame (when the project shows it): the chapters, the current one and the presenters' name tags.
+function frameOf(project: Project, line: Line): LessonFrameContent | undefined {
+  if (!project.lessonFrame()) return undefined;
+  const script = project.script();
+  return { chapters: script.chapters(), chapter: line.chapter().number(), presenters: presentersOf(project) };
+}
+
 // The brand and chapter frame, checked where it can change: on the lines that open a scene or a chapter. Without a scene
 // type it is checked as beside the content (the talk stage only hides the chapter, so it takes less room).
 function overlayBoxes({ project, line, opensChapter }: PlacedLine): Boxes {
   if (!line.scene() && !opensChapter) return Boxes.empty();
-  const content = { brand: project.brand(), chapter: chapterName(project, line) };
+  const content = { brand: project.brand(), title: project.title(), chapter: chapterName(project, line), sceneType: line.scene()?.type, frame: frameOf(project, line) };
   const overlay = OverlayLayout.for(project.aspect(), project.format(), content);
   return overlay.boxes();
 }
