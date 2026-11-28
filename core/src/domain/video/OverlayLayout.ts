@@ -42,10 +42,14 @@ type Place = Readonly<{ x: number; y: number; width: number }>;
 
 const below = (block: TextBlock | undefined, place: Place): Place => ({ ...place, y: block ? block.bottom() + GAP : place.y });
 
-// The lesson title shows only with the lesson frame.
+// The lesson title shows only with the lesson frame, and not on a title scene (it says the title itself) nor over a
+// scenario (nothing behind it to read on). A title too long for the column is left out: the frame is an extra.
+const WITHOUT_TITLE: ReadonlySet<Scene['type'] | undefined> = new Set(['title', 'scenario']);
+
 function titleOf(content: OverlayContent, place: Place): TextBlock | undefined {
-  if (!content.frame || content.title === undefined) return undefined;
-  return TextBlock.at('título', place, { text: content.title, font: TITLE_FONT });
+  if (!content.frame || content.title === undefined || WITHOUT_TITLE.has(content.sceneType)) return undefined;
+  const title = TextBlock.at('título', place, { text: content.title, font: TITLE_FONT });
+  return title.fit.fits ? title : undefined;
 }
 
 // Brand, then the title (with the lesson frame), then the chapter, one under the other.
@@ -57,10 +61,12 @@ function stacked(content: OverlayContent, place: Place): Blocks {
   return { brand, title, chapter: TextBlock.at('capítulo', below(title ?? brand, place), { text: content.chapter, font: CHAPTER_FONT }) };
 }
 
-// The progress row at the base of the safe area, under the caption.
-function progressOf(frame: LessonFrameContent, safeArea: Box): ProgressPart[] {
+// The progress row at the base of the safe area, under the caption; over a scenario only the bars (the names would
+// have nothing behind them to read on).
+function progressOf(frame: LessonFrameContent, sceneType: Scene['type'] | undefined, safeArea: Box): ProgressPart[] {
   const y = safeArea.y + safeArea.height - ChapterProgress.height();
-  return ChapterProgress.for(frame.chapters, frame.chapter, { x: safeArea.x, y, width: safeArea.width });
+  const parts = ChapterProgress.for(frame.chapters, frame.chapter, { x: safeArea.x, y, width: safeArea.width });
+  return sceneType === 'scenario' ? parts.map(({ bar, state }) => ({ bar, state })) : parts;
 }
 
 // The presenters stand beside the content, or on the stage in `talk`; a scenario draws its own characters, without tags.
@@ -88,7 +94,7 @@ export class OverlayLayout {
     const blocks = stacked(content, { x: safeArea.x, y: safeArea.y, width: COLUMN_END - safeArea.x });
     const { frame } = content;
     if (!frame) return { ...blocks, boxes: () => boxesOf(blocks, [], []) };
-    const [progress, tags] = [progressOf(frame, safeArea), tagsOf(frame, content.sceneType, safeArea)];
+    const [progress, tags] = [progressOf(frame, content.sceneType, safeArea), tagsOf(frame, content.sceneType, safeArea)];
     return { ...blocks, progress, tags, boxes: () => boxesOf(blocks, progress, tags) };
   }
 

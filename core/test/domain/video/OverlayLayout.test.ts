@@ -111,3 +111,18 @@ test('in the video the frame comes from the props: title, chapters, presenters w
   assert.equal(overlay.progress!.length, 2);
   assert.equal(OverlayLayout.forVideo({ ...video, lessonFrame: false }, runs.sceneAt(runs.each()[0]!, 10)).tags, undefined);
 });
+test('the frame title hides on a title scene (it says the title itself) and on a scenario (no backing behind it)', () => {
+  for (const sceneType of ['title', 'scenario'] as const) {
+    assert.equal(OverlayLayout.for(wide, 'lesson', { title: 'T', chapter: 'A', sceneType, frame: FRAME }).title, undefined, sceneType);
+  }
+});
+test('a frame title too long for the column is left out instead of being an error', () => {
+  const overlay = OverlayLayout.for(wide, 'lesson', { title: 'Um título muito comprido '.repeat(8), chapter: 'A', sceneType: 'card', frame: FRAME });
+  assert.equal(overlay.title, undefined);
+  assert.deepEqual(overlay.boxes().overflowingTexts(), []);
+});
+test('over a scenario the progress keeps its bars and hides the chapter names (nothing behind them to read on)', () => {
+  const overlay = OverlayLayout.for(wide, 'lesson', { chapter: 'A', sceneType: 'scenario', frame: FRAME });
+  assert.equal(overlay.progress!.length, 3);
+  assert.ok(overlay.progress!.every((part) => part.label === undefined));
+});
