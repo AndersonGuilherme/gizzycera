@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import type { RecordedVoice } from '../../src/application/ports/VoiceStore.ts';
+import type { RecordedVoice, VoiceStore } from '../../src/application/ports/VoiceStore.ts';
 import { BuildTimeline } from '../../src/application/use-cases/BuildTimeline.ts';
 import { Cast } from '../../src/domain/cast/Cast.ts';
 import { Character } from '../../src/domain/cast/Character.ts';
@@ -242,10 +242,15 @@ test('the props carry the motion mode of the project (standard by default)', asy
 });
 
 // A project folder built with its own recorded voices, as `gizzy video` does.
-async function buildFolder(folder: string) {
+async function buildFolder(folder: string, store: VoiceStore = new DiskVoiceStore(folder)) {
   const repository = new DiskProjectRepository({ catalog: new RigCatalogFromRegistry(rigRegistry) });
   const loaded = await repository.load(folder);
-  return new BuildTimeline({ store: new DiskVoiceStore(folder) }).run(loaded);
+  return new BuildTimeline({ store }).run(loaded);
+}
+// The frozen copy keeps only the voice records (the timing), not the WAVs: a line counts as voiced by its record.
+function recordsOnly(folder: string): VoiceStore {
+  const disk = new DiskVoiceStore(folder);
+  return { savedHash: () => 'recorded', save: () => Promise.reject(new Error('read only')), read: (lineId) => disk.read(lineId) };
 }
 const buildMinimalProject = () => buildFolder(fileURLToPath(new URL('../fixtures/minimal-project', import.meta.url)));
 const readFixture = async (file: string) => JSON.parse(await readFile(new URL(`../fixtures/${file}`, import.meta.url), 'utf8'));
@@ -256,8 +261,10 @@ test('a script without stage fields builds the same segments as before, with no 
   assert.deepEqual(props.segments.map(({ events, ...rest }) => (assert.deepEqual(events, []), rest)), expected);
 });
 
-test('sneeze-kite keeps the scenes, scene keys, beats and starts it had before the stage events', async () => {
-  const props = await buildFolder(fileURLToPath(new URL('../../examples/sneeze-kite/pt-BR', import.meta.url)));
+// A frozen copy of the sneeze-kite example from before its living-scenes remake (script, cast and voice records).
+test('sneeze-kite (frozen copy) keeps the scenes, scene keys, beats and starts it had before the stage events', async () => {
+  const folder = fileURLToPath(new URL('../fixtures/sneeze-kite-before-stage', import.meta.url));
+  const props = await buildFolder(folder, recordsOnly(folder));
   const expected = await readFixture('sneeze-kite-pt-BR-segments.json');
   assert.deepEqual(props.segments.map(({ scene, sceneKey, beats, start }) => ({ scene, sceneKey, beats, start })), expected);
 });

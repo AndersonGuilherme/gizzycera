@@ -192,3 +192,14 @@ test('a laptop held at the side or the chest (neutral, explain, point, wave, shr
     assert.deepEqual([result.errors, result.warnings], [[], []], `${pose ?? 'neutral'}: ${JSON.stringify(result)}`);
   }
 });
+
+test('the Fofo story shows its kites, its wind and an animal', async () => {
+  for (const language of ['pt-BR', 'en']) {
+    const script = await readJson(`sneeze-kite/${language}`, 'script.json');
+    type StagedScene = { props?: { prop: string }[]; extras?: { animal: string }[]; wind?: unknown };
+    const scenes: StagedScene[] = script.lines.flatMap((line: { scene?: StagedScene }) => (line.scene ? [line.scene] : []));
+    assert.ok(scenes.some((scene) => scene.props?.some(({ prop }) => prop === 'kite')), language);
+    assert.ok(scenes.some((scene) => scene.wind), language);
+    assert.ok(scenes.some((scene) => scene.extras?.length), language);
+  }
+});
