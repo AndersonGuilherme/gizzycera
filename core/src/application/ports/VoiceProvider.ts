@@ -2,8 +2,11 @@ import type { CostEstimate } from '../../domain/ai/CostEstimate.ts';
 import type { Audio } from '../../domain/speech/Audio.ts';
 import type { Language } from '../../domain/values/Language.ts';
 
-/** `text` is what the voice says (the line pronunciation); `lineId` identifies the line (own recording, seed). */
-export type VoiceRequest = Readonly<{ lineId: string; text: string; voice: string; language: Language; style?: string }>;
+/**
+ * `text` is what the voice says (the line pronunciation); `lineId` identifies the line (own recording, seed); `pace`:
+ * the speed for the voices that take one (1 = their own); `pitch`: semitones the saved line is raised or lowered.
+ */
+export type VoiceRequest = Readonly<{ lineId: string; text: string; voice: string; language: Language; style?: string; pace?: number; pitch?: number }>;
 
 export interface VoiceProvider {
   generate(request: VoiceRequest): Promise<Audio>;

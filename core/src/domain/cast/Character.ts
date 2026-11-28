@@ -4,7 +4,8 @@ import type { Expression } from './PoseAndExpression.ts';
 
 export type ParameterValue = string | number | boolean;
 
-export type CharacterVoice = Readonly<{ id: string; style?: string }>;
+/** `pitch`: semitones the voice is raised (+) or lowered (−) after it is made, keeping its timbre (−6 to 6). */
+export type CharacterVoice = Readonly<{ id: string; style?: string; pitch?: number }>;
 
 /** `parameters` already validated by the rig, with defaults applied. Without `rig`, only the narrator (a voice without a body). */
 export type CharacterProfile = Readonly<{

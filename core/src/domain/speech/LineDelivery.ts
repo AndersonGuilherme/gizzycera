@@ -1,0 +1,72 @@
+// How a line is said: the voice style of the character plus what the line itself asks for (its expression, its pose,
+// its punctuation). The local Qwen voice follows style instructions; without them every line sounds the same (flat).
+import { defaultVoiceStyle } from '../cast/voiceStyles.ts';
+import type { Expression, Pose } from '../cast/PoseAndExpression.ts';
+import type { Language } from '../values/Language.ts';
+
+type Code = ReturnType<Language['code']>;
+type Spoken = Readonly<{ text(): string; expression(): Expression | undefined; pose(): Pose | undefined }>;
+/** What the character brings: its voice style and personality (both optional). */
+export type Speaker = Readonly<{ style?: string; personality?: string }>;
+type Words = Readonly<{ expressions: Partial<Record<Expression, string>>; poses: Partial<Record<Pose, string>>; question: string; exclamation: string; hesitation: string; lead: string; like: string }>;
+
+const WORDS: Readonly<Record<Code, Words>> = {
+  'pt-BR': {
+    expressions: {
+      happy: 'com alegria', excited: 'com empolgação', surprised: 'com surpresa', confused: 'sem entender direito', thinking: 'pensando em voz alta',
+      skeptical: 'com desconfiança', worried: 'com preocupação', angry: 'com irritação', scared: 'com medo',
+    },
+    poses: { 'hands-on-mouth': 'baixinho, como quem conta um segredo', celebrate: 'comemorando', 'hand-on-head': 'com aflição', shrug: 'meio sem jeito' },
+    question: 'perguntando, com curiosidade, subindo o tom no fim', exclamation: 'com ênfase', hesitation: 'com hesitação nas reticências',
+    lead: 'Nesta fala:', like: 'como',
+  },
+  en: {
+    expressions: {
+      happy: 'happily', excited: 'excited', surprised: 'surprised', confused: 'puzzled', thinking: 'thinking aloud',
+      skeptical: 'skeptical', worried: 'worried', angry: 'annoyed', scared: 'scared',
+    },
+    poses: { 'hands-on-mouth': 'softly, like telling a secret', celebrate: 'celebrating', 'hand-on-head': 'distressed', shrug: 'a bit awkward' },
+    question: 'asking, curious, rising at the end', exclamation: 'with emphasis', hesitation: 'hesitating at the ellipsis',
+    lead: 'In this line:', like: 'like',
+  },
+};
+
+// The ending decides: a question rises; an exclamation (anywhere) stresses; an ellipsis hesitates.
+function punctuationHints(text: string, words: Words): string[] {
+  const trimmed = text.trim();
+  if (trimmed.endsWith('?')) return [words.question];
+  const hints = [/!/.test(trimmed) ? words.exclamation : '', /\.\.\.|…/.test(trimmed) ? words.hesitation : ''];
+  return hints.filter(Boolean);
+}
+
+function hintsOf(line: Spoken, words: Words): string[] {
+  const expression = line.expression();
+  const pose = line.pose();
+  const felt = [expression && words.expressions[expression], pose && words.poses[pose]];
+  return [...felt.filter((hint): hint is string => Boolean(hint)), ...punctuationHints(line.text(), words)];
+}
+
+function baseStyle(speaker: Speaker, language: Language, words: Words): string {
+  if (speaker.style) return speaker.style;
+  const general = defaultVoiceStyle(language);
+  return speaker.personality ? `${general}, ${words.like} ${speaker.personality}` : general;
+}
+
+/** The style instruction of a line: the character's, with the hints of the line after it when it has any. */
+export function deliveryStyle(line: Spoken, speaker: Speaker, language: Language): string {
+  const words = WORDS[language.code()];
+  const base = baseStyle(speaker, language, words);
+  const hints = hintsOf(line, words);
+  return hints.length ? `${base.replace(/[.\s]+$/u, '')}. ${words.lead} ${hints.join(', ')}.` : base;
+}
+
+const FASTER: ReadonlySet<Expression | undefined> = new Set(['excited', 'angry', 'scared', 'surprised']);
+const SLOWER: ReadonlySet<Expression | undefined> = new Set(['thinking', 'worried', 'confused', 'skeptical']);
+const STEP = 0.05;
+
+/** The speed of a line for the voices that take one: the project pace, a step up or down by the expression. */
+export function deliveryPace(line: Spoken, pace: number): number {
+  const expression = line.expression();
+  const factor = FASTER.has(expression) ? 1 + STEP : SLOWER.has(expression) ? 1 - STEP : 1;
+  return Math.round(pace * factor * 1000) / 1000;
+}

@@ -37,7 +37,8 @@ test('voice runs without motor/: with every line up to date, no voice model is e
   const folder = mkdtempSync(join(tmpdir(), 'gizzy-voice-'));
   cpSync(join(NUCLEO, 'test/fixtures/minimal-project'), folder, { recursive: true });
   const project = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'));
-  writeFileSync(join(folder, 'project.json'), JSON.stringify({ ...project, voice: { provider: 'qwen' } }));
+  // emotion off: the per-line style hints (on by default) would change the hash of the recorded fixture lines.
+  writeFileSync(join(folder, 'project.json'), JSON.stringify({ ...project, voice: { provider: 'qwen', emotion: false } }));
   const run = gizzyWithoutMotor(['voice', folder]);
   assert.doesNotMatch(run.stderr, /motor carregado/);
   assert.match(run.stdout, /0 gerada\(s\), 2 já em dia/);

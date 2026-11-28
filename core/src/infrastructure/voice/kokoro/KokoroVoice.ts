@@ -10,28 +10,35 @@ import { KOKORO_MOST_TOKENS, type KokoroTts } from './KokoroTts.ts';
 type Speaker = Pick<KokoroTts, 'tokens' | 'speak'>;
 type Phonemize = (text: string, language: Language) => Promise<readonly Clause[]>;
 
-const SPEED = 1;
+// Kokoro's own pace is brisk (measured 3.1 words/s; natural pt-BR is 2.4–2.8): 0.9 by default, times the line pace.
+export const KOKORO_SPEED = 0.9;
+// A sentence end starts a new part, said after a short silence: Kokoro runs sentences together otherwise.
+const SENTENCE_END = /[.!?…]/u;
+const SENTENCE_GAP_SECONDS = 0.15;
 
 function checked(request: VoiceRequest): void {
   if (request.language.code() !== 'pt-BR') throw new Error(`a voz kokoro só fala pt-BR (fala ${request.lineId}); para ${request.language.code()} use a voz qwen`);
   if (!isKokoroVoice(request.voice)) throw new Error(`a voz "${request.voice}" não existe no Kokoro (use ${KOKORO_VOICES.join(', ')})`);
 }
 
-// The clauses in groups Kokoro reads at once (a long line is said in parts, cut between clauses).
+// The clauses in the parts Kokoro says at once: one per sentence, and a long one cut between clauses.
 function groupsOf(tts: Speaker, clauses: readonly Clause[]): number[][] {
   const groups: number[][] = [[]];
+  let ended = false;
   for (const clause of clauses) {
     const tokens = tts.tokens(`${kokoroPhonemes([clause])} `);
-    const fits = groups[groups.length - 1].length + tokens.length <= KOKORO_MOST_TOKENS;
+    const fits = !ended && groups[groups.length - 1].length + tokens.length <= KOKORO_MOST_TOKENS;
     groups.push(...(fits ? [] : [[]]));
     groups[groups.length - 1].push(...tokens.slice(0, KOKORO_MOST_TOKENS));
+    ended = SENTENCE_END.test(clause.punctuation);
   }
   return groups.filter((group) => group.length > 0);
 }
 
 function joined(parts: readonly Float32Array[]): Float32Array {
-  const samples = new Float32Array(parts.reduce((total, part) => total + part.length, 0));
-  parts.reduce((offset, part) => (samples.set(part, offset), offset + part.length), 0);
+  const gap = Math.round(SENTENCE_GAP_SECONDS * KOKORO_RATE);
+  const samples = new Float32Array(parts.reduce((total, part) => total + part.length, 0) + gap * Math.max(0, parts.length - 1));
+  parts.reduce((offset, part) => (samples.set(part, offset), offset + part.length + gap), 0);
   return samples;
 }
 
@@ -52,7 +59,8 @@ export class KokoroVoice implements VoiceProvider {
     const tts = await this.#loaded();
     const clauses = await this.#phonemize(spokenForm(request.text, request.language), request.language);
     const parts: Float32Array[] = [];
-    for (const tokens of groupsOf(tts, clauses)) parts.push(await tts.speak(tokens, request.voice, SPEED));
+    const speed = KOKORO_SPEED * (request.pace ?? 1);
+    for (const tokens of groupsOf(tts, clauses)) parts.push(await tts.speak(tokens, request.voice, speed));
     return Audio.of(joined(parts), KOKORO_RATE);
   }
 

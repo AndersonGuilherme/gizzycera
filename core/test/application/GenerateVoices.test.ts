@@ -20,17 +20,18 @@ import { FakeVoice } from '../doubles/FakeVoice.ts';
 import { Audio } from '../../src/domain/speech/Audio.ts';
 
 type Options = {
-  texts?: string[]; style?: string; provider?: 'qwen' | 'recording' | 'elevenlabs'; model?: '0.6b' | '1.7b'; pronunciation?: string; lexicon?: Lexicon;
+  texts?: string[]; style?: string; provider?: 'qwen' | 'kokoro' | 'recording' | 'elevenlabs'; model?: '0.6b' | '1.7b'; pronunciation?: string; lexicon?: Lexicon;
+  emotion?: boolean; pace?: number; expression?: 'excited'; pitch?: number;
 };
 
-function project({ texts = ['Oi, eu sou a Ana.', 'Hoje vamos aprender juntos.'], style, provider = 'qwen', model, pronunciation, lexicon }: Options = {}): Project {
+function project({ texts = ['Oi, eu sou a Ana.', 'Hoje vamos aprender juntos.'], style, provider = 'qwen', model, pronunciation, lexicon, emotion = false, pace, expression, pitch }: Options = {}): Project {
   const ana = CharacterId.of('ana');
   const character = Character.of(ana, {
-    name: 'Ana', rig: 'test', parameters: {}, voice: { id: 'vivian', style }, defaultExpression: 'neutral',
+    name: 'Ana', rig: 'test', parameters: {}, voice: { id: 'vivian', style, ...(pitch === undefined ? {} : { pitch }) }, defaultExpression: 'neutral',
   });
-  const lines = texts.map((text, i) => Line.of(ana, { id: String(i + 1), chapter: Chapter.of(1), text, pronunciation: i === 0 ? pronunciation : undefined }));
+  const lines = texts.map((text, i) => Line.of(ana, { id: String(i + 1), chapter: Chapter.of(1), text, pronunciation: i === 0 ? pronunciation : undefined, expression }));
   return Project.of(
-    { title: 'T', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.VERTICAL, captionStyle: 'words', voice: { provider, model } },
+    { title: 'T', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.VERTICAL, captionStyle: 'words', voice: { provider, model, emotion, pace } },
     { cast: Cast.of([character]), script: Script.of(['Abertura'], Lines.of(lines)), warnings: [], lexicon },
   );
 }
@@ -182,4 +183,30 @@ test('the pause the voice made at a comma is stretched to the project pause shar
   await useCase.run(project({ texts: ['Oi, tudo bem.'] }));
   const record = await store.read('1');
   assert.ok(Math.abs(record.durationSeconds - (0.3 + 0.2 + 0.3)) < 0.02, `duração ${record.durationSeconds}`);
+});
+
+test('with the qwen voice, each line is asked with its feeling: the style gets the hints of the expression and punctuation', async () => {
+  const { voice, useCase } = build();
+  await useCase.run(project({ texts: ['Viu?'], style: 'Fale em português do Brasil', emotion: true, expression: 'excited' }));
+  assert.equal(voice.requests[0]!.style, 'Fale em português do Brasil. Nesta fala: com empolgação, perguntando, com curiosidade, subindo o tom no fim.');
+});
+
+test('with kokoro the line takes a pace (project pace, a step faster when excited) and the pace enters the hash', async () => {
+  const { voice, store, useCase } = build();
+  await useCase.run(project({ texts: ['Vamos!'], provider: 'kokoro', pace: 0.9, expression: 'excited' }));
+  assert.equal(voice.requests[0]!.pace, 0.945);
+  const first = (await store.read('1')).hash;
+  await useCase.run(project({ texts: ['Vamos!'], provider: 'kokoro', pace: 1 }));
+  assert.notEqual((await store.read('1')).hash, first);
+});
+
+test('a character voice pitch goes to the request and the hash (the saved line is shifted, same length)', async () => {
+  const { voice, store, useCase } = build();
+  await useCase.run(project({ texts: ['Oi, eu sou a Ana.'], provider: 'kokoro', pitch: 3 }));
+  assert.equal(voice.requests[0]!.pitch, 3);
+  const raised = await store.read('1');
+  await useCase.run(project({ texts: ['Oi, eu sou a Ana.'], provider: 'kokoro' }));
+  const plain = await store.read('1');
+  assert.notEqual(raised.hash, plain.hash);
+  assert.ok(Math.abs(raised.durationSeconds - plain.durationSeconds) < 0.01);
 });

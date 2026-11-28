@@ -1,6 +1,7 @@
 import { Audio } from '../../domain/speech/Audio.ts';
 import { Envelope } from '../../domain/speech/Envelope.ts';
 import { innerPauses, withPunctuationPauses } from '../../domain/speech/PunctuationPauses.ts';
+import { shiftedPitch } from '../../domain/speech/PitchShift.ts';
 import { DEFAULT_LINE_PAUSE } from '../../domain/timeline/LinePause.ts';
 import { VisemeMap } from '../../domain/speech/Visemes.ts';
 import type { Project } from '../../domain/project/Project.ts';
@@ -54,7 +55,7 @@ export class GenerateVoices {
   // The words come from the script text (what the caption shows), not from the pronunciation.
   async #save(line: Line, request: VoiceRequest, { hash, linePause }: Readonly<{ hash: string; linePause: number }>): Promise<void> {
     const { voice, store, aligner } = this.#dependencies;
-    const audio = processed(await voice.generate(request), request.text, linePause);
+    const audio = processed(await voice.generate(request), request, linePause);
     const envelope = Envelope.measure(audio, Fps.DEFAULT);
     const visemes = await this.#visemes(request, envelope);
     const words = await aligner.align(audio, line.text(), request.language);
@@ -85,9 +86,10 @@ function selectedLines(project: Project, only: readonly string[] | undefined): r
   return lines.filter((line) => only.includes(line.id()));
 }
 
-// Trimmed at the ends, the punctuation pauses made long enough, then normalized.
-function processed(raw: Audio, text: string, linePause: number): Audio {
+// Trimmed at the ends, the punctuation pauses made long enough, the pitch of the character voice, then normalized.
+function processed(raw: Audio, request: VoiceRequest, linePause: number): Audio {
   const trimmed = raw.trimmed();
-  const paused = withPunctuationPauses(trimmed, text, innerPauses(linePause));
-  return paused.normalized();
+  const paused = withPunctuationPauses(trimmed, request.text, innerPauses(linePause));
+  const pitched = shiftedPitch(paused, request.pitch ?? 0);
+  return pitched.normalized();
 }

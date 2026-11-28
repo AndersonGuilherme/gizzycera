@@ -9,11 +9,12 @@ const request = { lineId: '07', text: 'Zero? Custou R$ 3.', voice: 'pf_dora', la
 // Each phoneme symbol is one token (its code point); speak returns one sample per token.
 function fakeKokoro() {
   const calls: Array<{ tokens: number; voice: string }> = [];
+  const speeds: number[] = [];
   const tts = {
     tokens: (phonemes: string) => [...phonemes].map((symbol) => symbol.codePointAt(0)!),
-    speak: async (tokens: readonly number[], voice: string) => (calls.push({ tokens: tokens.length, voice }), new Float32Array(tokens.length)),
+    speak: async (tokens: readonly number[], voice: string, speed: number) => (calls.push({ tokens: tokens.length, voice }), speeds.push(speed), new Float32Array(tokens.length)),
   };
-  return { tts, calls };
+  return { tts, calls, speeds };
 }
 
 test('the line is said in pt-BR words (digits spelled out) as espeak phonemes, one call for a short line', async () => {
@@ -39,4 +40,14 @@ test('only pt-BR and only the Brazilian voices: readable errors', async () => {
   const voice = new KokoroVoice(async () => tts, async () => []);
   await assert.rejects(voice.generate({ ...request, language: Language.ENGLISH }), /kokoro só fala pt-BR.*use a voz qwen/);
   await assert.rejects(voice.generate({ ...request, voice: 'vivian' }), /"vivian" não existe no Kokoro \(use pf_dora, pm_alex, pm_santa\)/);
+});
+
+test('each sentence is said on its own, with a short silence between; the speed is 0.9 times the line pace', async () => {
+  const { tts, calls, speeds } = fakeKokoro();
+  const clauses = [{ ipa: 'z_ˈe_ɾ_ʊ', punctuation: '?' }, { ipa: 'm_a_s', punctuation: ',' }, { ipa: 'n_ˈɐ̃ʊ̃', punctuation: '.' }];
+  const audio = await new KokoroVoice(async () => tts, async () => clauses).generate({ ...request, pace: 1.1 });
+  assert.equal(calls.length, 2, '"Zero?" and "Mas, não." are two parts');
+  assert.deepEqual(speeds.map((speed) => Math.round(speed * 1000) / 1000), [0.99, 0.99]);
+  const said = calls.reduce((sum, { tokens }) => sum + tokens, 0);
+  assert.equal(audio.samples().length, said + 0.15 * 24000);
 });
