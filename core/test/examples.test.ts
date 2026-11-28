@@ -122,6 +122,8 @@ async function stagedSneezeKite(holder: string, prop = 'ball') {
   const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
   const byId = (id: string) => script.lines.find((line: { id: string }) => line.id === id);
   byId('06').scene.props = [{ prop, id: 'bola', position: { x: 0.62, y: 0.8 } }];
+  // only the ball on stage: the scene's cat would sit where the ball ends (a true warning, but not this test's)
+  delete byId('06').scene.extras;
   byId('06').moves = [{ who: 'bola', path: 'points', points: [{ x: 0.62, y: 0.8 }, { x: 0.4, y: 0.8 }], duration: 3 }];
   byId('07').hold = { character: holder, prop: 'bola' };
   await writeFile(join(folder, 'script.json'), JSON.stringify(script));

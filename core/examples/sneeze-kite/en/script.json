@@ -286,7 +286,7 @@
             "animal": "cat",
             "id": "cat",
             "position": {
-              "x": 0.9,
+              "x": 0.37,
               "y": 0.76
             },
             "direction": "left",
@@ -375,7 +375,7 @@
             "animal": "cat",
             "id": "cat",
             "position": {
-              "x": 0.9,
+              "x": 0.37,
               "y": 0.76
             },
             "direction": "left",
@@ -469,7 +469,7 @@
             "animal": "cat",
             "id": "cat",
             "position": {
-              "x": 0.9,
+              "x": 0.5,
               "y": 0.76
             },
             "direction": "left",
@@ -583,7 +583,7 @@
             "animal": "cat",
             "id": "cat",
             "position": {
-              "x": 0.9,
+              "x": 0.5,
               "y": 0.76
             },
             "direction": "left",
@@ -677,7 +677,10 @@
           {
             "prop": "kite",
             "id": "pino-kite",
-            "position": "far-left",
+            "position": {
+              "x": 0.27,
+              "y": 0.76
+            },
             "layer": "behind"
           },
           {
@@ -695,10 +698,10 @@
             "animal": "cat",
             "id": "cat",
             "position": {
-              "x": 0.25,
+              "x": 0.12,
               "y": 0.76
             },
-            "direction": "right",
+            "direction": "left",
             "motion": "idle"
           }
         ],
@@ -920,6 +923,7 @@
       "chapter": 3,
       "speaker": "pino",
       "text": "Wiiind! Sooo much wind! A brand new record!",
+      "pronunciation": "Wiind! Soo much wind! A brand new record!",
       "pose": "celebrate",
       "expression": "excited",
       "look": "camera",
