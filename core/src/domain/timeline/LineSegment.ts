@@ -11,14 +11,13 @@ import type { ResolvedScene, SoundEffectJson, SegmentJson } from './VideoProps.t
 import type { LineScene } from './SceneSequence.ts';
 import { LineTimings, type LineVoice } from './LineTimings.ts';
 
-export type SegmentContext = Readonly<{ start: number; scene: LineScene; cast: Cast; language: Language }>;
-
-const BREATHER_IN_SECONDS = 0.35;
+/** `pause`: the seconds of silence after the line (see LinePause). */
+export type SegmentContext = Readonly<{ start: number; scene: LineScene; cast: Cast; language: Language; pause: number }>;
 
 const toFrames = (seconds: number): number => Seconds.of(seconds).toFrames(Fps.DEFAULT).value();
 
-function totalDuration(lineDuration: number, hold: HoldAfter | undefined): number {
-  return lineDuration + Math.round((hold?.seconds ?? 0) * Fps.DEFAULT.value()) + toFrames(BREATHER_IN_SECONDS);
+function totalDuration(lineDuration: number, hold: HoldAfter | undefined, pause: number): number {
+  return lineDuration + Math.round((hold?.seconds ?? 0) * Fps.DEFAULT.value()) + toFrames(pause);
 }
 
 // What the line has that depends only on itself and on the recorded voice.
@@ -52,7 +51,7 @@ export class LineSegment {
     const beats = Beats.fromLine(line, times);
     const { scene, key } = context.scene;
     const json: SegmentJson = {
-      lineId: line.id(), speaker, chapter: chapterOf(line), start: context.start, lineDuration: times.frames(), totalDuration: totalDuration(times.frames(), hold),
+      lineId: line.id(), speaker, chapter: chapterOf(line), start: context.start, lineDuration: times.frames(), totalDuration: totalDuration(times.frames(), hold, context.pause),
       scene, sceneKey: key, words, beats: beats.toJson(), states: lineStates(line, context.cast, scene),
       audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}),
     };

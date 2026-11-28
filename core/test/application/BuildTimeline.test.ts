@@ -5,7 +5,7 @@ import { BuildTimeline } from '../../src/application/use-cases/BuildTimeline.ts'
 import { Cast } from '../../src/domain/cast/Cast.ts';
 import { Character } from '../../src/domain/cast/Character.ts';
 import type { WordJson } from '../../src/domain/speech/WordJson.ts';
-import { Project } from '../../src/domain/project/Project.ts';
+import { type ProjectVoice, Project } from '../../src/domain/project/Project.ts';
 import { Chapter } from '../../src/domain/script/Chapter.ts';
 import type { Scene } from '../../src/domain/script/Scene.ts';
 import { Line, type LineData } from '../../src/domain/script/Line.ts';
@@ -18,16 +18,18 @@ import { InMemoryVoiceStore } from '../doubles/InMemoryVoiceStore.ts';
 
 type TestLine = Omit<LineData, 'chapter'> & { speaker?: string };
 
-const BREATHER = 11; // 0.35 s at 30 fps
+const BREATHER = 15; // the default pause after a line, 0.5 s at 30 fps
+const AFTER_QUESTION = 20; // 0.65 s: a question or an exclamation gets a longer breath
+const BEFORE_NEW_SCENE = 24; // 0.8 s: the next line opens a scene
 const title: Scene = { type: 'title', overline: 'Aula 1', title: 'Cupons' };
 
-function project(lines: TestLine[]): Project {
+function project(lines: TestLine[], voice: ProjectVoice = { provider: 'qwen' }): Project {
   const ana = Character.of(CharacterId.of('ana'), { name: 'Ana', rig: 'test', parameters: { skin: '#aa8866' }, voice: { id: 'vivian' }, defaultExpression: 'happy' });
   const teo = Character.of(CharacterId.of('teo'), { name: 'Téo', rig: 'test', parameters: {}, voice: { id: 'ryan' }, defaultExpression: 'neutral' });
   const narrator = Character.of(CharacterId.NARRATOR, { name: 'Narrador', parameters: {}, voice: { id: 'eric' }, defaultExpression: 'neutral' });
   const list = lines.map(({ speaker = 'ana', ...data }) => Line.of(CharacterId.of(speaker), { ...data, chapter: Chapter.of(1) }));
   return Project.of(
-    { title: 'Cupons', format: 'lesson', language: Language.PORTUGUESE, aspect: AspectRatio.VERTICAL, captionStyle: 'words', voice: { provider: 'qwen' } },
+    { title: 'Cupons', format: 'lesson', language: Language.PORTUGUESE, aspect: AspectRatio.VERTICAL, captionStyle: 'words', voice },
     { cast: Cast.of([ana, teo, narrator]), script: Script.of(['Abertura'], Lines.of(list)), warnings: [] },
   );
 }
@@ -121,6 +123,14 @@ test('total frames = sum of the durations', async () => {
   assert.equal(props.totalFrames, first!.totalDuration + second!.totalDuration);
 });
 
+test('the project linePause sets the silence after each line (0: none)', async () => {
+  const useCase = build([voice('1', 30), voice('2', 30)]);
+  const props = await useCase.run(project([withScene('1', 'Oi.'), { id: '2', text: 'Tudo bem.' }], { provider: 'qwen', linePause: 1 }));
+  assert.equal(props.segments[0]!.totalDuration, 30 + 30);
+  const none = await useCase.run(project([withScene('1', 'Oi!')], { provider: 'qwen', linePause: 0 }));
+  assert.equal(none.segments[0]!.totalDuration, 30);
+});
+
 test('the line duration is the envelope length, not the duration rounded up', async () => {
   const useCase = build([voice('1', 30)]);
   const props = await useCase.run(project([withScene('1', 'Oi.')]));
@@ -136,7 +146,7 @@ test('new code on screen gets a reading hold; the line that inherits the code do
   assert.deepEqual(props.segments[0]!.holdAfter, { seconds: 5, label: 'Leia o código' });
   assert.equal(props.segments[0]!.totalDuration, 30 + 150 + BREATHER);
   assert.equal(props.segments[1]!.holdAfter, undefined);
-  assert.equal(props.segments[1]!.totalDuration, 30 + BREATHER);
+  assert.equal(props.segments[1]!.totalDuration, 30 + AFTER_QUESTION);
 });
 
 test('an explicit holdAfter adds frames, keeps the label and ticks every second', async () => {
@@ -154,7 +164,7 @@ test('sound effects of the line, the beats and the scene change go in absolute f
     withScene('1', 'Oi.', { sfx: 'pop' }),
     { id: '2', text: COUPON, scene: card, beats: [{ sfx: 'ding' }, {}] },
   ]));
-  const start = 30 + BREATHER;
+  const start = 30 + BEFORE_NEW_SCENE;
   assert.deepEqual(props.soundEffects, [
     { frame: 0, sound: 'pop' }, { frame: start, sound: 'whoosh' }, { frame: start + 18, sound: 'ding' },
   ]);

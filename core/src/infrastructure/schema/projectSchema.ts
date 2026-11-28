@@ -21,7 +21,10 @@ export const projectSchema = z
     lessonFrame: z.boolean().optional(),
     motion: z.enum(MOTION_MODES).optional(),
     cast: z.array(characterIdSchema).min(1),
-    voice: z.object({ provider: z.enum(VOICE_PROVIDERS), model: z.enum(VOICE_MODELS).optional() }).strict(),
+    voice: z.object({
+      provider: z.enum(VOICE_PROVIDERS), model: z.enum(VOICE_MODELS).optional(),
+      pace: z.number().min(0.5).max(1.5).optional(), linePause: z.number().min(0).max(3).optional(), emotion: z.boolean().optional(),
+    }).strict(),
     // The look of the AI-generated scenarios and the image AI that makes them (both optional).
     style: z.enum(IMAGE_STYLES).optional(),
     imageProvider: z.enum(IMAGE_PROVIDERS).optional(),

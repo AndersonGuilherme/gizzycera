@@ -113,6 +113,12 @@ test('with the kokoro voice: only its pt-BR voices, and only in a pt-BR project 
   await changeFile(folder, 'project.json', (json) => ({ ...json, language: 'en' }));
   await assert.rejects(repository().load(folder), /project\.json › voice\.provider: a voz kokoro só fala pt-BR \(use qwen para en\)/);
 });
+test('voice pace, linePause and emotion load from project.json; a pace out of 0.5–1.5 is an error with the field', async () => {
+  const folder = await changedCopy('project.json', (json) => ({ ...json, voice: { provider: 'qwen', pace: 0.9, linePause: 0.6, emotion: false } }));
+  assert.deepEqual((await repository().load(folder)).voice(), { provider: 'qwen', pace: 0.9, linePause: 0.6, emotion: false });
+  await changeFile(folder, 'project.json', (json) => ({ ...json, voice: { provider: 'qwen', pace: 3 } }));
+  await assert.rejects(repository().load(folder), /project\.json › voice\.pace/);
+});
 test('with recordings, any voice id is fine, and a missing or broken recording is a warning naming the file and the line', async () => {
   const folder = await changedCopy('project.json', (json) => ({ ...json, voice: { provider: 'recording' } }));
   await changeFile(folder, 'cast/ana.json', (json) => ({ ...json, voice: { id: 'minha-voz' } }));
