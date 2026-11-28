@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import type { MotionMode } from '../../../src/domain/camera/MotionMode.ts';
 import { WIND_LIMITS } from '../../../src/domain/safety/ElementMotion.ts';
 import type { PropFacts } from '../../../src/domain/stage/ElementFacts.ts';
+import type { PartPoses } from '../../../src/domain/stage/PartPose.ts';
 import { PropMotions, type MotionMoment } from '../../../src/domain/stage/PropMotions.ts';
 import { PROP_MOTION_PRESETS } from '../../../src/domain/stage/propMotionPresets.ts';
+import { WindSway } from '../../../src/domain/stage/WindSway.ts';
 
 const FACTS: PropFacts = {
   id: 'sample', names: { 'pt-BR': 'caixinha', en: 'little box' }, group: 'toys', tags: { 'pt-BR': ['caixa'], en: ['box'] }, size: 0.2,
@@ -51,10 +53,66 @@ test('a spin turns 90° a second (45° in gentle motion); an item that spins whe
   assert.equal(PropMotions.posesOf(BALL, undefined, moment({ seconds: 1 }))['ball'], undefined);
 });
 
-test('a spin the wind drives turns only while windy, at a speed scaled by the wind', () => {
+test('a spin the wind drives turns only once the wind has blown, by how much it has blown', () => {
   const PINWHEEL: PropFacts = { ...FACTS, motions: { spin: { parts: ['wheel'] } }, wind: 'spin' };
   assert.equal(PropMotions.posesOf(PINWHEEL, undefined, moment({ seconds: 1 }))['wheel'], undefined);
-  assert.equal(PropMotions.posesOf(PINWHEEL, undefined, moment({ seconds: 1, windAngle: -6 }))['wheel']?.rotate, 45);
+  assert.equal(PropMotions.posesOf(PINWHEEL, undefined, moment({ seconds: 9, windAngle: -6, windSeconds: 0.5 }))['wheel']?.rotate, 45);
+  // gentle halves the speed once: windSeconds is the strength blown, free of the mode
+  assert.equal(PropMotions.posesOf(PINWHEEL, undefined, moment({ seconds: 9, windAngle: -3, windSeconds: 0.5, mode: 'gentle' }))['wheel']?.rotate, 22.5);
+});
+
+const PINWHEEL: PropFacts = { ...FACTS, motions: { spin: { parts: ['wheel'] } }, wind: 'spin' };
+const windSpin = (seconds: number, strength: (since: number) => number, blown: (since: number) => number) =>
+  PropMotions.posesOf(PINWHEEL, undefined, moment({
+    seconds, windAngle: WindSway.of({ strength: strength(seconds), side: 1 }, 'standard').angleAt(seconds, 0), windSeconds: blown(seconds),
+  }))['wheel']?.rotate ?? 0;
+const steps = (from: number, to: number) => Array.from({ length: Math.round((to - from) * 30) }, (_v, i) => from + i / 30);
+const fastest = (angle: (seconds: number) => number, from: number, to: number) =>
+  Math.max(...steps(from, to).map((seconds) => Math.abs(angle(seconds + 1 / 30) - angle(seconds))));
+
+test('a wind spin never turns faster than 90° a second, even a minute into the wind', () => {
+  const angle = (seconds: number) => windSpin(seconds, (since) => WindSway.rampedStrength(0, 1, since), (since) => WindSway.blownSeconds(0, 1, since));
+  assert.ok(fastest(angle, 59, 61) <= 90 / 30 + 1e-9);
+  assert.ok(fastest(angle, 0, 3) <= 90 / 30 + 1e-9);
+  assert.equal(angle(0), 0);
+});
+
+test('a wind spin ramps down when the wind stops and keeps its angle, with no snap', () => {
+  const blownBefore = WindSway.blownSeconds(0, 1, 10);
+  const angle = (seconds: number) => windSpin(seconds,
+    (since) => (since < 10 ? WindSway.rampedStrength(0, 1, since) : WindSway.rampedStrength(1, 0, since - 10)),
+    (since) => (since < 10 ? WindSway.blownSeconds(0, 1, since) : blownBefore + WindSway.blownSeconds(1, 0, since - 10)));
+  assert.ok(fastest(angle, 8, 14) <= 90 / 30 + 1e-9);
+  assert.ok(Math.abs(angle(13) - angle(14)) < 1e-9);
+  assert.ok(angle(14) > 0);
+});
+
+test('a travel spin counts from when the move started, so it does not snap', () => {
+  const BALL: PropFacts = { ...FACTS, motions: { spin: { parts: ['ball'] } }, travel: 'spin' };
+  assert.equal(PropMotions.posesOf(BALL, undefined, moment({ seconds: 7, moving: true, travelSeconds: 0 }))['ball']?.rotate, 0);
+  assert.equal(PropMotions.posesOf(BALL, undefined, moment({ seconds: 7, moving: true, travelSeconds: 0.5 }))['ball']?.rotate, 45);
+});
+
+const turnOf = (poses: PartPoses, part: string) => poses[part]?.rotate ?? 0;
+
+// F9 on what the viewer sees: a part's turn is the whole item's turn plus its own (PartPose.ts).
+test('the kite tail shown in the wind (own sway on the whole kite, wind flutter on the tail) stays at or under 12°, 6° gentle', () => {
+  for (const [mode, cap] of [['standard', 12], ['gentle', 6]] as const) {
+    const shown = over((seconds) => {
+      const windAngle = WindSway.of({ strength: 1, side: 1 }, mode).angleAt(seconds, 0.7);
+      const poses = PropMotions.posesOf(KITE, 'sway', moment({ seconds, windAngle, mode, phase: 1.3 }));
+      return turnOf(poses, '') + turnOf(poses, 'tail');
+    });
+    assert.ok(Math.max(...shown.map(Math.abs)) <= cap + 1e-9, mode);
+    assert.ok(Math.max(...shown) > cap - 0.1, mode);
+  }
+});
+
+test('the whole item leaning against the wind leaves its parts the room that is left under the cap', () => {
+  const TREE: PropFacts = { ...FACTS, motions: { sway: {}, flutter: { parts: ['leaves'] } }, wind: 'sway' };
+  const poses = PropMotions.posesOf(TREE, 'flutter', moment({ seconds: 0.3125, windAngle: 12 }));
+  assert.ok(Math.abs(turnOf(poses, '')) <= 12 + 1e-9);
+  assert.ok(Math.abs(turnOf(poses, '') + turnOf(poses, 'leaves')) <= 12 + 1e-9);
 });
 
 test('a bob lifts the whole item by 3% of its height', () => {

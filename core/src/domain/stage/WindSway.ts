@@ -24,6 +24,18 @@ export class WindSway {
     return from + (to - from) * MoveTiming.progressAt('smooth', since / WIND_LIMITS.rampSeconds);
   }
 
+  /**
+   * The wind blown in the `since` seconds after the strength changed from `from` to `to`: the ramped strength summed
+   * over time, in seconds of full wind. Closed form of the smoothstep ramp (`∫₀ᵘ 3f² − 2f³ df = u³ − u⁴/2`). A wind-driven
+   * spin turns by this, so it never jumps when the wind starts or stops; sum it over the wind's changes.
+   */
+  static blownSeconds(from: number, to: number, since: number): number {
+    const ramp = WIND_LIMITS.rampSeconds;
+    const fraction = Math.min(1, Math.max(0, since / ramp));
+    const rising = ramp * (fraction ** 3 - fraction ** 4 / 2) + Math.max(0, since - ramp);
+    return from * Math.max(0, since) + (to - from) * rising;
+  }
+
   /** Degrees, positive leans right; `phase` offsets one item from the next. */
   angleAt(seconds: number, phase: number): number {
     return this.#amplitude * (0.6 + 0.4 * Math.sin(2 * Math.PI * WIND_LIMITS.swayHertz * seconds + phase));

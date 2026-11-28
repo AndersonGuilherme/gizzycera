@@ -3,20 +3,28 @@ import { WIND_LIMITS } from '../safety/ElementMotion.ts';
 import type { PropMotion } from '../script/StageElements.ts';
 import type { MotionSpec, PropFacts } from './ElementFacts.ts';
 import type { PartPose, PartPoses } from './PartPose.ts';
+import { leanSum, leanTurns, type Lean } from './propLean.ts';
+import { combined } from './partPoseSum.ts';
 import { PROP_MOTION_PRESETS } from './propMotionPresets.ts';
 
 /**
  * One frame of a prop's life: the clock (`seconds`, `phase` offsets one item from the next), the wind's lean now
  * (degrees, already eased and halved in gentle mode, `0` when calm), how open it is (`0..1`), whether its light is on,
- * whether it is travelling along a path, and the project's motion mode.
+ * whether it is travelling along a path, and the project's motion mode. `windSeconds` is the wind blown so far
+ * (`WindSway.blownSeconds` summed over the wind's changes) and `travelSeconds` the time since the current move
+ * started; spins turn by them so they never jump.
  */
-export type MotionMoment = Readonly<{ seconds: number; phase: number; windAngle: number; open: number; lit: boolean; moving: boolean; mode: MotionMode }>;
+export type MotionMoment = Readonly<{
+  seconds: number; phase: number; windAngle: number; open: number; lit: boolean; moving: boolean; mode: MotionMode;
+  windSeconds?: number; travelSeconds?: number;
+}>;
 
-/** Why a motion runs this frame: on its own (own motion, travel, open, light), only from the wind, or both. */
-type Drive = 'self' | 'wind' | 'both';
-type Run = Readonly<{ facts: PropFacts; spec: MotionSpec; moment: MotionMoment; drive: Drive }>;
-type Rule = (run: Run) => PartPose;
-type Join = (first: number, second: number) => number;
+/** Why a motion runs this frame. Each motion runs at most once; the wind adds its term to that single run (F10). */
+type Source = 'own' | 'wind' | 'travel' | 'state';
+type Run = Readonly<{ facts: PropFacts; spec: MotionSpec; moment: MotionMoment; sources: ReadonlySet<Source> }>;
+type Effect = Readonly<{ pose?: PartPose; lean?: Lean }>;
+type Rule = (run: Run) => Effect;
+type Gathered = Readonly<{ poses: Record<string, PartPose>; leans: Record<string, Lean> }>;
 
 const DEFAULT_OPEN_ANGLE = -100;
 const DIM_OPACITY = 0.25;
@@ -35,92 +43,92 @@ function wave(motion: PropMotion, moment: MotionMoment): number {
   return preset.amplitude * shareOf(moment.mode) * Math.sin(angle);
 }
 
-/** A wave plus `windShare` of the wind's lean; with the wind in it, capped at 12° (6° gentle), spec §7. */
-function windWave(run: Run, motion: PropMotion, windShare: number): PartPose {
-  const own = wave(motion, run.moment);
-  if (run.drive === 'self') return { rotate: own };
-  const cap = WIND_LIMITS.degrees * shareOf(run.moment.mode);
-  return { rotate: Math.min(cap, Math.max(-cap, own + windShare * run.moment.windAngle)) };
+/** A sway or flutter: its wave is calm when the item makes it on its own, windy when only the wind drives it. */
+function leanRule(motion: PropMotion, windShare: number): Rule {
+  return ({ moment, sources }) => {
+    const ownWave = [...sources].some((source) => source !== 'wind') ? wave(motion, moment) : 0;
+    const windWave = wave(motion, moment) - ownWave;
+    const windTerm = sources.has('wind') ? windShare * moment.windAngle : 0;
+    return { lean: { calm: ownWave, windy: windWave + windTerm } };
+  };
 }
 
-/** A spin the wind alone drives turns faster as the wind leans harder (full speed at 12°). */
-function spinPose({ moment, drive }: Run): PartPose {
-  const windFactor = drive === 'wind' ? Math.abs(moment.windAngle) / WIND_LIMITS.degrees : 1;
-  const degreesPerSecond = FULL_TURN * PROP_MOTION_PRESETS.spin.hertz * shareOf(moment.mode) * windFactor;
-  return { rotate: degreesPerSecond * moment.seconds };
+/**
+ * Turns at 90°/s (45° gentle) by the item's clock, the time since its move started, or the wind blown so far. The
+ * wind's blown seconds are free of the mode, so gentle halves a wind spin once, like any other spin.
+ */
+function spinPose({ moment, sources }: Run): Effect {
+  const degreesPerSecond = FULL_TURN * PROP_MOTION_PRESETS.spin.hertz * shareOf(moment.mode);
+  return { pose: { rotate: degreesPerSecond * spinSecondsOf(moment, sources) } };
+}
+
+function spinSecondsOf(moment: MotionMoment, sources: ReadonlySet<Source>): number {
+  if (sources.has('own')) return moment.seconds;
+  if (sources.has('travel')) return moment.travelSeconds ?? moment.seconds;
+  return moment.windSeconds ?? 0;
 }
 
 /** A squeeze alone only squeezes (a door seen from the front); it turns when an angle is given or nothing squeezes. */
-function openPose({ spec, moment }: Run): PartPose {
+function openPose({ spec, moment }: Run): Effect {
   const turn = (spec.angle ?? DEFAULT_OPEN_ANGLE) * moment.open;
-  if (spec.squeeze === undefined) return { rotate: turn };
+  if (spec.squeeze === undefined) return { pose: { rotate: turn } };
   const scaleX = 1 - moment.open + spec.squeeze * moment.open;
-  if (spec.angle === undefined) return { scaleX };
-  return { rotate: turn, scaleX };
+  if (spec.angle === undefined) return { pose: { scaleX } };
+  return { pose: { rotate: turn, scaleX } };
 }
 
 const RULES: Readonly<Record<PropMotion, Rule>> = {
-  sway: (run) => windWave(run, 'sway', 1),
-  flutter: (run) => windWave(run, 'flutter', 0.5),
+  sway: leanRule('sway', 1),
+  flutter: leanRule('flutter', 0.5),
   spin: spinPose,
-  bob: ({ facts, moment }) => ({ dy: -wave('bob', moment) * facts.viewBox.height }),
+  bob: ({ facts, moment }) => ({ pose: { dy: -wave('bob', moment) * facts.viewBox.height } }),
   open: openPose,
-  light: ({ moment }) => ({ opacity: moment.lit ? 1 : DIM_OPACITY }),
+  light: ({ moment }) => ({ pose: { opacity: moment.lit ? 1 : DIM_OPACITY } }),
 };
 
-/** Each motion runs at most once a frame; the wind adds its term to that single run. */
-function drivesOf(facts: PropFacts, own: PropMotion | undefined, moment: MotionMoment): ReadonlyMap<PropMotion, Drive> {
-  const drives = new Map<PropMotion, Drive>();
-  const add = (motion: PropMotion | undefined, drive: Drive) => {
-    if (motion === undefined) return;
-    const before = drives.get(motion);
-    drives.set(motion, before !== undefined && before !== drive ? 'both' : drive);
+/** The wind drives its motion while it leans, and a wind spin keeps its angle after the wind has blown. */
+function windBlows(facts: PropFacts, moment: MotionMoment): boolean {
+  if (moment.windAngle !== 0) return true;
+  return facts.wind === 'spin' && (moment.windSeconds ?? 0) > 0;
+}
+
+function sourcesOf(facts: PropFacts, own: PropMotion | undefined, moment: MotionMoment): ReadonlyMap<PropMotion, ReadonlySet<Source>> {
+  const sources = new Map<PropMotion, Set<Source>>();
+  const add = (motion: PropMotion | undefined, source: Source) => {
+    if (motion !== undefined) sources.set(motion, (sources.get(motion) ?? new Set<Source>()).add(source));
   };
-  add(own, 'self');
-  if (moment.windAngle !== 0) add(facts.wind, 'wind');
-  if (moment.moving) add(facts.travel, 'self');
-  STATE_MOTIONS.filter((motion) => Object.hasOwn(facts.motions, motion)).forEach((motion) => add(motion, 'self'));
-  return drives;
+  add(own, 'own');
+  if (windBlows(facts, moment)) add(facts.wind, 'wind');
+  if (moment.moving) add(facts.travel, 'travel');
+  STATE_MOTIONS.filter((motion) => Object.hasOwn(facts.motions, motion)).forEach((motion) => add(motion, 'state'));
+  return sources;
 }
 
 function targetsOf(motion: PropMotion, spec: MotionSpec): readonly string[] {
-  if (motion === 'bob' || !spec.parts?.length) return [WHOLE_ITEM];
-  return spec.parts;
+  const parts = spec.parts ?? [];
+  if (motion === 'bob' || parts.length === 0) return [WHOLE_ITEM];
+  return parts;
 }
 
-function joined(first: number | undefined, second: number | undefined, join: Join): number | undefined {
-  if (first === undefined) return second;
-  if (second === undefined) return first;
-  return join(first, second);
-}
-
-const add: Join = (first, second) => first + second;
-const multiply: Join = (first, second) => first * second;
-
-/** Two poses on one part: turns and lifts add, squeezes and fades multiply. */
-function combined(first: PartPose, second: PartPose): PartPose {
-  const pose = {
-    rotate: joined(first.rotate, second.rotate, add),
-    dy: joined(first.dy, second.dy, add),
-    scaleX: joined(first.scaleX, second.scaleX, multiply),
-    opacity: joined(first.opacity, second.opacity, multiply),
-  };
-  return Object.fromEntries(Object.entries(pose).filter(([, value]) => value !== undefined)) as PartPose;
+/** Adds one motion's effect to each part it moves; a motion the item does not describe moves nothing. */
+function gather(into: Gathered, motion: PropMotion, run: Omit<Run, 'spec'>): void {
+  const spec = Object.hasOwn(run.facts.motions, motion) ? run.facts.motions[motion] : undefined;
+  if (spec === undefined) return;
+  const { pose, lean } = RULES[motion]({ ...run, spec });
+  targetsOf(motion, spec).forEach((part) => {
+    if (pose) into.poses[part] = combined(into.poses[part] ?? {}, pose);
+    if (lean) into.leans[part] = leanSum(into.leans[part], lean);
+  });
 }
 
 /** The poses of a prop's parts at one moment, from its own motion, the wind, its travel and its open/light state. */
 export class PropMotions {
   static posesOf(facts: PropFacts, own: PropMotion | undefined, moment: MotionMoment): PartPoses {
-    const poses: Record<string, PartPose> = {};
-    for (const [motion, drive] of drivesOf(facts, own, moment)) addPoses(poses, motion, { facts, moment, drive });
+    const gathered: Gathered = { poses: {}, leans: {} };
+    for (const [motion, sources] of sourcesOf(facts, own, moment)) gather(gathered, motion, { facts, moment, sources });
+    const cap = WIND_LIMITS.degrees * shareOf(moment.mode);
+    const { poses } = gathered;
+    Object.entries(leanTurns(gathered.leans, cap)).forEach(([part, rotate]) => (poses[part] = combined(poses[part] ?? {}, { rotate })));
     return poses;
   }
-}
-
-/** Adds one motion's pose to each part it moves; a motion the item does not describe moves nothing. */
-function addPoses(poses: Record<string, PartPose>, motion: PropMotion, run: Omit<Run, 'spec'>): void {
-  const spec = Object.hasOwn(run.facts.motions, motion) ? run.facts.motions[motion] : undefined;
-  if (spec === undefined) return;
-  const pose = RULES[motion]({ ...run, spec });
-  targetsOf(motion, spec).forEach((part) => (poses[part] = combined(poses[part] ?? {}, pose)));
 }

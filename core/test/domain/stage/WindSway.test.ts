@@ -29,3 +29,13 @@ test('a wind strength outside 0..1 is clamped, so the sway never passes 12°', (
   assert.ok(Math.max(...samples(WindSway.of({ strength: 3, side: 1 }, 'standard'))) <= 12 + 1e-9);
   assert.ok(Math.min(...samples(WindSway.of({ strength: -2, side: 1 }, 'standard'))) >= 0);
 });
+
+test('the wind blown so far is the strength summed over time, through the ramp', () => {
+  assert.equal(WindSway.blownSeconds(0, 1, 0), 0);
+  assert.ok(Math.abs(WindSway.blownSeconds(0, 1, 1.5) - 0.75) < 1e-9);
+  assert.ok(Math.abs(WindSway.blownSeconds(0, 1, 11.5) - 10.75) < 1e-9);
+  assert.ok(Math.abs(WindSway.blownSeconds(1, 0, 10) - 0.75) < 1e-9);
+  assert.ok(Math.abs(WindSway.blownSeconds(0.5, 0.5, 4) - 2) < 1e-9);
+  const numeric = Array.from({ length: 30000 }, (_v, i) => WindSway.rampedStrength(0, 1, (i + 0.5) / 30000)).reduce((sum, value) => sum + value, 0) / 30000;
+  assert.ok(Math.abs(WindSway.blownSeconds(0, 1, 1) - numeric) < 1e-6);
+});
