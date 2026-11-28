@@ -13,11 +13,13 @@ export type ValidatedParameters = Readonly<Record<string, ParameterValue>>;
 /**
  * `height` in pixels of the whole character; `side` 1 turns the face to the right of the screen, -1 to the left;
  * `id` (the character's) keeps hand-drawn details, like the chalk line, different from one character to another.
- * `moving` is true while the stage moves it along a path, and `gait` is how an animal goes (the animal rigs read them;
- * the human rigs ignore them).
+ * `moving` is true while the stage moves it along a path, and `gait` is how an animal goes; `aloft` is true while its
+ * feet are up in the sky and `gentle` in the project's gentle motion (the animal rigs read these; the human rigs ignore
+ * them).
  */
 export type RigProps = Readonly<{
   state: CharacterState; parameters: ValidatedParameters; height: number; side: -1 | 1; id?: string; moving?: boolean; gait?: AnimalMotion;
+  aloft?: boolean; gentle?: boolean;
 }>;
 
 /** What Node (CLI, cast validation) needs to know about a rig, without React; `stance` puts its soles on the scene floor. */

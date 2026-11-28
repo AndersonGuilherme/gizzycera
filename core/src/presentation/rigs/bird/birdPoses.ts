@@ -1,6 +1,7 @@
 import type { Pose } from '../../../domain/cast/PoseAndExpression.ts';
-import { BIRD_HIGHEST_LIFT, BirdGait, type BirdGaitName, type BirdPose } from '../../../domain/character/gait/BirdGait.ts';
+import { BirdGait, type BirdGaitName, type BirdPose } from '../../../domain/character/gait/BirdGait.ts';
 import type { AnimalMotion } from '../../../domain/script/StageElements.ts';
+import type { GaitTime } from '../animals/animalLook.ts';
 
 // `wing` is the near wing's turn from folded (positive lifts the tip up and over, negative brings it forward), `crouch`
 // the body's drop (negative springs up).
@@ -43,19 +44,14 @@ export const isFlying = (motion: AnimalMotion | undefined): boolean => birdGaitO
 export const wingsOf = (wing: number, flying: boolean): Wings =>
   (flying ? { near: wing, far: wing + FLIGHT_WING.farLead, scale: FLIGHT_WING.scale } : { near: wing, far: wing, scale: 1 });
 
-/** The highest the body rises, in drawing units: the highest pose (celebrate's spring) with a hop on top. */
-export const birdHighestLift = (): number => BIRD_HIGHEST_LIFT - Math.min(...Object.values(POSES).map(({ bodyY }) => bodyY));
-
-/** Every wing turn a pose holds, for the stance's reach. */
-export const poseWings = (): readonly number[] => Object.values(POSES).map(({ wing }) => wing);
-
 /**
  * The body at this second: the pose with the gait on top. Perched keeps the pose's wing (a wave) and adds the peck and
- * the breath; hopping flicks the wings and flying beats them, spread.
+ * the breath; hopping flicks the wings and flying beats them, spread. The gait runs at the animal's own phase and calmer
+ * in gentle motion.
  */
-export function birdPoseAt(pose: Pose, motion: AnimalMotion | undefined, seconds: number): BirdPose {
+export function birdPoseAt(pose: Pose, motion: AnimalMotion | undefined, { seconds, phase = 0, gentle = false }: GaitTime): BirdPose {
   const gait = birdGaitOf(motion);
-  const [posed, moving] = [POSES[pose], BirdGait.at(gait, seconds)];
+  const [posed, moving] = [POSES[pose], BirdGait.at(gait, seconds, { phase, gentle })];
   const wings: Readonly<Record<BirdGaitName, number>> = { idle: posed.wing, hop: moving.wing, fly: FLIGHT_SPREAD + moving.wing };
   return { wing: wings[gait], bodyY: posed.bodyY + moving.bodyY, headTilt: posed.headTilt + moving.headTilt, tail: posed.tail + moving.tail };
 }

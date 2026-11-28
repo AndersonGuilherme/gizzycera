@@ -75,3 +75,17 @@ test('every gait repeats a cycle later', () => {
     now.legs.forEach((angle, index) => assert.ok(Math.abs(angle - later.legs[index]!) < 1e-6, `${gait} leg ${index}`));
   }
 });
+
+test('a gentle walk swings half as far (9°), the feet still on the ground', () => {
+  const gentle = { phase: 0, gentle: true };
+  const poses = SAMPLES.map((seconds) => QuadrupedGait.at('walk', seconds, gentle));
+  const largest = Math.max(...poses.flatMap(({ legs }) => legs.map(Math.abs)));
+  assert.ok(largest <= 9 && largest > 8.7, `largest swing ${largest}`);
+  poses.forEach(({ legs, bodyY }) => assert.ok(Math.abs(bodyY - 58 * (1 - Math.cos((legs[0] * Math.PI) / 180))) < 0.2));
+});
+
+test('a seeded phase shifts the walk: two animals do not step in lockstep', () => {
+  const at = (phase: number) => QuadrupedGait.at('walk', 0.4, { phase, gentle: false }).legs[0];
+  assert.notEqual(at(0), at(0.3));
+  assert.ok(Math.abs(at(0.25) - QuadrupedGait.at('walk', 0.4 + 0.25 / QUADRUPED_GAITS.walk.hertz).legs[0]) < 1e-9);
+});

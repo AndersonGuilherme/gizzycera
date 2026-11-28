@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAIT_LIMITS } from '../../../../src/domain/character/gait/Gait.ts';
+import { GAIT_LIMITS, gaitStyleOf } from '../../../../src/domain/character/gait/Gait.ts';
 import { BIRD_GAITS, BIRD_HIGHEST_LIFT, BirdGait } from '../../../../src/domain/character/gait/BirdGait.ts';
 
 const SAMPLES = Array.from({ length: 121 }, (_empty, index) => index / 40); // 3 s, every 25 ms
@@ -43,4 +43,22 @@ test('every gait repeats a cycle later', () => {
   const pairs = Object.entries(BIRD_GAITS).map(([gait, { hertz }]) => [gait, BirdGait.at(gait as 'idle', 0.37), BirdGait.at(gait as 'idle', 0.37 + 1 / hertz)] as const);
   const keys = ['wing', 'bodyY', 'headTilt', 'tail'] as const;
   pairs.forEach(([gait, now, later]) => keys.forEach((key) => assert.ok(Math.abs(now[key] - later[key]) < 1e-9, `${gait}.${key}`)));
+});
+
+test('each animal runs its cycle at its own seeded phase, the same for the same id', () => {
+  const [pipo, lulu] = [gaitStyleOf('pipo', false), gaitStyleOf('lulu', false)];
+  assert.deepEqual(gaitStyleOf('pipo', false), pipo, 'deterministic');
+  assert.ok(pipo.phase >= 0 && pipo.phase < 1 && pipo.phase !== lulu.phase);
+  assert.ok(Math.abs(BirdGait.at('fly', 0, { phase: 0.25, gentle: false }).wing - 40) < 1e-9, 'a quarter cycle ahead: wings up');
+  assert.notEqual(BirdGait.at('fly', 1, pipo).wing, BirdGait.at('fly', 1, lulu).wing);
+});
+
+test('gentle flight beats half as wide, at 1.2 Hz (spec §7: no flapping crowds)', () => {
+  const gentle = { phase: 0, gentle: true };
+  const wings = SAMPLES.map((seconds) => BirdGait.at('fly', seconds, gentle).wing);
+  assert.ok(Math.max(...wings.map(Math.abs)) <= 20 && Math.max(...wings) > 19.5);
+  assert.ok(Math.abs(BirdGait.at('fly', 0.3, gentle).wing - BirdGait.at('fly', 0.3 + 1 / 1.2, gentle).wing) < 1e-9, 'one beat every 1/1.2 s');
+  assert.ok(Math.abs(BirdGait.at('fly', 0.3, gentle).wing - BirdGait.at('fly', 0.3 + 1 / 1.8, gentle).wing) > 1, 'not at the standard rate');
+  const bobs = SAMPLES.map((seconds) => BirdGait.at('fly', seconds, gentle).bodyY);
+  assert.ok(Math.max(...bobs.map(Math.abs)) <= 3);
 });

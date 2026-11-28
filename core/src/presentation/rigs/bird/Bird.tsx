@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import type { BirdPose } from '../../../domain/character/gait/BirdGait.ts';
+import { gaitStyleOf } from '../../../domain/character/gait/Gait.ts';
 import { FEET, motionOf, VIEW_BOX } from '../animals/animalLook.ts';
 import type { RigProps } from '../RigModel.ts';
 import { birdPoseAt, isFlying, wingsOf } from './birdPoses.ts';
@@ -40,13 +41,15 @@ const Shadow: FC<Readonly<{ bodyY: number }>> = ({ bodyY }) => {
 
 /**
  * The bird rig: a bird design in the shared frame, side on with its head turned to the viewer. It plays the cast poses
- * with a wing, pecks while perched, hops or flies while it travels (the gait on the video time) and talks with the shared
+ * with a wing, pecks while perched, hops or flies while it travels or stays up in the sky (the gait on the video time, at
+ * its own phase, calmer in gentle motion) and talks with the shared
  * viseme mouth on its beak. Flying, it casts no shadow and lifts nothing: a flying extra is placed in the sky by its position.
  */
-export const Bird: FC<RigProps> = ({ state, parameters, height, side, id, gait, moving }) => {
+export const Bird: FC<RigProps> = ({ state, parameters, height, side, id, gait, moving, aloft, gentle = false }) => {
   const look = birdLookOf(parameters, id);
-  const motion = motionOf({ gait, moving }, look.design.travel);
-  const [pose, flying] = [birdPoseAt(state.pose(), motion, state.videoSeconds()), isFlying(motion)];
+  const motion = motionOf({ gait, moving, aloft }, look.design.travel);
+  const time = { seconds: state.videoSeconds(), ...gaitStyleOf(look.id, gentle) };
+  const [pose, flying] = [birdPoseAt(state.pose(), motion, time), isFlying(motion)];
   const { y, rotation, scale } = state.bodyOffset();
   const width = (height * VIEW_BOX.width) / VIEW_BOX.height;
   const body = `translate(0 ${y + pose.bodyY}) translate(${FEET.x} ${FEET.y}) rotate(${rotation}) scale(${scale}) translate(${-FEET.x} ${-FEET.y})`;

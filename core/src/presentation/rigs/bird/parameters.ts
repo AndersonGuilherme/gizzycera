@@ -35,7 +35,7 @@ function wingTop(design: BirdDesign, { turn, scale, rise = 0 }: WingPlace): numb
 // The highest the drawing reaches in any pose and gait: the raised wings (near and far) or the crest, with the body's lift.
 function reachOf(design: BirdDesign): number {
   const heights = POSES.flatMap((pose) => MOTIONS.flatMap((motion) => SAMPLES.map((seconds) => {
-    const { wing, bodyY } = birdPoseAt(pose, motion, seconds);
+    const { wing, bodyY } = birdPoseAt(pose, motion, { seconds });
     const { near, far, scale } = wingsOf(wing, isFlying(motion));
     return Math.min(wingTop(design, { turn: near, scale }), wingTop(design, { turn: far, scale, rise: FAR_WING.y }), design.headBox.y - TILT_ROOM) + bodyY;
   })));

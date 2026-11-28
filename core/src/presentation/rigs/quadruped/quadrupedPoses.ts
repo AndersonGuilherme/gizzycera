@@ -1,6 +1,7 @@
 import type { Pose } from '../../../domain/cast/PoseAndExpression.ts';
 import { QUADRUPED_HIGHEST_LIFT, QuadrupedGait, type QuadrupedGaitName, type QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
 import type { AnimalMotion } from '../../../domain/script/StageElements.ts';
+import type { GaitTime } from '../animals/animalLook.ts';
 
 // `paw` is the near front leg's turn (negative lifts it forward), `crouch` the body's drop (negative springs up).
 const still = (headTilt: number, tail: number, { crouch = 0, paw = 0 } = {}): QuadrupedPose => ({ legs: [paw, 0, 0, 0], bodyY: crouch, tail, headTilt });
@@ -34,9 +35,9 @@ export const gaitOf = (motion: AnimalMotion | undefined): QuadrupedGaitName => (
  * The body at this second: the pose with the gait on top. Standing keeps the pose's legs (a raised paw) and adds the
  * tail sway and the breath; walking and hopping move the legs themselves.
  */
-export function quadrupedPoseAt(pose: Pose, motion: AnimalMotion | undefined, seconds: number): QuadrupedPose {
+export function quadrupedPoseAt(pose: Pose, motion: AnimalMotion | undefined, { seconds, phase = 0, gentle = false }: GaitTime): QuadrupedPose {
   const gait = gaitOf(motion);
-  const [posed, moving] = [POSES[pose], QuadrupedGait.at(gait, seconds)];
+  const [posed, moving] = [POSES[pose], QuadrupedGait.at(gait, seconds, { phase, gentle })];
   const legs = gait === 'idle' ? posed.legs : moving.legs;
   return { legs, bodyY: posed.bodyY + moving.bodyY, tail: posed.tail + moving.tail, headTilt: posed.headTilt + moving.headTilt };
 }

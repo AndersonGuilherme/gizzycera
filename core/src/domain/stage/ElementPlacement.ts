@@ -6,6 +6,8 @@ import type { AspectRatio } from '../values/AspectRatio.ts';
 /** A person's drawing inside the shared rig frame (Stance STANDARD: soles 590, head top 37, view box 630). */
 export const BODY_SHARE = (590 - 37) / 630;
 
+// How far above the ground, in spot heights, feet must be to be up in the air.
+const ALOFT_SHARE = 0.25;
 // Frame fractions of each named position; `undefined` y means the ground.
 const POSITIONS: Readonly<Record<ElementPosition, Readonly<{ x: number; y?: number }>>> = {
   'far-left': { x: 0.1 },
@@ -35,6 +37,14 @@ export class ElementPlacement {
   /** The height of a person's drawing standing alone (the rig frame is taller than the body). */
   static characterHeight(aspect: AspectRatio): number {
     return Placement.soloHeightOf(aspect) * BODY_SHARE;
+  }
+
+  /**
+   * Whether the feet of a spot are up in the air: more than a quarter of its height above the ground line (`ground`, px).
+   * A sky position is; the stage, its back row (a little higher in 9:16) and a point just above the ground are not.
+   */
+  static aloft(spot: Spot, ground: number): boolean {
+    return ground - spot.y > spot.height * ALOFT_SHARE;
   }
 
   static extraSpot(extra: ExtraInScene, id: string, aspect: AspectRatio): Spot {

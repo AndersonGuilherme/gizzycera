@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
+import { gaitStyleOf } from '../../../domain/character/gait/Gait.ts';
 import type { QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
 import type { RigProps } from '../RigModel.ts';
 import { FEET, motionOf, VIEW_BOX } from '../animals/animalLook.ts';
@@ -29,12 +30,14 @@ const Body: FC<Readonly<{ look: QuadrupedLook; pose: QuadrupedPose; state: Chara
 
 /**
  * The four-legged rig: an animal design in the shared frame, side on with its head turned to the viewer. It plays the
- * cast poses its own way, walks or hops while it travels (the gait on the video time, so a walk runs on across segments)
+ * cast poses its own way, walks or hops while it travels (the gait on the video time, so a walk runs on across segments,
+ * at its own phase, calmer in gentle motion)
  * and talks with the same viseme mouth as the people.
  */
-export const Quadruped: FC<RigProps> = ({ state, parameters, height, side, id, gait, moving }) => {
+export const Quadruped: FC<RigProps> = ({ state, parameters, height, side, id, gait, moving, gentle = false }) => {
   const look = quadrupedLookOf(parameters, id);
-  const pose = quadrupedPoseAt(state.pose(), motionOf({ gait, moving }, look.design.travel), state.videoSeconds());
+  const time = { seconds: state.videoSeconds(), ...gaitStyleOf(look.id, gentle) };
+  const pose = quadrupedPoseAt(state.pose(), motionOf({ gait, moving }, look.design.travel), time);
   const { y, rotation, scale } = state.bodyOffset();
   const width = (height * VIEW_BOX.width) / VIEW_BOX.height;
   const shadow = Math.max(0.5, 1 + SHADOW.perUnit * Math.min(0, pose.bodyY));

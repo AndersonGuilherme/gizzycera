@@ -1,4 +1,5 @@
 import { chosen } from '../../../domain/character/Palette.ts';
+import type { GaitStyle } from '../../../domain/character/gait/Gait.ts';
 import type { AnimalMotion } from '../../../domain/script/StageElements.ts';
 import type { ValidatedParameters } from '../RigModel.ts';
 
@@ -24,10 +25,18 @@ export function animalColorsOf(parameters: ValidatedParameters, own: AnimalColor
   return { coat: pick('coat'), accent: pick('accent'), eyeColor: pick('eyeColor') };
 }
 
+/** When a gait runs: the video `seconds`, with the animal's own phase and the gentle mode (a plain cycle when left out). */
+export type GaitTime = Readonly<{ seconds: number }> & Partial<GaitStyle>;
+
+/** Where an animal is and what it is told: the gait the scene asks for, moving along a path, its feet up in the sky. */
+type Told = Readonly<{ gait?: AnimalMotion; moving?: boolean; aloft?: boolean }>;
+
 /**
  * The motion an animal shows: the gait the scene asks for (an extra's `motion`), else its own way of travelling while
- * the stage moves it (a cast member walking or flying along a path), else none.
+ * the stage moves it (a cast member walking or flying along a path) or while it stays up in the sky, if it travels by
+ * flying (a bird hovers there), else none.
  */
-export function motionOf(given: Readonly<{ gait?: AnimalMotion; moving?: boolean }>, travel: AnimalMotion): AnimalMotion | undefined {
-  return given.gait ?? (given.moving ? travel : undefined);
+export function motionOf(given: Told, travel: AnimalMotion): AnimalMotion | undefined {
+  const travelling = given.moving === true || (given.aloft === true && travel === 'fly');
+  return given.gait ?? (travelling ? travel : undefined);
 }

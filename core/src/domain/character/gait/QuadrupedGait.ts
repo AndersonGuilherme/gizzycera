@@ -1,4 +1,4 @@
-import { cyclePhase, cycleWave } from './Gait.ts';
+import { cyclePhase, cycleWave, PLAIN_GAIT, shiftedSeconds, type GaitStyle } from './Gait.ts';
 
 /**
  * A four-legged body at one moment, in its drawing units: each leg's turn around its shoulder or hip (front-near,
@@ -29,10 +29,10 @@ const dropOf = (swing: number) => (WALK.bob * (1 - Math.cos(radians(swing)))) / 
 const STILL_LEGS = [0, 0, 0, 0] as const;
 
 // The near and far legs of a pair swing against each other, and the front-near leg steps with the back-far one; the
-// body bobs down as the legs swing out.
-function walk(seconds: number): QuadrupedPose {
+// body bobs down as the legs swing out. A gentle walk swings half as far (spec §7).
+function walk(seconds: number, gentle: boolean): QuadrupedPose {
   const { hertz } = QUADRUPED_GAITS.walk;
-  const swing = WALK.swing * cycleWave(seconds, hertz);
+  const swing = (gentle ? WALK.swing / 2 : WALK.swing) * cycleWave(seconds, hertz);
   const nod = WALK.nod * cycleWave(seconds, 2 * hertz);
   return { legs: [swing, -swing, -swing, swing], bodyY: dropOf(swing), tail: WALK.tail * cycleWave(seconds, hertz), headTilt: nod };
 }
@@ -51,11 +51,14 @@ function hop(seconds: number): QuadrupedPose {
   return { legs: [tuck, tuck, -tuck, -tuck], bodyY: 0 - HOP.height * air, tail: HOP.tail * air, headTilt: 0 };
 }
 
-const GAITS: Readonly<Record<QuadrupedGaitName, (seconds: number) => QuadrupedPose>> = { idle, walk, hop };
+const GAITS: Readonly<Record<QuadrupedGaitName, (seconds: number, gentle: boolean) => QuadrupedPose>> = { idle, walk, hop };
 
-/** The four-legged gaits as pure functions of the time: the same second always gives the same pose. */
+/**
+ * The four-legged gaits as pure functions of the time: the same second always gives the same pose. `style` shifts the
+ * cycle by the animal's own phase and calms the walk in gentle motion.
+ */
 export class QuadrupedGait {
-  static at(gait: QuadrupedGaitName, seconds: number): QuadrupedPose {
-    return GAITS[gait](seconds);
+  static at(gait: QuadrupedGaitName, seconds: number, style: GaitStyle = PLAIN_GAIT): QuadrupedPose {
+    return GAITS[gait](shiftedSeconds(seconds, QUADRUPED_GAITS[gait].hertz, style), style.gentle);
   }
 }

@@ -19,5 +19,6 @@ export function useStageWorld(props: SceneProps<ScenarioScene>) {
   const figures = drawnFigures(spots, view, props);
   const clock = clockOf(props);
   const stage = { view, clock, figureHeight: Placement.soloHeightOf(props.aspect), holders: holdersOf(figures, view) };
-  return { view, sway: scenerySway(view, clock), characters: { figures, stage }, props: stage };
+  const ground = Placement.groundOf(props.aspect);
+  return { view, sway: scenerySway(view, clock), characters: { figures, stage, ground }, props: stage };
 }

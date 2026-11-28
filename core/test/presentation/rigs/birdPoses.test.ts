@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { POSES } from '../../../src/domain/cast/PoseAndExpression.ts';
 import { BirdGait } from '../../../src/domain/character/gait/BirdGait.ts';
+import { gaitStyleOf } from '../../../src/domain/character/gait/Gait.ts';
 import { Silhouette } from '../../../src/domain/drawing/Silhouette.ts';
 import { motionOf } from '../../../src/presentation/rigs/animals/animalLook.ts';
 import { FLIGHT_SPREAD, birdPoseAt, isFlying, wingsOf } from '../../../src/presentation/rigs/bird/birdPoses.ts';
@@ -17,7 +18,7 @@ test('a cast-member bird moved by the stage flies: the wings spread and beat wit
   assert.equal(motion, 'fly');
   assert.ok(isFlying(motion) && !isFlying('hop') && !isFlying(undefined));
   for (const seconds of [0, 0.1, 0.2, 0.35]) {
-    assert.equal(birdPoseAt('neutral', motion, seconds).wing, FLIGHT_SPREAD + BirdGait.at('fly', seconds).wing);
+    assert.equal(birdPoseAt('neutral', motion, { seconds }).wing, FLIGHT_SPREAD + BirdGait.at('fly', seconds).wing);
   }
 });
 
@@ -28,10 +29,10 @@ test('in flight the wings open larger and the far one shows above the near one; 
 });
 
 test('perched, the pose holds its wing (a wave lifts it); hopping or flying takes the gait wing', () => {
-  assert.ok(birdPoseAt('wave', undefined, 0.2).wing > 60);
-  assert.ok(birdPoseAt('point', undefined, 0.2).wing < -90, 'a wing pointing forward');
-  assert.equal(birdPoseAt('neutral', undefined, 0.2).wing, 0);
-  assert.ok(Math.abs(birdPoseAt('wave', 'hop', 0.2).wing) <= 10);
+  assert.ok(birdPoseAt('wave', undefined, { seconds: 0.2 }).wing > 60);
+  assert.ok(birdPoseAt('point', undefined, { seconds: 0.2 }).wing < -90, 'a wing pointing forward');
+  assert.equal(birdPoseAt('neutral', undefined, { seconds: 0.2 }).wing, 0);
+  assert.ok(Math.abs(birdPoseAt('wave', 'hop', { seconds: 0.2 }).wing) <= 10);
 });
 
 // Where the wing tip goes: the wing outline turned around the shoulder (SVG rotate, positive lifts a back-pointing tip),
@@ -48,11 +49,33 @@ test('the bird\'s top reach counts its raised wings in every pose and gait, and 
   assert.deepEqual(stance.head, BIRD.headBox);
   const moments = POSES.flatMap((pose) => ([undefined, 'hop', 'fly'] as const).flatMap((motion) => SAMPLES.map((seconds) => ({ pose, motion, seconds }))));
   const highest = Math.min(...moments.map(({ pose, motion, seconds }) => {
-    const { wing, bodyY } = birdPoseAt(pose, motion, seconds);
+    const { wing, bodyY } = birdPoseAt(pose, motion, { seconds });
     const { near, far, scale } = wingsOf(wing, isFlying(motion));
     return Math.min(wingTop({ turn: near, scale, bodyY, far: false }), wingTop({ turn: far, scale, bodyY, far: true }), BIRD.headBox.y + bodyY);
   }));
   assert.ok(stance.top! <= highest, `top ${stance.top} is above the highest point ${highest}`);
   assert.ok(stance.top! >= highest - 30, `top ${stance.top} is not far above the highest point ${highest}`);
   assert.ok(highest < BIRD.headBox.y - 20, `a raised wing reaches above the head (${highest})`);
+});
+
+test('two birds with different ids beat their wings out of step at the same frame', () => {
+  const wingOf = (id: string) => birdPoseAt('neutral', 'fly', { seconds: 1, ...gaitStyleOf(id, false) }).wing;
+  assert.notEqual(wingOf('pipo'), wingOf('lulu'));
+  assert.equal(wingOf('pipo'), wingOf('pipo'));
+});
+
+test('in gentle motion a flying bird beats half as wide', () => {
+  const span = (gentle: boolean) => {
+    const wings = Array.from({ length: 60 }, (_empty, index) => birdPoseAt('neutral', 'fly', { seconds: index / 30, phase: 0, gentle }).wing);
+    return Math.max(...wings) - Math.min(...wings);
+  };
+  assert.ok(Math.abs(span(true) - span(false) / 2) < 1, `${span(true)} vs ${span(false)}`);
+});
+
+test('a bird up in the sky whose travel is flying hovers there (fly gait); a bird on the ground, or a walker aloft, does not', () => {
+  assert.equal(motionOf({ aloft: true }, 'fly'), 'fly');
+  assert.ok(isFlying(motionOf({ aloft: true }, BIRD.travel)), 'flying: no ground shadow');
+  assert.equal(motionOf({ aloft: false }, 'fly'), undefined);
+  assert.equal(motionOf({ aloft: true }, 'walk'), undefined, 'a cat placed high does not walk on air');
+  assert.equal(motionOf({ aloft: true, gait: 'idle' }, 'fly'), 'idle', 'a motion the scene asks for wins');
 });
