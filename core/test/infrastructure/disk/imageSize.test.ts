@@ -55,6 +55,7 @@ test('a phone photo stored sideways (orientation 6 or 8) has the size it is show
   assert.deepEqual(await sizeOf(photo(STORED, exif(6, 'II'))), { width: 3024, height: 4032 });
   assert.deepEqual(await sizeOf(photo(STORED, exif(8, 'MM'))), { width: 3024, height: 4032 });
   assert.deepEqual(await sizeOf(photo(STORED, exif(5, 'MM'))), { width: 3024, height: 4032 });
+  assert.deepEqual(await sizeOf(photo(STORED, exif(7, 'II'))), { width: 3024, height: 4032 });
 });
 test('an upright or upside-down photo (orientation 1, 2, 3, 4) keeps its stored size', async () => {
   for (const orientation of [1, 2, 3, 4]) assert.deepEqual(await sizeOf(photo(STORED, exif(orientation, 'II'))), STORED);
