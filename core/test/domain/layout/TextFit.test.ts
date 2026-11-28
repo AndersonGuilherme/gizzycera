@@ -63,3 +63,25 @@ test('a display line of wide capitals that would pass by length alone needs a sm
   assert.ok(fit.size < 80);
   assert.ok(characterUnits('MMMM WWWW MMMM', 'display') * fit.size * 0.7 <= 825);
 });
+
+test('a display URL too long for the line breaks after a dot or a slash, keeps every character and fits', () => {
+  const display = Font.of({ family: 'display', size: 140, lineHeight: 1.05, maximumLines: 2 });
+  const url = 'GIZZYCERA.COM/EXEMPLOS';
+  const fit = TextFit.measure(url, display, 1100);
+  assert.equal(fit.fits, true);
+  assert.equal(fit.lines.join(''), url);
+  assert.equal(fit.lines.length, 2);
+  assert.match(fit.lines[0]!, /[./]$/);
+});
+test('pieces of a word broken after a dot are not joined to each other with a space', () => {
+  const text = Font.of({ family: 'text', size: 100, lineHeight: 1, maximumLines: 3 });
+  // 1000 px at 58 px per character: about 17 characters per line.
+  const fit = TextFit.measure('www.exemplo.com.br/caminho', text, 1000);
+  assert.equal(fit.lines.join(''), 'www.exemplo.com.br/caminho');
+  assert.ok(fit.lines.every((line) => !line.includes(' ')));
+  assert.ok(fit.lines[0]!.endsWith('.') || fit.lines[0]!.endsWith('/'));
+});
+test('a display word without dots or slashes that does not fit is still reported', () => {
+  const display = Font.of({ family: 'display', size: 140, lineHeight: 1.05, maximumLines: 2 });
+  assert.equal(TextFit.measure('GIZZYCERAGIZZYCERAGIZZYCERA', display, 1100).fits, false);
+});

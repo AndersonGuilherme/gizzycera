@@ -32,10 +32,28 @@ export function characterUnits(text: string, family: Family): number {
 type Units = (text: string) => number;
 
 // A word longer than the line (URL, code) is broken into line-sized pieces.
-function wordPieces(word: string, limit: number): string[] {
+function hardPieces(word: string, limit: number): string[] {
   const whole = Math.floor(limit);
   const count = Math.ceil(word.length / whole);
   return Array.from({ length: count }, (_empty, index) => word.slice(index * whole, (index + 1) * whole));
+}
+
+/** The parts of a word that may end a line: a URL or a dotted name breaks after each `.` and `/`. */
+const breakableParts = (word: string): string[] => word.split(/(?<=[./])/);
+
+function packed(parts: readonly string[], rule: LineRule): string[] {
+  return parts.reduce<string[]>((pieces, part) => {
+    const last = pieces.at(-1);
+    if (last === undefined || rule.units(last + part) > rule.limit) return [...pieces, part];
+    return [...pieces.slice(0, -1), last + part];
+  }, []);
+}
+
+// A word longer than the line breaks after its dots and slashes first; only a part still longer than the line is cut.
+function wordPieces(word: string, rule: LineRule): string[] {
+  if (rule.units(word) <= rule.limit) return [word];
+  const parts = breakableParts(word).flatMap((part) => (rule.units(part) > rule.limit ? hardPieces(part, rule.limit) : [part]));
+  return packed(parts, rule);
 }
 
 type LineRule = Readonly<{ limit: number; units: Units }>;
@@ -48,7 +66,7 @@ function append(lines: string[], piece: string, rule: LineRule): string[] {
 
 function wrapParagraph(paragraph: string, rule: LineRule): string[] {
   const words = paragraph.split(/\s+/).filter(Boolean);
-  const pieces = words.flatMap((word) => wordPieces(word, rule.limit));
+  const pieces = words.flatMap((word) => wordPieces(word, rule));
   if (pieces.length === 0) return [''];
   return pieces.reduce<string[]>((lines, piece) => append(lines, piece, rule), []);
 }
@@ -65,7 +83,7 @@ function fitAtScale({ text, font, maximumWidth }: FitRequest, step: number): Fit
   const limit = charactersPerLine(font, size, maximumWidth);
   const units: Units = (piece) => characterUnits(piece, font.family());
   const lines = wrap(text, { limit, units });
-  const wordBroken = KEEPS_WORDS[font.family()] && text.split(/\s+/).some((word) => units(word) > limit);
+  const wordBroken = KEEPS_WORDS[font.family()] && text.split(/\s+/).flatMap(breakableParts).some((part) => units(part) > limit);
   return { lines, size, fits: lines.length <= font.maximumLines() && !wordBroken };
 }
 
