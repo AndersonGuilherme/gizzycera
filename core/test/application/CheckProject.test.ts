@@ -233,3 +233,17 @@ test('a lesson caption over the presenters heads is a warning, once per arrangem
   assert.deepEqual(r.warnings.filter((w) => / cobre /.test(w.message)), [{ line: '1', message: 'legenda cobre a cabeça de ana' }]);
   assert.deepEqual(coverWarnings(project(lines, '9:16')), []);
 });
+test('a story that opens on an empty scene for its first seconds is a warning on the first line', () => {
+  const empty: Scene = { type: 'scenario', background: { vector: 'room' }, characters: [], highlight: { text: 'O SEGREDO' } };
+  const long = 'Era uma vez um menino que espirrava tão forte que o vento mudava de lado.';
+  const r = check(storyWith(empty, '16:9', { texts: [long] }));
+  assert.deepEqual(r.warnings, [{ line: '1', message: 'a história abre sem personagem em cena por uns 8 s: comece com quem conta ou vive a história' }]);
+});
+test('a short empty opening, a story that opens with a character, and a lesson do not warn', () => {
+  const empty: Scene = { type: 'scenario', background: { vector: 'room' }, characters: [] };
+  const withAna: Scene = { ...empty, characters: [{ character: 'ana', position: 'center' }] };
+  const long = 'Era uma vez um menino que espirrava tão forte que o vento mudava de lado.';
+  assert.deepEqual(check(storyWith(empty, '16:9', { texts: ['Oi.'] })).warnings, []);
+  assert.deepEqual(check(storyWith(withAna, '16:9', { texts: [long] })).warnings, []);
+  assert.deepEqual(check(project([{ scene: empty, text: long }], '16:9')).warnings, []);
+});

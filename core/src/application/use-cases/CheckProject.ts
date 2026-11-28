@@ -4,7 +4,7 @@ import type { CheckReport, LineRule, Problem, ProjectRule } from './check/CheckR
 import { layoutRule, type LayoutDependencies } from './check/layoutRule.ts';
 import type { RigCatalog } from '../ports/RigCatalog.ts';
 import { presenterFrameRule, scenarioFrameRule } from './check/characterRules.ts';
-import { beatRule, firstSceneRule, presenterRule } from './check/scriptRules.ts';
+import { beatRule, firstSceneRule, presenterRule, storyOpeningRule } from './check/scriptRules.ts';
 import { presenterCoverRule, scenarioCoverRule } from './check/coverRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
@@ -41,7 +41,7 @@ export class CheckProject {
     this.#rules = {
       projectErrors: [firstSceneRule, presenterRule],
       lineErrors: [layoutRule(dependencies), beatRule],
-      projectWarnings: [presenterFrameRule(rigs), presenterCoverRule(dependencies)],
+      projectWarnings: [presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies)],
     };
   }

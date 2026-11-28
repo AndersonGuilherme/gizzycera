@@ -17,7 +17,12 @@
         "background": {
           "vector": "room"
         },
-        "characters": [],
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "center"
+          }
+        ],
         "camera": {
           "type": "zoom-in"
         },
@@ -366,7 +371,7 @@
             "character": "nina",
             "position": {
               "x": 0.62,
-              "y": 0.915
+              "y": 0.76
             },
             "direction": "right"
           },
@@ -374,7 +379,7 @@
             "character": "fofo",
             "position": {
               "x": 0.87,
-              "y": 0.915
+              "y": 0.76
             },
             "direction": "left"
           }

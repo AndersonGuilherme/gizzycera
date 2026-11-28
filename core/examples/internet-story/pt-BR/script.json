@@ -18,7 +18,12 @@
         "background": {
           "vector": "room"
         },
-        "characters": [],
+        "characters": [
+          {
+            "character": "bia",
+            "position": "center"
+          }
+        ],
         "camera": {
           "type": "zoom-in"
         },
@@ -248,7 +253,8 @@
         "characters": [
           {
             "character": "helena",
-            "position": "center"
+            "position": "center",
+            "scale": 0.9
           }
         ],
         "camera": {

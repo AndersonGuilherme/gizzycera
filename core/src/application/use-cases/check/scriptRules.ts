@@ -3,6 +3,7 @@ import type { Character } from '../../../domain/cast/Character.ts';
 import { LessonPresenters } from '../../../domain/lesson/LessonPresenters.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import type { Line } from '../../../domain/script/Line.ts';
+import { StoryOpening } from '../../../domain/script/StoryOpening.ts';
 import { beatCountMismatch } from '../../../domain/timeline/Beats.ts';
 import { refusalMessage, type LineRule, type Problem, type ProjectRule } from './CheckRule.ts';
 
@@ -23,6 +24,15 @@ export const firstSceneRule: ProjectRule = (project) => {
   const first = linesOf(project)[0];
   if (!first || first.scene()) return [];
   return [{ line: first.id(), message: 'a primeira fala precisa de cena (as falas sem cena herdam a anterior)' }];
+};
+
+/** A story should not open on an empty set for more than a moment: the viewer leaves before anyone shows up. */
+export const storyOpeningRule: ProjectRule = (project) => {
+  const lines = linesOf(project);
+  const seconds = StoryOpening.emptySeconds(lines, project.language());
+  if (project.format() !== 'story' || !StoryOpening.isTooLong(seconds)) return [];
+  const message = `a história abre sem personagem em cena por uns ${Math.round(seconds)} s: comece com quem conta ou vive a história`;
+  return [{ line: lines[0]!.id(), message }];
 };
 
 function idText(character: Character): string {
