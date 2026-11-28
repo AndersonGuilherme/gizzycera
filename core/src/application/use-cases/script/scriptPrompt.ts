@@ -48,7 +48,7 @@ function ideaSection(idea: Idea): string {
 function answerSection(reference: string): string {
   return [
     '# Answer',
-    'A JSON object with "project" ({ "title", optional "captionStyle" }), "cast" and "script".',
+    'A JSON object with "project" ({ "title", optional "captionStyle", optional "motion": "gentle" for children or a sensitive audience }), "cast" and "script".',
     '"cast" lists everyone who speaks or appears: a cast preset id as a string, or a whole new character object (a narrator has no "rig").',
     '"script" is the script.json: "chapters" and "lines". Every "speaker" and scene "characters[].character" must be in "cast".',
     'JSON schema of the answer:',

@@ -68,6 +68,13 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
 - `table`: `columns` are only the columns of the cells (the `label` column has no header).
 - `graph`: put neighbouring nodes to the left, right or diagonal; close nodes stacked vertically hide the arrow.
 
+## Accessibility and safety
+
+- Lessons keep the camera calm: no `shake` on a lesson's scenarios unless the moment truly needs it (`intensity` 1 at
+  most, never on two lines in a row), and give a camera move a scene of 2 s or more.
+- Never ask for flashing, blinking or strobing elements, fast alternating bright and dark scenes or a flashing
+  saturated red. For children or a sensitive audience set `"motion": "gentle"` in `project.json`.
+
 ## Voice and pronunciation
 
 - Code names: the technical name in `text` and the spoken form in `pronunciation` (`dryRun` → "dry run").

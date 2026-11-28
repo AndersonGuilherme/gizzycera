@@ -85,10 +85,11 @@ function castProblems(files: readonly CastFile[], idea: Idea): string[] {
 
 function projectJson(answer: Answer, context: DraftContext, cast: readonly CastFile[]): Readonly<Record<string, unknown>> {
   const { idea, voice } = context;
-  const { title, captionStyle } = answer.project;
+  const { title, captionStyle, motion } = answer.project;
   const profile = { format: idea.format(), language: idea.language().code(), aspect: idea.aspect().text() };
   const style = captionStyle === undefined ? {} : { captionStyle };
-  return { version: 2, title, ...profile, ...style, cast: cast.map(({ id }) => id), voice };
+  const calm = motion === undefined ? {} : { motion };
+  return { version: 2, title, ...profile, ...style, ...calm, cast: cast.map(({ id }) => id), voice };
 }
 
 /** The answer of the AI as project files: the project fields from the idea, the named presets copied, the script as it came. */

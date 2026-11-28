@@ -70,6 +70,13 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
 - `table`: `columns` são só as colunas das células (a coluna do `label` não tem cabeçalho).
 - `graph`: nós vizinhos à esquerda, à direita ou na diagonal; nós alinhados na vertical e próximos escondem a seta.
 
+## Acessibilidade e segurança
+
+- A aula mantém a câmera calma: nada de `shake` nos cenários da aula, a não ser que o momento peça mesmo (`intensity`
+  até 1, nunca em duas falas seguidas), e dê a um movimento de câmera uma cena de 2 s ou mais.
+- Nunca peça elementos piscando ou estroboscópicos, cenas claras e escuras se alternando rápido ou um vermelho
+  saturado piscando. Para crianças ou um público sensível, ponha `"motion": "gentle"` no `project.json`.
+
 ## Voz e pronúncia
 
 - Termos em inglês e nomes de código: o nome técnico em `text` e a forma falada em `pronunciation`

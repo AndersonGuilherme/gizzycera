@@ -64,10 +64,21 @@ Split the target duration into these parts (the times are proportional):
 
 - Every scene is a `scenario`. Use a vector background (`background.vector`) or copy a scene preset and fill
   `characters`.
-- Vary the camera: `zoom-in` on the hook, `follow` the speaker, `pan` for time passing, `shake` only for tension.
+- Vary the camera: `zoom-in` on the hook, `follow` the speaker, `pan` for time passing, a gentle `shake` only for tension.
 - Effects sparingly (`rain`, `snow`, `fire`, `vignette`, `tint`), always serving the moment.
 - `hud` for counters that change (hour, day, panic level); declare the scene again to change the value.
 - `highlight`: up to 4 words. No text may leave the safe area: short texts fit.
+
+## Accessibility and safety
+
+Viewers with photosensitive epilepsy, vestibular disorders or motion sickness watch these videos too.
+
+- `shake` at most once per tense moment, never on two lines in a row (leave a line between shakes), with
+  `intensity` 1 at most (0.5 to 0.8 is usually enough). Never a shake and a `zoom`, `pan` or `follow` in the same second.
+- Camera moves are slow and eased: give a `zoom-in`, `zoom-out`, `pan` or `follow` a scene of 2 s or more, and leave
+  `easing` as `smooth`. Never ask for spinning, strobing, flashing or blinking lights, lightning flashes or fast
+  alternating bright and dark scenes, and never a flashing saturated red.
+- When the idea mentions children or a sensitive audience, set `"motion": "gentle"` in `project.json` and use no `shake`.
 
 ## Voice and pronunciation
 

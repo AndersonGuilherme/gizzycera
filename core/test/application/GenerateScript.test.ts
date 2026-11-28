@@ -301,3 +301,12 @@ test('the signal goes down to the text provider with each call (it can stop the 
     assert.deepEqual(text.signals, [controller.signal, controller.signal]);
   });
 });
+test('an answer may ask for gentle motion (a sensitive audience): project.json keeps it; the prompt offers it', async () => {
+  await withFolder(async (folder) => {
+    const gentle = { ...VALID, project: { ...VALID.project, motion: 'gentle' } };
+    const { text, generate } = generator([gentle]);
+    await generate.run(Idea.fromJson(IDEA), { folder });
+    assert.equal((await readJson(folder, 'project.json')).motion, 'gentle');
+    assert.match(text.requests[0]!.prompt, /optional "motion"/);
+  });
+});

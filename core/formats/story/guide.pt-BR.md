@@ -62,10 +62,21 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 ## Cenas
 
 - Toda cena é `scenario`. Use um fundo vetorial (`background.vector`) ou copie uma cena pronta e preencha `characters`.
-- Câmera variada: `zoom-in` no gancho, `follow` para quem fala, `pan` em passagem de tempo, `shake` só em tensão.
+- Câmera variada: `zoom-in` no gancho, `follow` para quem fala, `pan` em passagem de tempo, um `shake` leve só em tensão.
 - Efeitos com moderação (`rain`, `snow`, `fire`, `vignette`, `tint`) e sempre a serviço do momento.
 - `hud` para contadores que mudam (hora, dia, nível de pânico); declare a cena de novo para mudar o valor.
 - `highlight`: até 4 palavras. Nenhum texto pode sair da área segura: textos curtos cabem.
+
+## Acessibilidade e segurança
+
+Quem tem epilepsia fotossensível, labirintite ou enjoo com movimento também assiste a estes vídeos.
+
+- `shake` no máximo uma vez por momento de tensão, nunca em duas falas seguidas (deixe uma fala entre os tremores),
+  com `intensity` até 1 (0,5 a 0,8 costuma bastar). Nunca um `shake` e um `zoom`, `pan` ou `follow` no mesmo segundo.
+- Movimentos de câmera lentos e suaves: dê a um `zoom-in`, `zoom-out`, `pan` ou `follow` uma cena de 2 s ou mais e
+  deixe o `easing` em `smooth`. Nunca peça giro, luz piscando ou estroboscópica, relâmpagos, flashes ou cenas claras e
+  escuras se alternando rápido, e nunca um vermelho saturado piscando.
+- Se a ideia fala de crianças ou de um público sensível, ponha `"motion": "gentle"` no `project.json` e não use `shake`.
 
 ## Voz e pronúncia
 

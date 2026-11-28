@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CAPTION_STYLES } from '../../../domain/project/Project.ts';
+import { MOTION_MODES } from '../../../domain/camera/MotionMode.ts';
 import { characterSchema } from '../../schema/characterSchema.ts';
 import { characterIdSchema, nonEmptyText } from '../../schema/refinements.ts';
 import { scriptSchema } from '../../schema/scriptSchema.ts';
@@ -10,7 +11,7 @@ import { scriptSchema } from '../../schema/scriptSchema.ts';
  */
 export const answerSchema = z
   .object({
-    project: z.object({ title: nonEmptyText, captionStyle: z.enum(CAPTION_STYLES).optional() }).strict(),
+    project: z.object({ title: nonEmptyText, captionStyle: z.enum(CAPTION_STYLES).optional(), motion: z.enum(MOTION_MODES).optional() }).strict(),
     cast: z.array(z.union([characterIdSchema, characterSchema])).min(1),
     script: scriptSchema,
   })

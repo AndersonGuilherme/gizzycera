@@ -90,6 +90,7 @@ ou `node src/presentation/cli/gizzy.ts <comando> ...`).
 | `qa asr <pasta>` | O "ouvido" automático: o Whisper transcreve cada voz e conta as palavras erradas contra a legenda; grava `output/asr.txt` e `output/asr.json`. |
 | `qa asr-aggregate <pasta>` | Junta os `output/asr.json` dos projetos de uma pasta (as aulas de um curso) e lista as palavras erradas em duas ou mais. |
 | `qa pitch <pasta>` | Quantos semitons o fim de cada pergunta sobe (+) ou desce (−). |
+| `qa flashes <pasta\|video.mp4>` | Confere o vídeo renderizado segundo a segundo contra os limites de flash da WCAG 2.3.1 (seção 10.1). |
 | `qa voices [saída] [voz1,voz2] [estilo]` | Gera as mesmas frases com cada voz Qwen e mede quanto o Whisper entende. |
 | `qa lexicon [testes.json] [voz]` | Testa grafias para o dicionário de pronúncia: `[{"word":"deploy","frame":"Fiz o X ontem.","candidates":["deploy","diplói"]}]`. |
 | `sounds [pasta]` | Sintetiza os efeitos sonoros (`pop`, `whoosh`, `ding`...) em `public/sounds/`, iguais byte a byte aos versionados. |
@@ -166,6 +167,7 @@ npx remotion still src/presentation/remotion/index.ts Video quadro.png \
 | `captionStyle` | não | `words`, `blocks` | O estilo da legenda (seção 9). Sem ele, `story` usa `words` e `lesson` usa `blocks`. |
 | `captionCase` | não | `upper`, `asWritten` | Como a legenda `words` escreve as palavras. Sem ele, `upper`: em maiúsculas, mas uma palavra com maiúscula no meio (`iPhone`, `YouTube`) ou com ponto ou barra entre letras (`gizzycera.com`) fica como no roteiro. `asWritten`: todas como no roteiro (marcas como `Tchr`). |
 | `brand` | não | texto | Uma marca no canto superior esquerdo. Só aparece em aula 16:9. |
+| `motion` | não | `standard`, `gentle` | Quanto a câmera se mexe (seção 10.1). Sem ele, `standard`, que já é seguro. `gentle`: sem tremor, zoom e panorâmica na metade da velocidade, sempre suaves; para crianças e quem é sensível a movimento. |
 | `lessonFrame` | não | `true`, `false` | A moldura da aula 16:9, como no motor antigo: o título embaixo da marca, uma barra de progresso por capítulo no pé da tela e o nome de cada apresentador embaixo dele (o de quem fala em destaque). Ligada por padrão em `lesson`; `false` desliga. Não existe em `story` nem em 9:16. |
 | `cast` | sim | lista de ids | Quem participa. Cada id precisa de um `cast/<id>.json`. |
 | `voice.provider` | sim | `qwen`, `recording`, `elevenlabs`, `fish` | `qwen`: voz local gerada na GPU (ou CPU). `recording`: você grava cada fala em `recordings/<id-da-fala>.wav` (WAV PCM de 16 bits); o `check` avisa sobre gravação ausente ou inválida, e uma gravação refeita gera a fala de novo. `elevenlabs` e `fish`: os serviços pagos (veja abaixo). |
@@ -547,7 +549,9 @@ dois campos com barra e o texto grande "E SE A INTERNET PARASSE?". Um texto gran
 
 ### 8.3 Câmera
 
-A câmera vai do começo ao fim da cena, que termina quando outra fala declara uma `scene`.
+A câmera vai do começo ao fim da cena, que termina quando outra fala declara uma `scene`. Um `beat` com `camera`
+começa o movimento dele do início, na palavra do beat. Zoom e panorâmica têm limite de velocidade (seção 10.1): pedidos
+numa cena curta demais, vão no ritmo seguro e podem não chegar ao fim (o `check` avisa).
 
 | `type` | O que faz |
 |---|---|
@@ -556,13 +560,13 @@ A câmera vai do começo ao fim da cena, que termina quando outra fala declara u
 | `zoom-out` | Afasta de 1,3× até 1×. |
 | `pan` | Desliza da esquerda para a direita, com 1,1× de zoom. |
 | `follow` | Vai até um personagem (`target`) e desacelera ao chegar. |
-| `shake` | Tremida contínua. `intensity` multiplica a força (1 é o normal). |
+| `shake` | Um balanço curto e suave (meio segundo) e depois a câmera para. `intensity` vai de 0 a 1 (1 é o máximo seguro). |
 
 Campos opcionais:
 
 - `from` e `to`: o enquadramento `{ "x": 0, "y": 0, "zoom": 1.2 }`. `x` e `y` deslocam a imagem em frações do quadro.
 - `target`: o id de um personagem da cena.
-- `intensity`: a força da tremida.
+- `intensity`: a força da tremida, de 0 a 1. Acima de 1 é erro no `check`.
 - `easing`: `smooth` (padrão) ou `linear`.
 
 ```json
@@ -581,7 +585,7 @@ quadro, para os efeitos que têm um centro).
 | `vignette` | Escurece as bordas. |
 | `glow` | Um brilho de luz, no alto e no meio da tela por padrão. Fica atrás dos personagens: ilumina o cenário sem apagar os rostos. |
 | `particles` | Partículas de poeira flutuando. |
-| `fire` | Fogueira com brasas e luz tremulando, à direita por padrão. |
+| `fire` | Fogueira com brasas e luz tremulando, à direita por padrão. A luz tremula pouco: nunca chega a um flash (seção 10.1). |
 | `rain` | Chuva. |
 | `snow` | Neve. |
 | `tint` | Pinta a tela inteira com `color`. |
@@ -754,6 +758,27 @@ O texto da legenda é sempre o `text` da fala, com os colchetes removidos. Não 
   Nos exemplos, `"pronunciation": "... cúpom ..."` fez as vozes dizerem "cupom" direito.
 - A voz recebe a fala sem os colchetes dos `[trechos]`. Não é preciso repetir o texto em `pronunciation` só para
   tirá-los: use `pronunciation` apenas quando a voz deve falar algo diferente da legenda.
+
+### 10.1 Acessibilidade e segurança: movimento e flashes
+
+Imagens que piscam rápido podem causar crises em quem tem epilepsia fotossensível, e a imagem inteira balançando,
+girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível a movimento. O motor é seguro por padrão:
+
+- **Tremor (`shake`)**: um balanço só, de meio segundo, que começa e termina devagar: no máximo 0,8% do quadro e 0,35°,
+  com no máximo 2 inversões de direção. Nunca a tremida contínua. `intensity` acima de 1 é erro no `check`, e dois
+  tremores seguidos (na mesma fala ou na fala seguinte) também: deixe uma fala entre eles.
+- **Zoom e panorâmica**: no máximo 0,25 de zoom por segundo e 25% do quadro por segundo, sempre com começo e fim
+  suaves; a câmera nunca gira. Um movimento rápido demais para a cena vai no ritmo seguro (aviso no `check`).
+- **Flashes**: nenhum efeito pisca. O brilho (`glow`) e a luz da fogueira (`fire`) variam no máximo 5% da luminância,
+  a metade do que a WCAG 2.3.1 já conta como flash; luz vermelha saturada quase não varia.
+- **Avisos do `check`**: tremor e zoom/panorâmica/`follow` rápidos quase juntos (no mesmo segundo); câmera rápida
+  demais para a cena; tremor num projeto `motion: gentle` (lá a câmera fica parada).
+- **`motion: "gentle"`** no `project.json` (ou **Movimento → Suave** na etapa Vídeo do Studio): sem tremor nenhum,
+  metade da velocidade, sempre suave. Use em vídeos para crianças ou para um público sensível.
+- **`gizzy qa flashes <pasta|video.mp4>`**: confere um vídeo renderizado segundo a segundo, com os limites da WCAG 2.3.1
+  e das diretrizes Harding / ITU-R BT.1702: mais de 3 flashes por segundo (variação de 10% da luminância com o lado
+  escuro abaixo de 0,8, numa área de um quarto de uma janela de 1/3 × 1/3 do quadro) ou qualquer flash vermelho
+  saturado. Rode depois do `render` quando o vídeo tiver cortes rápidos ou trocas de cena muito claras e escuras.
 
 ---
 
