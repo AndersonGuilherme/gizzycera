@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Catálogo — Gizzycera</title>
+  <meta name="description" content="Tudo o que vem pronto no Gizzycera: personagens, criaturas, animais, objetos, cenários, cenas prontas e efeitos, cada um com o id para usar no roteiro.">
+  <meta name="theme-color" content="#1d2523">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catálogo do Gizzycera">
+  <meta property="og:description" content="Personagens, criaturas, animais, objetos, cenários, cenas prontas e efeitos do Gizzycera.">
+  <meta property="og:url" content="https://gizzycera.com/catalog.html">
+  <meta property="og:image" content="https://gizzycera.com/assets/img/og.jpg">
+  <link rel="canonical" href="https://gizzycera.com/catalog.html">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=d539cc51c8">
+  <link rel="stylesheet" href="catalog.css?v=fac5d9efa6">
+  <script src="catalog.js?v=c16b17d7d8" defer></script>
+</head>
+<body>
+  <!-- The Gizzycera mark (the same drawing as on the landing page). -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <symbol id="mark" viewBox="0 0 128 128">
+        <g filter="url(#chalk)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M64 9 C93 8.5 117 28 117.5 57 C118 86 95 105 65 105.5 C56 105.6 48 104 41 101 L19 115 C17 116.2 15 114.5 15.8 112.4 L23.5 91 C15 82 10.5 70.5 10.5 57.5 C10 29 34 9.5 64 9 Z" fill="#f2c14e" stroke="#f3efe2" stroke-width="6.5"/>
+          <ellipse cx="46" cy="51" rx="7" ry="9" fill="#26302d"/>
+          <ellipse cx="82" cy="51" rx="7" ry="9" fill="#26302d"/>
+          <circle cx="48.5" cy="47.5" r="2.4" fill="#f3efe2"/>
+          <circle cx="84.5" cy="47.5" r="2.4" fill="#f3efe2"/>
+          <ellipse cx="34" cy="68" rx="6.5" ry="4.5" fill="#e8735a" opacity="0.85"/>
+          <ellipse cx="94" cy="68" rx="6.5" ry="4.5" fill="#e8735a" opacity="0.85"/>
+          <path d="M50 70 C56 81 72 81.5 78 70" fill="none" stroke="#26302d" stroke-width="6.5"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="Gizzycera">
+        <svg class="brand-mark" width="36" height="36" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-name">Gizzycera</span>
+      </a>
+      <nav class="topnav" aria-label="Seções" data-i18n-attr="aria-label:nav.label">
+        <a href="./#flow" data-i18n="nav.flow">Como funciona</a>
+        <a href="catalog.html" aria-current="page" data-i18n="nav.catalog">Catálogo</a>
+        <a href="https://github.com/AndersonGuilherme/gizzycera" rel="noopener">GitHub</a>
+        <a class="topnav-download" href="./#download" data-i18n="nav.download">Baixar</a>
+      </nav>
+      <button class="lang" type="button" id="lang-toggle" lang="en" aria-label="Read in English">EN</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap catalog">
+    <section class="tile catalog-head" aria-labelledby="catalog-title">
+      <h1 id="catalog-title" data-i18n="cat.title">Catálogo</h1>
+      <p class="sub" data-i18n="cat.sub">Tudo o que vem pronto no Gizzycera. Copie o id de um item e use no roteiro: o personagem no elenco, o objeto ou o animal na cena, o cenário no fundo.</p>
+
+      <form class="catalog-filters" id="filters" role="search" aria-label="Filtros do catálogo" data-i18n-attr="aria-label:cat.filters">
+        <label class="field field-search">
+          <span class="field-label" data-i18n="cat.search">Buscar</span>
+          <input type="search" id="search" name="q" autocomplete="off" spellcheck="false" placeholder="pipa, gato, chuva, robô…" data-i18n-attr="placeholder:cat.searchHint">
+        </label>
+        <label class="field field-group">
+          <span class="field-label" data-i18n="cat.group">Grupo ou época</span>
+          <select id="group" name="group" disabled></select>
+        </label>
+        <fieldset class="kinds">
+          <legend class="sr-only" data-i18n="cat.kind">Tipo</legend>
+          <div class="kind-list" id="kinds"></div>
+        </fieldset>
+      </form>
+    </section>
+
+    <p class="catalog-count" id="count" role="status" aria-live="polite"></p>
+    <ul class="catalog-grid" id="grid"></ul>
+    <noscript><p class="catalog-note">O catálogo precisa de JavaScript para listar os itens. The catalog needs JavaScript to list the items.</p></noscript>
+    <p class="catalog-note" id="catalog-error" hidden></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./" aria-label="Gizzycera">
+        <svg class="brand-mark" width="28" height="28" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-name">Gizzycera</span>
+      </a>
+      <p data-i18n="cat.footer">Código aberto sob a licença MIT. O catálogo é gerado a partir da biblioteca do próprio Gizzycera.</p>
+      <p><a class="link" href="https://github.com/AndersonGuilherme/gizzycera" rel="noopener">github.com/AndersonGuilherme/gizzycera</a></p>
+    </div>
+  </footer>
+</body>
+</html>

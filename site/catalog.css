@@ -1,0 +1,103 @@
+/* Gizzycera — the catalog page (on top of styles.css: the same board, chalk and yellow). */
+
+.catalog { display: flex; flex-direction: column; gap: var(--gap); padding-top: 20px; padding-bottom: 8px; }
+.topnav a[aria-current="page"] { color: var(--chalk); background: rgba(243, 239, 226, 0.08); }
+
+.catalog-head h1 { font-size: clamp(2.2rem, 1.6rem + 3vw, 3.4rem); letter-spacing: -0.03em; }
+
+/* ---------- Filters ---------- */
+.catalog-filters { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 4px; }
+@media (min-width: 720px) { .catalog-filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-label { font-weight: 800; font-size: 0.9rem; color: var(--chalk-dim); }
+.field input, .field select {
+  font: inherit; color: var(--chalk); background: var(--slate-deep);
+  border: 2px solid var(--chalk-line); border-radius: var(--radius-sm);
+  padding: 10px 14px; min-height: 48px; width: 100%;
+}
+.field input::placeholder { color: rgba(185, 205, 197, 0.6); }
+.field input:focus, .field select:focus { border-color: var(--yellow); outline: none; }
+.field select:disabled { opacity: 0.55; }
+.kinds { border: 0; margin: 0; padding: 0; min-width: 0; grid-column: 1 / -1; }
+.kind-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.kind {
+  font: inherit; font-weight: 800; font-size: 0.95rem; color: var(--chalk-dim);
+  background: var(--slate-raised); border: 2px solid var(--chalk-line); border-radius: 999px;
+  padding: 6px 8px 6px 14px; min-height: 40px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.kind:hover { color: var(--chalk); border-color: var(--chalk); }
+.kind[aria-pressed="true"] { color: var(--slate-deep); background: var(--yellow); border-color: var(--yellow); }
+.kind-count {
+  font-size: 0.8rem; min-width: 26px; padding: 1px 7px; border-radius: 999px; text-align: center;
+  background: rgba(243, 239, 226, 0.1);
+}
+.kind[aria-pressed="true"] .kind-count { background: rgba(29, 37, 35, 0.15); }
+
+.catalog-count { color: var(--chalk-dim); font-weight: 700; padding: 0 4px; min-height: 1.6em; }
+.catalog-note { color: var(--chalk-dim); padding: 0 4px; }
+
+/* ---------- Cards ---------- */
+.catalog-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+  grid-auto-flow: dense;
+}
+@media (min-width: 640px) { .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); } }
+/* A set (16:9) takes two columns where there is room for them. */
+@media (min-width: 360px) { .card-wide { grid-column: span 2; } }
+
+.card {
+  position: relative; min-width: 0;
+  background: var(--slate-tile); border-radius: 20px; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0;
+  border: 2px solid var(--chalk-faint); border-radius: inherit;
+  filter: url(#rough); pointer-events: none;
+}
+.card-thumb {
+  background: var(--slate-card); border-radius: 14px; overflow: hidden;
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+}
+.card-thumb.is-wide { aspect-ratio: 16 / 9; }
+.card-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.card-thumb.is-wide img { object-fit: cover; }
+.card-head { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; }
+.card-name { font-size: 1.08rem; line-height: 1.2; font-weight: 900; overflow-wrap: anywhere; }
+.card-name::first-letter { text-transform: uppercase; }
+.card-kind { font-size: 0.85rem; color: var(--chalk-dim); }
+
+.card-copy {
+  font: inherit; color: var(--chalk); cursor: pointer; text-align: left;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--slate-deep); border: 2px dashed var(--chalk-line); border-radius: 12px;
+  padding: 6px 10px; min-height: 40px; width: 100%;
+}
+.card-copy:hover { border-color: var(--yellow); }
+.card-id { color: var(--yellow); font-size: 0.88rem; overflow-wrap: break-word; min-width: 0; }
+.card-copy-label { font-size: 0.78rem; font-weight: 800; color: var(--chalk-dim); text-transform: uppercase; letter-spacing: 0.04em; flex: none; }
+.card-copy.is-copied { border-style: solid; border-color: var(--green); }
+.card-copy.is-copied .card-copy-label { color: var(--green); }
+
+.card-details { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; font-size: 0.82rem; color: var(--chalk-dim); }
+.card-line { line-height: 1.35; overflow-wrap: anywhere; }
+.swatches { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.swatches li {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 7px 1px 3px; border-radius: 999px; background: rgba(243, 239, 226, 0.07);
+}
+.swatch-name { font-family: var(--mono); font-size: 0.74rem; }
+.swatches li:not(:has(.swatch)) { padding-left: 7px; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(243, 239, 226, 0.35); flex: none; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: transform 0.18s ease; }
+  .card:hover { transform: translateY(-3px) rotate(-0.4deg); }
+}
+
+@media (forced-colors: active) {
+  .kind[aria-pressed="true"] { border-color: Highlight; }
+  .swatch { forced-color-adjust: none; }
+}

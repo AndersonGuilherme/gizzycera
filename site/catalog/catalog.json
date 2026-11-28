@@ -1,0 +1,4643 @@
+[
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "adelaide",
+    "names": {
+      "pt-BR": "Adelaide",
+      "en": "Adelaide"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "dama curiosa que inventa engenhocas nas horas vagas",
+        "victorian",
+        "hat",
+        "bun"
+      ],
+      "en": [
+        "past",
+        "victorian",
+        "hat",
+        "bun"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#4c7fb0",
+      "hairColor": "#b4532a",
+      "headwearColor": "#4a5a8c"
+    },
+    "thumb": "thumbs/character/adelaide.webp?v=89a7887cc8"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "amon",
+    "names": {
+      "pt-BR": "Amon",
+      "en": "Amon"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "escriba meticuloso que anota tudo, até o que ninguém pediu",
+        "ancient-egypt",
+        "bald"
+      ],
+      "en": [
+        "past",
+        "ancient-egypt",
+        "bald"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#d09a2e"
+    },
+    "thumb": "thumbs/character/amon.webp?v=513f77e456"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "bento",
+    "names": {
+      "pt-BR": "Bento",
+      "en": "Bento"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "cavaleiro corajoso que morre de medo de aranha",
+        "knight",
+        "knight-helmet",
+        "short",
+        "mustache"
+      ],
+      "en": [
+        "past",
+        "knight",
+        "knight-helmet",
+        "short",
+        "mustache"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#2a1a12"
+    },
+    "thumb": "thumbs/character/bento.webp?v=236b4ee5f0"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "dora",
+    "names": {
+      "pt-BR": "Dora",
+      "en": "Dora"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "cantora de jazz que transforma qualquer conversa em música",
+        "1920s",
+        "short"
+      ],
+      "en": [
+        "past",
+        "1920s",
+        "short"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#5a3a1e",
+      "hairColor": "#14100c"
+    },
+    "thumb": "thumbs/character/dora.webp?v=9175433140"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "leo",
+    "names": {
+      "pt-BR": "Leo",
+      "en": "Leo"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "pintor distraído, sempre com tinta no nariz",
+        "renaissance",
+        "beret",
+        "curly",
+        "goatee"
+      ],
+      "en": [
+        "past",
+        "renaissance",
+        "beret",
+        "curly",
+        "goatee"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#6b8f4a",
+      "hairColor": "#7a4a2a"
+    },
+    "thumb": "thumbs/character/leo.webp?v=75cff06695"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "livia",
+    "names": {
+      "pt-BR": "Lívia",
+      "en": "Lívia"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "oradora do fórum que adora um discurso comprido",
+        "toga",
+        "laurel",
+        "bun"
+      ],
+      "en": [
+        "past",
+        "toga",
+        "laurel",
+        "bun"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#4c9a5a",
+      "hairColor": "#5a3520"
+    },
+    "thumb": "thumbs/character/livia.webp?v=376a9f4c6a"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "marina",
+    "names": {
+      "pt-BR": "Marina",
+      "en": "Marina"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "capitã pirata que vive perdendo o próprio mapa",
+        "pirate",
+        "pirate-hat",
+        "long"
+      ],
+      "en": [
+        "past",
+        "pirate",
+        "pirate-hat",
+        "long"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#7a4a26",
+      "hairColor": "#1f1410"
+    },
+    "thumb": "thumbs/character/marina.webp?v=65c67fa57b"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "rosa",
+    "names": {
+      "pt-BR": "Rosa",
+      "en": "Rosa"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "garçonete da lanchonete, sabe a fofoca da cidade inteira",
+        "1950s",
+        "ponytail"
+      ],
+      "en": [
+        "past",
+        "1950s",
+        "ponytail"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#4c9a5a",
+      "hairColor": "#7a2e1e"
+    },
+    "thumb": "thumbs/character/rosa.webp?v=16c4664464"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "ruk",
+    "names": {
+      "pt-BR": "Ruk",
+      "en": "Ruk"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "artesão das cavernas que pinta as paredes com a família inteira",
+        "caveman",
+        "curly",
+        "beard"
+      ],
+      "en": [
+        "past",
+        "caveman",
+        "curly",
+        "beard"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#5a3a1e",
+      "hairColor": "#3a2418"
+    },
+    "thumb": "thumbs/character/ruk.webp?v=b8b6a86c80"
+  },
+  {
+    "kind": "character",
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "id": "sigrid",
+    "names": {
+      "pt-BR": "Sigrid",
+      "en": "Sigrid"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado",
+        "navegadora que conhece todas as estrelas e nenhum atalho",
+        "viking",
+        "viking-helmet",
+        "braids"
+      ],
+      "en": [
+        "past",
+        "viking",
+        "viking-helmet",
+        "braids"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#3f7fc4",
+      "hairColor": "#d9a441"
+    },
+    "thumb": "thumbs/character/sigrid.webp?v=5c7d9eca3a"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "bia",
+    "names": {
+      "pt-BR": "Bia",
+      "en": "Bia"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "streamer animada que narra a própria vida em voz alta",
+        "hoodie",
+        "headphones",
+        "afro"
+      ],
+      "en": [
+        "present",
+        "hoodie",
+        "headphones",
+        "afro"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#7a4a26",
+      "hairColor": "#1a120e",
+      "outfitColor": "#8b5fbf"
+    },
+    "thumb": "thumbs/character/bia.webp?v=df7d9855d6"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "caio",
+    "names": {
+      "pt-BR": "Caio",
+      "en": "Caio"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "skatista otimista que acha que tudo dá para resolver amanhã",
+        "casual",
+        "cap",
+        "short"
+      ],
+      "en": [
+        "present",
+        "casual",
+        "cap",
+        "short"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#2a1a12"
+    },
+    "thumb": "thumbs/character/caio.webp?v=baf9c055d6"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "helena",
+    "names": {
+      "pt-BR": "Helena",
+      "en": "Helena"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "cientista paciente que explica tudo com um exemplo de cozinha",
+        "lab-coat",
+        "bun"
+      ],
+      "en": [
+        "present",
+        "lab-coat",
+        "bun"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#4c9a5a",
+      "hairColor": "#3a2418"
+    },
+    "thumb": "thumbs/character/helena.webp?v=a2cf34b752"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "jade",
+    "names": {
+      "pt-BR": "Jade",
+      "en": "Jade"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "atleta competitiva que transforma tudo em corrida",
+        "athlete",
+        "braids"
+      ],
+      "en": [
+        "present",
+        "athlete",
+        "braids"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#1a120e",
+      "outfitColor": "#2f7fbf"
+    },
+    "thumb": "thumbs/character/jade.webp?v=6149a8d95e"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "lu",
+    "names": {
+      "pt-BR": "Lu",
+      "en": "Lu"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "fotógrafa de rua que repara no que ninguém vê",
+        "dress",
+        "flat-cap",
+        "long"
+      ],
+      "en": [
+        "present",
+        "dress",
+        "flat-cap",
+        "long"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#5a3520",
+      "outfitColor": "#d0573f"
+    },
+    "thumb": "thumbs/character/lu.webp?v=6c1e54e546"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "nono",
+    "names": {
+      "pt-BR": "Nono",
+      "en": "Nono"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "cozinheiro exigente que prova tudo duas vezes",
+        "chef",
+        "chef-hat",
+        "short",
+        "mustache"
+      ],
+      "en": [
+        "present",
+        "chef",
+        "chef-hat",
+        "short",
+        "mustache"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#5a6b8c",
+      "hairColor": "#8a8580"
+    },
+    "thumb": "thumbs/character/nono.webp?v=4b07f544d4"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "otavio",
+    "names": {
+      "pt-BR": "Otávio",
+      "en": "Otávio"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "executivo apressado que marca reunião para falar de reunião",
+        "suit",
+        "short",
+        "stubble"
+      ],
+      "en": [
+        "present",
+        "suit",
+        "short",
+        "stubble"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#5a6b8c",
+      "hairColor": "#6a6460"
+    },
+    "thumb": "thumbs/character/otavio.webp?v=01bf11ab1b"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "rafa",
+    "names": {
+      "pt-BR": "Rafa",
+      "en": "Rafa"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "enfermeiro calmo que nunca perde o bom humor",
+        "scrubs",
+        "curly"
+      ],
+      "en": [
+        "present",
+        "scrubs",
+        "curly"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#5a3a1e",
+      "hairColor": "#20140e"
+    },
+    "thumb": "thumbs/character/rafa.webp?v=c0ce90501b"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "tonho",
+    "names": {
+      "pt-BR": "Tonho",
+      "en": "Tonho"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "mestre de obras que mede tudo três vezes antes de cortar",
+        "hi-vis",
+        "hard-hat",
+        "short",
+        "beard"
+      ],
+      "en": [
+        "present",
+        "hi-vis",
+        "hard-hat",
+        "short",
+        "beard"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#3a2418"
+    },
+    "thumb": "thumbs/character/tonho.webp?v=3a671eaac0"
+  },
+  {
+    "kind": "character",
+    "group": "present",
+    "groupNames": {
+      "pt-BR": "presente",
+      "en": "present"
+    },
+    "id": "yumi",
+    "names": {
+      "pt-BR": "Yumi",
+      "en": "Yumi"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "aluna dedicada que sempre tem uma pergunta a mais",
+        "school-uniform",
+        "ponytail"
+      ],
+      "en": [
+        "present",
+        "school-uniform",
+        "ponytail"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#3a2418",
+      "hairColor": "#1f1714"
+    },
+    "thumb": "thumbs/character/yumi.webp?v=f3a535ca42"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "atlas",
+    "names": {
+      "pt-BR": "Atlas",
+      "en": "Atlas"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "engenheiro veterano que já desmontou três robôs de curiosidade",
+        "robot-armor",
+        "visor",
+        "short",
+        "stubble"
+      ],
+      "en": [
+        "future",
+        "robot-armor",
+        "visor",
+        "short",
+        "stubble"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#2a1a12",
+      "outfitColor": "#c9a64b",
+      "headwearColor": "#5a4c3e",
+      "accessoryColor": "#ff7a3d"
+    },
+    "thumb": "thumbs/character/atlas.webp?v=963b097a54"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "ayla",
+    "names": {
+      "pt-BR": "Ayla",
+      "en": "Ayla"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "jardineira de terraços suspensos, otimista sem remédio",
+        "utopian",
+        "braids"
+      ],
+      "en": [
+        "future",
+        "utopian",
+        "braids"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#d09a2e",
+      "hairColor": "#14100c",
+      "outfitColor": "#c9d8f0",
+      "accessoryColor": "#e8735a"
+    },
+    "thumb": "thumbs/character/ayla.webp?v=098af04172"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "kai",
+    "names": {
+      "pt-BR": "Kai",
+      "en": "Kai"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "hacker que conserta qualquer coisa e não explica como",
+        "cyber",
+        "visor",
+        "mohawk"
+      ],
+      "en": [
+        "future",
+        "cyber",
+        "visor",
+        "mohawk"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#3ff0d8"
+    },
+    "thumb": "thumbs/character/kai.webp?v=099e6271d7"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "lumi",
+    "names": {
+      "pt-BR": "Lumi",
+      "en": "Lumi"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "conselheira da cidade do futuro, calma e cheia de ideias",
+        "utopian",
+        "crown",
+        "long"
+      ],
+      "en": [
+        "future",
+        "utopian",
+        "crown",
+        "long"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#7fc4b8",
+      "hairColor": "#d7dbe2",
+      "headwearColor": "#c9ced6"
+    },
+    "thumb": "thumbs/character/lumi.webp?v=456af70643"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "nova",
+    "names": {
+      "pt-BR": "Nova",
+      "en": "Nova"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "astronauta que fala com as plantas da estação",
+        "spacesuit",
+        "space-helmet",
+        "ponytail"
+      ],
+      "en": [
+        "future",
+        "spacesuit",
+        "space-helmet",
+        "ponytail"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#d09a2e",
+      "hairColor": "#1a120e"
+    },
+    "thumb": "thumbs/character/nova.webp?v=a175319172"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "orion",
+    "names": {
+      "pt-BR": "Órion",
+      "en": "Órion"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "guarda de armadura robótica, sério por fora e brincalhão por dentro",
+        "robot-armor",
+        "bald",
+        "goatee"
+      ],
+      "en": [
+        "future",
+        "robot-armor",
+        "bald",
+        "goatee"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#5fe0ff",
+      "hairColor": "#14100c"
+    },
+    "thumb": "thumbs/character/orion.webp?v=10e0f16b2e"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "vega",
+    "names": {
+      "pt-BR": "Vega",
+      "en": "Vega"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "piloto de nave que estaciona sempre torto",
+        "spacesuit",
+        "short"
+      ],
+      "en": [
+        "future",
+        "spacesuit",
+        "short"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#b4532a",
+      "outfitColor": "#f2b134",
+      "accessoryColor": "#2f5c9e"
+    },
+    "thumb": "thumbs/character/vega.webp?v=89b92d16da"
+  },
+  {
+    "kind": "character",
+    "group": "future",
+    "groupNames": {
+      "pt-BR": "futuro",
+      "en": "future"
+    },
+    "id": "zed",
+    "names": {
+      "pt-BR": "Zed",
+      "en": "Zed"
+    },
+    "tags": {
+      "pt-BR": [
+        "futuro",
+        "DJ da estação orbital, transforma alarmes em batida",
+        "cyber",
+        "headphones",
+        "afro"
+      ],
+      "en": [
+        "future",
+        "cyber",
+        "headphones",
+        "afro"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "hairColor": "#2a1a40",
+      "outfitColor": "#3a2552",
+      "headwearColor": "#ff5fa2",
+      "accessoryColor": "#ff5fa2"
+    },
+    "thumb": "thumbs/character/zed.webp?v=3d29ba4cb8"
+  },
+  {
+    "kind": "creature",
+    "group": "alien",
+    "groupNames": {
+      "pt-BR": "alienígena",
+      "en": "alien"
+    },
+    "id": "zyx",
+    "names": {
+      "pt-BR": "Zyx",
+      "en": "Zyx"
+    },
+    "tags": {
+      "pt-BR": [
+        "alienígena",
+        "alienígena que coleciona tampinhas achando que são moedas da Terra",
+        "alien",
+        "spacesuit",
+        "bald"
+      ],
+      "en": [
+        "alien",
+        "alien",
+        "spacesuit",
+        "bald"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#2c1f4f",
+      "hairColor": "#2c5a2e",
+      "outfitColor": "#7b5cc4"
+    },
+    "thumb": "thumbs/creature/zyx.webp?v=3fe30b30d7"
+  },
+  {
+    "kind": "creature",
+    "group": "ghost",
+    "groupNames": {
+      "pt-BR": "fantasma",
+      "en": "ghost"
+    },
+    "id": "bru",
+    "names": {
+      "pt-BR": "Bru",
+      "en": "Bru"
+    },
+    "tags": {
+      "pt-BR": [
+        "fantasma",
+        "fantasma medroso que leva susto toda vez que a geladeira começa a zumbir",
+        "ghost",
+        "bald"
+      ],
+      "en": [
+        "ghost",
+        "ghost",
+        "bald"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#4a5f9e",
+      "hairColor": "#56688a"
+    },
+    "thumb": "thumbs/creature/bru.webp?v=e12bfc9ed1"
+  },
+  {
+    "kind": "creature",
+    "group": "mummy",
+    "groupNames": {
+      "pt-BR": "múmia",
+      "en": "mummy"
+    },
+    "id": "tutu",
+    "names": {
+      "pt-BR": "Tutu",
+      "en": "Tutu"
+    },
+    "tags": {
+      "pt-BR": [
+        "múmia",
+        "múmia de três mil anos ainda aprendendo a usar o celular",
+        "mummy",
+        "bald"
+      ],
+      "en": [
+        "mummy",
+        "mummy",
+        "bald"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#3f7fc4",
+      "hairColor": "#6a5532"
+    },
+    "thumb": "thumbs/creature/tutu.webp?v=9a22ad03b9"
+  },
+  {
+    "kind": "creature",
+    "group": "robot",
+    "groupNames": {
+      "pt-BR": "robô",
+      "en": "robot"
+    },
+    "id": "bip",
+    "names": {
+      "pt-BR": "Bip",
+      "en": "Bip"
+    },
+    "tags": {
+      "pt-BR": [
+        "robô",
+        "robô educado que conta piadas em código binário",
+        "robot",
+        "robot-armor",
+        "bald"
+      ],
+      "en": [
+        "robot",
+        "robot",
+        "robot-armor",
+        "bald"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#4fe6ff",
+      "hairColor": "#3f4a55"
+    },
+    "thumb": "thumbs/creature/bip.webp?v=5ca82522c9"
+  },
+  {
+    "kind": "creature",
+    "group": "slime-monster",
+    "groupNames": {
+      "pt-BR": "monstro de gosma",
+      "en": "slime monster"
+    },
+    "id": "gosma",
+    "names": {
+      "pt-BR": "Gosma",
+      "en": "Gosma"
+    },
+    "tags": {
+      "pt-BR": [
+        "monstro de gosma",
+        "monstro de gosma que coleciona meias perdidas e adora um trocadilho ruim",
+        "slime-monster",
+        "bald"
+      ],
+      "en": [
+        "slime monster",
+        "slime-monster",
+        "bald"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#5a2d0c",
+      "hairColor": "#8a4318"
+    },
+    "thumb": "thumbs/creature/gosma.webp?v=002095b75c"
+  },
+  {
+    "kind": "creature",
+    "group": "vampire",
+    "groupNames": {
+      "pt-BR": "vampiro",
+      "en": "vampire"
+    },
+    "id": "lua",
+    "names": {
+      "pt-BR": "Lua",
+      "en": "Lua"
+    },
+    "tags": {
+      "pt-BR": [
+        "vampiro",
+        "vampira tricoteira que faz cachecóis para o bairro inteiro",
+        "vampire",
+        "victorian",
+        "long"
+      ],
+      "en": [
+        "vampire",
+        "vampire",
+        "victorian",
+        "long"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#b33a4a",
+      "hairColor": "#1f1a2b",
+      "outfitColor": "#4b2f5e"
+    },
+    "thumb": "thumbs/creature/lua.webp?v=c64d2bf49c"
+  },
+  {
+    "kind": "creature",
+    "group": "werewolf",
+    "groupNames": {
+      "pt-BR": "lobisomem",
+      "en": "werewolf"
+    },
+    "id": "tufo",
+    "names": {
+      "pt-BR": "Tufo",
+      "en": "Tufo"
+    },
+    "tags": {
+      "pt-BR": [
+        "lobisomem",
+        "lobisomem fofo que pede desculpas toda vez que uiva",
+        "werewolf",
+        "commoner",
+        "curly"
+      ],
+      "en": [
+        "werewolf",
+        "werewolf",
+        "commoner",
+        "curly"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#d09a2e",
+      "hairColor": "#5e4630",
+      "outfitColor": "#b5533c"
+    },
+    "thumb": "thumbs/creature/tufo.webp?v=812486c369"
+  },
+  {
+    "kind": "creature",
+    "group": "zombie",
+    "groupNames": {
+      "pt-BR": "zumbi",
+      "en": "zombie"
+    },
+    "id": "zuzu",
+    "names": {
+      "pt-BR": "Zuzu",
+      "en": "Zuzu"
+    },
+    "tags": {
+      "pt-BR": [
+        "zumbi",
+        "zumbi sonolento que só quer um café, um cochilo e um abraço",
+        "zombie",
+        "casual",
+        "short"
+      ],
+      "en": [
+        "zombie",
+        "zombie",
+        "casual",
+        "short"
+      ]
+    },
+    "colors": [
+      "eyeColor",
+      "hairColor",
+      "outfitColor",
+      "headwearColor",
+      "accessoryColor"
+    ],
+    "palette": {
+      "eyeColor": "#8a6a3a",
+      "hairColor": "#4a3b2a",
+      "outfitColor": "#5a7fa8"
+    },
+    "thumb": "thumbs/creature/zuzu.webp?v=1ad4e0910f"
+  },
+  {
+    "kind": "animal",
+    "id": "bird",
+    "names": {
+      "pt-BR": "passarinho",
+      "en": "bird"
+    },
+    "group": "bird",
+    "groupNames": {
+      "pt-BR": "aves",
+      "en": "birds"
+    },
+    "tags": {
+      "pt-BR": [
+        "passarinho",
+        "pássaro",
+        "ave",
+        "bicho",
+        "céu",
+        "jardim"
+      ],
+      "en": [
+        "bird",
+        "songbird",
+        "pet",
+        "sky",
+        "garden"
+      ]
+    },
+    "motions": [
+      "idle",
+      "hop",
+      "fly"
+    ],
+    "colors": [
+      "coat",
+      "accent",
+      "eyeColor"
+    ],
+    "thumb": "thumbs/animal/bird.webp?v=d11f614ab6"
+  },
+  {
+    "kind": "animal",
+    "id": "butterfly",
+    "names": {
+      "pt-BR": "borboleta",
+      "en": "butterfly"
+    },
+    "group": "insect",
+    "groupNames": {
+      "pt-BR": "insetos",
+      "en": "insects"
+    },
+    "tags": {
+      "pt-BR": [
+        "borboleta",
+        "inseto",
+        "bicho",
+        "jardim",
+        "flor",
+        "céu"
+      ],
+      "en": [
+        "butterfly",
+        "insect",
+        "bug",
+        "garden",
+        "flower",
+        "sky"
+      ]
+    },
+    "motions": [
+      "flutter",
+      "idle"
+    ],
+    "colors": [
+      "coat",
+      "accent",
+      "eyeColor"
+    ],
+    "thumb": "thumbs/animal/butterfly.webp?v=e754fa8147"
+  },
+  {
+    "kind": "animal",
+    "id": "bunny",
+    "names": {
+      "pt-BR": "coelho",
+      "en": "bunny"
+    },
+    "group": "quadruped",
+    "groupNames": {
+      "pt-BR": "quatro patas",
+      "en": "four legs"
+    },
+    "tags": {
+      "pt-BR": [
+        "coelho",
+        "bicho",
+        "jardim"
+      ],
+      "en": [
+        "bunny",
+        "rabbit",
+        "pet",
+        "garden"
+      ]
+    },
+    "motions": [
+      "idle",
+      "hop"
+    ],
+    "colors": [
+      "coat",
+      "accent",
+      "eyeColor"
+    ],
+    "thumb": "thumbs/animal/bunny.webp?v=a7423d0d2b"
+  },
+  {
+    "kind": "animal",
+    "id": "cat",
+    "names": {
+      "pt-BR": "gato",
+      "en": "cat"
+    },
+    "group": "quadruped",
+    "groupNames": {
+      "pt-BR": "quatro patas",
+      "en": "four legs"
+    },
+    "tags": {
+      "pt-BR": [
+        "gato",
+        "bicho",
+        "casa"
+      ],
+      "en": [
+        "cat",
+        "pet",
+        "home"
+      ]
+    },
+    "motions": [
+      "idle",
+      "walk"
+    ],
+    "colors": [
+      "coat",
+      "accent",
+      "eyeColor"
+    ],
+    "thumb": "thumbs/animal/cat.webp?v=a7da7f6e75"
+  },
+  {
+    "kind": "animal",
+    "id": "dog",
+    "names": {
+      "pt-BR": "cão",
+      "en": "dog"
+    },
+    "group": "quadruped",
+    "groupNames": {
+      "pt-BR": "quatro patas",
+      "en": "four legs"
+    },
+    "tags": {
+      "pt-BR": [
+        "cão",
+        "cachorro",
+        "bicho",
+        "casa"
+      ],
+      "en": [
+        "dog",
+        "puppy",
+        "pet",
+        "home"
+      ]
+    },
+    "motions": [
+      "idle",
+      "walk"
+    ],
+    "colors": [
+      "coat",
+      "accent",
+      "eyeColor"
+    ],
+    "thumb": "thumbs/animal/dog.webp?v=1a950d69c6"
+  },
+  {
+    "kind": "animal",
+    "id": "fish",
+    "names": {
+      "pt-BR": "peixe",
+      "en": "fish"
+    },
+    "group": "swimmer",
+    "groupNames": {
+      "pt-BR": "nadadores",
+      "en": "swimmers"
+    },
+    "tags": {
+      "pt-BR": [
+        "peixe",
+        "peixinho",
+        "bicho",
+        "água",
+        "mar",
+        "aquário"
+      ],
+      "en": [
+        "fish",
+        "pet",
+        "water",
+        "sea",
+        "aquarium"
+      ]
+    },
+    "motions": [
+      "swim"
+    ],
+    "colors": [
+      "coat",
+      "accent",
+      "eyeColor"
+    ],
+    "thumb": "thumbs/animal/fish.webp?v=d0614cf4d3"
+  },
+  {
+    "kind": "prop",
+    "id": "treasure-chest",
+    "names": {
+      "pt-BR": "baú do tesouro",
+      "en": "treasure chest"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "tesouro",
+        "pirata",
+        "ouro",
+        "baú"
+      ],
+      "en": [
+        "treasure",
+        "pirate",
+        "gold",
+        "chest"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "wood",
+      "metal",
+      "gold"
+    ],
+    "palette": {
+      "wood": "#9a6236",
+      "metal": "#5a6470",
+      "gold": "#f2b134"
+    },
+    "size": 0.4,
+    "thumb": "thumbs/prop/treasure-chest.webp?v=917fb2a03b"
+  },
+  {
+    "kind": "prop",
+    "id": "apple",
+    "names": {
+      "pt-BR": "maçã",
+      "en": "apple"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "fruta",
+        "lanche",
+        "escola"
+      ],
+      "en": [
+        "food",
+        "fruit",
+        "snack",
+        "school"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main",
+      "leaf"
+    ],
+    "palette": {
+      "main": "#d94436",
+      "leaf": "#5aa05a"
+    },
+    "size": 0.08,
+    "thumb": "thumbs/prop/apple.webp?v=d30d81b330"
+  },
+  {
+    "kind": "prop",
+    "id": "cake",
+    "names": {
+      "pt-BR": "bolo",
+      "en": "cake"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "festa",
+        "aniversário",
+        "doce",
+        "vela"
+      ],
+      "en": [
+        "food",
+        "party",
+        "birthday",
+        "dessert",
+        "candle"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main",
+      "frosting",
+      "candle"
+    ],
+    "palette": {
+      "main": "#e9c08a",
+      "frosting": "#f7a8c4",
+      "candle": "#5fb3c9"
+    },
+    "size": 0.2,
+    "thumb": "thumbs/prop/cake.webp?v=130b03590c"
+  },
+  {
+    "kind": "prop",
+    "id": "chair",
+    "names": {
+      "pt-BR": "cadeira",
+      "en": "chair"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "móvel",
+        "sentar",
+        "casa",
+        "sala"
+      ],
+      "en": [
+        "furniture",
+        "seat",
+        "house",
+        "room"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main",
+      "accent"
+    ],
+    "palette": {
+      "main": "#5b8fd6",
+      "accent": "#f2b134"
+    },
+    "size": 0.55,
+    "thumb": "thumbs/prop/chair.webp?v=e58125d99c"
+  },
+  {
+    "kind": "prop",
+    "id": "cup",
+    "names": {
+      "pt-BR": "caneca",
+      "en": "cup"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "xícara",
+        "copo",
+        "café",
+        "chá",
+        "cozinha"
+      ],
+      "en": [
+        "mug",
+        "coffee",
+        "tea",
+        "kitchen",
+        "drink"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main",
+      "accent"
+    ],
+    "palette": {
+      "main": "#e8735a",
+      "accent": "#f6e7c8"
+    },
+    "size": 0.1,
+    "thumb": "thumbs/prop/cup.webp?v=b25bf955c3"
+  },
+  {
+    "kind": "prop",
+    "id": "door",
+    "names": {
+      "pt-BR": "porta",
+      "en": "door"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "casa",
+        "entrada",
+        "sala",
+        "quarto"
+      ],
+      "en": [
+        "house",
+        "entrance",
+        "room",
+        "doorway"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "frame",
+      "leaf",
+      "knob"
+    ],
+    "palette": {
+      "frame": "#6b4a35",
+      "leaf": "#4c8a7a",
+      "knob": "#f2b134"
+    },
+    "size": 1.15,
+    "thumb": "thumbs/prop/door.webp?v=c6f60df95f"
+  },
+  {
+    "kind": "prop",
+    "id": "lamp",
+    "names": {
+      "pt-BR": "abajur",
+      "en": "lamp"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "luz",
+        "luminária",
+        "sala",
+        "noite"
+      ],
+      "en": [
+        "light",
+        "floor lamp",
+        "room",
+        "night"
+      ]
+    },
+    "motions": [
+      "light"
+    ],
+    "colors": [
+      "shade",
+      "base",
+      "glow"
+    ],
+    "palette": {
+      "shade": "#e8735a",
+      "base": "#3f4a55",
+      "glow": "#ffd98a"
+    },
+    "size": 0.7,
+    "thumb": "thumbs/prop/lamp.webp?v=16490a6866"
+  },
+  {
+    "kind": "prop",
+    "id": "table",
+    "names": {
+      "pt-BR": "mesa",
+      "en": "table"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "móvel",
+        "casa",
+        "cozinha",
+        "refeição"
+      ],
+      "en": [
+        "furniture",
+        "house",
+        "kitchen",
+        "meal"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "top",
+      "legs"
+    ],
+    "palette": {
+      "top": "#c58a4f",
+      "legs": "#8a5a3c"
+    },
+    "size": 0.5,
+    "thumb": "thumbs/prop/table.webp?v=de4ccf64ea"
+  },
+  {
+    "kind": "prop",
+    "id": "tv",
+    "names": {
+      "pt-BR": "televisão",
+      "en": "TV"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "tv",
+        "tela",
+        "sala",
+        "antiga"
+      ],
+      "en": [
+        "television",
+        "screen",
+        "room",
+        "retro"
+      ]
+    },
+    "motions": [
+      "light"
+    ],
+    "colors": [
+      "body",
+      "screen"
+    ],
+    "palette": {
+      "body": "#d9a441",
+      "screen": "#8fd3f0"
+    },
+    "size": 0.45,
+    "thumb": "thumbs/prop/tv.webp?v=26f2eca10f"
+  },
+  {
+    "kind": "prop",
+    "id": "umbrella",
+    "names": {
+      "pt-BR": "guarda-chuva",
+      "en": "umbrella"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "chuva",
+        "sombrinha",
+        "tempo"
+      ],
+      "en": [
+        "rain",
+        "parasol",
+        "weather"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "canopy",
+      "handle"
+    ],
+    "palette": {
+      "canopy": "#f2b134",
+      "handle": "#b5793f"
+    },
+    "size": 1,
+    "thumb": "thumbs/prop/umbrella.webp?v=bd364bd12d"
+  },
+  {
+    "kind": "prop",
+    "id": "bush",
+    "names": {
+      "pt-BR": "arbusto",
+      "en": "bush"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "natureza",
+        "moita",
+        "jardim",
+        "frutinhas"
+      ],
+      "en": [
+        "nature",
+        "shrub",
+        "garden",
+        "berries"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "leaves",
+      "berries"
+    ],
+    "palette": {
+      "leaves": "#4f9a52",
+      "berries": "#e8553f"
+    },
+    "size": 0.45,
+    "thumb": "thumbs/prop/bush.webp?v=1a0248b0aa"
+  },
+  {
+    "kind": "prop",
+    "id": "flower",
+    "names": {
+      "pt-BR": "flor",
+      "en": "flower"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "planta",
+        "jardim",
+        "margarida",
+        "primavera"
+      ],
+      "en": [
+        "plant",
+        "garden",
+        "daisy",
+        "spring"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "petals",
+      "center",
+      "stem"
+    ],
+    "palette": {
+      "petals": "#ef6f8a",
+      "center": "#f2b134",
+      "stem": "#5aa05a"
+    },
+    "size": 0.2,
+    "thumb": "thumbs/prop/flower.webp?v=566ffe2ccd"
+  },
+  {
+    "kind": "prop",
+    "id": "rock",
+    "names": {
+      "pt-BR": "pedra",
+      "en": "rock"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "natureza",
+        "rocha",
+        "chão",
+        "caminho"
+      ],
+      "en": [
+        "nature",
+        "stone",
+        "boulder",
+        "ground"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main",
+      "shade"
+    ],
+    "palette": {
+      "main": "#9aa0a6",
+      "shade": "#6b7178"
+    },
+    "size": 0.3,
+    "thumb": "thumbs/prop/rock.webp?v=0b000c4804"
+  },
+  {
+    "kind": "prop",
+    "id": "tree",
+    "names": {
+      "pt-BR": "árvore",
+      "en": "tree"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "natureza",
+        "folhas",
+        "parque",
+        "sombra"
+      ],
+      "en": [
+        "nature",
+        "leaves",
+        "park",
+        "shade"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "trunk",
+      "leaves",
+      "shade"
+    ],
+    "palette": {
+      "trunk": "#8a5a3c",
+      "leaves": "#5fa35a",
+      "shade": "#3f7a45"
+    },
+    "size": 1.5,
+    "thumb": "thumbs/prop/tree.webp?v=230b2405db"
+  },
+  {
+    "kind": "prop",
+    "id": "book",
+    "names": {
+      "pt-BR": "livro",
+      "en": "book"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "escola",
+        "leitura",
+        "história",
+        "estudo"
+      ],
+      "en": [
+        "school",
+        "reading",
+        "story",
+        "study"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "cover",
+      "pages"
+    ],
+    "palette": {
+      "cover": "#3d6fb0",
+      "pages": "#f6efdc"
+    },
+    "size": 0.15,
+    "thumb": "thumbs/prop/book.webp?v=12f305ce78"
+  },
+  {
+    "kind": "prop",
+    "id": "laptop",
+    "names": {
+      "pt-BR": "notebook",
+      "en": "laptop"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "computador",
+        "tela",
+        "escritório",
+        "escola"
+      ],
+      "en": [
+        "computer",
+        "screen",
+        "office",
+        "school"
+      ]
+    },
+    "motions": [
+      "open",
+      "light"
+    ],
+    "colors": [
+      "body",
+      "screen"
+    ],
+    "palette": {
+      "body": "#9aa7b4",
+      "screen": "#8fd3f0"
+    },
+    "size": 0.2,
+    "thumb": "thumbs/prop/laptop.webp?v=135cb14212"
+  },
+  {
+    "kind": "prop",
+    "id": "letter",
+    "names": {
+      "pt-BR": "carta",
+      "en": "letter"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "envelope",
+        "correio",
+        "mensagem",
+        "convite"
+      ],
+      "en": [
+        "envelope",
+        "mail",
+        "message",
+        "invitation"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "paper",
+      "seal"
+    ],
+    "palette": {
+      "paper": "#f6efdc",
+      "seal": "#c9433a"
+    },
+    "size": 0.1,
+    "thumb": "thumbs/prop/letter.webp?v=53fb5d128f"
+  },
+  {
+    "kind": "prop",
+    "id": "phone",
+    "names": {
+      "pt-BR": "celular",
+      "en": "phone"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "telefone",
+        "mensagem",
+        "tela",
+        "smartphone"
+      ],
+      "en": [
+        "mobile",
+        "message",
+        "screen",
+        "smartphone"
+      ]
+    },
+    "motions": [
+      "light"
+    ],
+    "colors": [
+      "body",
+      "screen"
+    ],
+    "palette": {
+      "body": "#3f4a55",
+      "screen": "#8fd3f0"
+    },
+    "size": 0.1,
+    "thumb": "thumbs/prop/phone.webp?v=4d605a7c2c"
+  },
+  {
+    "kind": "prop",
+    "id": "ball",
+    "names": {
+      "pt-BR": "bola",
+      "en": "ball"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "jogo",
+        "futebol"
+      ],
+      "en": [
+        "toy",
+        "game",
+        "football"
+      ]
+    },
+    "motions": [
+      "spin"
+    ],
+    "colors": [
+      "main",
+      "accent"
+    ],
+    "palette": {
+      "main": "#e8553f",
+      "accent": "#f6e7c8"
+    },
+    "size": 0.18,
+    "thumb": "thumbs/prop/ball.webp?v=fc74bb503e"
+  },
+  {
+    "kind": "prop",
+    "id": "balloon",
+    "names": {
+      "pt-BR": "balão",
+      "en": "balloon"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "festa",
+        "bexiga",
+        "aniversário"
+      ],
+      "en": [
+        "toy",
+        "party",
+        "birthday"
+      ]
+    },
+    "motions": [
+      "bob",
+      "sway"
+    ],
+    "colors": [
+      "main",
+      "string"
+    ],
+    "palette": {
+      "main": "#f07aa0",
+      "string": "#f3efe2"
+    },
+    "size": 0.5,
+    "thumb": "thumbs/prop/balloon.webp?v=456cead615"
+  },
+  {
+    "kind": "prop",
+    "id": "bench",
+    "names": {
+      "pt-BR": "banco de praça",
+      "en": "bench"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "banco",
+        "praça",
+        "parque",
+        "sentar"
+      ],
+      "en": [
+        "park",
+        "square",
+        "seat",
+        "outdoors"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "iron"
+    ],
+    "palette": {
+      "wood": "#b5793f",
+      "iron": "#3f4a55"
+    },
+    "size": 0.5,
+    "thumb": "thumbs/prop/bench.webp?v=0f4cc5c7fd"
+  },
+  {
+    "kind": "prop",
+    "id": "gift-box",
+    "names": {
+      "pt-BR": "caixa de presente",
+      "en": "gift box"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente",
+        "festa",
+        "aniversário",
+        "surpresa"
+      ],
+      "en": [
+        "present",
+        "gift",
+        "party",
+        "birthday",
+        "surprise"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "main",
+      "ribbon"
+    ],
+    "palette": {
+      "main": "#5b8fd6",
+      "ribbon": "#f2b134"
+    },
+    "size": 0.25,
+    "thumb": "thumbs/prop/gift-box.webp?v=146aaf3881"
+  },
+  {
+    "kind": "prop",
+    "id": "kite",
+    "names": {
+      "pt-BR": "pipa",
+      "en": "kite"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "vento",
+        "papagaio",
+        "céu"
+      ],
+      "en": [
+        "toy",
+        "wind",
+        "sky"
+      ]
+    },
+    "motions": [
+      "flutter",
+      "sway"
+    ],
+    "colors": [
+      "main",
+      "accent",
+      "tail"
+    ],
+    "palette": {
+      "main": "#7a5cc7",
+      "accent": "#f6e7c8",
+      "tail": "#e8553f"
+    },
+    "size": 0.45,
+    "thumb": "thumbs/prop/kite.webp?v=58a9aa07bc"
+  },
+  {
+    "kind": "prop",
+    "id": "pinwheel",
+    "names": {
+      "pt-BR": "cata-vento",
+      "en": "pinwheel"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "vento",
+        "girar"
+      ],
+      "en": [
+        "toy",
+        "wind",
+        "spin"
+      ]
+    },
+    "motions": [
+      "spin"
+    ],
+    "colors": [
+      "main",
+      "accent",
+      "stick"
+    ],
+    "palette": {
+      "main": "#f2b134",
+      "accent": "#e8553f",
+      "stick": "#a8743f"
+    },
+    "size": 0.4,
+    "thumb": "thumbs/prop/pinwheel.webp?v=d1cc8bdffd"
+  },
+  {
+    "kind": "prop",
+    "id": "bicycle",
+    "names": {
+      "pt-BR": "bicicleta",
+      "en": "bicycle"
+    },
+    "group": "transport",
+    "groupNames": {
+      "pt-BR": "transporte",
+      "en": "transport"
+    },
+    "tags": {
+      "pt-BR": [
+        "bike",
+        "pedalar",
+        "rua",
+        "passeio"
+      ],
+      "en": [
+        "bike",
+        "ride",
+        "street",
+        "cycling"
+      ]
+    },
+    "motions": [
+      "spin"
+    ],
+    "colors": [
+      "frame",
+      "wheels",
+      "seat"
+    ],
+    "palette": {
+      "frame": "#e8553f",
+      "wheels": "#2c2f33",
+      "seat": "#3f4a55"
+    },
+    "size": 0.7,
+    "thumb": "thumbs/prop/bicycle.webp?v=10e1717728"
+  },
+  {
+    "kind": "prop",
+    "id": "sign",
+    "names": {
+      "pt-BR": "placa",
+      "en": "sign"
+    },
+    "group": "transport",
+    "groupNames": {
+      "pt-BR": "transporte",
+      "en": "transport"
+    },
+    "tags": {
+      "pt-BR": [
+        "placa",
+        "caminho",
+        "rua",
+        "aviso"
+      ],
+      "en": [
+        "signpost",
+        "road",
+        "street",
+        "notice"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "board",
+      "post"
+    ],
+    "palette": {
+      "board": "#c58a4f",
+      "post": "#8a5a3c"
+    },
+    "size": 0.9,
+    "thumb": "thumbs/prop/sign.webp?v=f7d426acb9"
+  },
+  {
+    "kind": "background",
+    "id": "field",
+    "names": {
+      "pt-BR": "campo",
+      "en": "field"
+    },
+    "group": "everyday",
+    "groupNames": {
+      "pt-BR": "dia a dia",
+      "en": "everyday"
+    },
+    "tags": {
+      "pt-BR": [
+        "dia a dia"
+      ],
+      "en": [
+        "everyday"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "sun",
+      "cloud",
+      "farHills",
+      "hills",
+      "meadow",
+      "meadowNear",
+      "path",
+      "trunk",
+      "leaves",
+      "leavesShade",
+      "fence",
+      "flower1",
+      "flower2",
+      "flower3",
+      "grass"
+    ],
+    "palette": {
+      "skyTop": "#6fa6b4",
+      "skyBottom": "#efe4c4",
+      "sun": "#fff1c1",
+      "cloud": "#f6f1e4",
+      "farHills": "#5e8f8a",
+      "hills": "#7aa06a",
+      "meadow": "#8db06a",
+      "meadowNear": "#6c9152",
+      "path": "#e6d2a6",
+      "trunk": "#6b4a32",
+      "leaves": "#4f8a5a",
+      "leavesShade": "#3b6e47",
+      "fence": "#8a6a50",
+      "flower1": "#f2b134",
+      "flower2": "#f3efe2",
+      "flower3": "#e8735a",
+      "grass": "#4b7340"
+    },
+    "thumb": "thumbs/background/field.webp?v=d5aad62e9f"
+  },
+  {
+    "kind": "background",
+    "id": "lab",
+    "names": {
+      "pt-BR": "laboratório",
+      "en": "lab"
+    },
+    "group": "everyday",
+    "groupNames": {
+      "pt-BR": "dia a dia",
+      "en": "everyday"
+    },
+    "tags": {
+      "pt-BR": [
+        "dia a dia"
+      ],
+      "en": [
+        "everyday"
+      ]
+    },
+    "colors": [
+      "wall",
+      "wallShade",
+      "tile",
+      "shelf",
+      "glass",
+      "liquid1",
+      "liquid2",
+      "liquid3",
+      "poster",
+      "ink",
+      "floor",
+      "floorFar",
+      "bench",
+      "benchTop",
+      "metal",
+      "lamp",
+      "foreground"
+    ],
+    "palette": {
+      "wall": "#5d5378",
+      "wallShade": "#463e5c",
+      "tile": "#6b6189",
+      "shelf": "#3a3348",
+      "glass": "#e3eef0",
+      "liquid1": "#8fe3b0",
+      "liquid2": "#f2b134",
+      "liquid3": "#ff8c73",
+      "poster": "#f3efe2",
+      "ink": "#2a2438",
+      "floor": "#7c7488",
+      "floorFar": "#8e869a",
+      "bench": "#2f2a3a",
+      "benchTop": "#e9e2d0",
+      "metal": "#a9b4bd",
+      "lamp": "#f2fff8",
+      "foreground": "#1b1724"
+    },
+    "thumb": "thumbs/background/lab.webp?v=22543f3366"
+  },
+  {
+    "kind": "background",
+    "id": "night-sky",
+    "names": {
+      "pt-BR": "céu estrelado",
+      "en": "starry sky"
+    },
+    "group": "everyday",
+    "groupNames": {
+      "pt-BR": "dia a dia",
+      "en": "everyday"
+    },
+    "tags": {
+      "pt-BR": [
+        "dia a dia"
+      ],
+      "en": [
+        "everyday"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "milkyWay",
+      "star",
+      "moon",
+      "moonGlow",
+      "farHills",
+      "hills",
+      "pine",
+      "cabin",
+      "roof",
+      "window",
+      "grass"
+    ],
+    "palette": {
+      "skyTop": "#16213b",
+      "skyBottom": "#4d6f9c",
+      "milkyWay": "#a7c4e8",
+      "star": "#f3efe2",
+      "moon": "#f3efe2",
+      "moonGlow": "#a7c4e8",
+      "farHills": "#2a4569",
+      "hills": "#1d3150",
+      "pine": "#1b3a45",
+      "cabin": "#6c4f7c",
+      "roof": "#3a2f4a",
+      "window": "#f2c46b",
+      "grass": "#142236"
+    },
+    "thumb": "thumbs/background/night-sky.webp?v=510cf66dea"
+  },
+  {
+    "kind": "background",
+    "id": "room",
+    "names": {
+      "pt-BR": "sala",
+      "en": "room"
+    },
+    "group": "everyday",
+    "groupNames": {
+      "pt-BR": "dia a dia",
+      "en": "everyday"
+    },
+    "tags": {
+      "pt-BR": [
+        "dia a dia"
+      ],
+      "en": [
+        "everyday"
+      ]
+    },
+    "colors": [
+      "wall",
+      "wallShade",
+      "wainscot",
+      "trim",
+      "night",
+      "moon",
+      "frame",
+      "picture",
+      "book1",
+      "book2",
+      "book3",
+      "floor",
+      "floorFar",
+      "plank",
+      "rug",
+      "rugBorder",
+      "lamp",
+      "wood",
+      "leaves",
+      "foreground"
+    ],
+    "palette": {
+      "wall": "#5f8a7e",
+      "wallShade": "#456a61",
+      "wainscot": "#33524c",
+      "trim": "#22393a",
+      "night": "#2b3a5c",
+      "moon": "#f3efe2",
+      "frame": "#22393a",
+      "picture": "#e8735a",
+      "book1": "#e8735a",
+      "book2": "#3d6fb0",
+      "book3": "#f2b134",
+      "floor": "#94694c",
+      "floorFar": "#a77b5a",
+      "plank": "#76523a",
+      "rug": "#6c4f7c",
+      "rugBorder": "#f2b134",
+      "lamp": "#ffd98a",
+      "wood": "#5b4033",
+      "leaves": "#8fae8b",
+      "foreground": "#1c2827"
+    },
+    "thumb": "thumbs/background/room.webp?v=f000e23207"
+  },
+  {
+    "kind": "background",
+    "id": "street",
+    "names": {
+      "pt-BR": "rua ao entardecer",
+      "en": "street at dusk"
+    },
+    "group": "everyday",
+    "groupNames": {
+      "pt-BR": "dia a dia",
+      "en": "everyday"
+    },
+    "tags": {
+      "pt-BR": [
+        "dia a dia"
+      ],
+      "en": [
+        "everyday"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "skyline",
+      "window",
+      "shopWall",
+      "shopWall2",
+      "awning",
+      "awning2",
+      "shopLight",
+      "sidewalk",
+      "curb",
+      "asphalt",
+      "lamp",
+      "post",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#2f4858",
+      "skyBottom": "#9cc5b8",
+      "skyline": "#46707a",
+      "window": "#f6dc8f",
+      "shopWall": "#b5523b",
+      "shopWall2": "#6c4f7c",
+      "awning": "#f2b134",
+      "awning2": "#3d8c8a",
+      "shopLight": "#ffe7b0",
+      "sidewalk": "#a6ada0",
+      "curb": "#66726c",
+      "asphalt": "#3d4a48",
+      "lamp": "#ffe3a0",
+      "post": "#22302f",
+      "foreground": "#18211f"
+    },
+    "thumb": "thumbs/background/street.webp?v=f8c5f3af61"
+  },
+  {
+    "kind": "background",
+    "id": "village",
+    "names": {
+      "pt-BR": "vila de manhã",
+      "en": "village in the morning"
+    },
+    "group": "everyday",
+    "groupNames": {
+      "pt-BR": "dia a dia",
+      "en": "everyday"
+    },
+    "tags": {
+      "pt-BR": [
+        "dia a dia"
+      ],
+      "en": [
+        "everyday"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyMiddle",
+      "horizon",
+      "sun",
+      "cloud",
+      "farHills",
+      "hill",
+      "meadow",
+      "meadowNear",
+      "road",
+      "wall",
+      "wallShade",
+      "roof",
+      "roof2",
+      "roofLine",
+      "door",
+      "window",
+      "flag",
+      "mill",
+      "millSail",
+      "wood",
+      "stone",
+      "stoneShade",
+      "awning",
+      "awning2",
+      "fruit1",
+      "fruit2",
+      "trunk",
+      "leaves",
+      "leavesShade",
+      "bush",
+      "grass"
+    ],
+    "palette": {
+      "skyTop": "#6fa6b4",
+      "skyMiddle": "#a9cdc4",
+      "horizon": "#f3e4c0",
+      "sun": "#fbe3a1",
+      "cloud": "#f6f1e4",
+      "farHills": "#7ea592",
+      "hill": "#93b98a",
+      "meadow": "#9cc185",
+      "meadowNear": "#7aa36a",
+      "road": "#e6d2a6",
+      "wall": "#f4efe2",
+      "wallShade": "#dcd3c0",
+      "roof": "#e8735a",
+      "roof2": "#3d8c8a",
+      "roofLine": "#b5523b",
+      "door": "#6c4f7c",
+      "window": "#5f8fa8",
+      "flag": "#f2b134",
+      "mill": "#e9dcc0",
+      "millSail": "#c9b99a",
+      "wood": "#7a5a42",
+      "stone": "#a7a39a",
+      "stoneShade": "#7f7b72",
+      "awning": "#e8735a",
+      "awning2": "#f6f1e4",
+      "fruit1": "#f2b134",
+      "fruit2": "#d9534a",
+      "trunk": "#6b4a32",
+      "leaves": "#5f9a63",
+      "leavesShade": "#467a4e",
+      "bush": "#4e7f55",
+      "grass": "#3f6b47"
+    },
+    "thumb": "thumbs/background/village.webp?v=5a32dd8bae"
+  },
+  {
+    "kind": "background",
+    "id": "ancient-egypt",
+    "names": {
+      "pt-BR": "Egito antigo",
+      "en": "ancient Egypt"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "sun",
+      "pyramid",
+      "pyramidShade",
+      "block",
+      "farDunes",
+      "sand",
+      "sandNear",
+      "river",
+      "stone",
+      "glyph",
+      "trunk",
+      "leaves",
+      "leavesDark",
+      "jar",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#3d8fb0",
+      "skyBottom": "#f6d9a0",
+      "sun": "#fff1c4",
+      "pyramid": "#e7bd78",
+      "pyramidShade": "#c99a58",
+      "block": "#b78a4c",
+      "farDunes": "#ebcb8f",
+      "sand": "#e6bb78",
+      "sandNear": "#d29e5e",
+      "river": "#4fa3b5",
+      "stone": "#cfa56e",
+      "glyph": "#7a5232",
+      "trunk": "#8a5a3a",
+      "leaves": "#4f8a5b",
+      "leavesDark": "#3c6e48",
+      "jar": "#c4673f",
+      "foreground": "#5a3a26"
+    },
+    "thumb": "thumbs/background/ancient-egypt.webp?v=9e8f5151bb"
+  },
+  {
+    "kind": "background",
+    "id": "ancient-rome",
+    "names": {
+      "pt-BR": "Roma antiga",
+      "en": "ancient Rome"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "cloud",
+      "hills",
+      "hillsFar",
+      "cypress",
+      "marble",
+      "marbleShade",
+      "roof",
+      "floorFar",
+      "floor",
+      "paving",
+      "water",
+      "banner",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#4f9cc4",
+      "skyBottom": "#d7ecef",
+      "cloud": "#f3efe2",
+      "hills": "#9bb889",
+      "hillsFar": "#b6cda0",
+      "cypress": "#3f6b4f",
+      "marble": "#efe6d2",
+      "marbleShade": "#cbbfa6",
+      "roof": "#c4673f",
+      "floorFar": "#e6d8b8",
+      "floor": "#d4c09b",
+      "paving": "#b8a586",
+      "water": "#6fb7c9",
+      "banner": "#c4673f",
+      "foreground": "#4a3b33"
+    },
+    "thumb": "thumbs/background/ancient-rome.webp?v=84c065da53"
+  },
+  {
+    "kind": "background",
+    "id": "cave",
+    "names": {
+      "pt-BR": "caverna",
+      "en": "cave"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "ceiling",
+      "rockDark",
+      "rock",
+      "rockLight",
+      "skyTop",
+      "skyBottom",
+      "sun",
+      "hills",
+      "paint",
+      "paint2",
+      "floorFar",
+      "floor",
+      "stone",
+      "log",
+      "foreground"
+    ],
+    "palette": {
+      "ceiling": "#241c29",
+      "rockDark": "#2f2534",
+      "rock": "#4f3e52",
+      "rockLight": "#6d566b",
+      "skyTop": "#3a5a78",
+      "skyBottom": "#f0a868",
+      "sun": "#ffd98a",
+      "hills": "#5d6f6a",
+      "paint": "#e0884f",
+      "paint2": "#f3efe2",
+      "floorFar": "#9c7a59",
+      "floor": "#7d5f47",
+      "stone": "#857078",
+      "log": "#6b4630",
+      "foreground": "#1b1520"
+    },
+    "thumb": "thumbs/background/cave.webp?v=2febe48064"
+  },
+  {
+    "kind": "background",
+    "id": "fifties-diner",
+    "names": {
+      "pt-BR": "lanchonete anos 50",
+      "en": "fifties diner"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "stripe",
+      "neon",
+      "neonGlow",
+      "menu",
+      "menuLine",
+      "clock",
+      "counter",
+      "counterTop",
+      "chrome",
+      "stool",
+      "floorLight",
+      "floorDark",
+      "jukebox",
+      "jukeboxLight",
+      "foreground"
+    ],
+    "palette": {
+      "wallTop": "#4f9a90",
+      "wall": "#7cc7b9",
+      "stripe": "#e8735a",
+      "neon": "#ff8cc6",
+      "neonGlow": "#ffb3dc",
+      "menu": "#2a3634",
+      "menuLine": "#f3efe2",
+      "clock": "#f3efe2",
+      "counter": "#e8735a",
+      "counterTop": "#f3efe2",
+      "chrome": "#c9d3d8",
+      "stool": "#e8735a",
+      "floorLight": "#f3efe2",
+      "floorDark": "#2f3b3a",
+      "jukebox": "#f2b134",
+      "jukeboxLight": "#ffe7a8",
+      "foreground": "#3d2a2a"
+    },
+    "thumb": "thumbs/background/fifties-diner.webp?v=15676bb586"
+  },
+  {
+    "kind": "background",
+    "id": "medieval-castle",
+    "names": {
+      "pt-BR": "castelo medieval",
+      "en": "medieval castle"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "cloud",
+      "hills",
+      "stone",
+      "stoneShade",
+      "stoneDark",
+      "roof",
+      "pennant",
+      "pennant2",
+      "window",
+      "gate",
+      "grassFar",
+      "grass",
+      "path",
+      "wood",
+      "hay",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#4b5f7a",
+      "skyBottom": "#b3c4cf",
+      "cloud": "#dfe6ea",
+      "hills": "#6f8f7e",
+      "stone": "#9a97a6",
+      "stoneShade": "#77748a",
+      "stoneDark": "#55536a",
+      "roof": "#3d6f8a",
+      "pennant": "#e8735a",
+      "pennant2": "#f2b134",
+      "window": "#f2c46b",
+      "gate": "#5b4033",
+      "grassFar": "#7da36f",
+      "grass": "#5f8a5e",
+      "path": "#b5a58a",
+      "wood": "#7a5236",
+      "hay": "#e6c36a",
+      "foreground": "#23262e"
+    },
+    "thumb": "thumbs/background/medieval-castle.webp?v=d9e7864d04"
+  },
+  {
+    "kind": "background",
+    "id": "pirate-ship",
+    "names": {
+      "pt-BR": "navio pirata",
+      "en": "pirate ship"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "cloud",
+      "seaFar",
+      "sea",
+      "foam",
+      "island",
+      "sail",
+      "sailShade",
+      "mark",
+      "mast",
+      "rope",
+      "rail",
+      "deckFar",
+      "deck",
+      "plank",
+      "barrel",
+      "hoop"
+    ],
+    "palette": {
+      "skyTop": "#2f5f7a",
+      "skyBottom": "#b5dcd8",
+      "cloud": "#f3efe2",
+      "seaFar": "#5aa6ad",
+      "sea": "#2f7f8a",
+      "foam": "#e3eef0",
+      "island": "#6f9a6a",
+      "sail": "#f1e6cc",
+      "sailShade": "#d8c7a3",
+      "mark": "#3d6f8a",
+      "mast": "#6b4630",
+      "rope": "#d9c08c",
+      "rail": "#5b3a26",
+      "deckFar": "#b07c52",
+      "deck": "#946540",
+      "plank": "#6e4a30",
+      "barrel": "#8a5a3a",
+      "hoop": "#3a2a22"
+    },
+    "thumb": "thumbs/background/pirate-ship.webp?v=03b6b58360"
+  },
+  {
+    "kind": "background",
+    "id": "victorian-street",
+    "names": {
+      "pt-BR": "rua vitoriana",
+      "en": "Victorian street"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "house",
+      "house2",
+      "house3",
+      "trim",
+      "roof",
+      "window",
+      "clock",
+      "hands",
+      "sidewalk",
+      "cobbleFar",
+      "cobble",
+      "joint",
+      "lamp",
+      "post",
+      "crate",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#3c4a63",
+      "skyBottom": "#b2b7c2",
+      "house": "#6b5a6e",
+      "house2": "#4f5d6e",
+      "house3": "#8a4f45",
+      "trim": "#2d2a35",
+      "roof": "#3a3346",
+      "window": "#f6d38a",
+      "clock": "#f3efe2",
+      "hands": "#2d2a35",
+      "sidewalk": "#8e8c94",
+      "cobbleFar": "#77757f",
+      "cobble": "#65636e",
+      "joint": "#4c4a55",
+      "lamp": "#ffd98a",
+      "post": "#22262e",
+      "crate": "#7a5a3e",
+      "foreground": "#1d1b22"
+    },
+    "thumb": "thumbs/background/victorian-street.webp?v=db4dec54a8"
+  },
+  {
+    "kind": "background",
+    "id": "city-night",
+    "names": {
+      "pt-BR": "cidade à noite",
+      "en": "city at night"
+    },
+    "group": "present-future",
+    "groupNames": {
+      "pt-BR": "presente e futuro",
+      "en": "present and future"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente e futuro"
+      ],
+      "en": [
+        "present and future"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "star",
+      "moon",
+      "moonGlow",
+      "far",
+      "tower",
+      "near",
+      "window",
+      "window2",
+      "beacon",
+      "shop",
+      "awning",
+      "sidewalk",
+      "curb",
+      "road",
+      "stripe",
+      "lamp",
+      "post",
+      "bin",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#141c33",
+      "skyBottom": "#3b4f7a",
+      "star": "#f3efe2",
+      "moon": "#f3efe2",
+      "moonGlow": "#a7c4e8",
+      "far": "#26365a",
+      "tower": "#2f4270",
+      "near": "#1e2a45",
+      "window": "#f6d38a",
+      "window2": "#8fd3e8",
+      "beacon": "#ff8c73",
+      "shop": "#ffd9a0",
+      "awning": "#e8735a",
+      "sidewalk": "#4a5268",
+      "curb": "#353c50",
+      "road": "#262c3d",
+      "stripe": "#f2b134",
+      "lamp": "#ffe3a0",
+      "post": "#151a26",
+      "bin": "#3d6f8a",
+      "foreground": "#0e121c"
+    },
+    "thumb": "thumbs/background/city-night.webp?v=16d8c762c1"
+  },
+  {
+    "kind": "background",
+    "id": "classroom",
+    "names": {
+      "pt-BR": "sala de aula",
+      "en": "classroom"
+    },
+    "group": "present-future",
+    "groupNames": {
+      "pt-BR": "presente e futuro",
+      "en": "present and future"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente e futuro"
+      ],
+      "en": [
+        "present and future"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "wainscot",
+      "board",
+      "boardFrame",
+      "chalk",
+      "sky",
+      "windowFrame",
+      "sun",
+      "clock",
+      "poster",
+      "desk",
+      "deskLeg",
+      "floorFar",
+      "floor",
+      "plank",
+      "plant",
+      "pot",
+      "book",
+      "foreground"
+    ],
+    "palette": {
+      "wallTop": "#7fa898",
+      "wall": "#a7c9bb",
+      "wainscot": "#e9e2d0",
+      "board": "#2f4a43",
+      "boardFrame": "#a07a52",
+      "chalk": "#f3efe2",
+      "sky": "#a7d8ec",
+      "windowFrame": "#f3efe2",
+      "sun": "#fff1c4",
+      "clock": "#f3efe2",
+      "poster": "#f2b134",
+      "desk": "#d29a62",
+      "deskLeg": "#4a4f5a",
+      "floorFar": "#d8b48c",
+      "floor": "#c09a72",
+      "plank": "#a07a58",
+      "plant": "#4f8a5b",
+      "pot": "#e8735a",
+      "book": "#3d6fb0",
+      "foreground": "#2a3634"
+    },
+    "thumb": "thumbs/background/classroom.webp?v=1fa5a4dfbe"
+  },
+  {
+    "kind": "background",
+    "id": "cyber-city",
+    "names": {
+      "pt-BR": "cidade cyber",
+      "en": "cyber city"
+    },
+    "group": "present-future",
+    "groupNames": {
+      "pt-BR": "presente e futuro",
+      "en": "present and future"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente e futuro"
+      ],
+      "en": [
+        "present and future"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "haze",
+      "tower",
+      "near",
+      "pink",
+      "cyan",
+      "yellow",
+      "window",
+      "street",
+      "streetFar",
+      "car",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#140b2b",
+      "skyBottom": "#5a2a6b",
+      "haze": "#ff6bd6",
+      "tower": "#22163e",
+      "near": "#1a1233",
+      "pink": "#ff5ec8",
+      "cyan": "#3ff0e6",
+      "yellow": "#f6e05e",
+      "window": "#7fd9ff",
+      "street": "#1a1530",
+      "streetFar": "#2b1f48",
+      "car": "#c9d3f0",
+      "foreground": "#0b0818"
+    },
+    "thumb": "thumbs/background/cyber-city.webp?v=2f5b4b2ecb"
+  },
+  {
+    "kind": "background",
+    "id": "office",
+    "names": {
+      "pt-BR": "escritório",
+      "en": "office"
+    },
+    "group": "present-future",
+    "groupNames": {
+      "pt-BR": "presente e futuro",
+      "en": "present and future"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente e futuro"
+      ],
+      "en": [
+        "present and future"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "frame",
+      "glassTop",
+      "glassBottom",
+      "city",
+      "board",
+      "note1",
+      "note2",
+      "note3",
+      "desk",
+      "deskLeg",
+      "screen",
+      "screenLight",
+      "chair",
+      "lamp",
+      "light",
+      "floorFar",
+      "floor",
+      "seam",
+      "leaves",
+      "leavesDark",
+      "pot"
+    ],
+    "palette": {
+      "wallTop": "#8ea3ab",
+      "wall": "#b9c7cc",
+      "frame": "#3d4a52",
+      "glassTop": "#8fc6dd",
+      "glassBottom": "#e3f3f6",
+      "city": "#86aebb",
+      "board": "#f3efe2",
+      "note1": "#f2b134",
+      "note2": "#e8735a",
+      "note3": "#8fe3b0",
+      "desk": "#f3efe2",
+      "deskLeg": "#3d4a52",
+      "screen": "#2a3634",
+      "screenLight": "#5fc4b0",
+      "chair": "#3d6fb0",
+      "lamp": "#2a3634",
+      "light": "#fff1c4",
+      "floorFar": "#7d8d94",
+      "floor": "#6a7a82",
+      "seam": "#56656c",
+      "leaves": "#4f8a5b",
+      "leavesDark": "#3c6e48",
+      "pot": "#f2b134"
+    },
+    "thumb": "thumbs/background/office.webp?v=37162a9927"
+  },
+  {
+    "kind": "background",
+    "id": "space-station",
+    "names": {
+      "pt-BR": "estação espacial",
+      "en": "space station"
+    },
+    "group": "present-future",
+    "groupNames": {
+      "pt-BR": "presente e futuro",
+      "en": "present and future"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente e futuro"
+      ],
+      "en": [
+        "present and future"
+      ]
+    },
+    "colors": [
+      "hullTop",
+      "hull",
+      "panel",
+      "seam",
+      "strip",
+      "space",
+      "nebula",
+      "star",
+      "planet",
+      "planetShade",
+      "ring",
+      "rim",
+      "floorFar",
+      "floor",
+      "grid",
+      "console",
+      "screen",
+      "screen2",
+      "button",
+      "crate",
+      "hazard"
+    ],
+    "palette": {
+      "hullTop": "#2c3848",
+      "hull": "#4a5c70",
+      "panel": "#56697e",
+      "seam": "#36465a",
+      "strip": "#8fe3ff",
+      "space": "#0d1328",
+      "nebula": "#5a3f8a",
+      "star": "#f3efe2",
+      "planet": "#e8735a",
+      "planetShade": "#b5523b",
+      "ring": "#f2b134",
+      "rim": "#a9b4bd",
+      "floorFar": "#6b7787",
+      "floor": "#56616f",
+      "grid": "#8a96a6",
+      "console": "#2a3442",
+      "screen": "#5fe3c4",
+      "screen2": "#f2b134",
+      "button": "#ff6b6b",
+      "crate": "#d8dde2",
+      "hazard": "#f2b134"
+    },
+    "thumb": "thumbs/background/space-station.webp?v=e3f621c68e"
+  },
+  {
+    "kind": "background",
+    "id": "graveyard",
+    "names": {
+      "pt-BR": "cemitério",
+      "en": "graveyard"
+    },
+    "group": "spooky",
+    "groupNames": {
+      "pt-BR": "assustador",
+      "en": "spooky"
+    },
+    "tags": {
+      "pt-BR": [
+        "assustador"
+      ],
+      "en": [
+        "spooky"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "star",
+      "moon",
+      "moonGlow",
+      "hills",
+      "chapel",
+      "roof",
+      "window",
+      "tree",
+      "bat",
+      "grassFar",
+      "grass",
+      "stone",
+      "carving",
+      "fence",
+      "pumpkin",
+      "pumpkinFace",
+      "fog",
+      "foreground"
+    ],
+    "palette": {
+      "skyTop": "#1d1f3a",
+      "skyBottom": "#4f5584",
+      "star": "#f3efe2",
+      "moon": "#f3efe2",
+      "moonGlow": "#a7c4e8",
+      "hills": "#2c3352",
+      "chapel": "#3b3f63",
+      "roof": "#262945",
+      "window": "#ffd98a",
+      "tree": "#1f2238",
+      "bat": "#151729",
+      "grassFar": "#3a5656",
+      "grass": "#2f4a4a",
+      "stone": "#8a8fa8",
+      "carving": "#5a5e78",
+      "fence": "#1a1c2e",
+      "pumpkin": "#f2a14a",
+      "pumpkinFace": "#5a2e14",
+      "fog": "#c9d3f0",
+      "foreground": "#121424"
+    },
+    "thumb": "thumbs/background/graveyard.webp?v=41732496b5"
+  },
+  {
+    "kind": "background",
+    "id": "haunted-house",
+    "names": {
+      "pt-BR": "casarão assombrado",
+      "en": "haunted house"
+    },
+    "group": "spooky",
+    "groupNames": {
+      "pt-BR": "assustador",
+      "en": "spooky"
+    },
+    "tags": {
+      "pt-BR": [
+        "assustador"
+      ],
+      "en": [
+        "spooky"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "stripe",
+      "trim",
+      "night",
+      "moon",
+      "curtain",
+      "curtainShade",
+      "frame",
+      "portrait",
+      "cat",
+      "catEye",
+      "ghost",
+      "web",
+      "wood",
+      "clockFace",
+      "candle",
+      "flame",
+      "floorFar",
+      "floor",
+      "plank",
+      "rug",
+      "foreground"
+    ],
+    "palette": {
+      "wallTop": "#2f2640",
+      "wall": "#4a3f5e",
+      "stripe": "#55496b",
+      "trim": "#2a2236",
+      "night": "#2b3a5c",
+      "moon": "#f3efe2",
+      "curtain": "#7a3b5a",
+      "curtainShade": "#5e2c46",
+      "frame": "#b08a4a",
+      "portrait": "#6b5a7a",
+      "cat": "#1c1626",
+      "catEye": "#f2d16b",
+      "ghost": "#e9e6f2",
+      "web": "#d9d4e8",
+      "wood": "#4a3328",
+      "clockFace": "#efe6d2",
+      "candle": "#f3efe2",
+      "flame": "#ffd98a",
+      "floorFar": "#6b5242",
+      "floor": "#5b4537",
+      "plank": "#45342a",
+      "rug": "#6e3550",
+      "foreground": "#17121f"
+    },
+    "thumb": "thumbs/background/haunted-house.webp?v=876ed6f72b"
+  },
+  {
+    "kind": "scene",
+    "id": "desert-noon",
+    "names": {
+      "pt-BR": "deserto ao meio-dia",
+      "en": "desert at noon"
+    },
+    "group": "ancient-egypt",
+    "groupNames": {
+      "pt-BR": "Egito antigo",
+      "en": "ancient Egypt"
+    },
+    "tags": {
+      "pt-BR": [
+        "Sol forte sobre as pirâmides e as dunas, com poeira no ar.",
+        "Egito antigo",
+        "glow",
+        "particles",
+        "pan"
+      ],
+      "en": [
+        "ancient Egypt",
+        "glow",
+        "particles",
+        "pan"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/desert-noon.webp?v=68519e60bc"
+  },
+  {
+    "kind": "scene",
+    "id": "forum-noon",
+    "names": {
+      "pt-BR": "fórum ao meio-dia",
+      "en": "forum at noon"
+    },
+    "group": "ancient-rome",
+    "groupNames": {
+      "pt-BR": "Roma antiga",
+      "en": "ancient Rome"
+    },
+    "tags": {
+      "pt-BR": [
+        "Praça de mármore com o templo no morro, luz clara e céu limpo.",
+        "Roma antiga",
+        "glow",
+        "zoom-in"
+      ],
+      "en": [
+        "ancient Rome",
+        "glow",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/forum-noon.webp?v=e289c6bc11"
+  },
+  {
+    "kind": "scene",
+    "id": "cave-campfire",
+    "names": {
+      "pt-BR": "caverna à luz da fogueira",
+      "en": "cave by the campfire"
+    },
+    "group": "cave",
+    "groupNames": {
+      "pt-BR": "caverna",
+      "en": "cave"
+    },
+    "tags": {
+      "pt-BR": [
+        "Fim de tarde na caverna: a fogueira estala no canto e a luz quente dança nas pinturas.",
+        "caverna",
+        "fire",
+        "tint",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "cave",
+        "fire",
+        "tint",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/cave-campfire.webp?v=fb6f066c41"
+  },
+  {
+    "kind": "scene",
+    "id": "city-night-walk",
+    "names": {
+      "pt-BR": "cidade à noite",
+      "en": "city at night"
+    },
+    "group": "city-night",
+    "groupNames": {
+      "pt-BR": "cidade à noite",
+      "en": "city at night"
+    },
+    "tags": {
+      "pt-BR": [
+        "Rua da cidade à noite, com lua, prédios acesos e postes iluminando a calçada.",
+        "cidade à noite",
+        "particles",
+        "vignette",
+        "pan"
+      ],
+      "en": [
+        "city at night",
+        "particles",
+        "vignette",
+        "pan"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/city-night-walk.webp?v=08dfa739ca"
+  },
+  {
+    "kind": "scene",
+    "id": "classroom-morning",
+    "names": {
+      "pt-BR": "sala de aula de manhã",
+      "en": "classroom in the morning"
+    },
+    "group": "classroom",
+    "groupNames": {
+      "pt-BR": "sala de aula",
+      "en": "classroom"
+    },
+    "tags": {
+      "pt-BR": [
+        "Sol da manhã entrando pelas janelas da sala, quadro com desenhos de giz.",
+        "sala de aula",
+        "glow",
+        "particles",
+        "still"
+      ],
+      "en": [
+        "classroom",
+        "glow",
+        "particles",
+        "still"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/classroom-morning.webp?v=a0d5158b98"
+  },
+  {
+    "kind": "scene",
+    "id": "cyber-night",
+    "names": {
+      "pt-BR": "cidade cyber à noite",
+      "en": "cyber city at night"
+    },
+    "group": "cyber-city",
+    "groupNames": {
+      "pt-BR": "cidade cyber",
+      "en": "cyber city"
+    },
+    "tags": {
+      "pt-BR": [
+        "Garoa de neon na cidade do futuro, com o holograma girando acima da rua.",
+        "cidade cyber",
+        "rain",
+        "glow",
+        "vignette",
+        "pan"
+      ],
+      "en": [
+        "cyber city",
+        "rain",
+        "glow",
+        "vignette",
+        "pan"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/cyber-night.webp?v=16a007efe0"
+  },
+  {
+    "kind": "scene",
+    "id": "diner-evening",
+    "names": {
+      "pt-BR": "lanchonete dos anos 50",
+      "en": "fifties diner"
+    },
+    "group": "fifties-diner",
+    "groupNames": {
+      "pt-BR": "lanchonete anos 50",
+      "en": "fifties diner"
+    },
+    "tags": {
+      "pt-BR": [
+        "Noite na lanchonete: o neon rosa brilha atrás do balcão.",
+        "lanchonete anos 50",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "fifties diner",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/diner-evening.webp?v=966aff9add"
+  },
+  {
+    "kind": "scene",
+    "id": "graveyard-fog",
+    "names": {
+      "pt-BR": "cemitério com névoa",
+      "en": "graveyard in the fog"
+    },
+    "group": "graveyard",
+    "groupNames": {
+      "pt-BR": "cemitério",
+      "en": "graveyard"
+    },
+    "tags": {
+      "pt-BR": [
+        "Noite de lua no cemitério da capelinha: névoa baixa, morcegos e abóboras sorrindo.",
+        "cemitério",
+        "particles",
+        "tint",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "graveyard",
+        "particles",
+        "tint",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/graveyard-fog.webp?v=fddfce1594"
+  },
+  {
+    "kind": "scene",
+    "id": "haunted-candlelight",
+    "names": {
+      "pt-BR": "casarão assombrado à luz de vela",
+      "en": "haunted house by candlelight"
+    },
+    "group": "haunted-house",
+    "groupNames": {
+      "pt-BR": "casarão assombrado",
+      "en": "haunted house"
+    },
+    "tags": {
+      "pt-BR": [
+        "O salão do casarão à noite, só com a luz das velas e da lua.",
+        "casarão assombrado",
+        "glow",
+        "particles",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "haunted house",
+        "glow",
+        "particles",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/haunted-candlelight.webp?v=8c425922df"
+  },
+  {
+    "kind": "scene",
+    "id": "castle-rain",
+    "names": {
+      "pt-BR": "castelo sob chuva",
+      "en": "castle in the rain"
+    },
+    "group": "medieval-castle",
+    "groupNames": {
+      "pt-BR": "castelo medieval",
+      "en": "medieval castle"
+    },
+    "tags": {
+      "pt-BR": [
+        "Céu fechado sobre o castelo, chuva caindo e cores frias.",
+        "castelo medieval",
+        "rain",
+        "tint",
+        "vignette",
+        "zoom-out"
+      ],
+      "en": [
+        "medieval castle",
+        "rain",
+        "tint",
+        "vignette",
+        "zoom-out"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/castle-rain.webp?v=057a73035c"
+  },
+  {
+    "kind": "scene",
+    "id": "starry-camp",
+    "names": {
+      "pt-BR": "acampamento sob as estrelas",
+      "en": "camping under the stars"
+    },
+    "group": "night-sky",
+    "groupNames": {
+      "pt-BR": "céu estrelado",
+      "en": "starry sky"
+    },
+    "tags": {
+      "pt-BR": [
+        "Noite estrelada no morro com uma fogueira acesa ao lado da cabana.",
+        "céu estrelado",
+        "fire",
+        "vignette",
+        "still"
+      ],
+      "en": [
+        "starry sky",
+        "fire",
+        "vignette",
+        "still"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/starry-camp.webp?v=a61941604f"
+  },
+  {
+    "kind": "scene",
+    "id": "office-late",
+    "names": {
+      "pt-BR": "escritório no fim da tarde",
+      "en": "office in the late afternoon"
+    },
+    "group": "office",
+    "groupNames": {
+      "pt-BR": "escritório",
+      "en": "office"
+    },
+    "tags": {
+      "pt-BR": [
+        "Escritório moderno com o sol baixo dourando a janela.",
+        "escritório",
+        "tint",
+        "zoom-in"
+      ],
+      "en": [
+        "office",
+        "tint",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/office-late.webp?v=042492ab48"
+  },
+  {
+    "kind": "scene",
+    "id": "deck-storm",
+    "names": {
+      "pt-BR": "convés em tempestade",
+      "en": "ship deck in a storm"
+    },
+    "group": "pirate-ship",
+    "groupNames": {
+      "pt-BR": "navio pirata",
+      "en": "pirate ship"
+    },
+    "tags": {
+      "pt-BR": [
+        "O navio balança na tempestade: chuva forte, céu escuro e a câmera tremendo.",
+        "navio pirata",
+        "rain",
+        "tint",
+        "vignette",
+        "shake"
+      ],
+      "en": [
+        "pirate ship",
+        "rain",
+        "tint",
+        "vignette",
+        "shake"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/deck-storm.webp?v=4729f284c3"
+  },
+  {
+    "kind": "scene",
+    "id": "station-alert",
+    "names": {
+      "pt-BR": "estação espacial em alerta",
+      "en": "space station on alert"
+    },
+    "group": "space-station",
+    "groupNames": {
+      "pt-BR": "estação espacial",
+      "en": "space station"
+    },
+    "tags": {
+      "pt-BR": [
+        "Alarme na estação: luz vermelha piscando no casco e a câmera tremendo.",
+        "estação espacial",
+        "tint",
+        "glow",
+        "vignette",
+        "shake"
+      ],
+      "en": [
+        "space station",
+        "tint",
+        "glow",
+        "vignette",
+        "shake"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/station-alert.webp?v=cbf5103057"
+  },
+  {
+    "kind": "scene",
+    "id": "victorian-fog",
+    "names": {
+      "pt-BR": "rua vitoriana na névoa",
+      "en": "Victorian street in the fog"
+    },
+    "group": "victorian-street",
+    "groupNames": {
+      "pt-BR": "rua vitoriana",
+      "en": "Victorian street"
+    },
+    "tags": {
+      "pt-BR": [
+        "Fim de tarde nos anos 1800: lampiões acesos e névoa cinzenta na rua de pedra.",
+        "rua vitoriana",
+        "particles",
+        "tint",
+        "vignette",
+        "pan"
+      ],
+      "en": [
+        "Victorian street",
+        "particles",
+        "tint",
+        "vignette",
+        "pan"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/victorian-fog.webp?v=9d7baac931"
+  },
+  {
+    "kind": "scene",
+    "id": "village-morning",
+    "names": {
+      "pt-BR": "vila de manhã",
+      "en": "village in the morning"
+    },
+    "group": "village",
+    "groupNames": {
+      "pt-BR": "vila de manhã",
+      "en": "village in the morning"
+    },
+    "tags": {
+      "pt-BR": [
+        "Manhã clara na vila do morro, com poeira dourada no ar.",
+        "vila de manhã",
+        "particles",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "village in the morning",
+        "particles",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/village-morning.webp?v=c56a180fb4"
+  },
+  {
+    "kind": "effect",
+    "id": "glow",
+    "names": {
+      "pt-BR": "brilho",
+      "en": "glow"
+    },
+    "group": "behindCharacters",
+    "groupNames": {
+      "pt-BR": "atrás dos personagens",
+      "en": "behind the characters"
+    },
+    "tags": {
+      "pt-BR": [
+        "brilho",
+        "efeito"
+      ],
+      "en": [
+        "glow",
+        "effect"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/effect/glow.webp?v=bb836a562d"
+  },
+  {
+    "kind": "effect",
+    "id": "particles",
+    "names": {
+      "pt-BR": "partículas",
+      "en": "particles"
+    },
+    "group": "screen",
+    "groupNames": {
+      "pt-BR": "sobre a tela",
+      "en": "over the screen"
+    },
+    "tags": {
+      "pt-BR": [
+        "partículas",
+        "efeito"
+      ],
+      "en": [
+        "particles",
+        "effect"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/effect/particles.webp?v=335a3ca84d"
+  },
+  {
+    "kind": "effect",
+    "id": "rain",
+    "names": {
+      "pt-BR": "chuva",
+      "en": "rain"
+    },
+    "group": "screen",
+    "groupNames": {
+      "pt-BR": "sobre a tela",
+      "en": "over the screen"
+    },
+    "tags": {
+      "pt-BR": [
+        "chuva",
+        "efeito"
+      ],
+      "en": [
+        "rain",
+        "effect"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/effect/rain.webp?v=e9d536d8fa"
+  },
+  {
+    "kind": "effect",
+    "id": "snow",
+    "names": {
+      "pt-BR": "neve",
+      "en": "snow"
+    },
+    "group": "screen",
+    "groupNames": {
+      "pt-BR": "sobre a tela",
+      "en": "over the screen"
+    },
+    "tags": {
+      "pt-BR": [
+        "neve",
+        "efeito"
+      ],
+      "en": [
+        "snow",
+        "effect"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/effect/snow.webp?v=3fca4005c6"
+  },
+  {
+    "kind": "effect",
+    "id": "tint",
+    "names": {
+      "pt-BR": "tom de cor",
+      "en": "colour tint"
+    },
+    "group": "screen",
+    "groupNames": {
+      "pt-BR": "sobre a tela",
+      "en": "over the screen"
+    },
+    "tags": {
+      "pt-BR": [
+        "tom de cor",
+        "efeito"
+      ],
+      "en": [
+        "colour tint",
+        "effect"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/effect/tint.webp?v=4819de631d"
+  },
+  {
+    "kind": "effect",
+    "id": "vignette",
+    "names": {
+      "pt-BR": "vinheta",
+      "en": "vignette"
+    },
+    "group": "screen",
+    "groupNames": {
+      "pt-BR": "sobre a tela",
+      "en": "over the screen"
+    },
+    "tags": {
+      "pt-BR": [
+        "vinheta",
+        "efeito"
+      ],
+      "en": [
+        "vignette",
+        "effect"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/effect/vignette.webp?v=4e4047569c"
+  },
+  {
+    "kind": "effect",
+    "id": "fire",
+    "names": {
+      "pt-BR": "fogo",
+      "en": "fire"
+    },
+    "group": "world",
+    "groupNames": {
+      "pt-BR": "na frente dos personagens",
+      "en": "in front of the characters"
+    },
+    "tags": {
+      "pt-BR": [
+        "fogo",
+        "efeito"
+      ],
+      "en": [
+        "fire",
+        "effect"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/effect/fire.webp?v=91196cfeac"
+  }
+]
