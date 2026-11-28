@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { beatCountOf, chipColorOf, excerptOf, problemCountOf, sceneTypeOf, SPEAKER_COLORS } from '../../src/renderer/editor/lineSummary.ts';
+import { beatCountOf, chipColorOf, elementChipsOf, excerptOf, problemCountOf, sceneTypeOf, SPEAKER_COLORS } from '../../src/renderer/editor/lineSummary.ts';
 import type { LineJson } from '../../src/shared/script.ts';
+import { CAT, INHERITING, KITE, OPENING } from './elementFixtures.ts';
 
 const line = (fields: Partial<LineJson> & Record<string, unknown>): LineJson => ({ id: '01', chapter: 1, speaker: 'bia', text: '', ...fields });
 
@@ -33,4 +34,11 @@ test('each speaker keeps the color of their place in the cast; someone unknown g
   assert.equal(chipColorOf(cast, 'caio'), SPEAKER_COLORS[1]);
   assert.equal(chipColorOf([...Array(SPEAKER_COLORS.length).keys()].map(String).concat('extra'), 'extra'), SPEAKER_COLORS[0], 'the colors go round');
   assert.equal(chipColorOf(cast, 'zeca'), null);
+});
+
+test('a folded row shows up to three element names', () => {
+  const line = { ...OPENING, scene: { ...(OPENING.scene as object), props: ['a', 'b', 'c', 'd'].map((id) => ({ prop: 'kite', id, position: 'left' })) } };
+  assert.deepEqual(elementChipsOf(line, [KITE], 'pt-BR'), ['pipa', 'pipa', 'pipa', '+1']);
+  assert.deepEqual(elementChipsOf({ ...INHERITING, extras: [{ id: 'cat', animal: 'cat', position: 'left' }] }, [KITE, CAT], 'en'), ['cat']);
+  assert.deepEqual(elementChipsOf(INHERITING, [KITE], 'pt-BR'), []);
 });

@@ -41,4 +41,9 @@ export type Vocabulary = Readonly<{
   effects: readonly string[];
   cardVariants: readonly string[];
   terminalTones: readonly string[];
+  /** Where a prop or an animal stands (`far-left`…`sky-right`). */
+  elementPositions: readonly string[];
+  paths: readonly string[];
+  lights: readonly string[];
+  propLayers: readonly string[];
 }>;

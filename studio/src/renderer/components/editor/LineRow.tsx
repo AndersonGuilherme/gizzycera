@@ -1,7 +1,9 @@
 import type { CSSProperties } from 'react';
+import { LIBRARY_ENTRIES } from 'gizzycera-core/src/presentation/studio/index.ts';
 import { useTranslate } from '../../i18n.ts';
 import { labelOf } from '../../labels.ts';
-import { beatCountOf, chipColorOf, excerptOf, problemCountOf, sceneTypeOf } from '../../editor/lineSummary.ts';
+import { beatCountOf, chipColorOf, elementChipsOf, excerptOf, problemCountOf, sceneTypeOf } from '../../editor/lineSummary.ts';
+import { namesLanguageOf } from '../../editor/sceneElements.ts';
 import { Icon } from '../common/Icon.tsx';
 import { useFolding } from './FoldingContext.ts';
 import { LineActions } from './LineActions.tsx';
@@ -22,16 +24,17 @@ function Speaker({ index }: Readonly<{ index: number }>) {
   );
 }
 
-/** The scene it opens, its beats and its problems, as small chips at the end of the row. */
+/** The scene it opens, its elements, its beats and its problems, as small chips at the end of the row. */
 function Facts({ index }: Readonly<{ index: number }>) {
   const translate = useTranslate();
-  const { line, errors, warnings } = useLine(index);
+  const { line, errors, warnings, document } = useLine(index);
   const scene = sceneTypeOf(line);
   const failing = problemCountOf(errors, index);
   const problems = failing + problemCountOf(warnings, index);
   return (
     <span className="row-facts">
       {scene && <span className="row-chip scene-chip">{translate('editor.sceneChip', { type: labelOf(translate, 'sceneType', scene) })}</span>}
+      {elementChipsOf(line, LIBRARY_ENTRIES, namesLanguageOf(document.language)).map((name, at) => <span key={at} className="row-chip element-chip" data-testid={`row-element-${index}-${at}`}>{name}</span>)}
       <span className="row-chip">{translate('editor.beatCount', { count: beatCountOf(line) })}</span>
       {problems > 0 && <span className={`row-chip problem-badge ${failing > 0 ? 'error' : 'warning'}`} data-testid={`row-problems-${index}`}>{translate('editor.problemCount', { count: problems })}</span>}
     </span>

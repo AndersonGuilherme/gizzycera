@@ -9,6 +9,9 @@ test('the editor vocabulary comes from the domain lists', () => {
   assert.ok(vocabulary.sounds.includes('whoosh'));
   assert.ok(vocabulary.backgrounds.includes('haunted-house'));
   assert.equal(vocabulary.sceneTypes[0], 'scenario');
+  assert.ok(vocabulary.elementPositions.includes('sky-left'));
+  assert.ok(vocabulary.paths.includes('fly-across'));
+  assert.deepEqual([vocabulary.lights, vocabulary.propLayers], [['on', 'dim', 'off'], ['behind', 'front']]);
 });
 
 test('checkScene answers the scene problems', () => {

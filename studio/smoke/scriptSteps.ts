@@ -26,7 +26,7 @@ async function replace(page: Page, selector: string, text: string): Promise<void
 }
 
 /** Chooses an option of a drop-down (the native setter, so React sees the change). */
-async function choose(page: Page, selector: string, value: string): Promise<void> {
+export async function choose(page: Page, selector: string, value: string): Promise<void> {
   await page.until(selector);
   await page.evaluate(`(() => {
     const select = document.querySelector(${JSON.stringify(selector)});

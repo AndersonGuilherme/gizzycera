@@ -10,5 +10,8 @@ export function useLine(index: number) {
   const line = tools.script.lines[index] as LineJson;
   const set = (field: string, value: unknown) => tools.edit((script) => withField(script, { index, field, value }), `${index}.${field}`);
   const text = (field: string) => textOf(line[field]);
-  return { ...tools, line, set, text };
+  /** The whole line changed at once (from the line as it is when the edit lands): one step to undo. */
+  const update = (change: (current: LineJson) => LineJson, key?: string) =>
+    tools.edit((script) => ({ ...script, lines: script.lines.map((current, at) => (at === index ? change(current) : current)) }), key);
+  return { ...tools, line, set, text, update };
 }

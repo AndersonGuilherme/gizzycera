@@ -9,7 +9,8 @@ const RENDERER = '^src/renderer/';
 const SHARED = '^src/shared/';
 const SERVICES = '^src/main/(services|ports|ipc)/';
 const ADAPTERS = '^src/main/adapters/';
-const CORE_DRAWINGS = '^(\\.\\./core|node_modules/gizzycera-core)/src/presentation/studio/index\\.ts$';
+// index.ts, and stagePlaces.ts: its plain-.ts part (no React), which the renderer's pure editor functions load under Node.
+const CORE_DRAWINGS = '^(\\.\\./core|node_modules/gizzycera-core)/src/presentation/studio/(index|stagePlaces)\\.ts$';
 const COMPOSITION = '^src/main/composition(\\.ts|/[^/]+\\.ts)$';
 // A worker process's entry is that process's own composition point (it wires the adapters it runs).
 const WORKER_ENTRY = '^src/main/worker/[a-zA-Z]+Worker\\.ts$';
@@ -26,7 +27,7 @@ module.exports = {
     { name: 'renderer-no-electron', severity: 'error', from: { path: RENDERER }, to: { path: '^(node_modules/)?electron(/|$)' } },
     {
       name: 'renderer-only-renderer-and-shared',
-      comment: "Of core, the renderer imports only its web drawings (src/presentation/studio/index.ts, kept free of Node by core's own rules).",
+      comment: "Of core, the renderer imports only its web drawings (src/presentation/studio/index.ts and its plain part stagePlaces.ts, kept free of Node by core's own rules).",
       severity: 'error',
       from: { path: RENDERER },
       to: { path: [MAIN, PRELOAD, 'gizzycera-core', '^\\.\\./core/'], pathNot: CORE_DRAWINGS },

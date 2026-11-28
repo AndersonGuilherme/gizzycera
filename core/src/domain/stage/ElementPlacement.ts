@@ -1,6 +1,7 @@
 import { Placement, type Spot } from '../scenario/Placement.ts';
 import type { ExtraInScene, ElementPosition, Place } from '../script/StageElements.ts';
 import type { Point } from '../script/SceneElements.ts';
+import { NAMED_POSITIONS } from '../script/Scene.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 
 /** A person's drawing inside the shared rig frame (Stance STANDARD: soles 590, head top 37, view box 630). */
@@ -19,6 +20,7 @@ const POSITIONS: Readonly<Record<ElementPosition, Readonly<{ x: number; y?: numb
   'sky-center': { x: 0.5, y: 0.2 },
   'sky-right': { x: 0.75, y: 0.24 },
 };
+type CharacterPosition = (typeof NAMED_POSITIONS)[number];
 const DIRECTION_SIDES: Readonly<Record<string, -1 | 1>> = { left: -1, right: 1 };
 
 /** Where the elements of a scene stand on the frame, in video pixels. */
@@ -32,6 +34,17 @@ export class ElementPlacement {
   /** The inverse of `pointOf` for a point: video pixels back to frame fractions. */
   static placeOf(point: Point, aspect: AspectRatio): Point {
     return { x: point.x / aspect.width(), y: point.y / aspect.height() };
+  }
+
+  /**
+   * Where a character stands in place of an element: a named position becomes the nearest of left, center and right
+   * (by its x); a point stays the point.
+   */
+  static characterPositionOf(place: Place): CharacterPosition | Point {
+    if (typeof place !== 'string') return place;
+    const { x } = POSITIONS[place];
+    const distance = (position: CharacterPosition) => Math.abs(POSITIONS[position].x - x);
+    return NAMED_POSITIONS.reduce((nearest, position) => (distance(position) < distance(nearest) ? position : nearest));
   }
 
   /** The height of a person's drawing standing alone (the rig frame is taller than the body). */

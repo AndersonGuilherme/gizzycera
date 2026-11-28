@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useEditorTools } from './EditorContext.ts';
 import { BeatsEditor } from './BeatsEditor.tsx';
+import { ElementsSection } from './elements/ElementsSection.tsx';
 import { ExtrasFields } from './ExtrasFields.tsx';
 import { useFolding } from './FoldingContext.ts';
 import { GestureFields } from './GestureFields.tsx';
@@ -12,7 +13,7 @@ import { SceneEditor } from './SceneEditor.tsx';
 
 type Props = Readonly<{ index: number; dragging: boolean; onDragStart: () => void; onDrop: () => void }>;
 
-/** Everything of an open line: who says what, how, the scene it opens, its beats and extras, and its problems. */
+/** Everything of an open line: who says what, how, the scene it opens, its scene elements, its beats and extras, and its problems. */
 function LineBody({ index }: Readonly<{ index: number }>) {
   return (
     <>
@@ -20,6 +21,7 @@ function LineBody({ index }: Readonly<{ index: number }>) {
       <LineText index={index} />
       <GestureFields index={index} />
       <SceneEditor index={index} />
+      <ElementsSection index={index} />
       <BeatsEditor index={index} />
       <ExtrasFields index={index} />
       <LineProblems index={index} />

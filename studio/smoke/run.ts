@@ -19,6 +19,7 @@ import { videoStage } from './videoSteps.ts';
 import { firstTour, foldedLines, tourAgain, tourInEnglish } from './s6Steps.ts';
 import { brokenScript, duplicateAndTrash, editLines, failAndCancel, generateWithAi, inEnglish, projectsList, undoMoveAndScene, writeByHand } from './scriptSteps.ts';
 import { scriptAi, scriptAiInEnglish } from './w3Steps.ts';
+import { sceneElements } from './elementsSteps.ts';
 
 const STUDIO = fileURLToPath(new URL('..', import.meta.url));
 const FOLDER = resolve(STUDIO, '../core/examples/coupon-lesson/pt-BR');
@@ -55,7 +56,7 @@ const S3_VIEW = { width: 1280, height: 860 };
 
 async function shoot(page: Page, name: string): Promise<void> {
   const file = join(SHOTS, `${name}.png`);
-  await page.screenshot(file, /^(s[3456]b?|bugs1|w3)-/.test(name) ? S3_VIEW : undefined);
+  await page.screenshot(file, /^(s[3456]b?|bugs1|w3|vivos)-/.test(name) ? S3_VIEW : undefined);
   shots.push(file);
 }
 
@@ -217,6 +218,7 @@ async function scriptStage(page: Page): Promise<void> {
   await generateWithAi(context);
   await failAndCancel(context);
   await scriptAi(context);
+  await sceneElements(context);
 }
 
 // S4: the cast, the scenarios and the voices of a story (in pt-BR, before Settings switches to English).

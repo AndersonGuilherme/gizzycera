@@ -1,0 +1,10 @@
+// Shared fixtures of the scene-elements tests (Tasks 28–30): two library entries and two lines of a story.
+import type { LibraryEntry } from 'gizzycera-core/src/presentation/studio/index.ts';
+import type { LineJson } from '../../src/shared/script.ts';
+
+export const KITE: LibraryEntry = { kind: 'prop', id: 'kite', names: { 'pt-BR': 'pipa', en: 'kite' }, group: 'toys', tags: { 'pt-BR': ['vento'], en: ['wind'] }, motions: ['flutter'], colors: ['main'], holdable: true };
+export const CAT: LibraryEntry = { kind: 'animal', id: 'cat', names: { 'pt-BR': 'gato', en: 'cat' }, group: 'quadruped', tags: { 'pt-BR': ['bicho'], en: ['pet'] }, motions: ['idle', 'walk'], colors: ['coat'], holdable: false, rig: 'quadruped', parameters: { animal: 'cat' } };
+/** A line that opens a scenario. */
+export const OPENING: LineJson = { id: '01', chapter: 1, speaker: 'nina', text: 'Oi.', scene: { type: 'scenario', background: { vector: 'field' }, characters: [] } };
+/** A line that goes on with the scene before. */
+export const INHERITING: LineJson = { id: '02', chapter: 1, speaker: 'nina', text: 'Olha.' };
