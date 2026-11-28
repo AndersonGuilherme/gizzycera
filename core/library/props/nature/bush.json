@@ -1,0 +1,37 @@
+{
+  "id": "bush",
+  "names": {
+    "pt-BR": "arbusto",
+    "en": "bush"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "natureza",
+      "moita",
+      "jardim",
+      "frutinhas"
+    ],
+    "en": [
+      "nature",
+      "shrub",
+      "garden",
+      "berries"
+    ]
+  },
+  "size": 0.45,
+  "ground": {
+    "x": 60,
+    "y": 67
+  },
+  "anchors": {},
+  "colors": {
+    "leaves": "#4f9a52",
+    "berries": "#e8553f"
+  },
+  "motions": {
+    "sway": {}
+  },
+  "wind": "sway",
+  "layer": "front"
+}

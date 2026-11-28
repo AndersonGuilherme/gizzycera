@@ -1,0 +1,42 @@
+{
+  "id": "tree",
+  "names": {
+    "pt-BR": "árvore",
+    "en": "tree"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "natureza",
+      "folhas",
+      "parque",
+      "sombra"
+    ],
+    "en": [
+      "nature",
+      "leaves",
+      "park",
+      "shade"
+    ]
+  },
+  "size": 1.8,
+  "ground": {
+    "x": 100,
+    "y": 258
+  },
+  "anchors": {},
+  "colors": {
+    "trunk": "#8a5a3c",
+    "leaves": "#5fa35a",
+    "shade": "#3f7a45"
+  },
+  "motions": {
+    "sway": {
+      "parts": [
+        "crown"
+      ]
+    }
+  },
+  "wind": "sway",
+  "layer": "behind"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "treasure-chest",
+  "names": {
+    "pt-BR": "baú do tesouro",
+    "en": "treasure chest"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "tesouro",
+      "pirata",
+      "ouro",
+      "baú"
+    ],
+    "en": [
+      "treasure",
+      "pirate",
+      "gold",
+      "chest"
+    ]
+  },
+  "size": 0.4,
+  "ground": {
+    "x": 60,
+    "y": 92
+  },
+  "anchors": {},
+  "colors": {
+    "wood": "#9a6236",
+    "metal": "#5a6470",
+    "gold": "#f2b134"
+  },
+  "motions": {
+    "open": {
+      "parts": [
+        "lid"
+      ],
+      "angle": -100
+    }
+  },
+  "layer": "front"
+}

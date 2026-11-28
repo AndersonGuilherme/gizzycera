@@ -1,0 +1,51 @@
+{
+  "id": "laptop",
+  "names": {
+    "pt-BR": "notebook",
+    "en": "laptop"
+  },
+  "group": "school-office",
+  "tags": {
+    "pt-BR": [
+      "computador",
+      "tela",
+      "escritório",
+      "escola"
+    ],
+    "en": [
+      "computer",
+      "screen",
+      "office",
+      "school"
+    ]
+  },
+  "size": 0.2,
+  "ground": {
+    "x": 42,
+    "y": 98
+  },
+  "anchors": {
+    "grip": {
+      "x": 42,
+      "y": 90
+    }
+  },
+  "colors": {
+    "body": "#9aa7b4",
+    "screen": "#8fd3f0"
+  },
+  "motions": {
+    "open": {
+      "parts": [
+        "lid"
+      ],
+      "squeeze": 0.2
+    },
+    "light": {
+      "parts": [
+        "screen"
+      ]
+    }
+  },
+  "layer": "front"
+}

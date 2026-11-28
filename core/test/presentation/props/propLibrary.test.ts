@@ -6,7 +6,7 @@ import { Silhouette } from '../../../src/domain/drawing/Silhouette.ts';
 import { PROP_GROUPS } from '../../../src/domain/stage/ElementFacts.ts';
 import { PropFrame } from '../../../src/domain/stage/PropFrame.ts';
 import { libraryModule, readLibrary } from '../../../src/presentation/cli/library/buildLibrary.ts';
-import type { PropArt, PropShape } from '../../../src/presentation/props/PropArt.ts';
+import type { PropArt, PropPart, PropShape } from '../../../src/presentation/props/PropArt.ts';
 import { PROP_ASSETS, propAsset } from '../../../src/presentation/props/propLibrary.ts';
 
 const GENERATED = fileURLToPath(new URL('../../../src/presentation/props/library/propLibrary.generated.ts', import.meta.url));
@@ -35,12 +35,14 @@ test('the ball is in the library, found by id', () => {
   assert.equal(propAsset('no-such-thing'), undefined);
 });
 
-test('every id of the objects batch A sheet is in the library', async () => {
-  const sheet = JSON.parse(await readFile(fileURLToPath(new URL('../../../library/sheets/objects-a.json', import.meta.url)), 'utf8')) as { ids: string[] };
-  const ids = new Set(PROP_ASSETS.map(({ id }) => id));
-  assert.equal(sheet.ids.length, 13);
-  sheet.ids.forEach((id) => assert.ok(ids.has(id), id));
-});
+for (const batch of ['a', 'b']) {
+  test(`every id of the objects batch ${batch.toUpperCase()} sheet is in the library`, async () => {
+    const sheet = JSON.parse(await readFile(fileURLToPath(new URL(`../../../library/sheets/objects-${batch}.json`, import.meta.url)), 'utf8')) as { ids: string[] };
+    const ids = new Set(PROP_ASSETS.map(({ id }) => id));
+    assert.equal(sheet.ids.length, 13);
+    sheet.ids.forEach((id) => assert.ok(ids.has(id), id));
+  });
+}
 
 test('a kite on the floor stands on the bottom of its drawing, and sways (held or not) around its bridle, where the hand holds it', () => {
   const kite = propAsset('kite')!;
@@ -60,5 +62,14 @@ test('the umbrella, the kite and the balloon cover faces only with their canopy,
   for (const id of ['umbrella', 'balloon']) {
     const { cover, anchors } = propAsset(id)!;
     assert.ok(anchors.grip!.y > cover!.y + cover!.height, `${id}: the grip is below the cover`);
+  }
+});
+
+test('every part that opens, spins, sways or flutters turns at a pivot of its own (a hinge, a hub, a fork), not at the ground', () => {
+  const partsOf = (parts: readonly PropPart[]): PropPart[] => parts.flatMap((part) => [part, ...partsOf(part.parts)]);
+  for (const asset of PROP_ASSETS) {
+    const turning = (['open', 'spin', 'sway', 'flutter'] as const).flatMap((motion) => asset.motions[motion]?.parts ?? []);
+    const parts = partsOf(asset.art.parts);
+    turning.forEach((id) => assert.ok(parts.find((part) => part.id === id)?.pivot, `${asset.id}/${id}`));
   }
 });

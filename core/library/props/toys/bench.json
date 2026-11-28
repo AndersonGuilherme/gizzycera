@@ -1,0 +1,34 @@
+{
+  "id": "bench",
+  "names": {
+    "pt-BR": "banco de praça",
+    "en": "bench"
+  },
+  "group": "toys",
+  "tags": {
+    "pt-BR": [
+      "banco",
+      "praça",
+      "parque",
+      "sentar"
+    ],
+    "en": [
+      "park",
+      "square",
+      "seat",
+      "outdoors"
+    ]
+  },
+  "size": 0.5,
+  "ground": {
+    "x": 80,
+    "y": 88
+  },
+  "anchors": {},
+  "colors": {
+    "wood": "#b5793f",
+    "iron": "#3f4a55"
+  },
+  "motions": {},
+  "layer": "behind"
+}

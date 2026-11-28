@@ -1,0 +1,34 @@
+{
+  "id": "table",
+  "names": {
+    "pt-BR": "mesa",
+    "en": "table"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "móvel",
+      "casa",
+      "cozinha",
+      "refeição"
+    ],
+    "en": [
+      "furniture",
+      "house",
+      "kitchen",
+      "meal"
+    ]
+  },
+  "size": 0.5,
+  "ground": {
+    "x": 60,
+    "y": 98
+  },
+  "anchors": {},
+  "colors": {
+    "top": "#c58a4f",
+    "legs": "#8a5a3c"
+  },
+  "motions": {},
+  "layer": "behind"
+}

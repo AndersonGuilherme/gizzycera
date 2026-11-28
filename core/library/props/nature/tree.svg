@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260">
+  <!-- A leafy tree: a forked trunk with bark lines and a knot, under a lumpy crown with shaded clumps. The crown sways
+       around the fork. -->
+  <path d="M84 258 Q92 228 90 170 Q82 150 64 134 L72 126 Q88 138 96 150 Q100 134 114 120 L122 128 Q106 144 106 170 Q106 228 118 258 Z" fill="var(--c-trunk)"/>
+  <path d="M96 250 Q100 214 97 180" fill="none" stroke="#000000" stroke-width="1.6" opacity="0.28"/>
+  <path d="M106 236 Q104 216 102 204" fill="none" stroke="#000000" stroke-width="1.6" opacity="0.28"/>
+  <path d="M104 170 Q106 200 108 228 Q112 246 118 258 L104 258 Q102 220 100 180 Z" fill="#000000" opacity="0.15" data-chalk="none"/>
+  <ellipse cx="94" cy="206" rx="4" ry="6" fill="#3a2618" stroke="#2a1a10" stroke-width="1.2"/>
+  <g id="crown" data-pivot="100 160">
+    <path d="M40 132 C14 130 6 98 24 84 C12 62 32 36 56 42 C62 16 94 4 116 18 C138 8 168 24 166 48 C190 58 194 92 176 108 C186 128 164 150 140 140 C128 156 100 158 90 146 C76 156 50 152 40 132 Z" fill="var(--c-leaves)"/>
+    <path d="M42 128 C58 138 78 140 90 132 C102 146 126 144 140 132 C156 140 176 126 174 108 C162 120 142 122 130 114 C118 128 96 128 88 118 C72 128 54 124 42 128 Z" fill="var(--c-shade)" data-chalk="none"/>
+    <path d="M144 48 C160 52 170 66 168 82 C178 90 180 100 174 106 C170 92 158 86 150 88 C156 74 154 58 144 48 Z" fill="var(--c-shade)" data-chalk="none"/>
+    <path d="M58 72 Q70 60 84 66" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M116 46 Q130 36 144 44" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M104 96 Q118 86 132 94" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M36 104 Q46 96 58 100" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M78 30 C86 22 98 18 108 20" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.25"/>
+  </g>
+</svg>

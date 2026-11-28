@@ -1,0 +1,34 @@
+{
+  "id": "rock",
+  "names": {
+    "pt-BR": "pedra",
+    "en": "rock"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "natureza",
+      "rocha",
+      "chão",
+      "caminho"
+    ],
+    "en": [
+      "nature",
+      "stone",
+      "boulder",
+      "ground"
+    ]
+  },
+  "size": 0.3,
+  "ground": {
+    "x": 50,
+    "y": 61
+  },
+  "anchors": {},
+  "colors": {
+    "main": "#9aa0a6",
+    "shade": "#6b7178"
+  },
+  "motions": {},
+  "layer": "front"
+}

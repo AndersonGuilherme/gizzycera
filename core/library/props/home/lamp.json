@@ -1,0 +1,41 @@
+{
+  "id": "lamp",
+  "names": {
+    "pt-BR": "abajur",
+    "en": "lamp"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "luz",
+      "luminária",
+      "sala",
+      "noite"
+    ],
+    "en": [
+      "light",
+      "floor lamp",
+      "room",
+      "night"
+    ]
+  },
+  "size": 0.7,
+  "ground": {
+    "x": 40,
+    "y": 156
+  },
+  "anchors": {},
+  "colors": {
+    "shade": "#e8735a",
+    "base": "#3f4a55",
+    "glow": "#ffd98a"
+  },
+  "motions": {
+    "light": {
+      "parts": [
+        "glow"
+      ]
+    }
+  },
+  "layer": "behind"
+}

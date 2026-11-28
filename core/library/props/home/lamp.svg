@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 160">
+  <!-- A floor lamp: a domed shade with a scalloped hem on a slim pole and a round foot. The glow (a soft halo, a beam
+       to the floor and the bulb) is a part of its own, drawn behind, so it dims when the lights go off. -->
+  <g id="glow">
+    <ellipse cx="40" cy="34" rx="33" ry="30" fill="var(--c-glow)" opacity="0.2" data-chalk="none"/>
+    <path d="M17 50 L63 50 L78 150 L2 150 Z" fill="var(--c-glow)" opacity="0.16" data-chalk="none"/>
+    <ellipse cx="40" cy="51" rx="7" ry="4.5" fill="var(--c-glow)" stroke="#d99a2b" stroke-width="1.2"/>
+  </g>
+  <rect x="38" y="56" width="4" height="90" rx="2" fill="var(--c-base)"/>
+  <ellipse cx="40" cy="100" rx="5" ry="3" fill="var(--c-base)"/>
+  <path d="M22 156 Q22 144 40 143 Q58 144 58 156 Z" fill="var(--c-base)"/>
+  <path d="M40 145 Q52 146 55 154" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.3"/>
+  <path d="M16 50 C18 28 27 10 40 10 C53 10 62 28 64 50 Q58 55 52 50 Q46 55 40 50 Q34 55 28 50 Q22 55 16 50 Z" fill="var(--c-shade)"/>
+  <path d="M40 10 C53 10 62 28 64 50 Q58 55 52 50 C52 32 48 18 40 10 Z" fill="#000000" opacity="0.15" data-chalk="none"/>
+  <path d="M19 41 Q40 46 61 41" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.4"/>
+  <path d="M27 24 C30 18 34 15 38 14" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.35"/>
+  <circle cx="40" cy="8" r="3" fill="var(--c-shade)"/>
+</svg>

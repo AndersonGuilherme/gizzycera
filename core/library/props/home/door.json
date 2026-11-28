@@ -1,0 +1,42 @@
+{
+  "id": "door",
+  "names": {
+    "pt-BR": "porta",
+    "en": "door"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "casa",
+      "entrada",
+      "sala",
+      "quarto"
+    ],
+    "en": [
+      "house",
+      "entrance",
+      "room",
+      "doorway"
+    ]
+  },
+  "size": 1.15,
+  "ground": {
+    "x": 40,
+    "y": 138
+  },
+  "anchors": {},
+  "colors": {
+    "frame": "#6b4a35",
+    "leaf": "#4c8a7a",
+    "knob": "#f2b134"
+  },
+  "motions": {
+    "open": {
+      "parts": [
+        "leaf"
+      ],
+      "squeeze": 0.15
+    }
+  },
+  "layer": "behind"
+}

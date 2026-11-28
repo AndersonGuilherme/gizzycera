@@ -1,0 +1,40 @@
+{
+  "id": "tv",
+  "names": {
+    "pt-BR": "televisão",
+    "en": "TV"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "tv",
+      "tela",
+      "sala",
+      "antiga"
+    ],
+    "en": [
+      "television",
+      "screen",
+      "room",
+      "retro"
+    ]
+  },
+  "size": 0.45,
+  "ground": {
+    "x": 55,
+    "y": 98
+  },
+  "anchors": {},
+  "colors": {
+    "body": "#d9a441",
+    "screen": "#8fd3f0"
+  },
+  "motions": {
+    "light": {
+      "parts": [
+        "screen"
+      ]
+    }
+  },
+  "layer": "behind"
+}

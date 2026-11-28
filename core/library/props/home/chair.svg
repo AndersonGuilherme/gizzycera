@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 110">
+  <!-- A wooden chair seen from the front: a slatted back, a seat with a cushion, four legs and a stretcher. -->
+  <rect x="13" y="6" width="6" height="90" rx="2" fill="var(--c-main)"/>
+  <rect x="51" y="6" width="6" height="90" rx="2" fill="var(--c-main)"/>
+  <rect x="10" y="3" width="50" height="11" rx="4" fill="var(--c-main)"/>
+  <rect x="19" y="22" width="32" height="6" rx="2" fill="var(--c-main)"/>
+  <rect x="19" y="35" width="32" height="6" rx="2" fill="var(--c-main)"/>
+  <path d="M14 6 L56 6" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.3"/>
+  <path d="M14 56 L56 56 L62 66 L8 66 Z" fill="var(--c-main)"/>
+  <rect x="7" y="66" width="56" height="6" rx="2" fill="var(--c-main)"/>
+  <rect x="7" y="66" width="56" height="6" rx="2" fill="#000000" opacity="0.18" data-chalk="none"/>
+  <path d="M17 55 Q35 50 53 55 L58 63 Q35 67 12 63 Z" fill="var(--c-accent)"/>
+  <path d="M22 59 Q35 56 48 59" fill="none" stroke="#000000" stroke-width="1.2" opacity="0.2"/>
+  <rect x="9" y="72" width="7" height="36" rx="2" fill="var(--c-main)"/>
+  <rect x="54" y="72" width="7" height="36" rx="2" fill="var(--c-main)"/>
+  <rect x="15" y="90" width="40" height="3.5" rx="1.5" fill="var(--c-main)" data-chalk="none"/>
+  <path d="M15 93.5 L55 93.5" fill="none" stroke="#000000" stroke-width="1.2" opacity="0.3"/>
+</svg>

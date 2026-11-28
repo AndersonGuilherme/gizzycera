@@ -1,0 +1,43 @@
+{
+  "id": "bicycle",
+  "names": {
+    "pt-BR": "bicicleta",
+    "en": "bicycle"
+  },
+  "group": "transport",
+  "tags": {
+    "pt-BR": [
+      "bike",
+      "pedalar",
+      "rua",
+      "passeio"
+    ],
+    "en": [
+      "bike",
+      "ride",
+      "street",
+      "cycling"
+    ]
+  },
+  "size": 0.7,
+  "ground": {
+    "x": 85,
+    "y": 109
+  },
+  "anchors": {},
+  "colors": {
+    "frame": "#e8553f",
+    "wheels": "#2c2f33",
+    "seat": "#3f4a55"
+  },
+  "motions": {
+    "spin": {
+      "parts": [
+        "front-wheel",
+        "back-wheel"
+      ]
+    }
+  },
+  "travel": "spin",
+  "layer": "front"
+}

@@ -1,0 +1,95 @@
+{
+  "aspect": "16:9",
+  "frames": 30,
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "room"
+    },
+    "characters": [
+      {
+        "character": "nina",
+        "position": "center"
+      }
+    ],
+    "props": [
+      {
+        "prop": "door",
+        "position": {
+          "x": 0.09,
+          "y": 0.68
+        }
+      },
+      {
+        "prop": "lamp",
+        "position": {
+          "x": 0.25,
+          "y": 0.68
+        }
+      },
+      {
+        "prop": "chair",
+        "position": {
+          "x": 0.64,
+          "y": 0.74
+        }
+      },
+      {
+        "prop": "table",
+        "position": {
+          "x": 0.75,
+          "y": 0.75
+        }
+      },
+      {
+        "prop": "tv",
+        "position": {
+          "x": 0.91,
+          "y": 0.76
+        }
+      },
+      {
+        "prop": "laptop",
+        "open": true,
+        "at": {
+          "of": "nina"
+        }
+      }
+    ],
+    "lights": "off"
+  },
+  "events": [
+    {
+      "frame": 0,
+      "changes": {
+        "open": {
+          "prop": "door"
+        }
+      }
+    }
+  ],
+  "cast": [
+    {
+      "id": "nina",
+      "rig": "gizzy",
+      "parameters": {
+        "outfit": "casual",
+        "outfitColor": "#f2b134",
+        "accessoryColor": "#e8735a",
+        "skin": "brown",
+        "headShape": "oval",
+        "hair": "ponytail",
+        "hairColor": "#2a1a12",
+        "eyeColor": "#5a3a22",
+        "freckles": true,
+        "eyeScale": 1.15
+      }
+    }
+  ],
+  "states": {
+    "nina": {
+      "expression": "happy",
+      "pose": "explain"
+    }
+  }
+}

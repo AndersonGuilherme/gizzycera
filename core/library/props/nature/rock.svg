@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 64">
+  <!-- A rounded boulder with a shaded side, a facet line and a crack, and a pebble beside it. -->
+  <path d="M6 61 C2 44 10 26 26 18 C38 6 62 4 76 14 C92 22 98 42 94 61 Z" fill="var(--c-main)"/>
+  <path d="M94 61 C98 42 92 22 76 14 C84 30 82 48 70 61 Z" fill="var(--c-shade)" data-chalk="none"/>
+  <path d="M8 58 L94 58 L94 61 L6 61 Z" fill="#000000" opacity="0.18" data-chalk="none"/>
+  <path d="M28 24 L44 31 L47 50" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  <path d="M64 22 L67 29 L64 34" fill="none" stroke="#3f454c" stroke-width="1.6"/>
+  <path d="M22 30 C26 24 32 20 38 18" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.3"/>
+  <ellipse cx="104" cy="56" rx="8" ry="5.5" fill="var(--c-main)"/>
+  <path d="M104 61.5 C109 61.5 112 59 112 56 C110 59 107 60 104 60 Z" fill="var(--c-shade)" data-chalk="none"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70">
+  <!-- A round leafy bush on the ground, with a shaded base and clusters of red berries. -->
+  <path d="M8 67 C2 54 8 38 24 38 C26 22 44 14 58 22 C68 8 92 10 98 26 C112 26 120 42 113 54 C117 62 113 67 106 67 Z" fill="var(--c-leaves)"/>
+  <path d="M9 64 C26 58 40 62 54 58 C70 64 92 58 114 60 C116 64 112 67 106 67 L8 67 Z" fill="#000000" opacity="0.18" data-chalk="none"/>
+  <path d="M28 44 Q36 38 44 42" fill="none" stroke="#000000" stroke-width="2" opacity="0.22"/>
+  <path d="M64 30 Q74 24 84 30" fill="none" stroke="#000000" stroke-width="2" opacity="0.22"/>
+  <path d="M82 48 Q92 42 102 48" fill="none" stroke="#000000" stroke-width="2" opacity="0.22"/>
+  <path d="M46 26 C52 21 58 20 62 21" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.25"/>
+  <circle cx="38" cy="52" r="4" fill="var(--c-berries)" stroke="#8f2a1f" stroke-width="1.2"/>
+  <circle cx="45" cy="55" r="4" fill="var(--c-berries)" stroke="#8f2a1f" stroke-width="1.2"/>
+  <circle cx="41" cy="59" r="4" fill="var(--c-berries)" stroke="#8f2a1f" stroke-width="1.2"/>
+  <circle cx="72" cy="38" r="4" fill="var(--c-berries)" stroke="#8f2a1f" stroke-width="1.2"/>
+  <circle cx="79" cy="41" r="4" fill="var(--c-berries)" stroke="#8f2a1f" stroke-width="1.2"/>
+  <circle cx="94" cy="56" r="4" fill="var(--c-berries)" stroke="#8f2a1f" stroke-width="1.2"/>
+  <circle cx="22" cy="48" r="4" fill="var(--c-berries)" stroke="#8f2a1f" stroke-width="1.2"/>
+  <circle cx="37" cy="50.5" r="1.2" fill="#ffffff" opacity="0.6" data-chalk="none"/>
+  <circle cx="71" cy="36.5" r="1.2" fill="#ffffff" opacity="0.6" data-chalk="none"/>
+  <circle cx="93" cy="54.5" r="1.2" fill="#ffffff" opacity="0.6" data-chalk="none"/>
+</svg>

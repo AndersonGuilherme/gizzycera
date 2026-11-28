@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+  <!-- A park bench: three wooden back slats and a plank seat on cast-iron legs, with an armrest at each end. -->
+  <rect x="26" y="4" width="5" height="54" rx="2" fill="var(--c-iron)"/>
+  <rect x="129" y="4" width="5" height="54" rx="2" fill="var(--c-iron)"/>
+  <rect x="16" y="6" width="128" height="9" rx="3" fill="var(--c-wood)"/>
+  <rect x="16" y="18" width="128" height="9" rx="3" fill="var(--c-wood)"/>
+  <rect x="16" y="30" width="128" height="9" rx="3" fill="var(--c-wood)"/>
+  <path d="M20 8 L140 8" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.25"/>
+  <path d="M36 84 L33 64" fill="none" stroke="var(--c-iron)" stroke-width="5"/>
+  <path d="M124 84 L127 64" fill="none" stroke="var(--c-iron)" stroke-width="5"/>
+  <path d="M18 52 L142 52 L148 60 L12 60 Z" fill="var(--c-wood)"/>
+  <path d="M20 56 L140 56" fill="none" stroke="#000000" stroke-width="1.2" opacity="0.25"/>
+  <rect x="12" y="60" width="136" height="5" rx="2" fill="var(--c-wood)"/>
+  <rect x="12" y="62" width="136" height="3" rx="1.5" fill="#000000" opacity="0.2" data-chalk="none"/>
+  <path d="M20 88 Q17 80 21 64" fill="none" stroke="var(--c-iron)" stroke-width="5"/>
+  <path d="M140 88 Q143 80 139 64" fill="none" stroke="var(--c-iron)" stroke-width="5"/>
+  <path d="M16 42 L18 58" fill="none" stroke="var(--c-iron)" stroke-width="4"/>
+  <path d="M144 42 L142 58" fill="none" stroke="var(--c-iron)" stroke-width="4"/>
+  <path d="M8 41 L34 41" fill="none" stroke="var(--c-iron)" stroke-width="5"/>
+  <path d="M152 41 L126 41" fill="none" stroke="var(--c-iron)" stroke-width="5"/>
+</svg>

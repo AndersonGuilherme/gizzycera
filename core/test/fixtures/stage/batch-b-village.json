@@ -1,0 +1,93 @@
+{
+  "aspect": "16:9",
+  "frames": 30,
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "village"
+    },
+    "characters": [
+      {
+        "character": "pino",
+        "position": "left"
+      },
+      {
+        "character": "fofo",
+        "position": "right"
+      }
+    ],
+    "props": [
+      {
+        "prop": "tree",
+        "position": {
+          "x": 0.9,
+          "y": 0.7
+        }
+      },
+      {
+        "prop": "bench",
+        "position": {
+          "x": 0.86,
+          "y": 0.74
+        }
+      },
+      {
+        "prop": "sign",
+        "position": {
+          "x": 0.07,
+          "y": 0.74
+        }
+      },
+      {
+        "prop": "bicycle",
+        "position": {
+          "x": 0.48,
+          "y": 0.82
+        }
+      }
+    ]
+  },
+  "cast": [
+    {
+      "id": "pino",
+      "rig": "gizzy",
+      "parameters": {
+        "species": "robot",
+        "outfit": "robot-armor",
+        "outfitColor": "#e8735a",
+        "hair": "bald",
+        "headShape": "soft-square",
+        "headwear": "top-hat",
+        "headwearColor": "#3d6fb0",
+        "eyeColor": "#4fe6ff",
+        "cheeks": false,
+        "hairColor": "#3f4a55"
+      }
+    },
+    {
+      "id": "fofo",
+      "rig": "gizzy",
+      "parameters": {
+        "species": "werewolf",
+        "outfit": "hoodie",
+        "outfitColor": "#5fb3c9",
+        "accessoryColor": "#f6e7c8",
+        "hair": "curly",
+        "hairColor": "#8a5a3c",
+        "headShape": "round",
+        "eyeColor": "#3a2a1c",
+        "eyeScale": 1.25,
+        "cheeks": true
+      }
+    }
+  ],
+  "states": {
+    "pino": {
+      "expression": "happy"
+    },
+    "fofo": {
+      "expression": "happy",
+      "pose": "wave"
+    }
+  }
+}

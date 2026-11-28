@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 110">
+  <!-- A plain bicycle from the side: a diamond frame, a saddle, handlebars and two spoked wheels that turn at their hubs. -->
+  <g id="back-wheel" data-pivot="38 78">
+    <circle cx="38" cy="78" r="28" fill="none" stroke="var(--c-wheels)" stroke-width="6"/>
+    <circle cx="38" cy="78" r="24.4" fill="none" stroke="#c9c4b8" stroke-width="1.4"/>
+    <path d="M38 54 L38 102" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <path d="M14 78 L62 78" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <path d="M21.03 60.03 L54.97 95.97" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <path d="M21.03 95.97 L54.97 60.03" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <circle cx="38" cy="78" r="3.5" fill="#8a8f96" stroke="#3f4a55" stroke-width="1.2"/>
+  </g>
+  <g id="front-wheel" data-pivot="132 78">
+    <circle cx="132" cy="78" r="28" fill="none" stroke="var(--c-wheels)" stroke-width="6"/>
+    <circle cx="132" cy="78" r="24.4" fill="none" stroke="#c9c4b8" stroke-width="1.4"/>
+    <path d="M132 54 L132 102" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <path d="M108 78 L156 78" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <path d="M115.03 60.03 L148.97 95.97" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <path d="M115.03 95.97 L148.97 60.03" fill="none" stroke="#c9c4b8" stroke-width="1.1"/>
+    <circle cx="132" cy="78" r="3.5" fill="#8a8f96" stroke="#3f4a55" stroke-width="1.2"/>
+  </g>
+  <path d="M76 72 L38 74" fill="none" stroke="#5a6470" stroke-width="1.2"/>
+  <path d="M76 88 L38 82" fill="none" stroke="#5a6470" stroke-width="1.2"/>
+  <path d="M70 50 L38 78" fill="none" stroke="var(--c-frame)" stroke-width="4"/>
+  <path d="M76 80 L38 78" fill="none" stroke="var(--c-frame)" stroke-width="4"/>
+  <path d="M68 38 L66 30" fill="none" stroke="#8a8f96" stroke-width="3.5"/>
+  <path d="M68 40 L76 80" fill="none" stroke="var(--c-frame)" stroke-width="5"/>
+  <path d="M70 50 L118 46" fill="none" stroke="var(--c-frame)" stroke-width="5"/>
+  <path d="M76 80 L120 58" fill="none" stroke="var(--c-frame)" stroke-width="5"/>
+  <path d="M120 56 L132 78" fill="none" stroke="var(--c-frame)" stroke-width="4"/>
+  <path d="M116 38 L121 60" fill="none" stroke="var(--c-frame)" stroke-width="6"/>
+  <path d="M116 38 L113 28" fill="none" stroke="#3f4a55" stroke-width="3.5"/>
+  <path d="M104 30 Q112 24 122 28" fill="none" stroke="#3f4a55" stroke-width="3"/>
+  <path d="M100 31 L108 28" fill="none" stroke="var(--c-seat)" stroke-width="6"/>
+  <path d="M52 30 Q62 24 78 28 Q80 33 72 33 L58 34 Q50 34 52 30 Z" fill="var(--c-seat)"/>
+  <circle cx="76" cy="80" r="8" fill="none" stroke="#8a8f96" stroke-width="2.4"/>
+  <path d="M76 80 L84 92" fill="none" stroke="#3f4a55" stroke-width="3"/>
+  <rect x="79" y="91" width="11" height="3.5" rx="1" fill="#3f4a55" data-chalk="none"/>
+</svg>

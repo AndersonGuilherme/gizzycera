@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 160">
+  <!-- A wooden signpost with an arm and a blank board hung on two chains. The board sways from the arm. -->
+  <path d="M18 52 L46 23" fill="none" stroke="var(--c-post)" stroke-width="5"/>
+  <rect x="8" y="6" width="10" height="152" rx="3" fill="var(--c-post)"/>
+  <rect x="15" y="8" width="3" height="148" fill="#000000" opacity="0.18" data-chalk="none"/>
+  <rect x="6" y="2" width="14" height="8" rx="3" fill="var(--c-post)"/>
+  <rect x="8" y="16" width="94" height="8" rx="3" fill="var(--c-post)"/>
+  <path d="M4 158 Q8 150 10 158" fill="none" stroke="#4f9a52" stroke-width="1.6"/>
+  <path d="M16 158 Q19 149 23 158" fill="none" stroke="#4f9a52" stroke-width="1.6"/>
+  <g id="board" data-pivot="64 24">
+    <path d="M44 24 L44 45" fill="none" stroke="#5a6470" stroke-width="1.6"/>
+    <path d="M84 24 L84 45" fill="none" stroke="#5a6470" stroke-width="1.6"/>
+    <rect x="30" y="44" width="68" height="46" rx="4" fill="var(--c-board)"/>
+    <rect x="82" y="46" width="14" height="42" rx="3" fill="#000000" opacity="0.13" data-chalk="none"/>
+    <rect x="35" y="49" width="58" height="36" rx="2" fill="none" stroke="#000000" stroke-width="1.4" opacity="0.3"/>
+    <path d="M36 67 L92 67" fill="none" stroke="#000000" stroke-width="1.2" opacity="0.2"/>
+    <circle cx="44" cy="48" r="1.6" fill="#3f4a55" data-chalk="none"/>
+    <circle cx="84" cy="48" r="1.6" fill="#3f4a55" data-chalk="none"/>
+  </g>
+</svg>

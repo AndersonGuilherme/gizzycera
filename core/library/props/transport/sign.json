@@ -1,0 +1,41 @@
+{
+  "id": "sign",
+  "names": {
+    "pt-BR": "placa",
+    "en": "sign"
+  },
+  "group": "transport",
+  "tags": {
+    "pt-BR": [
+      "placa",
+      "caminho",
+      "rua",
+      "aviso"
+    ],
+    "en": [
+      "signpost",
+      "road",
+      "street",
+      "notice"
+    ]
+  },
+  "size": 0.9,
+  "ground": {
+    "x": 13,
+    "y": 158
+  },
+  "anchors": {},
+  "colors": {
+    "board": "#c58a4f",
+    "post": "#8a5a3c"
+  },
+  "motions": {
+    "sway": {
+      "parts": [
+        "board"
+      ]
+    }
+  },
+  "wind": "sway",
+  "layer": "behind"
+}

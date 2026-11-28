@@ -145,14 +145,14 @@ test('a gift box held over the face still warns: it has no cover, so its whole d
   assert.deepEqual(raised.warnings, [{ line: '07', message: 'objeto bola cobre a cabeça de nina na pose "hand-on-head": segure o objeto com outra pose' }]);
 });
 
-// A copy of sneeze-kite where Pino holds the umbrella in `pose` while he listens (05, 07) and speaks (06); none: neutral.
-async function sneezeKiteWithUmbrella(pose?: string) {
+// A copy of sneeze-kite where Pino holds `prop` (the umbrella) in `pose` while he listens (05, 07) and speaks (06); none: neutral.
+async function sneezeKiteWithUmbrella(pose?: string, prop = 'umbrella') {
   const folder = await mkdtemp(join(tmpdir(), 'gizzy-palco-'));
   await cp(folderOf('sneeze-kite/pt-BR'), folder, { recursive: true });
   const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
   const byId = (id: string) => script.lines.find((line: { id: string }) => line.id === id);
-  byId('05').scene.props = [{ prop: 'umbrella', id: 'chuva', at: { of: 'pino' } }];
-  byId('06').scene.props = [{ prop: 'umbrella', id: 'chuva', at: { of: 'pino' } }];
+  byId('05').scene.props = [{ prop, id: 'chuva', at: { of: 'pino' } }];
+  byId('06').scene.props = [{ prop, id: 'chuva', at: { of: 'pino' } }];
   byId('06').pose = pose;
   for (const id of ['05', '07']) byId(id).reaction = { ...byId(id).reaction, pose };
   await writeFile(join(folder, 'script.json'), JSON.stringify(script));
@@ -183,4 +183,12 @@ test('an umbrella held at neutral (the arm hanging) has its canopy at face heigh
   const result = await sneezeKiteWithUmbrella();
   assert.deepEqual(result.errors, []);
   assert.ok(result.warnings.some(({ line, message }) => line === '05' && message === 'objeto chuva cobre a cabeça de pino na pose "neutral": segure o objeto com outra pose'), JSON.stringify(result));
+});
+
+// Raised over the head (raise, celebrate) or at the face (think, hand-on-head, hands-on-mouth), it does cover the head: true warnings.
+test('a laptop held at the side or the chest (neutral, explain, point, wave, shrug) stays clear of the face and inside the frame', async () => {
+  for (const pose of [undefined, 'explain', 'point', 'wave', 'shrug']) {
+    const result = await sneezeKiteWithUmbrella(pose, 'laptop');
+    assert.deepEqual([result.errors, result.warnings], [[], []], `${pose ?? 'neutral'}: ${JSON.stringify(result)}`);
+  }
 });
