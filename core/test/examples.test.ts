@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CheckProject } from '../src/application/use-cases/CheckProject.ts';
+import { SceneLibraryFromCatalog } from '../src/presentation/props/SceneLibraryFromCatalog.ts';
 import { CAPTION_LAYOUTS } from '../src/domain/caption/captionLayouts.ts';
 import { createLayoutRegistry } from '../src/domain/layout/defaultLayoutRegistry.ts';
 import { DiskProjectRepository } from '../src/infrastructure/disk/DiskProjectRepository.ts';
@@ -26,7 +27,7 @@ const folderOf = (example: string) => fileURLToPath(new URL(`../examples/${examp
 test('the examples load and pass the check without errors', async () => {
   const rigs = new RigCatalogFromRegistry(rigRegistry);
   const repository = new DiskProjectRepository({ catalog: rigs });
-  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs });
+  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new SceneLibraryFromCatalog() });
   for (const example of EXAMPLES) {
     const project = await repository.load(folderOf(example));
     const { errors, warnings } = check.run(project);
@@ -90,7 +91,7 @@ test('the stories cast Gizzy characters on at least 4 different backgrounds', as
 test('the story and the lesson have no errors in the other aspect too, and the lesson has no warnings in 9:16', async () => {
   const rigs = new RigCatalogFromRegistry(rigRegistry);
   const repository = new DiskProjectRepository({ catalog: rigs });
-  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs });
+  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new SceneLibraryFromCatalog() });
   for (const example of EXAMPLES.filter((name) => !name.startsWith('sneeze-kite'))) {
     const project = await repository.load(folderOf(example));
     const other = project.inAspect(AspectRatio.of(project.aspect().vertical() ? '16:9' : '9:16'));
@@ -109,7 +110,7 @@ test('internet-story with a nine-word big text still has no errors, in 9:16 and 
   await writeFile(join(folder, 'script.json'), JSON.stringify(script));
   const rigs = new RigCatalogFromRegistry(rigRegistry);
   const project = await new DiskProjectRepository({ catalog: rigs }).load(folder);
-  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs });
+  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new SceneLibraryFromCatalog() });
   for (const aspect of ['9:16', '16:9']) assert.deepEqual(check.run(project.inAspect(AspectRatio.of(aspect))).errors, [], aspect);
   await rm(folder, { recursive: true, force: true });
 });

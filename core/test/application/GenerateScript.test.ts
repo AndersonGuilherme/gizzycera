@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CheckProject } from '../../src/application/use-cases/CheckProject.ts';
+import { FakeSceneLibrary } from '../doubles/FakeSceneLibrary.ts';
 import { GenerateScript } from '../../src/application/use-cases/script/GenerateScript.ts';
 import { CAPTION_LAYOUTS } from '../../src/domain/caption/captionLayouts.ts';
 import { Idea } from '../../src/domain/idea/Idea.ts';
@@ -22,7 +23,7 @@ const CAST_FOLDERS = ['presets/present', 'presets/past', 'presets/future', 'pres
 const materials = new DiskScriptMaterials({ formats: join(CORE, 'formats'), casts: CAST_FOLDERS, scenes: join(CORE, 'presets', 'scenes') });
 const rigs = new RigCatalogFromRegistry(rigRegistry);
 const repository = new DiskProjectRepository({ catalog: rigs });
-const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs });
+const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new FakeSceneLibrary() });
 
 const FIXTURES = join(CORE, 'test/fixtures/ai');
 // A 30 s story idea and a valid answer for it: a narrator defined in the answer plus two presets.

@@ -17,6 +17,7 @@ import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { CharacterId } from '../../../src/domain/values/CharacterId.ts';
 import { Language } from '../../../src/domain/values/Language.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
+import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
 
 type TestLine = { text?: string; camera?: CameraMoveJson; beats?: Beat[] };
 
@@ -34,7 +35,7 @@ function project(lines: TestLine[], motion?: MotionMode): Project {
   );
 }
 
-const check = (p: Project) => new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new FakeRigCatalog() }).run(p);
+const check = (p: Project) => new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new FakeRigCatalog(), library: new FakeSceneLibrary() }).run(p);
 const motionProblems = (problems: readonly { line: string; message: string }[]) => problems.filter(({ message }) => /câmera|tremor/.test(message));
 
 test('a gentle shake within the limit passes without problems', () => {

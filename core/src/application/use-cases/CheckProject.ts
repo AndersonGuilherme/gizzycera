@@ -3,15 +3,21 @@ import type { Line } from '../../domain/script/Line.ts';
 import type { CheckReport, LineRule, Problem, ProjectRule } from './check/CheckRule.ts';
 import { layoutRule, type LayoutDependencies } from './check/layoutRule.ts';
 import type { RigCatalog } from '../ports/RigCatalog.ts';
+import type { SceneLibrary } from '../ports/SceneLibrary.ts';
 import { presenterFrameRule, scenarioFrameRule } from './check/characterRules.ts';
 import { beatRule, firstSceneRule, presenterRule, storyOpeningRule } from './check/scriptRules.ts';
 import { presenterCoverRule, scenarioCoverRule } from './check/coverRules.ts';
+import { elementIdRule, stageReferenceRule } from './check/elementRules.ts';
+import { handRule } from './check/handRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
 
-/** `rigs`: where each character draws and how high it reaches (the characters' frame warnings). */
-type Dependencies = LayoutDependencies & Readonly<{ rigs: RigCatalog }>;
+/**
+ * `rigs`: where each character draws, how high it reaches and whether it has hands; `library`: the props and animals a
+ * scene may place.
+ */
+type Dependencies = LayoutDependencies & Readonly<{ rigs: RigCatalog; library: SceneLibrary }>;
 type Rules = Readonly<Record<'projectErrors' | 'projectWarnings', readonly ProjectRule[]> & Record<'lineErrors' | 'lineWarnings', readonly LineRule[]>>;
 
 function chapterNumber(line: Line): number {
@@ -39,10 +45,10 @@ export class CheckProject {
   readonly #rules: Rules;
 
   constructor(dependencies: Dependencies) {
-    const { rigs } = dependencies;
+    const { rigs, library } = dependencies;
     this.#rules = {
-      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule],
-      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule],
+      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs)],
+      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library)],
       projectWarnings: [presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule],
     };

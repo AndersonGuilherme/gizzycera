@@ -18,6 +18,7 @@ import { CharacterId } from '../../src/domain/values/CharacterId.ts';
 import { Language } from '../../src/domain/values/Language.ts';
 import { AspectRatio } from '../../src/domain/values/AspectRatio.ts';
 import { FakeRigCatalog } from '../doubles/FakeRigCatalog.ts';
+import { FakeSceneLibrary } from '../doubles/FakeSceneLibrary.ts';
 
 type TestLine = { text?: string; scene?: Scene; beats?: Beat[]; holdAfter?: { seconds: number; label: string } };
 
@@ -43,7 +44,7 @@ function project(lines: TestLine[], aspect: string, extras: Extras = {}): Projec
 
 const title = (text: string): Scene => ({ type: 'title', overline: 'Aula 1', title: text, subtitle: 'Uma introdução' });
 const projectWithTitle = (text: string, aspect: string) => project([{ scene: title(text) }], aspect);
-const check = (p: Project, layouts = createLayoutRegistry(), captions: Readonly<Record<CaptionStyle, CaptionLayout>> = CAPTION_LAYOUTS) => new CheckProject({ layouts, captions, rigs: new FakeRigCatalog() }).run(p);
+const check = (p: Project, layouts = createLayoutRegistry(), captions: Readonly<Record<CaptionStyle, CaptionLayout>> = CAPTION_LAYOUTS) => new CheckProject({ layouts, captions, rigs: new FakeRigCatalog(), library: new FakeSceneLibrary() }).run(p);
 
 test('an 80-character title without spaces does not fit and is a check error', () => {
   const r = check(projectWithTitle('A'.repeat(80), '9:16'));

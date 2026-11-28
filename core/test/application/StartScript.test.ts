@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CheckProject } from '../../src/application/use-cases/CheckProject.ts';
+import { FakeSceneLibrary } from '../doubles/FakeSceneLibrary.ts';
 import { StartScript } from '../../src/application/use-cases/script/StartScript.ts';
 import { CAPTION_LAYOUTS } from '../../src/domain/caption/captionLayouts.ts';
 import { Idea } from '../../src/domain/idea/Idea.ts';
@@ -20,7 +21,7 @@ const CAST_FOLDERS = ['presets/present', 'presets/past', 'presets/future', 'pres
 const materials = new DiskScriptMaterials({ formats: join(CORE, 'formats'), casts: CAST_FOLDERS, scenes: join(CORE, 'presets', 'scenes') });
 const rigs = new RigCatalogFromRegistry(rigRegistry);
 const repository = new DiskProjectRepository({ catalog: rigs });
-const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs });
+const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new FakeSceneLibrary() });
 const start = new StartScript({ materials, folder: new DiskProjectFolder() });
 
 const STORY = { format: 'story', aspect: '9:16', targetSeconds: 30, theme: 'E se os gatos falassem?', audience: 'jovens', tone: 'engraçado', language: 'pt-BR', cast: ['bia', 'caio'], scenes: ['castle-rain'] };

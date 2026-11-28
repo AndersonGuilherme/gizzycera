@@ -23,6 +23,7 @@ import { prebuiltBundleIn } from '../../infrastructure/render/stagedBundle.ts';
 import { EspeakPhonemizer } from '../../infrastructure/phonetics/EspeakPhonemizer.ts';
 import { RigCatalogFromRegistry } from '../rigs/RigCatalogFromRegistry.ts';
 import { rigRegistry } from '../rigs/rigRegistry.ts';
+import { SCENE_LIBRARY } from '../props/SceneLibraryFromCatalog.ts';
 import { voiceOf, type VoiceKeys } from './composition/voices.ts';
 import type { VoiceProvider } from '../../application/ports/VoiceProvider.ts';
 import { OwnRecordingFirst } from '../../infrastructure/voice/OwnRecordingFirst.ts';
@@ -56,7 +57,7 @@ export function generateVoicesWith(folder: string, project: Project, options: St
 }
 
 export function checkProject(): CheckProject {
-  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new RigCatalogFromRegistry(rigRegistry) });
+  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new RigCatalogFromRegistry(rigRegistry), library: SCENE_LIBRARY });
 }
 
 export function buildTimeline(folder: string): BuildTimeline {
