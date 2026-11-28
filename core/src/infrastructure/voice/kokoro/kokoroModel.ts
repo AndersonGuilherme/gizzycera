@@ -1,5 +1,4 @@
-import { downloadModel, modelReady, openDownloadedModel } from '../qwen/modelDownload.ts';
-import { modelFolder } from '../qwen/qwenModels.ts';
+import { downloadModel } from '../qwen/modelDownload.ts';
 
 // Kokoro-82M (hexgrad, Apache-2.0), the ONNX export of onnx-community, run LOCALLY on the CPU with ONNX Runtime (no
 // Python, no GPU). Its pt-BR voices are trained on Brazilian Portuguese (espeak-ng pt-br phonemes): pf_dora (female),
@@ -26,8 +25,3 @@ const SETTINGS = { only: KOKORO_FILES, revision: KOKORO_MODEL.revision, label: '
 export function ensureKokoro(modelsDir: string, log: (message: string) => void = console.log): Promise<string> {
   return downloadModel(KOKORO_MODEL.repo, modelsDir, { ...SETTINGS, log });
 }
-
-/** Whether Kokoro was downloaded to the end; its folder without downloading (a readable error when it was not). */
-export const kokoroReady = (modelsDir: string): boolean => modelReady(KOKORO_MODEL.repo, modelsDir);
-export const openKokoro = (modelsDir: string): string => openDownloadedModel(KOKORO_MODEL.repo, modelsDir);
-export const kokoroFolder = (modelsDir: string): string => modelFolder(KOKORO_MODEL.repo, modelsDir);
