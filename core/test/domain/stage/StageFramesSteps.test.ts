@@ -67,3 +67,14 @@ test('A3: a character walk cut by a later move ends where the character then sta
   ]);
   assert.ok(worstShare(cut, BASE, ['nina']) <= SAFE, `nina steps ${worstShare(cut, BASE, ['nina']).toFixed(2)}× its cap`);
 });
+
+test('a held prop that exits on its own is drawn once while it flies, and not again in the hand of its holder walking on', () => {
+  const left = track([
+    { frame: 0, changes: { moves: [{ who: 'nina', path: 'points', points: [{ x: 0.25, y: 0.76 }, { x: 0.05, y: 0.76 }, { x: 0.95, y: 0.76 }] }] } },
+    { frame: 5, changes: { moves: [{ who: 'ball', path: 'exit-left' }] } },
+  ]);
+  const exit = left.moves().find(({ who }) => who === 'ball')!;
+  assert.equal(left.at(exit.start + 2).props.length, 1);
+  assert.deepEqual(left.at(exit.start + exit.frames + 1).props, []);
+  assert.ok(left.moves().some(({ who, start, frames }) => who === 'nina' && start + frames > exit.start + exit.frames + 1), 'nina still walks after the ball has left');
+});

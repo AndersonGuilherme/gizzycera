@@ -5,7 +5,8 @@ import type { PlannedMove, Pointing, StageContext, StageView } from './StageView
 import type { StageScene } from './elementList.ts';
 import { Postures } from './Postures.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
-import { momentOf, placedExtra, placedProp, shiftsOf } from './stageLayout.ts';
+import { momentOf, placedExtra, placedProp, shiftsOf, type Moment } from './stageLayout.ts';
+import type { Point } from '../script/SceneElements.ts';
 import { leaving } from './stageLeaving.ts';
 import { eventPlan, type EventPlan } from './stageMoves.ts';
 import { blowingAt, darknessAt, rampsOf, windAt, type Ramps } from './stageRamps.ts';
@@ -81,10 +82,8 @@ export class StageFrames {
   }
 
   at(asked: number): StageView {
-    const frame = Number.isNaN(asked) ? 0 : Math.min(Number.MAX_SAFE_INTEGER, Math.max(Number.MIN_SAFE_INTEGER, asked));
-    const { replay, plans, stages, flights, ramps } = this.#timeline;
-    const stage = stages[plans.filter((plan) => plan.frame <= frame).length]!;
-    const moment = momentOf({ flights, stage, frame, replay, ramps });
+    const { replay, ramps } = this.#timeline;
+    const { frame, stage, moment } = this.#momentAt(asked);
     const gone = leaving(moment);
     const props = [...(stage.scene.props ?? []).flatMap((prop) => placedProp(moment, moment.where, prop)), ...gone.props];
     const extras = [...(stage.scene.extras ?? []).flatMap((extra) => placedExtra(moment, moment.where, extra)), ...gone.extras];
@@ -93,8 +92,21 @@ export class StageFrames {
     return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), ...air };
   }
 
+  /** Where each character's feet are at `frame`: on its spot, off screen waiting to walk in, along its move, or where its exit left it. */
+  feet(asked: number): ReadonlyMap<string, Point> {
+    const { moment } = this.#momentAt(asked);
+    return new Map([...moment.feet].map(([character, { feet }]) => [character, feet]));
+  }
+
   /** Every move of the run, in the order they start (one a later move of the same line superseded is left out). */
   moves(): readonly PlannedMove[] {
     return this.#timeline.flights.map((flight) => flight.move);
+  }
+
+  #momentAt(asked: number): Readonly<{ frame: number; stage: StageScene; moment: Moment }> {
+    const frame = Number.isNaN(asked) ? 0 : Math.min(Number.MAX_SAFE_INTEGER, Math.max(Number.MIN_SAFE_INTEGER, asked));
+    const { replay, plans, stages, flights, ramps } = this.#timeline;
+    const stage = stages[plans.filter((plan) => plan.frame <= frame).length]!;
+    return { frame, stage, moment: momentOf({ flights, stage, frame, replay, ramps }) };
   }
 }

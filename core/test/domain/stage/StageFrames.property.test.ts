@@ -7,6 +7,7 @@ import type { StageEventJson } from '../../../src/domain/stage/StageEvents.ts';
 import type { MotionMode } from '../../../src/domain/camera/MotionMode.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import type { StageChanges } from '../../../src/domain/script/StageElements.ts';
+import { Placement } from '../../../src/domain/scenario/Placement.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
 
@@ -147,4 +148,56 @@ test(`${CASES} random scripts with poses and pointing never move a prop in fligh
     return worst > 1 + SLACK ? [{ worst, ...script }] : [];
   });
   assert.deepEqual(failures.slice(0, 1), [], `${failures.length} of ${CASES} scripts step faster than their cap in flight`);
+});
+
+// A5 (final review): the same kinds of scripts in both aspects, the characters walking, falling and leaving too, and
+// every element judged: the ball and each character's feet (on its base spot when nothing shifts it). In 9:16 the
+// character behind stands lifted: a walk or a fall ends there, not on the ground under it.
+const TALL = AspectRatio.of('9:16');
+const TALL_HANDS: AnchorResolver = (character) => (character === 'nina' ? { x: 330, y: 1150 } : character === 'pino' ? { x: 750, y: 1150 } : undefined);
+const fallOf = (random: Random, who: string): StageChanges => ({ moves: [{ who, path: 'fall' }, ...(random.next() < 0.5 ? [] : walkOf(random, who).moves!)] });
+
+function figuresChange(random: Random): StageChanges {
+  const one = random.pick(['nina', 'pino'] as const);
+  return random.next() < 0.3 ? fallOf(random, one) : changeOf(random);
+}
+
+/** Where `who` is drawn at each frame: the ball's ground, or a character's feet. */
+function drawnOf(track: StageFrames, base: ScenarioScene, { who, until, aspect }: { who: string; until: number; aspect: AspectRatio }): ({ x: number; y: number } | undefined)[] {
+  const spot = Placement.for(base.characters, aspect).find(({ character }) => character === who);
+  return Array.from({ length: until + 1 }, (_empty, frame) => {
+    const view = track.at(frame);
+    if (who === 'ball') return view.props.find(({ id }) => id === 'ball')?.ground;
+    return view.shifts.find(({ character }) => character === who)?.feet ?? (spot && { x: spot.x, y: spot.y });
+  });
+}
+
+function worstOfAll(track: StageFrames, script: { base: ScenarioScene; motion: MotionMode }, aspect: AspectRatio): number {
+  const until = Math.max(0, ...track.moves().map(({ start, frames }) => start + frames)) + 5;
+  const share = script.motion === 'gentle' ? 0.5 : 1;
+  return Math.max(0, ...['ball', 'nina', 'pino'].flatMap((who) => {
+    const moves = track.moves().filter((move) => move.who === who);
+    const points = drawnOf(track, script.base, { who, until, aspect });
+    return points.slice(1).map((now, index) => {
+      const before = points[index];
+      if (!before || !now) return 0;
+      const drawing = moves.filter(({ start }) => start <= index).at(-1);
+      const kind = drawing !== undefined && index < drawing.start + drawing.frames ? drawing.kind : 'travel';
+      return (Math.hypot(now.x - before.x, now.y - before.y) * 30) / aspect.width() / (CAPS[kind] * share);
+    });
+  }));
+}
+
+test(`${CASES} random scripts in 16:9 and 9:16 never move a prop or a character faster than its cap`, () => {
+  const random = generator(13);
+  const failures = Array.from({ length: CASES }, () => {
+    const script = scriptOf(random);
+    const events = script.events.map((event) => ({ ...event, changes: figuresChange(random) }));
+    return { ...script, events, aspect: random.next() < 0.5 ? WIDE : TALL };
+  }).flatMap((script) => {
+    const context: StageContext = { aspect: script.aspect, motion: script.motion, facts: new FakeSceneLibrary(), anchorOf: script.aspect === WIDE ? HANDS : TALL_HANDS };
+    const worst = worstOfAll(StageFrames.of({ base: script.base, events: script.events }, context), script, script.aspect);
+    return worst > 1 + SLACK ? [{ worst, ...script, aspect: script.aspect === WIDE ? '16:9' : '9:16' }] : [];
+  });
+  assert.deepEqual(failures.slice(0, 1), [], `${failures.length} of ${CASES} scripts step faster than their cap`);
 });
