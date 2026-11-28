@@ -25,10 +25,13 @@ function endSaid(reference: readonly string[], heard: readonly string[]): boolea
 // ignore, not a take to redo.
 const HALLUCINATION = /(\p{L})\1{5,}|(?<!\p{L})(\p{L}+)(?:\s+\2){5,}/u;
 
+// "ventooo" → "vento", "muuuito" → "muito": a stretched sound is written plainly by Whisper (rr and ss are kept).
+const unstretched = (word: string) => word.replace(/(\p{L})\1{2,}/gu, '$1');
+
 export function speechCoverage(script: string, heardText: string): Coverage {
-  const reference = comparableWords(script);
+  const reference = comparableWords(script).map(unstretched);
   if (reference.length < SHORTEST_JUDGED || HALLUCINATION.test(heardText)) return { complete: true, missing: [] };
-  const heard = comparableWords(heardText);
+  const heard = comparableWords(heardText).map(unstretched);
   const { missed } = wordErrors(reference, heard);
   const missing = [...missed].reverse();
   const complete = endSaid(reference, heard) && missed.length / reference.length <= MOST_MISSING;
