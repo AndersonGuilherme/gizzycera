@@ -1,5 +1,6 @@
 import type { Project } from '../../../domain/project/Project.ts';
 import { ELEMENT_MOTION_LIMITS, LIGHT_LIMITS } from '../../../domain/safety/ElementMotion.ts';
+import type { CameraMoveJson } from '../../../domain/script/SceneElements.ts';
 import type { StageLight } from '../../../domain/script/StageElements.ts';
 import { MoveTiming } from '../../../domain/stage/MoveTiming.ts';
 import type { PlannedMove } from '../../../domain/stage/StageView.ts';
@@ -7,14 +8,15 @@ import { Fps } from '../../../domain/values/Time.ts';
 import type { Problem, ProjectRule } from './CheckRule.ts';
 import { plannedRun, type StageFacts } from './checkAnchors.ts';
 import { HARM } from './motionRules.ts';
-import { estimatedRuns, isFollowed, lineAt, type EstimatedRun } from './stageTracks.ts';
+import { beatFramesOf, estimatedRuns, isFollowed, lineAt, type EstimatedRun } from './stageTracks.ts';
 
 const FPS = Fps.DEFAULT.value();
 const { nearShare } = ELEMENT_MOTION_LIMITS;
 
 /** Seconds in a message: one decimal, a dot, rounded half up. */
 export const secondsText = (seconds: number): string => (Math.round(seconds * 10) / 10).toFixed(1);
-const ceilingText = (seconds: number): string => (Math.ceil(seconds * 10) / 10).toFixed(1);
+// Rounded up to a tenth, so the value suggested is never under the limit (a hair of slack for float noise: 0.7 × 10).
+const ceilingText = (seconds: number): string => (Math.ceil(seconds * 10 - 1e-9) / 10).toFixed(1);
 
 /** A planned move of a run, its line and the safe minimum in standard mode (the speed limit itself). */
 type Judged = Readonly<{ move: PlannedMove; line: string; standard: number; run: EstimatedRun }>;
@@ -34,8 +36,9 @@ function moveRule(facts: StageFacts, judges: readonly Judge[]): ProjectRule {
 
 const tooFast: Judge = ({ move, standard }) => {
   if (move.asked === undefined || move.asked >= standard) return undefined;
-  const [asked, minimum] = [secondsText(move.asked), secondsText(standard)];
-  return `o movimento de "${move.who}" pede ${asked} s, mas o mais rápido seguro é ${minimum} s (até 0.6 da largura do quadro por segundo; arremessos até 1.0 por 0.4 s): mais rápido pode causar ${HARM}; tire "duration" ou use ${minimum} ou mais`;
+  // The suggestion rounds up, so a duration that follows it passes.
+  const [asked, minimum, suggested] = [secondsText(move.asked), secondsText(standard), ceilingText(standard)];
+  return `o movimento de "${move.who}" pede ${asked} s, mas o mais rápido seguro é ${minimum} s (até 0.6 da largura do quadro por segundo; arremessos até 1.0 por 0.4 s): mais rápido pode causar ${HARM}; tire "duration" ou use ${suggested} ou mais`;
 };
 
 const nearLimit: Judge = ({ move, standard }) => {
@@ -98,13 +101,29 @@ function entranceOf(run: EstimatedRun, who: string): number | undefined {
   return first !== undefined && first.frame > 0 && first.move.path.startsWith('enter-') ? first.frame : undefined;
 }
 
+type Aim = Readonly<{ frame: number; line: string; target: string }>;
+
+/** The cameras of the run that aim at a character: its scene's at the start, then each beat's at its estimated frame. */
+function aimsOf(project: Project, run: EstimatedRun): Aim[] {
+  const opening = run.base.camera?.target;
+  const first = opening === undefined ? [] : [{ frame: 0, line: run.lines[0]!.id(), target: opening }];
+  return [...first, ...run.lines.flatMap((line, index) => {
+    const frames = beatFramesOf(project, run, index);
+    return line.beats().flatMap((beat, order) => {
+      const target = (beat.camera as CameraMoveJson | undefined)?.target;
+      return target === undefined ? [] : [{ frame: frames[order]!, line: line.id(), target }];
+    });
+  })];
+}
+
 /**
- * A camera aimed at a character who waits off screen to walk in: it frames the empty place where the character will
+ * A camera aimed at a character before it walks in from off screen: it frames the empty place where the character will
  * stand (the camera aims at the scene's spots); warnings.
  */
-export const waitingTargetRule: ProjectRule = (project) => estimatedRuns(project).flatMap((run): Problem[] => {
-  const target = run.base.camera?.target;
-  if (target === undefined || entranceOf(run, target) === undefined) return [];
-  const message = `a câmera mira "${target}", que entra andando depois: até lá ela enquadra o lugar vazio; mire em quem já está em cena ou faça "${target}" entrar na primeira fala`;
-  return [{ line: run.lines[0]!.id(), message }];
-});
+export const waitingTargetRule: ProjectRule = (project) => estimatedRuns(project).flatMap((run) =>
+  aimsOf(project, run).flatMap(({ frame, line, target }): Problem[] => {
+    const entrance = entranceOf(run, target);
+    if (entrance === undefined || frame >= entrance) return [];
+    const message = `a câmera mira "${target}", que entra andando depois: até lá ela enquadra o lugar vazio; mire em quem já está em cena ou faça "${target}" entrar na primeira fala`;
+    return [{ line, message }];
+  }));

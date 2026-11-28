@@ -4,13 +4,16 @@ import type { Line } from '../../../domain/script/Line.ts';
 import type { ScenarioScene } from '../../../domain/script/Scene.ts';
 import { stageEventsOf, type StageEventJson } from '../../../domain/stage/StageEvents.ts';
 import { BeatText } from '../../../domain/timeline/BeatText.ts';
+import { DEFAULT_LINE_PAUSE, pauseAfter } from '../../../domain/timeline/LinePause.ts';
+import { lineHold } from '../../../domain/timeline/ReadingHold.ts';
 import { Fps } from '../../../domain/values/Time.ts';
 
 const FPS = Fps.DEFAULT.value();
 
 /**
- * A scene run as the check estimates it (it has no voice yet): its lines, its first scene, the stage events of its lines
- * and `ends[i]`, where line i ends. Frames at 30 fps from the run start.
+ * A scene run as the check estimates it, before the voices exist: its lines, its first scene, the stage events of its
+ * lines and `ends[i]`, where line i ends (its words at `lineSeconds`, then its hold and the pause after it, as the
+ * timeline places them). Frames at 30 fps from the run start.
  */
 export type EstimatedRun = Readonly<{ lines: readonly Line[]; base: ScenarioScene; events: readonly StageEventJson[]; ends: readonly number[] }>;
 
@@ -22,18 +25,37 @@ function beatFractions(line: Line): number[] {
   return BeatText.of(BeatText.hasBeats(pronunciation) ? pronunciation : line.text()).fractions();
 }
 
-function lineEvents(line: Line, start: number, frames: number): StageEventJson[] {
+/** A line's spoken frames (where its beats fall) and its whole length with its hold and the pause after it. */
+type Timing = Readonly<{ spoken: number; total: number }>;
+
+/** Where each beat of the line falls, `start` being where the line starts: only over its spoken part. */
+function beatsAt(line: Line, start: number, spoken: number): number[] {
   const fractions = beatFractions(line);
-  const beats = line.beats().map((beat, order) => ({ frame: Math.round((fractions[order] ?? 0) * frames), changes: beat as Record<string, unknown> }));
+  return line.beats().map((_beat, order) => start + Math.round((fractions[order] ?? 0) * spoken));
+}
+
+function lineEvents(line: Line, start: number, spoken: number): StageEventJson[] {
+  const frames = beatsAt(line, 0, spoken);
+  const beats = line.beats().map((beat, order) => ({ frame: frames[order]!, changes: beat as Record<string, unknown> }));
   return stageEventsOf(line, beats).map(({ frame, changes }) => ({ frame: start + frame, changes }));
 }
 
-function estimated(project: Project, open: Open): EstimatedRun {
-  const language = project.language();
+// As `BuildTimeline` and `LineSegment` time it: the words, the hold of a line that opens its scene, then the pause.
+function timings(project: Project, lines: readonly Line[]): Map<Line, Timing> {
+  const [language, linePause] = [project.language(), project.voice().linePause ?? DEFAULT_LINE_PAUSE];
+  return new Map(lines.map((line, index) => {
+    const words = lineSeconds(line, language);
+    const hold = lineHold(line, line.scene(), language)?.seconds ?? 0;
+    const pause = pauseAfter(line, { linePause, nextOpensScene: lines[index + 1]?.scene() !== undefined });
+    return [line, { spoken: Math.round(words * FPS), total: Math.round((words + hold + pause) * FPS) }];
+  }));
+}
+
+function estimated(open: Open, timed: ReadonlyMap<Line, Timing>): EstimatedRun {
   return open.lines.reduce<EstimatedRun>((run, line) => {
     const start = run.ends.at(-1) ?? 0;
-    const frames = Math.round(lineSeconds(line, language) * FPS);
-    return { ...run, events: [...run.events, ...lineEvents(line, start, frames)], ends: [...run.ends, start + frames] };
+    const { spoken, total } = timed.get(line)!;
+    return { ...run, events: [...run.events, ...lineEvents(line, start, spoken)], ends: [...run.ends, start + total] };
   }, { lines: open.lines, base: open.base, events: [], ends: [] });
 }
 
@@ -49,12 +71,14 @@ function grouped(lines: readonly Line[]): Array<Open | undefined> {
 
 const cache = new WeakMap<Project, EstimatedRun[]>();
 
-/** The scenario runs of the project, each line as long as `lineSeconds` says (worked out once per project). */
+/** The scenario runs of the project, estimated before the voices exist (worked out once per project). */
 export function estimatedRuns(project: Project): EstimatedRun[] {
   const known = cache.get(project);
   if (known !== undefined) return known;
   const script = project.script();
-  const runs = grouped(script.lines().each()).flatMap((open) => (open === undefined ? [] : [estimated(project, open)]));
+  const lines = script.lines().each();
+  const timed = timings(project, lines);
+  const runs = grouped(lines).flatMap((open) => (open === undefined ? [] : [estimated(open, timed)]));
   cache.set(project, runs);
   return runs;
 }
@@ -70,4 +94,10 @@ export function isFollowed(project: Project, run: EstimatedRun): boolean {
   const script = project.script();
   const lines = script.lines().each();
   return lines.indexOf(run.lines.at(-1)!) < lines.length - 1;
+}
+
+/** The frames where the beats of the run's line `index` fall. */
+export function beatFramesOf(project: Project, run: EstimatedRun, index: number): number[] {
+  const line = run.lines[index]!;
+  return beatsAt(line, run.ends[index - 1] ?? 0, Math.round(lineSeconds(line, project.language()) * FPS));
 }

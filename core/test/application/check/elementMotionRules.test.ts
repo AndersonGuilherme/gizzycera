@@ -18,6 +18,10 @@ const BALL_FIELD: ScenarioScene = { type: 'scenario', background: { vector: 'fie
 test('a move asked faster than 0.6 frame widths per second is an error with the safe duration', () => {
   const { errors } = check(stageProject([{ scene: BALL_FIELD, moves: [{ who: 'ball', path: 'exit-right', duration: 0.5 }] }]));
   assert.match(messages(errors), /o movimento de "ball" pede 0\.5 s, mas o mais rápido seguro é 1\.6 s/);
+  // the suggestion rounds up, so following it passes: 1.625 → "use 1.7 ou mais"
+  assert.match(messages(errors), /tire "duration" ou use 1\.7 ou mais/);
+  const followed = check(stageProject([{ scene: BALL_FIELD, moves: [{ who: 'ball', path: 'exit-right', duration: 1.7 }] }]));
+  assert.deepEqual(followed.errors, []);
 });
 
 test('near the limit is a warning; at a comfortable duration there is nothing', () => {
@@ -77,6 +81,17 @@ test('lights switched twice within a second are an error', () => {
   assert.match(messages(errors), /as luzes mudam de novo .* s depois \(fala 1\): luz piscando pode causar/);
 });
 
+test('lights on two short lines in a row are a line and its pause apart: no blinking', () => {
+  const { errors } = check(stageProject([{ text: 'Apagou.', scene: BALL_FIELD, lights: 'off' }, { text: 'Acendeu.', lights: 'on' }]));
+  assert.doesNotMatch(messages(errors), /as luzes mudam/);
+});
+
+test('an automatic exit on the last line of a scene has the line pause to finish: not cut', () => {
+  const ballLeft: ScenarioScene = { ...BALL_FIELD, props: [{ prop: 'ball', position: 'left' }] };
+  const { warnings } = check(stageProject([{ scene: ballLeft }, { text: 'Lá vai a bola.', moves: [{ who: 'ball', path: 'exit-right' }] }, { scene: { ...BALL_FIELD, props: [] } }]));
+  assert.doesNotMatch(messages(warnings), /a cena muda antes/);
+});
+
 test('lights a line apart, or set again to the same light, are fine', () => {
   const { errors } = check(stageProject([{ scene: BALL_FIELD, lights: 'off' }, { lights: 'off' }, { lights: 'on' }]));
   assert.doesNotMatch(messages(errors), /as luzes mudam/);
@@ -88,6 +103,14 @@ test('a camera aimed at a character who walks in later warns: it frames an empty
   assert.match(messages(warnings), /a câmera mira "pino", que entra andando depois/);
   const present = check(stageProject([{ scene }, { moves: [{ who: 'nina', path: 'enter-left' }] }]));
   assert.doesNotMatch(messages(present.warnings), /a câmera mira/);
+});
+
+test('a beat camera aimed at a character before it walks in warns; after its entrance it does not', () => {
+  const scene: ScenarioScene = { ...BALL_FIELD, characters: [{ character: 'nina', position: 'left' }, { character: 'pino', position: 'right' }] };
+  const early = check(stageProject([{ scene, text: 'Olha [quem] vem.', beats: [{ camera: { type: 'zoom-in', target: 'pino' } }] }, { moves: [{ who: 'pino', path: 'enter-right' }] }]));
+  assert.match(messages(early.warnings), /a câmera mira "pino", que entra andando depois/);
+  const late = check(stageProject([{ scene }, { moves: [{ who: 'pino', path: 'enter-right' }] }, { text: 'Olha [ele] aqui.', beats: [{ camera: { type: 'zoom-in', target: 'pino' } }] }]));
+  assert.doesNotMatch(messages(late.warnings), /a câmera mira/);
 });
 
 test('estimated runs: a line lasts its estimated seconds, its beats fall at their fractions', () => {
