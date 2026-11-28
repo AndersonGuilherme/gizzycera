@@ -21,6 +21,8 @@ const GAP = 16;
 // Room for the caption, its last line wrapped in a narrow card.
 const TEXT_HEIGHT = 124;
 const SIDE_ROOM = 16;
+// The smallest gap between the items and the Gizzy (two of them across a card).
+const LEAST_GAP = 24;
 // The rig frame (Stance STANDARD): 630 units tall, the soles at 590 from a top at -30; chalk 6 units wide.
 const RIG = { width: 520, height: 630, soles: 620, chalk: 6 };
 // A one-item sheet would draw a giant Gizzy: the rig stays at most this tall in a card.
@@ -65,20 +67,20 @@ const Scaled: FC<Readonly<{ scale: Scale; x: number }>> = ({ scale, x }) => {
   );
 };
 
-/** Default colours, recoloured darker, then the Gizzy, side by side on one floor line. */
 // As tall as the card allows, and shorter when the two items, their gaps and the Gizzy would not fit across it.
 function rigFor(asset: PropAsset, size: Size): number {
   const itemPerRig = (propHeight(asset, 1) * asset.viewBox.width) / asset.viewBox.height;
-  const across = (size.width - 2 * SIDE_ROOM - 48) / (2.5 * itemPerRig + (0.7 * RIG.width) / RIG.height);
+  const across = (size.width - 2 * SIDE_ROOM - 2 * LEAST_GAP) / (2.5 * itemPerRig + (0.7 * RIG.width) / RIG.height);
   return Math.min(TALLEST_RIG, size.height - TEXT_HEIGHT - 24, across);
 }
 
+/** Default colours, recoloured darker, then the Gizzy, side by side on one floor line. */
 const Stage: FC<Readonly<{ asset: PropAsset; size: Size }>> = ({ asset, size }) => {
   const rig = rigFor(asset, size);
   const scale: Scale = { rig, floor: size.height - TEXT_HEIGHT - 8, chalk: (rig * RIG.chalk) / RIG.height };
   const item = (propHeight(asset, rig) * asset.viewBox.width) / asset.viewBox.height;
   const rigWidth = (rig * RIG.width) / RIG.height;
-  const gap = Math.max(24, item * 0.25);
+  const gap = Math.max(LEAST_GAP, item * 0.25);
   const left = (size.width - (2 * item + rigWidth * 0.6 + 2 * gap)) / 2;
   return (
     <>
