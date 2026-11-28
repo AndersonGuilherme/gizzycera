@@ -3,7 +3,8 @@ import { basename, join, resolve } from 'node:path';
 import { FLASH_LIMITS, FlashScan, type FlashProblem } from '../../domain/safety/FlashScan.ts';
 import { readVideoGrid } from './videoGrid.ts';
 
-const isVideo = (name: string): boolean => name.toLowerCase().endsWith('.mp4');
+// A rendered video, or a web copy of one (the site serves webm too).
+const isVideo = (name: string): boolean => /\.(mp4|webm)$/i.test(name);
 
 // A project folder: the videos its renders left in output/ (the hidden part files of a render in progress are left out).
 async function videosOf(target: string): Promise<string[]> {
@@ -30,10 +31,10 @@ async function checkVideo(file: string): Promise<string[]> {
   return [...problems.map((problem) => problemLine(name, problem)), summary];
 }
 
-/** `gizzy qa flashes <folder|mp4>`: the seconds of a rendered video that flash past the WCAG 2.3.1 limits. */
+/** `gizzy qa flashes <folder|mp4|webm>`: the seconds of a rendered video that flash past the WCAG 2.3.1 limits. */
 export async function checkFlashes(target: string): Promise<string[]> {
   const videos = await videosOf(target);
-  if (videos.length === 0) return [`nenhum vídeo .mp4 em ${join(resolve(target), 'output')} (renderize antes com gizzy render)`];
+  if (videos.length === 0) return [`nenhum vídeo .mp4 ou .webm em ${join(resolve(target), 'output')} (renderize antes com gizzy render)`];
   const reports = await Promise.all(videos.map(checkVideo));
   return reports.flat();
 }

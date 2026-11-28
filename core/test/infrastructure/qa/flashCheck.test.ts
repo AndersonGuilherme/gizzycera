@@ -46,5 +46,13 @@ test('a saturated red flash is reported even once a second', async () => {
 
 test('a folder without rendered videos says how to make one', async () => {
   const folder = await project();
-  assert.deepEqual(await checkFlashes(folder), [`nenhum vídeo .mp4 em ${join(folder, 'output')} (renderize antes com gizzy render)`]);
+  assert.deepEqual(await checkFlashes(folder), [`nenhum vídeo .mp4 ou .webm em ${join(folder, 'output')} (renderize antes com gizzy render)`]);
+});
+
+test('a webm (as the site serves) is checked as an mp4 is', async () => {
+  const folder = await project();
+  const video = join(folder, 'output', 'clip.webm');
+  await strobeVideo(video, 5, { seconds: 2, bright: WHITE, dark: BLACK });
+  assert.match((await checkFlashes(video)).join('\n'), /clip\.webm 0:00: 5 flashes no segundo/);
+  assert.match((await checkFlashes(folder)).join('\n'), /clip\.webm 0:00: 5 flashes no segundo/);
 });

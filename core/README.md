@@ -93,7 +93,7 @@ ou `node src/presentation/cli/gizzy.ts <comando> ...`).
 | `qa asr <pasta>` | O "ouvido" automático: o Whisper transcreve cada voz e conta as palavras erradas contra a legenda; grava `output/asr.txt` e `output/asr.json`. |
 | `qa asr-aggregate <pasta>` | Junta os `output/asr.json` dos projetos de uma pasta (as aulas de um curso) e lista as palavras erradas em duas ou mais. |
 | `qa pitch <pasta>` | Quantos semitons o fim de cada pergunta sobe (+) ou desce (−). |
-| `qa flashes <pasta\|video.mp4>` | Confere o vídeo renderizado segundo a segundo contra os limites de flash da WCAG 2.3.1 (seção 10.1). |
+| `qa flashes <pasta\|video.mp4\|video.webm>` | Confere o vídeo renderizado segundo a segundo contra os limites de flash da WCAG 2.3.1 (seção 10.1). |
 | `qa voices [saída] [voz1,voz2] [estilo]` | Gera as mesmas frases com cada voz Qwen e mede quanto o Whisper entende. |
 | `qa lexicon [testes.json] [voz]` | Testa grafias para o dicionário de pronúncia: `[{"word":"deploy","frame":"Fiz o X ontem.","candidates":["deploy","diplói"]}]`. |
 | `sounds [pasta]` | Sintetiza os efeitos sonoros (`pop`, `whoosh`, `ding`...) em `public/sounds/`, iguais byte a byte aos versionados. |
@@ -884,7 +884,7 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   demais para a cena; tremor num projeto `motion: gentle` (lá a câmera fica parada).
 - **`motion: "gentle"`** no `project.json` (ou **Movimento → Suave** na etapa Vídeo do Studio): sem tremor nenhum,
   metade da velocidade, sempre suave. Use em vídeos para crianças ou para um público sensível.
-- **`gizzy qa flashes <pasta|video.mp4>`**: confere um vídeo renderizado segundo a segundo, com os limites da WCAG 2.3.1
+- **`gizzy qa flashes <pasta|video.mp4|video.webm>`**: confere um vídeo renderizado segundo a segundo, com os limites da WCAG 2.3.1
   e das diretrizes Harding / ITU-R BT.1702: mais de 3 flashes por segundo (variação de 10% da luminância com o lado
   escuro abaixo de 0,8, numa área de um quarto de uma janela de 1/3 × 1/3 do quadro) ou qualquer flash vermelho
   saturado. Rode depois do `render` quando o vídeo tiver cortes rápidos ou trocas de cena muito claras e escuras.

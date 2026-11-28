@@ -10,7 +10,7 @@ type Tool = (args: readonly string[]) => Promise<void>;
 const USAGE = `uso: gizzy qa asr <pasta-do-projeto>
        gizzy qa asr-aggregate <pasta-com-os-projetos>
        gizzy qa pitch <pasta-do-projeto>
-       gizzy qa flashes <pasta-do-projeto|video.mp4>   (flashes acima do limite WCAG 2.3.1, segundo a segundo)
+       gizzy qa flashes <pasta-do-projeto|video.mp4|video.webm>   (flashes acima do limite WCAG 2.3.1, segundo a segundo)
        gizzy qa voices [pasta-de-saida] [voz1,voz2,...] ["instrução de estilo (só 1.7B)"]
        gizzy qa lexicon [testes.json] [voz]   (testes: [{"word":"deploy","frame":"Fiz o X ontem.","candidates":["deploy","diplói"]}])`;
 

@@ -26,12 +26,12 @@ function png([red, green, blue]: readonly [number, number, number]): Buffer {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', pixels), chunk('IEND', Buffer.alloc(0))]);
 }
 
-/** A small mp4 that swings between `dark` and `bright` `perSecond` times a second (0: always dark), for `seconds`. */
+/** A small mp4 (or webm, by its extension) that swings between `dark` and `bright` `perSecond` times a second (0: always dark), for `seconds`. */
 export async function strobeVideo(file: string, perSecond: number, colors: Readonly<{ seconds: number; bright: readonly [number, number, number]; dark: readonly [number, number, number] }>): Promise<void> {
   const folder = `${file}.frames`;
   await mkdir(folder, { recursive: true });
   const half = perSecond === 0 ? Number.POSITIVE_INFINITY : 30 / (2 * perSecond);
   const frames = Array.from({ length: 30 * colors.seconds }, (_empty, frame) => (Math.floor(frame / half) % 2 === 0 ? colors.dark : colors.bright));
   await Promise.all(frames.map((color, frame) => writeFile(join(folder, `${String(frame).padStart(4, '0')}.png`), png(color))));
-  await ffmpeg(['-v', 'error', '-framerate', '30', '-i', join(folder, '%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-y', file]);
+  await ffmpeg(['-v', 'error', '-framerate', '30', '-i', join(folder, '%04d.png'), '-c:v', file.endsWith('.webm') ? 'libvpx-vp9' : 'libx264', '-pix_fmt', 'yuv420p', '-y', file]);
 }
