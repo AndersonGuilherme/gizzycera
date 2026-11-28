@@ -51,3 +51,13 @@ test('each sentence is said on its own, with a short silence between; the speed 
   const said = calls.reduce((sum, { tokens }) => sum + tokens, 0);
   assert.equal(audio.samples().length, said + 0.15 * 24000);
 });
+
+test('one clause longer than Kokoro reads at once is cut between its words, never dropped', async () => {
+  const { tts, calls } = fakeKokoro();
+  // 200 words of 4 symbols: 999 tokens with the spaces, in one clause with no comma
+  const clause = { ipa: Array.from({ length: 200 }, () => 'p_a_t_u').join(' '), punctuation: '.' };
+  await new KokoroVoice(async () => tts, async () => [clause]).generate(request);
+  assert.ok(calls.length >= 2);
+  assert.ok(calls.every(({ tokens }) => tokens <= KOKORO_MOST_TOKENS));
+  assert.equal(calls.reduce((sum, { tokens }) => sum + tokens, 0), 200 * 4 + 200 + 1, 'every word (each with its space) and the final mark are said');
+});

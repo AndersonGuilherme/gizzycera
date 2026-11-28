@@ -21,16 +21,36 @@ function checked(request: VoiceRequest): void {
   if (!isKokoroVoice(request.voice)) throw new Error(`a voz "${request.voice}" não existe no Kokoro (use ${KOKORO_VOICES.join(', ')})`);
 }
 
-// The clauses in the parts Kokoro says at once: one per sentence, and a long one cut between clauses.
+/** Tokens Kokoro says together, and whether a sentence ends with them. */
+type Piece = Readonly<{ tokens: number[]; ends: boolean }>;
+
+// A clause too long for one part is cut between its words (a single word longer than a part is cut where it must).
+function wordPieces(tts: Speaker, phonemes: string): number[][] {
+  const pieces: number[][] = [[]];
+  for (const word of phonemes.split(' ').filter(Boolean)) {
+    const tokens = tts.tokens(`${word} `).slice(0, KOKORO_MOST_TOKENS);
+    pieces.push(...(pieces[pieces.length - 1].length + tokens.length > KOKORO_MOST_TOKENS ? [[]] : []));
+    pieces[pieces.length - 1].push(...tokens);
+  }
+  return pieces;
+}
+
+function piecesOf(tts: Speaker, clause: Clause): Piece[] {
+  const phonemes = `${kokoroPhonemes([clause])} `;
+  const whole = tts.tokens(phonemes);
+  const pieces = whole.length <= KOKORO_MOST_TOKENS ? [whole] : wordPieces(tts, phonemes);
+  return pieces.map((tokens, index) => ({ tokens, ends: index === pieces.length - 1 && SENTENCE_END.test(clause.punctuation) }));
+}
+
+// The clauses in the parts Kokoro says at once: one per sentence, a long one cut between clauses (or between words).
 function groupsOf(tts: Speaker, clauses: readonly Clause[]): number[][] {
   const groups: number[][] = [[]];
   let ended = false;
-  for (const clause of clauses) {
-    const tokens = tts.tokens(`${kokoroPhonemes([clause])} `);
+  for (const { tokens, ends } of clauses.flatMap((clause) => piecesOf(tts, clause))) {
     const fits = !ended && groups[groups.length - 1].length + tokens.length <= KOKORO_MOST_TOKENS;
     groups.push(...(fits ? [] : [[]]));
-    groups[groups.length - 1].push(...tokens.slice(0, KOKORO_MOST_TOKENS));
-    ended = SENTENCE_END.test(clause.punctuation);
+    groups[groups.length - 1].push(...tokens);
+    ended = ends;
   }
   return groups.filter((group) => group.length > 0);
 }
