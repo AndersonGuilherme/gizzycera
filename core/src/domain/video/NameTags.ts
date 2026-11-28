@@ -8,10 +8,11 @@ export type Presenter = Readonly<{ id: string; name: string }>;
 /** The name under a presenter; `speaking` marks the one whose line is on screen. */
 export type NameTag = Readonly<{ id: string; block: TextBlock; speaking: boolean }>;
 
-// The motor's name tag: the name in small bold letters right under the feet, centered on the presenter.
-const TAG_FONT = Font.of({ family: 'text', size: 20, lineHeight: 1.2, maximumLines: 1 });
-const TAG_WIDTH = 160;
-const BELOW_FEET = 2;
+// The motor's name tag: the name in bold letters under the feet, centered on the presenter, about 12 px under the
+// shadow (which reaches some 10 px below the soles).
+const TAG_FONT = Font.of({ family: 'text', size: 24, lineHeight: 1.2, maximumLines: 1 });
+const TAG_WIDTH = 180;
+const BELOW_FEET = 22;
 
 const clamped = (value: number, low: number, high: number): number => Math.max(low, Math.min(high, value));
 

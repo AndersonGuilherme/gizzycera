@@ -15,8 +15,8 @@ const HORIZONTAL_BESIDE: Arrangement = { feet: 935, height: 430, x: [[0.154], [0
 // never covers their faces (their feet go down into the Reels/Shorts buttons, where no text goes).
 const VERTICAL_BESIDE: Arrangement = { feet: 1840, height: 490, x: [[0.5], [0.3, 0.7]], sides: FACING_EACH_OTHER };
 // The `talk` scene has no content: the presenters take the stage, larger and centered. Their feet rest just above the
-// lesson caption (16:9 y 846, 9:16 y 1130), so the caption never covers them.
-const HORIZONTAL_STAGE: Arrangement = { feet: 816, height: 660, x: [[0.5], [0.34, 0.66]], sides: FACING_EACH_OTHER };
+// lesson caption (16:9 y 846, 9:16 y 1130), with room for their name tags, so the caption never covers them.
+const HORIZONTAL_STAGE: Arrangement = { feet: 790, height: 660, x: [[0.5], [0.34, 0.66]], sides: FACING_EACH_OTHER };
 const VERTICAL_STAGE: Arrangement = { feet: 1120, height: 740, x: [[0.5], [0.27, 0.73]], sides: FACING_EACH_OTHER };
 
 function rejectCrowd(ids: readonly string[]): void {

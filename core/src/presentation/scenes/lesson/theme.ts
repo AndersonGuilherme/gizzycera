@@ -19,6 +19,12 @@ export const THEME = {
   shadow: '0 24px 60px rgba(61, 20, 140, .14)',
 } as const;
 
+/** The light stops of the lesson background: what the frame's texts must read on. */
+export const LESSON_BACKGROUND_STOPS = ['#F7F1FF', '#FBEFFF', '#FFF4FB'] as const;
+
+/** The frame's small texts (name tags, chapter names): the current one in the brand color, the others muted, both readable. */
+export const FRAME_COLORS = { current: THEME.brand, other: THEME.muted } as const;
+
 /** Absolute position and size of a rectangle in video pixels. */
 export const placed = (rectangle: Rectangle): CSSProperties => ({
   position: 'absolute', left: rectangle.x, top: rectangle.y, width: rectangle.width, height: rectangle.height, boxSizing: 'border-box',
