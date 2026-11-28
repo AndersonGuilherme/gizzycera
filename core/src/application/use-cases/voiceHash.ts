@@ -19,11 +19,11 @@ function lineRequest(project: Project, line: Line): VoiceRequest {
 // Changing any of these fields re-records the line; the rest (pose, scene...) does not touch the voice. The model and
 // the provider fingerprint (a recording take) go in only when present, so the hash of a line without them is unchanged.
 function lineHash(project: Project, line: Line, source: Readonly<{ request: VoiceRequest; fingerprint: string }>): Promise<string> {
-  const { provider, model } = project.voice();
+  const { provider, model, linePause } = project.voice();
   const { request, fingerprint } = source;
   const language = request.language;
   const fields = [line.text(), request.text, request.voice, request.style ?? '', language.code(), provider];
-  const extras = [model, fingerprint].filter((field) => field);
+  const extras = [model, fingerprint, linePause === undefined ? '' : `pause ${linePause}`].filter((field) => field);
   return sha1([...fields, ...extras].join('|'));
 }
 

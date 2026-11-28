@@ -17,6 +17,7 @@ import { FakeAligner } from '../doubles/FakeAligner.ts';
 import { InMemoryVoiceStore } from '../doubles/InMemoryVoiceStore.ts';
 import { FakePhonemizer } from '../doubles/FakePhonemizer.ts';
 import { FakeVoice } from '../doubles/FakeVoice.ts';
+import { Audio } from '../../src/domain/speech/Audio.ts';
 
 type Options = {
   texts?: string[]; style?: string; provider?: 'qwen' | 'recording' | 'elevenlabs'; model?: '0.6b' | '1.7b'; pronunciation?: string; lexicon?: Lexicon;
@@ -169,4 +170,16 @@ test('changing the lexicon regenerates only the lines it affects; without a lexi
   assert.equal(voice.calls, 2);
   const report = await useCase.run(project({ texts, lexicon: Lexicon.of({ deploy: 'diplói' }) }));
   assert.deepEqual(report, { generated: ['1'], skipped: ['2'] });
+});
+
+test('the pause the voice made at a comma is stretched to the project pause share (0.4 × linePause)', async () => {
+  const rate = 24000;
+  const tone = (seconds: number) => Array.from({ length: seconds * rate }, (_value, at) => 0.5 * Math.sin(at / 4));
+  const silence = (seconds: number) => Array<number>(seconds * rate).fill(0);
+  const voice = { generate: async () => Audio.of(Float32Array.from([...tone(0.3), ...silence(0.1), ...tone(0.3)]), rate) };
+  const store = new InMemoryVoiceStore();
+  const useCase = new GenerateVoices({ voice, phonemizer: new FakePhonemizer(), store, aligner: new FakeAligner() });
+  await useCase.run(project({ texts: ['Oi, tudo bem.'] }));
+  const record = await store.read('1');
+  assert.ok(Math.abs(record.durationSeconds - (0.3 + 0.2 + 0.3)) < 0.02, `duração ${record.durationSeconds}`);
 });
