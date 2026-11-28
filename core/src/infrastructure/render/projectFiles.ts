@@ -1,5 +1,6 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
+import { realPathInside } from '../disk/insideProject.ts';
 import type { SegmentJson, VideoProps } from '../../domain/timeline/VideoProps.ts';
 import { ProjectPath } from '../../domain/values/ProjectPath.ts';
 import type { StagedFile } from './stagedBundle.ts';
@@ -23,7 +24,7 @@ const firstOfEachPath = (image: Image, index: number, all: readonly Image[]) => 
 // outside it. A missing image is left out (the render falls back to the vector background); a folder is an error.
 function usable(folder: string, image: Image): boolean {
   const path = ProjectPath.of(image.path);
-  const found = statSync(join(folder, path.text()), { throwIfNoEntry: false });
+  const found = statSync(realPathInside(folder, path.text()), { throwIfNoEntry: false });
   if (found && !found.isFile()) throw new Error(`${image.path} não é um arquivo (${image.field})`);
   return found !== undefined;
 }

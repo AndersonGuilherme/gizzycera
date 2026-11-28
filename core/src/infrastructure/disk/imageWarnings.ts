@@ -1,9 +1,9 @@
 import { stat } from 'node:fs/promises';
-import { join } from 'node:path';
 import { problemLine } from '../../application/ports/ProjectError.ts';
 import type { AspectRatio } from '../../domain/values/AspectRatio.ts';
 import type { LineJson, ScriptJson } from '../schema/scriptSchema.ts';
 import { imageSize } from './imageSize.ts';
+import { OutsideProjectError, realPathInside } from './insideProject.ts';
 
 /**
  * `field` is where the image is declared: the line scene or one of its beats; `generated`: made by `gizzy images`;
@@ -14,6 +14,22 @@ type BeatBackground = Readonly<{ background?: Readonly<{ image?: string }> }>;
 
 const kindOf = (path: string) => stat(path).then((found) => (found.isFile() ? 'file' : 'other'), () => 'missing');
 
+type Place = Readonly<{ file?: string; refused?: string }>;
+
+function refusal(error: unknown, image: Image): Place {
+  if (error instanceof OutsideProjectError) return { refused: `${error.message} (fala ${image.line.id})` };
+  throw error;
+}
+
+// The real place of the image, or the reason it is refused (a link out of the project).
+function placeOf(folder: string, image: Image): Place {
+  try {
+    return { file: realPathInside(folder, image.path) };
+  } catch (error) {
+    return refusal(error, image);
+  }
+}
+
 const warning = (image: Image, message: string): string =>
   problemLine({ file: 'script.json', path: image.field, message });
 
@@ -21,7 +37,8 @@ const GENERATE_HINT = 'rode gizzy images <pasta> para gerar com a IA de imagem';
 
 // A missing image falls back to the vector background; one of another aspect is cropped to cover the frame.
 async function problemOf(folder: string, image: Image, aspect: AspectRatio): Promise<string | undefined> {
-  const file = join(folder, image.path);
+  const { file, refused } = placeOf(folder, image);
+  if (!file) return refused;
   const [id, kind] = [image.line.id, await kindOf(file)];
   const hint = image.generated ? ` (${GENERATE_HINT})` : '';
   if (kind === 'missing') return `${image.path} não encontrada (fala ${id}); o render usa o fundo vetorial padrão${hint}`;

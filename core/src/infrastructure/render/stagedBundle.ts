@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { chmod, cp, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { realPathInside } from '../disk/insideProject.ts';
 
 /**
  * Where the Remotion entry point and the package public folder (`sounds/`) are; given by the composition point.
@@ -28,7 +29,10 @@ const isInside = (folder: string, path: string): boolean => {
 function refuseEscape(file: StagedFile): void {
   const publicFolder = resolve('/gizzy-public');
   if (!isInside(publicFolder, resolve(publicFolder, file.at))) throw new Error(`"${file.at}" sai da pasta pública do render`);
-  if (file.project && !isInside(resolve(file.project), resolve(file.from))) throw new Error(`${file.from} está fora da pasta do projeto (${file.project})`);
+  if (!file.project) return;
+  if (!isInside(resolve(file.project), resolve(file.from))) throw new Error(`${file.from} está fora da pasta do projeto (${file.project})`);
+  // A link inside the project that leads out of it is refused too: its real path is what would be copied.
+  realPathInside(file.project, file.from);
 }
 
 async function copyFiles(folder: string, files: readonly StagedFile[]): Promise<void> {

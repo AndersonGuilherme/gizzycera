@@ -5,6 +5,7 @@ import { voiceFile, type VoiceStore, type RecordedVoice } from '../../applicatio
 import type { Audio } from '../../domain/speech/Audio.ts';
 import { toWav } from '../voice/wav.ts';
 import { writeInside } from './atomicWrite.ts';
+import { realPathInside } from './insideProject.ts';
 
 const voiceRecordFile = (lineId: string) => `voice/${lineId}.json`;
 
@@ -38,6 +39,6 @@ export class DiskVoiceStore implements VoiceStore {
   }
 
   async read(lineId: string): Promise<RecordedVoice> {
-    return JSON.parse(await readFile(join(this.#folder, voiceRecordFile(lineId)), 'utf8')) as RecordedVoice;
+    return JSON.parse(await readFile(realPathInside(this.#folder, voiceRecordFile(lineId)), 'utf8')) as RecordedVoice;
   }
 }

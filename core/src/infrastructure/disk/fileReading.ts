@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import type { z } from 'zod';
 import type { ProblemCollector } from '../schema/errorMessages.ts';
+import { OutsideProjectError, realPathInside } from './insideProject.ts';
 
 type Source = Readonly<{ folder: string; file: string; collector: ProblemCollector }>;
 
 function failureReason(error: unknown): string {
+  if (error instanceof OutsideProjectError) return error.message;
   const code = (error as NodeJS.ErrnoException).code;
   return code === 'ENOENT' ? 'arquivo não encontrado' : `não foi possível ler (${String(error)})`;
 }
@@ -21,7 +22,7 @@ function parsed(text: string, source: Source): unknown {
 
 async function readJson(source: Source): Promise<unknown> {
   try {
-    return parsed(await readFile(join(source.folder, source.file), 'utf8'), source);
+    return parsed(await readFile(realPathInside(source.folder, source.file), 'utf8'), source);
   } catch (error) {
     source.collector.add({ file: source.file, path: '', message: failureReason(error) });
     return undefined;

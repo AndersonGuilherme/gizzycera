@@ -7,6 +7,7 @@ import type { Script } from '../../domain/script/Script.ts';
 import type { ProblemCollector } from '../schema/errorMessages.ts';
 import { isQwenVoice, QWEN_VOICES } from '../voice/qwen/qwenModels.ts';
 import { fromWav } from '../voice/wav.ts';
+import { realPathInside } from './insideProject.ts';
 
 /** With the qwen provider every cast voice must be a Qwen voice: `produce` would fail on the first line otherwise. */
 export function checkQwenVoices(cast: Cast, collector: ProblemCollector): void {
@@ -20,10 +21,10 @@ export function checkQwenVoices(cast: Cast, collector: ProblemCollector): void {
 
 const exists = (path: string) => access(path).then(() => true, () => false);
 
-// Why the recording cannot be used (not a WAV, not 16-bit PCM), or nothing when it can.
-async function failureOf(path: string): Promise<string | undefined> {
+// Why the recording cannot be used (a link out of the project, not a WAV, not 16-bit PCM), or nothing when it can.
+async function failureOf(folder: string, file: string): Promise<string | undefined> {
   try {
-    fromWav(await readFile(path));
+    fromWav(await readFile(realPathInside(folder, file)));
     return undefined;
   } catch (error) {
     return (error as Error).message;
@@ -31,9 +32,9 @@ async function failureOf(path: string): Promise<string | undefined> {
 }
 
 async function recordingProblem(folder: string, line: Line): Promise<string | undefined> {
-  const path = join(folder, 'recordings', `${line.id()}.wav`);
-  if (!(await exists(path))) return `gravação não encontrada (fala ${line.id()}): grave "${line.pronunciation()}"`;
-  const failure = await failureOf(path);
+  const file = join('recordings', `${line.id()}.wav`);
+  if (!(await exists(join(folder, file)))) return `gravação não encontrada (fala ${line.id()}): grave "${line.pronunciation()}"`;
+  const failure = await failureOf(folder, file);
   return failure && `gravação inválida (fala ${line.id()}): ${failure}`;
 }
 
