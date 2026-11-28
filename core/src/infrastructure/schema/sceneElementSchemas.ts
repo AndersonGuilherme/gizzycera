@@ -36,6 +36,8 @@ export const hudSchema = z
   .object({
     fields: z.array(z.object({ label: z.string(), value: z.string() }).strict()),
     bar: z.object({ label: z.string(), value: z.number().min(0).max(100) }).strict().optional(),
+    color: colorSchema.optional(),
+    accent: colorSchema.optional(),
   })
   .strict();
 

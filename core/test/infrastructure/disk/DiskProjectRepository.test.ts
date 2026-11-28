@@ -286,3 +286,10 @@ test('captionCase is upper by default, accepts asWritten and refuses anything el
   assert.equal((await loadWithProject({ captionCase: 'asWritten' })).captionCase(), 'asWritten');
   await assert.rejects(loadWithProject({ captionCase: 'lower' }), /project\.json › captionCase/);
 });
+test('a HUD takes a text color and an accent color, both validated hex', async () => {
+  const hud = { fields: [{ label: 'Vida', value: '3' }], color: '#ffffff', accent: '#3fa9f5' };
+  const p = await loadWithScene({ type: 'scenario', background: {}, characters: [], hud });
+  assert.deepEqual(p.script().lines().each()[0].scene(), { type: 'scenario', background: {}, characters: [], hud });
+  const wrong = { type: 'scenario', background: {}, characters: [], hud: { fields: [], accent: 'azul' } };
+  await assert.rejects(loadWithScene(wrong), /scene\.hud\.accent: cor "azul" inválida/);
+});

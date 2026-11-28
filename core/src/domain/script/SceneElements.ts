@@ -26,10 +26,12 @@ export type Effect = Readonly<{
 
 export type HudField = Readonly<{ label: string; value: string }>;
 
-/** `bar.value` goes from 0 to 100. */
+/** `bar.value` goes from 0 to 100; `color` (the text) and `accent` (the bar) are hex colors. */
 export type Hud = Readonly<{
   fields: readonly HudField[];
   bar?: Readonly<{ label: string; value: number }>;
+  color?: string;
+  accent?: string;
 }>;
 
 export const TEXT_ENTRANCES = ['pop', 'rise'] as const;
