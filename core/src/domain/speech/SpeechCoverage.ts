@@ -8,8 +8,8 @@ export type Coverage = Readonly<{ complete: boolean; missing: readonly string[] 
 
 // Shorter lines (an interjection, a sneeze) are heard too loosely by Whisper to judge.
 const SHORTEST_JUDGED = 3;
-// More than this share of the words not heard right means a part of the line was not said.
-const MOST_MISSING = 0.4;
+// More than this share of the words not heard right: a part of the line was swallowed or slurred.
+const MOST_MISSING = 0.2;
 // The last word counts as said when a heard word near the end is at least this close to it.
 const CLOSE_ENOUGH = 0.6;
 

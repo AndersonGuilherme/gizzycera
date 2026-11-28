@@ -18,6 +18,11 @@ test('a dropped tail (the address at the end) is incomplete; a close spelling of
   assert.equal(speechCoverage('Fôfo, e se esse espirro for um superpoder?', 'Fofo, e se esse espirro for um super poder?').complete, true);
 });
 
+test('a quarter of the words heard wrong is a take to redo (the voice slurred them), two in ten is not', () => {
+  assert.equal(speechCoverage('Fôfo, e se esse espirro for um superpoder?', 'Pofo, e se esse espiro for um superpoder?').complete, false);
+  assert.equal(speechCoverage('Uma vez, ele espirrou na feira, e as frutas voaram longe!', 'Uma vez, eu espirrou na feira e as frutas voaram longe.').complete, true);
+});
+
 test('lines under 3 words (an interjection, a sneeze) are never judged: Whisper hears them too loosely', () => {
   assert.equal(speechCoverage('ATCHIIIM!', 'ACHAIN!').complete, true);
   assert.equal(speechCoverage('Ai, ai!', '').complete, true);
