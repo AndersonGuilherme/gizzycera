@@ -133,3 +133,23 @@ test('a held prop raised out of the top of the frame by a pose warns, even on a 
   assert.deepEqual(frameWarnings('celebrate'), ['3: objeto chuva sai do quadro na pose "celebrate" de nina: use outra pose ou diminua o objeto']);
   assert.deepEqual(frameWarnings('explain'), []);
 });
+
+test('a front prop over an animal extra’s head warns as it does for a person; behind it does not, and an animal never covers its own head', () => {
+  const scene = (layer: 'front' | 'behind'): ScenarioScene => ({ ...FIELD, characters: [], extras: [{ animal: 'cat', id: 'mimi', position: 'center' }], props: [{ prop: 'door', position: 'center', scale: 3, layer }] });
+  const front = warnings(stageProject([{ scene: scene('front') }]));
+  assert.ok(front.includes('1: objeto door cobre a cabeça de mimi'), front.join('\n'));
+  const behind = warnings(stageProject([{ scene: scene('behind') }]));
+  assert.ok(!behind.some((warning) => /cobre a cabeça/.test(warning)), behind.join('\n'));
+});
+
+test('a front prop over a talking animal’s head (a cast member on an animal rig) warns', () => {
+  const scene: ScenarioScene = { ...FIELD, characters: [{ character: 'miau', position: 'center' }], props: [{ prop: 'door', position: 'center', scale: 3, layer: 'front' }] };
+  const found = warnings(stageProject([{ speaker: 'miau', scene }]));
+  assert.ok(found.includes('1: objeto door cobre a cabeça de miau'), found.join('\n'));
+});
+
+test('one animal extra over another’s head warns', () => {
+  const scene: ScenarioScene = { ...FIELD, characters: [], extras: [{ animal: 'cat', id: 'small', position: 'center' }, { animal: 'cat', id: 'big', position: 'center', scale: 3 }] };
+  const found = warnings(stageProject([{ scene }]));
+  assert.ok(found.includes('1: animal big cobre a cabeça de small'), found.join('\n'));
+});

@@ -1,6 +1,6 @@
+import type { Box } from '../../../domain/layout/Box.ts';
 import { Boxes } from '../../../domain/layout/Boxes.ts';
 import { framedBox } from '../../../domain/layout/framedBox.ts';
-import type { Figure } from '../../../domain/layout/CharacterCover.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { Placement, type Spot } from '../../../domain/scenario/Placement.ts';
 import type { Line } from '../../../domain/script/Line.ts';
@@ -77,14 +77,20 @@ function framedCovers({ project, line }: PlacedLine, elements: readonly ElementB
   return elements.flatMap(({ box }) => upper.overlapping(framedBox(box, framing, project.aspect())).map((text) => `${text.label} cobre o ${box.label}`));
 }
 
-function coveredHeads(elements: readonly ElementBox[], figures: readonly Figure[]): string[] {
+type Head = Readonly<{ id: string; head: Box }>;
+
+// The animal extras' heads, judged as the characters' are (a cast animal is already a figure).
+const animalHeads = (elements: readonly ElementBox[]): Head[] => elements.flatMap(({ id, head }) => (head ? [{ id, head }] : []));
+
+function coveredHeads(elements: readonly ElementBox[], heads: readonly Head[]): string[] {
   const covering = elements.filter(({ front, held }) => front && !held);
-  return covering.flatMap(({ box }) => figures.filter(({ head }) => head.overlaps(box)).map(({ id }) => `${box.label} cobre a cabeça de ${id}`));
+  const under = (element: ElementBox) => heads.filter(({ id, head }) => id !== element.id && head.overlaps(element.box));
+  return covering.flatMap((element) => under(element).map(({ id }) => `${element.box.label} cobre a cabeça de ${id}`));
 }
 
 /**
  * W2 for the stage: no caption, HUD or big text over a prop or an animal, and no front prop (not held) or animal over a
- * character's head, where a line that opens a scene or changes the stage leaves it. Behind props never cover faces.
+ * character's or an animal's head, where a line that opens a scene or changes the stage leaves it. Behind props never cover faces.
  */
 export function elementCoverRule(dependencies: LayoutDependencies & ElementDependencies): LineRule {
   return (placed) => {
@@ -94,8 +100,8 @@ export function elementCoverRule(dependencies: LayoutDependencies & ElementDepen
     const elements = ElementBoxes.of(measured.view, dependencies.library, animalStances(dependencies.rigs));
     const texts = textsOr(dependencies, placed, measured.run.lines[0]!);
     const covered = elements.flatMap(({ box }) => texts.overlapping(box).map((text) => `${text.label} cobre o ${box.label}`));
-    const figures = figuresOf(project, standingSpots(project, measured), dependencies.rigs);
-    return [...new Set([...covered, ...framedCovers(placed, elements, texts), ...coveredHeads(elements, figures)])];
+    const heads: Head[] = [...figuresOf(project, standingSpots(project, measured), dependencies.rigs), ...animalHeads(elements)];
+    return [...new Set([...covered, ...framedCovers(placed, elements, texts), ...coveredHeads(elements, heads)])];
   };
 }
 

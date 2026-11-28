@@ -7,9 +7,9 @@ import type { PlacedExtra, PlacedProp, StageView } from './StageView.ts';
 /**
  * Where a prop or an animal is in a frame (video px). `box`: the part that can hide a face or a text (a prop's cover);
  * `drawing`: all it draws, which the frame edges judge. `front`: drawn over the characters (an animal always is);
- * `held`: in a character's hand.
+ * `held`: in a character's hand; `head`: an animal's head (with its ears), which nothing in front should cover.
  */
-export type ElementBox = Readonly<{ id: string; box: Box; drawing: Box; front: boolean; held: boolean }>;
+export type ElementBox = Readonly<{ id: string; box: Box; drawing: Box; front: boolean; held: boolean; head?: Box }>;
 /** The stance of the rig that draws an animal (`undefined`: the rig is not known, so it has no box). */
 export type AnimalStances = (animal: AnimalFacts) => StanceData | undefined;
 
@@ -29,7 +29,7 @@ function extraBox(extra: PlacedExtra, facts: ElementLookup, stances: AnimalStanc
   if (stance === undefined) return [];
   const drawn = Stance.of(stance).boxFor(extra.spot);
   const box = Box.of(`animal ${extra.id}`, { x: drawn.x, y: drawn.y, width: drawn.width, height: drawn.height });
-  return [{ id: extra.id, box, drawing: box, front: true, held: false }];
+  return [{ id: extra.id, box, drawing: box, front: true, held: false, head: Stance.of(stance).headBoxFor(extra.spot) }];
 }
 
 /** The boxes of the props and animals a stage view draws, labelled `objeto <id>` and `animal <id>` for the check. */
