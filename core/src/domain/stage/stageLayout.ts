@@ -91,8 +91,6 @@ export function drawnPoint(moment: Moment, id: string): Point | undefined {
   return flyingPoint(moment, id) ?? restedPoint(moment, id) ?? elementPoint(moment.where, id);
 }
 
-/** Whether the element is moving, or resting where a move left it (anything that takes it over must start there). */
-export const inMotion = (moment: Moment, id: string): boolean => moment.active.has(id) || restedPoint(moment, id) !== undefined;
 
 const propPoint = (moment: Moment, where: Where, prop: PropInScene): Point | undefined =>
   flyingPoint(moment, propIdOf(prop)) ?? restingPoint(moment, propIdOf(prop), prop) ?? propGround(where, prop);
@@ -100,8 +98,9 @@ const propPoint = (moment: Moment, where: Where, prop: PropInScene): Point | und
 /** Everything about a drawn prop but where it is. */
 function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<PlacedProp, 'ground' | 'height'> {
   const id = propIdOf(prop);
-  const moving = moment.active.has(id);
-  const held = moving || prop.at === undefined ? {} : { heldBy: prop.at.of };
+  const flight = moment.active.get(id);
+  const moving = flight !== undefined;
+  const held = (moving && flight.spec.grasp === undefined) || prop.at === undefined ? {} : { heldBy: prop.at.of };
   const motion = prop.motion && { motion: prop.motion };
   const [open, lit] = [openAt(moment.ramps, moment.frame, prop), moment.where.stage.scene.lights !== 'off'];
   return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving };

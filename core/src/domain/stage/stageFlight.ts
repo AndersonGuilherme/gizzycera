@@ -12,7 +12,18 @@ export const FPS = Fps.DEFAULT.value();
 /** What every event is replayed with: the drawing context and the track's base scene (where `anchorOf` finds the hands). */
 export type Replay = Readonly<{ context: StageContext; base: StageScene }>;
 /** A move to plan, in video px. */
-export type MoveSpec = Readonly<{ who: string; kind: MoveKind; path: PathKind; easing: MoveEasing; asked?: number; from?: Point; to?: Point; points?: readonly Point[] }>;
+export type MoveSpec = Readonly<{
+  who: string;
+  kind: MoveKind;
+  path: PathKind;
+  easing: MoveEasing;
+  asked?: number;
+  from?: Point;
+  to?: Point;
+  points?: readonly Point[];
+  /** A hold easing the prop into the hand: it is already held (drawn `heldBy`) while it eases. */
+  grasp?: true;
+}>;
 /** The end of a flight follows `holder`'s hand: it is shifted by how far the holder walked since `shift` was taken, blended in. */
 export type Aim = Readonly<{ holder: string; shift: Point }>;
 /**

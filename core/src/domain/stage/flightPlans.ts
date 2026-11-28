@@ -76,7 +76,9 @@ export function reaimed(scope: Scope, holder: string): Flight[] {
   return chasing.reduce<Flight[]>((flights, old) => {
     const walked = shiftFrom(old.aim!.shift, shiftOf(holder));
     const end = old.move.path.end();
-    const spec = { ...old.spec, from: pointNow(old, scope.frame, shiftOf), to: { x: end.x + walked.x, y: end.y + walked.y } };
+    const [from, to] = [pointNow(old, scope.frame, shiftOf), { x: end.x + walked.x, y: end.y + walked.y }];
+    // A straight (points) leg is redrawn from here, or the prop would restart where the old leg began.
+    const spec = { ...old.spec, from, to, ...(old.spec.path === 'points' && { points: [from, to] }) };
     const move = planned(spec, scope.frame, scope.replay);
     if (move === undefined) return flights;
     const again = fitted({ ...old, move, spec, aim: { holder, shift: shiftOf(holder) } }, scope);

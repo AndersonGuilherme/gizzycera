@@ -62,6 +62,9 @@ test('pointing faces the target for 2 s', () => {
 
 // Carry-overs from earlier tasks (F8, F11, F27, zero-length moves, hand starts).
 const GRIP_AT_NINA = { x: 600, y: 600 + ElementPlacement.characterHeight(WIDE) * 0.2 * 0.5 };
+// nina already holds the ball: nothing has to ease into her hand first.
+const HELD: ScenarioScene = { ...BASE, props: [{ prop: 'ball', at: { of: 'nina', anchor: 'hand' } }] };
+const holding = (events: StageEventJson[], extra?: Partial<StageContext>) => StageFrames.of({ base: HELD, events }, context(extra));
 const near = (point: { x: number; y: number }, expected: { x: number; y: number }) =>
   assert.ok(Math.hypot(point.x - expected.x, point.y - expected.y) < 1e-6, `${JSON.stringify(point)} ≠ ${JSON.stringify(expected)}`);
 
@@ -78,14 +81,15 @@ test('a planned move carries its easing and its length in frame widths', () => {
   assert.equal(move!.easing, 'soft'); assert.equal(move!.kind, 'travel');
   assert.ok(Math.abs(move!.distance - (0.5 + 0.15)) < 1e-9);
 });
-test('a hold and a throw in the same line start the throw from the hand', () => {
+test('a hold and a throw in the same line: the prop eases into the hand, then the throw leaves from the hand', () => {
   const tossed = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' }, throw: { character: 'nina', prop: 'ball', to: 'pino' } } }]);
-  const flight = tossed.moves()[0]!;
-  near(flight.path.start(), GRIP_AT_NINA);
-  near(ball(tossed.at(0)).ground, GRIP_AT_NINA);
+  const [grasp, flight] = tossed.moves();
+  assert.equal(flight!.kind, 'throw'); assert.equal(flight!.start, grasp!.start + grasp!.frames);
+  near(flight!.path.start(), GRIP_AT_NINA);
+  near(ball(tossed.at(0)).ground, ElementPlacement.pointOf('center', WIDE));
 });
 test('a give arcs from the giver\'s hand to the receiver\'s', () => {
-  const given = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } }, { frame: 10, changes: { give: { from: 'nina', to: 'pino', prop: 'ball' } } }]);
+  const given = holding([{ frame: 10, changes: { give: { from: 'nina', to: 'pino', prop: 'ball' } } }]);
   const flight = given.moves()[0]!;
   assert.equal(flight.kind, 'travel'); assert.equal(flight.start, 10);
   near(flight.path.start(), GRIP_AT_NINA);
@@ -93,7 +97,7 @@ test('a give arcs from the giver\'s hand to the receiver\'s', () => {
   assert.equal(ball(given.at(10 + flight.frames)).heldBy, 'pino');
 });
 test('a held prop falls from the hand and rests where it landed', () => {
-  const dropped = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } }, { frame: 10, changes: { moves: [{ who: 'ball', path: 'fall' }] } }]);
+  const dropped = holding([{ frame: 10, changes: { moves: [{ who: 'ball', path: 'fall' }] } }]);
   const flight = dropped.moves()[0]!;
   near(flight.path.start(), GRIP_AT_NINA);
   const landed = ball(dropped.at(10 + flight.frames + 5));
@@ -132,7 +136,7 @@ test('extras stand on their spot and walk along their moves', () => {
   assert.equal(StageFrames.of({ base: scene, events: [] }, context()).at(0).extras[0]!.moving, false);
 });
 test('a character who walks off carries the prop in hand along, and both are gone at the end', () => {
-  const leaving = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } }, { frame: 10, changes: { moves: [{ who: 'nina', path: 'exit-left' }] } }]);
+  const leaving = holding([{ frame: 10, changes: { moves: [{ who: 'nina', path: 'exit-left' }] } }]);
   const walk = leaving.moves()[0]!;
   const halfway = leaving.at(10 + Math.round(walk.frames / 2));
   const nina = halfway.shifts.find(({ character }) => character === 'nina')!;
@@ -170,8 +174,7 @@ test('a hold of a moving prop eases it into the hand at a safe speed', () => {
   assert.equal(ball(caught.at(lastFrame(caught))).heldBy, 'pino');
 });
 test('a give during a throw starts from the prop in the air', () => {
-  const back = frames([
-    { frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } },
+  const back = holding([
     { frame: 10, changes: { throw: { character: 'nina', prop: 'ball', to: 'pino' } } },
     { frame: 20, changes: { give: { from: 'pino', to: 'nina', prop: 'ball' } } },
   ]);
@@ -182,8 +185,8 @@ test('a give during a throw starts from the prop in the air', () => {
 test('a give follows the receiver walking away, in the same line or later, and lands in the hand', () => {
   const walk = { who: 'pino', path: 'points', points: [{ x: 0.72, y: 0.76 }, { x: 0.95, y: 0.76 }] } as const;
   const handAfterWalk = { x: 1300 + (0.95 - 0.72) * 1920, y: GRIP_AT_NINA.y };
-  const sameLine = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } }, { frame: 10, changes: { give: { from: 'nina', to: 'pino', prop: 'ball' }, moves: [walk] } }]);
-  const later = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } }, { frame: 10, changes: { give: { from: 'nina', to: 'pino', prop: 'ball' } } }, { frame: 20, changes: { moves: [walk] } }]);
+  const sameLine = holding([{ frame: 10, changes: { give: { from: 'nina', to: 'pino', prop: 'ball' }, moves: [walk] } }]);
+  const later = holding([{ frame: 10, changes: { give: { from: 'nina', to: 'pino', prop: 'ball' } } }, { frame: 20, changes: { moves: [walk] } }]);
   for (const track of [sameLine, later]) {
     assert.ok(fastest(track, 'ball', [10, lastFrame(track)]) <= TRAVEL_CAP + SLACK);
     assert.equal(ball(track.at(lastFrame(track))).heldBy, 'pino');
@@ -191,9 +194,8 @@ test('a give follows the receiver walking away, in the same line or later, and l
   }
 });
 test('a move after a rest at a path\'s end starts from that rest', () => {
-  const fall = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } }, { frame: 10, changes: { moves: [{ who: 'ball', path: 'fall' }] } }]).moves()[0]!;
-  const rolled = frames([
-    { frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } },
+  const fall = holding([{ frame: 10, changes: { moves: [{ who: 'ball', path: 'fall' }] } }]).moves()[0]!;
+  const rolled = holding([
     { frame: 10, changes: { moves: [{ who: 'ball', path: 'fall' }] } },
     { frame: 10 + fall.frames + 5, changes: { moves: [{ who: 'ball', path: 'arc', to: 'far-right' }] } },
   ]);
@@ -221,4 +223,28 @@ test('of two moves of the same element in one line, only the later one runs', ()
 test('pointing faces the target from where the character is at that frame', () => {
   const walkingPast = frames([{ frame: 0, changes: { moves: [{ who: 'pino', path: 'points', points: [{ x: 0.72, y: 0.76 }, { x: 0.2, y: 0.76 }] }] } }, { frame: 5, changes: { point: { character: 'pino', at: 'ball' } } }]);
   assert.deepEqual(walkingPast.at(10).pointing, [{ character: 'pino', side: -1 }]);
+});
+
+// Review round 2.
+test('a hold eases into the hand even when the holder walks in the middle of it', () => {
+  const caught = frames([{ frame: 0, changes: { moves: [{ who: 'ball', path: 'arc', to: 'far-right' }] } }, { frame: 15, changes: { hold: { character: 'nina', prop: 'ball' } } }, { frame: 22, changes: { moves: [{ who: 'nina', path: 'points', points: [{ x: 0.28, y: 0.76 }, { x: 0.1, y: 0.76 }] }] } }]);
+  assert.ok(fastest(caught, 'ball', [0, lastFrame(caught)]) <= TRAVEL_CAP + SLACK);
+  assert.equal(ball(caught.at(lastFrame(caught))).heldBy, 'nina');
+  near(ball(caught.at(lastFrame(caught))).ground, { x: 600 + (0.1 - 0.28) * 1920, y: GRIP_AT_NINA.y });
+});
+test('a hold of a still prop eases it into the hand at a safe speed, from the floor or from another hand', () => {
+  const picked = frames([{ frame: 0, changes: { hold: { character: 'nina', prop: 'ball' } } }]);
+  assert.ok(fastest(picked, 'ball', [0, lastFrame(picked)]) <= TRAVEL_CAP + SLACK);
+  assert.equal(ball(picked.at(1)).moving, true); assert.equal(ball(picked.at(1)).heldBy, 'nina');
+  near(ball(picked.at(lastFrame(picked))).ground, GRIP_AT_NINA);
+  const taken = holding([{ frame: 0, changes: { hold: { character: 'pino', prop: 'ball' } } }]);
+  assert.ok(fastest(taken, 'ball', [0, lastFrame(taken)]) <= TRAVEL_CAP + SLACK);
+  near(ball(taken.at(lastFrame(taken))).ground, { x: 1300, y: GRIP_AT_NINA.y });
+});
+test('every number of a frame far outside the run is finite', () => {
+  const night = frames([{ frame: 0, changes: { moves: [{ who: 'ball', path: 'arc', to: 'far-right' }], lights: 'off', wind: { strength: 1 } } }]);
+  for (const frame of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+    const view = night.at(frame);
+    assert.ok([view.darkness, view.wind.strength, ...view.props.flatMap(({ ground, height, open }) => [ground.x, ground.y, height, open])].every(Number.isFinite), String(frame));
+  }
 });

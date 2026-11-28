@@ -40,7 +40,8 @@ function pointingAt(plans: readonly EventPlan[], frame: number): Pointing[] {
  * Where everything the stage adds is in each frame of a scene run (spec §7): the base scene, then each event in frame
  * order, its moves eased along their paths at a safe speed. A move runs to its end over later events, unless a later
  * move, hand-off or hold of the same element takes over from where it is drawn; only a new track (a new scene run)
- * ends them all. Nothing here throws: an event `StageState` rejects plans nothing, and a frame that is not a number is 0.
+ * ends them all. Nothing here throws: an event `StageState` rejects plans nothing; a frame that is not a number is 0 and an
+ * infinite one is clamped to the nearest finite frame.
  */
 export class StageFrames {
   readonly #timeline: Timeline;
@@ -54,7 +55,7 @@ export class StageFrames {
   }
 
   at(asked: number): StageView {
-    const frame = Number.isNaN(asked) ? 0 : asked;
+    const frame = Number.isNaN(asked) ? 0 : Math.min(Number.MAX_SAFE_INTEGER, Math.max(Number.MIN_SAFE_INTEGER, asked));
     const { replay, plans, stages, flights, ramps } = this.#timeline;
     const stage = stages[plans.filter((plan) => plan.frame <= frame).length]!;
     const moment = momentOf({ flights, stage, frame, replay, ramps });
