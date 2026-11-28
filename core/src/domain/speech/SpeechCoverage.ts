@@ -21,9 +21,12 @@ function endSaid(reference: readonly string[], heard: readonly string[]): boolea
   return candidates.some((word) => similarity(word, last) >= CLOSE_ENOUGH);
 }
 
+// Whisper sometimes "hears" one letter repeated for seconds ("Psssss…"): a transcription to ignore, not a take to redo.
+const HALLUCINATION = /(\p{L})\1{5,}/u;
+
 export function speechCoverage(script: string, heardText: string): Coverage {
   const reference = comparableWords(script);
-  if (reference.length < SHORTEST_JUDGED) return { complete: true, missing: [] };
+  if (reference.length < SHORTEST_JUDGED || HALLUCINATION.test(heardText)) return { complete: true, missing: [] };
   const heard = comparableWords(heardText);
   const { missed } = wordErrors(reference, heard);
   const missing = [...missed].reverse();
