@@ -2,6 +2,7 @@
 import { aggregatePronunciation } from '../../../infrastructure/qa/asrAggregate.ts';
 import { checkPronunciation } from '../../../infrastructure/qa/asrCheck.ts';
 import { compareSpellings, DEFAULT_SPELLING_TESTS, type SpellingTest } from '../../../infrastructure/qa/lexiconLab.ts';
+import { checkFlashes } from '../../../infrastructure/qa/flashCheck.ts';
 import { checkQuestions } from '../../../infrastructure/qa/pitchCheck.ts';
 import { compareVoices } from '../../../infrastructure/qa/voiceLab.ts';
 import { WhisperTranscriber } from '../../../infrastructure/qa/WhisperTranscriber.ts';
@@ -23,6 +24,7 @@ export const qa = {
     return checkPronunciation({ folder, project, transcriber: new WhisperTranscriber() });
   },
   aggregate: (folder: string): string[] => aggregatePronunciation(folder),
+  flashes: (target: string): Promise<string[]> => checkFlashes(target),
   async pitch(folder: string): Promise<string[]> {
     return checkQuestions(folder, await projectRepository().load(folder));
   },

@@ -50,6 +50,7 @@ test('setup --help, and the tool subcommands answer a wrong call with their usag
   assert.equal(help.status, 0);
   const qa = gizzyWithoutMotor(['qa']);
   assert.match(qa.stderr, /gizzy qa asr <pasta-do-projeto>/);
+  assert.match(qa.stderr, /gizzy qa flashes <pasta-do-projeto\|video\.mp4>/);
   assert.equal(qa.status, 2);
   const gpu = gizzyWithoutMotor(['gpu', 'nada']);
   assert.match(gpu.stderr, /uso: gizzy gpu info \| install/);
