@@ -1,0 +1,61 @@
+import type { MotionMode } from '../camera/MotionMode.ts';
+import type { Spot } from '../scenario/Placement.ts';
+import type { Point } from '../script/SceneElements.ts';
+import type { AnimalMotion, CharacterAnchor, MoveEasing, PropLayer, PropMotion } from '../script/StageElements.ts';
+import type { AspectRatio } from '../values/AspectRatio.ts';
+import type { ElementLookup } from './ElementFacts.ts';
+import type { MovePath } from './MovePath.ts';
+import type { MoveKind } from './MoveTiming.ts';
+import type { WindNow } from './WindSway.ts';
+
+/** How long a pointing pose lasts after its event. */
+export const POINT_SECONDS = 2;
+
+/** Where a character's anchor is, in video px; `undefined` when the character is not drawn. */
+export type AnchorResolver = (character: string, anchor: CharacterAnchor) => Point | undefined;
+export type StageContext = Readonly<{ aspect: AspectRatio; motion: MotionMode; facts: ElementLookup; anchorOf: AnchorResolver }>;
+
+/** A prop on the frame: `ground` and `height` in video px, `open` from 0 (closed) to 1. */
+export type PlacedProp = Readonly<{
+  id: string;
+  prop: string;
+  ground: Point;
+  height: number;
+  layer: PropLayer;
+  heldBy?: string;
+  colors: Readonly<Record<string, string>>;
+  motion?: PropMotion;
+  open: number;
+  lit: boolean;
+  moving: boolean;
+}>;
+export type PlacedExtra = Readonly<{ id: string; animal: string; spot: Spot; motion?: AnimalMotion; colors: Readonly<Record<string, string>>; moving: boolean }>;
+/** A character whose feet are not where the base scene puts them (moving, moved or gone off screen). */
+export type CharacterShift = Readonly<{ character: string; feet: Point; moving: boolean }>;
+/** `side` 1 points toward the right of the screen. */
+export type Pointing = Readonly<{ character: string; side: -1 | 1 }>;
+/** Everything the stage adds to one frame; `wind.strength` already carries the gentle share. */
+export type StageView = Readonly<{
+  props: readonly PlacedProp[];
+  extras: readonly PlacedExtra[];
+  shifts: readonly CharacterShift[];
+  pointing: readonly Pointing[];
+  wind: WindNow;
+  darkness: number;
+}>;
+
+/**
+ * One move as it runs: `start` and `frames` in run frames, `asked` and `minimum` in seconds, `distance` in frame widths.
+ * `minimum` is for the project's motion mode.
+ */
+export type PlannedMove = Readonly<{
+  who: string;
+  start: number;
+  frames: number;
+  asked?: number;
+  minimum: number;
+  kind: MoveKind;
+  easing: MoveEasing;
+  distance: number;
+  path: MovePath;
+}>;
