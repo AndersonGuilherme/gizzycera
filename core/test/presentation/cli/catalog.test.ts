@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { catalogSource } from '../../../src/presentation/cli/composition/catalog.ts';
@@ -48,4 +48,12 @@ test('every catalog item has both names, a group with both names and tags, and t
   assert.ok(castle.palette && castle.colors.every((slot) => castle.palette![slot]?.startsWith('#')));
   const ball = items.find((item) => item.kind === 'prop' && item.id === 'ball');
   assert.ok(ball === undefined || ball.size !== undefined);
+});
+
+// The site's committed catalog (site/catalog/catalog.json, written by `gizzy catalog`) lists what the registries have:
+// an item added or removed without running `npm run catalog -- ../site/catalog` fails here.
+test('the site catalog lists the same items as the registries (run `npm run catalog -- ../site/catalog` after a change)', async () => {
+  const site = JSON.parse(await readFile(inPackage('../site/catalog/catalog.json'), 'utf8')) as readonly { kind: string; id: string }[];
+  const keys = (items: readonly { kind: string; id: string }[]) => sorted(items.map(({ kind, id }) => `${kind}/${id}`));
+  assert.deepEqual(keys(site), keys(await catalogSource().items()));
 });
