@@ -95,6 +95,22 @@ test('a travel spin counts from when the move started, so it does not snap', () 
 
 const turnOf = (poses: PartPoses, part: string) => poses[part]?.rotate ?? 0;
 
+// Spec §7: wind sway ramps in and out, so a sway or flutter only the wind drives grows and fades with the wind.
+test('a sway or flutter only the wind drives does not pop in or out when the wind starts or stops', () => {
+  for (const motion of ['sway', 'flutter'] as const) {
+    const FLAG: PropFacts = { ...FACTS, motions: { [motion]: { parts: ['cloth'] } }, wind: motion };
+    const shown = (strength: number, seconds: number) => {
+      const windAngle = WindSway.of({ strength, side: 1 }, 'standard').angleAt(seconds, 0);
+      return turnOf(PropMotions.posesOf(FLAG, undefined, moment({ seconds, windAngle, windStrength: strength, phase: Math.PI / 2 })), 'cloth');
+    };
+    const starting = (seconds: number) => shown(seconds < 0 ? 0 : WindSway.rampedStrength(0, 1, seconds), seconds);
+    const stopping = (seconds: number) => shown(WindSway.rampedStrength(1, 0, seconds - 10), seconds);
+    assert.ok(fastest(starting, -0.5, 3) <= 2.5, `${motion} start`);
+    assert.ok(fastest(stopping, 8, 13) <= 2.5, `${motion} stop`);
+    assert.equal(stopping(12), 0, motion);
+  }
+});
+
 // F9 on what the viewer sees: a part's turn is the whole item's turn plus its own (PartPose.ts).
 test('the kite tail shown in the wind (own sway on the whole kite, wind flutter on the tail) stays at or under 12°, 6° gentle', () => {
   for (const [mode, cap] of [['standard', 12], ['gentle', 6]] as const) {

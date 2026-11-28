@@ -67,3 +67,12 @@ test('the generated module is the sorted assets under a do-not-edit header', asy
   assert.ok(text.includes(JSON.stringify(assets, null, 2)));
   assert.equal(libraryModule(assets), text);
 });
+
+// The wind cap (PropMotions, PartPose) adds the whole item's turn to one part's: parts that lean must be siblings.
+test('a swaying or fluttering part inside another one that sways or flutters is a readable error', async () => {
+  await assert.rejects(readLibrary(await brokenLibrary({ motions: { sway: { parts: ['lid'] }, flutter: { parts: ['knob'] } } })),
+    /sample\.json: a parte "knob" balança \(sway\/flutter\) dentro de "lid"/);
+  await assert.rejects(readLibrary(await brokenLibrary({ motions: { flutter: { parts: ['lid', 'knob'] } } })), /a parte "knob" balança/);
+  const [alone] = await readLibrary(await brokenLibrary({ motions: { sway: {}, flutter: { parts: ['knob'] }, open: { parts: ['lid'] } } }));
+  assert.deepEqual(alone!.motions.flutter, { parts: ['knob'] });
+});

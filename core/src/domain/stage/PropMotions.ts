@@ -10,13 +10,14 @@ import { PROP_MOTION_PRESETS } from './propMotionPresets.ts';
 /**
  * One frame of a prop's life: the clock (`seconds`, `phase` offsets one item from the next), the wind's lean now
  * (degrees, already eased and halved in gentle mode, `0` when calm), how open it is (`0..1`), whether its light is on,
- * whether it is travelling along a path, and the project's motion mode. `windSeconds` is the wind blown so far
+ * whether it is travelling along a path, and the project's motion mode. `windStrength` is the wind's ramped strength
+ * now (`WindSway.rampedStrength`, 0..1; a wave only the wind drives grows and fades with it). `windSeconds` is the wind blown so far
  * (`WindSway.blownSeconds` summed over the wind's changes) and `travelSeconds` the time since the current move
  * started; spins turn by them so they never jump.
  */
 export type MotionMoment = Readonly<{
   seconds: number; phase: number; windAngle: number; open: number; lit: boolean; moving: boolean; mode: MotionMode;
-  windSeconds?: number; travelSeconds?: number;
+  windStrength?: number; windSeconds?: number; travelSeconds?: number;
 }>;
 
 /** Why a motion runs this frame. Each motion runs at most once; the wind adds its term to that single run (F10). */
@@ -43,11 +44,14 @@ function wave(motion: PropMotion, moment: MotionMoment): number {
   return preset.amplitude * shareOf(moment.mode) * Math.sin(angle);
 }
 
-/** A sway or flutter: its wave is calm when the item makes it on its own, windy when only the wind drives it. */
+/**
+ * A sway or flutter: its wave is calm when the item makes it on its own, windy when only the wind drives it; a windy
+ * wave is scaled by the wind's ramped strength, so it ramps in and out with the wind (spec §7).
+ */
 function leanRule(motion: PropMotion, windShare: number): Rule {
   return ({ moment, sources }) => {
     const ownWave = [...sources].some((source) => source !== 'wind') ? wave(motion, moment) : 0;
-    const windWave = wave(motion, moment) - ownWave;
+    const windWave = (wave(motion, moment) - ownWave) * (moment.windStrength ?? 1);
     const windTerm = sources.has('wind') ? windShare * moment.windAngle : 0;
     return { lean: { calm: ownWave, windy: windWave + windTerm } };
   };

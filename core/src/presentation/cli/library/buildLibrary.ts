@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import type { Point } from '../../../domain/drawing/Silhouette.ts';
 import type { Rectangle } from '../../../domain/layout/Box.ts';
-import type { PropAsset } from '../../props/PropArt.ts';
+import type { PropAsset, PropPart } from '../../props/PropArt.ts';
 import { parsePropSvg, type ParsedPropSvg } from '../../props/svgAsset.ts';
 import { parseSidecar, type Sidecar } from './sidecarSchema.ts';
 
@@ -18,6 +18,24 @@ function checkMotions(sidecar: Sidecar, drawing: ParsedPropSvg): string[] {
   return Object.entries(sidecar.motions).flatMap(([motion, spec]) => (spec?.parts ?? [])
     .filter((part) => !drawing.parts.includes(part))
     .map((part) => `o movimento "${motion}" usa a parte "${part}", que o desenho não tem`));
+}
+
+const LEANS = ['sway', 'flutter'] as const;
+
+// The wind cap adds the whole item's turn to one part's (PartPose): a part that sways or flutters can't sit in another.
+function checkLeans(sidecar: Sidecar, drawing: ParsedPropSvg): string[] {
+  const leaning = new Set(LEANS.flatMap((motion) => sidecar.motions[motion]?.parts ?? []));
+  return nestedLeans(drawing.art.parts, leaning);
+}
+
+function nestedLeans(parts: readonly PropPart[], leaning: ReadonlySet<string>, above?: string): string[] {
+  return parts.flatMap((part) => {
+    const leans = leaning.has(part.id);
+    const here = leans && above !== undefined
+      ? [`a parte "${part.id}" balança (sway/flutter) dentro de "${above}", que também balança: partes que balançam não podem ficar uma dentro da outra`]
+      : [];
+    return [...here, ...nestedLeans(part.parts, leaning, leans ? part.id : above)];
+  });
 }
 
 function checkPoints(sidecar: Sidecar, drawing: ParsedPropSvg): string[] {
@@ -47,7 +65,7 @@ async function readAsset(folder: string, group: string, svgName: string): Promis
   const jsonPath = join(folder, group, `${id}.json`);
   const drawing = parsePropSvg(await readFile(join(folder, group, svgName), 'utf8'), join(group, svgName));
   const sidecar = parseSidecar(await readSidecar(jsonPath), jsonPath);
-  const problems = [...checkPlace(sidecar, group, id), ...checkSlots(sidecar, drawing), ...checkMotions(sidecar, drawing), ...checkPoints(sidecar, drawing)];
+  const problems = [...checkPlace(sidecar, group, id), ...checkSlots(sidecar, drawing), ...checkMotions(sidecar, drawing), ...checkLeans(sidecar, drawing), ...checkPoints(sidecar, drawing)];
   if (problems.length > 0) throw new Error(problems.map((problem) => `${jsonPath}: ${problem}`).join('\n'));
   return { ...sidecar, viewBox: drawing.viewBox, art: drawing.art };
 }
