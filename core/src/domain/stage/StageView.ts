@@ -28,12 +28,19 @@ export type PlacedProp = Readonly<{
   open: number;
   lit: boolean;
   moving: boolean;
+  /** Seconds since its current move started (0 when it is still): a spin while it travels turns by this. */
+  travelSeconds: number;
 }>;
 export type PlacedExtra = Readonly<{ id: string; animal: string; spot: Spot; motion?: AnimalMotion; colors: Readonly<Record<string, string>>; moving: boolean }>;
 /** A character whose feet are not where the base scene puts them (moving, moved or gone off screen). */
 export type CharacterShift = Readonly<{ character: string; feet: Point; moving: boolean }>;
 /** `side` 1 points toward the right of the screen. */
 export type Pointing = Readonly<{ character: string; side: -1 | 1 }>;
+/**
+ * The wind for the props' motions: its ramped `strength` now (0..1, free of the motion mode) and the `seconds` of full
+ * wind blown since the run started (`WindSway.blownSeconds` summed over the wind's changes).
+ */
+export type Blowing = Readonly<{ strength: number; seconds: number }>;
 /** Everything the stage adds to one frame; `wind.strength` already carries the gentle share. */
 export type StageView = Readonly<{
   props: readonly PlacedProp[];
@@ -41,6 +48,7 @@ export type StageView = Readonly<{
   shifts: readonly CharacterShift[];
   pointing: readonly Pointing[];
   wind: WindNow;
+  blowing: Blowing;
   darkness: number;
 }>;
 

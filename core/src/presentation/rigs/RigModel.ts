@@ -5,6 +5,7 @@ import type { ParameterValue } from '../../domain/cast/Character.ts';
 import type { CharacterState } from '../../domain/character/CharacterState.ts';
 import type { StanceData } from '../../domain/scenario/Stance.ts';
 import type { Point } from '../../domain/script/SceneElements.ts';
+import type { AnimalMotion } from '../../domain/script/StageElements.ts';
 
 /** Parameters already validated against the rig definition, with defaults applied. */
 export type ValidatedParameters = Readonly<Record<string, ParameterValue>>;
@@ -12,8 +13,12 @@ export type ValidatedParameters = Readonly<Record<string, ParameterValue>>;
 /**
  * `height` in pixels of the whole character; `side` 1 turns the face to the right of the screen, -1 to the left;
  * `id` (the character's) keeps hand-drawn details, like the chalk line, different from one character to another.
+ * `moving` is true while the stage moves it along a path, and `gait` is how an animal goes (the animal rigs read them;
+ * the human rigs ignore them).
  */
-export type RigProps = Readonly<{ state: CharacterState; parameters: ValidatedParameters; height: number; side: -1 | 1; id?: string }>;
+export type RigProps = Readonly<{
+  state: CharacterState; parameters: ValidatedParameters; height: number; side: -1 | 1; id?: string; moving?: boolean; gait?: AnimalMotion;
+}>;
 
 /** What Node (CLI, cast validation) needs to know about a rig, without React; `stance` puts its soles on the scene floor. */
 export type RigDefinition = Readonly<{

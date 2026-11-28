@@ -19,7 +19,8 @@ import { cropStyle } from './cropStyle.ts';
 export type BackgroundPart = 'behind' | 'front';
 const PART_LAYERS: Readonly<Record<BackgroundPart, readonly Layer[]>> = { behind: [0, 1], front: [2] };
 
-type ViewProps = Readonly<{ choice: BackgroundChoice; camera: Framing; aspect: AspectRatio; part: BackgroundPart; onImageError: () => void }>;
+/** `sway`: degrees the wind leans the scenery now (absent: calm). */
+type ViewProps = Readonly<{ choice: BackgroundChoice; camera: Framing; aspect: AspectRatio; part: BackgroundPart; onImageError: () => void; sway?: number }>;
 
 // The image is 12% larger than the frame (6% each side), so the camera can move without showing its edge.
 const [BLEED, COVER] = [`-${IMAGE_BLEED * 100}%`, `${100 + 2 * IMAGE_BLEED * 100}%`];
@@ -38,19 +39,19 @@ const ImageBackground: FC<ImageProps> = ({ image, crop, camera, onImageError }) 
   );
 };
 
-function layerPropsFor(choice: Extract<BackgroundChoice, { kind: 'vector' }>, aspect: AspectRatio): LayerProps {
+function layerPropsFor(choice: Extract<BackgroundChoice, { kind: 'vector' }>, aspect: AspectRatio, sway: number): LayerProps {
   const [width, height] = [aspect.width(), aspect.height()];
   const colors = BackgroundPalette.with(choice.vector, choice.colors);
   const backdrop = BackdropLayout.for(aspect);
-  return { colors, width, height, ground: backdrop.ground, unit: backdrop.unit, backdrop };
+  return { colors, width, height, ground: backdrop.ground, unit: backdrop.unit, backdrop, sway };
 }
 
 /** The scenario background: an image (behind only) or the layers of a vector background, each with its parallax. */
-export const BackgroundView: FC<ViewProps> = ({ choice, camera, aspect, part, onImageError }) => {
+export const BackgroundView: FC<ViewProps> = ({ choice, camera, aspect, part, onImageError, sway = 0 }) => {
   if (choice.kind === 'image') return part === 'behind' ? <ImageBackground image={choice.image} crop={choice.crop} camera={camera} onImageError={onImageError} /> : null;
   // The layers get the full palette of this same background (`BackgroundPalette.with`), so they may be widened to any palette.
   const model = backgroundRegistry[choice.vector] as VectorBackgroundModel;
-  const props = layerPropsFor(choice, aspect);
+  const props = layerPropsFor(choice, aspect, sway);
   return (
     <>
       {PART_LAYERS[part].map((layer) => {

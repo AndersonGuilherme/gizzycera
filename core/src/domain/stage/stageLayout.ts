@@ -4,7 +4,7 @@ import type { PropFacts } from './ElementFacts.ts';
 import { ElementPlacement } from './ElementPlacement.ts';
 import type { CharacterShift, PlacedExtra, PlacedProp } from './StageView.ts';
 import { extraIdOf, extraIn, kindIn, propIdOf, propIn, type StageScene } from './elementList.ts';
-import { endedBy, placeKey, pointNow, runsAt, shiftFrom, type Flight, type Replay } from './stageFlight.ts';
+import { endedBy, FPS, placeKey, pointNow, runsAt, shiftFrom, waitingAt, type Flight, type Replay } from './stageFlight.ts';
 import { openAt, type Ramps } from './stageRamps.ts';
 import { castOf, elementPoint, propGround, propHeight, type Where } from './stagePixels.ts';
 import { spotOf } from './stagePlaces.ts';
@@ -16,12 +16,13 @@ export type Moment = Readonly<{
   where: Where;
   active: ReadonlyMap<string, Flight>;
   ended: ReadonlyMap<string, Flight>;
+  waiting: ReadonlyMap<string, Point>;
   feet: ReadonlyMap<string, Feet>;
   ramps: Ramps;
 }>;
 /** What a moment is built from: the flights so far, the state on stage at `frame`. */
 export type Scope = Readonly<{ flights: readonly Flight[]; stage: StageScene; frame: number; replay: Replay; ramps: Ramps }>;
-type Timing = Pick<Moment, 'frame' | 'active' | 'ended'>;
+type Timing = Pick<Moment, 'frame' | 'active' | 'ended' | 'waiting'>;
 
 // Feet closer than this (px) to their base spot are not shifted.
 const STILL = 0.5;
@@ -35,14 +36,21 @@ const spotPoint = (stage: StageScene, character: string): Point | undefined => {
 function timingOf(flights: readonly Flight[], frame: number): Timing {
   const running = flights.filter((flight) => runsAt(flight, frame));
   const ended = flights.filter((flight) => endedBy(flight, frame));
-  return { frame, active: new Map(running.map((flight) => [flight.move.who, flight])), ended: new Map(ended.map((flight) => [flight.move.who, flight])) };
+  const [active, done] = [new Map(running.map((flight) => [flight.move.who, flight])), new Map(ended.map((flight) => [flight.move.who, flight]))];
+  return { frame, active, ended: done, waiting: waitingAt(flights, frame) };
 }
 
-/** A character's feet: along its move, on its spot, or (gone) where its exit ended. */
+/** Off screen waiting for its entrance, or on its spot while it is on stage. */
+function standingAt(timing: Timing, where: Pick<Where, 'stage' | 'cast'>, character: string): Point | undefined {
+  const onStage = kindIn(where.stage.scene, character) === 'character';
+  return timing.waiting.get(character) ?? (onStage ? spotPoint(where.cast, character) : undefined);
+}
+
+/** A character's feet: along its move, off screen before its entrance, on its spot, or (gone) where its exit ended. */
 function feetAt(timing: Timing, where: Pick<Where, 'stage' | 'cast'>, character: string): Feet | undefined {
   const flight = timing.active.get(character);
   if (flight !== undefined) return { feet: pointNow(flight, timing.frame, UNSHIFTED), moving: true };
-  const spot = kindIn(where.stage.scene, character) === 'character' ? spotPoint(where.cast, character) : undefined;
+  const spot = standingAt(timing, where, character);
   if (spot !== undefined) return { feet: spot, moving: false };
   const ended = timing.ended.get(character)?.move.path.end();
   return ended === undefined ? undefined : { feet: ended, moving: false };
@@ -75,9 +83,10 @@ function restingPoint(moment: Moment, id: string, element: PropInScene | ExtraIn
   return flight?.rest !== undefined && flight.rest === placeKey(element) ? flight.move.path.end() : undefined;
 }
 
+/** Along its move, or off screen waiting for its first move, an entrance. */
 const flyingPoint = (moment: Moment, id: string): Point | undefined => {
   const flight = moment.active.get(id);
-  return flight === undefined ? undefined : pointNow(flight, moment.frame, moment.where.shiftOf);
+  return flight === undefined ? moment.waiting.get(id) : pointNow(flight, moment.frame, moment.where.shiftOf);
 };
 
 function restedPoint(moment: Moment, id: string): Point | undefined {
@@ -96,16 +105,19 @@ export function drawnPoint(moment: Moment, id: string): Point | undefined {
 const propPoint = (moment: Moment, where: Where, prop: PropInScene): Point | undefined =>
   flyingPoint(moment, propIdOf(prop)) ?? restingPoint(moment, propIdOf(prop), prop) ?? propGround(where, prop);
 
+const travelOf = (moment: Moment, flight: Flight | undefined): number => (flight === undefined ? 0 : (moment.frame - flight.move.start) / FPS);
+
 /** Everything about a drawn prop but where it is. */
 function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<PlacedProp, 'ground' | 'height'> {
   const id = propIdOf(prop);
   const flight = moment.active.get(id);
   const moving = flight !== undefined;
+  const travelSeconds = travelOf(moment, flight);
   const holder = moving ? flight.spec.grasp : prop.at?.of;
   const held = holder === undefined ? {} : { heldBy: holder };
   const motion = prop.motion && { motion: prop.motion };
   const [open, lit] = [openAt(moment.ramps, moment.frame, prop), moment.where.stage.scene.lights !== 'off'];
-  return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving };
+  return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving, travelSeconds };
 }
 
 /** A prop of the library as drawn now; one the library does not know is not drawn (the check reports it). */
@@ -130,18 +142,4 @@ export function placedExtra(moment: Moment, where: Where, extra: ExtraInScene): 
   const motion = extra.motion && { motion: extra.motion };
   const placed = { ...spot, x: feet.x, y: feet.y, side: headingOf(moment.active.get(id), spot.side) };
   return [{ id, animal: extra.animal, spot: placed, ...motion, colors: extra.colors ?? {}, moving: moment.active.has(id) }];
-}
-
-/** What a running move draws although the state no longer has it: an exiting element and the props it carries off. */
-export function leaving(moment: Moment): Readonly<{ props: PlacedProp[]; extras: PlacedExtra[] }> {
-  const scene = moment.where.stage.scene;
-  const present = new Set([...(scene.props ?? []).map(propIdOf), ...(scene.extras ?? []).map(extraIdOf)]);
-  const flights = [...moment.active.values()];
-  const props = flights.flatMap((flight) => {
-    const where = { ...moment.where, stage: flight.from };
-    const gone = (flight.from.scene.props ?? []).filter((prop) => !present.has(propIdOf(prop)) && (propIdOf(prop) === flight.move.who || prop.at?.of === flight.move.who));
-    return gone.flatMap((prop) => placedProp(moment, where, prop));
-  });
-  const extras = flights.flatMap((flight) => (flight.from.scene.extras ?? []).filter((extra) => extraIdOf(extra) === flight.move.who && !present.has(flight.move.who)));
-  return { props, extras: extras.flatMap((extra) => placedExtra(moment, moment.where, extra)) };
 }

@@ -1,5 +1,6 @@
 import type { FC } from 'react';
-import { ChalkBox, ChalkShape, Fill, Glow, Grass, Placed, Ridge, Tree } from './parts.tsx';
+import { ChalkBox, ChalkShape, Fill, Glow, Grass, Placed, Ridge } from './parts.tsx';
+import { Tree } from './tree.tsx';
 import type { ColorsOf, LayerProps, VectorBackgroundModel } from './VectorBackgroundModel.ts';
 
 type Colors = ColorsOf<'field'>;
@@ -36,11 +37,11 @@ const Flowers: FC<Readonly<{ colors: Colors; width: number; top: number; depth: 
 };
 
 const Middle: FC<LayerProps<Colors>> = (layer) => {
-  const { colors, width, height, ground, unit } = layer;
+  const { colors, width, height, ground, unit, sway } = layer;
   const horizon = ground - 150 * unit;
   return (
     <>
-      <Placed x={width * 0.8} y={horizon + 10 * unit} scale={unit}><Tree trunk={colors.trunk} leaves={colors.leaves} shade={colors.leavesShade} height={560} seed="field-tree" /></Placed>
+      <Placed x={width * 0.8} y={horizon + 10 * unit} scale={unit}><Tree trunk={colors.trunk} leaves={colors.leaves} shade={colors.leavesShade} height={560} seed="field-tree" sway={sway} /></Placed>
       <Fill id="field-meadow" layer={layer} stops={[[0, colors.meadow], [1, colors.meadowNear]]} from={horizon} />
       <path d={`M ${width * 0.46} ${horizon} Q ${width * 0.5} ${ground} ${width * 0.3} ${height * 1.1} L ${width * 0.62} ${height * 1.1} Q ${width * 0.56} ${ground} ${width * 0.5} ${horizon} Z`} fill={colors.path} opacity={0.7} />
       <Placed x={width * 0.04} y={horizon + 40 * unit} scale={unit * 0.8}><FieldFence color={colors.fence} /></Placed>

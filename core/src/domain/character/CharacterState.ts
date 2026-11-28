@@ -32,6 +32,11 @@ export class CharacterState {
     return this.#data.pose;
   }
 
+  /** The same state in another pose (a character pointing at something). */
+  withPose(pose: Pose): CharacterState {
+    return new CharacterState({ ...this.#data, pose });
+  }
+
   expression(): Expression {
     return this.#data.expression;
   }

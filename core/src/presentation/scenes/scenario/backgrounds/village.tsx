@@ -1,5 +1,6 @@
 import type { FC } from 'react';
-import { ChalkDisc, ChalkShape, Fill, Glow, Grass, Placed, Ridge, Tree } from './parts.tsx';
+import { ChalkDisc, ChalkShape, Fill, Glow, Grass, Placed, Ridge } from './parts.tsx';
+import { Tree } from './tree.tsx';
 import { Cloud, HillHouse, Stall, Tower, Well, Windmill } from './villageParts.tsx';
 import type { ColorsOf, LayerProps, VectorBackgroundModel } from './VectorBackgroundModel.ts';
 
@@ -52,7 +53,7 @@ const Back: FC<LayerProps<Colors>> = (layer) => (
 );
 
 const Middle: FC<LayerProps<Colors>> = (layer) => {
-  const { colors, width, height, ground, unit } = layer;
+  const { colors, width, height, ground, unit, sway } = layer;
   const horizon = ground - 150 * unit;
   const road = `M ${width * 0.47} ${horizon} Q ${width * 0.56} ${horizon + 60 * unit} ${width * 0.5} ${ground - 40 * unit}`
     + ` Q ${width * 0.42} ${ground + 80 * unit} ${width * 0.7} ${height * 1.1} L ${width * 0.98} ${height * 1.1}`
@@ -61,7 +62,7 @@ const Middle: FC<LayerProps<Colors>> = (layer) => {
     <>
       <Fill id="village-meadow" layer={layer} stops={[[0, colors.meadow], [1, colors.meadowNear]]} from={horizon} />
       <ChalkShape path={road} fill={colors.road} chalk={{ seed: 'village-road', width: 4 * unit }} />
-      <Placed x={width * 0.92} y={horizon + 20 * unit} scale={unit * 0.9}><Tree trunk={colors.trunk} leaves={colors.leaves} shade={colors.leavesShade} height={520} seed="village-tree" /></Placed>
+      <Placed x={width * 0.92} y={horizon + 20 * unit} scale={unit * 0.9}><Tree trunk={colors.trunk} leaves={colors.leaves} shade={colors.leavesShade} height={520} seed="village-tree" sway={sway} /></Placed>
       <Placed x={width * 0.2} y={horizon + 40 * unit} scale={unit * 0.85}><Well colors={colors} seed="well" /></Placed>
       <Placed x={width * 0.8} y={horizon + 60 * unit} scale={unit * 0.85}><Stall colors={colors} seed="stall" /></Placed>
     </>

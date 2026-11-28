@@ -13,6 +13,9 @@ import { CameraPlane } from './CameraPlane.tsx';
 import { CharactersInScene } from './CharactersInScene.tsx';
 import { EffectsView } from './EffectsView.tsx';
 import { HudView } from './HudView.tsx';
+import { LightsView } from './stage/LightsView.tsx';
+import { PropsLayer, type PropsLayerProps } from './stage/PropsLayer.tsx';
+import { useStageWorld } from './stage/useStageWorld.ts';
 
 // An image that fails to load turns the background into the vector fallback on the next render.
 function useBackgroundChoice(background: Background) {
@@ -31,38 +34,44 @@ const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: 
   );
 };
 
-type WorldProps = Readonly<{ effects: Omit<ComponentProps<typeof EffectsView>, 'layer'>; characters: ComponentProps<typeof CharactersInScene> }>;
+type WorldProps = Readonly<{
+  effects: Omit<ComponentProps<typeof EffectsView>, 'layer'>; characters: ComponentProps<typeof CharactersInScene>; props: Omit<PropsLayerProps, 'layer'>;
+}>;
 
-// What the camera moves: the effects behind the characters, the characters, and the effects in front of them.
-const World: FC<WorldProps> = ({ effects, characters }) => (
+// What the camera moves, back to front: the effects behind the characters, the props behind them, the characters and
+// the animals by their feet (each with what it holds), the props in front, and the effects in front of them all.
+const World: FC<WorldProps> = ({ effects, characters, props }) => (
   <>
     <EffectsView {...effects} layer="behindCharacters" />
+    <PropsLayer {...props} layer="behind" />
     <CharactersInScene {...characters} />
+    <PropsLayer {...props} layer="front" />
     <EffectsView {...effects} layer="world" />
   </>
 );
 
 /**
- * The scenario scene, back to front as `SCENARIO_LAYERS` lists it: background (back and middle layers with parallax),
- * the effects behind the characters, the characters and the world effects moved by the camera, the background's front
- * layer, screen effects, then the HUD and the big text, which stay still.
+ * The scenario scene, back to front as `SCENARIO_LAYERS` lists it: background (back and middle layers with parallax,
+ * leaning in the wind), the world moved by the camera (effects, props, characters and animals), the background's front
+ * layer, the stage lights, screen effects, then the HUD and the big text, which stay still.
  */
-export const ScenarioView: FC<SceneProps<ScenarioScene>> = ({ scene, aspect, camera: clock, motion, cast, stateOf }) => {
-  const frame = Frame.of(useCurrentFrame());
+export const ScenarioView: FC<SceneProps<ScenarioScene>> = (props) => {
+  const { scene, aspect, camera: clock, motion } = props;
   const { choice, onImageError } = useBackgroundChoice(scene.background);
-  const spots = Placement.for(scene.characters, aspect);
-  const camera = SceneCamera.of(scene.camera, { spots, aspect }, motion).framingAt(clock);
-  const background = { choice, camera, aspect, onImageError };
-  const effects = { effects: scene.effects ?? [], aspect, frame };
+  const stage = useStageWorld(props);
+  const camera = SceneCamera.of(scene.camera, { spots: Placement.for(scene.characters, aspect), aspect }, motion).framingAt(clock);
+  const background = { choice, camera, aspect, onImageError, sway: stage.sway };
+  const effects = { effects: scene.effects ?? [], aspect, frame: Frame.of(useCurrentFrame()) };
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#120b07' }}>
       <BackgroundView {...background} part="behind" />
       <CameraPlane framing={camera}>
-        <World effects={effects} characters={{ spots, cast, stateOf }} />
+        <World effects={effects} characters={stage.characters} props={stage.props} />
       </CameraPlane>
       <BackgroundView {...background} part="front" />
+      <LightsView darkness={stage.view.darkness} />
       <EffectsView {...effects} layer="screen" />
-      <Overlays scene={scene} aspect={aspect} frame={frame} />
+      <Overlays scene={scene} aspect={aspect} frame={effects.frame} />
     </AbsoluteFill>
   );
 };

@@ -22,3 +22,9 @@ test('without a video time (sheets, stills) the state sits at second 0', () => {
   });
   assert.equal(state.videoSeconds(), 0);
 });
+
+test('withPose keeps everything but the pose', () => {
+  const state = CharacterState.of({ pose: 'neutral', expression: 'happy', look: 'camera', speaking: true, viseme: 'A', opening: 0.5, blink: 0, body: { y: 1, rotation: 0, scale: 1 }, seconds: 3 });
+  const pointing = state.withPose('point');
+  assert.equal(pointing.pose(), 'point'); assert.equal(pointing.expression(), 'happy'); assert.equal(pointing.viseme(), 'A'); assert.equal(pointing.videoSeconds(), 3);
+});

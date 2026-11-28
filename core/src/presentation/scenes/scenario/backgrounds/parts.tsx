@@ -101,25 +101,6 @@ export const Placed: FC<PlacedProps> = ({ x, y, scale, flip, children }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`}>{children}</g>
 );
 
-type TreeProps = Readonly<{ trunk: string; leaves: string; shade: string; height?: number; seed?: string }>;
-
-/** A round-crowned tree standing on (0, 0), `height` units tall, with chalk on the trunk and the crown. */
-export const Tree: FC<TreeProps> = ({ trunk, leaves, shade, height = 600, seed = 'tree' }) => {
-  const crown = height * 0.42;
-  const chalk = (part: string) => ({ seed: `${seed}-${part}`, width: 6 });
-  return (
-    <g>
-      <ChalkShape path={`M -22 0 L -14 ${-height * 0.6} L 14 ${-height * 0.6} L 22 0 Z`} fill={trunk} chalk={chalk('trunk')} />
-      <path d={`M -10 ${-height * 0.45} L -70 ${-height * 0.7} M 8 ${-height * 0.5} L 80 ${-height * 0.75}`} stroke={trunk} strokeWidth={14} strokeLinecap="round" />
-      <circle cx={-crown * 0.45} cy={-height + crown * 0.9} r={crown * 0.62} fill={shade} />
-      <circle cx={crown * 0.5} cy={-height + crown * 0.95} r={crown * 0.6} fill={shade} />
-      <ChalkDisc x={0} y={-height + crown * 0.6} radius={crown * 0.7} fill={leaves} chalk={chalk('crown')} />
-      <circle cx={-crown * 0.55} cy={-height + crown * 1.15} r={crown * 0.45} fill={leaves} />
-      <circle cx={crown * 0.6} cy={-height + crown * 1.2} r={crown * 0.42} fill={leaves} />
-    </g>
-  );
-};
-
 /** Grass blades standing on (0, 0), `width` units wide. */
 export const Grass: FC<Readonly<{ color: string; width: number; height: number }>> = ({ color, width, height }) => {
   const blades = Array.from({ length: Math.round(width / 14) }, (_empty, index) => index * 14 - width / 2);

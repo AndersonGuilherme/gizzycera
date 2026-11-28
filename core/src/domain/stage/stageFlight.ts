@@ -67,3 +67,17 @@ export function cutAt(flights: readonly Flight[], who: string, frame: number): F
     return flight.move.start === frame ? [] : [{ ...flight, until: frame }];
   });
 }
+
+/**
+ * Where each element whose first move in the run is an entrance still to come waits: off screen, where that entrance
+ * starts (so it is not drawn on its place and then jumps off).
+ */
+export function waitingAt(flights: readonly Flight[], frame: number): Map<string, Point> {
+  const first = new Map<string, Flight>();
+  flights.forEach((flight) => {
+    const known = first.get(flight.move.who);
+    if (known === undefined || flight.move.start < known.move.start) first.set(flight.move.who, flight);
+  });
+  const waiting = [...first.values()].filter((flight) => flight.move.start > frame && flight.spec.path.startsWith('enter-'));
+  return new Map(waiting.map((flight) => [flight.move.who, flight.move.path.start()]));
+}

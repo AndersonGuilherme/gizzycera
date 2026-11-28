@@ -4,9 +4,10 @@ import type { StageTrack } from './StageTrack.ts';
 import { POINT_SECONDS, type PlannedMove, type Pointing, type StageContext, type StageView } from './StageView.ts';
 import type { StageScene } from './elementList.ts';
 import { FPS, stageOf, type Flight, type Replay } from './stageFlight.ts';
-import { leaving, momentOf, placedExtra, placedProp, shiftsOf } from './stageLayout.ts';
+import { momentOf, placedExtra, placedProp, shiftsOf } from './stageLayout.ts';
+import { leaving } from './stageLeaving.ts';
 import { eventPlan, type EventPlan } from './stageMoves.ts';
-import { darknessAt, rampsOf, windAt, type Ramps } from './stageRamps.ts';
+import { blowingAt, darknessAt, rampsOf, windAt, type Ramps } from './stageRamps.ts';
 
 /** The replayed run: each event's plan and the stage after it (built once), every flight, and the ramps. */
 type Timeline = Readonly<{ replay: Replay; plans: readonly EventPlan[]; stages: readonly StageScene[]; flights: readonly Flight[]; ramps: Ramps }>;
@@ -63,7 +64,8 @@ export class StageFrames {
     const props = [...(stage.scene.props ?? []).flatMap((prop) => placedProp(moment, moment.where, prop)), ...gone.props];
     const extras = [...(stage.scene.extras ?? []).flatMap((extra) => placedExtra(moment, moment.where, extra)), ...gone.extras];
     const wind = windAt(ramps, frame, replay.context.motion);
-    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(plans, frame), wind, darkness: darknessAt(ramps, frame) };
+    const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
+    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(plans, frame), ...air };
   }
 
   /** Every move of the run, in the order they start (one a later move of the same line superseded is left out). */

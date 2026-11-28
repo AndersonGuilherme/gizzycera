@@ -4,6 +4,7 @@ import type { ScenarioScene } from '../script/Scene.ts';
 import type { PropInScene } from '../script/StageElements.ts';
 import { LightLevel } from './LightLevel.ts';
 import { MoveTiming } from './MoveTiming.ts';
+import type { Blowing } from './StageView.ts';
 import { WindSway, type WindNow } from './WindSway.ts';
 import { propIdOf } from './elementList.ts';
 import { FPS } from './stageFlight.ts';
@@ -83,6 +84,23 @@ export function windAt(ramps: Ramps, frame: number, mode: MotionMode): WindNow {
   const ramp = latest(ramps.wind, frame)!;
   const share = mode === 'gentle' ? WIND_LIMITS.gentleShare : 1;
   return { strength: rampedWind(ramp, frame) * share, side: ramp.side };
+}
+
+// The wind blown under one ramp, from the run start (or the ramp's frame) until the next ramp or `frame`.
+function blownUnder(ramp: WindRamp, until: number): number {
+  const origin = Number.isFinite(ramp.frame) ? ramp.frame : 0;
+  const [from, to] = [Math.max(origin, 0), Math.max(Math.min(until, Number.MAX_SAFE_INTEGER), 0)];
+  if (to <= from) return 0;
+  const blown = (at: number) => WindSway.blownSeconds(ramp.from, ramp.to, (at - origin) / FPS);
+  return blown(to) - blown(from);
+}
+
+/** The wind's ramped strength now (free of the mode) and the wind blown since the run started. */
+export function blowingAt(ramps: Ramps, frame: number): Blowing {
+  const strength = rampedWind(latest(ramps.wind, frame)!, frame);
+  const passed = ramps.wind.filter((ramp) => ramp.frame <= frame);
+  const seconds = passed.reduce((sum, ramp, index) => sum + blownUnder(ramp, passed[index + 1]?.frame ?? frame), 0);
+  return { strength, seconds };
 }
 
 export function darknessAt(ramps: Ramps, frame: number): number {

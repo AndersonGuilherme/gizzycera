@@ -13,7 +13,7 @@ const FACTS: PropFacts = {
   viewBox: { x: 0, y: 0, width: 100, height: 100 }, ground: { x: 50, y: 100 }, anchors: { grip: { x: 50, y: 50 } }, colors: {}, motions: {}, layer: 'front',
 };
 const KITE: PropFacts = { ...FACTS, motions: { flutter: { parts: ['tail'] }, sway: {} }, wind: 'flutter' };
-const moment = (extra: Partial<MotionMoment> = {}): MotionMoment => ({ seconds: 0, phase: 0, windAngle: 0, open: 0, lit: true, moving: false, mode: 'standard', ...extra });
+const moment = (extra: Partial<MotionMoment> = {}): MotionMoment => ({ seconds: 0, phase: 0, windAngle: 0, open: 0, lit: true, moving: false, mode: 'standard', windStrength: 1, ...extra });
 const over = (pick: (seconds: number) => number) => Array.from({ length: 301 }, (_v, i) => pick(i / 30));
 
 test('every repeating preset stays at or under the 1 Hz wind cap', () => {
