@@ -34,8 +34,9 @@ export function projectRepository(): ProjectRepository {
 const warn = (message: string) => console.log(`AVISO: ${message}`);
 
 export function generateVoices(folder: string, project: Project): GenerateVoices {
-  const voice = voiceOf(folder, project);
-  const aligner = new WhisperAligner(new EnvelopeAligner(), new WhisperListener(), warn);
+  const listener = new WhisperListener();
+  const voice = voiceOf(folder, project, { listener });
+  const aligner = new WhisperAligner(new EnvelopeAligner(), listener, warn);
   return new GenerateVoices({ voice, phonemizer: new EspeakPhonemizer(), store: new DiskVoiceStore(folder), aligner });
 }
 
@@ -47,9 +48,10 @@ export function generateVoices(folder: string, project: Project): GenerateVoices
 export type StudioVoices = Readonly<{ keys?: VoiceKeys; voice?: VoiceProvider; whisper?: boolean; listener?: Listener }>;
 
 export function generateVoicesWith(folder: string, project: Project, options: StudioVoices): GenerateVoices {
-  const voice = options.voice ? new OwnRecordingFirst(options.voice, folder) : voiceOf(folder, project, options.keys);
+  const listener = options.whisper === false ? undefined : (options.listener ?? new WhisperListener());
+  const voice = options.voice ? new OwnRecordingFirst(options.voice, folder) : voiceOf(folder, project, { keys: options.keys, listener });
   const envelope = new EnvelopeAligner();
-  const aligner = options.whisper === false ? envelope : new WhisperAligner(envelope, options.listener ?? new WhisperListener(), warn);
+  const aligner = listener ? new WhisperAligner(envelope, listener, warn) : envelope;
   return new GenerateVoices({ voice, phonemizer: new EspeakPhonemizer(), store: new DiskVoiceStore(folder), aligner });
 }
 

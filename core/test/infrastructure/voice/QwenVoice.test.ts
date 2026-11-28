@@ -36,3 +36,23 @@ test('loadDownloadedQwen never downloads: a model not downloaded yet fails with 
     globalThis.fetch = realFetch;
   }
 });
+
+test('take 0 is the line as generate makes it (same seed); other takes use other seeds', async () => {
+  const seeds: number[] = [];
+  const tts = { generate: async (_text: string, options: { seed?: number }) => (seeds.push(options.seed ?? -1), new Float32Array(240)) };
+  const voice = new QwenVoice(INSTALL as never, '0.6b', async () => tts as never);
+  await voice.generate(request);
+  await voice.take(request, 0);
+  await voice.take(request, 1);
+  await voice.take(request, 2);
+  assert.equal(seeds[0], seeds[1]);
+  assert.equal(new Set(seeds).size, 3);
+});
+
+test('the local voice reads digits and addresses as they are said (pt-BR)', async () => {
+  const texts: string[] = [];
+  const tts = { generate: async (text: string) => (texts.push(text), new Float32Array(240)) };
+  const voice = new QwenVoice(INSTALL as never, '0.6b', async () => tts as never);
+  await voice.generate({ ...request, text: 'Custou R$ 3 no site gizzycera.com' });
+  assert.deepEqual(texts, ['Custou três reais no site gizzycera ponto com']);
+});

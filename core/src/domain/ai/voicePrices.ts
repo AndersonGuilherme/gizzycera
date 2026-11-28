@@ -21,6 +21,7 @@ const perMillionBytes = (dollars: number): VoicePrice => (text) => CostEstimate.
 // docs.fish.audio pricing-and-rate-limits (per million UTF-8 bytes). A model missing here has an unknown cost.
 const VOICE_PRICES: Readonly<Record<VoiceProviderName, PriceList | VoicePrice>> = {
   qwen: FREE,
+  kokoro: FREE,
   recording: FREE,
   elevenlabs: {
     eleven_v4: perMillionCharacters(80),

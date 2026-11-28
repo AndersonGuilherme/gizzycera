@@ -22,6 +22,24 @@ async function loadEspeak(): Promise<EspeakWorker> {
 // The worker has a single active voice: calls go into a queue so the voice is not switched in the middle of another call.
 let queue: Promise<unknown> = Promise.resolve();
 
+/** A clause of the text in raw espeak phonemes (units split by `_`) and the punctuation that ends it. */
+export type EspeakClause = Readonly<{ ipa: string; punctuation: string }>;
+
+async function clausesOf(text: string, language: Language): Promise<EspeakClause[]> {
+  worker ??= loadEspeak();
+  const espeak = await worker;
+  espeak.set_voice(language.espeakVoice());
+  const chunks = [...text.matchAll(/([^,.;:!?…]+)([,.;:!?…]*)/g)].filter(([, words]) => words!.trim());
+  return chunks.map(([, words, punctuation]) => ({ ipa: espeak.synthesize_ipa(words!.trim()).ipa.trim(), punctuation: punctuation! }));
+}
+
+/** The raw espeak phonemes of each clause (the local voices that read phonemes, as Kokoro), in the same queue. */
+export function espeakClauses(text: string, language: Language): Promise<EspeakClause[]> {
+  const result = queue.then(() => clausesOf(text, language));
+  queue = result.catch(() => undefined);
+  return result;
+}
+
 export class EspeakPhonemizer implements Phonemizer {
   ipa(text: string, language: Language): Promise<string> {
     const result = queue.then(() => this.#phonemize(text, language));

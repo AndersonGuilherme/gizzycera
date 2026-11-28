@@ -5,6 +5,8 @@ import type { Cast } from '../../domain/cast/Cast.ts';
 import type { Line } from '../../domain/script/Line.ts';
 import type { Script } from '../../domain/script/Script.ts';
 import type { ProblemCollector } from '../schema/errorMessages.ts';
+import type { Language } from '../../domain/values/Language.ts';
+import { isKokoroVoice, KOKORO_VOICES } from '../voice/kokoro/kokoroModel.ts';
 import { isQwenVoice, QWEN_VOICES } from '../voice/qwen/qwenModels.ts';
 import { fromWav } from '../voice/wav.ts';
 import { realPathInside } from './insideProject.ts';
@@ -16,6 +18,17 @@ export function checkQwenVoices(cast: Cast, collector: ProblemCollector): void {
     if (isQwenVoice(id)) return;
     const file = `cast/${character.id().text()}.json`;
     collector.add({ file, path: 'voice.id', message: `a voz "${id}" não existe no Qwen (use ${QWEN_VOICES.join(', ')})` });
+  });
+}
+
+/** With the kokoro provider the project is in pt-BR (its only language) and every cast voice is a Kokoro voice. */
+export function checkKokoroVoices(cast: Cast, language: Language, collector: ProblemCollector): void {
+  if (language.code() !== 'pt-BR') collector.add({ file: 'project.json', path: 'voice.provider', message: `a voz kokoro só fala pt-BR (use qwen para ${language.code()})` });
+  cast.each().forEach((character) => {
+    const { id } = character.voice();
+    if (isKokoroVoice(id)) return;
+    const file = `cast/${character.id().text()}.json`;
+    collector.add({ file, path: 'voice.id', message: `a voz "${id}" não existe no Kokoro (use ${KOKORO_VOICES.join(', ')})` });
   });
 }
 

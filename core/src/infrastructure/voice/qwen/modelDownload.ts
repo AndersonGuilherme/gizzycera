@@ -12,9 +12,12 @@ type ModelFile = Readonly<{ path: string; size: number; hash: string; lfs: boole
 type Log = (message: string) => void;
 /**
  * `onProgress` receives the bytes of the whole model on disk so far and its total (the Studio's progress bar);
- * `revision`: another commit than the pinned one (tests).
+ * `revision`: another commit than the pinned one (tests); `only`: just these files of the tree (a repository with many
+ * variants); `label`: the model's name in the log.
  */
-export type ModelDownloadOptions = Readonly<{ log?: Log; onProgress?: (receivedBytes: number, totalBytes: number) => void; fetch?: typeof fetch; revision?: string }>;
+export type ModelDownloadOptions = Readonly<{
+  log?: Log; onProgress?: (receivedBytes: number, totalBytes: number) => void; fetch?: typeof fetch; revision?: string; only?: readonly string[]; label?: string;
+}>;
 // The marker of a finished download keeps the motor's name, so existing installs are not downloaded again.
 const DONE_MARKER = '.completo';
 const HUGGING_FACE = 'https://huggingface.co';
@@ -37,7 +40,15 @@ async function modelFiles(repository: string, revision: string, send: typeof fet
 }
 
 const gigabytes = (bytes: number) => (bytes / 1e9).toFixed(1);
-const DEFAULT_OPTIONS = { log: console.log, onProgress: () => undefined, fetch: (...args: Parameters<typeof fetch>) => fetch(...args) };
+const DEFAULT_OPTIONS = { log: console.log, onProgress: () => undefined, fetch: (...args: Parameters<typeof fetch>) => fetch(...args), label: 'Qwen3-TTS' };
+
+// The files named in `only` (each must be in the pinned tree), or the whole tree.
+function chosen(files: readonly ModelFile[], only: readonly string[] | undefined): readonly ModelFile[] {
+  if (!only) return files;
+  const absent = only.find((path) => !files.some((file) => file.path === path));
+  if (absent) throw new Error(`o arquivo ${absent} não está na versão fixada do modelo de voz`);
+  return files.filter(({ path }) => only.includes(path));
+}
 
 /** Whether the model was downloaded to the end (its done marker is there). */
 export const modelReady = (repository: string, modelsDir: string): boolean => existsSync(join(modelFolder(repository, modelsDir), DONE_MARKER));
@@ -59,12 +70,12 @@ async function fetchFile(file: ModelFile, source: Source, onBytes: (received: nu
 
 /** Downloads the voice model once (resuming an interrupted download), reporting its bytes; returns its folder. */
 export async function downloadModel(repository: string, modelsDir: string, options: ModelDownloadOptions = {}): Promise<string> {
-  const { log, onProgress, fetch: send, revision = revisionOf(repository) } = { ...DEFAULT_OPTIONS, ...options };
+  const { log, onProgress, fetch: send, revision = revisionOf(repository), only, label } = { ...DEFAULT_OPTIONS, ...options };
   const folder = modelFolder(repository, modelsDir);
   if (modelReady(repository, modelsDir)) return folder;
-  const files = await modelFiles(repository, revision, send);
+  const files = chosen(await modelFiles(repository, revision, send), only);
   const total = files.reduce((sum, file) => sum + file.size, 0);
-  log(`Baixando o modelo de voz Qwen3-TTS (${gigabytes(total)} GB, só na primeira vez) para ${folder}`);
+  log(`Baixando o modelo de voz ${label} (${gigabytes(total)} GB, só na primeira vez) para ${folder}`);
   let downloaded = 0;
   for (const file of files) {
     await fetchFile(file, { repository, revision, folder, send }, (received) => onProgress(downloaded + received, total));

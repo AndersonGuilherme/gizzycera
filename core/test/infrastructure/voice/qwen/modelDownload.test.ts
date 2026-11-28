@@ -100,3 +100,20 @@ test('openDownloadedModel never downloads: a model not downloaded yet gives a re
   await downloadModel('owner/model', modelsDir, options(fetch));
   assert.equal(openDownloadedModel('owner/model', modelsDir), join(modelsDir, 'owner__model'));
 });
+
+test('`only` downloads just the named files of the tree (a repository with many variants, as Kokoro), and `label` names the model', async () => {
+  const modelsDir = freshModels();
+  const { urls, fetch } = fakeHub();
+  const logs: string[] = [];
+  const folder = await downloadModel('owner/model', modelsDir, options(fetch, { only: ['onnx/talker.onnx'], label: 'Kokoro', log: (line: string) => logs.push(line) }));
+  assert.equal(existsSync(join(folder, 'config.json')), false);
+  assert.equal(readFileSync(join(folder, 'onnx', 'talker.onnx'), 'utf8'), 'abcdef');
+  assert.equal(urls.length, 2);
+  assert.match(logs[0], /Baixando o modelo de voz Kokoro/);
+});
+
+test('`only` naming a file the pinned tree does not have is a readable error before any download', async () => {
+  const { urls, fetch } = fakeHub();
+  await assert.rejects(downloadModel('owner/model', freshModels(), options(fetch, { only: ['voices/nada.bin'] })), /voices\/nada\.bin.*não está/);
+  assert.equal(urls.length, 1);
+});

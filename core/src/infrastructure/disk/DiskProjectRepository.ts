@@ -12,7 +12,8 @@ import { rigParameters, requiredRigPresent } from '../schema/rigParameters.ts';
 import { characterToDomain, projectToDomain, scriptToDomain } from '../schema/toDomain.ts';
 import { checkCharactersOnStage, checkSpeakers } from '../schema/castReferences.ts';
 import { imageWarnings } from './imageWarnings.ts';
-import { checkQwenVoices, recordingWarnings } from './voiceChecks.ts';
+import { Language } from '../../domain/values/Language.ts';
+import { checkKokoroVoices, checkQwenVoices, recordingWarnings } from './voiceChecks.ts';
 import { readValidated } from './fileReading.ts';
 import { readLexicon } from './lexiconFile.ts';
 
@@ -58,6 +59,7 @@ export class DiskProjectRepository implements ProjectRepository {
     checkCharactersOnStage(loaded.script, cast, collector);
     const { provider } = loaded.project.voice;
     if (provider === 'qwen') checkQwenVoices(cast, collector);
+    if (provider === 'kokoro') checkKokoroVoices(cast, Language.of(loaded.project.language), collector);
     const lexicon = await readLexicon(folder, provider, collector);
     collector.failIfAny();
     const images = await imageWarnings(folder, loaded.script, AspectRatio.of(loaded.project.aspect));

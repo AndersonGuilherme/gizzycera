@@ -19,38 +19,52 @@ export type WorkshopParts = Readonly<{ qwen?: (model: QwenModel) => VoiceProvide
 
 type Install = Parameters<typeof import('../../../infrastructure/voice/QwenVoice.ts').loadQwen>[0];
 
-// The Studio never downloads a model while making voices: only a model already downloaded (Settings) is opened.
-async function qwenVoice(model: QwenModel, install: Install): Promise<VoiceProvider> {
+const warn = (message: string) => console.warn(`AVISO: ${message}`);
+
+// The Studio never downloads a model while making voices: only a model already downloaded (Settings) is opened. With
+// a listener (Whisper), a take with missing words is made again.
+async function qwenVoice(model: QwenModel, install: Install, listener: Listener | undefined): Promise<VoiceProvider> {
   const { QwenVoice, loadDownloadedQwen } = await import('../../../infrastructure/voice/QwenVoice.ts');
-  return new QwenVoice(install, model, loadDownloadedQwen);
+  const { RetakeOnMissingWords } = await import('../../../infrastructure/voice/RetakeOnMissingWords.ts');
+  const voice = new QwenVoice(install, model, loadDownloadedQwen);
+  return listener ? new RetakeOnMissingWords(voice, listener, warn) : voice;
 }
 
 /**
  * The local voice of one model size, loaded on its first line; a load that fails (a model not downloaded yet) is
  * tried again on the next line: LazyVoice keeps only a load that worked.
  */
-export const localQwen = (model: QwenModel, install: Install = installConfig()): VoiceProvider => new LazyVoice(() => qwenVoice(model, install));
-const realQwen = (model: QwenModel): VoiceProvider => localQwen(model);
+export const localQwen = (model: QwenModel, install: Install = installConfig(), listener?: Listener): VoiceProvider =>
+  new LazyVoice(() => qwenVoice(model, install, listener));
 const configuredModel = (): QwenModel => installConfig().model;
 // Whisper is never downloaded while making voices either: without it the words are aligned by the voice's envelope,
 // with the same warning as when Whisper cannot load (offline).
 const notDownloaded: Listener = { listen: async () => { throw new Error('o Whisper não foi baixado: baixe-o em Configurações'); } };
 
-/** Lines (`lines`, as generateVoicesWith) and samples (`sampler`, as voiceSampler) sharing the loaded models. */
-export function voiceWorkshop({ qwen = realQwen, listener = new WhisperListener(), configured = configuredModel, whisperReady = whisperDownloaded }: WorkshopParts = {}) {
+// Whisper when it is downloaded (checked on each line); before that, a listener that fails (the envelope aligns).
+const readyListener = (listener: Listener, whisperReady: () => boolean): Listener =>
+  ({ listen: (audio, language) => (whisperReady() ? listener : notDownloaded).listen(audio, language) });
+
+// One voice per real size: no model named is the size gizzycera.config.json names (read once per process, like the CLI).
+function voicePerSize(make: (model: QwenModel) => VoiceProvider, configured: () => QwenModel) {
   const local = new Map<QwenModel, VoiceProvider>();
-  // One voice per real size: no model named is the size gizzycera.config.json names (read once per process, like the CLI).
-  const localVoice = (named: QwenModel | undefined): VoiceProvider => {
+  return (named: QwenModel | undefined): VoiceProvider => {
     const model = named ?? configured();
-    const voice = local.get(model) ?? qwen(model);
+    const voice = local.get(model) ?? make(model);
     local.set(model, voice);
     return voice;
   };
+}
+
+/** Lines (`lines`, as generateVoicesWith) and samples (`sampler`, as voiceSampler) sharing the loaded models. */
+export function voiceWorkshop({ qwen, listener = new WhisperListener(), configured = configuredModel, whisperReady = whisperDownloaded }: WorkshopParts = {}) {
+  const ready = readyListener(listener, whisperReady);
+  const localVoice = voicePerSize(qwen ?? ((model) => localQwen(model, installConfig(), ready)), configured);
   return {
     lines(folder: string, project: Project, options: Omit<StudioVoices, 'listener'>) {
       const { provider, model } = project.voice();
       const voice = options.voice ?? (provider === 'qwen' ? localVoice(model) : undefined);
-      return generateVoicesWith(folder, project, { ...options, voice, listener: whisperReady() ? listener : notDownloaded });
+      return generateVoicesWith(folder, project, { ...options, voice, listener: ready });
     },
     sampler(voice: SampleVoice) {
       return voice.provider === 'qwen' ? voiceSamplerWith(localVoice(voice.model)) : voiceSampler(voice);

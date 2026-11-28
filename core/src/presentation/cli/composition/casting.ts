@@ -12,13 +12,14 @@ import { ElevenLabsVoice } from '../../../infrastructure/voice/external/ElevenLa
 import { externalSettings } from '../../../infrastructure/voice/external/externalSettings.ts';
 import { FishVoice } from '../../../infrastructure/voice/external/FishVoice.ts';
 import { LazyVoice } from '../../../infrastructure/voice/LazyVoice.ts';
+import { KOKORO_VOICES } from '../../../infrastructure/voice/kokoro/kokoroModel.ts';
 import { QWEN_VOICES, type QwenModel } from '../../../infrastructure/voice/qwen/qwenModels.ts';
 import { toWav } from '../../../infrastructure/voice/wav.ts';
 import { realWait } from '../../../infrastructure/http/serviceRequest.ts';
 import { RigCatalogFromRegistry } from '../../rigs/RigCatalogFromRegistry.ts';
 import { rigRegistry } from '../../rigs/rigRegistry.ts';
 import { installConfig } from './install.ts';
-import type { VoiceKeys } from './voices.ts';
+import { kokoroVoice, type VoiceKeys } from './voices.ts';
 
 const catalog = new RigCatalogFromRegistry(rigRegistry);
 
@@ -35,7 +36,7 @@ export function checkCharacter(json: unknown): readonly Problem[] {
 /** The voices a character can get: the services, the local voice's models and voice ids, the default style per language. */
 export function castVoices() {
   const styles = { 'pt-BR': defaultVoiceStyle(Language.PORTUGUESE), en: defaultVoiceStyle(Language.ENGLISH) };
-  return { providers: VOICE_PROVIDERS, models: VOICE_MODELS, qwen: QWEN_VOICES, styles };
+  return { providers: VOICE_PROVIDERS, models: VOICE_MODELS, qwen: QWEN_VOICES, kokoro: KOKORO_VOICES, styles };
 }
 
 export type SampleVoice = Readonly<{ provider: Exclude<VoiceProviderName, 'recording'>; model?: QwenModel; keys: VoiceKeys }>;
@@ -49,6 +50,7 @@ const service = (keys: VoiceKeys, name: 'elevenlabs' | 'fish') => ({ fetch, key:
 
 const SAMPLE_VOICES = {
   qwen: ({ model }: SampleVoice) => new LazyVoice(() => qwenVoice(model)),
+  kokoro: () => new LazyVoice(kokoroVoice),
   elevenlabs: ({ keys }: SampleVoice) => new ElevenLabsVoice(service(keys, 'elevenlabs'), externalSettings(process.env)),
   fish: ({ keys }: SampleVoice) => new FishVoice(service(keys, 'fish'), externalSettings(process.env)),
 } as const;

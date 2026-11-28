@@ -40,6 +40,7 @@ export function imageServiceOf(project: Project, overrides: AiOverrides = {}): s
 // The paid voices name their model (from the environment); the local voice and own recordings are free.
 const VOICE_SERVICES: Readonly<Record<VoiceProviderName, (settings: ExternalSettings) => string>> = {
   qwen: () => 'qwen, grátis',
+  kokoro: () => 'kokoro, grátis',
   recording: () => 'gravação própria, grátis',
   elevenlabs: (settings) => `elevenlabs, modelo ${settings.elevenLabsModel}`,
   fish: (settings) => `fish, modelo ${settings.fishModel}`,

@@ -1,0 +1,32 @@
+// Whether a voice take said the whole line: Whisper's words against the script. Catches the two known Qwen slips: the
+// rest of the line swallowed after a one-word first sentence, and the last words (an address) dropped.
+import { similarity } from './Similarity.ts';
+import { comparableWords, wordErrors } from './WordErrorRate.ts';
+
+/** `missing`: the script words not heard right (in script order). */
+export type Coverage = Readonly<{ complete: boolean; missing: readonly string[] }>;
+
+// Shorter lines (an interjection, a sneeze) are heard too loosely by Whisper to judge.
+const SHORTEST_JUDGED = 3;
+// More than this share of the words not heard right means a part of the line was not said.
+const MOST_MISSING = 0.4;
+// The last word counts as said when a heard word near the end is at least this close to it.
+const CLOSE_ENOUGH = 0.6;
+
+// The last script word against the last two heard words, alone and joined ("super poder" for "superpoder").
+function endSaid(reference: readonly string[], heard: readonly string[]): boolean {
+  const last = reference[reference.length - 1];
+  const tail = heard.slice(-2);
+  const candidates = [...tail, tail.join('')];
+  return candidates.some((word) => similarity(word, last) >= CLOSE_ENOUGH);
+}
+
+export function speechCoverage(script: string, heardText: string): Coverage {
+  const reference = comparableWords(script);
+  if (reference.length < SHORTEST_JUDGED) return { complete: true, missing: [] };
+  const heard = comparableWords(heardText);
+  const { missed } = wordErrors(reference, heard);
+  const missing = [...missed].reverse();
+  const complete = endSaid(reference, heard) && missed.length / reference.length <= MOST_MISSING;
+  return { complete, missing };
+}

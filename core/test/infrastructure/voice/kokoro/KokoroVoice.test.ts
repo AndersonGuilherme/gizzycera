@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Language } from '../../../../src/domain/values/Language.ts';
+import { KokoroVoice } from '../../../../src/infrastructure/voice/kokoro/KokoroVoice.ts';
+import { KOKORO_MOST_TOKENS } from '../../../../src/infrastructure/voice/kokoro/KokoroTts.ts';
+
+const request = { lineId: '07', text: 'Zero? Custou R$ 3.', voice: 'pf_dora', language: Language.PORTUGUESE };
+
+// Each phoneme symbol is one token (its code point); speak returns one sample per token.
+function fakeKokoro() {
+  const calls: Array<{ tokens: number; voice: string }> = [];
+  const tts = {
+    tokens: (phonemes: string) => [...phonemes].map((symbol) => symbol.codePointAt(0)!),
+    speak: async (tokens: readonly number[], voice: string) => (calls.push({ tokens: tokens.length, voice }), new Float32Array(tokens.length)),
+  };
+  return { tts, calls };
+}
+
+test('the line is said in pt-BR words (digits spelled out) as espeak phonemes, one call for a short line', async () => {
+  const { tts, calls } = fakeKokoro();
+  const texts: string[] = [];
+  const phonemize = async (text: string) => (texts.push(text), [{ ipa: 'z_ˈe_ɾ_ʊ', punctuation: '?' }]);
+  const audio = await new KokoroVoice(async () => tts, phonemize).generate(request);
+  assert.deepEqual(texts, ['Zero? Custou três reais.']);
+  assert.deepEqual(calls, [{ tokens: 7, voice: 'pf_dora' }]);
+  assert.equal(audio.rate(), 24000);
+});
+
+test('a line longer than Kokoro reads at once is said in parts, cut between clauses', async () => {
+  const { tts, calls } = fakeKokoro();
+  const clause = { ipa: 'a'.repeat(300), punctuation: ',' };
+  await new KokoroVoice(async () => tts, async () => [clause, clause, clause]).generate(request);
+  assert.equal(calls.length, 3);
+  assert.ok(calls.every(({ tokens }) => tokens <= KOKORO_MOST_TOKENS));
+});
+
+test('only pt-BR and only the Brazilian voices: readable errors', async () => {
+  const { tts } = fakeKokoro();
+  const voice = new KokoroVoice(async () => tts, async () => []);
+  await assert.rejects(voice.generate({ ...request, language: Language.ENGLISH }), /kokoro só fala pt-BR.*use a voz qwen/);
+  await assert.rejects(voice.generate({ ...request, voice: 'vivian' }), /"vivian" não existe no Kokoro \(use pf_dora, pm_alex, pm_santa\)/);
+});

@@ -105,6 +105,14 @@ test('with the qwen voice, a cast voice that Qwen does not have is an error nami
   await assert.rejects(loadWithCharacter({ voice: { id: 'roberto' } }),
     /cast\/ana\.json › voice\.id: a voz "roberto" não existe no Qwen \(use serena, vivian, uncle_fu, ryan, aiden, ono_anna, sohee, eric, dylan\)/);
 });
+test('with the kokoro voice: only its pt-BR voices, and only in a pt-BR project (readable errors)', async () => {
+  const folder = await changedCopy('project.json', (json) => ({ ...json, voice: { provider: 'kokoro' } }));
+  await assert.rejects(repository().load(folder), /cast\/ana\.json › voice\.id: a voz "vivian" não existe no Kokoro \(use pf_dora, pm_alex, pm_santa\)/);
+  await changeFile(folder, 'cast/ana.json', (json) => ({ ...json, voice: { id: 'pf_dora' } }));
+  assert.equal((await repository().load(folder)).voice().provider, 'kokoro');
+  await changeFile(folder, 'project.json', (json) => ({ ...json, language: 'en' }));
+  await assert.rejects(repository().load(folder), /project\.json › voice\.provider: a voz kokoro só fala pt-BR \(use qwen para en\)/);
+});
 test('with recordings, any voice id is fine, and a missing or broken recording is a warning naming the file and the line', async () => {
   const folder = await changedCopy('project.json', (json) => ({ ...json, voice: { provider: 'recording' } }));
   await changeFile(folder, 'cast/ana.json', (json) => ({ ...json, voice: { id: 'minha-voz' } }));

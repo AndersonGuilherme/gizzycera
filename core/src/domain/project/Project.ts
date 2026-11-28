@@ -21,8 +21,9 @@ export function captionStyleOf(format: Format, declared?: CaptionStyle): Caption
   return declared ?? DEFAULT_CAPTION_STYLE[format];
 }
 
-// qwen: the local voice; recording: own recordings; elevenlabs and fish: the paid voice services.
-export const VOICE_PROVIDERS = ['qwen', 'recording', 'elevenlabs', 'fish'] as const;
+// qwen: the local voice; kokoro: the local pt-BR voice (CPU); recording: own recordings; elevenlabs and fish: the
+// paid voice services.
+export const VOICE_PROVIDERS = ['qwen', 'kokoro', 'recording', 'elevenlabs', 'fish'] as const;
 export type VoiceProviderName = (typeof VOICE_PROVIDERS)[number];
 export const VOICE_MODELS = ['0.6b', '1.7b'] as const;
 export type ProjectVoice = Readonly<{

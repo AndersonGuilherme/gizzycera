@@ -13,6 +13,7 @@ const lexiconSchema = z.record(nonEmptyText, z.string());
 // that already read English names. Recordings have none (the person reads the script).
 const FILES: Readonly<Record<VoiceProviderName, string | undefined>> = {
   qwen: 'pronunciation.json',
+  kokoro: 'pronunciation.kokoro.json',
   elevenlabs: 'pronunciation.elevenlabs.json',
   fish: 'pronunciation.fish.json',
   recording: undefined,
