@@ -1,5 +1,5 @@
 import type { MotionMode } from '../camera/MotionMode.ts';
-import { WIND_LIMITS } from '../safety/ElementMotion.ts';
+import { LIGHT_LIMITS, WIND_LIMITS } from '../safety/ElementMotion.ts';
 import type { ScenarioScene } from '../script/Scene.ts';
 import type { PropInScene } from '../script/StageElements.ts';
 import { LightLevel } from './LightLevel.ts';
@@ -13,27 +13,30 @@ import { FPS } from './stageFlight.ts';
 export type SceneChange = Readonly<{ frame: number; before: ScenarioScene; after: ScenarioScene }>;
 type Ramp<T> = Readonly<{ frame: number; from: T; to: T }>;
 type WindRamp = Ramp<number> & Readonly<{ side: -1 | 1 }>;
-type OpenRamp = Ramp<number> & Readonly<{ id: string }>;
-/** How the wind, the lights and each prop's opening ease from one value to the next, in run frames. */
-export type Ramps = Readonly<{ wind: readonly WindRamp[]; lights: readonly Ramp<number>[]; open: readonly OpenRamp[] }>;
+type LevelRamp = Ramp<number> & Readonly<{ id: string }>;
+/** How the wind, the lights and each prop's opening and own light ease from one value to the next, in run frames. */
+export type Ramps = Readonly<{ wind: readonly WindRamp[]; lights: readonly Ramp<number>[]; open: readonly LevelRamp[]; lit: readonly LevelRamp[] }>;
 
-// A door or a book opens (or closes) over this long, eased like every move.
-const OPEN_SECONDS = 0.6;
+/** A prop's level from 0 to 1 (how open, how lit) and how long a change of it eases. */
+type Level = Readonly<{ of: (prop: PropInScene) => number; seconds: number }>;
+
+// A door or a book opens (or closes) over 0.6 s, eased like every move; a lamp or a screen fades like the room lights.
+const OPEN: Level = { of: (prop) => Number(prop.open === true), seconds: 0.6 };
+const LIT: Level = { of: (prop) => Number(prop.lit !== false), seconds: LIGHT_LIMITS.rampSeconds };
 const ALWAYS = Number.NEGATIVE_INFINITY;
 
 const latest = <T extends Readonly<{ frame: number }>>(ramps: readonly T[], frame: number): T | undefined => ramps.filter((ramp) => ramp.frame <= frame).at(-1);
 const secondsSince = (ramp: Readonly<{ frame: number }>, frame: number): number => (frame - ramp.frame) / FPS;
 const windStrength = (scene: ScenarioScene): number => Math.min(1, Math.max(0, scene.wind?.strength ?? 0));
 const windSide = (scene: ScenarioScene): -1 | 1 => (scene.wind?.from === 'right' ? -1 : 1);
-const openNumber = (prop: PropInScene): number => Number(prop.open === true);
-const openOf = (scene: ScenarioScene, id: string): number | undefined => {
+const levelIn = (scene: ScenarioScene, id: string, level: Level): number | undefined => {
   const prop = scene.props?.find((item) => propIdOf(item) === id);
-  return prop === undefined ? undefined : openNumber(prop);
+  return prop === undefined ? undefined : level.of(prop);
 };
 
 const rampedWind = (ramp: WindRamp, frame: number): number => WindSway.rampedStrength(ramp.from, ramp.to, secondsSince(ramp, frame));
-const easedOpen = (ramp: OpenRamp, frame: number): number =>
-  ramp.from + (ramp.to - ramp.from) * MoveTiming.progressAt('smooth', secondsSince(ramp, frame) / OPEN_SECONDS);
+const eased = (ramp: LevelRamp, frame: number, level: Level): number =>
+  ramp.from + (ramp.to - ramp.from) * MoveTiming.progressAt('smooth', secondsSince(ramp, frame) / level.seconds);
 
 /** A change of wind starts from the strength blowing at that instant, so a change mid-ramp never jumps. */
 function windRamps(base: ScenarioScene, changes: readonly SceneChange[]): WindRamp[] {
@@ -58,25 +61,28 @@ function lightRamps(base: ScenarioScene, changes: readonly SceneChange[]): Ramp<
   }, [first]);
 }
 
-function openFrom(ramps: readonly OpenRamp[], frame: number, prop: PropInScene): number {
+/** The ramps of one kind of level (how open, how lit) so far. */
+type LevelTrack = Readonly<{ ramps: readonly LevelRamp[]; level: Level }>;
+
+function levelFrom({ ramps, level }: LevelTrack, frame: number, prop: PropInScene): number {
   const id = propIdOf(prop);
   const ramp = latest(ramps.filter((item) => item.id === id), frame);
-  return ramp === undefined ? openNumber(prop) : easedOpen(ramp, frame);
+  return ramp === undefined ? level.of(prop) : eased(ramp, frame, level);
 }
 
-/** A prop that opens or closes eases from how open it is at that instant. */
-function openRamps(changes: readonly SceneChange[]): OpenRamp[] {
-  return changes.reduce<OpenRamp[]>((ramps, { frame, before, after }) => {
+/** A prop that opens or closes, or switches its light, eases from its level at that instant. */
+function levelRamps(changes: readonly SceneChange[], level: Level): LevelRamp[] {
+  return changes.reduce<LevelRamp[]>((ramps, { frame, before, after }) => {
     const turned = (before.props ?? []).flatMap((prop) => {
-      const to = openOf(after, propIdOf(prop));
-      return to === undefined || to === openNumber(prop) ? [] : [{ id: propIdOf(prop), frame, from: openFrom(ramps, frame, prop), to }];
+      const to = levelIn(after, propIdOf(prop), level);
+      return to === undefined || to === level.of(prop) ? [] : [{ id: propIdOf(prop), frame, from: levelFrom({ ramps, level }, frame, prop), to }];
     });
     return [...ramps, ...turned];
   }, []);
 }
 
 export function rampsOf(base: ScenarioScene, changes: readonly SceneChange[]): Ramps {
-  return { wind: windRamps(base, changes), lights: lightRamps(base, changes), open: openRamps(changes) };
+  return { wind: windRamps(base, changes), lights: lightRamps(base, changes), open: levelRamps(changes, OPEN), lit: levelRamps(changes, LIT) };
 }
 
 /** The wind now, with the gentle share already applied (the drawing then calls `WindSway.of(…, 'standard')`). */
@@ -108,4 +114,7 @@ export function darknessAt(ramps: Ramps, frame: number): number {
 }
 
 /** How open a prop is, 0 to 1: its own state, or eased toward it after a change. */
-export const openAt = (ramps: Ramps, frame: number, prop: PropInScene): number => openFrom(ramps.open, frame, prop);
+export const openAt = (ramps: Ramps, frame: number, prop: PropInScene): number => levelFrom({ ramps: ramps.open, level: OPEN }, frame, prop);
+
+/** How lit a prop is, 0 to 1: its own light (on unless `lit: false`), or eased toward it after a change. */
+export const litAt = (ramps: Ramps, frame: number, prop: PropInScene): number => levelFrom({ ramps: ramps.lit, level: LIT }, frame, prop);

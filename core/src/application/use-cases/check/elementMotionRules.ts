@@ -1,7 +1,6 @@
 import type { Project } from '../../../domain/project/Project.ts';
-import { ELEMENT_MOTION_LIMITS, LIGHT_LIMITS } from '../../../domain/safety/ElementMotion.ts';
+import { ELEMENT_MOTION_LIMITS } from '../../../domain/safety/ElementMotion.ts';
 import type { CameraMoveJson } from '../../../domain/script/SceneElements.ts';
-import type { StageLight } from '../../../domain/script/StageElements.ts';
 import { MoveTiming } from '../../../domain/stage/MoveTiming.ts';
 import type { PlannedMove } from '../../../domain/stage/StageView.ts';
 import { Fps } from '../../../domain/values/Time.ts';
@@ -67,32 +66,6 @@ export function moveSpeedRule(dependencies: StageFacts): ProjectRule {
 export function moveComfortRule(dependencies: StageFacts): ProjectRule {
   return moveRule(dependencies, [nearLimit, slowedDown, cutShort]);
 }
-
-type LightChange = Readonly<{ frame: number; line: string }>;
-
-/** The frames where a run's light really changes (setting it to the light it has is no change). */
-function lightChanges(run: EstimatedRun): LightChange[] {
-  const start: Readonly<{ light: StageLight; changes: LightChange[] }> = { light: run.base.lights ?? 'on', changes: [] };
-  return run.events.reduce((walk, { frame, changes }) => {
-    const light = changes.lights;
-    if (light === undefined || light === walk.light) return walk;
-    return { light, changes: [...walk.changes, { frame, line: lineAt(run, frame).id() }] };
-  }, start).changes;
-}
-
-function blinks(run: EstimatedRun): Problem[] {
-  const changes = lightChanges(run);
-  return changes.slice(1).flatMap((change, order) => {
-    const first = changes[order]!;
-    const gap = (change.frame - first.frame) / FPS;
-    if (gap >= LIGHT_LIMITS.minimumGapSeconds) return [];
-    const message = `as luzes mudam de novo ${secondsText(gap)} s depois (fala ${first.line}): luz piscando pode causar ${HARM}; deixe ao menos 1 s entre mudanças`;
-    return [{ line: change.line, message }];
-  });
-}
-
-/** Two light changes in a run closer than `LIGHT_LIMITS.minimumGapSeconds`: errors (W5). */
-export const lightsBlinkRule: ProjectRule = (project) => estimatedRuns(project).flatMap(blinks);
 
 /** The frame of the first move of `who` in the run, if it walks in (`enter-*`) after the run starts. */
 function entranceOf(run: EstimatedRun, who: string): number | undefined {

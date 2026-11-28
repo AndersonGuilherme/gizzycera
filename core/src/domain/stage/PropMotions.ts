@@ -9,7 +9,7 @@ import { PROP_MOTION_PRESETS } from './propMotionPresets.ts';
 
 /**
  * One frame of a prop's life: the clock (`seconds`, `phase` offsets one item from the next), the wind's lean now
- * (degrees, already eased and halved in gentle mode, `0` when calm), how open it is (`0..1`), whether its light is on,
+ * (degrees, already eased and halved in gentle mode, `0` when calm), how open it is (`0..1`), how lit it is (`0..1`),
  * whether it is travelling along a path, and the project's motion mode. `windStrength` is the wind's ramped strength
  * now (`WindSway.rampedStrength`, 0..1, free of the motion mode; a wave only the wind drives grows and fades with it), always
  * given: a missing one would let a wind-only wave pop in at full strength. `windSeconds` is the wind blown so far
@@ -17,7 +17,7 @@ import { PROP_MOTION_PRESETS } from './propMotionPresets.ts';
  * started; spins turn by them so they never jump.
  */
 export type MotionMoment = Readonly<{
-  seconds: number; phase: number; windAngle: number; open: number; lit: boolean; moving: boolean; mode: MotionMode;
+  seconds: number; phase: number; windAngle: number; open: number; lit: number; moving: boolean; mode: MotionMode;
   windStrength: number; windSeconds?: number; travelSeconds?: number;
 }>;
 
@@ -88,7 +88,7 @@ const RULES: Readonly<Record<PropMotion, Rule>> = {
   spin: spinPose,
   bob: ({ facts, moment }) => ({ pose: { dy: -wave('bob', moment) * facts.viewBox.height } }),
   open: openPose,
-  light: ({ moment }) => ({ pose: { opacity: moment.lit ? 1 : DIM_OPACITY } }),
+  light: ({ moment }) => ({ pose: { opacity: DIM_OPACITY + (1 - DIM_OPACITY) * moment.lit } }),
 };
 
 /** The wind drives its motion while it leans, and a wind spin keeps its angle after the wind has blown. */

@@ -5,6 +5,7 @@
   <rect x="2" y="2" width="80" height="96" rx="6" fill="var(--c-body)"/>
   <rect x="8" y="7" width="68" height="40" rx="2.5" fill="#2a2f35" data-chalk="none"/>
   <g id="screen">
+    <rect x="9" y="8" width="66" height="38" rx="2.5" fill="var(--c-screen)" opacity="0.45" data-chalk="none" data-glow="soft"/>
     <rect x="11" y="10" width="62" height="34" rx="1.5" fill="var(--c-screen)" data-chalk="none"/>
     <rect x="16" y="15" width="22" height="15" rx="1.5" fill="#ffffff" opacity="0.6" data-chalk="none"/>
     <path d="M43 17 L67 17" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.65"/>

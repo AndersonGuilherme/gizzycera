@@ -79,3 +79,11 @@ test('size limits: file, shapes, nesting depth and path data, each naming the fi
   const long = `M0 0 ${'L1 1 '.repeat(4100)}Z`;
   assert.throws(() => parsePropSvg(svg(`<path d="${long}" fill="none"/>`), 'long.svg'), /long\.svg: .*20000 caracteres/);
 });
+
+test('data-glow="soft" marks a soft halo, the shapes a lit prop redraws over a dark room; another value is refused', () => {
+  const { art } = parsePropSvg(svg('<g id="glow"><ellipse cx="50" cy="50" rx="40" ry="30" fill="#ffd98a" opacity="0.2" data-glow="soft"/><circle cx="50" cy="50" r="5" fill="#ffd98a"/></g>'), 'lamp.svg');
+  const [halo, bulb] = art.parts[0]!.shapes;
+  assert.equal(halo!.glow, true);
+  assert.equal(bulb!.glow, undefined);
+  assert.throws(() => parsePropSvg(svg('<circle cx="5" cy="5" r="5" fill="#ffffff" data-glow="yes"/>'), 'lamp.svg'), /lamp\.svg: data-glow "yes" inválido \(use "soft"/);
+});

@@ -2589,7 +2589,8 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
                 "slot": "glow"
               },
               "chalk": false,
-              "opacity": 0.2
+              "opacity": 0.2,
+              "glow": true
             },
             {
               "d": "M17,50 L63,50 L78,150 L2,150 L17,50 Z",
@@ -2597,7 +2598,8 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
                 "slot": "glow"
               },
               "chalk": false,
-              "opacity": 0.16
+              "opacity": 0.16,
+              "glow": true
             },
             {
               "d": "M47,51 C47,53.49 43.87,55.5 40,55.5 C36.13,55.5 33,53.49 33,51 C33,48.51 36.13,46.5 40,46.5 C43.87,46.5 47,48.51 47,51 Z",
@@ -2611,6 +2613,15 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
                 },
                 "width": 1.2
               }
+            },
+            {
+              "d": "M53,52 C53,56.42 47.18,60 40,60 C32.82,60 27,56.42 27,52 C27,47.58 32.82,44 40,44 C47.18,44 53,47.58 53,52 Z",
+              "fill": {
+                "slot": "glow"
+              },
+              "chalk": false,
+              "opacity": 0.4,
+              "glow": true
             }
           ],
           "parts": []
@@ -2757,6 +2768,15 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         {
           "id": "screen",
           "shapes": [
+            {
+              "d": "M11.5,8 L72.5,8 C73.88,8 75,9.12 75,10.5 L75,43.5 C75,44.88 73.88,46 72.5,46 L11.5,46 C10.12,46 9,44.88 9,43.5 L9,10.5 C9,9.12 10.12,8 11.5,8 Z",
+              "fill": {
+                "slot": "screen"
+              },
+              "chalk": false,
+              "opacity": 0.45,
+              "glow": true
+            },
             {
               "d": "M12.5,10 L71.5,10 C72.33,10 73,10.67 73,11.5 L73,42.5 C73,43.33 72.33,44 71.5,44 L12.5,44 C11.67,44 11,43.33 11,42.5 L11,11.5 C11,10.67 11.67,10 12.5,10 Z",
               "fill": {
@@ -3126,6 +3146,15 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         {
           "id": "screen",
           "shapes": [
+            {
+              "d": "M12,13 L38,13 C40.21,13 42,14.79 42,17 L42,71 C42,73.21 40.21,75 38,75 L12,75 C9.79,75 8,73.21 8,71 L8,17 C8,14.79 9.79,13 12,13 Z",
+              "fill": {
+                "slot": "screen"
+              },
+              "chalk": false,
+              "opacity": 0.45,
+              "glow": true
+            },
             {
               "d": "M13,15 L37,15 C38.66,15 40,16.34 40,18 L40,70 C40,71.66 38.66,73 37,73 L13,73 C11.34,73 10,71.66 10,70 L10,18 C10,16.34 11.34,15 13,15 Z",
               "fill": {
@@ -4500,6 +4529,15 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         {
           "id": "screen",
           "shapes": [
+            {
+              "d": "M24,37 L68,37 C73.52,37 78,41.48 78,47 L78,71 C78,76.52 73.52,81 68,81 L24,81 C18.48,81 14,76.52 14,71 L14,47 C14,41.48 18.48,37 24,37 Z",
+              "fill": {
+                "slot": "screen"
+              },
+              "chalk": false,
+              "opacity": 0.45,
+              "glow": true
+            },
             {
               "d": "M25,39 L67,39 C71.97,39 76,43.03 76,48 L76,70 C76,74.97 71.97,79 67,79 L25,79 C20.03,79 16,74.97 16,70 L16,48 C16,43.03 20.03,39 25,39 Z",
               "fill": {

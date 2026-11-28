@@ -27,8 +27,8 @@ const IN_LAYER: Readonly<Record<PropLayer, (prop: PlacedProp, stage: Stage) => b
 const Held: FC<Readonly<{ follow?: BodyFollow; children: ReactNode }>> = ({ follow, children }) =>
   follow === undefined ? <>{children}</> : <AbsoluteFill style={follow}>{children}</AbsoluteFill>;
 
-// `only`: just these parts of it (its glow over the night).
-const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage; only?: readonly string[] }>> = ({ prop, props, only }) => {
+// `halos`: only its soft halos (its light over the night).
+const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage; halos?: boolean }>> = ({ prop, props, halos }) => {
   const asset = propAsset(prop.prop);
   if (asset === undefined) return null;
   const holder = prop.heldBy === undefined ? undefined : props.holders.get(prop.heldBy);
@@ -37,7 +37,7 @@ const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage; only?: readonly str
   return (
     <Held follow={holder?.follow}>
       <div style={{ position: 'absolute', left: corner.x, top: corner.y }}>
-        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} only={only} />
+        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} halos={halos} />
       </div>
     </Held>
   );
@@ -53,12 +53,15 @@ export const HeldProps: FC<Readonly<{ holder: string; stage: Stage }>> = ({ hold
   <>{stage.view.props.filter((prop) => prop.heldBy === holder).map((prop) => <OnStage key={prop.id} prop={prop} props={stage} />)}</>
 );
 
-/** Over the stage lights: the glow of each lit lamp or screen again, as strong as the room is dark (`glowPass`). */
+/**
+ * Over the stage lights: the soft halos of each lit lamp or screen again, as strong as it glows (`glowPass`). The lamp
+ * and the screen themselves stay in their layer, behind whoever stands in front of them.
+ */
 export const GlowLayer: FC<Stage> = (stage) => (
   <>
-    {glowingProps(stage.view).map(({ prop, parts, strength }) => (
+    {glowingProps(stage.view).map(({ prop, strength }) => (
       <div key={prop.id} style={{ opacity: strength }}>
-        <OnStage prop={prop} props={stage} only={parts} />
+        <OnStage prop={prop} props={stage} halos />
       </div>
     ))}
   </>

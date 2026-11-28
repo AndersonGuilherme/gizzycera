@@ -6,7 +6,7 @@ import type { PlacedExtra, PlacedProp, StageView } from '../../../src/domain/sta
 import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
 
 const placed = (id: string, extra: Partial<PlacedProp> = {}): PlacedProp => ({
-  id, prop: id, ground: { x: 500, y: 800 }, height: 200, layer: 'front', colors: {}, open: 0, lit: true, moving: false, travelSeconds: 0, ...extra,
+  id, prop: id, ground: { x: 500, y: 800 }, height: 200, layer: 'front', colors: {}, open: 0, lit: 1, moving: false, travelSeconds: 0, ...extra,
 });
 const viewOf = (props: readonly PlacedProp[], extras: readonly PlacedExtra[] = []): StageView => ({
   props, extras, shifts: [], pointing: [], wind: { strength: 0, side: 1 }, blowing: { strength: 0, seconds: 0 }, darkness: 0,

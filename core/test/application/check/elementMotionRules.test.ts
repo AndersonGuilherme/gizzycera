@@ -86,6 +86,19 @@ test('lights on two short lines in a row are a line and its pause apart: no blin
   assert.doesNotMatch(messages(errors), /as luzes mudam/);
 });
 
+test('a prop switched off and on again within a second blinks: an error naming it', () => {
+  const { errors } = check(stageProject([{ text: 'Apaga [e] [acende].', scene: BALL_FIELD, beats: [{ props: [{ id: 'ball', lit: false }] }, { props: [{ id: 'ball', lit: true }] }] }]));
+  assert.match(messages(errors), /a luz de "ball" muda de novo .* s depois \(fala 1\): luz piscando pode causar/);
+});
+
+test('a prop switched a line apart, set again to the light it has, or two props switched together do not blink', () => {
+  const twoBalls: ScenarioScene = { ...BALL_FIELD, props: [{ prop: 'ball', position: 'center' }, { prop: 'ball', id: 'other', position: 'left' }] };
+  const { errors } = check(stageProject([
+    { scene: twoBalls, props: [{ id: 'ball', lit: false }, { id: 'other', lit: false }] }, { props: [{ id: 'ball', lit: false }] }, { props: [{ id: 'ball', lit: true }] },
+  ]));
+  assert.doesNotMatch(messages(errors), /a luz de/);
+});
+
 test('an automatic exit on the last line of a scene has the line pause to finish: not cut', () => {
   const ballLeft: ScenarioScene = { ...BALL_FIELD, props: [{ prop: 'ball', position: 'left' }] };
   const { warnings } = check(stageProject([{ scene: ballLeft }, { text: 'Lá vai a bola.', moves: [{ who: 'ball', path: 'exit-right' }] }, { scene: { ...BALL_FIELD, props: [] } }]));

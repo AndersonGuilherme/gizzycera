@@ -21,7 +21,7 @@ type HandOff = Readonly<{ prop: string; kind: MoveKind; changes: StageChanges }>
 /** A part of an event that `StageState` accepted: the state it leaves, the move it plans and the moment that starts at. */
 type Accepted = Readonly<{ next: StageState; spec: MoveSpec; start: Moment }>;
 
-const NO_RAMPS: Ramps = { wind: [], lights: [], open: [] };
+const NO_RAMPS: Ramps = { wind: [], lights: [], open: [], lit: [] };
 const accepted = (before: StageState, after: StageState): boolean => after.problems().length === before.problems().length;
 const momentAt = (link: Link, replay: Replay): Moment =>
   momentOf({ flights: link.flights, stage: stageOf(link.state, replay), frame: link.frame, replay, ramps: NO_RAMPS });

@@ -94,6 +94,12 @@ function chalkOf(tag: SvgTag, file: string): boolean {
   return value === undefined;
 }
 
+function glowOf(tag: SvgTag, file: string): boolean {
+  const value = tag.attributes['data-glow'];
+  if (value !== undefined && value !== 'soft') throw svgError(file, `data-glow "${value}" inválido (use "soft" para um halo de luz)`);
+  return value === 'soft';
+}
+
 /** Whether this element draws a shape (and so has no children). */
 export const isShape = (name: string): boolean => Object.hasOwn(OUTLINES, name);
 
@@ -103,5 +109,5 @@ export function shapeOf(tag: SvgTag, file: string): PropShape {
   const shape: PropShape = { 'd': outlineOf(tag, file), fill: paintOf(tag, 'fill', file), chalk: chalkOf(tag, file) };
   const stroke = strokeOf(tag, file);
   const opacity = opacityOf(tag, file);
-  return { ...shape, ...(stroke && { stroke }), ...(opacity !== undefined && { opacity }) };
+  return { ...shape, ...(stroke && { stroke }), ...(opacity !== undefined && { opacity }), ...(glowOf(tag, file) && { glow: true as const }) };
 }

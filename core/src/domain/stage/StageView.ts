@@ -18,7 +18,7 @@ export { POINT_SECONDS } from './Postures.ts';
 export type AnchorResolver = (character: string, anchor: CharacterAnchor, posture: Posture) => Point | undefined;
 export type StageContext = Readonly<{ aspect: AspectRatio; motion: MotionMode; facts: ElementLookup; anchorOf: AnchorResolver }>;
 
-/** A prop on the frame: `ground` and `height` in video px, `open` from 0 (closed) to 1. */
+/** A prop on the frame: `ground` and `height` in video px, `open` from 0 (closed) to 1, `lit` from 0 (off) to 1. */
 export type PlacedProp = Readonly<{
   id: string;
   prop: string;
@@ -29,7 +29,7 @@ export type PlacedProp = Readonly<{
   colors: Readonly<Record<string, string>>;
   motion?: PropMotion;
   open: number;
-  lit: boolean;
+  lit: number;
   moving: boolean;
   /** Seconds since its current move started (0 when it is still): a spin while it travels turns by this. */
   travelSeconds: number;

@@ -8,7 +8,8 @@ export type Paint = Readonly<{ slot: string }> | Readonly<{ color: string }> | '
  * One outline of a drawing, as absolute path data: filled (then chalk-outlined, unless `chalk` is false), or a line
  * (`fill` "none" with a `stroke`) drawn in chalk in its own paint and width.
  */
-export type PropShape = Readonly<{ d: string; fill: Paint; stroke?: Readonly<{ paint: Paint; width: number }>; chalk: boolean; opacity?: number }>;
+/** `glow`: a soft halo of a light (`data-glow="soft"`), drawn again over a dark room while its prop is lit. */
+export type PropShape = Readonly<{ d: string; fill: Paint; stroke?: Readonly<{ paint: Paint; width: number }>; chalk: boolean; opacity?: number; glow?: true }>;
 
 /** A named part a motion can move, turned around its `pivot` (view box units); parts nest. */
 export type PropPart = Readonly<{ id: string; pivot?: Point; shapes: readonly PropShape[]; parts: readonly PropPart[] }>;

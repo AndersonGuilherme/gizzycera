@@ -9,7 +9,8 @@ import { beatRule, firstSceneRule, presenterRule, storyOpeningRule } from './che
 import { presenterCoverRule, scenarioCoverRule } from './check/coverRules.ts';
 import { elementIdRule, stageReferenceRule } from './check/elementRules.ts';
 import { handRule } from './check/handRules.ts';
-import { lightsBlinkRule, moveComfortRule, moveSpeedRule, waitingTargetRule } from './check/elementMotionRules.ts';
+import { moveComfortRule, moveSpeedRule, waitingTargetRule } from './check/elementMotionRules.ts';
+import { lightsBlinkRule } from './check/lightRules.ts';
 import { pathFrameRule, pathPeakRule } from './check/pathFrameRules.ts';
 import { elementCoverRule, elementFrameRule } from './check/elementCoverRules.ts';
 import { heldPropRule } from './check/heldPropRules.ts';

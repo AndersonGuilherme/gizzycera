@@ -125,17 +125,25 @@ test('props get their size, colours and layer from the library; the room lights 
   const view = StageFrames.of({ base: scene, events: [{ frame: 0, changes: { lights: 'off', open: { prop: 'door' } } }] }, context()).at(30);
   assert.equal(view.props.length, 2);
   assert.ok(Math.abs(ball(view).height - ElementPlacement.characterHeight(WIDE) * 0.2 * 2) < 1e-9);
-  assert.deepEqual(ball(view).colors, { main: '#000000' }); assert.equal(ball(view).lit, true);
+  assert.deepEqual(ball(view).colors, { main: '#000000' }); assert.equal(ball(view).lit, 1);
   const door = view.props.find(({ id }) => id === 'door')!;
   assert.equal(door.layer, 'front'); assert.equal(door.open, 1);
 });
 test('a lamp stays lit while the room lights are off, and only its own "lit": false switches it off', () => {
   const scene: ScenarioScene = { ...BASE, lights: 'off', props: [{ prop: 'ball', position: 'center' }, { prop: 'door', position: 'far-left', lit: false }] };
   const view = StageFrames.of({ base: scene, events: [{ frame: 10, changes: { props: [{ id: 'ball', lit: false }, { id: 'door', lit: true }] } }] }, context());
-  assert.equal(ball(view.at(0)).lit, true);
-  assert.equal(view.at(0).props.find(({ id }) => id === 'door')!.lit, false);
-  assert.equal(ball(view.at(20)).lit, false);
-  assert.equal(view.at(20).props.find(({ id }) => id === 'door')!.lit, true);
+  assert.equal(ball(view.at(0)).lit, 1);
+  assert.equal(view.at(0).props.find(({ id }) => id === 'door')!.lit, 0);
+  assert.equal(ball(view.at(40)).lit, 0);
+  assert.equal(view.at(40).props.find(({ id }) => id === 'door')!.lit, 1);
+});
+test('a prop switched off fades over the light ramp (0.8 s), eased, never in one frame', () => {
+  const view = frames([{ frame: 10, changes: { props: [{ id: 'ball', lit: false }] } }]);
+  assert.equal(ball(view.at(10)).lit, 1);
+  const half = ball(view.at(22)).lit;
+  assert.ok(half > 0.2 && half < 0.8, `${half}`);
+  assert.ok(ball(view.at(11)).lit > 0.95);
+  assert.equal(ball(view.at(10 + 24)).lit, 0);
 });
 test('extras stand on their spot and walk along their moves', () => {
   const scene: ScenarioScene = { ...BASE, extras: [{ animal: 'cat', position: 'far-right' }] };

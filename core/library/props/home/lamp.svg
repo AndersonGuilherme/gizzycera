@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 160">
   <!-- A floor lamp: a domed shade with a scalloped hem on a slim pole and a round foot. The glow (a soft halo, a beam
-       to the floor and the bulb) is a part of its own, drawn behind, so it dims when the lights go off. -->
+       to the floor and the bulb) is a part of its own, drawn behind, so it dims when the lamp goes off. Its soft shapes
+       (data-glow) are drawn again over a dark room. -->
   <g id="glow">
-    <ellipse cx="40" cy="34" rx="33" ry="30" fill="var(--c-glow)" opacity="0.2" data-chalk="none"/>
-    <path d="M17 50 L63 50 L78 150 L2 150 Z" fill="var(--c-glow)" opacity="0.16" data-chalk="none"/>
+    <ellipse cx="40" cy="34" rx="33" ry="30" fill="var(--c-glow)" opacity="0.2" data-chalk="none" data-glow="soft"/>
+    <path d="M17 50 L63 50 L78 150 L2 150 Z" fill="var(--c-glow)" opacity="0.16" data-chalk="none" data-glow="soft"/>
     <ellipse cx="40" cy="51" rx="7" ry="4.5" fill="var(--c-glow)" stroke="#d99a2b" stroke-width="1.2"/>
+    <ellipse cx="40" cy="52" rx="13" ry="8" fill="var(--c-glow)" opacity="0.4" data-chalk="none" data-glow="soft"/>
   </g>
   <rect x="38" y="56" width="4" height="90" rx="2" fill="var(--c-base)"/>
   <ellipse cx="40" cy="100" rx="5" ry="3" fill="var(--c-base)"/>

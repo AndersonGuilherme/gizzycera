@@ -4,6 +4,7 @@
   <rect x="19" y="8.5" width="12" height="2.5" rx="1.25" fill="#000000" opacity="0.35" data-chalk="none"/>
   <rect x="18" y="78.5" width="14" height="3" rx="1.5" fill="#ffffff" opacity="0.3" data-chalk="none"/>
   <g id="screen">
+    <rect x="8" y="13" width="34" height="62" rx="4" fill="var(--c-screen)" opacity="0.45" data-chalk="none" data-glow="soft"/>
     <rect x="10" y="15" width="30" height="58" rx="3" fill="var(--c-screen)" data-chalk="none"/>
     <path d="M13 21 L30 21 Q33 21 33 24 L33 29 Q33 32 30 32 L17 32 L13.5 35 L14.5 32 Q13 32 13 29 Z" fill="#ffffff" opacity="0.75" data-chalk="none"/>
     <path d="M37 40 L21 40 Q18 40 18 43 L18 48 Q18 51 21 51 L33 51 L36.5 54 L35.5 51 Q37 51 37 48 Z" fill="#ffffff" opacity="0.55" data-chalk="none"/>

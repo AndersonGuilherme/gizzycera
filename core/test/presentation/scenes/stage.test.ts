@@ -96,7 +96,7 @@ test('a held prop faces the way its holder faces, its grip still in the hand, an
   const holders = holdersOf(drawnFigures(SPOTS, view, { stateOf: standing, cast: CAST }), view);
   assert.deepEqual([holders.get('nina')?.side, holders.get('pino')?.side, holders.get('pino')?.height], [1, -1, SPOTS[1]!.height]);
   const KITE = LIBRARY.prop('kite')!;
-  const prop: PlacedProp = { id: 'k', prop: 'kite', ground: { x: 500, y: 700 }, height: 200, layer: 'front', heldBy: 'pino', colors: {}, open: 0, lit: true, moving: false, travelSeconds: 0 };
+  const prop: PlacedProp = { id: 'k', prop: 'kite', ground: { x: 500, y: 700 }, height: 200, layer: 'front', heldBy: 'pino', colors: {}, open: 0, lit: 1, moving: false, travelSeconds: 0 };
   const grip = PropFrame.of(KITE).pointFor(prop.ground, prop.height, KITE.anchors.grip!);
   const facing = propPlacing(prop, KITE, { holder: { side: -1, height: 640 }, figureHeight: 700 });
   assert.equal(facing.side, -1);

@@ -73,3 +73,15 @@ test('every part that opens, spins, sways or flutters turns at a pivot of its ow
     turning.forEach((id) => assert.ok(parts.find((part) => part.id === id)?.pivot, `${asset.id}/${id}`));
   }
 });
+
+test('the lamp, the TV, the phone and the laptop have a soft halo (data-glow) inside their light parts, and nothing else does', () => {
+  const partsOf = (parts: readonly PropPart[]): PropPart[] => parts.flatMap((part) => [part, ...partsOf(part.parts)]);
+  for (const asset of PROP_ASSETS) {
+    const lightParts = new Set(asset.motions.light?.parts ?? []);
+    const inLight = partsOf(asset.art.parts).filter(({ id }) => lightParts.has(id)).flatMap(({ shapes }) => shapes);
+    const everywhere = allShapes(asset.art);
+    const halos = everywhere.filter(({ glow }) => glow);
+    assert.ok(halos.every((halo) => inLight.includes(halo)), `${asset.id}: a halo outside its light parts`);
+    assert.equal(halos.length > 0, ['lamp', 'tv', 'phone', 'laptop'].includes(asset.id), asset.id);
+  }
+});

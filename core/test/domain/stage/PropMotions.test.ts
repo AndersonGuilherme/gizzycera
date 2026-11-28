@@ -13,7 +13,7 @@ const FACTS: PropFacts = {
   viewBox: { x: 0, y: 0, width: 100, height: 100 }, ground: { x: 50, y: 100 }, anchors: { grip: { x: 50, y: 50 } }, colors: {}, motions: {}, layer: 'front',
 };
 const KITE: PropFacts = { ...FACTS, motions: { flutter: { parts: ['tail'] }, sway: {} }, wind: 'flutter' };
-const moment = (extra: Partial<MotionMoment> = {}): MotionMoment => ({ seconds: 0, phase: 0, windAngle: 0, open: 0, lit: true, moving: false, mode: 'standard', windStrength: 1, ...extra });
+const moment = (extra: Partial<MotionMoment> = {}): MotionMoment => ({ seconds: 0, phase: 0, windAngle: 0, open: 0, lit: 1, moving: false, mode: 'standard', windStrength: 1, ...extra });
 const over = (pick: (seconds: number) => number) => Array.from({ length: 301 }, (_v, i) => pick(i / 30));
 
 test('every repeating preset stays at or under the 1 Hz wind cap', () => {
@@ -144,8 +144,10 @@ test('open turns or squeezes its part by how open it is; light dims an unlit par
   assert.equal(PropMotions.posesOf(DOOR, undefined, moment({ open: 0 }))['leaf']?.scaleX, 1);
   assert.equal(PropMotions.posesOf(DOOR, undefined, moment({ open: 1 }))['leaf']?.scaleX, 0.15);
   const LAMP: PropFacts = { ...FACTS, motions: { light: { parts: ['glow'] } } };
-  assert.equal(PropMotions.posesOf(LAMP, undefined, moment({ lit: false }))['glow']?.opacity, 0.25);
-  assert.equal(PropMotions.posesOf(LAMP, undefined, moment({ lit: true }))['glow']?.opacity, 1);
+  assert.equal(PropMotions.posesOf(LAMP, undefined, moment({ lit: 0 }))['glow']?.opacity, 0.25);
+  assert.equal(PropMotions.posesOf(LAMP, undefined, moment({ lit: 1 }))['glow']?.opacity, 1);
+  // half way through its ramp, half way from dim to full
+  assert.equal(PropMotions.posesOf(LAMP, undefined, moment({ lit: 0.5 }))['glow']?.opacity, 0.625);
 });
 
 // F10: a squeeze alone does not also turn; a given angle (or no squeeze) turns.
@@ -160,7 +162,7 @@ test('open with a squeeze does not turn; open turns by its angle, or −100° by
 
 test('poses on the same part add their turns and multiply their squeeze and fade', () => {
   const LANTERN: PropFacts = { ...FACTS, motions: { sway: { parts: ['body'] }, open: { parts: ['body'], angle: 10 }, light: { parts: ['body'] } } };
-  const pose = PropMotions.posesOf(LANTERN, 'sway', moment({ open: 1, lit: false }));
+  const pose = PropMotions.posesOf(LANTERN, 'sway', moment({ open: 1, lit: 0 }));
   assert.deepEqual(pose['body'], { rotate: 10, opacity: 0.25 });
 });
 

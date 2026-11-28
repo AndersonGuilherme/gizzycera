@@ -5,7 +5,7 @@ import { ElementPlacement } from './ElementPlacement.ts';
 import type { CharacterShift, PlacedExtra, PlacedProp } from './StageView.ts';
 import { extraIdOf, extraIn, kindIn, propIdOf, propIn, type StageScene } from './elementList.ts';
 import { endedBy, FPS, placeKey, pointNow, runsAt, shiftFrom, waitingAt, type Flight, type Replay } from './stageFlight.ts';
-import { openAt, type Ramps } from './stageRamps.ts';
+import { litAt, openAt, type Ramps } from './stageRamps.ts';
 import { castOf, elementPoint, propGround, propHeight, type Where } from './stagePixels.ts';
 import { spotOf } from './stagePlaces.ts';
 
@@ -117,7 +117,7 @@ function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<Pla
   const holder = moving ? flight.spec.grasp : prop.at?.of;
   const held = holder === undefined ? {} : { heldBy: holder };
   const motion = prop.motion && { motion: prop.motion };
-  const [open, lit] = [openAt(moment.ramps, moment.frame, prop), prop.lit !== false];
+  const [open, lit] = [openAt(moment.ramps, moment.frame, prop), litAt(moment.ramps, moment.frame, prop)];
   return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving, travelSeconds };
 }
 

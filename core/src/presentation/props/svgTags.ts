@@ -1,7 +1,7 @@
 /** One tag of a prop drawing: `open` (`<g>`), `close` (`</g>`) or `empty` (`<path/>`). */
 export type SvgTag = Readonly<{ name: string; attributes: Readonly<Record<string, string>>; kind: 'open' | 'close' | 'empty' }>;
 
-const PAINT = ['fill', 'stroke', 'stroke-width', 'data-chalk', 'opacity'];
+const PAINT = ['fill', 'stroke', 'stroke-width', 'data-chalk', 'data-glow', 'opacity'];
 /** The SVG subset of the library: each element with the attributes it may carry. */
 const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   svg: ['xmlns', 'viewBox'],

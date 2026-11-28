@@ -9,7 +9,7 @@ import type { Ramps } from './stageRamps.ts';
 /** The run replayed up to a step: the state on stage and every flight so far. */
 export type Replayed = Readonly<{ state: StageState; flights: readonly Flight[] }>;
 
-const NO_RAMPS: Ramps = { wind: [], lights: [], open: [] };
+const NO_RAMPS: Ramps = { wind: [], lights: [], open: [], lit: [] };
 const STILL: Point = { x: 0, y: 0 };
 
 /**

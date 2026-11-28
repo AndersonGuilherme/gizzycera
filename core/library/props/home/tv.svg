@@ -11,6 +11,7 @@
   <rect x="86" y="31" width="16" height="56" rx="10" fill="#000000" opacity="0.13" data-chalk="none"/>
   <rect x="12" y="35" width="68" height="48" rx="11" fill="#2a2f35" data-chalk="none"/>
   <g id="screen">
+    <rect x="14" y="37" width="64" height="44" rx="10" fill="var(--c-screen)" opacity="0.45" data-chalk="none" data-glow="soft"/>
     <rect x="16" y="39" width="60" height="40" rx="9" fill="var(--c-screen)" data-chalk="none"/>
     <path d="M22 52 C23 46 27 43 33 43" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.55"/>
     <path d="M22 59 L22 57" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.55"/>
