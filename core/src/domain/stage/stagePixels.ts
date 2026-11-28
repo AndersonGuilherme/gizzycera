@@ -8,10 +8,19 @@ import { spotOf } from './stagePlaces.ts';
 import type { StageContext } from './StageView.ts';
 
 /**
- * A stage state with what it is drawn with. `shiftOf` is how far a character's feet are from its spot in the track's
- * base scene, where `anchorOf` finds its anchors: a held prop follows its holder's walk.
+ * A stage state with what it is drawn with. `cast` is the state with every character of the base scene still in it (those
+ * gone keep their base place), so the ones who stay keep their spots when another walks off. `shiftOf` is how far a
+ * character's feet are from its spot in the base scene, where `anchorOf` finds its anchors: a held prop follows its
+ * holder's walk.
  */
-export type Where = Readonly<{ stage: StageScene; context: StageContext; shiftOf: (character: string) => Point }>;
+export type Where = Readonly<{ stage: StageScene; cast: StageScene; context: StageContext; shiftOf: (character: string) => Point }>;
+
+/** `stage` with the characters of `base` that have left put back in their base place, for laying out the others. */
+export function castOf(stage: StageScene, base: StageScene): StageScene {
+  const now = new Map(stage.scene.characters.map((character) => [character.character, character]));
+  const characters = base.scene.characters.map((character) => now.get(character.character) ?? character);
+  return { ...stage, scene: { ...stage.scene, characters } };
+}
 
 // A prop held by a prop held by …: deeper than this is a loop in the script, and the prop is not drawn.
 const HOLD_DEPTH = 4;
@@ -21,7 +30,7 @@ export const propHeight = (where: Where, prop: PropInScene, facts: PropFacts): n
   facts.size * ElementPlacement.characterHeight(where.context.aspect) * (prop.scale ?? 1);
 
 export function characterFeet(where: Where, id: string): Point | undefined {
-  const spot = spotOf(where.stage, id);
+  const spot = kindIn(where.stage.scene, id) === 'character' ? spotOf(where.cast, id) : undefined;
   return spot === undefined ? undefined : { x: spot.x, y: spot.y };
 }
 

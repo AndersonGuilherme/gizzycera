@@ -6,7 +6,7 @@ import type { CharacterShift, PlacedExtra, PlacedProp } from './StageView.ts';
 import { extraIdOf, extraIn, kindIn, propIdOf, propIn, type StageScene } from './elementList.ts';
 import { endedBy, placeKey, pointNow, runsAt, shiftFrom, type Flight, type Replay } from './stageFlight.ts';
 import { openAt, type Ramps } from './stageRamps.ts';
-import { elementPoint, propGround, propHeight, type Where } from './stagePixels.ts';
+import { castOf, elementPoint, propGround, propHeight, type Where } from './stagePixels.ts';
 import { spotOf } from './stagePlaces.ts';
 
 export type Feet = Readonly<{ feet: Point; moving: boolean }>;
@@ -39,10 +39,10 @@ function timingOf(flights: readonly Flight[], frame: number): Timing {
 }
 
 /** A character's feet: along its move, on its spot, or (gone) where its exit ended. */
-function feetAt(timing: Timing, stage: StageScene, character: string): Feet | undefined {
+function feetAt(timing: Timing, where: Pick<Where, 'stage' | 'cast'>, character: string): Feet | undefined {
   const flight = timing.active.get(character);
   if (flight !== undefined) return { feet: pointNow(flight, timing.frame, UNSHIFTED), moving: true };
-  const spot = spotPoint(stage, character);
+  const spot = kindIn(where.stage.scene, character) === 'character' ? spotPoint(where.cast, character) : undefined;
   if (spot !== undefined) return { feet: spot, moving: false };
   const ended = timing.ended.get(character)?.move.path.end();
   return ended === undefined ? undefined : { feet: ended, moving: false };
@@ -50,13 +50,14 @@ function feetAt(timing: Timing, stage: StageScene, character: string): Feet | un
 
 export function momentOf(scope: Scope): Moment {
   const timing = timingOf(scope.flights, scope.frame);
+  const placing = { stage: scope.stage, cast: castOf(scope.stage, scope.replay.base) };
   const characters = scope.replay.base.scene.characters.map(({ character }) => character);
   const feet = new Map(characters.flatMap((character) => {
-    const now = feetAt(timing, scope.stage, character);
+    const now = feetAt(timing, placing, character);
     return now === undefined ? [] : [[character, now] as const];
   }));
   const shiftOf = (character: string): Point => shiftFrom(spotPoint(scope.replay.base, character), feet.get(character)?.feet);
-  return { ...timing, feet, ramps: scope.ramps, where: { stage: scope.stage, context: scope.replay.context, shiftOf } };
+  return { ...timing, feet, ramps: scope.ramps, where: { ...placing, context: scope.replay.context, shiftOf } };
 }
 
 /** The characters whose feet are off their base spot, or moving. */
@@ -100,7 +101,8 @@ function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<Pla
   const id = propIdOf(prop);
   const flight = moment.active.get(id);
   const moving = flight !== undefined;
-  const held = (moving && flight.spec.grasp === undefined) || prop.at === undefined ? {} : { heldBy: prop.at.of };
+  const holder = moving ? flight.spec.grasp : prop.at?.of;
+  const held = holder === undefined ? {} : { heldBy: holder };
   const motion = prop.motion && { motion: prop.motion };
   const [open, lit] = [openAt(moment.ramps, moment.frame, prop), moment.where.stage.scene.lights !== 'off'];
   return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving };

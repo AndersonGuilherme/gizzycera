@@ -10,7 +10,7 @@ import { momentOf, type Scope } from './stageLayout.ts';
 const SHORTEST = 1e-6;
 // An aimed flight too fast for its cap is stretched by this, at most this many times.
 const STRETCH = 1.25;
-const TRIES = 12;
+const TRIES = 20;
 const { travelPerSecond, throwPeakPerSecond, gentleShare } = ELEMENT_MOTION_LIMITS;
 
 function unlessDomainError(error: unknown): undefined {

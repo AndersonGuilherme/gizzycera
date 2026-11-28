@@ -21,10 +21,14 @@ export type MoveSpec = Readonly<{
   from?: Point;
   to?: Point;
   points?: readonly Point[];
-  /** A hold easing the prop into the hand: it is already held (drawn `heldBy`) while it eases. */
-  grasp?: true;
+  /** A hold easing the prop into this character's hand: it is already held (drawn `heldBy` it) while it eases. */
+  grasp?: string;
 }>;
-/** The end of a flight follows `holder`'s hand: it is shifted by how far the holder walked since `shift` was taken, blended in. */
+/**
+ * The flight follows `holder`'s hand: the whole path is carried along by how far the holder walked since `shift` was
+ * taken, so it starts where it was drawn and lands in the hand where it is. (A blend that grows with the progress would
+ * add the walk again on top of it, and could never be slowed under the cap while the holder walks.)
+ */
 export type Aim = Readonly<{ holder: string; shift: Point }>;
 /**
  * A planned move as it is drawn: the state it starts from, the place it rests on when it ends unheld (`placeKey`), the
@@ -47,13 +51,13 @@ export const runsAt = (flight: Flight, frame: number): boolean => flight.move.st
 /** Ended on its own (not cut by a later move). */
 export const endedBy = (flight: Flight, frame: number): boolean => flight.until === undefined && flight.move.start + flight.move.frames <= frame;
 
-/** The point drawn at `frame`: along the path, plus (aimed) the share of the holder's walk since the flight was planned. */
+/** The point drawn at `frame`: along the path, plus (aimed) the holder's walk since the flight was planned. */
 export function pointNow(flight: Flight, frame: number, shiftOf: ShiftOf): Point {
   const progress = MoveTiming.progressAt(flight.move.easing, (frame - flight.move.start) / flight.move.frames);
   const point = flight.move.path.pointAt(progress);
   if (flight.aim === undefined) return point;
   const walked = shiftFrom(flight.aim.shift, shiftOf(flight.aim.holder));
-  return { x: point.x + walked.x * progress, y: point.y + walked.y * progress };
+  return { x: point.x + walked.x, y: point.y + walked.y };
 }
 
 /** The flights with `who`'s running one cut at `frame`; one that would not have run at all is dropped (superseded). */

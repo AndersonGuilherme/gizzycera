@@ -6,9 +6,9 @@ import type { StageEventJson } from './StageEvents.ts';
 import type { StageState } from './StageState.ts';
 import { extraIn, kindIn, propIn, type StageScene } from './elementList.ts';
 import { fitted, planned, reaimed } from './flightPlans.ts';
-import { cutAt, placeKey, runsAt, stageOf, type Aim, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
+import { cutAt, placeKey, stageOf, type Aim, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
 import { drawnPoint, momentOf, type Moment } from './stageLayout.ts';
-import { elementPoint, targetPoint, type Where } from './stagePixels.ts';
+import { castOf, elementPoint, targetPoint, type Where } from './stagePixels.ts';
 import { spotOf } from './stagePlaces.ts';
 import type { Ramps } from './stageRamps.ts';
 
@@ -25,7 +25,10 @@ const NO_RAMPS: Ramps = { wind: [], lights: [], open: [] };
 const accepted = (before: StageState, after: StageState): boolean => after.problems().length === before.problems().length;
 const momentAt = (link: Link, replay: Replay): Moment =>
   momentOf({ flights: link.flights, stage: stageOf(link.state, replay), frame: link.frame, replay, ramps: NO_RAMPS });
-const endOf = (start: Moment, next: StageState, replay: Replay): Where => ({ ...start.where, stage: stageOf(next, replay) });
+function endOf(start: Moment, next: StageState, replay: Replay): Where {
+  const stage = stageOf(next, replay);
+  return { ...start.where, stage, cast: castOf(stage, replay.base) };
+}
 
 function restOf(end: StageScene, who: string): Readonly<{ rest?: string }> {
   const element = propIn(end.scene, who) ?? extraIn(end.scene, who);
@@ -66,28 +69,21 @@ function held(link: Link, hold: HoldJson | undefined, replay: Replay): Link {
   const start = momentAt(link, replay);
   const reach = reachOf(start, endOf(start, next, replay), hold.prop);
   if (reach === undefined) return { ...link, state: next };
-  const spec: MoveSpec = { who: hold.prop, kind: 'travel', path: 'points', easing: 'smooth', ...reach, points: [reach.from, reach.to], grasp: true };
+  const spec: MoveSpec = { who: hold.prop, kind: 'travel', path: 'points', easing: 'smooth', ...reach, points: [reach.from, reach.to], grasp: hold.character };
   return withFlight(link, { next, spec, start }, replay);
 }
 
-/** The frame a hold still easing `prop` into a hand ends, or the link's own frame. */
-function graspEnd(link: Link, prop: string): number {
-  const grasp = link.flights.find((flight) => flight.move.who === prop && flight.spec.grasp && runsAt(flight, link.frame));
-  return grasp === undefined ? link.frame : grasp.move.start + grasp.move.frames;
-}
-
 /**
- * A give or a throw: an arc from where the prop is drawn (in the holder's hand, or still flying) to where it lands. While a
- * hold is still easing the prop into the hand, the hand-off waits for it, so it leaves from the hand.
+ * A give or a throw, at its own frame: an arc from where the prop is drawn then (in a hand, still easing into one, or
+ * flying) to where it lands, cutting whatever moved it before.
  */
 function handedOff(link: Link, handOff: HandOff | undefined, replay: Replay): Link {
   const next = handOff === undefined ? link.state : link.state.apply(handOff.changes);
   if (handOff === undefined || !accepted(link.state, next)) return { ...link, state: next };
-  const ready = { ...link, frame: graspEnd(link, handOff.prop) };
-  const start = momentAt(ready, replay);
+  const start = momentAt(link, replay);
   const to = elementPoint(endOf(start, next, replay), handOff.prop);
   const spec: MoveSpec = { who: handOff.prop, kind: handOff.kind, path: 'arc', easing: 'smooth', from: drawnPoint(start, handOff.prop), to };
-  return { ...withFlight(ready, { next, spec, start }, replay), frame: link.frame };
+  return withFlight(link, { next, spec, start }, replay);
 }
 
 // A points path whose first point is farther than this (px) from where the element is starts with a leg from there.
@@ -122,7 +118,7 @@ function moved(link: Link, moves: readonly MoveJson[], replay: Replay): Link {
 
 const drawnTarget = (moment: Moment, at: Target): Point | undefined =>
   (typeof at === 'object' || isPosition(at) ? targetPoint(moment.where, at) : drawnPoint(moment, at));
-const ownSide = (moment: Moment, character: string): -1 | 1 => spotOf(moment.where.stage, character)?.side ?? 1;
+const ownSide = (moment: Moment, character: string): -1 | 1 => spotOf(moment.where.cast, character)?.side ?? 1;
 
 /** Toward the target as both are drawn at that frame (a walking character points from where it is). */
 function pointingOf(moment: Moment, point: PointJson): PointingPlan | undefined {
