@@ -6,4 +6,12 @@ export const ANIMAL_LIBRARY: readonly AnimalFacts[] = [
     id: 'cat', names: { 'pt-BR': 'gato', en: 'cat' }, group: 'quadruped', tags: { 'pt-BR': ['gato', 'bicho', 'casa'], en: ['cat', 'pet', 'home'] },
     rig: 'quadruped', parameters: { animal: 'cat' }, motions: ['idle', 'walk'], travel: 'walk', colors: ['coat', 'accent', 'eyeColor'],
   },
+  {
+    id: 'dog', names: { 'pt-BR': 'cão', en: 'dog' }, group: 'quadruped', tags: { 'pt-BR': ['cão', 'cachorro', 'bicho', 'casa'], en: ['dog', 'puppy', 'pet', 'home'] },
+    rig: 'quadruped', parameters: { animal: 'dog' }, motions: ['idle', 'walk'], travel: 'walk', colors: ['coat', 'accent', 'eyeColor'],
+  },
+  {
+    id: 'bunny', names: { 'pt-BR': 'coelho', en: 'bunny' }, group: 'quadruped', tags: { 'pt-BR': ['coelho', 'bicho', 'jardim'], en: ['bunny', 'rabbit', 'pet', 'garden'] },
+    rig: 'quadruped', parameters: { animal: 'bunny' }, motions: ['idle', 'hop'], travel: 'hop', colors: ['coat', 'accent', 'eyeColor'],
+  },
 ];

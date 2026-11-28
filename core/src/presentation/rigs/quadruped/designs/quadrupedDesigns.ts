@@ -1,7 +1,9 @@
+import { BUNNY } from './bunny.ts';
 import { CAT } from './cat.ts';
+import { DOG } from './dog.ts';
 import type { QuadrupedDesign } from './QuadrupedDesign.ts';
 
-const DESIGNS = { cat: CAT } as const satisfies Readonly<Record<string, QuadrupedDesign>>;
+const DESIGNS = { cat: CAT, dog: DOG, bunny: BUNNY } as const satisfies Readonly<Record<string, QuadrupedDesign>>;
 
 export type QuadrupedAnimal = keyof typeof DESIGNS;
 /** The animals the four-legged rig draws (the `animal` parameter's options). */

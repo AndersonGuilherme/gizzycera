@@ -108,7 +108,7 @@ test('the four-legged rig comes registered with its animals as an option list (t
   const { parameters, name, hand } = rigRegistry.get('quadruped');
   assert.deepEqual(name, { 'pt-BR': 'Quatro patas', en: 'Four-legged' });
   assert.equal(parameters.animal!.type, 'option');
-  assert.ok(parameters.animal!.options!.includes('cat'));
+  assert.deepEqual(parameters.animal!.options, ['cat', 'dog', 'bunny']);
   assert.equal(parameters.animal!.defaultValue, 'cat');
   for (const color of ['coat', 'accent', 'eyeColor']) assert.deepEqual(parameters[color], { type: 'color', defaultValue: 'auto' }, color);
   assert.deepEqual(parameters.chalk, { type: 'boolean', defaultValue: true });

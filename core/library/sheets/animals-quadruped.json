@@ -1,5 +1,5 @@
 {
   "title": "quatro patas",
   "kind": "animals",
-  "ids": ["cat"]
+  "ids": ["cat", "dog", "bunny"]
 }

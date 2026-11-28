@@ -85,23 +85,30 @@ export const Torso: FC<LookProps> = ({ look }) => (
   </Part>
 );
 
-// The inner ear: the ear's own outline, smaller, grown from the middle of its base.
+// The inner ear when the design draws none: the ear's own outline, smaller, grown from the middle of its base.
 function innerEar(path: string): string {
   const points = outlineOf(path).points(6);
   const base = { x: points.reduce((sum, { x }) => sum + x, 0) / points.length, y: Math.max(...points.map(({ y }) => y)) };
   return `translate(${base.x} ${base.y}) scale(0.56) translate(${-base.x} ${-base.y})`;
 }
 
-const Ears: FC<LookProps> = ({ look }) => (
-  <g>
-    {look.design.ears.map((path, index) => (
-      <Part key={path} look={look} path={path} part="ear" side={index === 0 ? -1 : 1} fill={look.colors.coat}>
-        <Marks look={look} />
-        <path d={path} transform={innerEar(path)} fill={shade(look.design.colors.nose, 0.35)} />
-      </Part>
-    ))}
-  </g>
-);
+const InnerEar: FC<Readonly<{ ear: string; inside: string | undefined; fill: string }>> = ({ ear, inside, fill }) =>
+  (inside === undefined ? <path d={ear} transform={innerEar(ear)} fill={fill} /> : <path d={inside} fill={fill} />);
+
+const Ears: FC<LookProps> = ({ look }) => {
+  const { ears, innerEars, colors } = look.design;
+  const fill = colors.ear ?? shade(colors.nose, 0.35);
+  return (
+    <g>
+      {ears.map((path, index) => (
+        <Part key={path} look={look} path={path} part="ear" side={index === 0 ? -1 : 1} fill={look.colors.coat}>
+          <Marks look={look} />
+          <InnerEar ear={path} inside={innerEars?.[index]} fill={fill} />
+        </Part>
+      ))}
+    </g>
+  );
+};
 
 // A small rounded nose, between the eyes and the mouth.
 const NOSE = 'M-7,-4 C-3,-6 3,-6 7,-4 C6,0 2,4 0,5 C-2,4 -6,0 -7,-4 Z';
@@ -109,7 +116,7 @@ const NOSE = 'M-7,-4 C-3,-6 3,-6 7,-4 C6,0 2,4 0,5 C-2,4 -6,0 -7,-4 Z';
 const Muzzle: FC<LookProps> = ({ look }) => {
   const { design, colors } = look;
   const { face } = design;
-  const size = face.scale / 0.6;
+  const size = (face.scale / 0.6) * (design.noseSize ?? 1);
   return (
     <g>
       {design.muzzle && <path d={design.muzzle} fill={shade(colors.coat, 0.55)} />}

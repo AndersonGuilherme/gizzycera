@@ -15,7 +15,7 @@ const RIG = { width: 520, height: 630, soles: 620, feet: 260 };
 const TEXT_HEIGHT = 124;
 const FRAMES_PER_CYCLE = 4;
 // The share of the frame a four-legged animal takes across (for fitting the motion frames).
-const ANIMAL_WIDTH = 0.6;
+const ANIMAL_WIDTH = 0.66;
 // A recolour shown beside the default colours, by colour slot.
 const RECOLOUR: Readonly<Record<string, string>> = { coat: '#6f7480', accent: '#f1ede4', eyeColor: '#d9a63a' };
 const MUTED = '#a9c2b8';

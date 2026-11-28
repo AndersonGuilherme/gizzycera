@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { ANIMAL_LIBRARY } from '../../../src/presentation/rigs/animals/animalLibrary.ts';
 import { rigRegistry } from '../../../src/presentation/rigs/rigRegistry.ts';
+import { BUNNY } from '../../../src/presentation/rigs/quadruped/designs/bunny.ts';
 import { CAT } from '../../../src/presentation/rigs/quadruped/designs/cat.ts';
+import { DOG } from '../../../src/presentation/rigs/quadruped/designs/dog.ts';
 import { RigCatalogFromRegistry } from '../../../src/presentation/rigs/RigCatalogFromRegistry.ts';
 
 test('every library animal points at a registered rig, a real option, and motions the rig knows', () => {
@@ -24,6 +26,30 @@ test('the cat is in the library, on the four-legged rig, walking', () => {
   });
 });
 
+test('the dog walks and the bunny hops, on the four-legged rig', () => {
+  const entry = (id: string) => ANIMAL_LIBRARY.find((animal) => animal.id === id);
+  assert.deepEqual(entry('dog'), {
+    id: 'dog', names: { 'pt-BR': 'cão', en: 'dog' }, group: 'quadruped', tags: { 'pt-BR': ['cão', 'cachorro', 'bicho', 'casa'], en: ['dog', 'puppy', 'pet', 'home'] },
+    rig: 'quadruped', parameters: { animal: 'dog' }, motions: ['idle', 'walk'], travel: 'walk', colors: ['coat', 'accent', 'eyeColor'],
+  });
+  assert.deepEqual(entry('bunny'), {
+    id: 'bunny', names: { 'pt-BR': 'coelho', en: 'bunny' }, group: 'quadruped', tags: { 'pt-BR': ['coelho', 'bicho', 'jardim'], en: ['bunny', 'rabbit', 'pet', 'garden'] },
+    rig: 'quadruped', parameters: { animal: 'bunny' }, motions: ['idle', 'hop'], travel: 'hop', colors: ['coat', 'accent', 'eyeColor'],
+  });
+  assert.deepEqual([DOG.travel, BUNNY.travel], ['walk', 'hop']);
+});
+
+test('each animal stands as tall as its own drawing: its head box, lifted by a celebrating hop', () => {
+  const catalog = new RigCatalogFromRegistry(rigRegistry);
+  for (const [animal, design] of [['cat', CAT], ['dog', DOG], ['bunny', BUNNY]] as const) {
+    const stance = catalog.stance('quadruped', { animal })!;
+    assert.deepEqual(stance.head, design.headBox, animal);
+    assert.ok(stance.top! <= design.headBox.y - 30, `${animal}: the top counts the hop (top ${stance.top})`);
+  }
+  const top = (animal: string) => catalog.stance('quadruped', { animal })!.top!;
+  assert.ok(top('bunny') < top('cat'), 'the bunny\'s long ears reach above the cat');
+});
+
 test('the catalog gives an animal no hand, so a hold on it is refused, and a stance as tall as its drawing', () => {
   const catalog = new RigCatalogFromRegistry(rigRegistry);
   assert.equal(catalog.hand('quadruped', 'neutral'), undefined);
@@ -39,6 +65,6 @@ test('every id of the four-legged sheet is in the library', async () => {
   const sheet = JSON.parse(await readFile(path, 'utf8')) as { kind: string; ids: string[] };
   const ids = new Set(ANIMAL_LIBRARY.map(({ id }) => id));
   assert.equal(sheet.kind, 'animals');
-  assert.ok(sheet.ids.includes('cat'));
+  assert.deepEqual(sheet.ids, ['cat', 'dog', 'bunny']);
   sheet.ids.forEach((id) => assert.ok(ids.has(id), id));
 });

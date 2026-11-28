@@ -13,10 +13,12 @@ export type SheetFrame = Readonly<{ face: Point; mouth: Point; feet: Point; zoom
 const PERSON: SheetFrame = { face: { x: 200, y: 165 }, mouth: { x: 200, y: 220 }, feet: { x: 200, y: 590 }, zoom: 1, figure: 1 };
 const PERSON_HEAD = 256;
 
-// An animal is much smaller than a person: the face cards zoom to its head, the figure cards to its whole body.
+// An animal is much smaller than a person: the face cards zoom to its head, the figure cards to its whole body. The face
+// is the bottom of the head box (long ears make the box tall), the mouth a little above its bottom.
 function animalFrame(head: Rectangle, figure: number, middle: number): SheetFrame {
-  const face = { x: head.x + head.width / 2, y: head.y + head.height / 2 };
-  return { face, mouth: { x: face.x, y: head.y + head.height * 0.8 }, feet: { x: middle, y: 590 }, zoom: PERSON_HEAD / head.width, figure };
+  const [bottom, side] = [head.y + head.height, Math.min(head.width, head.height)];
+  const face = { x: head.x + head.width / 2, y: bottom - side / 2 };
+  return { face, mouth: { x: face.x, y: bottom - side * 0.2 }, feet: { x: middle, y: 590 }, zoom: PERSON_HEAD / head.width, figure };
 }
 
 // The animal rigs: how much larger the full-figure cards draw them, and the x of the middle of their body.
