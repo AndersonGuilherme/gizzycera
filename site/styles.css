@@ -523,3 +523,6 @@ a { color: inherit; }
 
 .name-note { color: var(--chalk-dim); font-size: 0.98rem; margin-top: -8px; max-width: 52ch; }
 .name-note b { color: var(--yellow); font-weight: 800; }
+
+/* The 404 page (404.html). */
+.not-found { max-width: 40rem; margin: 20vh auto; padding: 0 1rem; text-align: center; }
