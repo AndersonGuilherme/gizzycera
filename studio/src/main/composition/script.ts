@@ -48,9 +48,9 @@ export function scriptServicesOf(parts: Parts): Pick<Services, 'listing' | 'idea
   const provider = async () => (await settings.get()).providers.text;
   const folders = { newFolder: (theme: string) => listing.newFolder(theme), release: (folder: string) => listing.release(folder) };
   const ai = { core, provider, keyOf: (name: Parameters<KeyService['keyOf']>[0]) => keys.keyOf(name), needsKey: !rehearsal, progress: sendTo(slot, SCRIPT_PROGRESS_EVENT) };
-  const runs = new OneRun(); // one text AI run at a time: the wizard's or the Script tab's
+  const drafts = new DraftsService({ disk, shell: shellOf(parts), trash: trashOf(parts), projectsFolder });
+  const runs = new OneRun((path) => drafts.remember(path)); // one text AI run at a time: the wizard's or the Script tab's
   const ideas = new IdeaService({ ...ai, ...folders, portraitsFolder: join(userData, 'portraits') }, runs);
   const scriptAi = new RevisionService({ ...ai, grants, projectsFolder }, runs);
-  const drafts = new DraftsService({ disk, shell: shellOf(parts), trash: trashOf(parts), projectsFolder });
   return { listing, ideas, script: new ScriptService({ core, disk, grants, saves }), scriptAi, drafts };
 }

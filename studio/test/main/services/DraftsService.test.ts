@@ -54,3 +54,13 @@ test('a draft opens in the file manager and goes to the trash; nothing else does
   }
   assert.deepEqual(shell.opened, ['/projetos/gatos.draft']);
 });
+
+test('a draft a failed run kept outside the projects folder opens too, by its exact path only', async () => {
+  const { drafts, disk, shell } = setup();
+  disk.files.set('/longe/projeto.draft/problems.txt', 'p\n');
+  await assert.rejects(drafts.open('/longe/projeto.draft'), { code: 'invalid-request' });
+  drafts.remember('/longe/projeto.draft');
+  assert.equal(await drafts.open('/longe/projeto.draft'), true);
+  assert.deepEqual(shell.opened, ['/longe/projeto.draft']);
+  await assert.rejects(drafts.open('/longe/outro.draft'), { code: 'invalid-request' });
+});

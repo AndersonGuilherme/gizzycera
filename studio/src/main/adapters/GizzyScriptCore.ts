@@ -6,21 +6,16 @@ import { translate } from '../text.ts';
 import { coreComposition, coreCost, coreEditing, coreGeneration, coreIdea, coreScript, coreStatus } from './coreModules.ts';
 import { drawnPortraits } from './portraitsFile.ts';
 import { RehearsalTextProvider } from './rehearsal/RehearsalTextProvider.ts';
+import { singleKey } from './singleKey.ts';
 import { revisedScript, revisionEstimate } from './revisionCore.ts';
 import { validationOf } from './validation.ts';
 
 type Generator = Awaited<ReturnType<typeof generatorOf>>;
 
-// Only the one key of this call; nothing from the CLI's environment or key files.
-const keysWith = (provider: TextProviderName, key: string | undefined) => ({
-  get: (service: string) => (service === provider ? key : undefined),
-  hint: () => translate('keys.hint'),
-});
-
 /** `rehearsal`: a pretend text AI answers (no network, no key), as the rest of rehearsal mode. */
 async function generatorOf(idea: IdeaFields, provider: TextProviderName, options: Readonly<{ key?: string; rehearsal: boolean }>) {
   const script = await coreScript();
-  if (!options.rehearsal) return script.scriptGenerator(provider, { keys: keysWith(provider, options.key) });
+  if (!options.rehearsal) return script.scriptGenerator(provider, { keys: singleKey(provider, options.key) });
   const text = new RehearsalTextProvider({ idea }, (await coreCost()).CostEstimate);
   return { generate: script.scriptGeneratorWith(text), model: translate('ideas.rehearsalModel') };
 }

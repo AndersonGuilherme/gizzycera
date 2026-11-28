@@ -62,5 +62,6 @@
   "drafts.trash": "Delete",
   "drafts.trashTitle": "Move the draft to the trash?",
   "drafts.trashQuestion": "The draft “{name}” goes to the system trash. You can bring it back from there.",
-  "errors.notADraft": "“{folder}” is not an AI draft in the projects folder."
+  "errors.notADraft": "“{folder}” is not an AI draft in the projects folder.",
+  "scriptAi.changedDuringRun": "The script changed while the AI was writing: the scenario images were kept; check the rest."
 }

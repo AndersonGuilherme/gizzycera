@@ -5,14 +5,9 @@ import { GenerationFailure, type RevisionJob, type TextProviderName } from '../p
 import { translate } from '../text.ts';
 import { coreCost, coreGeneration, coreRevision, coreScript, coreText } from './coreModules.ts';
 import { RehearsalTextProvider } from './rehearsal/RehearsalTextProvider.ts';
+import { singleKey } from './singleKey.ts';
 
 type Options = Readonly<{ key?: string; rehearsal: boolean }>;
-
-// Only the one key of this call; nothing from the CLI's environment or key files.
-const keysWith = (provider: TextProviderName, key: string | undefined) => ({
-  get: (service: string) => (service === provider ? key : undefined),
-  hint: () => translate('keys.hint'),
-});
 
 /** Core's ReviseScript with the chosen provider (rehearsal mode: a pretend one), and its model for the estimate. */
 async function reviserOf(request: RevisionRequest, provider: TextProviderName, options: Options) {
@@ -21,7 +16,7 @@ async function reviserOf(request: RevisionRequest, provider: TextProviderName, o
     const text = new RehearsalTextProvider({ revision: request }, (await coreCost()).CostEstimate);
     return { revise: script.scriptReviserWith(text), model: translate('ideas.rehearsalModel') };
   }
-  const text = (await coreText()).textProviderOf(provider, { keys: keysWith(provider, options.key) });
+  const text = (await coreText()).textProviderOf(provider, { keys: singleKey(provider, options.key) });
   return { revise: script.scriptReviserWith(text), model: text.model() };
 }
 

@@ -1,5 +1,6 @@
 import type { Failure } from '../../../shared/contract.ts';
 import type { ScriptProgress } from '../../../shared/projects.ts';
+import { useState } from 'react';
 import { useTranslate } from '../../i18n.ts';
 
 // More than this many problems say nothing more on screen: the draft folder has them all.
@@ -21,15 +22,18 @@ export function GenerationRunning({ progress, onCancel }: Readonly<{ progress: S
   );
 }
 
-type FailedProps = Readonly<{ failure: Failure; onClose: () => void; onOpenDraft?: (folder: string) => void; onRetry?: () => void }>;
+/** `onOpenDraft` answers null when the folder opened, else why it did not (shown, never silent). */
+type FailedProps = Readonly<{ failure: Failure; onClose: () => void; onOpenDraft?: (folder: string) => Promise<string | null>; onRetry?: () => void }>;
 
 // Open the kept draft (when there is one and a way to open it), change the request, or close.
 function FailedActions({ failure, onClose, onOpenDraft, onRetry }: FailedProps) {
   const translate = useTranslate();
+  const [problem, setProblem] = useState<string | null>(null);
   const draft = failure.path;
   return (
     <div className="dialog-actions">
-      {draft && onOpenDraft && <button type="button" className="chalk-button quiet" data-testid="open-draft" onClick={() => onOpenDraft(draft)}>{translate('scriptAi.openDraft')}</button>}
+      {problem && <p className="warning-text" role="alert" data-testid="open-draft-failed">{problem}</p>}
+      {draft && onOpenDraft && <button type="button" className="chalk-button quiet" data-testid="open-draft" onClick={() => void onOpenDraft(draft).then(setProblem)}>{translate('scriptAi.openDraft')}</button>}
       {onRetry && <button type="button" className="chalk-button" data-testid="generate-retry" onClick={onRetry}>{translate('scriptAi.tryAgain')}</button>}
       <button type="button" className="chalk-button" data-testid="generate-close" onClick={onClose}>{translate('common.close')}</button>
     </div>

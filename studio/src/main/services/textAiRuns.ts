@@ -15,9 +15,17 @@ export function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<
   return Promise.race([work, aborted]);
 }
 
-/** One text AI run at a time, until core has settled (a cancelled one too): the wizard's and the editor's. */
+/**
+ * One text AI run at a time, until core has settled (a cancelled one too): the wizard's and the editor's. `onDraft` is
+ * told where a failed run kept its draft (so that exact folder may be opened).
+ */
 export class OneRun {
   #running: AbortController | undefined;
+  readonly #onDraft: (path: string) => void;
+
+  constructor(onDraft: (path: string) => void = () => undefined) {
+    this.#onDraft = onDraft;
+  }
 
   /** Runs `work` with its own signal; `busy` while another run has not settled; a cancel answers at once. */
   async run<T>(work: (signal: AbortSignal) => Promise<T>): Promise<T> {
@@ -29,8 +37,13 @@ export class OneRun {
     try {
       return await untilAborted(running, controller.signal);
     } catch (error) {
-      throw failureOfGeneration(error, controller.signal);
+      throw this.#failure(error, controller.signal);
     }
+  }
+
+  #failure(error: unknown, signal: AbortSignal): unknown {
+    if (error instanceof GenerationFailure) this.#onDraft(error.draft);
+    return failureOfGeneration(error, signal);
   }
 
   cancel(): boolean {

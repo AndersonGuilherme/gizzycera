@@ -64,7 +64,7 @@ export function ScriptAiNotice({ ai, onUndo }: Readonly<{ ai: ScriptAi; onUndo: 
   if (!ai.applied) return null;
   return (
     <div className="ai-applied" role="status" data-testid="ai-applied">
-      <Icon name="sparkle" /> <span>{translate(ai.applied.key, { count: ai.applied.count })}</span>
+      <Icon name="sparkle" /> <span>{translate(ai.applied.key, { count: ai.applied.count })}{ai.applied.whole && ai.applied.changed && <> {translate('scriptAi.changedDuringRun')}</>}</span>
       <button type="button" className="chalk-button small" data-testid="ai-undo" onClick={() => [onUndo(), ai.dismiss()]}><Icon name="undo" /> {translate('scriptAi.undo')}</button>
       <button type="button" className="chalk-button small quiet" aria-label={translate('scriptAi.dismiss')} onClick={ai.dismiss}>✕</button>
     </div>

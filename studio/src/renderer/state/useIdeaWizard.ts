@@ -31,7 +31,10 @@ function useGeneration(api: GizzyApi, draft: IdeaDraft, onCreated: (folder: stri
     if (generated.ok) return onCreated(generated.value.folder);
     dispatch(generated.failure.code === 'cancelled' ? { type: 'cancelled' } : { type: 'failed', failure: generated.failure });
   }, [api, draft, onCreated]);
-  const openDraft = (folder: string) => void api.drafts.open(folder);
+  const openDraft = async (folder: string) => {
+    const opened = await api.drafts.open(folder);
+    return opened.ok ? null : opened.failure.message;
+  };
   return { generation, estimate: () => void estimate(), generate: () => void generate(), cancel: () => void api.script.cancel(), close: () => dispatch({ type: 'close' }), openDraft };
 }
 

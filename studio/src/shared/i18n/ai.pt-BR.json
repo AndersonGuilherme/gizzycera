@@ -62,5 +62,6 @@
   "drafts.trash": "Excluir",
   "drafts.trashTitle": "Mandar o rascunho para a lixeira?",
   "drafts.trashQuestion": "O rascunho “{name}” vai para a lixeira do sistema. Dá para trazê-lo de volta de lá.",
-  "errors.notADraft": "“{folder}” não é um rascunho da IA na pasta de projetos."
+  "errors.notADraft": "“{folder}” não é um rascunho da IA na pasta de projetos.",
+  "scriptAi.changedDuringRun": "O roteiro mudou enquanto a IA escrevia: as imagens de cenário foram mantidas; confira o resto."
 }
