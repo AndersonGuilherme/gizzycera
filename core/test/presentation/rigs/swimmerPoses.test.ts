@@ -57,3 +57,10 @@ test('the fish\'s stance: its head box and a top that counts the raised fin and 
   assert.ok(stance.top! <= highest, `top ${stance.top} is below the highest point ${highest}`);
   assert.ok(stance.top! >= highest - 20, `top ${stance.top} is far above the highest point ${highest}`);
 });
+
+test('the fish hovers: its stance ends at its lowest drawn point, well above its ground point', () => {
+  const stance = new RigCatalogFromRegistry(rigRegistry).stance('swimmer', { animal: 'fish' })!;
+  const lowest = extremes(moments).bottom;
+  assert.ok(stance.bottom! >= lowest && stance.bottom! <= lowest + 10, `bottom ${stance.bottom}, lowest point ${lowest}`);
+  assert.ok(stance.bottom! < FEET.y - 40);
+});

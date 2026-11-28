@@ -5,9 +5,10 @@ import type { Spot } from './Placement.ts';
 /**
  * Where a rig draws: its SVG view box and the point between the soles, both in the rig's own units; `top` is the highest
  * point this character draws (a tall hat or a floating ghost may go above the view box), when the rig knows it; `head`
- * is the face and skull, without what goes above them (absent: the head of the standard frame).
+ * is the face and skull, without what goes above them (absent: the head of the standard frame); `bottom` is the lowest
+ * point a figure that hovers draws (a butterfly, a fish: no legs, nothing down to its ground point; absent: it stands).
  */
-export type StanceData = Readonly<{ viewBox: Rectangle; feet: Point; top?: number; head?: Rectangle }>;
+export type StanceData = Readonly<{ viewBox: Rectangle; feet: Point; top?: number; head?: Rectangle; bottom?: number }>;
 
 // The frame every rig shares (Gizzy's): a 520 × 630 view box, the soles at y 590 and a head 256 units wide (radius 128).
 const STANDARD: StanceData = { viewBox: { x: -60, y: -30, width: 520, height: 630 }, feet: { x: 200, y: 590 }, head: { x: 72, y: 37, width: 256, height: 256 } };
@@ -45,13 +46,24 @@ export class Stance {
     return { x: spot.x + (point.x - feet.x) * scale * spot.side, y: spot.y - (feet.y - point.y) * scale };
   }
 
-  /** From the top of the drawing down to the soles: the shadow under the feet may spill below the ground line. */
+  /** From the top of the drawing down to the soles (a hovering figure: its lowest point); the shadow may spill below. */
   boxFor(spot: Spot): Box {
     const { viewBox, feet, top = viewBox.y } = this.#data;
     const rectangle = this.rectangleFor(spot);
     const scale = spot.height / viewBox.height;
     const highest = spot.y - (feet.y - top) * scale;
-    return Box.of(`personagem ${spot.character}`, { ...rectangle, y: highest, height: spot.y - highest });
+    return Box.of(`personagem ${spot.character}`, { ...rectangle, y: highest, height: this.bottomFor(spot) - highest });
+  }
+
+  /** Whether the figure hovers above its ground point (no legs): its drawing ends above the soles. */
+  hovers(): boolean {
+    return this.#data.bottom !== undefined;
+  }
+
+  /** The lowest point the figure draws, in video pixels: the soles, or a hovering figure's lowest point. */
+  bottomFor(spot: Spot): number {
+    const { viewBox, feet, bottom = feet.y } = this.#data;
+    return spot.y - (feet.y - bottom) * (spot.height / viewBox.height);
   }
 
   /** The head (and what it wears above it: hair, a hat) in video pixels: what no text should cover. */

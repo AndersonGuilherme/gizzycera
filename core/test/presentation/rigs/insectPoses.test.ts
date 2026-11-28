@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { POSES } from '../../../src/domain/cast/PoseAndExpression.ts';
 import { FlutterGait } from '../../../src/domain/character/gait/FlutterGait.ts';
 import { gaitStyleOf } from '../../../src/domain/character/gait/Gait.ts';
-import { FEET, motionOf } from '../../../src/presentation/rigs/animals/animalLook.ts';
+import { CHALK_WIDTH, FEET, motionOf } from '../../../src/presentation/rigs/animals/animalLook.ts';
+import { insectLookOf } from '../../../src/presentation/rigs/insect/parameters.ts';
 import { BUTTERFLY } from '../../../src/presentation/rigs/insect/designs/butterfly.ts';
 import { flutterGaitOf, insectPoseAt, type InsectPose } from '../../../src/presentation/rigs/insect/insectPoses.ts';
 import { drawnPoints, headPoints } from '../../../src/presentation/rigs/insect/insectReach.ts';
@@ -72,4 +73,17 @@ test('the butterfly\'s stance: its head box, and a top that counts the raised wi
   assert.ok(stance.top! < raised!.top, 'the top counts the raised wings');
   const heads = extremes(moments, (pose) => headPoints(BUTTERFLY, pose));
   assert.ok(stance.top! < heads.top, 'and the antennae');
+});
+
+test('the butterfly hovers: its stance ends at its lowest drawn point, well above its ground point', () => {
+  const stance = new RigCatalogFromRegistry(rigRegistry).stance('insect', { animal: 'butterfly' })!;
+  const { bottom } = extremes(moments, (pose) => drawnPoints(BUTTERFLY, pose));
+  assert.ok(stance.bottom! >= bottom && stance.bottom! <= bottom + 10, `bottom ${stance.bottom}, lowest point ${bottom}`);
+  assert.ok(stance.bottom! < FEET.y - 40);
+});
+
+test('the butterfly\'s chalk line is finer, in proportion to its small drawing', () => {
+  const look = insectLookOf({ animal: 'butterfly' });
+  assert.equal(look.chalkWidth, CHALK_WIDTH * BUTTERFLY.lineScale);
+  assert.ok(BUTTERFLY.lineScale >= 0.4 && BUTTERFLY.lineScale <= 0.7, `line scale ${BUTTERFLY.lineScale}`);
 });

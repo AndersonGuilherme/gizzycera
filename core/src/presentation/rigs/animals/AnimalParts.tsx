@@ -5,8 +5,11 @@ import { ChalkLine } from '../../drawing/ChalkLine.tsx';
 import { shade, useSvgId } from '../svg.ts';
 import { CHALK_WIDTH } from './animalLook.ts';
 
-/** Who is drawn (its id seeds the chalk line) and whether it has the chalk outline. */
-export type Chalked = Readonly<{ id: string; chalk: boolean }>;
+/**
+ * Who is drawn (its id seeds the chalk line), whether it has the chalk outline, and how wide that line is (a much
+ * smaller drawing has a finer one; absent: `CHALK_WIDTH`).
+ */
+export type Chalked = Readonly<{ id: string; chalk: boolean; chalkWidth?: number }>;
 type PartProps = Readonly<{ look: Chalked; path: string; part: string; fill: string; side?: -1 | 1; children?: ReactNode }>;
 
 const OUTLINES = new Map<string, Silhouette>();
@@ -21,7 +24,7 @@ export const Part: FC<PartProps> = ({ look, path, part, fill, side, children }) 
       <clipPath id={clip}><path d={path} /></clipPath>
       <path d={path} fill={fill} />
       {children && <g clipPath={`url(#${clip})`}>{children}</g>}
-      {look.chalk && <ChalkLine outline={outlineOf(path)} seed={ChalkStroke.seed(look.id, part, side)} width={CHALK_WIDTH} />}
+      {look.chalk && <ChalkLine outline={outlineOf(path)} seed={ChalkStroke.seed(look.id, part, side)} width={look.chalkWidth ?? CHALK_WIDTH} />}
     </g>
   );
 };

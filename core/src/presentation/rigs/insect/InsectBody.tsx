@@ -3,7 +3,6 @@ import type { CharacterState } from '../../../domain/character/CharacterState.ts
 import type { Point } from '../../../domain/script/SceneElements.ts';
 import { CHALK } from '../../drawing/ChalkLine.tsx';
 import { AnimalFace } from '../animals/AnimalFace.tsx';
-import { CHALK_WIDTH } from '../animals/animalLook.ts';
 import { Part, Shade } from '../animals/AnimalParts.tsx';
 import { shade } from '../svg.ts';
 import type { WingMarks } from './designs/InsectDesign.ts';
@@ -57,7 +56,7 @@ export const Wings: FC<LookProps & Readonly<{ pose: InsectPose }>> = ({ look, po
 // The right antenna turned at its base (positive perks it up), a thin line with a round tip, chalk-outlined.
 const Antenna: FC<LookProps & Readonly<{ turn: number }>> = ({ look, turn }) => {
   const { antenna, joints, colors } = look.design;
-  const outline = look.chalk ? CHALK_WIDTH * ANTENNA.tip : 0;
+  const outline = look.chalk ? look.chalkWidth * ANTENNA.tip : 0;
   return (
     <g transform={`translate(${joints.antennaBase.x} ${joints.antennaBase.y}) rotate(${-turn})`} strokeLinecap="round">
       {look.chalk && <path d={antenna.path} fill="none" stroke={CHALK} strokeWidth={ANTENNA.width + 2 * outline} />}

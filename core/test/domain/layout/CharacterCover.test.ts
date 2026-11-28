@@ -21,3 +21,7 @@ test('a caption over the face is named once, as covering the head', () => {
 test('texts clear of every character cover nothing', () => {
   assert.deepEqual(coveredFigures(Boxes.of([Box.of('legenda', { x: 0, y: 600, width: 300, height: 50 })]), [ana]), []);
 });
+test('a figure with no legs (it hovers: a butterfly, a fish) has the caption named over its body, not its legs', () => {
+  const texts = Boxes.of([Box.of('legenda', { x: 0, y: 400, width: 300, height: 50 })]);
+  assert.deepEqual(coveredFigures(texts, [{ ...ana, hovering: true }]), ['legenda cobre o corpo de ana']);
+});

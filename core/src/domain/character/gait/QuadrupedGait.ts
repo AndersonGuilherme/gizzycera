@@ -18,9 +18,6 @@ const WALK = { swing: 18, bob: 3, tail: 5, nod: 2 } as const;
 const IDLE = { tail: 8, breath: 1.2 } as const;
 const HOP = { height: 18, tuck: 24, tail: 14 } as const;
 
-/** The highest any gait lifts the body (a hop), in drawing units: how far above its drawing an animal may reach. */
-export const QUADRUPED_HIGHEST_LIFT = HOP.height;
-
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
 // A leg swung out of plumb lifts its foot by (1 - cos) of its length: the body drops by as much, scaled so that the
 // full swing drops it `WALK.bob`, so the feet stay on the ground.

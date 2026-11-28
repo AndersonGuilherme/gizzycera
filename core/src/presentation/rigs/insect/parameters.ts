@@ -21,21 +21,23 @@ const MOMENTS = [
 
 const designOf = (animal: string): InsectDesign => DESIGNS[animal] ?? BUTTERFLY;
 
-// The highest the drawing reaches in any pose and moment: the raised wings, the antennae or the head.
-function reachOf(design: InsectDesign): number {
-  const tops = POSES.flatMap((pose) => MOMENTS.map(({ motion, seconds }) => {
-    const points = drawnPoints(design, insectPoseAt(pose, motion, { seconds }));
-    return points.reduce((top, { y }) => Math.min(top, y), Infinity);
-  }));
-  return Math.min(...tops);
+type Reach = Readonly<{ top: number; bottom: number }>;
+
+// The highest and lowest the drawing reaches in any pose and moment: the raised wings, the antennae, the hind wings.
+function reachOf(design: InsectDesign): Reach {
+  return POSES.flatMap((pose) => MOMENTS.map(({ motion, seconds }) => drawnPoints(design, insectPoseAt(pose, motion, { seconds }))))
+    .reduce((sofar, points) => points.reduce(({ top, bottom }, { y }) => ({ top: Math.min(top, y), bottom: Math.max(bottom, y) }), sofar), { top: Infinity, bottom: -Infinity });
 }
 
-const REACH = new Map<InsectDesign, number>();
+const REACH = new Map<InsectDesign, Reach>();
 const reach = (design: InsectDesign) => REACH.get(design) ?? REACH.set(design, reachOf(design)).get(design)!;
+const chalkWidthOf = (design: InsectDesign) => CHALK_WIDTH * design.lineScale;
 
+// It hovers: its drawing ends at its lowest point, well above its ground point.
 function stanceOfInsect(animal: string): StanceData {
   const design = designOf(animal);
-  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: reach(design) - CHALK_WIDTH };
+  const { top, bottom } = reach(design);
+  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: top - chalkWidthOf(design), bottom: bottom + chalkWidthOf(design) };
 }
 
 /** The flying-insect body plan: one rig, an `animal` design each. No hands: nothing can be held by it. */
@@ -55,10 +57,10 @@ export const insectDefinition: RigDefinition = {
   gaits: FLUTTER_GAITS,
 };
 
-/** The parameters, typed for drawing, plus the id that seeds the chalk line. */
-export type InsectLook = Readonly<{ id: string; design: InsectDesign; colors: AnimalColors; chalk: boolean }>;
+/** The parameters, typed for drawing, plus the id that seeds the chalk line and that line's width. */
+export type InsectLook = Readonly<{ id: string; design: InsectDesign; colors: AnimalColors; chalk: boolean; chalkWidth: number }>;
 
 export function insectLookOf(parameters: ValidatedParameters, id = 'insect'): InsectLook {
   const design = designOf(String(parameters.animal ?? DEFAULT_INSECT));
-  return { id, design, colors: animalColorsOf(parameters, design.colors), chalk: parameters.chalk !== false };
+  return { id, design, colors: animalColorsOf(parameters, design.colors), chalk: parameters.chalk !== false, chalkWidth: chalkWidthOf(design) };
 }

@@ -227,6 +227,11 @@ test('a caption over the legs of a character standing low is a warning', () => {
   const scene: Scene = { type: 'scenario', background: {}, characters: [{ character: 'ana', position: { x: 0.5, y: 0.8 } }] };
   assert.deepEqual(coverWarnings(storyWith(scene, '9:16')), [{ line: '1', message: 'legenda cobre o corpo de ana (as pernas)' }]);
 });
+test('a caption under a hovering character (no legs) is no warning; over its body it names the body, not the legs', () => {
+  const scene: Scene = { type: 'scenario', background: {}, characters: [{ character: 'ana', position: { x: 0.5, y: 0.8 } }] };
+  assert.deepEqual(coverWarnings(storyWith(scene, '9:16', { cast: [member('ana', { top: 30, bottom: 60 })] })), [], 'the air below it is clear');
+  assert.deepEqual(coverWarnings(storyWith(scene, '9:16', { cast: [member('ana', { top: 30, bottom: 96 })] })), [{ line: '1', message: 'legenda cobre o corpo de ana' }]);
+});
 test('a lesson caption over the presenters heads is a warning, once per arrangement', () => {
   const low: CaptionLayout = { box: (_text, aspect) => Box.of('legenda', { x: 86, y: aspect.vertical() ? 1450 : 900, width: 908, height: 100 }) };
   const lines = [{ scene: title('Olá') }, { scene: title('De novo') }];

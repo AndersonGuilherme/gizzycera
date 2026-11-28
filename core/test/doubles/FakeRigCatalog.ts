@@ -24,12 +24,15 @@ export class FakeRigCatalog implements RigCatalog {
     return Object.keys(DEFINITIONS);
   }
 
-  /** Both test rigs draw in a 100 × 100 box with the soles at the bottom middle; `test` reaches `top` when given. */
+  /**
+   * Both test rigs draw in a 100 × 100 box with the soles at the bottom middle; `test` reaches `top` when given, and
+   * hovers with its lowest point at `bottom` when given.
+   */
   stance(rigId: string, parameters: Readonly<Record<string, unknown>> = {}): StanceData | undefined {
     if (rigId === 'test-animal') return BOX;
     if (rigId !== 'test') return undefined;
-    const top = typeof parameters.top === 'number' ? parameters.top : undefined;
-    return { ...BOX, ...(top === undefined ? {} : { top }) };
+    const reach = (name: 'top' | 'bottom') => (typeof parameters[name] === 'number' ? { [name]: parameters[name] } : {});
+    return { ...BOX, ...reach('top'), ...reach('bottom') };
   }
 
   /** The pose does not matter to the test rig. */

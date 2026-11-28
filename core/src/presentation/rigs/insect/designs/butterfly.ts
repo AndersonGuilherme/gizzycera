@@ -30,4 +30,5 @@ export const BUTTERFLY: InsectDesign = {
   face: { x: 201, y: 443, scale: 0.2, eyeSpacing: 8.2, side: 1 },
   joints: { foreRoot: { x: 203, y: 468 }, hindRoot: { x: 203, y: 472 }, antennaBase: { x: 205, y: 432 }, center: { x: 200, y: 470 } },
   headBox: { x: 168, y: 393, width: 65, height: 77 },
+  lineScale: 0.55,
 };

@@ -18,18 +18,23 @@ const SAMPLES = Array.from({ length: 36 }, (_empty, index) => index / 30);
 
 const designOf = (animal: string): SwimmerDesign => DESIGNS[animal] ?? FISH;
 
-// The highest the drawing reaches in any pose and swim moment: a raised side fin, the back fin or the head.
-function reachOf(design: SwimmerDesign): number {
-  const tops = POSES.flatMap((pose) => SAMPLES.map((seconds) => Math.min(...drawnPoints(design, swimmerPoseAt(pose, { seconds })).map(({ y }) => y))));
-  return Math.min(...tops);
+type Reach = Readonly<{ top: number; bottom: number }>;
+
+// The highest and lowest the drawing reaches in any pose and swim moment: a raised side fin, the back fin or the head;
+// the belly fin, the tail.
+function reachOf(design: SwimmerDesign): Reach {
+  return POSES.flatMap((pose) => SAMPLES.map((seconds) => drawnPoints(design, swimmerPoseAt(pose, { seconds }))))
+    .reduce((sofar, points) => points.reduce(({ top, bottom }, { y }) => ({ top: Math.min(top, y), bottom: Math.max(bottom, y) }), sofar), { top: Infinity, bottom: -Infinity });
 }
 
-const REACH = new Map<SwimmerDesign, number>();
+const REACH = new Map<SwimmerDesign, Reach>();
 const reach = (design: SwimmerDesign) => REACH.get(design) ?? REACH.set(design, reachOf(design)).get(design)!;
 
+// It has no ground: its drawing ends at its lowest point, well above its ground point.
 function stanceOfSwimmer(animal: string): StanceData {
   const design = designOf(animal);
-  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: reach(design) - CHALK_WIDTH };
+  const { top, bottom } = reach(design);
+  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: top - CHALK_WIDTH, bottom: bottom + CHALK_WIDTH };
 }
 
 /** The swimmer body plan: one rig, an `animal` design each. No hands: nothing can be held by it. */

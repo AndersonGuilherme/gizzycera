@@ -53,3 +53,12 @@ test('a rig point lands in video px, mirrored for a character facing left', () =
   assert.deepEqual(stance.pointFor({ character: 'a', x: 500, y: 800, height: 200, side: 1 }, { x: 80, y: 50 }), { x: 560, y: 700 });
   assert.deepEqual(stance.pointFor({ character: 'a', x: 500, y: 800, height: 200, side: -1 }, { x: 80, y: 50 }), { x: 440, y: 700 });
 });
+test('a hovering figure (a butterfly, a fish) ends at its lowest point: no empty air down to its ground point', () => {
+  const stance = Stance.of({ viewBox, feet: { x: 50, y: 100 }, top: 40, bottom: 70 });
+  const box = stance.boxFor(spot);
+  assert.deepEqual([box.y, box.height], [640, 180]);
+  assert.equal(stance.bottomFor(spot), 820);
+  assert.equal(stance.hovers(), true);
+  assert.equal(Stance.of({ viewBox, feet: { x: 50, y: 100 } }).bottomFor(spot), 1000, 'standing: the soles');
+  assert.equal(Stance.of({ viewBox, feet: { x: 50, y: 100 } }).hovers(), false);
+});

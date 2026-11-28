@@ -13,7 +13,8 @@ export type WingMarks = Readonly<{ spots: readonly string[]; tips: readonly stri
  * for the left pair and draws them `scaleX = wingOpen` around the root. `antenna` is the right antenna (also mirrored):
  * its line from its base at `joints.antennaBase`, and the round tip at `tip` on it, `size` units across. `headBox` is the head with
  * its antennae, in every pose and moment (what no text may cover); `center` is where the whole body tilts around.
- * `colors.coat` paints the wings, `colors.body` the head and the body.
+ * `colors.coat` paints the wings, `colors.body` the head and the body. `lineScale` is how fine its chalk line is against
+ * the other animals' (its parts are much smaller, so a full-width line would weigh too much on them).
  */
 export type InsectDesign = Readonly<{
   body: string;
@@ -28,4 +29,5 @@ export type InsectDesign = Readonly<{
   face: FaceSpot;
   joints: Readonly<{ foreRoot: Point; hindRoot: Point; antennaBase: Point; center: Point }>;
   headBox: Rectangle;
+  lineScale: number;
 }>;

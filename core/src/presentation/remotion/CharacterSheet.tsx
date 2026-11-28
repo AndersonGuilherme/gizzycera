@@ -7,7 +7,7 @@ import type { Viseme } from '../../domain/speech/Visemes.ts';
 import type { RigModel, ValidatedParameters } from '../rigs/RigModel.ts';
 import { rigModels } from '../rigs/rigModels.ts';
 import { BOARD, Card, FONT, INK, Placed, Section, stillState } from './sheetParts.tsx';
-import { sheetFrameOf, type SheetFrame } from './sheetFrames.ts';
+import { FACE_CARD, MOUTH_CARD, sheetFrameOf, type CardShape, type SheetFrame } from './sheetFrames.ts';
 import { VARIATIONS } from './sheetVariations.ts';
 
 export type CharacterSheetProps = Readonly<{ rig: string; character?: string; parameters?: ValidatedParameters }>;
@@ -28,9 +28,13 @@ function placeOf(focus: Point, height: number, at: Point) {
   return { left: at.x - (focus.x + 60) * scale, top: at.y - (focus.y + 30) * scale };
 }
 
+// A clipped card's size, and where its focus goes on it.
+const sizeOf = ({ width, height }: CardShape) => ({ width, height });
+const focusOn = (card: CardShape): Point => ({ x: card.width * card.focus.x, y: card.height * card.focus.y });
+
 const Expressions: FC<Sheet> = ({ model, parameters, frame }) => {
-  const [height, card] = [340 * frame.zoom, { width: 176, height: 196 }];
-  const place = placeOf(frame.face, height, { x: card.width / 2, y: card.height * 0.56 });
+  const [height, card] = [FACE_CARD.base * frame.zoom, sizeOf(FACE_CARD)];
+  const place = placeOf(frame.face, height, focusOn(FACE_CARD));
   return (
     <Section title="EXPRESSÕES">
       {EXPRESSIONS.map((expression, index) => (
@@ -61,8 +65,8 @@ const Poses: FC<Sheet> = ({ model, parameters, frame }) => {
 };
 
 const Visemes: FC<Sheet> = ({ model, parameters, frame }) => {
-  const [height, card] = [400 * frame.zoom, { width: 170, height: 124 }];
-  const place = placeOf(frame.mouth, height, { x: card.width / 2, y: card.height / 2 });
+  const [height, card] = [MOUTH_CARD.base * frame.mouthZoom, sizeOf(MOUTH_CARD)];
+  const place = placeOf(frame.mouth, height, focusOn(MOUTH_CARD));
   return (
     <Section title="VISEMAS (BOCA NA FALA)" style={{ width: 910 }} wrap>
       {VISEMES.map(([viseme, label]) => (

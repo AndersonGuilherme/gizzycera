@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAIT_LIMITS, cyclePhase } from '../../../../src/domain/character/gait/Gait.ts';
-import { QUADRUPED_GAITS, QUADRUPED_HIGHEST_LIFT, QuadrupedGait } from '../../../../src/domain/character/gait/QuadrupedGait.ts';
+import { QUADRUPED_GAITS, QuadrupedGait } from '../../../../src/domain/character/gait/QuadrupedGait.ts';
 
 const SAMPLES = Array.from({ length: 121 }, (_empty, index) => index / 40); // 3 s, every 25 ms
 
@@ -59,8 +59,7 @@ test('a hop lifts the body off the ground', () => assert.ok(Math.min(...[0.1, 0.
 
 test('a hop rises 18 units at most, lands back on the ground and tucks the legs while in the air', () => {
   const poses = SAMPLES.map((seconds) => QuadrupedGait.at('hop', seconds));
-  assert.ok(Math.min(...poses.map(({ bodyY }) => bodyY)) >= -18);
-  assert.equal(QUADRUPED_HIGHEST_LIFT, 18, 'the highest a gait lifts the body (the stance reach counts it)');
+  assert.ok(Math.min(...poses.map(({ bodyY }) => bodyY)) >= -18 && Math.min(...poses.map(({ bodyY }) => bodyY)) < -17.5, 'up to 18 units');
   assert.equal(QuadrupedGait.at('hop', 0).bodyY, 0);
   const top = QuadrupedGait.at('hop', 0.5 / QUADRUPED_GAITS.hop.hertz);
   const [frontNear, frontFar, backNear, backFar] = top.legs;

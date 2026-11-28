@@ -18,11 +18,12 @@ import { textBoxesOf, type LayoutDependencies } from './layoutRule.ts';
 type CoverDependencies = LayoutDependencies & Readonly<{ rigs: RigCatalog }>;
 
 // Each character with a rig, as its rig draws it on its spot (a hat included in the head). The body is the column under
-// the head down to the soles: a rig's view box is wider than the body it draws (room for the arms).
+// the head down to the soles, or to the lowest point of one that hovers (no empty air under it): a rig's view box is
+// wider than the body it draws (room for the arms).
 function figureOf(spot: Spot, stance: Stance): Figure {
   const head = stance.headBoxFor(spot);
-  const body = Box.of(`personagem ${spot.character}`, { x: head.x, y: head.y, width: head.width, height: spot.y - head.y });
-  return { id: spot.character, head, body };
+  const body = Box.of(`personagem ${spot.character}`, { x: head.x, y: head.y, width: head.width, height: stance.bottomFor(spot) - head.y });
+  return { id: spot.character, head, body, hovering: stance.hovers() };
 }
 
 /** The characters of the spots that have a rig: each one's head and body, as its rig draws it there. */
@@ -53,7 +54,7 @@ export function endFraming(scene: ScenarioScene): Framing | undefined {
 // Only the head is measured there: a zoom in always takes the legs down toward the caption, as a close-up does.
 function framedHead(figure: Figure, framing: Framing, aspect: AspectRatio): Figure {
   const head = framedBox(figure.head, framing, aspect);
-  return { id: figure.id, head, body: Box.of(figure.body.label, { x: head.x, y: head.y, width: 0, height: 0 }) };
+  return { ...figure, head, body: Box.of(figure.body.label, { x: head.x, y: head.y, width: 0, height: 0 }) };
 }
 
 /** On the line that opens a scenario: no text over a face, no caption over a body, where the camera starts and ends. */
