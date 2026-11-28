@@ -293,3 +293,9 @@ test('a HUD takes a text color and an accent color, both validated hex', async (
   const wrong = { type: 'scenario', background: {}, characters: [], hud: { fields: [], accent: 'azul' } };
   await assert.rejects(loadWithScene(wrong), /scene\.hud\.accent: cor "azul" inválida/);
 });
+test('the lesson frame is on by default for a lesson, can be turned off, and never shows in a story', async () => {
+  assert.equal((await loadWithProject({ format: 'lesson' })).lessonFrame(), true);
+  assert.equal((await loadWithProject({ format: 'lesson', lessonFrame: false })).lessonFrame(), false);
+  assert.equal((await loadWithProject({ format: 'story', lessonFrame: true })).lessonFrame(), false);
+  await assert.rejects(loadWithProject({ lessonFrame: 'sim' }), /project\.json › lessonFrame/);
+});
