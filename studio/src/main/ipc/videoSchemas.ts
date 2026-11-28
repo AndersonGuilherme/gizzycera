@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ASPECTS, type ChannelName, type RequestOf } from '../../shared/contract.ts';
+import { MOTIONS } from '../../shared/video.ts';
 import { translate } from '../text.ts';
 
 const nothing = z.object({}).strict();
@@ -14,6 +15,7 @@ export const VIDEO_SCHEMAS: { readonly [Name in VideoChannel]: z.ZodType<Request
   'video.cancel': z.object({ folder }).strict(),
   'video.status': nothing,
   'video.preview': z.object({ folder, aspect: aspect.optional() }).strict(),
+  'video.setMotion': z.object({ folder, motion: z.enum(MOTIONS) }).strict(),
   'video.openFolder': z.object({ folder }).strict(),
   'video.copyCaptions': z.object({ folder, aspect }).strict(),
   'video.exportCaptions': z.object({ folder, aspect }).strict(),

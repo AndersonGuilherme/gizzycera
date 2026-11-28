@@ -7,7 +7,7 @@ import type { EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary
 
 import type { MediaApi } from './mediaApi.ts';
 import type { AiDraft, RevisedScript, RevisionRequest } from './scriptAi.ts';
-import type { VideoDocument } from './video.ts';
+import type { Motion, VideoDocument } from './video.ts';
 
 type Reply<T> = Promise<Result<T>>;
 
@@ -62,6 +62,8 @@ export type GizzyApi = MediaApi & Readonly<{
     onProgress(listener: (progress: RenderProgress) => void): () => void;
     /** "Montar" and everything the Video stage shows, in `aspect` (the project's own when absent). */
     preview(folder: string, aspect?: Aspect): Reply<VideoDocument>;
+    /** Writes the motion to project.json (a project setting: how much the camera may move). */
+    setMotion(folder: string, motion: Motion): Reply<true>;
     openFolder(folder: string): Reply<true>;
     copyCaptions(folder: string, aspect: Aspect): Reply<true>;
     exportCaptions(folder: string, aspect: Aspect): Reply<string | null>;

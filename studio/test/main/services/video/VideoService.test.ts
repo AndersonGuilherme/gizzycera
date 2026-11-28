@@ -6,6 +6,8 @@ import { VideoService } from '../../../../src/main/services/video/VideoService.t
 import { grantsFor } from '../../../doubles/fakes.ts';
 import { MemoryMediaFiles } from '../../../doubles/mediaFakes.ts';
 import { FakeShell, FakeVideoCore, NO_ITEMS } from '../../../doubles/videoFakes.ts';
+import { MemoryDisk } from '../../../doubles/scriptFakes.ts';
+import { FolderQueue } from '../../../../src/main/services/FolderQueue.ts';
 
 const bytes = (text: string) => new TextEncoder().encode(text);
 
@@ -14,8 +16,10 @@ function setup() {
   const grants = grantsFor('/p');
   const files = new MemoryMediaFiles();
   const shell = new FakeShell();
-  const service = new VideoService({ core, build: new BuildService({ core, grants, serve: () => undefined }), files, shell, grants });
-  return { core, files, shell, service };
+  const disk = new MemoryDisk();
+  disk.put('/p', 'project.json', { version: 2, title: 'O cupom', aspect: '16:9' });
+  const service = new VideoService({ core, build: new BuildService({ core, grants, serve: () => undefined }), files, shell, grants, disk, saves: new FolderQueue() });
+  return { core, files, shell, disk, service };
 }
 
 test('the preview: the montage with a gizzy-media URL per file, the numbered lines, the check, and nothing missing', async () => {
@@ -82,4 +86,15 @@ test("the captions only read the project's aspect: no montage, no check", async 
   await service.copyCaptions('/p', '16:9');
   assert.deepEqual([core.built, core.inspected], [[], []]);
   assert.deepEqual(core.aspectsRead, ['/p']);
+});
+
+test('the motion of the project: standard until it is set; gentle is written to project.json, standard takes it out', async () => {
+  const { disk, service } = setup();
+  assert.equal((await service.preview('/p')).motion, 'standard');
+  await service.setMotion('/p', 'gentle');
+  assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9', motion: 'gentle' });
+  assert.equal((await service.preview('/p')).motion, 'gentle');
+  await service.setMotion('/p', 'standard');
+  assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9' });
+  await assert.rejects(service.setMotion('/etc', 'gentle'), { code: 'invalid-request' });
 });

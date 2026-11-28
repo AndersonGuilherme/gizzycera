@@ -162,6 +162,18 @@ async function outputs({ page, shoot, home }: Context, folder: string): Promise<
   await shoot(page, 's5-09-legenda-exportada');
 }
 
+/** The motion setting (W5): Suave writes motion: gentle to project.json and Padrão takes it out again. */
+async function motionChoice({ page, shoot }: Context, folder: string): Promise<void> {
+  const motion = async () => (JSON.parse(await readFile(join(folder, 'project.json'), 'utf8')) as { motion?: string }).motion;
+  await page.click('[data-testid="video-motion"] button[data-value="gentle"]');
+  await until(async () => (await motion()) === 'gentle', 'project.json with motion: gentle');
+  await page.until('[data-testid="video-motion"] button[data-value="gentle"][aria-checked="true"]');
+  await shoot(page, 's5-w5-movimento-suave');
+  await page.click('[data-testid="video-motion"] button[data-value="standard"]');
+  await until(async () => (await motion()) === undefined, 'project.json without motion');
+  await page.until('[data-testid="video-screen"][data-loading="false"]');
+}
+
 /** The Video stage, from a missing voice to a rendered, watched video with its captions. */
 export async function videoStage(context: Context, coupon: string): Promise<void> {
   const folder = await couponCopy(context.home, coupon);
@@ -169,6 +181,7 @@ export async function videoStage(context: Context, coupon: string): Promise<void
   await missingVoice(context);
   await playAndSeek(context);
   await otherAspect(context);
+  await motionChoice(context, folder);
   await render(context, folder);
   assert.equal(await text(context.page, '[data-testid="video-check-summary"]'), 'Tudo certo: nenhum erro, nenhum aviso.');
   await context.page.click('[data-testid="tab-script"]');

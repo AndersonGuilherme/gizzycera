@@ -158,6 +158,16 @@ barra do alto: **Roteiro → Elenco → Cenários → Vozes → Vídeo**. Cada m
    proporção escolhida; o **render** em **9:16** ou **16:9** (cada proporção tem o seu arquivo); e a **legenda SRT**
    para copiar ou exportar. O vídeo fica na pasta `output/` do projeto.
 
+### Acessibilidade e segurança
+
+Os vídeos são seguros por padrão para quem tem epilepsia fotossensível, labirintite ou enjoo com movimento: o tremor
+de câmera é um balanço curto e suave (meio segundo), zoom e panorâmica têm limite de velocidade, a câmera nunca gira e
+nenhum efeito pisca (a luz do fogo e o brilho variam bem abaixo do limite de flash da WCAG 2.3.1). A verificação dá erro
+quando o roteiro pede um tremor forte demais ou dois seguidos, e avisa quando tremor e movimento rápido vêm juntos. Em
+**Vídeo → Movimento**, **Suave** tira o tremor e deixa a câmera ainda mais lenta (para crianças e públicos sensíveis);
+na linha de comando, `"motion": "gentle"` no `project.json`. `npx gizzy qa flashes <pasta>` confere um vídeo
+renderizado segundo a segundo. Detalhes: [`core/README.md`](core/README.md#101-acessibilidade-e-segurança-movimento-e-flashes).
+
 ---
 
 **Daqui em diante, tudo é só para a linha de comando.** Quem usa o aplicativo não precisa de nada destas seções.

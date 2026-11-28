@@ -31,11 +31,17 @@ export type RenderRecord = Readonly<{ at: string; aspect: Aspect; seconds: numbe
 /** The last video rendered in an aspect, to play in the window (a gizzy-media URL), and whether its captions exist. */
 export type RenderedVideo = Readonly<{ aspect: Aspect; url: string; captions: boolean }>;
 
+/** How much the camera may move: `standard` (already safe) or `gentle` (no shake, slower), for sensitive viewers. */
+export const MOTIONS = ['standard', 'gentle'] as const;
+export type Motion = (typeof MOTIONS)[number];
+
 export type VideoDocument = Readonly<{
   folder: string;
   title: string;
   projectAspect: Aspect;
   aspect: Aspect;
+  /** The project's motion (project.json `motion`; standard when absent). */
+  motion: Motion;
   lines: readonly VideoLine[];
   check: VideoCheck;
   missing: VideoMissing;
@@ -54,6 +60,8 @@ type AspectRequest = Readonly<{ folder: string; aspect: Aspect }>;
 export type VideoChannels = Readonly<{
   /** Montar (props of every line, voices required), check in `aspect` (the project's own when absent), what is missing. */
   'video.preview': Channel<Readonly<{ folder: string; aspect?: Aspect }>, VideoDocument>;
+  /** Writes the project's motion to project.json (standard takes the field out). */
+  'video.setMotion': Channel<Readonly<{ folder: string; motion: Motion }>, true>;
   /** Opens the project's output folder in the system's file manager. */
   'video.openFolder': Channel<Readonly<{ folder: string }>, true>;
   /** Copies the captions (SRT) of the last render in that aspect to the clipboard. */

@@ -1,6 +1,9 @@
 import { basename, dirname, join } from 'node:path';
 import { ASPECTS, type Aspect } from '../../../shared/contract.ts';
-import type { RenderedVideo, VideoDocument, VideoMissing, VideoMontage } from '../../../shared/video.ts';
+import { MOTIONS, type Motion, type RenderedVideo, type VideoDocument, type VideoMissing, type VideoMontage } from '../../../shared/video.ts';
+import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
+import type { FolderQueue } from '../FolderQueue.ts';
+import { projectOf } from '../media/projectJson.ts';
 import type { DesktopShell } from '../../ports/DesktopShell.ts';
 import type { MediaFiles } from '../../ports/MediaCore.ts';
 import type { VideoCore } from '../../ports/VideoCore.ts';
@@ -12,7 +15,8 @@ import type { BuildService, Montage } from './BuildService.ts';
 import { variantOf } from './outputFiles.ts';
 import { historyOf } from './renderHistory.ts';
 
-type Dependencies = Readonly<{ core: VideoCore; build: BuildService; files: MediaFiles; shell: DesktopShell; grants: FolderGrants }>;
+/** `disk` and `saves`: project.json, written in the folder's turn (shared with the script editor and the media stages). */
+type Dependencies = Readonly<{ core: VideoCore; build: BuildService; files: MediaFiles; shell: DesktopShell; grants: FolderGrants; disk: ProjectDisk; saves: FolderQueue }>;
 
 const missingOf = ({ items }: Montage): VideoMissing => ({
   voices: items.voices.missing, staleVoices: items.voices.stale,
@@ -31,10 +35,26 @@ export class VideoService {
   async preview(folder: string, aspect?: Aspect): Promise<VideoDocument> {
     const made = await this.#dependencies.build.montage(folder, aspect);
     const { inspection } = made;
-    const [montage, rendered, renders] = await Promise.all([this.#montageOf(made), this.#rendered(made), historyOf(this.#dependencies.files, made.folder)]);
+    const [montage, rendered, renders, motion] = await Promise.all([this.#montageOf(made), this.#rendered(made), historyOf(this.#dependencies.files, made.folder), this.#motionOf(made.folder)]);
     const lines = inspection.lines.map((line, index) => ({ ...line, number: index + 1 }));
-    const base = { folder: made.folder, title: inspection.title, projectAspect: inspection.projectAspect, aspect: made.aspect, lines, check: inspection.check };
+    const base = { folder: made.folder, title: inspection.title, projectAspect: inspection.projectAspect, aspect: made.aspect, motion, lines, check: inspection.check };
     return { ...base, missing: missingOf(made), stages: made.items.stages, montage, failure: made.failure, rendered, renders };
+  }
+
+  /** How much the camera may move: `gentle` is written to project.json, `standard` (the default) takes the field out. */
+  async setMotion(folder: string, motion: Motion): Promise<true> {
+    const { disk, grants, saves } = this.#dependencies;
+    const path = grants.require(folder);
+    return saves.run(path, async () => {
+      const project = Object.entries(await projectOf(disk, path)).filter(([field]) => field !== 'motion');
+      await disk.writeJson(path, 'project.json', Object.fromEntries(motion === 'standard' ? project : [...project, ['motion', motion]]));
+      return true as const;
+    });
+  }
+
+  async #motionOf(folder: string): Promise<Motion> {
+    const project = await projectOf(this.#dependencies.disk, folder).catch(() => ({}) as Record<string, unknown>);
+    return MOTIONS.find((motion) => motion === project.motion) ?? 'standard';
   }
 
   /** The output folder; the project folder while there is none, or when `output` is not a folder (never a file to run). */

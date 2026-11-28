@@ -11,6 +11,7 @@ export function videoHandlers(render: RenderService, video: VideoService): Pick<
     'video.cancel': async ({ folder }) => render.cancel(folder),
     'video.status': async () => render.status(),
     'video.preview': ({ folder, aspect }) => video.preview(folder, aspect),
+    'video.setMotion': ({ folder, motion }) => video.setMotion(folder, motion),
     'video.openFolder': ({ folder }) => video.openFolder(folder),
     'video.copyCaptions': ({ folder, aspect }) => video.copyCaptions(folder, aspect),
     'video.exportCaptions': ({ folder, aspect }) => video.exportCaptions(folder, aspect),

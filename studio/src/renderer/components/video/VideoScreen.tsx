@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { ASPECTS } from '../../../shared/contract.ts';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
-import type { VideoDocument } from '../../../shared/video.ts';
+import { MOTIONS, type Motion, type VideoDocument } from '../../../shared/video.ts';
 import { useTranslate } from '../../i18n.ts';
 import { useVideoDocument } from '../../state/useVideoDocument.ts';
 import { ScreenHead } from '../common/ScreenHead.tsx';
@@ -20,6 +20,20 @@ function AspectChoice({ document, load }: Pick<Loaded, 'document' | 'load'>) {
   const translate = useTranslate();
   const name = (aspect: VideoDocument['aspect']) => translate(aspect === document.projectAspect ? 'video.aspectOwn' : 'video.aspectOther', { aspect });
   return <Segmented label={translate('video.aspect')} value={document.aspect} options={ASPECTS} name={name} testId="video-aspect" onChange={(aspect) => void load(aspect)} />;
+}
+
+// A project setting: how much the camera may move (gentle: no shake, slower moves, for sensitive viewers).
+function MotionChoice({ api, document, load }: Omit<Loaded, 'onStage'>) {
+  const translate = useTranslate();
+  const choose = async (motion: Motion) => {
+    const answer = await api.video.setMotion(document.folder, motion);
+    if (answer.ok) await load(document.aspect);
+  };
+  return (
+    <div className="motion-choice" title={translate('video.motionHint')}>
+      <Segmented label={translate('video.motion')} value={document.motion} options={MOTIONS} name={(motion) => translate(`video.motion.${motion}`)} testId="video-motion" onChange={(motion) => void choose(motion)} />
+    </div>
+  );
 }
 
 function Stage({ api, document, load, onStage }: Loaded) {
@@ -48,6 +62,7 @@ export function VideoScreen({ api, folder, onStage }: StageProps) {
     <main className="board wide stage-screen video-screen" data-testid="video-screen" data-loading={loading}>
       <ScreenHead title={translate('video.title')} hint={translate('video.hint')} stages={document.stages}>
         <AspectChoice document={document} load={load} />
+        <MotionChoice api={api} document={document} load={load} />
       </ScreenHead>
       {failure && <FailurePanel failure={failure} />}
       <Stage api={api} document={document} load={load} onStage={onStage} />

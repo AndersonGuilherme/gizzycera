@@ -110,7 +110,7 @@ export function createServices(slot: WindowSlot<BrowserWindow>): Services {
   return {
     projects: new ProjectService({ picker, grants, launchFolder: launchFolderIn(grants) }),
     ...scriptServicesOf({ grants, settings, keys, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
-    ...videoServicesOf({ grants, served: media.served, slot, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
+    ...videoServicesOf({ grants, served: media.served, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
     keys,
     settings,
     setup,

@@ -5,20 +5,22 @@ import { ElectronShell } from '../adapters/ElectronShell.ts';
 import { DiskMediaFiles } from '../adapters/media/DiskMediaFiles.ts';
 import { RehearsalShell } from '../adapters/rehearsal/RehearsalShell.ts';
 import { GizzyVideoCore } from '../adapters/video/GizzyVideoCore.ts';
+import { DiskProjects } from '../adapters/DiskProjects.ts';
 import type { FolderGrants } from '../services/FolderGrants.ts';
+import type { FolderQueue } from '../services/FolderQueue.ts';
 import type { ServedFolders } from '../services/media/ServedFolders.ts';
 import { RenderService } from '../services/RenderService.ts';
 import { BuildService } from '../services/video/BuildService.ts';
 import { VideoService } from '../services/video/VideoService.ts';
 import type { WindowSlot } from '../WindowSlot.ts';
 
-type Parts = Readonly<{ grants: FolderGrants; served: ServedFolders; slot: WindowSlot<BrowserWindow>; rehearsal: boolean; home: string }>;
+type Parts = Readonly<{ grants: FolderGrants; served: ServedFolders; slot: WindowSlot<BrowserWindow>; saves: FolderQueue; rehearsal: boolean; home: string }>;
 
 // Rehearsal mode renders for real, but only the first second, and the desktop requests go to a log in the home.
 const REHEARSAL_FRAMES = 30;
 
 /** The render and the Video stage, sharing one montage service ("montar" before the preview and before the render). */
-export function videoServicesOf({ grants, served, slot, rehearsal, home }: Parts): Readonly<{ video: RenderService; videoStage: VideoService }> {
+export function videoServicesOf({ grants, served, slot, saves, rehearsal, home }: Parts): Readonly<{ video: RenderService; videoStage: VideoService }> {
   const core = new GizzyVideoCore(rehearsal ? { frames: REHEARSAL_FRAMES } : {});
   const files = new DiskMediaFiles();
   // Core's sound effects and fonts folders are served to the preview, never granted (no channel may take them for a project).
@@ -28,5 +30,5 @@ export function videoServicesOf({ grants, served, slot, rehearsal, home }: Parts
     const window = slot.current();
     if (window && !window.isDestroyed()) window.webContents.send(RENDER_PROGRESS_EVENT, payload);
   };
-  return { video: new RenderService({ core, build, files, grants, progress }), videoStage: new VideoService({ core, build, files, shell, grants }) };
+  return { video: new RenderService({ core, build, files, grants, progress }), videoStage: new VideoService({ core, build, files, shell, grants, disk: new DiskProjects(), saves }) };
 }
