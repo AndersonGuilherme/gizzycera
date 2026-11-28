@@ -24,3 +24,8 @@ test('wind ramps in and out over 1.5 s', () => {
   assert.equal(WindSway.rampedStrength(0, 1, 1.5), 1);
   assert.equal(WindSway.rampedStrength(1, 0, 3), 0);
 });
+
+test('a wind strength outside 0..1 is clamped, so the sway never passes 12°', () => {
+  assert.ok(Math.max(...samples(WindSway.of({ strength: 3, side: 1 }, 'standard'))) <= 12 + 1e-9);
+  assert.ok(Math.min(...samples(WindSway.of({ strength: -2, side: 1 }, 'standard'))) >= 0);
+});

@@ -10,5 +10,6 @@ export function paletteOf(defaults: Palette, overrides: Palette = {}): Palette {
 /** The SVG colour of a paint: a slot's colour from the palette, a fixed colour, or "none". */
 export function colorOf(paint: Paint, palette: Palette): string {
   if (paint === 'none') return 'none';
-  return 'color' in paint ? paint.color : palette[paint.slot] ?? 'none';
+  if ('color' in paint) return paint.color;
+  return Object.hasOwn(palette, paint.slot) ? palette[paint.slot] : 'none';
 }
