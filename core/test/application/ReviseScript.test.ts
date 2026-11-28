@@ -74,6 +74,7 @@ test('continue: the new lines come back after the last one, with new ids, and no
     assert.ok(request!.prompt.includes(`# Current script.json\n${JSON.stringify(SCRIPT)}`));
     assert.match(request!.prompt, /write exactly 1 new line\(s\)/);
     assert.match(request!.prompt, /<author-request>\num final surpreendente\n<\/author-request>/);
+    assert.match(request!.prompt, /The project's fields \(title, format, aspect, language, motion, voice\) are not part of the answer/);
     assert.equal(request!.maxTokens, 2_700);
   });
 });

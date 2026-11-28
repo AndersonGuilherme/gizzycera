@@ -80,7 +80,8 @@ const TASKS: Readonly<Record<RevisionKind, (revision: ScriptRevision) => string>
 
 function taskSection(revision: ScriptRevision): string {
   const request = revision.instruction() ? [`The author asks:\n<author-request>\n${revision.instruction()}\n</author-request>`] : [];
-  return ['# Task', TASKS[revision.kind()](revision), ...request, 'The result must still pass the check: every speaker and every character on stage in the cast, and every value from the schema.'].join('\n');
+  const scriptOnly = "The project's fields (title, format, aspect, language, motion, voice) are not part of the answer: only the script changes (where the guide says to set one in project.json, the project already has its own).";
+  return ['# Task', TASKS[revision.kind()](revision), ...request, scriptOnly, 'The result must still pass the check: every speaker and every character on stage in the cast, and every value from the schema.'].join('\n');
 }
 
 function outputTokens(revision: ScriptRevision, idea: Idea | undefined): number {

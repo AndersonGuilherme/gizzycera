@@ -91,7 +91,7 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 - Limites de movimento (o check recusa o que passar deles): um objeto ou um animal anda no máximo 0,6 da largura do
   quadro por segundo, e um arremesso chega a 1,0 por no máximo 0,4 s. Objetos e animais não tremem: o `shake` é só da
   câmera.
-- Em movimento suave (`"motion": "gentle"`), tudo já se move mais devagar sozinho (velocidade e balanço do vento pela
+- Quando o movimento do projeto é suave (`"motion": "gentle"` no `project.json`), tudo já se move mais devagar sozinho (velocidade e balanço do vento pela
   metade): não tente compensar.
 
 ## Acessibilidade e segurança
@@ -103,7 +103,7 @@ Quem tem epilepsia fotossensível, labirintite ou enjoo com movimento também as
 - Movimentos de câmera lentos e suaves: dê a um `zoom-in`, `zoom-out`, `pan` ou `follow` uma cena de 2 s ou mais e
   deixe o `easing` em `smooth`. Nunca peça giro, luz piscando ou estroboscópica, relâmpagos, flashes ou cenas claras e
   escuras se alternando rápido, e nunca um vermelho saturado piscando.
-- Se a ideia fala de crianças ou de um público sensível, ponha `"motion": "gentle"` no `project.json` e não use `shake`.
+- Se a ideia fala de crianças ou de um público sensível, ponha o movimento do projeto como suave (`"motion": "gentle"` no `project.json`) e não use `shake`.
 
 ## Voz e pronúncia
 

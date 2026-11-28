@@ -90,7 +90,7 @@ Split the target duration into these parts (the times are proportional):
   revising a script, never add cast members.
 - Motion limits (the check refuses anything beyond them): a prop or an animal travels at most 0.6 frame widths per
   second, and a throw peaks at 1.0 for at most 0.4 s. Props and animals never shake: `shake` is for the camera only.
-- In gentle motion (`"motion": "gentle"`), everything moves slower on its own (half the speed and half the wind
+- When the project's motion is gentle (`"motion": "gentle"` in `project.json`), everything moves slower on its own (half the speed and half the wind
   sway): do not try to compensate.
 
 ## Accessibility and safety
@@ -102,7 +102,7 @@ Viewers with photosensitive epilepsy, vestibular disorders or motion sickness wa
 - Camera moves are slow and eased: give a `zoom-in`, `zoom-out`, `pan` or `follow` a scene of 2 s or more, and leave
   `easing` as `smooth`. Never ask for spinning, strobing, flashing or blinking lights, lightning flashes or fast
   alternating bright and dark scenes, and never a flashing saturated red.
-- When the idea mentions children or a sensitive audience, set `"motion": "gentle"` in `project.json` and use no `shake`.
+- When the idea mentions children or a sensitive audience, set the project's motion to gentle (`"motion": "gentle"` in `project.json`) and use no `shake`.
 
 ## Voice and pronunciation
 

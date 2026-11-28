@@ -90,7 +90,7 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
   revising a script, never add cast members.
 - Motion limits (the check refuses anything beyond them): a prop or an animal travels at most 0.6 frame widths per
   second, and a throw peaks at 1.0 for at most 0.4 s. Props and animals never shake: `shake` is for the camera only.
-- In gentle motion (`"motion": "gentle"`), everything moves slower on its own (half the speed and half the wind
+- When the project's motion is gentle (`"motion": "gentle"` in `project.json`), everything moves slower on its own (half the speed and half the wind
   sway): do not try to compensate.
 
 ## Accessibility and safety
@@ -98,7 +98,7 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
 - Lessons keep the camera calm: no `shake` on a lesson's scenarios unless the moment truly needs it (`intensity` 1 at
   most, never on two lines in a row), and give a camera move a scene of 2 s or more.
 - Never ask for flashing, blinking or strobing elements, fast alternating bright and dark scenes or a flashing
-  saturated red. For children or a sensitive audience set `"motion": "gentle"` in `project.json`.
+  saturated red. For children or a sensitive audience set the project's motion to gentle (`"motion": "gentle"` in `project.json`).
 
 ## Voice and pronunciation
 
