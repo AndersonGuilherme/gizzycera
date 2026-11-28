@@ -96,7 +96,8 @@ test('the story and the lesson have no errors in the other aspect too, and the l
     const other = project.inAspect(AspectRatio.of(project.aspect().vertical() ? '16:9' : '9:16'));
     const { errors, warnings } = check.run(other);
     assert.deepEqual(errors, [], `${example} ${other.aspect().text()}: ${JSON.stringify(errors)}`);
-    if (example.startsWith('coupon-lesson')) assert.deepEqual(warnings, [], `${example}: ${JSON.stringify(warnings)}`);
+    const expected = example.startsWith('coupon-lesson') ? [] : warnings;
+    assert.deepEqual(warnings, expected, `${example}: ${JSON.stringify(warnings)}`);
   }
 });
 
