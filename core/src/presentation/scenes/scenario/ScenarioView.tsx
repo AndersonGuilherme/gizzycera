@@ -47,11 +47,11 @@ const World: FC<WorldProps> = ({ effects, characters }) => (
  * the effects behind the characters, the characters and the world effects moved by the camera, the background's front
  * layer, screen effects, then the HUD and the big text, which stay still.
  */
-export const ScenarioView: FC<SceneProps<ScenarioScene>> = ({ scene, aspect, progress, cast, stateOf }) => {
+export const ScenarioView: FC<SceneProps<ScenarioScene>> = ({ scene, aspect, camera: clock, motion, cast, stateOf }) => {
   const frame = Frame.of(useCurrentFrame());
   const { choice, onImageError } = useBackgroundChoice(scene.background);
   const spots = Placement.for(scene.characters, aspect);
-  const camera = SceneCamera.of(scene.camera, spots, aspect).framingAt(progress, frame);
+  const camera = SceneCamera.of(scene.camera, { spots, aspect }, motion).framingAt(clock);
   const background = { choice, camera, aspect, onImageError };
   const effects = { effects: scene.effects ?? [], aspect, frame };
   return (

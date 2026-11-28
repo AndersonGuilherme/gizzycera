@@ -1,4 +1,6 @@
 import type { FC } from 'react';
+import type { CameraClock } from '../../domain/camera/CameraPace.ts';
+import type { MotionMode } from '../../domain/camera/MotionMode.ts';
 import type { CharacterState } from '../../domain/character/CharacterState.ts';
 import type { SceneLayout, SceneOfType, SceneType } from '../../domain/layout/LayoutRegistry.ts';
 import type { Scene } from '../../domain/script/Scene.ts';
@@ -16,6 +18,8 @@ export type SceneProps<S extends Scene = Scene> = Readonly<{
   language: Language; // the fixed labels drawn in the scene follow it
   progress: number; // 0 at the start of the scene, 1 at its end
   changedAt?: number; // frame (from the start of the scene) of the last beat that changed its fields; 0 when none did
+  camera: CameraClock; // the camera's own clock: frames since it was set (scene start or a beat) and on screen
+  motion?: MotionMode; // how much the camera may move (absent: standard)
   cast: readonly CastMember[];
   stateOf: (characterId: string) => CharacterState;
 }>;

@@ -1,5 +1,6 @@
 import { Beats } from '../timeline/Beats.ts';
 import type { ResolvedScene, SegmentJson, VideoProps } from '../timeline/VideoProps.ts';
+import type { CameraClock } from '../camera/CameraPace.ts';
 import type { VideoClock } from './VideoClock.ts';
 
 /** Consecutive segments on the same scene (same `sceneKey`), in video frames: the scene component lives this long. */
@@ -10,8 +11,10 @@ export type SceneRun = Readonly<{ key: number; from: number; duration: number; s
  * that changed a scene field; 0 when none did), `progress` (0 at the run start, 1 at its last frame) and the timeline
  * frame (for the character states) and the chapter of the segment on screen.
  */
-/** `speaker`: who says the line on screen. */
-export type SceneOnScreen = Readonly<{ scene: ResolvedScene; changedAt: number; progress: number; timelineFrame: number; chapter: number; speaker: string }>;
+/** `speaker`: who says the line on screen; `camera`: the clock of the camera since it was set (run start or a beat). */
+export type SceneOnScreen = Readonly<{
+  scene: ResolvedScene; changedAt: number; progress: number; timelineFrame: number; chapter: number; speaker: string; camera: CameraClock;
+}>;
 
 function groupByKey(segments: readonly SegmentJson[]): SegmentJson[][] {
   return segments.reduce<SegmentJson[][]>((groups, segment) => {
@@ -32,6 +35,14 @@ function lastChange(segment: SegmentJson, timelineFrame: number): number | undef
   const relative = beats.lastSceneChangeUntil(timelineFrame - segment.start);
   return relative === undefined ? undefined : segment.start + relative;
 }
+
+function lastCameraChange(segment: SegmentJson, timelineFrame: number): number | undefined {
+  const beats = Beats.fromJson(segment.beats);
+  const beat = beats.lastUntil('camera', timelineFrame - segment.start);
+  return beat === undefined ? undefined : segment.start + beat.frame;
+}
+
+type ChangeFinder = (segment: SegmentJson, timelineFrame: number) => number | undefined;
 
 /** The scenes of the video, one after the other: the first takes the lead-in, the last one the tail. */
 export class SceneRuns {
@@ -65,12 +76,14 @@ export class SceneRuns {
     const beats = Beats.fromJson(segment.beats);
     const scene = beats.appliedUntil(segment.scene, timelineFrame - segment.start);
     const progress = run.duration > 1 ? frame / (run.duration - 1) : 0;
-    return { scene, changedAt: this.#changedAt(run, timelineFrame), progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker };
+    const cameraSet = this.#changedAt(run, timelineFrame, lastCameraChange);
+    const camera = { frame: frame - cameraSet, frames: run.duration - cameraSet };
+    return { scene, changedAt: this.#changedAt(run, timelineFrame, lastChange), progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera };
   }
 
   // The beats of the run's segments up to the frame; the changes of an earlier segment carry on (its scene was inherited).
-  #changedAt(run: SceneRun, timelineFrame: number): number {
-    const changes = run.segments.flatMap((segment) => lastChange(segment, timelineFrame) ?? []);
+  #changedAt(run: SceneRun, timelineFrame: number, find: ChangeFinder): number {
+    const changes = run.segments.flatMap((segment) => find(segment, timelineFrame) ?? []);
     const last = changes.at(-1);
     return last === undefined ? 0 : Math.max(0, this.#clock.toVideo(last) - run.from);
   }

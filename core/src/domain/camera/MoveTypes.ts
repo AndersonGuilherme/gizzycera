@@ -1,6 +1,7 @@
 import type { Frame } from '../values/Time.ts';
 import type { CameraMoveJson } from '../script/SceneElements.ts';
 import { Framing } from './Framing.ts';
+import { Shake } from './Shake.ts';
 
 export interface MoveType {
   /** `progress` goes from 0 (scene start) to 1 (end). */
@@ -99,30 +100,6 @@ export class Follow implements MoveType {
     const origin = framingOr(this.#json.from, fixedZoom(target.zoom));
     const remaining = 1 - Math.max(0, Math.min(1, progress));
     return origin.towards(target, 1 - remaining * remaining);
-  }
-}
-
-const SHAKE_AMPLITUDE = 0.004;
-const SHAKE_DEGREES = 0.25;
-
-/** Shakes around the base framing; depends only on the frame (no Math.random). */
-export class Shake implements MoveType {
-  readonly #json: CameraMoveJson;
-
-  constructor(json: CameraMoveJson) {
-    this.#json = json;
-  }
-
-  framingAt(_progress: number, frame: Frame): Framing {
-    const base = framingOr(this.#json.to ?? this.#json.from, fixedZoom(1.04));
-    const intensity = this.#json.intensity ?? 1;
-    const number = frame.value();
-    return Framing.of({
-      zoom: Math.max(base.zoom, 1 + 4 * SHAKE_AMPLITUDE * intensity),
-      x: base.x + Math.sin(number * 2.3) * SHAKE_AMPLITUDE * intensity,
-      y: base.y + Math.sin(number * 3.1 + 1) * SHAKE_AMPLITUDE * intensity,
-      rotation: Math.sin(number * 1.7 + 2) * SHAKE_DEGREES * intensity,
-    });
   }
 }
 

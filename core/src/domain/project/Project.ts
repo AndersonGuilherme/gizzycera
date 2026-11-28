@@ -6,6 +6,7 @@ import { Lexicon } from '../speech/Lexicon.ts';
 import type { ImageProviderName } from '../ai/ImageProviderName.ts';
 import { DEFAULT_IMAGE_STYLE, type ImageStyle } from '../scenario/ImageStyle.ts';
 import { captionCaseOf, type CaptionCase } from '../caption/CaptionCase.ts';
+import { motionModeOf, type MotionMode } from '../camera/MotionMode.ts';
 
 export const FORMATS = ['story', 'lesson'] as const;
 export type Format = (typeof FORMATS)[number];
@@ -43,6 +44,8 @@ export type ProjectProfile = Readonly<{
   captionCase?: CaptionCase;
   /** Optional: the lesson frame (title, chapter progress, name tags); a lesson shows it unless this is `false`. */
   lessonFrame?: boolean;
+  /** Optional: how much the camera may move (without it, `standard`, already safe; `gentle` is calmer). */
+  motion?: MotionMode;
   voice: ProjectVoice;
   /** Optional: the style of the AI-generated scenarios (without it, `DEFAULT_IMAGE_STYLE`). */
   style?: ImageStyle;
@@ -108,6 +111,11 @@ export class Project {
   /** Whether the video shows the lesson frame: on by default in a lesson, never in a story. */
   lessonFrame(): boolean {
     return this.#profile.format === 'lesson' && this.#profile.lessonFrame !== false;
+  }
+
+  /** How much the camera may move (declared, or standard). */
+  motion(): MotionMode {
+    return motionModeOf(this.#profile.motion);
   }
 
   voice(): ProjectVoice {

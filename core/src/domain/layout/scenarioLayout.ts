@@ -14,7 +14,7 @@ import type { LayoutRegistry } from './LayoutRegistry.ts';
  */
 export function scenarioBoxes(scene: ScenarioScene, aspect: AspectRatio): Boxes {
   const spots = Placement.for(scene.characters, aspect);
-  SceneCamera.of(scene.camera, spots, aspect);
+  SceneCamera.of(scene.camera, { spots, aspect });
   const hud = scene.hud ? HudLayout.for(scene.hud, aspect).boxes() : Boxes.empty();
   const { highlight } = scene;
   if (!highlight) return hud;

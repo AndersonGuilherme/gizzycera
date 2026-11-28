@@ -3,6 +3,7 @@ import type { ParameterValue } from '../cast/Character.ts';
 import type { WordJson } from '../speech/WordJson.ts';
 import type { CaptionStyle, Format } from '../project/Project.ts';
 import type { CaptionCase } from '../caption/CaptionCase.ts';
+import type { MotionMode } from '../camera/MotionMode.ts';
 import type { Scene } from '../script/Scene.ts';
 import type { SoundEffect, Gaze, HoldAfter } from '../script/Line.ts';
 
@@ -61,6 +62,8 @@ export type VideoProps = {
   captionCase?: CaptionCase;
   /** The lesson frame (title, chapter progress, name tags); absent in props from before the option: off. */
   lessonFrame?: boolean;
+  /** How much the camera may move; absent in props from before the option: standard. */
+  motion?: MotionMode;
   brand?: string;
   title: string;
   chapters: string[];

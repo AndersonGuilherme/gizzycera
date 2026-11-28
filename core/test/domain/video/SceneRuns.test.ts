@@ -48,3 +48,18 @@ test('a run frame gives the timeline frame, for the character states', () => {
   const [, second] = runs().each();
   assert.equal(runs().sceneAt(second!, 69).timelineFrame, 110 + 69);
 });
+
+test('the camera clock counts from the run start, or from the beat that changed the camera, to the end of the run', () => {
+  const scenario: Scene = { type: 'scenario', background: { vector: 'village' }, characters: [], camera: { type: 'still' } };
+  const shaking = props([
+    segment({ lineId: '1', start: 0, totalDuration: 60, scene: scenario, sceneKey: 0, beats: [{ frame: 10, changes: { hud: { fields: [] } } }, { frame: 30, changes: { camera: { type: 'shake' } } }] }),
+    segment({ lineId: '2', start: 60, totalDuration: 40, scene: { ...scenario, camera: { type: 'shake' } }, sceneKey: 0 }),
+  ]);
+  const run = SceneRuns.of(shaking, VideoClock.of(shaking.totalFrames));
+  const [only] = run.each();
+  const duration = only!.duration;
+  assert.deepEqual(run.sceneAt(only!, 5).camera, { frame: 5, frames: duration });
+  assert.deepEqual(run.sceneAt(only!, 15 + 20).camera, { frame: 35, frames: duration }, 'a HUD beat does not restart the camera');
+  assert.deepEqual(run.sceneAt(only!, 15 + 31).camera, { frame: 1, frames: duration - 45 });
+  assert.deepEqual(run.sceneAt(only!, 15 + 70).camera, { frame: 40, frames: duration - 45 }, 'the next line inherits the shake, it does not shake again');
+});

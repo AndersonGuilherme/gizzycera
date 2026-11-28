@@ -23,7 +23,7 @@ const Sample: FC<Readonly<{ sample: CatalogSample; props: SceneCatalogProps }>> 
   const { Component } = sceneRegistry.get(sample.scene.type);
   const stateOf = (characterId: string) => previewState(characterId, sample.states[characterId] ?? {}, Frame.of(frame));
   const progress = frame / (FRAMES_PER_SCENE - 1);
-  return <Component scene={sample.scene} aspect={AspectRatio.of(props.aspect)} language={Language.of(props.language)} progress={progress} cast={CATALOG_CAST} stateOf={stateOf} />;
+  return <Component scene={sample.scene} aspect={AspectRatio.of(props.aspect)} language={Language.of(props.language)} progress={progress} camera={{ frame, frames: FRAMES_PER_SCENE }} cast={CATALOG_CAST} stateOf={stateOf} />;
 };
 
 /** Every lesson scene with sample data, one after the other, for checking them by eye in 9:16 and 16:9. */

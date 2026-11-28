@@ -32,7 +32,7 @@ export const ScenePreview: FC<ScenePreviewProps> = ({ scene, aspect, language = 
   const ratio = AspectRatio.of(aspect);
   return (
     <>
-      <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} cast={cast} stateOf={stateOf} />
+      <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} camera={{ frame, frames }} cast={cast} stateOf={stateOf} />
       {caption && <PreviewCaption caption={caption} aspect={ratio} frames={frames} frame={frame} />}
     </>
   );
