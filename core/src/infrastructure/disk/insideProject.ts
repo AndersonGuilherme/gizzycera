@@ -1,12 +1,14 @@
 import { realpathSync } from 'node:fs';
-import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 /** A project file whose real place (after its links) is outside the project folder: never read nor copied. */
 export class OutsideProjectError extends Error {}
 
 const isInside = (folder: string, path: string): boolean => {
   const way = relative(folder, path);
-  return way !== '' && !way.startsWith('..') && !isAbsolute(way);
+  // "..notas.json" is a name inside the folder; only ".." itself, or a way that starts by going up, leaves it.
+  const goesUp = way === '..' || way.startsWith(`..${sep}`);
+  return way !== '' && !goesUp && !isAbsolute(way);
 };
 
 // The real path of a file that may not exist yet: its own when it exists (a link is followed), else its folder's plus its name.

@@ -115,3 +115,8 @@ test('a recording that is a link out is not read, by the recording voice nor by 
   await assert.rejects(new OwnRecordingFirst(inner as never, project).generate(request), /leva para fora da pasta do projeto/);
   await assert.rejects(new OwnRecordingFirst(inner as never, project).fingerprint(request), /leva para fora da pasta do projeto/);
 });
+test('a file whose name starts with two dots ("..notas.json") is inside the project', () => {
+  const { project } = setup();
+  writeFileSync(join(project, '..notas.json'), '{}');
+  assert.match(realPathInside(project, '..notas.json'), /\.\.notas\.json$/);
+});
