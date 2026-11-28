@@ -1,7 +1,7 @@
 // The stage places the Studio's editor reads, in plain `.ts` (no React): the renderer's pure editor functions load this
 // part of the Studio index under Node too. `index.ts` re-exports it.
 import { AspectRatio, type AspectRatioText } from '../../domain/values/AspectRatio.ts';
-import { ElementPlacement } from '../../domain/stage/ElementPlacement.ts';
+import { ElementPlacement, type CharacterPosition } from '../../domain/stage/ElementPlacement.ts';
 import type { ElementPosition, Place } from '../../domain/script/StageElements.ts';
 import type { Point } from '../../domain/script/SceneElements.ts';
 
@@ -17,4 +17,4 @@ export function positionPointOf(position: ElementPosition, aspect: AspectRatioTe
 }
 
 /** Where a character stands in place of an element: the nearest of left, center and right, or the same point. */
-export const characterPositionOf = (place: Place): 'left' | 'center' | 'right' | Point => ElementPlacement.characterPositionOf(place);
+export const characterPositionOf = (place: Place): CharacterPosition | Point => ElementPlacement.characterPositionOf(place);

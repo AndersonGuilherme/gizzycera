@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { placerSceneOf } from '../../src/renderer/editor/placerScene.ts';
+import { nudged, placerSceneOf, sceneRunOf } from '../../src/renderer/editor/placerScene.ts';
 import { INHERITING, OPENING } from './elementFixtures.ts';
 
 test('the small preview draws the scenario above with the placing changes of the lines down to this one, at frame 0', () => {
@@ -14,4 +14,21 @@ test('the small preview draws the scenario above with the placing changes of the
 test('outside a scenario there is no preview', () => {
   assert.equal(placerSceneOf([{ ...OPENING, scene: { type: 'title', title: 'Oi' } }, INHERITING], 1), undefined);
   assert.equal(placerSceneOf([INHERITING], 0), undefined);
+});
+
+test('the scene run of a line keeps the identities of its lines, from the opening down to it', () => {
+  const lines = [INHERITING, OPENING, INHERITING, { ...INHERITING, id: '04' }];
+  const run = sceneRunOf(lines, 2);
+  assert.equal(run.length, 2);
+  assert.equal(run[0], lines[1]);
+  assert.equal(run[1], lines[2]);
+  assert.deepEqual(sceneRunOf([INHERITING], 0), [INHERITING]);
+});
+
+test('arrow keys nudge a point by a hundredth (a twentieth with Shift), kept inside the frame', () => {
+  assert.deepEqual(nudged({ x: 0.5, y: 0.5 }, { key: 'ArrowRight', shiftKey: false }), { x: 0.51, y: 0.5 });
+  assert.deepEqual(nudged({ x: 0.5, y: 0.5 }, { key: 'ArrowUp', shiftKey: true }), { x: 0.5, y: 0.45 });
+  assert.deepEqual(nudged({ x: 0.01, y: 0.99 }, { key: 'ArrowLeft', shiftKey: true }), { x: 0, y: 0.99 });
+  assert.deepEqual(nudged({ x: 0.3, y: 0.98 }, { key: 'ArrowDown', shiftKey: true }), { x: 0.3, y: 1 });
+  assert.equal(nudged({ x: 0.5, y: 0.5 }, { key: 'Enter', shiftKey: false }), undefined);
 });

@@ -10,6 +10,7 @@ import { TourOverlay } from '../tour/TourOverlay.tsx';
 import { FailurePanel } from '../FailurePanel.tsx';
 import { EditorContext, type EditorTools } from './EditorContext.ts';
 import { EditorToolbar } from './EditorToolbar.tsx';
+import { PlacerCastProvider } from './elements/PlacerCast.tsx';
 import { FoldingContext } from './FoldingContext.ts';
 import { LineList } from './LineList.tsx';
 import { ProblemsPanel } from './ProblemsPanel.tsx';
@@ -95,7 +96,7 @@ export function EditorScreen({ api, folder, focus }: Props) {
   if (!tools) return <p className="hint">{translate('editor.loading')}</p>;
   return (
     <EditorContext.Provider value={tools}>
-      <FoldingContext.Provider value={folding}><Board editor={editor} tools={tools} tour={tour} /></FoldingContext.Provider>
+      <FoldingContext.Provider value={folding}><PlacerCastProvider api={api} folder={folder}><Board editor={editor} tools={tools} tour={tour} /></PlacerCastProvider></FoldingContext.Provider>
     </EditorContext.Provider>
   );
 }

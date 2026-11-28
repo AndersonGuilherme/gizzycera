@@ -14,11 +14,15 @@ type Props = Readonly<{ language: 'pt-BR' | 'en'; onPick: (entry: LibraryEntry) 
 const SHELVES: readonly Shelf[] = ['all', ...PROP_GROUPS, 'animals'];
 const STILL_HEIGHT = 64;
 
-const onShelf = (entry: LibraryEntry, shelf: Shelf): boolean => shelf === 'all' || (shelf === 'animals' ? entry.kind === 'animal' : entry.kind === 'prop' && entry.group === shelf);
+// "all" and "animals" are shelves of their own; any other shelf is a prop group.
+const SPECIAL_SHELVES: Readonly<Record<string, (entry: LibraryEntry) => boolean>> = { all: () => true, animals: (entry) => entry.kind === 'animal' };
+const SHELF_NAMES = { all: 'editor.galleryAll', animals: 'editor.galleryAnimals' } as const;
+
+const onShelf = (entry: LibraryEntry, shelf: Shelf): boolean => SPECIAL_SHELVES[shelf]?.(entry) ?? (entry.kind === 'prop' && entry.group === shelf);
 
 function useShelfName(): (shelf: Shelf) => string {
   const translate = useTranslate();
-  return (shelf) => (shelf === 'all' ? translate('editor.galleryAll') : shelf === 'animals' ? translate('editor.galleryAnimals') : labelOf(translate, 'group', shelf));
+  return (shelf) => (Object.hasOwn(SHELF_NAMES, shelf) ? translate(SHELF_NAMES[shelf as keyof typeof SHELF_NAMES]) : labelOf(translate, 'group', shelf));
 }
 
 function Choice({ entry, language, pick }: Readonly<{ entry: LibraryEntry; language: 'pt-BR' | 'en'; pick: () => void }>) {

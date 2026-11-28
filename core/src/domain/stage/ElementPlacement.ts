@@ -20,7 +20,8 @@ const POSITIONS: Readonly<Record<ElementPosition, Readonly<{ x: number; y?: numb
   'sky-center': { x: 0.5, y: 0.2 },
   'sky-right': { x: 0.75, y: 0.24 },
 };
-type CharacterPosition = (typeof NAMED_POSITIONS)[number];
+/** Where a character stands by name. */
+export type CharacterPosition = (typeof NAMED_POSITIONS)[number];
 const DIRECTION_SIDES: Readonly<Record<string, -1 | 1>> = { left: -1, right: 1 };
 
 /** Where the elements of a scene stand on the frame, in video pixels. */

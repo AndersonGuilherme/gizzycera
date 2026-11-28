@@ -70,10 +70,19 @@ export function withElementAmong(line: LineJson, { entry, place, taken = [] }: A
 export const withElement = (line: LineJson, entry: LibraryEntry, place: unknown): LineJson => withElementAmong(line, { entry, place });
 
 const kindOf = (line: LineJson, id: string): Kind | undefined => KINDS.find((kind) => listOf(holderOf(line), kind).some((element) => idOf(kind, element) === id));
+// Of an element the line does not hold: the one list the line already has (an inherited element's change goes there).
+const onlyListOf = (line: LineJson): Kind | undefined => {
+  const present = KINDS.filter((kind) => Array.isArray(holderOf(line)[LISTS[kind]]));
+  return present.length === 1 ? present[0] : undefined;
+};
 
-/** Takes an element out: dropped from the scene or from the line's additions; any other change of the line becomes `{ id, remove: true }`. */
-export function withoutElement(line: LineJson, id: string): LineJson {
-  const kind = kindOf(line, id) ?? 'prop';
+/**
+ * Takes an element out: dropped from the scene or from the line's additions; any other change of the line, or an
+ * element placed above, becomes `{ id, remove: true }`. `kind`: of an element placed above (else it is looked up in the
+ * line); not known, nothing changes.
+ */
+export function withoutElement(line: LineJson, id: string, kind = kindOf(line, id) ?? onlyListOf(line)): LineJson {
+  if (!kind) return line;
   const others = (list: readonly Json[]) => list.filter((element) => idOf(kind, element) !== id);
   const added = listOf(holderOf(line), kind).some((element) => idOf(kind, element) === id && element[kind] !== undefined);
   if (isScenario(line.scene) || added) return withList(line, kind, others);
@@ -95,13 +104,15 @@ export function sceneAt(lines: readonly LineJson[], index: number): Readonly<{ i
   return opening < 0 ? undefined : { index: opening, scene: lines[opening]!.scene as SceneJson };
 }
 
-/** The element ids on stage at a line: those of its scene and of every line from that scene's opening up to it. */
+/** The element ids of a line's scene run: its scene and every line from that scene's opening to the next scene. */
 export function takenIdsAt(lines: readonly LineJson[], index: number): readonly string[] {
   const from = sceneAt(lines, index)?.index ?? 0;
-  return lines.slice(from, index + 1).flatMap((line) => [...(isScenario(line.scene) ? idsIn(line.scene) : []), ...idsIn(line)]);
+  const next = lines.findIndex((line, at) => at > index && isScene(line.scene));
+  return lines.slice(from, next < 0 ? lines.length : next).flatMap((line) => [...(isScenario(line.scene) ? idsIn(line.scene) : []), ...idsIn(line)]);
 }
 
-const hundredths = (value: number) => Math.round(Math.min(1, Math.max(0, value)) * 100) / 100;
+/** A frame fraction kept inside the frame, with two decimals. */
+export const hundredths = (value: number): number => Math.round(Math.min(1, Math.max(0, value)) * 100) / 100;
 
 /** Where the pointer is on the preview, as fractions of the frame (two decimals, kept inside it). */
 export function positionFromPointer(box: Box, pointer: Readonly<{ x: number; y: number }>): Readonly<{ x: number; y: number }> {

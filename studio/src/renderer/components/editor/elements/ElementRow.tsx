@@ -13,6 +13,8 @@ export type ElementRowProps = Readonly<{ item: ElementItem; entry?: LibraryEntry
 type NamedPlace = Parameters<typeof positionPointOf>[0];
 
 const POINT = 'point';
+// What the position picker shows: a named place as it is, a point as "ponto"; nothing else.
+const PICKED: Readonly<Record<string, (place: unknown) => string | undefined>> = { string: (place) => place as string, object: (place) => (place === null ? undefined : POINT) };
 const COLOR_FALLBACK = '#cccccc';
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -21,7 +23,7 @@ function PlaceField({ item, change }: ElementRowProps) {
   const translate = useTranslate();
   const { vocabulary, document } = useEditorTools();
   const place = item.place;
-  const value = typeof place === 'string' ? place : place === undefined ? undefined : POINT;
+  const value = PICKED[typeof place]?.(place);
   const aspect = document.aspect === '16:9' ? '16:9' : '9:16';
   const choose = (option: string | undefined) => {
     if (option !== POINT) return change({ position: option });

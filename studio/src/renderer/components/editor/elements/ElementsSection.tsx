@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { LIBRARY_ENTRIES, type LibraryEntry } from 'gizzycera-core/src/presentation/studio/index.ts';
+import { useState, type SyntheticEvent } from 'react';
+import { LIBRARY_ENTRIES, positionPointOf, type LibraryEntry } from 'gizzycera-core/src/presentation/studio/index.ts';
 import { useTranslate } from '../../../i18n.ts';
-import { elementsOf, namesLanguageOf, sceneAt, takenIdsAt, withElementAmong, withElementPatch, withoutElement, type ElementItem } from '../../../editor/sceneElements.ts';
+import { elementAddition, elementEditKey } from '../../../editor/elementEdits.ts';
+import { elementsOf, namesLanguageOf, sceneAt, withElementPatch, withoutElement, type ElementItem } from '../../../editor/sceneElements.ts';
 import { isScene } from '../../../editor/sceneTemplates.ts';
 import { useEditorTools } from '../EditorContext.ts';
 import { useLine } from '../lineAccess.ts';
@@ -20,25 +21,44 @@ function useChosen(items: readonly ElementItem[]) {
   return { chosen, choose };
 }
 
+// Each edit is one step to undo; a change is keyed by its element and field (a drag or a run of nudges is one step).
 function useElementEdits(index: number) {
   const { line, script, document, update } = useLine(index);
-  const taken = [...takenIdsAt(script.lines, index), ...document.cast.map(({ id }) => id)];
+  const cast = document.cast.map(({ id }) => id);
   return {
-    add: (entry: LibraryEntry) => update((current) => withElementAmong(current, { entry, place: START[entry.kind], taken })),
-    change: (id: string, patch: Readonly<Record<string, unknown>>, key = Object.keys(patch).join()) => update((current) => withElementPatch(current, id, patch), `${index}.element.${id}.${key}`),
-    remove: (id: string) => update((current) => withoutElement(current, id)),
+    /** Adds the item and answers the id it got. */
+    add: (entry: LibraryEntry): string => {
+      const { id, change } = elementAddition(script, index, { entry, place: START[entry.kind], cast });
+      update(change);
+      return id;
+    },
+    change: (id: string, patch: Readonly<Record<string, unknown>>, key = Object.keys(patch).join()) => update((current) => withElementPatch(current, id, patch), elementEditKey(index, id, key)),
+    remove: (item: ElementItem) => update((current) => withoutElement(current, item.id, item.kind)),
     opensScene: isScene(line.scene),
   };
 }
 
+type Aspect = Parameters<typeof positionPointOf>[1];
+// Where the chosen element stands now, as a point of the frame (a named place: its point), for the arrow keys.
+function pointOf(place: unknown, aspect: Aspect, positions: readonly string[]): Readonly<{ x: number; y: number }> | undefined {
+  if (typeof place === 'string') return positions.includes(place) ? positionPointOf(place as Parameters<typeof positionPointOf>[0], aspect) : undefined;
+  return typeof place === 'object' && place !== null ? (place as { x: number; y: number }) : undefined;
+}
+
+// The fold opens by itself only once, when the first element is added; after that the person opens and closes it.
+function useFoldOpen(count: number) {
+  const [open, setOpen] = useState(count > 0);
+  return { open, opened: () => setOpen(true), toggled: (event: SyntheticEvent<HTMLDetailsElement>) => setOpen(event.currentTarget.open) };
+}
+
 type Edits = ReturnType<typeof useElementEdits>;
-type ListProps = Readonly<{ index: number; items: readonly ElementItem[]; chosen?: ElementItem; choose: (id: string | undefined) => void; nameOf: (item: ElementItem) => string; edits: Edits; language: 'pt-BR' | 'en' }>;
+type ListProps = Readonly<{ index: number; items: readonly ElementItem[]; chosen?: ElementItem; choose: (id: string) => void; nameOf: (item: ElementItem) => string; edits: Edits; language: 'pt-BR' | 'en'; added: () => void }>;
 
 // "+ Adicionar" and the gallery it opens; the item picked becomes the chosen element.
-function AddElement({ index, edits, choose, language }: ListProps) {
+function AddElement({ index, edits, choose, language, added }: ListProps) {
   const translate = useTranslate();
   const [adding, setAdding] = useState(false);
-  const pick = (entry: LibraryEntry) => [edits.add(entry), setAdding(false), choose(undefined)];
+  const pick = (entry: LibraryEntry) => [choose(edits.add(entry)), setAdding(false), added()];
   return (
     <>
       <button type="button" className="chalk-button small" data-testid={`add-element-${index}`} onClick={() => setAdding(true)}>{translate('editor.addElement')}</button>
@@ -54,7 +74,7 @@ function ElementList(props: ListProps) {
   return (
     <div className="elements-side">
       {items.length === 0 && <p className="muted small">{translate('editor.elementsNone')}</p>}
-      <ul className="element-list">{items.map((item) => <ElementRow key={`${item.kind}-${item.id}`} item={item} entry={entryOf(item)} name={nameOf(item)} selected={item === chosen} select={() => choose(item.id)} change={(patch, key) => edits.change(item.id, patch, key)} remove={() => edits.remove(item.id)} />)}</ul>
+      <ul className="element-list">{items.map((item) => <ElementRow key={`${item.kind}-${item.id}`} item={item} entry={entryOf(item)} name={nameOf(item)} selected={item === chosen} select={() => choose(item.id)} change={(patch, key) => edits.change(item.id, patch, key)} remove={() => edits.remove(item)} />)}</ul>
       <AddElement {...props} />
     </div>
   );
@@ -62,19 +82,20 @@ function ElementList(props: ListProps) {
 
 function ElementsFold({ index }: Readonly<{ index: number }>) {
   const translate = useTranslate();
-  const { line, document } = useLine(index);
+  const { line, document, vocabulary } = useLine(index);
   const items = elementsOf(line);
   const { chosen, choose } = useChosen(items);
-  const edits = useElementEdits(index);
+  const edits = useElementEdits(index), fold = useFoldOpen(items.length);
   const language = namesLanguageOf(document.language);
   const nameOf = (item: ElementItem) => entryOf(item)?.names[language] ?? item.id;
+  const point = chosen && pointOf(chosen.place, document.aspect === '16:9' ? '16:9' : '9:16', vocabulary.elementPositions);
   return (
-    <details className="fold elements" open={items.length > 0} data-testid={`elements-${index}`}>
+    <details className="fold elements" open={fold.open} onToggle={fold.toggled} data-testid={`elements-${index}`}>
       <summary>{translate('editor.elementsCount', { count: items.length })}</summary>
       {!edits.opensScene && <p className="muted small">{translate('editor.elementsChanges')}</p>}
       <div className="elements-body">
-        <ScenePlacer index={index} name={chosen && nameOf(chosen)} place={(point) => chosen && edits.change(chosen.id, { position: point })} />
-        <ElementList index={index} items={items} chosen={chosen} choose={choose} nameOf={nameOf} edits={edits} language={language} />
+        <ScenePlacer index={index} name={chosen && nameOf(chosen)} point={point} place={(next) => chosen && edits.change(chosen.id, { position: next })} />
+        <ElementList index={index} items={items} chosen={chosen} choose={choose} nameOf={nameOf} edits={edits} language={language} added={fold.opened} />
       </div>
     </details>
   );

@@ -1,0 +1,38 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { ScenePreviewProps } from 'gizzycera-core/src/presentation/studio/index.ts';
+import type { GizzyApi } from '../../../../shared/GizzyApi.ts';
+import { drawableParameters } from '../../../cast/characterDraft.ts';
+
+type Cast = ScenePreviewProps['cast'];
+type CastLoader = () => Promise<Cast>;
+
+const NO_CAST: Cast = [];
+const CastContext = createContext<CastLoader | null>(null);
+
+// The project's characters with a body, drawn with what their rig can draw; a failed read draws the scene without them.
+async function castOf(api: GizzyApi, folder: string): Promise<Cast> {
+  const [document, catalog] = await Promise.all([api.cast.read(folder), api.cast.catalog()]);
+  if (!document.ok || !catalog.ok) return NO_CAST;
+  return document.value.members.flatMap(({ file }) => catalog.value.rigs.filter(({ id }) => id === file.rig).map((rig) => ({ id: file.id, rig: rig.id, parameters: drawableParameters(file, rig).parameters })));
+}
+
+/** The cast the editor's scene previews draw, read once per opened project, when the first preview asks for it. */
+export function PlacerCastProvider({ api, folder, children }: Readonly<{ api: GizzyApi; folder: string; children: ReactNode }>) {
+  const loader = useMemo(() => {
+    let pending: Promise<Cast> | undefined;
+    return () => (pending ??= castOf(api, folder).catch(() => NO_CAST));
+  }, [api, folder]);
+  return <CastContext.Provider value={loader}>{children}</CastContext.Provider>;
+}
+
+/** The project's cast for a scene preview (empty until it is read, or outside the editor). */
+export function usePlacerCast(): Cast {
+  const loader = useContext(CastContext);
+  const [cast, setCast] = useState<Cast>(NO_CAST);
+  useEffect(() => {
+    let live = true;
+    void loader?.().then((loaded) => live && setCast(loaded));
+    return () => void (live = false);
+  }, [loader]);
+  return cast;
+}

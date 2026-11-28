@@ -1,6 +1,6 @@
 // The T28 part of the smoke test: "Elementos da cena" in the Script tab. On the W3 story (its line 01 opens a scenario,
 // staged with the rehearsal ball), a kite ("pipa") comes from the gallery, is dragged on the small preview, gets
-// `flutter`, and the folded row shows its chip; script.json holds it.
+// nudged with the arrow keys, gets `flutter`, and the folded row shows its chip; script.json holds it.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -49,6 +49,12 @@ export async function sceneElements({ page, shoot, home }: Context): Promise<voi
   await until(async () => typeof (await kiteOf(home))?.position === 'object', 'the dragged point saved');
   const { position } = (await kiteOf(home))!;
   assert.deepEqual(position, { x: 0.7, y: 0.32 }, 'the point under the pointer, in frame fractions');
+  await page.evaluate(`document.querySelector('[data-testid="scene-placer-0"]').focus()`);
+  for (const modifiers of [8, 0]) {
+    await page.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37, modifiers });
+    await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37, modifiers });
+  }
+  await until(async () => JSON.stringify((await kiteOf(home))?.position) === JSON.stringify({ x: 0.64, y: 0.32 }), 'Shift+← then ← nudge the kite by 0.05 and 0.01');
   await choose(page, '[data-testid="element-motion-kite"]', 'flutter');
   await until(async () => (await kiteOf(home))?.motion === 'flutter', 'the kite flutters');
   await page.until('[data-testid="save-status"][data-status="saved"]');

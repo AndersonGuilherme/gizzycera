@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { elementsOf, freshElementId, matchesSearch, positionFromPointer, sceneAt, withElement, withElementAmong, withElementPatch, withoutElement } from '../../src/renderer/editor/sceneElements.ts';
+import { elementsOf, freshElementId, matchesSearch, positionFromPointer, sceneAt, takenIdsAt, withElement, withElementAmong, withElementPatch, withoutElement } from '../../src/renderer/editor/sceneElements.ts';
 import type { LineJson } from '../../src/shared/script.ts';
 import { CAT, INHERITING, KITE, OPENING } from './elementFixtures.ts';
 
@@ -67,4 +67,16 @@ test('the scene of a line is the one it opens or the last one above it', () => {
   const lines = [OPENING, INHERITING, { ...INHERITING, id: '03' }];
   assert.deepEqual(sceneAt(lines, 2), { index: 0, scene: OPENING.scene });
   assert.equal(sceneAt([INHERITING], 0), undefined);
+});
+
+test('the ids taken at a line are those of its whole scene run (later lines too), not of the next scene', () => {
+  const later = { ...INHERITING, id: '03', props: [{ id: 'ball', prop: 'ball', position: 'left' }] };
+  const next = { ...OPENING, id: '04', scene: { type: 'scenario', background: { vector: 'room' }, characters: [], props: [{ prop: 'apple', id: 'apple' }] } };
+  assert.deepEqual(takenIdsAt([withElement(OPENING, KITE, 'center'), INHERITING, later, next], 1), ['kite', 'ball']);
+});
+
+test('removing looks up the kind: an inherited animal becomes an extras removal; an unknown id with no list changes nothing', () => {
+  assert.deepEqual(withoutElement(INHERITING, 'cat', 'animal').extras, [{ id: 'cat', remove: true }]);
+  assert.deepEqual(withoutElement({ ...INHERITING, extras: [] }, 'cat').extras, [{ id: 'cat', remove: true }]);
+  assert.equal(withoutElement(INHERITING, 'cat'), INHERITING);
 });
