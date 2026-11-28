@@ -14,12 +14,17 @@ export const extraIdOf = (extra: ExtraInScene): string => extra.id ?? extra.anim
 
 export const notOnStage = (id: string): StageOutcome => ({ problem: `"${id}" não está em cena nesta fala` });
 
+/** An edit of `prop` or `animal` on an element with no `id` would rename it: it keeps its old id explicitly. */
+function editedKeeping<T>(id: string, edited: T, idOf: (item: T) => string): T {
+  return idOf(edited) === id ? edited : { ...edited, id };
+}
+
 function mergedOne<T>(items: readonly T[], change: ElementChange<T>, idOf: (item: T) => string): T[] {
   const { id, remove, ...fields } = change;
   const known = items.some((item) => idOf(item) === id);
   if (remove) return items.filter((item) => idOf(item) !== id);
   if (!known) return [...items, { id, ...fields } as unknown as T];
-  return items.map((item) => (idOf(item) === id ? { ...item, ...fields } : item));
+  return items.map((item) => (idOf(item) === id ? editedKeeping(id, { ...item, ...fields }, idOf) : item));
 }
 
 /** The list after the changes, in order: an id on the list is edited (or removed), a new id is appended. */
@@ -50,11 +55,17 @@ export function withExtra(scene: ScenarioScene, id: string, update: (extra: Extr
   return { ...scene, extras: (scene.extras ?? []).map((extra) => (extraIdOf(extra) === id ? update(extra) : extra)) };
 }
 
-/** The scene without the element `id`, whatever its kind; the lists it is not on stay as they were. */
-export function withoutElement(scene: ScenarioScene, id: string): ScenarioScene {
+function withoutOne(scene: ScenarioScene, id: string): ScenarioScene {
   const kind = kindIn(scene, id);
   if (kind === 'character') return { ...scene, characters: scene.characters.filter((character) => character.character !== id) };
   if (kind === 'prop') return { ...scene, props: mergedById(scene.props ?? [], [{ id, remove: true }], propIdOf) };
   if (kind === 'extra') return { ...scene, extras: mergedById(scene.extras ?? [], [{ id, remove: true }], extraIdOf) };
   return scene;
+}
+
+/** The scene without the element `id`, whatever its kind, nor the props it holds (they go with it). */
+export function withoutElement(scene: ScenarioScene, id: string): ScenarioScene {
+  const rest = withoutOne(scene, id);
+  const held = (rest.props ?? []).filter((prop) => prop.at?.of === id).map(propIdOf);
+  return held.reduce((left, heldId) => withoutElement(left, heldId), rest);
 }

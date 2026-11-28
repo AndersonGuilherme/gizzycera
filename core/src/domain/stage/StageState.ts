@@ -1,7 +1,7 @@
 import type { ScenarioScene } from '../script/Scene.ts';
 import { isPosition, type ElementChange, type ExtraInScene, type PropInScene, type StageChanges } from '../script/StageElements.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
-import { extraIdOf, extraIn, kindIn, mergedById, notOnStage, propIdOf, propIn } from './elementList.ts';
+import { extraIdOf, extraIn, kindIn, mergedById, notOnStage, omitted, propIdOf, propIn } from './elementList.ts';
 import type { ElementKind, StageOutcome, StageScene, StageStep } from './elementList.ts';
 import { moveSteps } from './moveEnds.ts';
 import { interactionSteps } from './stageInteractions.ts';
@@ -13,19 +13,30 @@ type ElementList<T> = Readonly<{
   idOf: (item: T) => string;
   complete: (change: ElementChange<T>) => boolean;
   incomplete: (id: string) => string;
+  /** The element as an edit leaves it. */
+  settled: (item: T, change: ElementChange<T>) => T;
 }>;
+
+/** One place at a time: an edit that sets `position` drops `at`, and one that sets `at` drops `position`. */
+function onePlace(prop: PropInScene, change: ElementChange<PropInScene>): PropInScene {
+  if (change.position !== undefined && change.at === undefined) return omitted(prop, 'at');
+  if (change.at !== undefined && change.position === undefined) return omitted(prop, 'position');
+  return prop;
+}
 
 const PROPS: ElementList<PropInScene> = {
   key: 'props',
   idOf: propIdOf,
   complete: (change) => change.prop !== undefined && (change.position !== undefined || change.at !== undefined),
   incomplete: (id) => `"${id}" é novo e precisa de "prop" e "position" (ou "at")`,
+  settled: onePlace,
 };
 const EXTRAS: ElementList<ExtraInScene> = {
   key: 'extras',
   idOf: extraIdOf,
   complete: (change) => change.animal !== undefined && change.position !== undefined,
   incomplete: (id) => `"${id}" é novo e precisa de "animal" e "position"`,
+  settled: (extra) => extra,
 };
 
 /** Why `id` cannot name a new element: a position name, or an id `taken` by another one. */
@@ -58,7 +69,8 @@ function changeStep<T>(list: ElementList<T>, change: ElementChange<T>): StageSte
     const rejected = rejection(stage, list, change);
     if (rejected !== undefined) return rejected;
     const items = (stage.scene[list.key] ?? []) as readonly T[];
-    return { scene: { ...stage.scene, [list.key]: mergedById(items, [change], list.idOf) } };
+    const merged = mergedById(items, [change], list.idOf).map((item) => (list.idOf(item) === change.id ? list.settled(item, change) : item));
+    return { scene: { ...stage.scene, [list.key]: merged } };
   };
 }
 

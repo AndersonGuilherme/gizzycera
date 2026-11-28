@@ -115,3 +115,33 @@ test('too many characters never throw: the thrower is placed alone and faces by 
   // lia alone in 9:16 stands at 0.6 of the width, faces left: 0.25 behind, on the 9:16 ground line (0.685)
   assert.ok(Math.abs(landed.x - 0.35) < 1e-9 && Math.abs(landed.y - 0.685) < 1e-9);
 });
+
+// Review round 1.
+
+test('editing the prop or animal of an element with no id keeps its identity', () => {
+  const props = stage().apply({ props: [{ id: 'ball', prop: 'balloon' }] });
+  assert.equal(props.kindOf('ball'), 'prop');
+  assert.deepEqual(props.prop('ball'), { prop: 'balloon', position: 'center', id: 'ball' });
+  const extras = stage({ ...FIELD, extras: [{ animal: 'cat', position: 'left' }] }).apply({ extras: [{ id: 'cat', animal: 'dog' }] });
+  assert.equal(extras.kindOf('cat'), 'extra');
+  assert.deepEqual(extras.extra('cat'), { animal: 'dog', position: 'left', id: 'cat' });
+  assert.deepEqual([...props.problems(), ...extras.problems()], []);
+});
+test('a character who leaves takes the props they hold; later uses of them are problems', () => {
+  const gone = stage().apply({ moves: [{ who: 'nina', path: 'exit-left' }] });
+  assert.equal(gone.prop('k1'), undefined);
+  assert.equal(gone.prop('ball')?.position, 'center');
+  assert.deepEqual(gone.apply({ moves: [{ who: 'k1', path: 'fall' }] }).problems(), ['"k1" não está em cena nesta fala']);
+});
+test('an edit keeps one place at a time: a position drops the hold, a hold drops the position', () => {
+  const state = stage().apply({ props: [{ id: 'k1', position: 'right' }, { id: 'ball', at: { of: 'pino' } }] });
+  assert.deepEqual(state.prop('k1'), { prop: 'kite', id: 'k1', position: 'right' });
+  assert.deepEqual(state.prop('ball'), { prop: 'ball', at: { of: 'pino' } });
+});
+test('a character on a named position is on the ground: a fall keeps it there; one in the air lands', () => {
+  const tall = StageState.of(FIELD, AspectRatio.of('9:16'));
+  assert.deepEqual(tall.apply({ moves: [{ who: 'pino', path: 'fall' }] }).toScene().characters, FIELD.characters);
+  const flying = stage({ ...FIELD, characters: [{ character: 'nina', position: { x: 0.4, y: 0.3 } }] }).apply({ moves: [{ who: 'nina', path: 'fall' }] });
+  const landed = flying.toScene().characters[0]?.position as { x: number; y: number };
+  assert.ok(Math.abs(landed.x - 0.4) < 1e-9 && Math.abs(landed.y - 0.76) < 1e-9);
+});

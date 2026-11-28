@@ -3,7 +3,7 @@ import type { Point } from '../script/SceneElements.ts';
 import { ElementPlacement } from './ElementPlacement.ts';
 import { kindIn, notOnStage, omitted, propIn, withProp } from './elementList.ts';
 import type { ElementKind, StageOutcome, StageScene, StageStep } from './elementList.ts';
-import { groundShare, landedAt, landingOf, placed, spotOf } from './moveEnds.ts';
+import { groundShare, landedAt, landingOf, placed, spotOf } from './stagePlaces.ts';
 
 // How far ahead of the thrower a throw with no target lands, in frame widths.
 const THROW_REACH = 0.25;
@@ -12,21 +12,24 @@ type Wanted = readonly [id: string, kind?: ElementKind];
 
 /** The first id that is not on stage (as the kind it must be), if any. */
 function missingOf(stage: StageScene, wanted: readonly Wanted[]): string | undefined {
-  const found = ([id, kind]: Wanted): boolean => kindIn(stage.scene, id) !== undefined && (kind === undefined || kindIn(stage.scene, id) === kind);
+  const found = ([id, kind]: Wanted): boolean => {
+    const actual = kindIn(stage.scene, id);
+    return actual !== undefined && (kind === undefined || actual === kind);
+  };
   return wanted.find((item) => !found(item))?.[0];
 }
 
 function hold(stage: StageScene, event: HoldJson): StageOutcome {
   const missing = missingOf(stage, [[event.character, 'character'], [event.prop, 'prop']]);
   if (missing !== undefined) return notOnStage(missing);
-  return placed(stage, event.prop, { at: { of: event.character, anchor: 'hand' } });
+  return placed(stage, { id: event.prop, kind: 'prop' }, { at: { of: event.character, anchor: 'hand' } });
 }
 
 function give(stage: StageScene, event: GiveJson): StageOutcome {
   const missing = missingOf(stage, [[event.from], [event.to], [event.prop, 'prop']]);
   if (missing !== undefined) return notOnStage(missing);
   if (propIn(stage.scene, event.prop)?.at?.of !== event.from) return { problem: `"${event.prop}" não está com ${event.from}` };
-  return placed(stage, event.prop, { at: { of: event.to } });
+  return placed(stage, { id: event.prop, kind: 'prop' }, { at: { of: event.to } });
 }
 
 /** On the ground, a reach ahead of the thrower, on the side the thrower faces. */
@@ -38,8 +41,9 @@ function aheadOf(stage: StageScene, character: string): Point {
 function thrown(stage: StageScene, event: ThrowJson): StageOutcome {
   const missing = missingOf(stage, [[event.character, 'character'], [event.prop, 'prop']]);
   if (missing !== undefined) return notOnStage(missing);
-  if (event.to !== undefined) return landedAt(stage, event.prop, event.to);
-  return placed(stage, event.prop, { position: aheadOf(stage, event.character) });
+  const prop = { id: event.prop, kind: 'prop' } as const;
+  if (event.to !== undefined) return landedAt(stage, prop, event.to);
+  return placed(stage, prop, { position: aheadOf(stage, event.character) });
 }
 
 function opened(stage: StageScene, event: OpenJson): StageOutcome {

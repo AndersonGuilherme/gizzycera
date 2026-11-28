@@ -27,3 +27,10 @@ test('a later change sees the earlier ones', () => {
   const merged = mergedById(LIST, [{ id: 'b2', prop: 'balloon', position: 'sky-left' }, { id: 'b2', position: 'sky-right' }], propIdOf);
   assert.deepEqual(merged.at(-1), { id: 'b2', prop: 'balloon', position: 'sky-right' });
 });
+
+test('an edit that changes the derived id of an element keeps the old id explicitly', () => {
+  const merged = mergedById(LIST, [{ id: 'ball', prop: 'balloon' }], propIdOf);
+  assert.deepEqual(merged[1], { prop: 'balloon', position: 'center', id: 'ball' });
+  const extras = mergedById([{ animal: 'cat', position: 'left' as const }], [{ id: 'cat', animal: 'dog' }], extraIdOf);
+  assert.deepEqual(extras, [{ animal: 'dog', position: 'left', id: 'cat' }]);
+});
