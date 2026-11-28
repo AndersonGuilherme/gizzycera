@@ -9,7 +9,7 @@ import type { PlacedProp } from '../../../domain/stage/StageView.ts';
 import type { LineRule } from './CheckRule.ts';
 import { stanceOf } from './characterRules.ts';
 import { rigOf, type StageFacts } from './checkAnchors.ts';
-import { lineView, standingSpots } from './elementCoverRules.ts';
+import { leavesFrame, lineView, standingSpots } from './elementCoverRules.ts';
 
 const NEUTRAL: Pose = 'neutral';
 
@@ -26,22 +26,35 @@ function posesOf(line: Line, character: string): Pose[] {
   return [...new Set(poses.filter((pose): pose is Pose => pose !== undefined))];
 }
 
-/** Whether the prop, held by its grip in the holder's hand at `pose`, lands over the holder's head. */
-function coversFace({ project, prop, spot, facts }: Holding, pose: Pose): boolean {
+/** Where the prop is with the holder's hand at `pose`: the part that can hide a face, and all it draws. */
+type Posed = Readonly<{ cover: Box; drawing: Box; head: Box }>;
+
+// As the renderer hangs it: by its grip, or by its ground point when it has none.
+function posed({ project, prop, spot, facts }: Holding, pose: Pose): Posed | undefined {
   const [known, rig, stance] = [facts.library.prop(prop.prop), rigOf(project, spot.character), stanceOf(project, spot, facts.rigs)];
   const hand = rig === undefined ? undefined : facts.rigs.hand(rig, pose);
-  if (known === undefined || stance === undefined || hand === undefined) return false;
-  const [frame, palm] = [PropFrame.of(known), stance.pointFor(spot, hand)];
-  // As the renderer hangs it: by its grip, or by its ground point when it has none.
+  if (known === undefined || stance === undefined || hand === undefined) return undefined;
+  const [frame, palm, label] = [PropFrame.of(known), stance.pointFor(spot, hand), `objeto ${prop.id}`];
   const ground = Object.hasOwn(known.anchors, GRIP) ? frame.groundFor(GRIP, palm, prop.height) : palm;
-  return stance.headBoxFor(spot).overlaps(Box.of(`objeto ${prop.id}`, frame.coverFor(ground, prop.height)));
+  const [cover, drawing] = [Box.of(label, frame.coverFor(ground, prop.height)), Box.of(label, frame.rectangleFor(ground, prop.height))];
+  return { cover, drawing, head: stance.headBoxFor(spot) };
+}
+
+function poseMessages(holding: Holding, pose: Pose): string[] {
+  const where = posed(holding, pose);
+  if (where === undefined) return [];
+  const [id, holder] = [holding.prop.id, holding.spot.character];
+  const face = where.head.overlaps(where.cover) ? [`objeto ${id} cobre a cabeça de ${holder} na pose "${pose}": segure o objeto com outra pose`] : [];
+  const height = holding.project.aspect().height();
+  return [...face, ...(leavesFrame(where.drawing, height) ? [`objeto ${id} sai do quadro na pose "${pose}" de ${holder}`] : [])];
 }
 
 /**
- * A held prop over its holder's face: a pose that brings the hand up (think, hands on the mouth) brings the prop with it.
- * Judged on every line of a scene run, where the line leaves the stage, for the poses the line gives the holder: warnings.
+ * A held prop moves with its holder's hand: a pose that brings the hand up (think, hands on the mouth) brings it over the
+ * face, and one that raises it (celebrate) can take its drawing out of the top of the frame. Judged on every line of a
+ * scene run (stage changes or not), where the line leaves the stage, for each pose the line gives the holder: warnings.
  */
-export function heldFaceRule(dependencies: StageFacts): LineRule {
+export function heldPropRule(dependencies: StageFacts): LineRule {
   return ({ project, line }) => {
     const measured = lineView(project, line, dependencies);
     if (measured === undefined) return [];
@@ -50,8 +63,7 @@ export function heldFaceRule(dependencies: StageFacts): LineRule {
       const spot = spots.find(({ character }) => character === prop.heldBy);
       if (spot === undefined) return [];
       const holding = { project, prop, spot, facts: dependencies };
-      const covering = posesOf(line, spot.character).filter((pose) => coversFace(holding, pose));
-      return covering.map((pose) => `objeto ${prop.id} cobre a cabeça de ${spot.character} na pose "${pose}": segure o objeto com outra pose`);
+      return posesOf(line, spot.character).flatMap((pose) => poseMessages(holding, pose));
     });
   };
 }

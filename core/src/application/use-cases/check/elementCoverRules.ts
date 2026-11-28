@@ -99,14 +99,17 @@ export function elementCoverRule(dependencies: LayoutDependencies & ElementDepen
   };
 }
 
-/** A prop or an animal crossing the top or the bottom of the frame where the line leaves it (the sides are the way in and out). */
+/** Whether a drawing crosses the top or the bottom of a frame `height` px tall (anything cut off is clipped). */
+export const leavesFrame = (drawing: Readonly<{ y: number; height: number }>, height: number): boolean => drawing.y < 0 || drawing.y + drawing.height > height;
+
+/** A prop or an animal crossing the top or the bottom of the frame where the line leaves it (the sides are the way in and out); a held prop is also judged at each pose of its holder, in `heldPropRule`. */
 export function elementFrameRule(dependencies: ElementDependencies): LineRule {
   return ({ project, line }) => {
     const measured = changedView(project, line, dependencies);
     if (measured === undefined) return [];
     const height = project.aspect().height();
     const elements = ElementBoxes.of(measured.view, dependencies.library, animalStances(dependencies.rigs));
-    const outside = elements.filter(({ box }) => box.y < 0 || box.y + box.height > height);
-    return [...new Set(outside.map(({ box }) => `${box.label} sai do quadro`))];
+    const outside = elements.filter(({ drawing }) => leavesFrame(drawing, height));
+    return [...new Set(outside.map(({ drawing }) => `${drawing.label} sai do quadro`))];
   };
 }

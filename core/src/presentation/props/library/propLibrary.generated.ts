@@ -1656,7 +1656,7 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     },
     "size": 1,
     "ground": {
-      "x": 58,
+      "x": 65,
       "y": 209
     },
     "cover": {

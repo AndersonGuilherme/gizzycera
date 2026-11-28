@@ -115,3 +115,21 @@ test('where an opening zoom ends, a prop pushed up into the big text warns; a zo
   const aimed = warnings(stageProject([{ scene: { ...scene, camera: { type: 'zoom-in', target: 'nina' } } }]));
   assert.deepEqual(covers(aimed), []);
 });
+
+/** The test rig with poses that move the hand: celebrate raises it above the head, explain holds it at the chest. */
+class RaisingRigCatalog extends FakeRigCatalog {
+  override hand(rigId: string, pose?: Pose): Point | undefined {
+    if (super.hand(rigId) === undefined) return undefined;
+    const hands: Partial<Record<Pose, Point>> = { celebrate: { x: 80, y: -60 }, explain: { x: 85, y: 40 } };
+    return hands[pose ?? 'neutral'] ?? { x: 80, y: 85 };
+  }
+}
+
+test('a held prop raised out of the top of the frame by a pose warns, even on a line that does not change the stage', () => {
+  const scene: ScenarioScene = { ...FIELD, characters: [{ character: 'nina', position: 'center' }], props: [{ prop: 'umbrella', id: 'chuva', at: { of: 'nina' }, scale: 0.3 }] };
+  const frameWarnings = (pose: Pose) =>
+    warnings(stageProject([{ scene }, {}, { pose }]), new RaisingRigCatalog()).filter((warning) => /sai do quadro/.test(warning));
+  // the whole drawing counts (the shaft and handle too), not only the canopy the face checks use
+  assert.deepEqual(frameWarnings('celebrate'), ['3: objeto chuva sai do quadro na pose "celebrate" de nina']);
+  assert.deepEqual(frameWarnings('explain'), []);
+});

@@ -47,7 +47,7 @@ type Planned = Readonly<{ project: Project; frames: StageFrames; facts: StageFac
 /** The top and bottom of the element's drawing in this frame; none when it is not drawn (or is a character). */
 function spanOf(view: StageView, who: string, facts: StageFacts): Span | undefined {
   const drawn = ElementBoxes.of(view, facts.library, animalStances(facts.rigs)).find(({ id }) => id === who);
-  return drawn && { top: drawn.box.y, bottom: drawn.box.y + drawn.box.height };
+  return drawn && { top: drawn.drawing.y, bottom: drawn.drawing.y + drawn.drawing.height };
 }
 
 function offFrame(point: Point, project: Project): boolean {

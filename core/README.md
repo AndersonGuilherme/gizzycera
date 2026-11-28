@@ -833,6 +833,7 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   opcionais `wind`, `travel`, `layer` (`front` por padrão), `pivot` (o ponto em torno do qual o objeto inteiro balança e
   se inclina; sem ele, o `ground`: a pipa balança pela amarração e fica de pé pela ponta da rabiola) e `cover` (`{ x, y,
   width, height }` dentro do viewBox: a parte que pode tapar um rosto, como a copa do guarda-chuva; o `check` usa só
-  ela, e o desenho inteiro quando não há `cover`). `npm run library` confere os pares e gera
+  ela para rostos e textos, e o desenho inteiro quando não há `cover`; as bordas do quadro julgam sempre o desenho
+  inteiro). `npm run library` confere os pares e gera
   `src/presentation/props/library/propLibrary.generated.ts` (um teste falha se ele estiver desatualizado). A folha para
   revisar: `npx remotion still src/presentation/remotion/index.ts LibrarySheet output/library.png --props='{"title":"lote","kind":"props","ids":["ball"]}'`.

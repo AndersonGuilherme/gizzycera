@@ -162,11 +162,21 @@ async function sneezeKiteWithUmbrella(pose?: string) {
   return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new SceneLibraryFromCatalog() }).run(project);
 }
 
-test('an umbrella held up (explain, raise, celebrate, wave, point) keeps its canopy off the face: no warnings', async () => {
+test('an umbrella held up (explain, raise, celebrate, wave, point) keeps its canopy off the face', async () => {
   for (const pose of ['explain', 'raise', 'celebrate', 'wave', 'point']) {
     const result = await sneezeKiteWithUmbrella(pose);
-    assert.deepEqual([result.errors, result.warnings], [[], []], `${pose}: ${JSON.stringify(result)}`);
+    assert.deepEqual(result.errors, [], pose);
+    assert.deepEqual(result.warnings.filter(({ message }) => /cobre/.test(message)), [], `${pose}: ${JSON.stringify(result)}`);
   }
+});
+
+test('an umbrella at the chest (explain) stays in the frame; raised (celebrate) it leaves the top, also on a line that keeps the stage', async () => {
+  const explained = await sneezeKiteWithUmbrella('explain');
+  assert.deepEqual([explained.errors, explained.warnings], [[], []], JSON.stringify(explained));
+  const celebrated = await sneezeKiteWithUmbrella('celebrate');
+  // 05 and 06 open scenes; 07 (Pino listening) changes nothing on the stage and is judged at his pose all the same
+  assert.deepEqual(celebrated.warnings.map(({ line }) => line), ['05', '06', '07']);
+  assert.ok(celebrated.warnings.every(({ message }) => message === 'objeto chuva sai do quadro na pose "celebrate" de pino'), JSON.stringify(celebrated));
 });
 
 test('an umbrella held at neutral (the arm hanging) has its canopy at face height: a true warning', async () => {

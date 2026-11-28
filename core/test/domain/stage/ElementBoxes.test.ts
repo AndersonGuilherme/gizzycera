@@ -41,4 +41,7 @@ test("an animal's box is its rig's stance on its spot; without a stance it has n
 test('a prop with a declared cover is judged by that cover only (an umbrella by its canopy, not its shaft)', () => {
   const [umbrella] = ElementBoxes.of(viewOf([placed('umbrella', { heldBy: 'nina' })]), new FakeSceneLibrary());
   assert.deepEqual(rectangle(umbrella!.box), { x: 400, y: 600, width: 200, height: 60 });
+  // the frame edges judge all it draws, shaft and handle included
+  assert.equal(umbrella!.drawing.label, 'objeto umbrella');
+  assert.deepEqual(rectangle(umbrella!.drawing), { x: 400, y: 600, width: 200, height: 200 });
 });
