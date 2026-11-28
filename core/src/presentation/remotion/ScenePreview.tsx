@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { useMemo, type FC } from 'react';
 import { useCurrentFrame, type CalculateMetadataFunction } from 'remotion';
 import { AspectRatio } from '../../domain/values/AspectRatio.ts';
 import { Language } from '../../domain/values/Language.ts';
@@ -25,10 +25,16 @@ const PreviewCaption: FC<Readonly<{ caption: NonNullable<ScenePreviewProps['capt
   return <CaptionView style={caption.style} format={caption.format} words={words} lineDuration={frames} aspect={aspect} frame={Frame.of(frame)} />;
 };
 
-// A scenario's stage in the preview: the scene as it is, with the preview's events (none: it stays still).
-function previewStage(scene: Scene, events: readonly StageEventJson[] | undefined, frame: number): StageTrack | undefined {
-  if (scene.type !== 'scenario') return undefined;
-  return { ...stillTrack(scene, frame), events: events ?? [] };
+const NO_EVENTS: readonly StageEventJson[] = [];
+
+// A scenario's stage in the preview: the scene as it is, with the preview's events (none: it stays still) and the poses
+// the preview gives its characters; built once, so the stage is planned once.
+function usePreviewTrack(scene: Scene, events: readonly StageEventJson[] | undefined, states: ScenePreviewProps['states']): Omit<StageTrack, 'frame'> | undefined {
+  return useMemo(() => {
+    if (scene.type !== 'scenario') return undefined;
+    const poses = Object.entries(states).map(([character, state]) => ({ frame: 0, character, pose: state.pose ?? 'neutral' }));
+    return { ...stillTrack(scene, 0), events: events ?? NO_EVENTS, poses };
+  }, [scene, events, states]);
 }
 
 /** One scene JSON alone, for N frames, with fixed character states (no audio): for checking a scene by eye. */
@@ -39,9 +45,10 @@ export const ScenePreview: FC<ScenePreviewProps> = ({ scene, aspect, language = 
   const stateOf = (characterId: string) => previewState(characterId, states[characterId] ?? {}, Frame.of(frame));
   const progress = frames > 1 ? frame / (frames - 1) : 0;
   const ratio = AspectRatio.of(aspect);
+  const track = usePreviewTrack(scene, events, states);
   return (
     <>
-      <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} camera={{ frame, frames }} cast={cast} stateOf={stateOf} stage={previewStage(scene, events, frame)} />
+      <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} camera={{ frame, frames }} cast={cast} stateOf={stateOf} stage={track && { ...track, frame }} />
       {caption && <PreviewCaption caption={caption} aspect={ratio} frames={frames} frame={frame} />}
     </>
   );

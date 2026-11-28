@@ -6,13 +6,16 @@ import type { AspectRatio } from '../values/AspectRatio.ts';
 import type { ElementLookup } from './ElementFacts.ts';
 import type { MovePath } from './MovePath.ts';
 import type { MoveKind } from './MoveTiming.ts';
+import type { Posture } from './Postures.ts';
 import type { WindNow } from './WindSway.ts';
 
-/** How long a pointing pose lasts after its event. */
-export const POINT_SECONDS = 2;
+export { POINT_SECONDS } from './Postures.ts';
 
-/** Where a character's anchor is, in video px; `undefined` when the character is not drawn. */
-export type AnchorResolver = (character: string, anchor: CharacterAnchor) => Point | undefined;
+/**
+ * Where a character's anchor is, in video px, when it stands on its spot in the track's base scene in `posture` (a hand
+ * moves with the pose, and turns with the side a pointing character faces); `undefined` when the character is not drawn.
+ */
+export type AnchorResolver = (character: string, anchor: CharacterAnchor, posture: Posture) => Point | undefined;
 export type StageContext = Readonly<{ aspect: AspectRatio; motion: MotionMode; facts: ElementLookup; anchorOf: AnchorResolver }>;
 
 /** A prop on the frame: `ground` and `height` in video px, `open` from 0 (closed) to 1. */

@@ -65,7 +65,8 @@ export function momentOf(scope: Scope): Moment {
     return now === undefined ? [] : [[character, now] as const];
   }));
   const shiftOf = (character: string): Point => shiftFrom(spotPoint(scope.replay.base, character), feet.get(character)?.feet);
-  return { ...timing, feet, ramps: scope.ramps, where: { ...placing, context: scope.replay.context, shiftOf } };
+  const postureOf = (character: string) => scope.replay.postures.at(character, scope.frame);
+  return { ...timing, feet, ramps: scope.ramps, where: { ...placing, context: scope.replay.context, shiftOf, postureOf } };
 }
 
 /** The characters whose feet are off their base spot, or moving. */

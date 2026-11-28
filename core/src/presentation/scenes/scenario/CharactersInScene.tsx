@@ -10,7 +10,7 @@ import type { DrawnFigure } from './stage/stageFigures.ts';
 const AMBIENT_LIGHT = 'drop-shadow(0 0 14px rgba(255, 150, 70, 0.28))';
 
 /** `figures`: the characters as the stage draws them this frame (`drawnFigures`); `stage`: its animals, props and clock. */
-type CharactersProps = Readonly<{ figures: readonly DrawnFigure[]; cast: readonly CastMember[]; stage: Omit<PropsLayerProps, 'layer'> }>;
+type CharactersProps = Readonly<{ figures: readonly DrawnFigure[]; stage: Omit<PropsLayerProps, 'layer'> }>;
 
 const OnSpot: FC<Readonly<{ figure: DrawnFigure; member: CastMember }>> = ({ figure: { spot, state, moving }, member }) => {
   const model = rigModels.get(member.rig ?? '');
@@ -24,9 +24,9 @@ const OnSpot: FC<Readonly<{ figure: DrawnFigure; member: CastMember }>> = ({ fig
 
 type Standing = Readonly<{ key: string; feet: number; node: ReactNode }>;
 
-function charactersOf({ figures, cast, stage }: CharactersProps): Standing[] {
+function charactersOf({ figures, stage }: CharactersProps): Standing[] {
   return figures.flatMap((figure) => {
-    const member = cast.find(({ id }) => id === figure.spot.character);
+    const { member } = figure;
     if (!member?.rig) return [];
     const node = <><OnSpot figure={figure} member={member} /><HeldProps holder={member.id} stage={stage} /></>;
     return [{ key: `character/${member.id}`, feet: figure.spot.y, node }];

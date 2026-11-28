@@ -4,6 +4,7 @@ import { GRIP, type PropFacts } from './ElementFacts.ts';
 import { ElementPlacement } from './ElementPlacement.ts';
 import { PropFrame } from './PropFrame.ts';
 import { extraIn, kindIn, propIn, type StageScene } from './elementList.ts';
+import type { Posture } from './Postures.ts';
 import { spotOf } from './stagePlaces.ts';
 import type { StageContext } from './StageView.ts';
 
@@ -13,7 +14,9 @@ import type { StageContext } from './StageView.ts';
  * character's feet are from its spot in the base scene, where `anchorOf` finds its anchors: a held prop follows its
  * holder's walk.
  */
-export type Where = Readonly<{ stage: StageScene; cast: StageScene; context: StageContext; shiftOf: (character: string) => Point }>;
+export type Where = Readonly<{
+  stage: StageScene; cast: StageScene; context: StageContext; shiftOf: (character: string) => Point; postureOf: (character: string) => Posture;
+}>;
 
 /** `stage` with the characters of `base` that have left put back in their base place, for laying out the others. */
 export function castOf(stage: StageScene, base: StageScene): StageScene {
@@ -34,7 +37,7 @@ export function characterFeet(where: Where, id: string): Point | undefined {
   return spot === undefined ? undefined : { x: spot.x, y: spot.y };
 }
 
-const anchorName = (anchor: string | undefined): CharacterAnchor =>
+export const anchorName = (anchor: string | undefined): CharacterAnchor =>
   (CHARACTER_ANCHORS as readonly string[]).includes(anchor ?? '') ? (anchor as CharacterAnchor) : 'hand';
 
 function holderOf(where: Where, id: string): Readonly<{ holder: PropInScene; facts: PropFacts }> | undefined {
@@ -53,7 +56,7 @@ function propAnchor(where: Where, attachment: Attachment, depth: number): Point 
 }
 
 function characterAnchor(where: Where, attachment: Attachment): Point | undefined {
-  const anchor = where.context.anchorOf(attachment.of, anchorName(attachment.anchor));
+  const anchor = where.context.anchorOf(attachment.of, anchorName(attachment.anchor), where.postureOf(attachment.of));
   if (anchor === undefined) return characterFeet(where, attachment.of);
   const shift = where.shiftOf(attachment.of);
   return { x: anchor.x + shift.x, y: anchor.y + shift.y };

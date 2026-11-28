@@ -1,7 +1,8 @@
 import type { Point } from '../script/SceneElements.ts';
-import type { Attachment, MoveEasing, PathKind, Place } from '../script/StageElements.ts';
+import type { Attachment, CharacterAnchor, MoveEasing, PathKind, Place } from '../script/StageElements.ts';
 import { Fps } from '../values/Time.ts';
 import { MoveTiming, type MoveKind } from './MoveTiming.ts';
+import type { Postures } from './Postures.ts';
 import type { StageState } from './StageState.ts';
 import type { PlannedMove, StageContext } from './StageView.ts';
 import type { StageScene } from './elementList.ts';
@@ -9,8 +10,11 @@ import type { StageScene } from './elementList.ts';
 /** Frames per second of every stage clock (run frames). */
 export const FPS = Fps.DEFAULT.value();
 
-/** What every event is replayed with: the drawing context and the track's base scene (where `anchorOf` finds the hands). */
-export type Replay = Readonly<{ context: StageContext; base: StageScene }>;
+/**
+ * What every event is replayed with: the drawing context, the track's base scene (where `anchorOf` finds the hands) and
+ * each character's posture over the run (which hand it is).
+ */
+export type Replay = Readonly<{ context: StageContext; base: StageScene; postures: Postures }>;
 /** A move to plan, in video px. */
 export type MoveSpec = Readonly<{
   who: string;
@@ -29,7 +33,7 @@ export type MoveSpec = Readonly<{
  * taken, so it starts where it was drawn and lands in the hand where it is. (A blend that grows with the progress would
  * add the walk again on top of it, and could never be slowed under the cap while the holder walks.)
  */
-export type Aim = Readonly<{ holder: string; shift: Point }>;
+export type Aim = Readonly<{ holder: string; anchor: CharacterAnchor; shift: Point }>;
 /**
  * A planned move as it is drawn: the state it starts from, the place it rests on when it ends unheld (`placeKey`), the
  * frame a later move of the same element cut it at (`until`), and the hand it aims at.

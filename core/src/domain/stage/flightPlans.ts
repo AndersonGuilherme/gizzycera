@@ -3,7 +3,8 @@ import { ELEMENT_MOTION_LIMITS } from '../safety/ElementMotion.ts';
 import { MovePath } from './MovePath.ts';
 import { MoveTiming } from './MoveTiming.ts';
 import type { PlannedMove } from './StageView.ts';
-import { cutAt, FPS, pointNow, runsAt, shiftFrom, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
+import type { Point } from '../script/SceneElements.ts';
+import { cutAt, FPS, pointNow, runsAt, shiftFrom, type Aim, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
 import { momentOf, type Scope } from './stageLayout.ts';
 
 // Shorter than this (frame widths) is no move at all: its speed would be infinite (or NaN).
@@ -66,22 +67,27 @@ export function fitted(flight: Flight, scope: Omit<Scope, 'frame'>): Flight {
   return current;
 }
 
+/** How far the hand a flight aims at moved at this frame besides the walk (its posture changed); none for a walk. */
+export type HandTurn = (aim: Aim) => Point;
+
 /**
- * The flights after `holder` starts walking at `frame`: each one aiming at its hand is re-planned from where it is
- * drawn now toward where the hand is now, and fitted to the walk.
+ * The flights after `holder` starts walking at `frame`, or turns (`turn`: a new pose or pointing moves its hand): each
+ * one aiming at its hand is re-planned from where it is drawn now toward where the hand is now, and fitted to the walk.
+ * A turn re-aims only what was planned before it (what starts at its frame already aims at the new hand).
  */
-export function reaimed(scope: Scope, holder: string): Flight[] {
+export function reaimed(scope: Scope, holder: string, turn?: HandTurn): Flight[] {
   const shiftOf = momentOf(scope).where.shiftOf;
-  const chasing = scope.flights.filter((flight) => flight.aim?.holder === holder && runsAt(flight, scope.frame));
+  const before = (flight: Flight) => turn === undefined || flight.move.start < scope.frame;
+  const chasing = scope.flights.filter((flight) => flight.aim?.holder === holder && runsAt(flight, scope.frame) && before(flight));
   return chasing.reduce<Flight[]>((flights, old) => {
     const walked = shiftFrom(old.aim!.shift, shiftOf(holder));
-    const end = old.move.path.end();
-    const [from, to] = [pointNow(old, scope.frame, shiftOf), { x: end.x + walked.x, y: end.y + walked.y }];
+    const [end, moved] = [old.move.path.end(), turn?.(old.aim!) ?? { x: 0, y: 0 }];
+    const [from, to] = [pointNow(old, scope.frame, shiftOf), { x: end.x + walked.x + moved.x, y: end.y + walked.y + moved.y }];
     // A straight (points) leg is redrawn from here, or the prop would restart where the old leg began.
     const spec = { ...old.spec, from, to, ...(old.spec.path === 'points' && { points: [from, to] }) };
     const move = planned(spec, scope.frame, scope.replay);
     if (move === undefined) return flights;
-    const again = fitted({ ...old, move, spec, aim: { holder, shift: shiftOf(holder) } }, scope);
+    const again = fitted({ ...old, move, spec, aim: { ...old.aim!, shift: shiftOf(holder) } }, scope);
     return [...cutAt(flights, old.move.who, scope.frame), again];
   }, [...scope.flights]);
 }

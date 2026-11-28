@@ -1,40 +1,57 @@
 import type { StageEventJson } from './StageEvents.ts';
 import { StageState } from './StageState.ts';
 import type { StageTrack } from './StageTrack.ts';
-import { POINT_SECONDS, type PlannedMove, type Pointing, type StageContext, type StageView } from './StageView.ts';
+import type { PlannedMove, Pointing, StageContext, StageView } from './StageView.ts';
 import type { StageScene } from './elementList.ts';
-import { FPS, stageOf, type Flight, type Replay } from './stageFlight.ts';
+import { Postures } from './Postures.ts';
+import { stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, placedExtra, placedProp, shiftsOf } from './stageLayout.ts';
 import { leaving } from './stageLeaving.ts';
 import { eventPlan, type EventPlan } from './stageMoves.ts';
 import { blowingAt, darknessAt, rampsOf, windAt, type Ramps } from './stageRamps.ts';
+import { turnPlan, type Replayed } from './stageTurns.ts';
+
+/** The latest pointing of each character shown at `frame`. */
+const pointingAt = (postures: Postures, frame: number): Pointing[] => postures.pointingAt(frame).map(({ character, side }) => ({ character, side }));
 
 /** The replayed run: each event's plan and the stage after it (built once), every flight, and the ramps. */
 type Timeline = Readonly<{ replay: Replay; plans: readonly EventPlan[]; stages: readonly StageScene[]; flights: readonly Flight[]; ramps: Ramps }>;
 
+type Step = Readonly<{ frame: number; turn: boolean; plan: (before: Replayed) => EventPlan }>;
+
+/** The events and the posture turns in frame order; at one frame, the turns first (an event there sees the new hands). */
 function replayed(base: StageState, events: readonly StageEventJson[], replay: Replay): EventPlan[] {
-  const ordered = [...events].sort((first, second) => first.frame - second.frame);
-  return ordered.reduce<EventPlan[]>((plans, event) => {
+  const turns = replay.postures.turns().map((turn): Step => ({ frame: turn.frame, turn: true, plan: (before) => turnPlan(turn, before, replay) }));
+  const changes = events.map((event): Step => ({ frame: event.frame, turn: false, plan: (before) => eventPlan(event, before, replay) }));
+  const steps = [...turns, ...changes].sort((first, second) => first.frame - second.frame || Number(second.turn) - Number(first.turn));
+  return steps.reduce<EventPlan[]>((plans, step) => {
     const last = plans.at(-1);
-    plans.push(eventPlan(event, { state: last?.after ?? base, flights: last?.flights ?? [] }, replay));
+    plans.push(step.plan({ state: last?.after ?? base, flights: last?.flights ?? [] }));
     return plans;
   }, []);
 }
 
+/**
+ * Planned once with the posed hands, then again with the pointing that run found over them (a pointing hand is another
+ * hand); a run where nobody points is planned once.
+ */
+function plannedRun(base: StageState, track: Omit<StageTrack, 'frame'>, context: StageContext): Readonly<{ replay: Replay; plans: EventPlan[] }> {
+  const scene = { scene: base.toScene(), aspect: context.aspect };
+  const posed: Replay = { context, base: scene, postures: Postures.of(track.poses) };
+  const first = replayed(base, track.events, posed);
+  const pointing = first.flatMap((plan) => plan.pointing ?? []);
+  if (pointing.length === 0) return { replay: posed, plans: first };
+  const replay = { ...posed, postures: posed.postures.withPointing(pointing) };
+  return { replay, plans: replayed(base, track.events, replay) };
+}
+
 function timelineOf(track: Omit<StageTrack, 'frame'>, context: StageContext): Timeline {
   const base = StageState.of(track.base, context.aspect);
-  const replay: Replay = { context, base: { scene: base.toScene(), aspect: context.aspect } };
-  const plans = replayed(base, track.events, replay);
+  const { replay, plans } = plannedRun(base, track, context);
   const stages = [replay.base, ...plans.map((plan) => stageOf(plan.after, replay))];
   const changes = plans.map((plan, index) => ({ frame: plan.frame, before: stages[index]!.scene, after: stages[index + 1]!.scene }));
   const flights = [...(plans.at(-1)?.flights ?? [])].sort((first, second) => first.move.start - second.move.start);
   return { replay, plans, stages, flights, ramps: rampsOf(replay.base.scene, changes) };
-}
-
-/** The latest pointing of each character still within its `POINT_SECONDS`. */
-function pointingAt(plans: readonly EventPlan[], frame: number): Pointing[] {
-  const running = plans.flatMap((plan) => plan.pointing ?? []).filter(({ start }) => start <= frame && frame < start + POINT_SECONDS * FPS);
-  return [...new Map(running.map(({ character, side }) => [character, { character, side }])).values()];
 }
 
 /**
@@ -65,7 +82,7 @@ export class StageFrames {
     const extras = [...(stage.scene.extras ?? []).flatMap((extra) => placedExtra(moment, moment.where, extra)), ...gone.extras];
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
-    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(plans, frame), ...air };
+    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), ...air };
   }
 
   /** Every move of the run, in the order they start (one a later move of the same line superseded is left out). */

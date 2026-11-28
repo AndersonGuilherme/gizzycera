@@ -96,3 +96,26 @@ test('a lesson run has no stage track', () => {
   const [first] = runs().each();
   assert.equal(runs().sceneAt(first!, 0).stage, undefined);
 });
+
+// Fix round 1 (Task 10): the stage knows each character's pose over the run (a held prop sits in the hand of that pose).
+test('the stage track carries the poses of each segment\'s characters and the speaker\'s pose beats, in run frames', () => {
+  const posed = props([
+    segment({ lineId: '1', speaker: 'ana', start: 0, totalDuration: 50, scene: FIELD, sceneKey: 0, events: [],
+      states: { ana: { pose: 'explain', expression: 'happy', look: 'camera' }, bia: { pose: 'think', expression: 'neutral', look: 'other' } },
+      beats: [{ frame: 20, changes: { pose: 'point' } }] }),
+    segment({ lineId: '2', speaker: 'bia', start: SECOND_START, totalDuration: 40, scene: FIELD, sceneKey: 0, events: [],
+      states: { ana: { pose: 'neutral', expression: 'happy', look: 'other' }, bia: { pose: 'wave', expression: 'happy', look: 'camera' } } }),
+  ]);
+  const clock = VideoClock.of(posed.totalFrames);
+  const runsOf = SceneRuns.of(posed, clock);
+  const [run] = runsOf.each();
+  const at = (frame: number) => clock.toVideo(frame) - run!.from;
+  const stage = runsOf.sceneAt(run!, 3).stage!;
+  assert.deepEqual(stage.poses, [
+    { frame: at(0), character: 'ana', pose: 'explain' }, { frame: at(20), character: 'ana', pose: 'point' }, { frame: at(0), character: 'bia', pose: 'think' },
+    { frame: at(SECOND_START), character: 'ana', pose: 'neutral' }, { frame: at(SECOND_START), character: 'bia', pose: 'wave' },
+  ]);
+  // the track is built once per run: every frame hands over the same base, events and poses
+  const later = runsOf.sceneAt(run!, 60).stage!;
+  assert.equal(later.events, stage.events); assert.equal(later.poses, stage.poses); assert.equal(later.frame, 60);
+});

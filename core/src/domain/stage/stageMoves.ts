@@ -8,7 +8,7 @@ import { extraIn, kindIn, propIn, type StageScene } from './elementList.ts';
 import { fitted, planned, reaimed } from './flightPlans.ts';
 import { cutAt, placeKey, stageOf, type Aim, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
 import { drawnPoint, momentOf, type Moment } from './stageLayout.ts';
-import { castOf, elementPoint, targetPoint, type Where } from './stagePixels.ts';
+import { anchorName, castOf, elementPoint, targetPoint, type Where } from './stagePixels.ts';
 import { spotOf } from './stagePlaces.ts';
 import type { Ramps } from './stageRamps.ts';
 
@@ -40,7 +40,8 @@ function restOf(end: StageScene, who: string): Readonly<{ rest?: string }> {
 function aimOf(end: StageScene, who: string, start: Moment): Readonly<{ aim?: Aim }> {
   const holder = propIn(end.scene, who)?.at?.of;
   if (holder === undefined || kindIn(end.scene, holder) !== 'character') return {};
-  return { aim: { holder, shift: start.where.shiftOf(holder) } };
+  const anchor = anchorName(propIn(end.scene, who)!.at!.anchor);
+  return { aim: { holder, anchor, shift: start.where.shiftOf(holder) } };
 }
 
 /** The flight takes over from any move of the same element still running; a character's walk re-aims what flies to its hand. */

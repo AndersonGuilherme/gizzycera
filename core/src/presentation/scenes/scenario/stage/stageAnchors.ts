@@ -4,17 +4,18 @@ import type { Spot } from '../../../../domain/scenario/Placement.ts';
 import { Stance } from '../../../../domain/scenario/Stance.ts';
 import type { Point } from '../../../../domain/script/SceneElements.ts';
 import type { CharacterAnchor } from '../../../../domain/script/StageElements.ts';
+import type { Posture } from '../../../../domain/stage/Postures.ts';
 import type { AnchorResolver, Pointing } from '../../../../domain/stage/StageView.ts';
 import type { RigDefinition } from '../../../rigs/RigModel.ts';
 import { rigRegistry } from '../../../rigs/rigRegistry.ts';
 import type { CastMember } from '../../SceneRegistry.ts';
 
-type Figure = Readonly<{ spot: Spot; rig: RigDefinition; state: CharacterState }>;
+type Figure = Readonly<{ spot: Spot; rig: RigDefinition; posture: Posture }>;
 
 // The palm of the facing hand in this pose, the top of the head (where a hat sits), and the point between the soles.
 const ANCHORS: Readonly<Record<CharacterAnchor, (figure: Figure) => Point | undefined>> = {
-  hand: ({ spot, rig, state }) => {
-    const hand = rig.hand?.(state.pose());
+  hand: ({ spot, rig, posture }) => {
+    const hand = rig.hand?.(posture.pose);
     return hand === undefined ? undefined : Stance.of(rig.stance).pointFor(spot, hand);
   },
   head: ({ spot, rig }) => {
@@ -32,14 +33,16 @@ export function rigOf(member: CastMember | undefined): RigDefinition | undefined
 
 /**
  * Where each character's anchors are when it stands on its spot (the track's base spots: a held prop follows its
- * holder through the stage's shifts), in the pose `stateOf` gives it; nothing for a character not drawn.
+ * holder through the stage's shifts), in the posture the stage asks for (its pose, and the side a pointing character
+ * turns to); nothing for a character not drawn.
  */
-export function anchorsFor(spots: readonly Spot[], cast: readonly CastMember[], stateOf: (id: string) => CharacterState): AnchorResolver {
-  return (character, anchor) => {
-    const spot = spots.find((item) => item.character === character);
-    const rig = rigOf(cast.find(({ id }) => id === character));
-    if (spot === undefined || rig === undefined) return undefined;
-    return ANCHORS[anchor]({ spot, rig, state: stateOf(character) });
+export function anchorsFor(spots: readonly Spot[], cast: readonly CastMember[]): AnchorResolver {
+  const figures = new Map(spots.map((spot) => [spot.character, { spot, rig: rigOf(cast.find(({ id }) => id === spot.character)) }]));
+  return (character, anchor, posture) => {
+    const figure = figures.get(character);
+    if (figure?.rig === undefined) return undefined;
+    const spot = { ...figure.spot, side: posture.side ?? figure.spot.side };
+    return ANCHORS[anchor]({ spot, rig: figure.rig, posture });
   };
 }
 

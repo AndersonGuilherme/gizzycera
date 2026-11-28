@@ -4,9 +4,13 @@ import type { CameraClock } from '../camera/CameraPace.ts';
 import type { StageEventJson } from '../stage/StageEvents.ts';
 import type { StageTrack } from '../stage/StageTrack.ts';
 import type { VideoClock } from './VideoClock.ts';
+import { runPoses } from './runPoses.ts';
 
-/** Consecutive segments on the same scene (same `sceneKey`), in video frames: the scene component lives this long. */
-export type SceneRun = Readonly<{ key: number; from: number; duration: number; segments: readonly SegmentJson[] }>;
+/**
+ * Consecutive segments on the same scene (same `sceneKey`), in video frames: the scene component lives this long. A
+ * scenario run has its stage track (first scene, events and poses), built once so every frame hands over the same one.
+ */
+export type SceneRun = Readonly<{ key: number; from: number; duration: number; segments: readonly SegmentJson[]; track?: Omit<StageTrack, 'frame'> }>;
 
 /**
  * A scene in a frame: the fields with the beats up to that frame, `changedAt` (frame from the run start of the last beat
@@ -53,11 +57,13 @@ function runEvents(run: SceneRun, clock: VideoClock): StageEventJson[] {
     (segment.events ?? []).map(({ frame, changes }) => ({ frame: clock.toVideo(segment.start + frame) - run.from, changes })));
 }
 
-function stageOf(run: SceneRun, clock: VideoClock, frame: number): Readonly<{ stage?: StageTrack }> {
+function trackOf(run: SceneRun, clock: VideoClock): Readonly<{ track?: Omit<StageTrack, 'frame'> }> {
   const base = run.segments[0]!.scene;
   if (base.type !== 'scenario') return {};
-  return { stage: { base, events: runEvents(run, clock), frame } };
+  return { track: { base, events: runEvents(run, clock), poses: runPoses(run.segments, (frame) => clock.toVideo(frame) - run.from) } };
 }
+
+const stageOf = (run: SceneRun, frame: number): Readonly<{ stage?: StageTrack }> => (run.track === undefined ? {} : { stage: { ...run.track, frame } });
 
 type ChangeFinder = (segment: SegmentJson, timelineFrame: number) => number | undefined;
 
@@ -77,7 +83,8 @@ export class SceneRuns {
       const from = index === 0 ? 0 : clock.toVideo(segments[0]!.start);
       const last = segments.at(-1)!;
       const to = index === groups.length - 1 ? clock.durationInFrames() : clock.toVideo(last.start + last.totalDuration);
-      return { key: segments[0]!.sceneKey, from, duration: to - from, segments };
+      const run = { key: segments[0]!.sceneKey, from, duration: to - from, segments };
+      return { ...run, ...trackOf(run, clock) };
     });
     return new SceneRuns(runs, clock);
   }
@@ -96,7 +103,7 @@ export class SceneRuns {
     const cameraSet = this.#changedAt(run, timelineFrame, lastCameraChange);
     const camera = { frame: frame - cameraSet, frames: run.duration - cameraSet };
     const changedAt = this.#changedAt(run, timelineFrame, lastChange);
-    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera, ...stageOf(run, this.#clock, frame) };
+    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera, ...stageOf(run, frame) };
   }
 
   // The beats of the run's segments up to the frame; the changes of an earlier segment carry on (its scene was inherited).

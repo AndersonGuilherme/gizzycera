@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { StageFrames } from '../../../src/domain/stage/StageFrames.ts';
+import { Postures, type PoseChange } from '../../../src/domain/stage/Postures.ts';
 import type { AnchorResolver, StageContext } from '../../../src/domain/stage/StageView.ts';
 import type { StageEventJson } from '../../../src/domain/stage/StageEvents.ts';
 import type { MotionMode } from '../../../src/domain/camera/MotionMode.ts';
@@ -86,4 +87,64 @@ test(`${CASES} random scripts never move a prop faster than its cap`, () => {
     return worst > 1 + SLACK ? [{ worst, ...script }] : [];
   });
   assert.deepEqual(failures.slice(0, 2), [], `${failures.length} of ${CASES} scripts step faster than their cap`);
+});
+
+// Fix round 1 (Task 10): the same scripts while the characters change pose and point, with hands that move with the
+// pose. A steady hold snaps with its pose (as the rig's hand does), so only what is in flight is held to its cap.
+const REACH = { neutral: { x: 60, y: -260 }, celebrate: { x: 90, y: -620 }, think: { x: 20, y: -470 }, explain: { x: 140, y: -380 }, raise: { x: 80, y: -500 }, point: { x: 200, y: -430 } } as const;
+const POSED_HANDS: AnchorResolver = (character, _anchor, posture) => {
+  const hand = HANDS(character, 'hand', posture);
+  const reach = REACH[posture.pose as keyof typeof REACH] ?? REACH.neutral;
+  const side = posture.side ?? (character === 'nina' ? 1 : -1);
+  return hand && { x: hand.x + (reach.x - 60) * side, y: hand.y + reach.y + 260 };
+};
+const POSES = Object.keys(REACH).filter((pose) => pose !== 'point') as (keyof typeof REACH)[];
+
+function posesOf(random: Random): PoseChange[] {
+  return (['nina', 'pino'] as const).flatMap((character) =>
+    Array.from({ length: Math.floor(random.next() * 6) }, () => ({ frame: Math.floor(random.next() * 160), character, pose: random.pick(POSES) })));
+}
+
+const pointOf = (random: Random): StageChanges => ({ point: { character: random.pick(['nina', 'pino'] as const), at: random.pick(['far-left', 'far-right', 'ball', 'nina', 'pino']) } });
+
+/**
+ * The fastest step of the ball over its cap while one of its moves draws it: every step inside a move, and the landing
+ * step too unless a posture changes on the landing frame (then the hand it lands in moves with the pose, allowed).
+ */
+function worstFlightShare(track: StageFrames, motion: MotionMode, poses: readonly PoseChange[]): number {
+  const postures = Postures.of(poses);
+  const postureKey = (frame: number) => ['nina', 'pino'].map((character) => {
+    const pointing = track.at(frame).pointing.find((shown) => shown.character === character);
+    return pointing === undefined ? postures.at(character, frame).pose : `point${pointing.side}`;
+  }).join();
+  const moves = track.moves().filter(({ who }) => who === 'ball');
+  const until = Math.max(0, ...moves.map(({ start, frames }) => start + frames));
+  const share = motion === 'gentle' ? 0.5 : 1;
+  const grounds = Array.from({ length: until + 1 }, (_empty, frame) => track.at(frame).props.find(({ id }) => id === 'ball')?.ground);
+  const flightAt = (index: number) => {
+    const drawing = moves.filter(({ start }) => start <= index).at(-1);
+    const end = drawing === undefined ? 0 : drawing.start + drawing.frames;
+    const landingTurn = index + 1 === end && postureKey(index) !== postureKey(index + 1);
+    return drawing === undefined || index + 1 > end || landingTurn ? undefined : drawing;
+  };
+  return Math.max(0, ...grounds.slice(1).map((now, index) => {
+    const [before, drawing] = [grounds[index], flightAt(index)];
+    if (!before || !now || drawing === undefined) return 0;
+    const perSecond = (Math.hypot(now.x - before.x, now.y - before.y) * 30) / WIDE.width();
+    return perSecond / (CAPS[drawing.kind] * share);
+  }));
+}
+
+test(`${CASES} random scripts with poses and pointing never move a prop in flight faster than its cap`, () => {
+  const random = generator(11);
+  const failures = Array.from({ length: CASES }, () => {
+    const script = scriptOf(random);
+    const events = script.events.map((event) => (random.next() < 0.2 ? { ...event, changes: { ...event.changes, ...pointOf(random) } } : event));
+    return { ...script, events, poses: posesOf(random) };
+  }).flatMap((script) => {
+    const context: StageContext = { aspect: WIDE, motion: script.motion, facts: new FakeSceneLibrary(), anchorOf: POSED_HANDS };
+    const worst = worstFlightShare(StageFrames.of({ base: script.base, events: script.events, poses: script.poses }, context), script.motion, script.poses);
+    return worst > 1 + SLACK ? [{ worst, ...script }] : [];
+  });
+  assert.deepEqual(failures.slice(0, 1), [], `${failures.length} of ${CASES} scripts step faster than their cap in flight`);
 });

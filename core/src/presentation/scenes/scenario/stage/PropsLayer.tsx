@@ -1,22 +1,21 @@
 import type { FC, ReactNode } from 'react';
 import { AbsoluteFill } from 'remotion';
-import { PropFrame } from '../../../../domain/stage/PropFrame.ts';
 import { PropMotions } from '../../../../domain/stage/PropMotions.ts';
 import type { PlacedProp, StageView } from '../../../../domain/stage/StageView.ts';
 import type { PropLayer } from '../../../../domain/script/StageElements.ts';
 import { propAsset } from '../../../props/propLibrary.ts';
 import { PropView } from '../../../props/PropView.tsx';
 import { propMoment, type StageClock } from './propMoment.ts';
-import type { BodyFollow } from './stageFigures.ts';
+import { propPlacing } from './propPlacing.ts';
+import type { BodyFollow, Holder } from './stageFigures.ts';
 
-/** `chalk` is the chalk line width in px (the characters' own); `holders` move each held prop with its holder's body. */
-export type PropsLayerProps = Readonly<{ view: StageView; layer: PropLayer; clock: StageClock; chalk: number; holders: ReadonlyMap<string, BodyFollow> }>;
+/** `figureHeight`: a character drawn alone (px), what unheld props take their chalk from; `holders`: who holds by id. */
+export type PropsLayerProps = Readonly<{ view: StageView; layer: PropLayer; clock: StageClock; figureHeight: number; holders: ReadonlyMap<string, Holder> }>;
 
 type Stage = Omit<PropsLayerProps, 'layer'>;
 
 // A prop a character or an animal holds is drawn with it (`HeldProps`), so it is as near as its holder.
-const withFigure = (prop: PlacedProp, stage: Stage): boolean =>
-  prop.heldBy !== undefined && (stage.holders.has(prop.heldBy) || stage.view.extras.some(({ id }) => id === prop.heldBy));
+const withFigure = (prop: PlacedProp, stage: Stage): boolean => prop.heldBy !== undefined && stage.holders.has(prop.heldBy);
 
 // Behind the characters: the props of the behind layer that nobody holds; in front: the rest (one held by a prop too).
 const IN_LAYER: Readonly<Record<PropLayer, (prop: PlacedProp, stage: Stage) => boolean>> = {
@@ -30,12 +29,13 @@ const Held: FC<Readonly<{ follow?: BodyFollow; children: ReactNode }>> = ({ foll
 const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage }>> = ({ prop, props }) => {
   const asset = propAsset(prop.prop);
   if (asset === undefined) return null;
-  const corner = PropFrame.of(asset).rectangleFor(prop.ground, prop.height);
+  const holder = prop.heldBy === undefined ? undefined : props.holders.get(prop.heldBy);
+  const { corner, side, chalk } = propPlacing(prop, asset, { holder, figureHeight: props.figureHeight });
   const poses = PropMotions.posesOf(asset, prop.motion, propMoment(props.view, prop, props.clock));
   return (
-    <Held follow={prop.heldBy === undefined ? undefined : props.holders.get(prop.heldBy)}>
+    <Held follow={holder?.follow}>
       <div style={{ position: 'absolute', left: corner.x, top: corner.y }}>
-        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={props.chalk} colors={prop.colors} poses={poses} />
+        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} />
       </div>
     </Held>
   );
