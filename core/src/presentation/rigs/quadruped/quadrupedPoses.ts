@@ -1,5 +1,5 @@
 import type { Pose } from '../../../domain/cast/PoseAndExpression.ts';
-import { QUADRUPED_HIGHEST_LIFT, QuadrupedGait, type QuadrupedGaitName, type QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
+import { QuadrupedGait, type QuadrupedGaitName, type QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
 import type { AnimalMotion } from '../../../domain/script/StageElements.ts';
 import type { GaitTime } from '../animals/animalLook.ts';
 
@@ -24,9 +24,6 @@ const POSES: Readonly<Record<Pose, QuadrupedPose>> = {
 };
 
 const GAITS: ReadonlySet<AnimalMotion> = new Set(['walk', 'hop']);
-
-/** The highest the body rises, in drawing units: the highest pose (celebrate's spring) with a hop on top. */
-export const highestLift = (): number => QUADRUPED_HIGHEST_LIFT - Math.min(...Object.values(POSES).map(({ bodyY }) => bodyY));
 
 /** The gait it shows: walking or hopping when told to, otherwise standing (idle). */
 export const gaitOf = (motion: AnimalMotion | undefined): QuadrupedGaitName => (motion && GAITS.has(motion) ? (motion as QuadrupedGaitName) : 'idle');

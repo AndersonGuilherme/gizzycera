@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { ANIMAL_LIBRARY } from '../../../src/presentation/rigs/animals/animalLibrary.ts';
+import { CHALK_WIDTH } from '../../../src/presentation/rigs/animals/animalLook.ts';
 import { rigRegistry } from '../../../src/presentation/rigs/rigRegistry.ts';
 import { BUNNY } from '../../../src/presentation/rigs/quadruped/designs/bunny.ts';
 import { CAT } from '../../../src/presentation/rigs/quadruped/designs/cat.ts';
@@ -40,12 +41,12 @@ test('the dog walks and the bunny hops, on the four-legged rig', () => {
   assert.deepEqual([DOG.travel, BUNNY.travel], ['walk', 'hop']);
 });
 
-test('each animal stands as tall as its own drawing: its head box, lifted by a celebrating hop', () => {
+test('each animal stands as tall as its own drawing: its head box (which holds every tilt and lift) and the chalk', () => {
   const catalog = new RigCatalogFromRegistry(rigRegistry);
   for (const [animal, design] of [['cat', CAT], ['dog', DOG], ['bunny', BUNNY]] as const) {
     const stance = catalog.stance('quadruped', { animal })!;
     assert.deepEqual(stance.head, design.headBox, animal);
-    assert.ok(stance.top! <= design.headBox.y - 30, `${animal}: the top counts the hop (top ${stance.top})`);
+    assert.equal(stance.top, design.headBox.y - CHALK_WIDTH, animal);
   }
   const top = (animal: string) => catalog.stance('quadruped', { animal })!.top!;
   assert.ok(top('bunny') < top('cat'), 'the bunny\'s long ears reach above the cat');
@@ -58,7 +59,6 @@ test('the catalog gives an animal no hand, so a hold on it is refused, and a sta
   assert.ok(stance.top! > stance.viewBox.y + 250, `a cat is much shorter than a person (top ${stance.top})`);
   assert.ok(stance.head!.y >= stance.top! && stance.head!.y + stance.head!.height < stance.feet.y, 'the head is inside the drawing, above the feet');
   assert.deepEqual(stance.head, CAT.headBox, 'the head box is the animal design\'s');
-  assert.ok(stance.top! <= CAT.headBox.y - 30, `the top counts a hop while celebrating (top ${stance.top})`);
 });
 
 test('every id of the four-legged sheet is in the library', async () => {
@@ -100,4 +100,20 @@ test('every id of the swimmer sheet is in the library', async () => {
   const sheet = JSON.parse(await readFile(path, 'utf8')) as { kind: string; ids: string[] };
   assert.equal(sheet.kind, 'animals');
   assert.deepEqual(sheet.ids, ['fish']);
+});
+
+test('the butterfly is in the library, on the insect rig, fluttering as it goes', () => {
+  assert.deepEqual(ANIMAL_LIBRARY.find(({ id }) => id === 'butterfly'), {
+    id: 'butterfly', names: { 'pt-BR': 'borboleta', en: 'butterfly' }, group: 'insect',
+    tags: { 'pt-BR': ['borboleta', 'inseto', 'bicho', 'jardim', 'flor', 'céu'], en: ['butterfly', 'insect', 'bug', 'garden', 'flower', 'sky'] },
+    rig: 'insect', parameters: { animal: 'butterfly' }, motions: ['flutter', 'idle'], travel: 'flutter', colors: ['coat', 'accent', 'eyeColor'],
+  });
+  assert.deepEqual(Object.keys(rigRegistry.get('insect').gaits!).sort(), ['flutter', 'idle']);
+});
+
+test('every id of the insect sheet is in the library', async () => {
+  const path = fileURLToPath(new URL('../../../library/sheets/animals-insect.json', import.meta.url));
+  const sheet = JSON.parse(await readFile(path, 'utf8')) as { kind: string; ids: string[] };
+  assert.equal(sheet.kind, 'animals');
+  assert.deepEqual(sheet.ids, ['butterfly']);
 });

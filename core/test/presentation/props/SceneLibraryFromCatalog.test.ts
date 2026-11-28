@@ -9,7 +9,7 @@ test('the library serves the generated props and the animals by id', () => {
   assert.equal(library.prop('ball')?.group, 'toys');
   assert.equal(library.prop('nope'), undefined);
   assert.deepEqual(library.props().map(({ id }) => id), PROP_ASSETS.map(({ id }) => id));
-  assert.deepEqual(library.animals().map(({ id }) => id), ['cat', 'dog', 'bunny', 'bird', 'fish']);
+  assert.deepEqual(library.animals().map(({ id }) => id), ['cat', 'dog', 'bunny', 'bird', 'fish', 'butterfly']);
 });
 
 test('the library may be given its own props and animals', () => {

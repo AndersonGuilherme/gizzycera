@@ -25,6 +25,6 @@ export const BIRD: BirdDesign = {
   colors: { coat: '#4f9e96', accent: '#f4a47c', eyeColor: '#6b4428', beak: '#f2b33d', legs: '#e08a3a' },
   face: { x: 245, y: 458, scale: 0.46, eyeSpacing: 20, side: 1 },
   joints: { shoulder: { x: 208, y: 496 }, hips: [{ x: 190, y: 556 }, { x: 208, y: 556 }], tailBase: { x: 148, y: 516 }, neck: { x: 236, y: 500 } },
-  headBox: { x: 196, y: 380, width: 96, height: 128 },
+  headBox: { x: 193, y: 357, width: 111, height: 158 },
   travel: 'fly',
 };

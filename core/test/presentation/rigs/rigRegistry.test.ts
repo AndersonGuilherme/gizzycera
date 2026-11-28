@@ -101,7 +101,7 @@ test('the catalog gives each Gizzy character its reach: tall hats and a floating
 
 test('the registry gives the gizzy rig for its former id (giz), so a cast or sheet written before the rename still draws', () => {
   assert.equal(rigRegistry.get('giz'), rigRegistry.get('gizzy'));
-  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird', 'swimmer']);
+  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird', 'swimmer', 'insect']);
 });
 
 test('the four-legged rig comes registered with its animals as an option list (the cat first) and auto colours', () => {
@@ -144,6 +144,19 @@ test('the swimmer rig comes registered with the fish, auto colours, its swim gai
   assert.deepEqual(Object.keys(parameters).sort(), ['accent', 'animal', 'chalk', 'coat', 'eyeColor']);
   assert.equal(hand, undefined, 'no hands: nothing can be held');
   assert.deepEqual(gaits, { swim: { hertz: 0.9 } });
+  const gizzy = rigRegistry.get('gizzy').stance;
+  assert.deepEqual([stance.viewBox, stance.feet], [gizzy.viewBox, gizzy.feet]);
+});
+
+test('the insect rig comes registered with the butterfly, auto colours, its flutter and rest gaits and no hands, in the shared frame', () => {
+  const { parameters, name, hand, gaits, stance } = rigRegistry.get('insect');
+  assert.deepEqual(name, { 'pt-BR': 'Inseto', en: 'Insect' });
+  assert.deepEqual(parameters.animal, { type: 'option', defaultValue: 'butterfly', options: ['butterfly'] });
+  for (const color of ['coat', 'accent', 'eyeColor']) assert.deepEqual(parameters[color], { type: 'color', defaultValue: 'auto' }, color);
+  assert.deepEqual(parameters.chalk, { type: 'boolean', defaultValue: true });
+  assert.deepEqual(Object.keys(parameters).sort(), ['accent', 'animal', 'chalk', 'coat', 'eyeColor']);
+  assert.equal(hand, undefined, 'no hands: nothing can be held');
+  assert.deepEqual(gaits, { flutter: { hertz: 2 }, idle: { hertz: 0.3 } });
   const gizzy = rigRegistry.get('gizzy').stance;
   assert.deepEqual([stance.viewBox, stance.feet], [gizzy.viewBox, gizzy.feet]);
 });

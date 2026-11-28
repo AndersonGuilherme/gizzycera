@@ -31,12 +31,15 @@ export type GaitTime = Readonly<{ seconds: number }> & Partial<GaitStyle>;
 /** Where an animal is and what it is told: the gait the scene asks for, moving along a path, its feet up in the sky. */
 type Told = Readonly<{ gait?: AnimalMotion; moving?: boolean; aloft?: boolean }>;
 
+// The ways of travelling that keep an animal up in the air.
+const AIRBORNE: ReadonlySet<AnimalMotion> = new Set(['fly', 'flutter']);
+
 /**
  * The motion an animal shows: the gait the scene asks for (an extra's `motion`), else its own way of travelling while
- * the stage moves it (a cast member walking or flying along a path) or while it stays up in the sky, if it travels by
- * flying (a bird hovers there), else none.
+ * the stage moves it (a cast member walking or flying along a path) or while it stays up in the sky, if it travels
+ * through the air (a bird hovers there, a butterfly flutters), else none.
  */
 export function motionOf(given: Told, travel: AnimalMotion): AnimalMotion | undefined {
-  const travelling = given.moving === true || (given.aloft === true && travel === 'fly');
+  const travelling = given.moving === true || (given.aloft === true && AIRBORNE.has(travel));
   return given.gait ?? (travelling ? travel : undefined);
 }

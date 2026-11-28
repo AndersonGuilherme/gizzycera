@@ -15,8 +15,6 @@ const DEFAULT_BIRD = BIRDS[0]!;
 
 /** Where the far wing turns from, against the near one: a little behind and higher, so it shows above the back. */
 export const FAR_WING = { x: -12, y: -6 } as const;
-// How far a tilted head lifts a crest feather.
-const TILT_ROOM = 10;
 // One second of each gait, every 1/30 s: enough to meet every wing turn and lift a bird can show.
 const SAMPLES = Array.from({ length: 30 }, (_empty, index) => index / 30);
 const MOTIONS = [undefined, 'hop', 'fly'] as const;
@@ -32,14 +30,15 @@ function wingTop(design: BirdDesign, { turn, scale, rise = 0 }: WingPlace): numb
   return design.joints.shoulder.y + rise + Math.min(...ys);
 }
 
-// The highest the drawing reaches in any pose and gait: the raised wings (near and far) or the crest, with the body's lift.
+// The highest the drawing reaches in any pose and gait: the raised wings (near and far) with the body's lift, or the
+// crest (the head box already holds the head tilted and lifted).
 function reachOf(design: BirdDesign): number {
   const heights = POSES.flatMap((pose) => MOTIONS.flatMap((motion) => SAMPLES.map((seconds) => {
     const { wing, bodyY } = birdPoseAt(pose, motion, { seconds });
     const { near, far, scale } = wingsOf(wing, isFlying(motion));
-    return Math.min(wingTop(design, { turn: near, scale }), wingTop(design, { turn: far, scale, rise: FAR_WING.y }), design.headBox.y - TILT_ROOM) + bodyY;
+    return Math.min(wingTop(design, { turn: near, scale }), wingTop(design, { turn: far, scale, rise: FAR_WING.y })) + bodyY;
   })));
-  return Math.min(...heights);
+  return Math.min(design.headBox.y, ...heights);
 }
 
 const REACH = new Map<BirdDesign, number>();

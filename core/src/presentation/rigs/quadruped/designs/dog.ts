@@ -31,6 +31,6 @@ export const DOG: QuadrupedDesign = {
   noseSize: 1.7,
   face: { x: 292, y: 392, scale: 0.7, eyeSpacing: 30, side: 1 },
   joints: { shoulder: { x: 276, y: 518 }, hip: { x: 136, y: 518 }, tailBase: { x: 110, y: 462 }, neck: { x: 278, y: 470 } },
-  headBox: { x: 190, y: 310, width: 186, height: 164 },
+  headBox: { x: 179, y: 290, width: 231, height: 194 },
   travel: 'walk',
 };

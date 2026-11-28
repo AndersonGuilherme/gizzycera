@@ -30,6 +30,6 @@ export const CAT: QuadrupedDesign = {
   colors: { coat: '#dcc08f', accent: '#b0683c', eyeColor: '#6fae52', nose: '#e58c95' },
   face: { x: 284, y: 440, scale: 0.6, eyeSpacing: 25, side: 1 },
   joints: { shoulder: { x: 258, y: 532 }, hip: { x: 152, y: 532 }, tailBase: { x: 140, y: 486 }, neck: { x: 266, y: 492 } },
-  headBox: { x: 218, y: 364, width: 132, height: 138 },
+  headBox: { x: 209, y: 347, width: 155, height: 166 },
   travel: 'walk',
 };

@@ -44,18 +44,20 @@ function wingTop({ turn, scale, bodyY, far }: { turn: number; scale: number; bod
   return BIRD.joints.shoulder.y + offset.y + bodyY + Math.min(...ys);
 }
 
-test('the bird\'s top reach counts its raised wings in every pose and gait, and its head lifted by a hop', () => {
+test('the bird\'s top reach counts its raised wings in every pose and gait, and its head box (which holds the head lifted by a hop)', () => {
   const stance = new RigCatalogFromRegistry(rigRegistry).stance('bird', { animal: 'bird' })!;
   assert.deepEqual(stance.head, BIRD.headBox);
   const moments = POSES.flatMap((pose) => ([undefined, 'hop', 'fly'] as const).flatMap((motion) => SAMPLES.map((seconds) => ({ pose, motion, seconds }))));
-  const highest = Math.min(...moments.map(({ pose, motion, seconds }) => {
+  const wings = Math.min(...moments.map(({ pose, motion, seconds }) => {
     const { wing, bodyY } = birdPoseAt(pose, motion, { seconds });
     const { near, far, scale } = wingsOf(wing, isFlying(motion));
-    return Math.min(wingTop({ turn: near, scale, bodyY, far: false }), wingTop({ turn: far, scale, bodyY, far: true }), BIRD.headBox.y + bodyY);
+    return Math.min(wingTop({ turn: near, scale, bodyY, far: false }), wingTop({ turn: far, scale, bodyY, far: true }));
   }));
+  const highest = Math.min(wings, BIRD.headBox.y);
   assert.ok(stance.top! <= highest, `top ${stance.top} is above the highest point ${highest}`);
   assert.ok(stance.top! >= highest - 30, `top ${stance.top} is not far above the highest point ${highest}`);
-  assert.ok(highest < BIRD.headBox.y - 20, `a raised wing reaches above the head (${highest})`);
+  const crest = Math.min(...BIRD.crest.flatMap((path) => Silhouette.parse(path).points(2).map(({ y }) => y)));
+  assert.ok(wings < crest, `a raised wing (${wings}) reaches above the resting crest (${crest})`);
 });
 
 test('two birds with different ids beat their wings out of step at the same frame', () => {

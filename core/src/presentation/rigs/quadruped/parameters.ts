@@ -5,16 +5,13 @@ import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import type { QuadrupedDesign } from './designs/QuadrupedDesign.ts';
 import { QUADRUPED_ANIMALS, quadrupedDesign } from './designs/quadrupedDesigns.ts';
-import { highestLift } from './quadrupedPoses.ts';
 
 const DEFAULT_ANIMAL = QUADRUPED_ANIMALS[0]!;
-// How far a tilted head lifts an ear tip (the tilts go up to 14°).
-const TILT_ROOM = 10;
-
-// The design's head, and its top lifted by the highest spring (a hop while celebrating) and a tilted ear, plus the chalk.
+// The design's head box (it already holds the head tilted and lifted by every pose and gait, ears and all: the highest
+// the animal reaches), plus the chalk.
 function stanceOfAnimal(animal: string): StanceData {
   const { headBox } = quadrupedDesign(animal);
-  return { viewBox: VIEW_BOX, feet: FEET, head: headBox, top: headBox.y - highestLift() - TILT_ROOM - CHALK_WIDTH };
+  return { viewBox: VIEW_BOX, feet: FEET, head: headBox, top: headBox.y - CHALK_WIDTH };
 }
 
 /** The four-legged body plan: one rig, an `animal` design each. No hands: nothing can be held by it. */

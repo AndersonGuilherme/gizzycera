@@ -68,5 +68,13 @@ const SWIMMER: readonly Variation[] = [
   { label: 'sem giz', pose: 'shrug', expression: 'confused', side: 1, parameters: { chalk: false } },
 ];
 
+/** Butterfly recolours: wings, spots and eyes, and one without the chalk line. */
+const INSECT: readonly Variation[] = [
+  { label: 'lilás · limão', pose: 'wave', expression: 'happy', side: 1, parameters: { coat: '#b59ae0', accent: '#d9e86a', eyeColor: '#3a2a1c' } },
+  { label: 'menta · coral', pose: 'think', expression: 'skeptical', side: -1, parameters: { coat: '#8fd6b4', accent: '#f08a6c', eyeColor: '#2a1c14' } },
+  { label: 'céu · creme', pose: 'celebrate', expression: 'excited', side: 1, parameters: { coat: '#7fb6ec', accent: '#f6e3b4', eyeColor: '#4f8fd6' } },
+  { label: 'sem giz', pose: 'shrug', expression: 'confused', side: 1, parameters: { chalk: false } },
+];
+
 /** Parameter variations shown on the sheet, per rig (each rig has its own parameters). */
-export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE, quadruped: QUADRUPED, bird: BIRD, swimmer: SWIMMER };
+export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE, quadruped: QUADRUPED, bird: BIRD, swimmer: SWIMMER, insect: INSECT };

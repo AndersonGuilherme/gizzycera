@@ -19,13 +19,17 @@ const MOUTH = { drop: 56, scale: 1.5, closed: 3.4, open: 2.4 } as const;
 const PAINT = { tongue: '#e2707d', teeth: '#ffffff', white: '#fbf8f1', pupil: '#17110e' } as const;
 const BROW_SHAPE = 'M-30,8 C-22,-6 12,-11 30,-1 C16,-3 -16,-1 -30,8 Z';
 const SIDES = [-1, 1] as const;
+// The eye lines are drawing units wide (2.8 and 2.4). On a face this size or larger they keep that width; a smaller face
+// (an insect's) thins them in proportion, so its tiny eyes do not fill up with outline.
+const FULL_LINES = 0.42;
+const lineWidth = (spot: FaceSpot, width: number) => width * Math.min(1, spot.scale / FULL_LINES);
 
 type EyeProps = Readonly<{ spot: FaceSpot; eyes: EyesState; side: -1 | 1; colors: FaceColors }>;
 
 const EyeShape: FC<Readonly<{ spot: FaceSpot; side: -1 | 1; fill: string; stroke?: string }>> = ({ spot, side, fill, stroke }) => {
   const [width, height] = [EYE.width * spot.scale, EYE.height * spot.scale];
   const x = spot.x + side * spot.eyeSpacing - width / 2;
-  return <rect x={x} y={spot.y - height / 2} width={width} height={height} rx={EYE.corner * spot.scale} fill={fill} stroke={stroke} strokeWidth={stroke ? 2.8 : 0} />;
+  return <rect x={x} y={spot.y - height / 2} width={width} height={height} rx={EYE.corner * spot.scale} fill={fill} stroke={stroke} strokeWidth={stroke ? lineWidth(spot, 2.8) : 0} />;
 };
 
 // The iris follows the gaze (toward the side the face looks), with a slightly tall pupil and a highlight.
@@ -36,7 +40,7 @@ const Iris: FC<EyeProps> = ({ spot, eyes, side, colors }) => {
   const [iris, size] = [EYE.iris * spot.scale, EYE.pupil * spot.scale * pupil.scale];
   return (
     <g>
-      <circle cx={x} cy={y} r={iris} fill={colors.eye} stroke={shade(colors.eye, -0.35)} strokeWidth={2.4} />
+      <circle cx={x} cy={y} r={iris} fill={colors.eye} stroke={shade(colors.eye, -0.35)} strokeWidth={lineWidth(spot, 2.4)} />
       <ellipse cx={x} cy={y} rx={size * 0.82} ry={size * 1.12} fill={PAINT.pupil} />
       <circle cx={x + iris * pupil.catchlight.x} cy={y + iris * pupil.catchlight.y} r={iris * pupil.catchlight.radius} fill="#ffffff" />
     </g>

@@ -25,5 +25,5 @@ export const FISH: SwimmerDesign = {
   colors: { coat: '#8a7bc8', accent: '#a6e2c6', eyeColor: '#5b3a26' },
   face: { x: 260, y: 472, scale: 0.42, eyeSpacing: 19, side: 1 },
   joints: { shoulder: { x: 216, y: 498 }, tailBase: { x: 142, y: 482 }, center: { x: 210, y: 482 } },
-  headBox: { x: 212, y: 434, width: 92, height: 92 },
+  headBox: { x: 212, y: 419, width: 92, height: 114 },
 };

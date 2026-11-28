@@ -31,6 +31,6 @@ export const BUNNY: QuadrupedDesign = {
   colors: { coat: '#e3ac7c', accent: '#fbf2e4', eyeColor: '#7a5236', nose: '#e8899a' },
   face: { x: 267, y: 464, scale: 0.448, eyeSpacing: 19, side: 1 },
   joints: { shoulder: { x: 253, y: 555 }, hip: { x: 187, y: 539 }, tailBase: { x: 162, y: 518 }, neck: { x: 258, y: 507 } },
-  headBox: { x: 221, y: 320, width: 98, height: 192 },
+  headBox: { x: 209, y: 293, width: 144, height: 225 },
   travel: 'hop',
 };

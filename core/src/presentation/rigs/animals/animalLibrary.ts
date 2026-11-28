@@ -24,4 +24,9 @@ export const ANIMAL_LIBRARY: readonly AnimalFacts[] = [
     tags: { 'pt-BR': ['peixe', 'peixinho', 'bicho', 'água', 'mar', 'aquário'], en: ['fish', 'pet', 'water', 'sea', 'aquarium'] },
     rig: 'swimmer', parameters: { animal: 'fish' }, motions: ['swim'], travel: 'swim', colors: ['coat', 'accent', 'eyeColor'],
   },
+  {
+    id: 'butterfly', names: { 'pt-BR': 'borboleta', en: 'butterfly' }, group: 'insect',
+    tags: { 'pt-BR': ['borboleta', 'inseto', 'bicho', 'jardim', 'flor', 'céu'], en: ['butterfly', 'insect', 'bug', 'garden', 'flower', 'sky'] },
+    rig: 'insect', parameters: { animal: 'butterfly' }, motions: ['flutter', 'idle'], travel: 'flutter', colors: ['coat', 'accent', 'eyeColor'],
+  },
 ];
