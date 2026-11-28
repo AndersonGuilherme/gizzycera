@@ -84,6 +84,7 @@ ou `node src/presentation/cli/gizzy.ts <comando> ...`).
 | `render <pasta>` | Renderiza `output/video.mp4` e `output/captions.srt` com as vozes que já existem. |
 | `produce <pasta>` | Faz tudo em ordem: `check`, vozes, linha do tempo, render e legendas. Para no primeiro erro do `check`. |
 | `sheet <rig> [personagem.json]` | Desenha a ficha de um rig (poses, expressões, bocas) em `output/sheet-<nome>.png`. |
+| `catalog <pasta>` | Gera o catálogo público da biblioteca (veja "Catálogo do site" no fim): uma miniatura webp de cada item e o `catalog.json`. `npm run catalog -- ../site/catalog` atualiza o do site. |
 | `setup [--defaults] [--dry-run]` | A configuração guiada desta máquina (seção 1). `--defaults` aceita todas as respostas padrão. |
 | `models [--whisper]` | Baixa agora o modelo de voz do `gizzycera.config.json` (e o Whisper, com `--whisper`). |
 | `gpu info \| install` | Mostra o que a configuração da GPU vê, ou instala o provider CUDA e as bibliotecas da NVIDIA. |
@@ -838,3 +839,16 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   inteiro). `npm run library` confere os pares e gera
   `src/presentation/props/library/propLibrary.generated.ts` (um teste falha se ele estiver desatualizado). A folha para
   revisar: `npx remotion still src/presentation/remotion/index.ts LibrarySheet output/library.png --props='{"title":"lote","kind":"props","ids":["ball"]}'`.
+- **Catálogo do site** (`site/catalog.html`, os dados em `site/catalog/`). Depois de a biblioteca crescer (um objeto,
+  um animal, um personagem pronto, um fundo, uma cena pronta, um efeito), rode em `core/`:
+  `npm run catalog -- ../site/catalog` e versione `site/catalog/` junto. O gerador lê os registros de verdade, nunca uma
+  lista à mão: `casts/presets/{past,present,future,creatures}`, `ANIMAL_LIBRARY`, `PROP_ASSETS`, `VECTOR_BACKGROUNDS` (com
+  a paleta), `presets/scenes` e `EFFECT_TYPES`; um teste (`test/presentation/cli/catalog.test.ts`) falha se algum id de
+  um registro faltar. Desenha uma miniatura de 240 px de altura de cada item (`thumbs/<tipo>/<id>.webp`: quadrada e de
+  fundo transparente para personagens, criaturas, animais e objetos; 16:9 para fundos, cenas prontas e efeitos) com a
+  composição `CatalogThumb` (entrada própria, `src/presentation/remotion/catalog/index.ts`, um bundle e um navegador
+  para todas) e escreve `catalog.json`: `[{ kind, id, names, group, groupNames, tags, motions?, colors, palette?, size?, thumb }]`,
+  em ordem estável (tipo, grupo, id) e sem datas, com a URL de cada miniatura versionada pelo conteúdo (`?v=`): rodar de
+  novo sem mudanças não muda nenhum arquivo, e miniaturas de itens que saíram são apagadas. Os nomes em pt-BR/en dos
+  fundos, efeitos, grupos e cenas prontas ficam em `src/presentation/catalog/catalogNames.ts` (um fundo ou efeito novo
+  sem nome lá não compila; uma cena pronta nova sem nome em inglês usa o id). Leva cerca de um minuto para ~110 itens.

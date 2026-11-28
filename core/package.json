@@ -8,6 +8,7 @@
   "scripts": {
     "gizzy": "node src/presentation/cli/gizzy.ts",
     "library": "node src/presentation/cli/library/runLibrary.ts",
+    "catalog": "node src/presentation/cli/gizzy.ts catalog",
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && depcruise src",
