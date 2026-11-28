@@ -1,0 +1,13 @@
+{
+  "id": "ball",
+  "names": { "pt-BR": "bola", "en": "ball" },
+  "group": "toys",
+  "tags": { "pt-BR": ["brinquedo", "jogo", "futebol"], "en": ["toy", "game", "football"] },
+  "size": 0.18,
+  "ground": { "x": 50, "y": 100 },
+  "anchors": { "grip": { "x": 50, "y": 50 } },
+  "colors": { "main": "#e8553f", "accent": "#f6e7c8" },
+  "motions": { "spin": { "parts": ["ball"] } },
+  "travel": "spin",
+  "layer": "front"
+}

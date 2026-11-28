@@ -820,3 +820,14 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   `src/domain/scenario/palettes/`, o nome em `VECTOR_BACKGROUNDS` (domínio) e no `backgroundRegistry`. Desenhe sobre o `backdrop` das camadas (horizonte,
   ponto de destaque, cantos com `CornerProps`) para o fundo valer nas duas proporções.
 - `test/examples.test.ts` garante que os quatro exemplos carregam e passam no `check` sem erros.
+- Biblioteca de objetos: cada item é um par `library/props/<grupo>/<id>.svg` + `<id>.json` (a pasta é o `group`, o
+  nome do arquivo é o `id`). O SVG usa só `<svg viewBox>`, `<g id="<parte>" data-pivot="x y">` (aninháveis),
+  `<path d>` (só `M L H V C Q Z` absolutos, um `M` por forma), `<ellipse>`, `<circle>` e `<rect rx?>`. A cor é
+  `fill`/`stroke` com `var(--c-<cor>)`, `#rrggbb` ou `none`; uma linha é `fill="none"` com `stroke` e `stroke-width`;
+  `data-chalk="none"` tira o contorno de giz e `opacity` vale. Sem texto, imagem, gradiente nem `transform`. O giz não vai
+  no desenho: o `PropView` traça o `ChalkLine` na hora, com semente por instância. O `.json` (estrito) traz `id`, `names`
+  (pt-BR/en), `group`, `tags` (pt-BR/en), `size` (× a altura de uma pessoa desenhada), `ground`, `anchors` (`grip` é onde a
+  mão segura), `colors` (o valor padrão de cada cor do desenho), `motions` (`{ "spin": { "parts": ["ball"] } }`), e
+  opcionais `wind`, `travel` e `layer` (`front` por padrão). `npm run library` confere os pares e gera
+  `src/presentation/props/library/propLibrary.generated.ts` (um teste falha se ele estiver desatualizado). A folha para
+  revisar: `npx remotion still src/presentation/remotion/index.ts LibrarySheet output/library.png --props='{"title":"lote","kind":"props","ids":["ball"]}'`.

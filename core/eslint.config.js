@@ -15,7 +15,7 @@ const calisthenicsRules = {
 };
 
 export default tseslint.config(
-  { ignores: ['node_modules/**', 'dist/**', 'public/**'] },
+  { ignores: ['node_modules/**', 'dist/**', 'public/**', 'src/**/*.generated.ts'] },
   {
     files: ['**/*.ts', '**/*.tsx'],
     extends: [tseslint.configs.recommended],

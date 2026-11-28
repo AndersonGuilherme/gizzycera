@@ -1,0 +1,11 @@
+{
+  "id": "sample",
+  "names": { "pt-BR": "caixinha", "en": "little box" },
+  "group": "toys",
+  "tags": { "pt-BR": ["caixa"], "en": ["box"] },
+  "size": 0.2,
+  "ground": { "x": 50, "y": 100 },
+  "anchors": { "grip": { "x": 50, "y": 50 } },
+  "colors": { "main": "#3a7bd5", "accent": "#f6e7c8" },
+  "motions": { "open": { "parts": ["lid"], "angle": -100 } }
+}

@@ -9,6 +9,8 @@ import { CastPortraits, castPortraitsMetadata } from './CastPortraits.tsx';
 import { PresetSheet, presetSheetMetadata } from './PresetSheet.tsx';
 import { previewMetadata, ScenePreview } from './ScenePreview.tsx';
 import { EMPTY_VIDEO } from './emptyVideo.ts';
+import { LibrarySheet } from './LibrarySheet.tsx';
+import { PROP_ASSETS } from '../props/propLibrary.ts';
 import { Video, videoMetadata } from './Video.tsx';
 
 // `character` is a cast JSON path relative to the public folder (`--public-dir` can point at a project).
@@ -107,6 +109,19 @@ const CastPortraitsComposition: FC = () => (
   />
 );
 
+// The library items beside a Gizzy for scale (`--props='{"title":"lote a","kind":"props","ids":["ball"]}'`).
+const LibrarySheetComposition: FC = () => (
+  <Composition
+    id="LibrarySheet"
+    component={LibrarySheet}
+    width={1920}
+    height={1080}
+    fps={30}
+    durationInFrames={1}
+    defaultProps={{ title: 'todos', kind: 'props' as const, ids: PROP_ASSETS.map(({ id }) => id) }}
+  />
+);
+
 export const Root: FC = () => (
   <>
     <VideoComposition />
@@ -116,5 +131,6 @@ export const Root: FC = () => (
     <PresetSheetComposition />
     <BackgroundGalleryComposition />
     <CastPortraitsComposition />
+    <LibrarySheetComposition />
   </>
 );
