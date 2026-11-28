@@ -192,7 +192,9 @@ vírgula: `GIZZY_COMMA_PAUSE`, 0 por padrão). O modelo: `GIZZY_ELEVENLABS_MODEL
 **Números em pt-BR.** As vozes locais leem mal números escritos com algarismos ("4521", "R$ 39,90"), então o que a
 voz recebe (nunca a legenda) é reescrito por extenso: `4.521` → "quatro mil quinhentos e vinte e um", `R$ 39,90` →
 "trinta e nove reais e noventa centavos", `2,5%` → "dois vírgula cinco por cento", e `site.com.br` → "site ponto com
-ponto br". Um número muito longo (acima de 999.999.999.999) é lido algarismo por algarismo. Em inglês, nada muda.
+ponto br", `10h30` → "dez e trinta", `2ª` → "segunda" e `-5` → "menos cinco". Um número dentro de uma palavra
+(`v2.0`, `mp3`) fica como está, e um muito longo (acima de 999.999.999.999) é lido algarismo por algarismo. Em
+inglês, nada muda.
 
 **Dicionário de pronúncia.** Cada serviço tem o seu, na pasta do projeto: `pronunciation.json` (Qwen),
 `pronunciation.elevenlabs.json` e `pronunciation.fish.json` — um objeto `{"palavra": "grafia para a voz"}`. A
