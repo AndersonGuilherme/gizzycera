@@ -25,7 +25,12 @@
           }
         ],
         "camera": {
-          "type": "zoom-in"
+          "type": "zoom-in",
+          "to": {
+            "zoom": 1.1,
+            "x": 0,
+            "y": 0.05
+          }
         },
         "effects": [
           {

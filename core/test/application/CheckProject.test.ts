@@ -247,3 +247,13 @@ test('a short empty opening, a story that opens with a character, and a lesson d
   assert.deepEqual(check(storyWith(withAna, '16:9', { texts: [long] })).warnings, []);
   assert.deepEqual(check(project([{ scene: empty, text: long }], '16:9')).warnings, []);
 });
+test('a camera that zooms in until a head reaches the HUD is a warning: heads are measured where the camera ends too', () => {
+  const still: Scene = {
+    type: 'scenario', background: {}, characters: [{ character: 'ana', position: 'left' }, { character: 'bia', position: 'right' }],
+    hud: { fields: [{ label: 'DIA', value: '1' }] },
+  };
+  const cast = [member('ana'), member('bia')];
+  assert.deepEqual(coverWarnings(storyWith(still, '16:9', { cast })), []);
+  const zoomed: Scene = { ...still, camera: { type: 'zoom-in', to: { zoom: 1.6, x: 0, y: 0 } } };
+  assert.deepEqual(coverWarnings(storyWith(zoomed, '16:9', { cast })).map((w) => w.message), ['HUD (campos) cobre a cabeça de ana']);
+});

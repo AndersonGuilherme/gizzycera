@@ -1,4 +1,10 @@
+import { CameraMove } from '../../../domain/camera/CameraMove.ts';
+import type { Framing } from '../../../domain/camera/Framing.ts';
 import { Box } from '../../../domain/layout/Box.ts';
+import { framedBox } from '../../../domain/layout/framedBox.ts';
+import type { ScenarioScene } from '../../../domain/script/Scene.ts';
+import type { AspectRatio } from '../../../domain/values/AspectRatio.ts';
+import { Frame } from '../../../domain/values/Time.ts';
 import { Boxes } from '../../../domain/layout/Boxes.ts';
 import { coveredFigures, type Figure } from '../../../domain/layout/CharacterCover.ts';
 import type { Project } from '../../../domain/project/Project.ts';
@@ -35,14 +41,32 @@ function textsOr(dependencies: LayoutDependencies, placed: PlacedLine): Boxes {
   }
 }
 
-/** On the line that opens a scenario: no text over a face, no caption over a body. */
+// Where the camera ends: a zoom brings the heads up toward the HUD. A move aimed at a character (`target`) frames that
+// character, so it is measured where the characters stand.
+function endFraming(scene: ScenarioScene): Framing | undefined {
+  const { camera } = scene;
+  if (!camera || camera.target !== undefined) return undefined;
+  return CameraMove.of(camera).framingAt(1, Frame.of(0));
+}
+
+// Only the head is measured there: a zoom in always takes the legs down toward the caption, as a close-up does.
+function framedHead(figure: Figure, framing: Framing, aspect: AspectRatio): Figure {
+  const head = framedBox(figure.head, framing, aspect);
+  return { id: figure.id, head, body: Box.of(figure.body.label, { x: head.x, y: head.y, width: 0, height: 0 }) };
+}
+
+/** On the line that opens a scenario: no text over a face, no caption over a body, where the camera starts and ends. */
 export function scenarioCoverRule(dependencies: CoverDependencies): LineRule {
   return (placed) => {
     const { project, line } = placed;
     const scene = line.scene();
     if (scene?.type !== 'scenario') return [];
     const spots = spotsOr(() => Placement.for(scene.characters, project.aspect()));
-    return coveredFigures(textsOr(dependencies, placed), figuresOf(project, spots, dependencies.rigs));
+    const figures = figuresOf(project, spots, dependencies.rigs);
+    const texts = textsOr(dependencies, placed);
+    const framing = endFraming(scene);
+    const ended = framing ? coveredFigures(texts, figures.map((figure) => framedHead(figure, framing, project.aspect()))) : [];
+    return [...new Set([...coveredFigures(texts, figures), ...ended])];
   };
 }
 

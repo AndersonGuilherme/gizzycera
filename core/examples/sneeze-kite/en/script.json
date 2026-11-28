@@ -308,6 +308,11 @@
         ],
         "camera": {
           "type": "zoom-in",
+          "to": {
+            "zoom": 1.12,
+            "x": 0,
+            "y": 0.06
+          },
           "easing": "smooth"
         },
         "effects": [
