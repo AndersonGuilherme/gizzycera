@@ -7,9 +7,10 @@ import type { PlacedExtra, PlacedProp, StageView } from './StageView.ts';
 /**
  * Where a prop or an animal is in a frame (video px). `box`: the part that can hide a face or a text (a prop's cover);
  * `drawing`: all it draws, which the frame edges judge. `front`: drawn over the characters (an animal always is);
- * `held`: in a character's hand; `head`: an animal's head (with its ears), which nothing in front should cover.
+ * `held`: in a hand (`holder`'s, drawn right after it); `head`: an animal's head (with its ears), which nothing in front
+ * should cover.
  */
-export type ElementBox = Readonly<{ id: string; box: Box; drawing: Box; front: boolean; held: boolean; head?: Box }>;
+export type ElementBox = Readonly<{ id: string; box: Box; drawing: Box; front: boolean; held: boolean; holder?: string; head?: Box }>;
 /** The stance of the rig that draws an animal (`undefined`: the rig is not known, so it has no box). */
 export type AnimalStances = (animal: AnimalFacts) => StanceData | undefined;
 
@@ -20,7 +21,8 @@ function propBox(prop: PlacedProp, facts: ElementLookup): ElementBox[] {
   if (known === undefined) return [];
   const [frame, label] = [PropFrame.of(known), `objeto ${prop.id}`];
   const [box, drawing] = [Box.of(label, frame.coverFor(prop.ground, prop.height)), Box.of(label, frame.rectangleFor(prop.ground, prop.height))];
-  return [{ id: prop.id, box, drawing, front: prop.layer === 'front', held: prop.heldBy !== undefined }];
+  const holder = prop.heldBy === undefined ? {} : { holder: prop.heldBy };
+  return [{ id: prop.id, box, drawing, front: prop.layer === 'front', held: prop.heldBy !== undefined, ...holder }];
 }
 
 function extraBox(extra: PlacedExtra, facts: ElementLookup, stances: AnimalStances): ElementBox[] {

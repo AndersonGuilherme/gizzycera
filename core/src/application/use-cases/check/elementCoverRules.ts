@@ -82,15 +82,34 @@ type Head = Readonly<{ id: string; head: Box }>;
 // The animal extras' heads, judged as the characters' are (a cast animal is already a figure).
 const animalHeads = (elements: readonly ElementBox[]): Head[] => elements.flatMap(({ id, head }) => (head ? [{ id, head }] : []));
 
-function coveredHeads(elements: readonly ElementBox[], heads: readonly Head[]): string[] {
-  const covering = elements.filter(({ front, held }) => front && !held);
-  const under = (element: ElementBox) => heads.filter(({ id, head }) => id !== element.id && head.overlaps(element.box));
-  return covering.flatMap((element) => under(element).map(({ id }) => `${element.box.label} cobre a cabeça de ${id}`));
+/**
+ * The ids of the figures from back to front as the renderer draws them: by where their feet are, the characters in their
+ * order and the animals after them at equal feet. A held prop is drawn right after its holder.
+ */
+function drawOrder(spots: readonly Spot[], view: StageView): string[] {
+  const standing = [...spots.map(({ character, y }) => ({ id: character, feet: y })), ...view.extras.map(({ id, spot }) => ({ id, feet: spot.y }))];
+  return standing.sort((first, second) => first.feet - second.feet).map(({ id }) => id);
 }
 
 /**
- * W2 for the stage: no caption, HUD or big text over a prop or an animal, and no front prop (not held) or animal over a
- * character's or an animal's head, where a line that opens a scene or changes the stage leaves it. Behind props never cover faces.
+ * The heads an element is drawn over: a front prop or an animal, every other one; a held prop, those drawn before its
+ * holder (all of them when the holder is not drawn as a figure) but its holder's own, which `heldPropRule` judges (A4).
+ */
+function headsUnder(element: ElementBox, heads: readonly Head[], order: readonly string[]): Head[] {
+  if (!element.held) return element.front ? heads.filter(({ id }) => id !== element.id) : [];
+  const holderAt = order.indexOf(element.holder!);
+  const before = (id: string) => holderAt === -1 || (order.indexOf(id) !== -1 && order.indexOf(id) < holderAt);
+  return heads.filter(({ id }) => id !== element.holder && before(id));
+}
+
+function coveredHeads(elements: readonly ElementBox[], heads: readonly Head[], order: readonly string[]): string[] {
+  return elements.flatMap((element) => headsUnder(element, heads, order).filter(({ head }) => head.overlaps(element.box)).map(({ id }) => `${element.box.label} cobre a cabeça de ${id}`));
+}
+
+/**
+ * W2 for the stage: no caption, HUD or big text over a prop or an animal, and no front or held prop or animal over a
+ * character's or an animal's head drawn before it, where a line that opens a scene or changes the stage leaves it.
+ * Behind props never cover faces.
  */
 export function elementCoverRule(dependencies: LayoutDependencies & ElementDependencies): LineRule {
   return (placed) => {
@@ -100,8 +119,10 @@ export function elementCoverRule(dependencies: LayoutDependencies & ElementDepen
     const elements = ElementBoxes.of(measured.view, dependencies.library, animalStances(dependencies.rigs));
     const texts = textsOr(dependencies, placed, measured.run.lines[0]!);
     const covered = elements.flatMap(({ box }) => texts.overlapping(box).map((text) => `${text.label} cobre o ${box.label}`));
-    const heads: Head[] = [...figuresOf(project, standingSpots(project, measured), dependencies.rigs), ...animalHeads(elements)];
-    return [...new Set([...covered, ...framedCovers(placed, elements, texts), ...coveredHeads(elements, heads)])];
+    const spots = standingSpots(project, measured);
+    const heads: Head[] = [...figuresOf(project, spots, dependencies.rigs), ...animalHeads(elements)];
+    const order = drawOrder(spots, measured.view);
+    return [...new Set([...covered, ...framedCovers(placed, elements, texts), ...coveredHeads(elements, heads, order)])];
   };
 }
 

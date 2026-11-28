@@ -153,3 +153,19 @@ test('one animal extra over another’s head warns', () => {
   const found = warnings(stageProject([{ scene }]));
   assert.ok(found.includes('1: animal big cobre a cabeça de small'), found.join('\n'));
 });
+
+// A4: a held prop is drawn right after its holder, so it covers the heads drawn before the holder (farther back, or at the
+// same depth earlier in the order), never the ones drawn after it; its holder's own face is `heldPropRule`'s to judge.
+test('a held prop over another character’s head warns when that character is drawn before the holder', () => {
+  const near: ScenarioScene = {
+    ...FIELD, characters: [{ character: 'nina', position: { x: 0.44, y: 0.78 } }, { character: 'pino', position: { x: 0.56, y: 0.78 } }],
+    props: [{ prop: 'ball', position: 'center', scale: 3 }],
+  };
+  const holding = (character: string, aspect: string) => warnings(stageProject([{ scene: near, hold: { character, prop: 'ball' } }], { aspect }));
+  // 16:9: the same depth, drawn in the scene's order (nina, then pino)
+  assert.ok(holding('pino', '16:9').includes('1: objeto ball cobre a cabeça de nina'), holding('pino', '16:9').join('\n'));
+  assert.ok(!holding('nina', '16:9').some((warning) => /cabeça de pino/.test(warning)), holding('nina', '16:9').join('\n'));
+  // 9:16: pino stands behind (higher on the frame), drawn first
+  assert.ok(holding('nina', '9:16').includes('1: objeto ball cobre a cabeça de pino'), holding('nina', '9:16').join('\n'));
+  assert.ok(!holding('pino', '9:16').some((warning) => /cabeça de nina$/.test(warning)), holding('pino', '9:16').join('\n'));
+});
