@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react';
+import { useState, type ComponentProps, type FC } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { BackgroundSource } from '../../../domain/scenario/BackgroundSource.ts';
 import { Placement } from '../../../domain/scenario/Placement.ts';
@@ -28,9 +28,21 @@ const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: 
   </>
 );
 
+type WorldProps = Readonly<{ effects: Omit<ComponentProps<typeof EffectsView>, 'layer'>; characters: ComponentProps<typeof CharactersInScene> }>;
+
+// What the camera moves: the effects behind the characters, the characters, and the effects in front of them.
+const World: FC<WorldProps> = ({ effects, characters }) => (
+  <>
+    <EffectsView {...effects} layer="behindCharacters" />
+    <CharactersInScene {...characters} />
+    <EffectsView {...effects} layer="world" />
+  </>
+);
+
 /**
- * The scenario scene, back to front: background (back and middle layers with parallax), characters and world effects
- * moved by the camera, the background's front layer, screen effects, then the HUD and the big text, which stay still.
+ * The scenario scene, back to front as `SCENARIO_LAYERS` lists it: background (back and middle layers with parallax),
+ * the effects behind the characters, the characters and the world effects moved by the camera, the background's front
+ * layer, screen effects, then the HUD and the big text, which stay still.
  */
 export const ScenarioView: FC<SceneProps<ScenarioScene>> = ({ scene, aspect, progress, cast, stateOf }) => {
   const frame = Frame.of(useCurrentFrame());
@@ -43,11 +55,10 @@ export const ScenarioView: FC<SceneProps<ScenarioScene>> = ({ scene, aspect, pro
     <AbsoluteFill style={{ overflow: 'hidden', background: '#120b07' }}>
       <BackgroundView {...background} part="behind" />
       <CameraPlane framing={camera}>
-        <CharactersInScene spots={spots} cast={cast} stateOf={stateOf} />
-        <EffectsView {...effects} space="world" />
+        <World effects={effects} characters={{ spots, cast, stateOf }} />
       </CameraPlane>
       <BackgroundView {...background} part="front" />
-      <EffectsView {...effects} space="screen" />
+      <EffectsView {...effects} layer="screen" />
       <Overlays scene={scene} aspect={aspect} frame={frame} />
     </AbsoluteFill>
   );

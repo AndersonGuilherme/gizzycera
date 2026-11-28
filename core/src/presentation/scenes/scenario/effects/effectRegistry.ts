@@ -8,13 +8,13 @@ import { Snow } from './Snow.tsx';
 import { Tint } from './Tint.tsx';
 import { Vignette } from './Vignette.tsx';
 
-/** Every effect type with its drawing and its space; the record type makes every type of the script have one. */
+/** Every effect type with its drawing; the record type makes every type of the script have one. */
 export const effectRegistry: Readonly<Record<Effect['type'], EffectModel>> = {
-  vignette: { Component: Vignette, space: 'screen' },
-  glow: { Component: Glow, space: 'world' },
-  particles: { Component: Particles, space: 'screen' },
-  fire: { Component: Fire, space: 'world' },
-  rain: { Component: Rain, space: 'screen' },
-  snow: { Component: Snow, space: 'screen' },
-  tint: { Component: Tint, space: 'screen' },
+  vignette: { Component: Vignette },
+  glow: { Component: Glow },
+  particles: { Component: Particles },
+  fire: { Component: Fire },
+  rain: { Component: Rain },
+  snow: { Component: Snow },
+  tint: { Component: Tint },
 };
