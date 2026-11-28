@@ -18,7 +18,7 @@ test('a word ending a sentence with a dot is not a dotted name', () => {
   assert.equal(casedWord('caro...', 'upper'), 'CARO...');
 });
 test('as written keeps every word as the script has it', () => {
-  assert.equal(casedWord('Tchr', 'asWritten'), 'Tchr');
+  assert.equal(casedWord('GizMo', 'asWritten'), 'GizMo');
   assert.equal(casedWord('cupom', 'asWritten'), 'cupom');
 });
 test('without a declared case, captions are upper case', () => {
