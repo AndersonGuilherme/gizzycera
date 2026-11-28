@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { exifOrientation, turnsAQuarter } from './exifOrientation.ts';
 
 export type ImageSize = Readonly<{ width: number; height: number }>;
 
@@ -13,11 +14,28 @@ function pngSize(bytes: Buffer): ImageSize | undefined {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 
-// Walks the segments (marker, then a length that counts itself) up to the frame header: height, then width.
-function jpegSegment(bytes: Buffer, offset: number): ImageSize | undefined {
+const APP1 = 0xe1;
+
+// The size a photo is shown at: a phone photo stored sideways says so in its Exif orientation (browsers turn it upright).
+function upright(size: ImageSize, orientation: number): ImageSize {
+  return turnsAQuarter(orientation) ? { width: size.height, height: size.width } : size;
+}
+
+// The orientation an Exif segment (APP1) declares, or the one known so far.
+function orientationAfter(segment: Readonly<{ bytes: Buffer; offset: number; end: number }>, known: number): number {
+  const { bytes, offset, end } = segment;
+  if (bytes[offset + 1] !== APP1) return known;
+  return exifOrientation(bytes.subarray(offset + 4, end)) ?? known;
+}
+
+// Walks the segments (marker, then a length that counts itself) up to the frame header: height, then width. The Exif
+// segment (APP1) on the way gives the orientation.
+function jpegSegment(bytes: Buffer, offset: number, orientation = 1): ImageSize | undefined {
   if (offset + 9 > bytes.length || bytes[offset] !== 0xff) return undefined;
-  if (isStartOfFrame(bytes[offset + 1])) return { width: bytes.readUInt16BE(offset + 7), height: bytes.readUInt16BE(offset + 5) };
-  return jpegSegment(bytes, offset + 2 + bytes.readUInt16BE(offset + 2));
+  const code = bytes[offset + 1];
+  if (isStartOfFrame(code)) return upright({ width: bytes.readUInt16BE(offset + 7), height: bytes.readUInt16BE(offset + 5) }, orientation);
+  const end = offset + 2 + bytes.readUInt16BE(offset + 2);
+  return jpegSegment(bytes, end, orientationAfter({ bytes, offset, end }, orientation));
 }
 
 const jpegSize = (bytes: Buffer): ImageSize | undefined => (bytes[0] === 0xff && bytes[1] === 0xd8 ? jpegSegment(bytes, 2) : undefined);
@@ -47,7 +65,10 @@ function notAFile(path: string): (error: NodeJS.ErrnoException) => never {
   };
 }
 
-/** The size of a PNG or JPEG, read from its header; `undefined` for another format (or a broken header). */
+/**
+ * The size of a PNG or JPEG as it is shown, read from its header (a JPEG turned by its Exif orientation has width and
+ * height swapped); `undefined` for another format (or a broken header).
+ */
 export async function imageSize(path: string): Promise<ImageSize | undefined> {
   const bytes = await readFile(path).catch(notAFile(path));
   return pngSize(bytes) ?? jpegSize(bytes);
