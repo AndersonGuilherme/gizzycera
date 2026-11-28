@@ -1,16 +1,17 @@
 import type { Option } from './prompts.ts';
 
-// pt-BR pronunciation error measured with Whisper (`gizzy qa voices`, 4 sentences): lower = clearer.
+// pt-BR pronunciation error measured with Whisper on 17 pt-BR lines (W1, 2026-11-28, 1.7B with the fixed port, mean
+// of 1–2 seeds, Whisper hallucinations left out): lower = clearer. Questions: how many of 4 rose at the end.
 export const VOICES: ReadonlyArray<Option<string> & Readonly<{ gender: 'f' | 'm' }>> = [
-  { value: 'vivian', label: 'vivian   — feminina, jovem e marcante · pt-BR muito claro (erro 2,6%)', gender: 'f' },
-  { value: 'ono_anna', label: 'ono_anna — feminina, leve e brincalhona · pt-BR muito claro (erro 2,6%)', gender: 'f' },
-  { value: 'serena', label: 'serena   — feminina, calorosa e suave · pt-BR bom (erro 7,7%)', gender: 'f' },
-  { value: 'sohee', label: 'sohee    — feminina, calorosa e expressiva · pt-BR com sotaque (erro 12,8%)', gender: 'f' },
-  { value: 'dylan', label: 'dylan    — masculina, jovem e natural · pt-BR muito claro (erro 2,6%)', gender: 'm' },
-  { value: 'ryan', label: 'ryan     — masculina, dinâmica e ritmada · pt-BR claro (erro 5,1%)', gender: 'm' },
-  { value: 'eric', label: 'eric     — masculina, viva e levemente rouca · pt-BR bom (erro 7,7%)', gender: 'm' },
-  { value: 'aiden', label: 'aiden    — masculina, clara e ensolarada · pt-BR com sotaque (erro 12,8%)', gender: 'm' },
-  { value: 'uncle_fu', label: 'uncle_fu — masculina, grave e madura · pt-BR com sotaque (erro 12,8%)', gender: 'm' },
+  { value: 'vivian', label: 'vivian   — feminina, jovem e marcante · pt-BR muito claro (erro 3,5%)', gender: 'f' },
+  { value: 'ono_anna', label: 'ono_anna — feminina, leve e brincalhona · pt-BR muito claro (erro 2,7%)', gender: 'f' },
+  { value: 'serena', label: 'serena   — feminina, calorosa e suave · pt-BR fraco (erro 12,6%)', gender: 'f' },
+  { value: 'sohee', label: 'sohee    — feminina, calorosa e expressiva · pt-BR claro (erro 3,3%)', gender: 'f' },
+  { value: 'dylan', label: 'dylan    — masculina, jovem e natural · pt-BR claro (erro 4,4%), perguntas caem', gender: 'm' },
+  { value: 'ryan', label: 'ryan     — masculina, dinâmica e ritmada · pt-BR muito claro (erro 3,4%)', gender: 'm' },
+  { value: 'eric', label: 'eric     — masculina, viva e levemente rouca · pt-BR claro (erro 4,2%), perguntas caem', gender: 'm' },
+  { value: 'aiden', label: 'aiden    — masculina, clara e ensolarada · pt-BR muito claro (erro 3,3%), melhores perguntas', gender: 'm' },
+  { value: 'uncle_fu', label: 'uncle_fu — masculina, grave e madura · pt-BR claro (erro 4,2%)', gender: 'm' },
 ];
 
 export const LANGUAGES = ['portuguese', 'english', 'spanish', 'french', 'german', 'italian', 'russian', 'japanese', 'korean', 'chinese'];
