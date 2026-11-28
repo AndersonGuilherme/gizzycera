@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { downloadResumable } from '../../download/resumableDownload.ts';
 import { plainRelativePath, refuseAnotherFile } from '../../download/verifiedFile.ts';
@@ -13,10 +13,12 @@ type Log = (message: string) => void;
 /**
  * `onProgress` receives the bytes of the whole model on disk so far and its total (the Studio's progress bar);
  * `revision`: another commit than the pinned one (tests); `only`: just these files of the tree (a repository with many
- * variants); `label`: the model's name in the log.
+ * variants); `label`: the model's name in the log; `hashes`: the sha256 of each file as written in the code, checked
+ * instead of the tree's hash (a model pinned file by file).
  */
 export type ModelDownloadOptions = Readonly<{
   log?: Log; onProgress?: (receivedBytes: number, totalBytes: number) => void; fetch?: typeof fetch; revision?: string; only?: readonly string[]; label?: string;
+  hashes?: Readonly<Record<string, string>>;
 }>;
 // The marker of a finished download keeps the motor's name, so existing installs are not downloaded again.
 const DONE_MARKER = '.completo';
@@ -50,8 +52,20 @@ function chosen(files: readonly ModelFile[], only: readonly string[] | undefined
   return files.filter(({ path }) => only.includes(path));
 }
 
-/** Whether the model was downloaded to the end (its done marker is there). */
-export const modelReady = (repository: string, modelsDir: string): boolean => existsSync(join(modelFolder(repository, modelsDir), DONE_MARKER));
+// A file with a sha256 written in the code is checked against it (as an LFS file is), not against the tree.
+const pinnedTo = (files: readonly ModelFile[], hashes: Readonly<Record<string, string>> = {}): ModelFile[] =>
+  files.map((file) => (Object.hasOwn(hashes, file.path) ? { ...file, hash: hashes[file.path], lfs: true } : file));
+
+// The marker holds the commit downloaded, then the time; one from before the commit was kept holds only the time.
+const markedRevision = (marker: string): string | undefined => /^([0-9a-f]{40})\s/i.exec(readFileSync(marker, 'utf8'))?.[1];
+
+/** Whether the model was downloaded to the end (its done marker is there), from `revision` when it is given. */
+export function modelReady(repository: string, modelsDir: string, revision?: string): boolean {
+  const marker = join(modelFolder(repository, modelsDir), DONE_MARKER);
+  if (!existsSync(marker)) return false;
+  const marked = revision === undefined ? undefined : markedRevision(marker);
+  return marked === undefined || marked === revision;
+}
 
 /** The folder of a model already downloaded; never downloads: without it, a readable error. */
 export function openDownloadedModel(repository: string, modelsDir: string): string {
@@ -70,10 +84,10 @@ async function fetchFile(file: ModelFile, source: Source, onBytes: (received: nu
 
 /** Downloads the voice model once (resuming an interrupted download), reporting its bytes; returns its folder. */
 export async function downloadModel(repository: string, modelsDir: string, options: ModelDownloadOptions = {}): Promise<string> {
-  const { log, onProgress, fetch: send, revision = revisionOf(repository), only, label } = { ...DEFAULT_OPTIONS, ...options };
+  const { log, onProgress, fetch: send, revision = revisionOf(repository), only, label, hashes } = { ...DEFAULT_OPTIONS, ...options };
   const folder = modelFolder(repository, modelsDir);
-  if (modelReady(repository, modelsDir)) return folder;
-  const files = chosen(await modelFiles(repository, revision, send), only);
+  if (modelReady(repository, modelsDir, revision)) return folder;
+  const files = pinnedTo(chosen(await modelFiles(repository, revision, send), only), hashes);
   const total = files.reduce((sum, file) => sum + file.size, 0);
   log(`Baixando o modelo de voz ${label} (${gigabytes(total)} GB, só na primeira vez) para ${folder}`);
   let downloaded = 0;
@@ -83,7 +97,7 @@ export async function downloadModel(repository: string, modelsDir: string, optio
     onProgress(downloaded, total);
     log(`  ${(downloaded / 1e9).toFixed(2)}/${gigabytes(total)} GB  ${file.path}`);
   }
-  writeFileSync(join(folder, DONE_MARKER), new Date().toISOString());
+  writeFileSync(join(folder, DONE_MARKER), `${revision} ${new Date().toISOString()}`);
   return folder;
 }
 

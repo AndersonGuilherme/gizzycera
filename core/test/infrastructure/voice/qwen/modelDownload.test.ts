@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { downloadModel, modelReady, openDownloadedModel } from '../../../../src/infrastructure/voice/qwen/modelDownload.ts';
@@ -116,4 +116,27 @@ test('`only` naming a file the pinned tree does not have is a readable error bef
   const { urls, fetch } = fakeHub();
   await assert.rejects(downloadModel('owner/model', freshModels(), options(fetch, { only: ['voices/nada.bin'] })), /voices\/nada\.bin.*não está/);
   assert.equal(urls.length, 1);
+});
+
+// Kokoro's files are pinned twice: by the commit, and by the full sha256 of each file written in the code (a tree the
+// hub served differently could not swap a file). The done marker keeps the commit, so a newer pin downloads again.
+test('`hashes` checks each file against the sha256 written in the code, whatever the tree says', async () => {
+  const modelsDir = freshModels();
+  const { fetch } = fakeHub();
+  const hashes = { 'config.json': sha256('1234'), 'onnx/talker.onnx': sha256('other') };
+  await assert.rejects(downloadModel('owner/model', modelsDir, options(fetch, { hashes })), /onnx\/talker\.onnx baixado não confere/);
+  assert.equal(modelReady('owner/model', modelsDir), false);
+  const right = { 'config.json': sha256('1234'), 'onnx/talker.onnx': sha256('abcdef') };
+  await downloadModel('owner/model', modelsDir, options(fakeHub().fetch, { hashes: right }));
+  assert.equal(modelReady('owner/model', modelsDir, REVISION), true);
+});
+
+test('the done marker keeps the commit: a model ready for another commit is not ready; a marker from before keeps working', async () => {
+  const modelsDir = freshModels();
+  await downloadModel('owner/model', modelsDir, options(fakeHub().fetch));
+  assert.match(readFileSync(join(modelsDir, 'owner__model', '.completo'), 'utf8'), new RegExp(`^${REVISION} `));
+  assert.equal(modelReady('owner/model', modelsDir, REVISION), true);
+  assert.equal(modelReady('owner/model', modelsDir, 'f'.repeat(40)), false);
+  writeFileSync(join(modelsDir, 'owner__model', '.completo'), '2026-11-28T04:33:56.733Z');
+  assert.equal(modelReady('owner/model', modelsDir, 'f'.repeat(40)), true, 'a marker without a commit predates the pin');
 });

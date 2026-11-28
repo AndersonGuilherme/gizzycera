@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Language } from '../../../../src/domain/values/Language.ts';
 import { KokoroVoice } from '../../../../src/infrastructure/voice/kokoro/KokoroVoice.ts';
 import { KOKORO_MOST_TOKENS } from '../../../../src/infrastructure/voice/kokoro/KokoroTts.ts';
+import { KOKORO_FILES, KOKORO_HASHES } from '../../../../src/infrastructure/voice/kokoro/kokoroModel.ts';
 
 const request = { lineId: '07', text: 'Zero? Custou R$ 3.', voice: 'pf_dora', language: Language.PORTUGUESE };
 
@@ -60,4 +61,9 @@ test('one clause longer than Kokoro reads at once is cut between its words, neve
   assert.ok(calls.length >= 2);
   assert.ok(calls.every(({ tokens }) => tokens <= KOKORO_MOST_TOKENS));
   assert.equal(calls.reduce((sum, { tokens }) => sum + tokens, 0), 200 * 4 + 200 + 1, 'every word (each with its space) and the final mark are said');
+});
+
+test('every Kokoro file has its full sha256 written in the code', () => {
+  assert.deepEqual(Object.keys(KOKORO_HASHES).sort(), [...KOKORO_FILES].sort());
+  assert.ok(Object.values(KOKORO_HASHES).every((hash) => /^[0-9a-f]{64}$/.test(hash)));
 });
