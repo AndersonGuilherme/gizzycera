@@ -110,7 +110,7 @@
         ],
         "camera": {
           "type": "shake",
-          "intensity": 1.2
+          "intensity": 1
         },
         "effects": [
           {

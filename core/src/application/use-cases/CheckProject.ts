@@ -6,6 +6,7 @@ import type { RigCatalog } from '../ports/RigCatalog.ts';
 import { presenterFrameRule, scenarioFrameRule } from './check/characterRules.ts';
 import { beatRule, firstSceneRule, presenterRule, storyOpeningRule } from './check/scriptRules.ts';
 import { presenterCoverRule, scenarioCoverRule } from './check/coverRules.ts';
+import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
 
@@ -40,10 +41,10 @@ export class CheckProject {
   constructor(dependencies: Dependencies) {
     const { rigs } = dependencies;
     this.#rules = {
-      projectErrors: [firstSceneRule, presenterRule],
-      lineErrors: [layoutRule(dependencies), beatRule],
-      projectWarnings: [presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule],
-      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies)],
+      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule],
+      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule],
+      projectWarnings: [presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule],
+      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule],
     };
   }
 

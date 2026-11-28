@@ -391,7 +391,7 @@
         ],
         "camera": {
           "type": "shake",
-          "intensity": 2
+          "intensity": 1
         },
         "effects": [
           {

@@ -4,7 +4,8 @@ import { Fps, Seconds } from '../values/Time.ts';
 // and cuts right after the last word. The motor had a 1.5 s silent opening and a 1 s tail; a short video keeps the hook
 // close to the start, so only half a second goes before it.
 const LEAD_IN_SECONDS = 0.5;
-const TAIL_SECONDS = 1;
+/** The still seconds after the last word (the last scene stays on screen for them too). */
+export const TAIL_SECONDS = 1;
 
 const toFrames = (seconds: number): number => Seconds.of(seconds).toFrames(Fps.DEFAULT).value();
 
