@@ -51,3 +51,6 @@ export const isPreviewed = (name: string): boolean => (PREVIEWED as readonly str
 
 /** The slider's step: whole numbers on a wide range, hundredths on a narrow one. */
 export const numberStep = (info: ParameterInfo): number => ((info.max ?? 1) - (info.min ?? 0) > 5 ? 1 : 0.05);
+
+/** The labels of the poses: a person's (hands on the mouth…), or an animal's, named by what its body does. */
+export const poseLabelsOf = (rig: RigInfo | undefined): 'pose' | 'animalPose' => (rig?.hands === false ? 'animalPose' : 'pose');

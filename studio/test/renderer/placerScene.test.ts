@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nudged, placerSceneOf, sceneRunOf } from '../../src/renderer/editor/placerScene.ts';
+import { nudged, placerSceneOf, placerTrouble, sceneRunOf } from '../../src/renderer/editor/placerScene.ts';
 import { INHERITING, OPENING } from './elementFixtures.ts';
 
 test('the small preview draws the scenario above with the placing changes of the lines down to this one, at frame 0', () => {
@@ -31,4 +31,11 @@ test('arrow keys nudge a point by a hundredth (a twentieth with Shift), kept ins
   assert.deepEqual(nudged({ x: 0.01, y: 0.99 }, { key: 'ArrowLeft', shiftKey: true }), { x: 0, y: 0.99 });
   assert.deepEqual(nudged({ x: 0.3, y: 0.98 }, { key: 'ArrowDown', shiftKey: true }), { x: 0.3, y: 1 });
   assert.equal(nudged({ x: 0.5, y: 0.5 }, { key: 'Enter', shiftKey: false }), undefined);
+});
+
+test('a scene with more characters than the aspect holds is said in words, not drawn', () => {
+  const scene = (count: number) => ({ type: 'scenario', characters: ['a', 'b', 'c'].slice(0, count).map((character) => ({ character, position: 'left' })) });
+  assert.equal(placerTrouble(scene(3), '9:16'), 'crowded');
+  assert.equal(placerTrouble(scene(2), '9:16'), undefined);
+  assert.equal(placerTrouble(scene(3), '16:9'), undefined);
 });

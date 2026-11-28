@@ -1,6 +1,7 @@
 // What the small preview of "Elementos da cena" draws: the scenario a line plays in, with the element changes of the
 // lines from its opening down to this one, all at frame 0 (where everything stands when the line starts).
 import type { ScenePreviewProps } from 'gizzycera-core/src/presentation/studio/index.ts';
+import { characterLimitOf } from 'gizzycera-core/src/presentation/studio/stagePlaces.ts';
 import type { LineJson } from '../../shared/script.ts';
 import { hundredths, sceneAt } from './sceneElements.ts';
 import type { SceneJson } from './sceneTemplates.ts';
@@ -38,4 +39,10 @@ export function nudged(point: Point, key: Readonly<{ key: string; shiftKey: bool
   if (!step) return undefined;
   const size = key.shiftKey ? SHIFT_NUDGE : NUDGE;
   return { x: hundredths(point.x + step.x * size), y: hundredths(point.y + step.y * size) };
+}
+
+/** Why the small preview cannot draw the scene: more characters than the aspect holds (the check's error); else none. */
+export function placerTrouble(scene: SceneJson, aspect: '9:16' | '16:9'): 'crowded' | undefined {
+  const count = Array.isArray(scene.characters) ? scene.characters.length : 0;
+  return count > characterLimitOf(aspect) ? 'crowded' : undefined;
 }

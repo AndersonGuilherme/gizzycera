@@ -91,6 +91,8 @@ export class ScriptService {
     const json = (await this.#dependencies.disk.readJson(folder, `cast/${id}.json`).catch(() => ({}))) as Json;
     const body = typeof json.rig === 'string' || isObject(json.parameters);
     // A file written before the rename (rig "giz") is drawn as the rig it is now, with its hands.
-    return { id, name: textOf(json.name) || id, body, hands: body && handed.includes(currentRigId(textOf(json.rig))) };
+    const rig = currentRigId(textOf(json.rig));
+    const look = typeof json.rig === 'string' ? { rig, parameters: isObject(json.parameters) ? json.parameters : {} } : {};
+    return { id, name: textOf(json.name) || id, body, hands: body && handed.includes(rig), ...look } as EditorCastMember;
   }
 }

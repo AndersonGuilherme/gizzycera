@@ -7,7 +7,8 @@ export type ScriptJson = Readonly<{ chapters: readonly string[]; lines: readonly
 
 /** Someone of the cast: `body` false for a voice without a body (the narrator). */
 /** `hands`: its rig has hands (it can hold, give and throw); an animal or the narrator has none. */
-export type EditorCastMember = Readonly<{ id: string; name: string; body: boolean; hands: boolean }>;
+/** `rig` and `parameters`: how the member is drawn (absent for a voice without a body); an animal made to talk is found by them. */
+export type EditorCastMember = Readonly<{ id: string; name: string; body: boolean; hands: boolean; rig?: string; parameters?: Readonly<Record<string, string | number | boolean>> }>;
 
 /** What the editor opens: the project's profile, its cast and its script as JSON (a broken script still opens). */
 export type ScriptDocument = Readonly<{

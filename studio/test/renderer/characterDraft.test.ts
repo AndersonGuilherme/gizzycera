@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { accepts, drawableParameters, parametersOf, withParameter, withRig } from '../../src/renderer/cast/characterDraft.ts';
+import { accepts, drawableParameters, parametersOf, poseLabelsOf, withParameter, withRig } from '../../src/renderer/cast/characterDraft.ts';
 import type { CharacterFile, RigInfo } from '../../src/shared/cast.ts';
 
 const gizzy: RigInfo = { id: 'gizzy', name: { 'pt-BR': 'Gizzy', en: 'Gizzy' }, parameters: { skin: { type: 'option', defaultValue: 'light', options: ['light', 'deep'] }, glasses: { type: 'boolean', defaultValue: false } } };
@@ -47,4 +47,10 @@ test('the drawing gets only values its rig can draw: a wrong one is drawn with t
   const drawn = drawableParameters({ ...ana, parameters: { skin: '#ffffff', glasses: true, wings: true } }, gizzy);
   assert.deepEqual(drawn.parameters, { skin: 'light', glasses: true });
   assert.deepEqual(drawn.wrong, ['skin', 'wings']);
+});
+
+test('a rig without hands (an animal) names its poses by what the body does, not by hands', () => {
+  assert.equal(poseLabelsOf({ ...gizzy, hands: true }), 'pose');
+  assert.equal(poseLabelsOf({ ...gizzy, id: 'quadruped', hands: false }), 'animalPose');
+  assert.equal(poseLabelsOf(gizzy), 'pose', 'a catalog without the flag keeps the person labels');
 });

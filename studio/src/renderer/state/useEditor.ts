@@ -8,6 +8,20 @@ import { useAutosave } from './useAutosave.ts';
 
 type Loaded = Readonly<{ document: ScriptDocument; vocabulary: Vocabulary; report: EditorReport }>;
 
+type SetLoaded = (change: (current: Loaded | null) => Loaded | null) => void;
+
+// The cast changed on disk (a character added from the editor): only the cast is read again; the script opened, and so
+// the history of its edits, stays. A read that fails is kept to be shown (the editor goes on with the cast it had).
+function useCastReading(api: GizzyApi, folder: string, setLoaded: SetLoaded) {
+  const [castFailure, setCastFailure] = useState<Failure | null>(null);
+  const castChanged = useCallback(async (): Promise<void> => {
+    const read = await api.script.read(folder);
+    setCastFailure(read.ok ? null : read.failure);
+    if (read.ok) setLoaded((current) => current && { ...current, document: { ...current.document, cast: read.value.cast } });
+  }, [api, folder, setLoaded]);
+  return { castChanged, castFailure };
+}
+
 /** Opens the project: its document, the pickers' lists and the first check (nothing is saved by opening). */
 function useLoaded(api: GizzyApi, folder: string) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
@@ -19,13 +33,8 @@ function useLoaded(api: GizzyApi, folder: string) {
       if (document.ok && vocabulary.ok && report.ok) setLoaded({ document: document.value, vocabulary: vocabulary.value, report: report.value });
     });
   }, [api, folder]);
-  // The cast changed on disk (a character added from the editor): only the cast is read again; the script opened, and
-  // so the history of its edits, stays.
-  const castChanged = useCallback(async (): Promise<void> => {
-    const read = await api.script.read(folder);
-    if (read.ok) setLoaded((current) => current && { ...current, document: { ...current.document, cast: read.value.cast } });
-  }, [api, folder]);
-  return { loaded, failure, castChanged };
+  const { castChanged, castFailure } = useCastReading(api, folder, setLoaded);
+  return { loaded, failure, castChanged, castFailure };
 }
 
 /** The history of the script: every change is one step to undo (or the same step, while one field is typed). */
@@ -62,11 +71,11 @@ function useImageLinks(api: GizzyApi, folder: string, relink: Relink): void {
 
 /** The script being edited, saved (and checked) a moment after the typing stops. */
 export function useEditor(api: GizzyApi, folder: string) {
-  const { loaded, failure, castChanged } = useLoaded(api, folder);
+  const { loaded, failure, castChanged, castFailure } = useLoaded(api, folder);
   const { history, ...changes } = useHistory(loaded);
   useImageLinks(api, folder, changes.relink);
   const save = useAutosave(api, folder, shownOf(history, loaded));
-  return { loaded, failure, history, ...changes, castChanged, report: latestReport(save.report, loaded), saving: save.status, saveFailure: save.failure };
+  return { loaded, failure, history, ...changes, castChanged, castFailure, report: latestReport(save.report, loaded), saving: save.status, saveFailure: save.failure };
 }
 
 export type Editor = ReturnType<typeof useEditor>;

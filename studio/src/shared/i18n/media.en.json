@@ -7,6 +7,7 @@
   "media.cancelled": "Cancelled.",
   "media.noSuchLine": "Line \"{line}\" is not in the script.",
   "cast.alreadyIn": "\"{id}\" is already in the cast.",
+  "cast.leftOver": "The file cast/{id}.json already exists (from a character taken out of the cast) and would come back instead of the animal: use another identifier, such as {free}.",
   "cast.invalidNew": "The new character did not pass the check.",
   "cast.stillSpeaks.one": "\"{id}\" still says {count} line: change the speaker in the script before removing them.",
   "cast.stillSpeaks.other": "\"{id}\" still says {count} lines: change the speaker in the script before removing them.",

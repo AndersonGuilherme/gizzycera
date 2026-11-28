@@ -35,7 +35,7 @@ function SaveLine({ saving, saveFailure }: Readonly<{ saving: SaveStatus; saveFa
 }
 
 /** The check of the saved script: errors and warnings, each one a jump to its line. */
-export function ProblemsPanel({ saving, saveFailure }: Readonly<{ saving: SaveStatus; saveFailure: Failure | null }>) {
+export function ProblemsPanel({ saving, saveFailure, castFailure = null }: Readonly<{ saving: SaveStatus; saveFailure: Failure | null; castFailure?: Failure | null }>) {
   const translate = useTranslate();
   const { errors, warnings } = useEditorTools();
   const clean = errors.length + warnings.length === 0;
@@ -43,6 +43,7 @@ export function ProblemsPanel({ saving, saveFailure }: Readonly<{ saving: SaveSt
     <section className="card problems-panel" data-testid="check-report" data-tour="check">
       <h2>{translate('check.title')}</h2>
       <SaveLine saving={saving} saveFailure={saveFailure} />
+      {castFailure && <p className="small warning-text" role="alert" data-testid="cast-read-failure">{translate('editor.castReadFailed', { message: castFailure.message })}</p>}
       <p className={clean ? 'ok' : 'summary'} data-testid="check-summary">{clean ? translate('check.ok') : translate('check.summary', { errors: errors.length, warnings: warnings.length })}</p>
       <ProblemList title="check.errors" problems={errors} tone="error" />
       <ProblemList title="check.warnings" problems={warnings} tone="warning" />

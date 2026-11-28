@@ -83,6 +83,25 @@ test('the cast service adds a blank character on the rig asked for', async () =>
   assert.equal((core.checked.at(-1) as { rig: string }).rig, 'quadruped', 'core checks the new file on its rig');
 });
 
+test('a character on a rig is never laid over a file left in cast/ (an old character taken out): refused, with a free id', async () => {
+  const { service, disk, files } = build();
+  const old = { id: 'mia', name: 'Mia antiga', rig: 'gizzy', parameters: {}, voice: { id: 'ryan' }, defaultExpression: 'happy' };
+  disk.put(FOLDER, 'cast/mia.json', old);
+  disk.put(FOLDER, 'cast/mia-2.json', old);
+  // the same disk, seen as files
+  for (const file of ['cast/mia.json', 'cast/mia-2.json']) await files.write(FOLDER, file, new TextEncoder().encode(JSON.stringify(old)));
+  await assert.rejects(service.add(FOLDER, { id: 'mia', name: 'Mia', rig: 'quadruped', parameters: { animal: 'cat' } }), (error: Error & { code: string }) => {
+    assert.equal(error.code, 'invalid-request');
+    assert.match(error.message, /cast\/mia\.json já existe.*mia-3/);
+    return true;
+  });
+  assert.deepEqual(await disk.readJson(FOLDER, 'cast/mia.json'), old);
+  assert.deepEqual(((await disk.readJson(FOLDER, 'project.json')) as { cast: string[] }).cast, ['ana', 'narrator']);
+  // a new gizzy character by id and name still brings a file taken out back, as before
+  await service.add(FOLDER, { id: 'mia', name: 'Mia' });
+  assert.deepEqual(await disk.readJson(FOLDER, 'cast/mia.json'), old);
+});
+
 test('a promoted character whose rig core refuses is not added (nothing written)', async () => {
   const { service, disk, core } = build();
   core.problems = [{ path: 'parameters.animal', message: 'não existe' }];

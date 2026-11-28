@@ -47,7 +47,7 @@ function Body({ editor }: Readonly<{ editor: Editor }>) {
   return (
     <div className="editor-body">
       <LineList />
-      <aside className="editor-side"><ProblemsPanel saving={editor.saving} saveFailure={editor.saveFailure} /></aside>
+      <aside className="editor-side"><ProblemsPanel saving={editor.saving} saveFailure={editor.saveFailure} castFailure={editor.castFailure} /></aside>
     </div>
   );
 }

@@ -9,6 +9,7 @@ test('the rig catalog: gizzy, lia-style, quadruped, bird, swimmer and insect wit
   const rigs = rigCatalog();
   assert.deepEqual(rigs.map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird', 'swimmer', 'insect']);
   const gizzy = rigs[0]!;
+  assert.deepEqual(rigs.filter(({ hands }) => hands).map(({ id }) => id), ['gizzy', 'lia-style'], 'only these hold things: the animals play the poses with paws, wings and fins');
   assert.equal(gizzy.parameters.species!.type, 'option');
   assert.ok(gizzy.parameters.outfit!.options!.includes('hoodie'));
   assert.deepEqual([gizzy.parameters.eyeScale!.min, gizzy.parameters.eyeScale!.max], [0.8, 1.4]);

@@ -5,7 +5,7 @@ import { translate } from '../../text.ts';
 import type { FolderGrants } from '../FolderGrants.ts';
 import type { FolderQueue } from '../FolderQueue.ts';
 import { StudioError } from '../StudioError.ts';
-import { blankCharacter } from './blankCharacter.ts';
+import { blankCharacter, refuseLeftOver } from './blankCharacter.ts';
 import { languageOf, memberOf, presetFile, presetsOf, projectVoiceOf, savedFile, voiceTuningOf } from './castFiles.ts';
 import { castIdsOf, isObject, projectOf, scriptOf, type Json } from './projectJson.ts';
 import { modelNeeded, type LocalVoiceReady } from './localVoice.ts';
@@ -68,6 +68,7 @@ export class CastService {
     const project = await projectOf(this.#dependencies.disk, path);
     const file = await this.#newFile(project, choice);
     if (castIdsOf(project).includes(file.id)) throw new StudioError('invalid-request', translate('cast.alreadyIn', { id: file.id }));
+    if (choice.rig) await refuseLeftOver(this.#dependencies.files, path, { id: file.id, cast: castIdsOf(project) });
     const problems = await this.check(file);
     if (problems.length > 0) throw new StudioError('invalid-request', translate('cast.invalidNew'), problems.map(({ path: field, message }) => `${field}: ${message}`));
     await this.#keepOrWrite(path, file);

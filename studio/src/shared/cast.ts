@@ -5,7 +5,8 @@ export type ParameterType = 'color' | 'number' | 'option' | 'boolean';
 export type ParameterValue = string | number | boolean;
 /** One parameter of a rig (core's rig catalog): the control the editor draws comes from its type. */
 export type ParameterInfo = Readonly<{ type: ParameterType; defaultValue: ParameterValue; min?: number; max?: number; options?: readonly string[] }>;
-export type RigInfo = Readonly<{ id: string; name: Readonly<{ 'pt-BR': string; en: string }>; parameters: Readonly<Record<string, ParameterInfo>> }>;
+/** `hands`: whether the rig holds things (false: an animal, which plays the poses with paws, wings and fins). */
+export type RigInfo = Readonly<{ id: string; name: Readonly<{ 'pt-BR': string; en: string }>; parameters: Readonly<Record<string, ParameterInfo>>; hands?: boolean }>;
 
 /** The project voice services (core's `voice.provider`) and the local voice's models. */
 export const CAST_VOICE_PROVIDERS = ['qwen', 'recording', 'elevenlabs', 'fish'] as const;

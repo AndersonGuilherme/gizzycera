@@ -14,7 +14,7 @@ function setup() {
   const disk = new MemoryDisk();
   disk.put(FOLDER, 'project.json', { title: 'Gatos', format: 'story', aspect: '9:16', language: 'pt-BR', cast: ['bia', 'miau', 'narrator', '../../etc/passwd'] });
   disk.put(FOLDER, 'cast/bia.json', { id: 'bia', name: 'Bia', rig: 'gizzy' });
-  disk.put(FOLDER, 'cast/miau.json', { id: 'miau', name: 'Miau', rig: 'quadruped' });
+  disk.put(FOLDER, 'cast/miau.json', { id: 'miau', name: 'Miau', rig: 'quadruped', parameters: { animal: 'cat' } });
   disk.put(FOLDER, 'cast/narrator.json', { id: 'narrator', name: 'Narrador', voice: { id: 'ryan' } });
   disk.put(FOLDER, 'script.json', SCRIPT);
   const core = new FakeScriptCore();
@@ -26,7 +26,7 @@ test('read gives the profile, the cast (who has a body, who has hands) and the s
   const document = await service.read(FOLDER);
   assert.deepEqual(document, {
     folder: FOLDER, title: 'Gatos', format: 'story', aspect: '9:16', language: 'pt-BR',
-    cast: [{ id: 'bia', name: 'Bia', body: true, hands: true }, { id: 'miau', name: 'Miau', body: true, hands: false }, { id: 'narrator', name: 'Narrador', body: false, hands: false }],
+    cast: [{ id: 'bia', name: 'Bia', body: true, hands: true, rig: 'gizzy', parameters: {} }, { id: 'miau', name: 'Miau', body: true, hands: false, rig: 'quadruped', parameters: { animal: 'cat' } }, { id: 'narrator', name: 'Narrador', body: false, hands: false }],
     script: SCRIPT,
   });
 });
@@ -34,7 +34,7 @@ test('read gives the profile, the cast (who has a body, who has hands) and the s
 test('a character written before the rename (rig "giz") has the hands of the rig it is now', async () => {
   const { service, disk } = setup();
   disk.put(FOLDER, 'cast/bia.json', { id: 'bia', name: 'Bia', rig: 'giz' });
-  assert.deepEqual((await service.read(FOLDER)).cast[0], { id: 'bia', name: 'Bia', body: true, hands: true });
+  assert.deepEqual((await service.read(FOLDER)).cast[0], { id: 'bia', name: 'Bia', body: true, hands: true, rig: 'gizzy', parameters: {} });
 });
 
 test('no script.json yet opens as an empty script', async () => {

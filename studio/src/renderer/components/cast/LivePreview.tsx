@@ -10,6 +10,8 @@ export type Gestures = Readonly<{ poses: readonly string[]; expressions: readonl
 type Props = Readonly<{
   id: string;
   rig: string;
+  /** The labels the poses go by (`animalPose`: by what an animal's body does). */
+  poseLabels?: string;
   parameters: Readonly<Record<string, ParameterValue>>;
   /** The parameters whose saved value this rig cannot draw (drawn with the default meanwhile). */
   wrong: readonly string[];
@@ -34,16 +36,16 @@ function Chips({ group, options, value, pick, testId }: Readonly<{ group: string
   );
 }
 
-type TriesProps = Readonly<{ gestures: Gestures; pose: string; expression: string; pickPose: (option: string, event: SyntheticEvent) => void; pickExpression: (option: string) => void }>;
+type TriesProps = Readonly<{ gestures: Gestures; poseLabels: string; pose: string; expression: string; pickPose: (option: string, event: SyntheticEvent) => void; pickExpression: (option: string) => void }>;
 
-function Tries({ gestures, pose, expression, pickPose, pickExpression }: TriesProps) {
+function Tries({ gestures, poseLabels, pose, expression, pickPose, pickExpression }: TriesProps) {
   const translate = useTranslate();
   return (
     <>
       <h4>{translate('cast.tryExpression')}</h4>
       <Chips group="expression" options={gestures.expressions} value={expression} testId="preview-expressions" pick={(option) => pickExpression(option)} />
       <h4>{translate('cast.tryPose')}</h4>
-      <Chips group="pose" options={gestures.poses} value={pose} testId="preview-poses" pick={pickPose} />
+      <Chips group={poseLabels} options={gestures.poses} value={pose} testId="preview-poses" pick={pickPose} />
     </>
   );
 }
@@ -89,7 +91,7 @@ function WrongNote({ wrong, expression }: Readonly<{ wrong: readonly string[]; e
 }
 
 /** The live preview (a Remotion Player): the character breathing, blinking and saying its sentence, with poses and expressions to try. */
-export function LivePreview({ id, rig, parameters, wrong, expression: usual, gestures, sentence, speech, said }: Props) {
+export function LivePreview({ id, rig, parameters, wrong, expression: usual, gestures, sentence, speech, said, poseLabels = 'pose' }: Props) {
   const translate = useTranslate();
   const [pose, setPose] = useState('explain');
   const { expression, setExpression, known } = useTriedExpression(usual, gestures.expressions);
@@ -105,7 +107,7 @@ export function LivePreview({ id, rig, parameters, wrong, expression: usual, ges
       <div className="player-frame">{drawing}</div>
       <WrongNote wrong={wrong} expression={!known} />
       <button type="button" className="chalk-button" data-testid="preview-say" onClick={replay}>{translate('cast.say')}</button>
-      <Tries gestures={gestures} pose={pose} expression={expression} pickPose={(option, event) => [setPose(option), replay(event)]} pickExpression={(option) => [setExpression(option), replay()]} />
+      <Tries gestures={gestures} poseLabels={poseLabels} pose={pose} expression={expression} pickPose={(option, event) => [setPose(option), replay(event)]} pickExpression={(option) => [setExpression(option), replay()]} />
     </section>
   );
 }

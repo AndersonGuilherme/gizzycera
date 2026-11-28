@@ -7,6 +7,7 @@
   "media.cancelled": "Cancelado.",
   "media.noSuchLine": "A fala \"{line}\" não está no roteiro.",
   "cast.alreadyIn": "\"{id}\" já está no elenco.",
+  "cast.leftOver": "O arquivo cast/{id}.json já existe (de um personagem tirado do elenco) e voltaria no lugar do bicho: use outro identificador, como {free}.",
   "cast.invalidNew": "O personagem novo não passou na verificação.",
   "cast.stillSpeaks.one": "\"{id}\" ainda diz {count} fala: troque quem fala no roteiro antes de tirar do elenco.",
   "cast.stillSpeaks.other": "\"{id}\" ainda diz {count} falas: troque quem fala no roteiro antes de tirar do elenco.",

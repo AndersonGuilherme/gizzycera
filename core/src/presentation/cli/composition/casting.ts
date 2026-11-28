@@ -23,9 +23,12 @@ import { kokoroVoice, type VoiceKeys } from './voices.ts';
 
 const catalog = new RigCatalogFromRegistry(rigRegistry);
 
-/** Every rig with its names and parameter definitions (plain data: the editor draws one control per parameter). */
+/**
+ * Every rig with its names and parameter definitions (plain data: the editor draws one control per parameter), and
+ * whether it has hands (the animals play the poses with paws, wings and fins).
+ */
 export function rigCatalog() {
-  return rigRegistry.all().map(({ id, name, parameters }) => ({ id, name, parameters }));
+  return rigRegistry.all().map(({ id, name, parameters }) => ({ id, name, parameters, hands: catalog.hand(id, 'neutral') !== undefined }));
 }
 
 /** The problems of one character file (schema, rig and every parameter), with readable pt-BR messages; none when valid. */

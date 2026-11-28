@@ -3,7 +3,7 @@ import type { CastCatalog, CastDocument, CastMember, CharacterFile, ProjectVoice
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
 import { useTranslate } from '../../i18n.ts';
 import { useCharacterDraft } from '../../state/useCharacterDraft.ts';
-import { drawableParameters } from '../../cast/characterDraft.ts';
+import { drawableParameters, poseLabelsOf } from '../../cast/characterDraft.ts';
 import { FailurePanel } from '../FailurePanel.tsx';
 import { BodyFields } from './BodyFields.tsx';
 import { IdentityFields } from './IdentityFields.tsx';
@@ -31,7 +31,7 @@ function Preview({ file, catalog, gestures, sentence, sample }: Readonly<{ file:
   const rig = rigOf(catalog, file);
   if (!rig) return <section className="live-preview card voice-only" data-testid="live-preview"><p>{translate('cast.voiceOnly')}</p></section>;
   const { parameters, wrong } = drawableParameters(file, rig);
-  return <LivePreview id={file.id} rig={rig.id} parameters={parameters} wrong={wrong} expression={file.defaultExpression} gestures={gestures} sentence={sentence} speech={sample.sample} said={sample.said} />;
+  return <LivePreview id={file.id} rig={rig.id} poseLabels={poseLabelsOf(rig)} parameters={parameters} wrong={wrong} expression={file.defaultExpression} gestures={gestures} sentence={sentence} speech={sample.sample} said={sample.said} />;
 }
 
 /** One character: who it is, its body (rig and parameters), its voice, and the live preview beside them. */

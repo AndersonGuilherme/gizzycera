@@ -104,9 +104,11 @@ export async function promoteExtra({ page, shoot, home }: Context): Promise<void
   await page.click('[data-testid="element-promote-cat"]');
   await page.untilText('[data-testid="promote-dialog"]', /Fazer gato falar/);
   assert.equal(await page.evaluate(`document.querySelector('[data-testid="promote-name"]').value`), 'Gato', "the animal's name in the project language comes first");
+  assert.equal(await page.evaluate(`document.querySelector('[data-testid="promote-id"]').value`), 'cat', "the extra's own id, while it is free");
   // bia and caio already stand on line 01: a third character passes the 9:16 limit, and the dialog says so first
   await page.untilText('[data-testid="promote-crowded"]', /já tem 2 personagens, o máximo em 9:16/);
   await retype(page, '[data-testid="promote-name"]', 'Mia');
+  await retype(page, '[data-testid="promote-id"]', 'mia');
   await page.untilText('[data-testid="promote-dialog"]', /cast\/mia\.json/);
   await shoot(page, 'vivos-06-fazer-falar');
   await page.click('[data-testid="promote-confirm"]');
@@ -121,8 +123,8 @@ export async function promoteExtra({ page, shoot, home }: Context): Promise<void
   await page.until('[data-testid="save-status"][data-status="saved"]');
   await page.untilText('[data-testid="check-report"]', /no máximo 2 personagens em 9:16 \(a cena tem 3\)/);
   await page.evaluate(`document.querySelector('[data-testid="elements-0"]').open = true`);
-  // three characters in 9:16 is the check's error, and the small preview cannot place them: it shows its warning mark
-  await page.until('[data-testid="scene-placer-0"] .placer-broken');
+  // three characters in 9:16 is the check's error, and the small preview cannot place them: it says so
+  await page.untilText('[data-testid="placer-crowded-0"]', /personagens demais para 9:16/);
   await inView(page, '[data-testid="elements-0"]');
   await shoot(page, 'vivos-07-mia-em-cena');
   await page.click('[data-testid="tab-cast"]');
@@ -132,6 +134,8 @@ export async function promoteExtra({ page, shoot, home }: Context): Promise<void
   await page.until('[data-testid="param-animal"] .option-choice[data-value="dog"] svg');
   await page.until('[data-testid="live-preview"] .player-frame svg');
   await page.until('[data-testid="member-mia"] svg');
+  await page.untilText('[data-testid="preview-poses"]', /assustado/);
+  assert.equal(/mãos na boca/.test(String(await page.evaluate(`document.querySelector('[data-testid="preview-poses"]').innerText`))), false, 'an animal has no hands to put on its mouth');
   await inView(page, '[data-testid="body-fields"]');
   await shoot(page, 'vivos-08-elenco-animal');
   await page.click('[data-testid="param-animal"] .option-current');
