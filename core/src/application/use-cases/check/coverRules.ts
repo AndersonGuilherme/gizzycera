@@ -55,7 +55,7 @@ export function presenterCoverRule(dependencies: CoverDependencies): ProjectRule
       const first = lines.find(opens);
       if (!first) return [];
       const spots = spotsOr(() => place(bodyIds(project), project.aspect()));
-      const texts = textsOr(dependencies, { project, line: first, opensChapter: true });
+      const texts = textsOr(dependencies, { project, line: first, opensChapter: true, sceneType: first.scene()?.type });
       return coveredFigures(texts, figuresOf(project, spots, dependencies.rigs)).map((message) => ({ line: first.id(), message }));
     });
   };

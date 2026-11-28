@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { Sequence, useCurrentFrame } from 'remotion';
+import { captionFormatOf } from '../../domain/caption/captionLayouts.ts';
 import type { SegmentJson } from '../../domain/timeline/VideoProps.ts';
 import { HoldLabel } from '../../domain/video/HoldLabel.ts';
 import { Frame } from '../../domain/values/Time.ts';
@@ -14,12 +15,14 @@ const SegmentCaption: FC<SegmentProps> = ({ segment, plan }) => {
   const frame = useCurrentFrame();
   const { props, aspect } = plan;
   const secondsLeft = HoldLabel.secondsLeft(segment, frame);
+  // A scenario stands its characters on the floor: even in a lesson, its caption goes in the story place, under their feet.
+  const format = captionFormatOf(props.format, segment.scene.type, aspect);
   if (secondsLeft !== undefined && segment.holdAfter) {
-    return <HoldLabelView drawing={HoldLabel.for(segment.holdAfter.label, aspect, props.format)} secondsLeft={secondsLeft} />;
+    return <HoldLabelView drawing={HoldLabel.for(segment.holdAfter.label, aspect, format)} secondsLeft={secondsLeft} />;
   }
   return (
     <CaptionView
-      style={props.captionStyle} captionCase={props.captionCase} format={props.format} words={segment.words} lineDuration={segment.lineDuration}
+      style={props.captionStyle} captionCase={props.captionCase} format={format} words={segment.words} lineDuration={segment.lineDuration}
       aspect={aspect} frame={Frame.of(frame)}
     />
   );

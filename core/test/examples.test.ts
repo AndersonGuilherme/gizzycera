@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CheckProject } from '../src/application/use-cases/CheckProject.ts';
 import { CAPTION_LAYOUTS } from '../src/domain/caption/captionLayouts.ts';
@@ -8,6 +10,7 @@ import { createLayoutRegistry } from '../src/domain/layout/defaultLayoutRegistry
 import { DiskProjectRepository } from '../src/infrastructure/disk/DiskProjectRepository.ts';
 import { RigCatalogFromRegistry } from '../src/presentation/rigs/RigCatalogFromRegistry.ts';
 import { rigRegistry } from '../src/presentation/rigs/rigRegistry.ts';
+import { AspectRatio } from '../src/domain/values/AspectRatio.ts';
 
 const EXAMPLES = [
   'internet-story/pt-BR',
@@ -81,4 +84,31 @@ test('the stories cast Gizzy characters on at least 4 different backgrounds', as
     );
     assert.ok(backgrounds.size >= 4, `${example}: ${[...backgrounds].join(', ')}`);
   }
+});
+
+// sneeze-kite has three characters on stage: 16:9 only.
+test('the story and the lesson have no errors in the other aspect too, and the lesson has no warnings in 9:16', async () => {
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  const repository = new DiskProjectRepository({ catalog: rigs });
+  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs });
+  for (const example of EXAMPLES.filter((name) => !name.startsWith('sneeze-kite'))) {
+    const project = await repository.load(folderOf(example));
+    const other = project.inAspect(AspectRatio.of(project.aspect().vertical() ? '16:9' : '9:16'));
+    const { errors, warnings } = check.run(other);
+    assert.deepEqual(errors, [], `${example} ${other.aspect().text()}: ${JSON.stringify(errors)}`);
+    if (example.startsWith('coupon-lesson')) assert.deepEqual(warnings, [], `${example}: ${JSON.stringify(warnings)}`);
+  }
+});
+
+test('internet-story with a nine-word big text still has no errors, in 9:16 and in 16:9', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'gizzy-cabos-'));
+  await cp(folderOf('internet-story/pt-BR'), folder, { recursive: true });
+  const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
+  script.lines.find((line: { id: string }) => line.id === '09').scene.highlight.text = 'CABOS QUE LIGAM O MUNDO NO FUNDO DO MAR';
+  await writeFile(join(folder, 'script.json'), JSON.stringify(script));
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  const project = await new DiskProjectRepository({ catalog: rigs }).load(folder);
+  const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs });
+  for (const aspect of ['9:16', '16:9']) assert.deepEqual(check.run(project.inAspect(AspectRatio.of(aspect))).errors, [], aspect);
+  await rm(folder, { recursive: true, force: true });
 });

@@ -1,4 +1,4 @@
-import type { CaptionLayout } from '../../../domain/caption/captionLayouts.ts';
+import { captionFormatOf, type CaptionLayout } from '../../../domain/caption/captionLayouts.ts';
 import type { Box } from '../../../domain/layout/Box.ts';
 import { Boxes } from '../../../domain/layout/Boxes.ts';
 import type { LayoutRegistry } from '../../../domain/layout/LayoutRegistry.ts';
@@ -56,9 +56,9 @@ function sceneBoxes(layouts: LayoutRegistry, { project, line }: PlacedLine): Box
 }
 
 // The caption layout of the project style (declared, or the default of the format), placed for the format.
-function captionBox(dependencies: LayoutDependencies, { project, line }: PlacedLine): Box {
+function captionBox(dependencies: LayoutDependencies, { project, line, sceneType }: PlacedLine): Box {
   const layout = dependencies.captions[project.captionStyle()];
-  return layout.box(line.text(), project.aspect(), project.format());
+  return layout.box(line.text(), project.aspect(), captionFormatOf(project.format(), sceneType, project.aspect()));
 }
 
 /** What a line shows of text when it opens: the scene's text boxes, the frame and the caption. */
@@ -67,10 +67,10 @@ export function textBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine
 }
 
 // During the hold the label takes the caption place, so it is checked against the scene and the frame, not the caption.
-function holdMessages({ project, line }: PlacedLine, others: Boxes, safeArea: Box): string[] {
+function holdMessages({ project, line, sceneType }: PlacedLine, others: Boxes, safeArea: Box): string[] {
   const hold = lineHold(line, line.scene(), project.language());
   if (!hold) return [];
-  const drawing = HoldLabel.for(hold.label, project.aspect(), project.format());
+  const drawing = HoldLabel.for(hold.label, project.aspect(), captionFormatOf(project.format(), sceneType, project.aspect()));
   const label = drawing.box();
   const overlapping = others.overlapping(label).map((other) => `${label.label} sobrepõe ${other.label}`);
   return [...layoutMessages(Boxes.of([label]), safeArea), ...overlapping];

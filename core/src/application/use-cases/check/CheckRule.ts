@@ -6,8 +6,11 @@ import type { Line } from '../../../domain/script/Line.ts';
 export type Problem = Readonly<{ line: string; message: string }>;
 export type CheckReport = { errors: Problem[]; warnings: Problem[] };
 
-/** A line of the project and whether it is the first of its chapter (the frame shows a new chapter name there). */
-export type PlacedLine = Readonly<{ project: Project; line: Line; opensChapter: boolean }>;
+/**
+ * A line of the project, whether it is the first of its chapter (the frame shows a new chapter name there) and the type
+ * of the scene on screen while it is said (declared or inherited).
+ */
+export type PlacedLine = Readonly<{ project: Project; line: Line; opensChapter: boolean; sceneType?: string }>;
 
 /** A rule checked line by line: the messages of that line (none when it is fine). */
 export type LineRule = (placed: PlacedLine) => string[];

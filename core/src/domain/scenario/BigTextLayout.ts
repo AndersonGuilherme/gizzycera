@@ -13,38 +13,51 @@ import { Stance } from './Stance.ts';
 /** Where the big text goes, at which size and in which lines; `boxes()` is what the `check` sees. */
 export type BigTextDrawing = Readonly<{ rectangle: Rectangle; fit: Fit; font: Font; boxes: () => Boxes }>;
 
-type Slot = Omit<Rectangle, 'height'>;
-type Places = Readonly<{ slots: readonly Slot[]; font: Font }>;
+type Slot = Omit<Rectangle, 'height'> & Readonly<{ font: Font }>;
+type Place = Readonly<{ rectangle: Rectangle; font: Font; fit: Fit }>;
 
-// Clear of the HUD, the caption and the characters' heads: the first place nothing of them reaches. 9:16 → at the top of
-// the safe area (y 250–502), else under the HUD (y 420–672), both above the heads (`Placement` keeps them below), else
-// over the bodies under the heads (y 1060–1312). 16:9 → y 260–554 on the left (the default), else on the right, else in a
-// narrower column on either side, else over the bodies under the heads (y 552–846, above the caption).
-const VERTICAL: Places = {
-  slots: [{ x: 86, y: 250, width: 908 }, { x: 86, y: 420, width: 908 }, { x: 86, y: 1060, width: 908 }],
-  font: Font.of({ family: 'display', size: 120, lineHeight: 1.05, maximumLines: 2 }),
-};
-const HORIZONTAL: Places = {
-  slots: [
-    { x: 96, y: 260, width: 1080 }, { x: 744, y: 260, width: 1080 }, { x: 96, y: 260, width: 680 }, { x: 1144, y: 260, width: 680 },
-    { x: 96, y: 552, width: 1728 },
-  ],
-  font: Font.of({ family: 'display', size: 140, lineHeight: 1.05, maximumLines: 2 }),
-};
+const display = (size: number, maximumLines: number): Font => Font.of({ family: 'display', size, lineHeight: 1.05, maximumLines });
+const [SHORT, TALL, WIDE] = [display(120, 2), display(120, 3), display(140, 2)];
+const WIDE_TALL = display(140, 3);
 
-function placeClearOf(places: Places, clearOf: Boxes): Rectangle {
-  const rectangles = places.slots.map((slot) => ({ ...slot, height: places.font.maximumHeight() }));
-  return rectangles.find((rectangle) => clearOf.overlapping(Box.of('destaque', rectangle)).length === 0) ?? rectangles[0]!;
+// The places, in order of preference; each box is as tall as the lines the text takes. 9:16 → at the top of the safe
+// area (y 250, above the heads that `Placement` keeps below: two lines, or three when two are not enough), else under
+// the HUD (y 420, the same), else over the bodies under the heads (y 1060, two lines, above the caption).
+// 16:9 → y 260 on the left (the default), else on the right, else in a narrower column on either side, else over the
+// bodies under the heads (y 552–846, above the caption).
+const VERTICAL: readonly Slot[] = [
+  { x: 86, y: 250, width: 908, font: SHORT }, { x: 86, y: 250, width: 908, font: TALL }, { x: 86, y: 420, width: 908, font: SHORT },
+  { x: 86, y: 420, width: 908, font: TALL }, { x: 86, y: 1060, width: 908, font: SHORT },
+];
+const HORIZONTAL: readonly Slot[] = [
+  { x: 96, y: 260, width: 1080, font: WIDE }, { x: 744, y: 260, width: 1080, font: WIDE }, { x: 96, y: 260, width: 680, font: WIDE_TALL },
+  { x: 1144, y: 260, width: 680, font: WIDE_TALL }, { x: 96, y: 552, width: 1728, font: WIDE },
+];
+
+function placeOf(slot: Slot, text: string): Place {
+  // Fitted narrower than the box by the pop overshoot, so the peak of the entrance still stays inside it.
+  const fit = TextFit.measure(text, slot.font, slot.width / Entrance.peakScale());
+  const lines = Math.min(fit.lines.length, slot.font.maximumLines());
+  const height = Math.ceil(lines * fit.size * slot.font.lineHeight());
+  return { rectangle: { x: slot.x, y: slot.y, width: slot.width, height }, font: slot.font, fit };
+}
+
+/** What the big text keeps clear of: other `texts` (the HUD: covering them is an error) and `heads` (a warning). */
+export type Obstacles = Readonly<{ texts?: Boxes; heads?: Boxes }>;
+
+const isClearOf = (boxes: Boxes | undefined) => (place: Place): boolean => !boxes || boxes.overlapping(Box.of('destaque', place.rectangle)).length === 0;
+
+// The first place where the text fits clear of the texts and the heads; else clear of the texts only (the `check` warns
+// about the head it covers); else the first where it fits; else the first place (the `check` says it does not fit).
+function chosen(places: readonly Place[], obstacles: Obstacles): Place {
+  const fitting = places.filter((place) => place.fit.fits).filter(isClearOf(obstacles.texts));
+  return fitting.find(isClearOf(obstacles.heads)) ?? fitting[0] ?? places.find((place) => place.fit.fits) ?? places[0]!;
 }
 
 export class BigTextLayout {
-  /** `clearOf`: what the text should not cover (heads, the HUD); when every place is taken, the first one (the `check` warns). */
-  static for(bigText: BigText, aspect: AspectRatio, clearOf: Boxes = Boxes.empty()): BigTextDrawing {
-    const places = aspect.vertical() ? VERTICAL : HORIZONTAL;
-    const { font } = places;
-    const rectangle = placeClearOf(places, clearOf);
-    // Fitted narrower than the box by the pop overshoot, so the peak of the entrance still stays inside it.
-    const fit = TextFit.measure(bigText.text, font, rectangle.width / Entrance.peakScale());
+  static for(bigText: BigText, aspect: AspectRatio, obstacles: Obstacles = {}): BigTextDrawing {
+    const slots = aspect.vertical() ? VERTICAL : HORIZONTAL;
+    const { rectangle, font, fit } = chosen(slots.map((slot) => placeOf(slot, bigText.text)), obstacles);
     return { rectangle, fit, font, boxes: () => Boxes.of([Box.withText('destaque', rectangle, { text: bigText.text, font })]) };
   }
 
@@ -52,7 +65,7 @@ export class BigTextLayout {
   static inScene(scene: ScenarioScene & Readonly<{ highlight: BigText }>, aspect: AspectRatio): BigTextDrawing {
     const heads = Placement.for(scene.characters, aspect).map((spot) => Stance.standard().headBoxFor(spot));
     const hud = scene.hud ? HudLayout.for(scene.hud, aspect).boxes() : Boxes.empty();
-    return BigTextLayout.for(scene.highlight, aspect, hud.plus(Boxes.of(heads)));
+    return BigTextLayout.for(scene.highlight, aspect, { texts: hud, heads: Boxes.of(heads) });
   }
 }
 

@@ -10,14 +10,14 @@ type Named = (typeof NAMED_POSITIONS)[number];
 type Size = Readonly<{ height: number; x: Readonly<Record<Named, number>> }>;
 type Arrangement = Readonly<{ limit: number; ground: number; sizes: readonly Size[]; behind: Readonly<{ scale: number; lift: number }> }>;
 
-// The feet rest just above the caption (9:16 story y 1330; 16:9 lesson y 846, story y 898), so it covers neither legs
+// The feet rest a little above the caption (9:16 story y 1330; 16:9 lesson y 846, story y 898), so it covers neither legs
 // nor heads, and the heads stay under the big text (`BigTextLayout`).
 // 9:16: one character large in the middle, or two with the second smaller and behind (the narrow frame has no room side by side).
 const VERTICAL: Arrangement = {
   limit: 2,
-  ground: 0.69,
+  ground: 0.685,
   sizes: [
-    { height: 0.38, x: { left: 0.4, center: 0.5, right: 0.6 } },
+    { height: 0.37, x: { left: 0.4, center: 0.5, right: 0.6 } },
     { height: 0.32, x: { left: 0.34, center: 0.5, right: 0.66 } },
   ],
   behind: { scale: 0.8, lift: 0.035 },

@@ -72,5 +72,14 @@ export const BLOCK_CAPTIONS = {
   },
 } as const;
 
+/**
+ * The format whose caption place a scene takes: a scenario stands its characters on the floor, so in a 9:16 lesson it
+ * takes the story caption place, under their feet (the lesson one would cover their legs). In 16:9 the lesson caption
+ * is already under the feet, above the chapter progress.
+ */
+export function captionFormatOf(format: Format, sceneType: string | undefined, aspect: AspectRatio): Format {
+  return sceneType === 'scenario' && aspect.vertical() ? 'story' : format;
+}
+
 /** The caption layout of each style; where it goes depends on the format. `check` and the renderer both pick from here. */
 export const CAPTION_LAYOUTS = { words: WORD_CAPTIONS, blocks: BLOCK_CAPTIONS } as const satisfies Readonly<Record<CaptionStyle, CaptionLayout>>;

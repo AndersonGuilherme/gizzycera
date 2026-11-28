@@ -26,8 +26,9 @@ function sameChapter(previous: Line | undefined, line: Line): boolean {
 function lineProblems(project: Project, rules: readonly LineRule[]): Problem[] {
   const script = project.script();
   const lines = script.lines().each();
+  const sceneTypes = lines.reduce<Array<string | undefined>>((types, line) => [...types, line.scene()?.type ?? types.at(-1)], []);
   return lines.flatMap((line, index) => {
-    const placed = { project, line, opensChapter: !sameChapter(lines[index - 1], line) };
+    const placed = { project, line, opensChapter: !sameChapter(lines[index - 1], line), sceneType: sceneTypes[index] };
     return rules.flatMap((rule) => rule(placed)).map((message) => ({ line: line.id(), message }));
   });
 }
