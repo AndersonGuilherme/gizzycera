@@ -1,7 +1,9 @@
 import type { RigCatalog, ParameterDefinitions } from '../../application/ports/RigCatalog.ts';
 import { currentRigId } from '../../domain/cast/formerRigIds.ts';
+import type { Pose } from '../../domain/cast/PoseAndExpression.ts';
 import type { ParameterValue } from '../../domain/cast/Character.ts';
 import type { StanceData } from '../../domain/scenario/Stance.ts';
+import type { Point } from '../../domain/script/SceneElements.ts';
 import type { RigDefinition } from './RigModel.ts';
 import type { RigRegistry } from './rigRegistry.ts';
 
@@ -25,6 +27,10 @@ export class RigCatalogFromRegistry implements RigCatalog {
     const rig = this.#rigOf(rigId);
     if (!rig) return undefined;
     return rig.reach ? { ...rig.stance, top: rig.reach(parameters) } : rig.stance;
+  }
+
+  hand(rigId: string, pose: Pose): Point | undefined {
+    return this.#rigOf(rigId)?.hand?.(pose);
   }
 
   #rigOf(rigId: string): RigDefinition | undefined {

@@ -1,8 +1,10 @@
 import type { FC } from 'react';
 import type { ParameterDefinitions } from '../../application/ports/RigCatalog.ts';
+import type { Pose } from '../../domain/cast/PoseAndExpression.ts';
 import type { ParameterValue } from '../../domain/cast/Character.ts';
 import type { CharacterState } from '../../domain/character/CharacterState.ts';
 import type { StanceData } from '../../domain/scenario/Stance.ts';
+import type { Point } from '../../domain/script/SceneElements.ts';
 
 /** Parameters already validated against the rig definition, with defaults applied. */
 export type ValidatedParameters = Readonly<Record<string, ParameterValue>>;
@@ -21,6 +23,8 @@ export type RigDefinition = Readonly<{
   stance: StanceData;
   /** The highest point a character with these parameters draws, in rig units (a tall hat, a floating ghost); absent: the view box top. */
   reach?: (parameters: ValidatedParameters) => number;
+  /** Where the hand on the facing side is in this pose (rig units, facing right), where a held prop's grip goes; absent: no hands. */
+  hand?: (pose: Pose) => Point;
 }>;
 
 /** The full rig, with the component that draws it (only in the Remotion bundle). */

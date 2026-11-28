@@ -93,3 +93,23 @@ test('a cast written before the rename (rig "giz") loads as gizzy: the alias res
   assert.equal(project.cast().character(CharacterId.of('ana')).rig(), 'gizzy');
   await rm(folder, { recursive: true, force: true });
 });
+
+test('gizzy and lia-style have hands; an unknown rig has none', () => {
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  assert.ok(rigs.hand('gizzy', 'neutral'));
+  assert.ok(rigs.hand('lia-style', 'neutral'));
+  assert.equal(rigs.hand('nope', 'neutral'), undefined);
+});
+
+test('a rig without hands has none', () => {
+  const rigs = new RigCatalogFromRegistry(RigRegistry.with([{ ...rigRegistry.get('gizzy'), id: 'stone', hand: undefined }]));
+  assert.equal(rigs.hand('stone', 'neutral'), undefined);
+});
+
+test('the gizzy hand is the palm of its facing arm; lia-style points its hand out on the facing side', () => {
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  const gizzy = rigs.hand('gizzy', 'neutral')!;
+  assert.ok(Math.abs(gizzy.x - 272.25) < 0.5 && Math.abs(gizzy.y - 499.14) < 0.5, JSON.stringify(gizzy));
+  const lia = rigs.hand('lia-style', 'point')!;
+  assert.ok(lia.x > 266 + 52, JSON.stringify(lia));
+});

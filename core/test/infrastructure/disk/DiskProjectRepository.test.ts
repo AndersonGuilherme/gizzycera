@@ -195,7 +195,7 @@ test('a character id different from the file is an error', async () => {
   await assert.rejects(loadWithCharacter({ id: 'bia' }), /cast\/ana\.json › id: "bia" difere do nome do arquivo \(ana\)/);
 });
 test('an unknown rig lists the valid rigs', async () => {
-  await assert.rejects(loadWithCharacter({ rig: 'robo' }), /cast\/ana\.json › rig: rig "robo" desconhecido \(use test\)/);
+  await assert.rejects(loadWithCharacter({ rig: 'robo' }), /cast\/ana\.json › rig: rig "robo" desconhecido \(use test, test-animal\)/);
 });
 test('an unknown rig parameter is an error', async () => {
   await assert.rejects(loadWithCharacter({ parameters: { wings: true } }),

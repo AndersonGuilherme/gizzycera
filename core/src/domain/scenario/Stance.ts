@@ -38,6 +38,13 @@ export class Stance {
     return { x: left, y: top, width: viewBox.width * scale, height: spot.height };
   }
 
+  /** A point of the rig's drawing (rig units) in video pixels; a character facing left draws mirrored around its feet. */
+  pointFor(spot: Spot, point: Point): Point {
+    const { viewBox, feet } = this.#data;
+    const scale = spot.height / viewBox.height;
+    return { x: spot.x + (point.x - feet.x) * scale * spot.side, y: spot.y - (feet.y - point.y) * scale };
+  }
+
   /** From the top of the drawing down to the soles: the shadow under the feet may spill below the ground line. */
   boxFor(spot: Spot): Box {
     const { viewBox, feet, top = viewBox.y } = this.#data;

@@ -47,3 +47,9 @@ test('a rig without a declared head has the standard head, in the same place of 
   assert.ok(box.y > 400 && box.y + box.height < 400 + 600 * 0.55);
   assert.ok(Math.abs(box.width / 600 - standard.width / (630 * 6)) < 0.1);
 });
+
+test('a rig point lands in video px, mirrored for a character facing left', () => {
+  const stance = Stance.of({ viewBox: { x: 0, y: 0, width: 100, height: 100 }, feet: { x: 50, y: 100 } });
+  assert.deepEqual(stance.pointFor({ character: 'a', x: 500, y: 800, height: 200, side: 1 }, { x: 80, y: 50 }), { x: 560, y: 700 });
+  assert.deepEqual(stance.pointFor({ character: 'a', x: 500, y: 800, height: 200, side: -1 }, { x: 80, y: 50 }), { x: 440, y: 700 });
+});

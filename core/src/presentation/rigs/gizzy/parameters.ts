@@ -10,7 +10,12 @@ import type { OutfitPalette, Sleeve } from '../../../domain/character/wardrobe/O
 import { OUTFITS, Wardrobe, type OutfitName } from '../../../domain/character/wardrobe/Wardrobe.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
 import { HeadReach } from '../../../domain/character/HeadReach.ts';
-import { CHALK_WIDTH, FEET, HEAD, UNIT, VIEW_BOX } from './measures.ts';
+import { ArmGeometry } from '../../../domain/character/ArmGeometry.ts';
+import { HandReach } from '../../../domain/character/HandReach.ts';
+import { ARM, CHALK_WIDTH, FEET, HEAD, SHOULDERS, UNIT, VIEW_BOX } from './measures.ts';
+
+// The facing (right) arm; the hand point is the palm centre, 10 units past the forearm.
+const RIGHT_ARM = { shoulder: SHOULDERS.right, upper: ARM.upper, fore: ARM.fore + 10, turn: 1 } as const;
 
 export const gizzyDefinition: RigDefinition = {
   id: 'gizzy',
@@ -37,6 +42,7 @@ export const gizzyDefinition: RigDefinition = {
   },
   stance: { viewBox: VIEW_BOX, feet: { x: 200, y: FEET.y }, head: { x: HEAD.x - HEAD.radius, y: HEAD.y - HEAD.radius, width: 2 * HEAD.radius, height: 2 * HEAD.radius } },
   reach: (parameters) => topOf(lookOf(parameters)),
+  hand: (pose) => HandReach.of(ArmGeometry.for(pose).right, RIGHT_ARM),
 };
 
 /** The Gizzy parameters, typed for drawing, plus the character's `id` (the seed of its chalk line). */
