@@ -4,9 +4,13 @@ import type { Spot } from './Placement.ts';
 
 /**
  * Where a rig draws: its SVG view box and the point between the soles, both in the rig's own units; `top` is the highest
- * point this character draws (a tall hat or a floating ghost may go above the view box), when the rig knows it.
+ * point this character draws (a tall hat or a floating ghost may go above the view box), when the rig knows it; `head`
+ * is the face and skull, without what goes above them (absent: the head of the standard frame).
  */
-export type StanceData = Readonly<{ viewBox: Rectangle; feet: Point; top?: number }>;
+export type StanceData = Readonly<{ viewBox: Rectangle; feet: Point; top?: number; head?: Rectangle }>;
+
+// The frame every rig shares (Gizzy's): a 520 × 630 view box, the soles at y 590 and a head 256 units wide (radius 128).
+const STANDARD: StanceData = { viewBox: { x: -60, y: -30, width: 520, height: 630 }, feet: { x: 200, y: 590 }, head: { x: 72, y: 37, width: 256, height: 256 } };
 
 /** Turns a spot on the scene floor into the rectangle the rig's SVG takes, so the soles rest on the ground line. */
 export class Stance {
@@ -18,6 +22,11 @@ export class Stance {
 
   static of(data: StanceData): Stance {
     return new Stance(data);
+  }
+
+  /** The shared frame of the rigs: where a character stands when its rig is not known (the layouts keep clear of it). */
+  static standard(): Stance {
+    return new Stance(STANDARD);
   }
 
   /** `spot.height` is the height of the whole SVG; the rectangle is in video pixels. */
@@ -36,5 +45,24 @@ export class Stance {
     const scale = spot.height / viewBox.height;
     const highest = spot.y - (feet.y - top) * scale;
     return Box.of(`personagem ${spot.character}`, { ...rectangle, y: highest, height: spot.y - highest });
+  }
+
+  /** The head (and what it wears above it: hair, a hat) in video pixels: what no text should cover. */
+  headBoxFor(spot: Spot): Box {
+    const { feet, head = this.#standardHead(), top = head.y } = this.#data;
+    const scale = spot.height / this.#data.viewBox.height;
+    const sides = [head.x - feet.x, head.x + head.width - feet.x].map((offset) => offset * scale * spot.side);
+    const highest = spot.y - (feet.y - Math.min(top, head.y)) * scale;
+    const chin = spot.y - (feet.y - head.y - head.height) * scale;
+    return Box.of(`cabeça de ${spot.character}`, { x: spot.x + Math.min(...sides), y: highest, width: Math.abs(sides[1]! - sides[0]!), height: chin - highest });
+  }
+
+  // Without a declared head: the standard frame's head, in the same place of this rig's view box.
+  #standardHead(): Rectangle {
+    const [from, to] = [STANDARD.viewBox, this.#data.viewBox];
+    const head = STANDARD.head!;
+    const [horizontal, vertical] = [to.width / from.width, to.height / from.height];
+    const x = to.x + (head.x - from.x) * horizontal;
+    return { x, y: to.y + (head.y - from.y) * vertical, width: head.width * horizontal, height: head.height * vertical };
   }
 }

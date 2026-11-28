@@ -13,7 +13,8 @@ const HUD = { fields: [{ label: 'DIA', value: '3' }], bar: { label: 'CHANCE', va
 
 test('the big text stays in the safe area and clear of the HUD and the caption', () => {
   for (const aspect of ASPECTS) {
-    const big = Box.of('destaque', BigTextLayout.for({ text: 'O WI-FI CAIU' }, aspect).rectangle);
+    const scene = { type: 'scenario' as const, background: {}, characters: [], hud: HUD, highlight: { text: 'O WI-FI CAIU' } };
+    const big = Box.of('destaque', BigTextLayout.inScene(scene, aspect).rectangle);
     assert.ok(big.isInside(SafeArea.for(aspect)), aspect.text());
     assert.equal(big.overlaps(Box.of('hud', HudLayout.for(HUD, aspect).panel)), false, aspect.text());
     const captions = Object.values(CAPTION_LAYOUTS).map((layout) => layout.box('legenda', aspect, 'story'));
@@ -70,4 +71,12 @@ test('every line of a long uppercase sentence fits its box at the pop peak, in b
 test('the pop peak is the largest scale of any entrance, a little above 1', () => {
   assert.ok(Entrance.peakScale() > 1 && Entrance.peakScale() < 1.1);
   for (const frame of [0, 3, 5, 6, 7, 8, 10, 20]) assert.ok(Entrance.of('pop').at(Frame.of(frame)).scale <= Entrance.peakScale());
+});
+
+test('in 9:16 the big text takes the top of the safe area when there is no HUD, and goes under the HUD when there is one', () => {
+  const aspect = AspectRatio.of('9:16');
+  const bare = { type: 'scenario' as const, background: {}, characters: [], highlight: { text: 'UAU' } };
+  const withHud = BigTextLayout.inScene({ ...bare, hud: HUD }, aspect).rectangle;
+  assert.equal(BigTextLayout.inScene(bare, aspect).rectangle.y, SafeArea.for(aspect).y);
+  assert.ok(withHud.y >= HudLayout.for(HUD, aspect).panel.y + HudLayout.for(HUD, aspect).panel.height);
 });

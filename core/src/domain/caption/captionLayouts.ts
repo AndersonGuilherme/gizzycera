@@ -14,12 +14,13 @@ type ByAspect<T> = Readonly<{ vertical: T; horizontal: T }>;
 const pick = <T>(table: Readonly<Record<Format, ByAspect<T>>>, aspect: AspectRatio, format: Format): T =>
   (aspect.vertical() ? table[format].vertical : table[format].horizontal);
 
-// Words, one line. Story: centered in the lower third (9:16 → y 1330–1427, above the Reels/Shorts buttons; 16:9 →
-// y 780–877, as in short story videos). Lesson: in the middle of the caption area under the content.
+// Words, one line. Story: under the characters' feet (`Placement`), so it covers neither legs nor heads (9:16 →
+// y 1330–1427, above the Reels/Shorts buttons; 16:9 → y 905–1002, as a subtitle). Lesson: in the caption area under
+// the content (9:16: between the content and the presenters' heads).
 const WORD_HEIGHT = Math.round(WORD_CAPTION_FONT.maximumHeight() * ACTIVE_WORD_SCALE);
 const WORD_PLACES: Readonly<Record<Format, ByAspect<Rectangle>>> = {
-  story: { vertical: { x: 86, y: 1330, width: 908, height: WORD_HEIGHT }, horizontal: { x: 360, y: 780, width: 1200, height: WORD_HEIGHT } },
-  lesson: { vertical: { x: 86, y: 1269, width: 908, height: WORD_HEIGHT }, horizontal: { x: 600, y: 877, width: 1224, height: WORD_HEIGHT } },
+  story: { vertical: { x: 86, y: 1330, width: 908, height: WORD_HEIGHT }, horizontal: { x: 360, y: 905, width: 1200, height: WORD_HEIGHT } },
+  lesson: { vertical: { x: 86, y: 1186, width: 908, height: WORD_HEIGHT }, horizontal: { x: 600, y: 877, width: 1224, height: WORD_HEIGHT } },
 };
 
 /** Word-by-word captions. */
@@ -32,14 +33,20 @@ export const WORD_CAPTIONS = {
   },
 } as const;
 
-// Blocks, in a dark pill with padding, against the base of the safe area. Lesson: 16:9 under the content column
-// (x 600–1824, y 826–1026), 9:16 across the safe area under the content (y 1138–1498). Story: centered.
+// Blocks, in a dark pill with padding, against the base of their place. Lesson: 16:9 under the content column
+// (x 600–1824, y 846–984, two lines); 9:16 across the safe area between the content and the presenters' heads (y 1130–1340).
+// Story: centered under the characters' feet, two lines (9:16 y 1330–1498, 16:9 y 898–1026).
 type BlockPlace = Readonly<{ rectangle: Rectangle; font: Font }>;
-const BLOCK_VERTICAL: BlockPlace = { rectangle: { x: 86, y: 1138, width: 908, height: 360 }, font: Font.of({ family: 'text', size: 48, lineHeight: 1.25, maximumLines: 5 }) };
-const BLOCK_FONT_HORIZONTAL = Font.of({ family: 'text', size: 40, lineHeight: 1.25, maximumLines: 3 });
+const blockFont = (size: number, maximumLines: number): Font => Font.of({ family: 'text', size, lineHeight: 1.25, maximumLines });
 const BLOCK_PLACES: Readonly<Record<Format, ByAspect<BlockPlace>>> = {
-  story: { vertical: BLOCK_VERTICAL, horizontal: { rectangle: { x: 360, y: 826, width: 1200, height: 200 }, font: BLOCK_FONT_HORIZONTAL } },
-  lesson: { vertical: BLOCK_VERTICAL, horizontal: { rectangle: { x: 600, y: 826, width: 1224, height: 200 }, font: BLOCK_FONT_HORIZONTAL } },
+  story: {
+    vertical: { rectangle: { x: 86, y: 1330, width: 908, height: 168 }, font: blockFont(48, 2) },
+    horizontal: { rectangle: { x: 360, y: 898, width: 1200, height: 128 }, font: blockFont(40, 2) },
+  },
+  lesson: {
+    vertical: { rectangle: { x: 86, y: 1130, width: 908, height: 210 }, font: blockFont(48, 3) },
+    horizontal: { rectangle: { x: 600, y: 846, width: 1224, height: 138 }, font: blockFont(40, 2) },
+  },
 };
 const PILL_PADDING = { x: 30, y: 14 } as const;
 

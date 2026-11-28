@@ -21,12 +21,15 @@ function useBackgroundChoice(background: Background) {
 }
 
 // The HUD and the big text stay on the glass: the camera does not move them.
-const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: Frame }>> = ({ scene, aspect, frame }) => (
-  <>
-    {scene.hud && <HudView hud={scene.hud} aspect={aspect} />}
-    {scene.highlight && <BigTextView bigText={scene.highlight} aspect={aspect} frame={frame} />}
-  </>
-);
+const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: Frame }>> = ({ scene, aspect, frame }) => {
+  const { highlight } = scene;
+  return (
+    <>
+      {scene.hud && <HudView hud={scene.hud} aspect={aspect} />}
+      {highlight && <BigTextView scene={{ ...scene, highlight }} aspect={aspect} frame={frame} />}
+    </>
+  );
+};
 
 type WorldProps = Readonly<{ effects: Omit<ComponentProps<typeof EffectsView>, 'layer'>; characters: ComponentProps<typeof CharactersInScene> }>;
 

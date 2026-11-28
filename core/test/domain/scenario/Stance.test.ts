@@ -18,3 +18,32 @@ test('a reach below the view box top (a bald head) lowers it: the box is what is
   const box = Stance.of({ viewBox, feet: { x: 50, y: 100 }, top: 10 }).boxFor(spot);
   assert.deepEqual([box.y, box.height], [460, 540]);
 });
+
+const head = { x: 30, y: 10, width: 40, height: 30 };
+test('the head box goes across the head, from its top down to the chin', () => {
+  const box = Stance.of({ viewBox, feet: { x: 50, y: 100 }, head }).headBoxFor(spot);
+  assert.deepEqual([box.x, box.y, box.width, box.height], [500 - 20 * 6, 400 + 60, 240, 180]);
+  assert.equal(box.label, 'cabeça de ana');
+});
+test('the head box goes up to the reach: a tall hat is part of the head', () => {
+  const box = Stance.of({ viewBox, feet: { x: 50, y: 100 }, head, top: -20 }).headBoxFor(spot);
+  assert.deepEqual([box.y, box.height], [400 - 120, 120 + 240]);
+});
+test('a character facing left has its head box mirrored around the feet', () => {
+  const offCenter = { x: 50, y: 10, width: 40, height: 30 };
+  const right = Stance.of({ viewBox, feet: { x: 50, y: 100 }, head: offCenter }).headBoxFor(spot);
+  const left = Stance.of({ viewBox, feet: { x: 50, y: 100 }, head: offCenter }).headBoxFor({ ...spot, side: -1 });
+  assert.deepEqual([right.x, right.width], [500, 240]);
+  assert.deepEqual([left.x, left.width], [500 - 240, 240]);
+});
+test('the standard stance (the shared frame of the rigs) has a head in the upper part of the drawing', () => {
+  const box = Stance.standard().headBoxFor(spot);
+  // Cartoon heads are big: the head ends a little past the middle of the drawing.
+  assert.ok(box.y > 400 && box.y + box.height < 400 + 600 * 0.55);
+});
+test('a rig without a declared head has the standard head, in the same place of its own view box', () => {
+  const box = Stance.of({ viewBox, feet: { x: 50, y: 100 } }).headBoxFor(spot);
+  const standard = Stance.standard().headBoxFor({ ...spot, height: 630 * 6 });
+  assert.ok(box.y > 400 && box.y + box.height < 400 + 600 * 0.55);
+  assert.ok(Math.abs(box.width / 600 - standard.width / (630 * 6)) < 0.1);
+});

@@ -48,6 +48,11 @@ function captionBox(dependencies: LayoutDependencies, { project, line }: PlacedL
   return layout.box(line.text(), project.aspect(), project.format());
 }
 
+/** What a line shows of text when it opens: the scene's text boxes, the frame and the caption. */
+export function textBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine): Boxes {
+  return sceneBoxes(dependencies.layouts, placed).plus(overlayBoxes(placed)).with(captionBox(dependencies, placed));
+}
+
 // During the hold the label takes the caption place, so it is checked against the scene and the frame, not the caption.
 function holdMessages({ project, line }: PlacedLine, others: Boxes, safeArea: Box): string[] {
   const hold = lineHold(line, line.scene(), project.language());

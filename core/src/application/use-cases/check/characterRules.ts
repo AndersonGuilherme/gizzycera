@@ -16,7 +16,7 @@ function noSpots(error: unknown): Spot[] {
   throw error;
 }
 
-function spotsOr(place: () => Spot[]): Spot[] {
+export function spotsOr(place: () => Spot[]): Spot[] {
   try {
     return place();
   } catch (error) {
@@ -30,11 +30,16 @@ function characterOf(project: Project, spot: Spot): Character | undefined {
   return cast.contains(id) ? cast.character(id) : undefined;
 }
 
-function boxOf(project: Project, spot: Spot, rigs: RigCatalog): Box | undefined {
+/** Where the character of the spot draws (its rig's stance with its parameters); `undefined` without a rig. */
+export function stanceOf(project: Project, spot: Spot, rigs: RigCatalog): Stance | undefined {
   const character = characterOf(project, spot);
   const rig = character?.rig();
   const stance = rig === undefined ? undefined : rigs.stance(rig, character!.parameters());
-  return stance && Stance.of(stance).boxFor(spot);
+  return stance && Stance.of(stance);
+}
+
+function boxOf(project: Project, spot: Spot, rigs: RigCatalog): Box | undefined {
+  return stanceOf(project, spot, rigs)?.boxFor(spot);
 }
 
 // A character may stand partly under the caption (as in short story videos), but its drawing (hat, antenna, a floating
@@ -63,7 +68,7 @@ function idText(character: Character): string {
   return id.text();
 }
 
-function bodyIds(project: Project): string[] {
+export function bodyIds(project: Project): string[] {
   const cast = project.cast();
   return cast.each().filter((character) => character.rig() !== undefined).map(idText);
 }
@@ -73,7 +78,7 @@ const isBeside = (line: Line): boolean => ![undefined, 'scenario', 'talk'].inclu
 const isStage = (line: Line): boolean => typeOf(line) === 'talk';
 
 type Arrangement = Readonly<{ opens: (line: Line) => boolean; place: typeof LessonPresenters.beside }>;
-const ARRANGEMENTS: readonly Arrangement[] = [{ opens: isBeside, place: LessonPresenters.beside }, { opens: isStage, place: LessonPresenters.onStage }];
+export const ARRANGEMENTS: readonly Arrangement[] = [{ opens: isBeside, place: LessonPresenters.beside }, { opens: isStage, place: LessonPresenters.onStage }];
 
 // The presenters stand in the same places on every lesson scene: checked once beside the content (on the first scene
 // that has content) and once on the talk stage (on the first talk scene).

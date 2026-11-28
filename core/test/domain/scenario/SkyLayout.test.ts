@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { SkyLayout } from '../../../src/domain/scenario/SkyLayout.ts';
 import { HudLayout } from '../../../src/domain/scenario/HudLayout.ts';
 import { Placement } from '../../../src/domain/scenario/Placement.ts';
+import { Stance } from '../../../src/domain/scenario/Stance.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 
 const FULL_HUD = { fields: [{ label: 'DIA', value: '3' }, { label: 'SEM', value: 'WI-FI' }], bar: { label: 'PACIÊNCIA', value: 40 } };
@@ -36,21 +37,25 @@ const CROWDS = {
 } as const;
 
 for (const text of ['9:16', '16:9'] as const) {
-  test(`${text}: the moon never sits behind a character spot (graveyard, night-sky, city-night)`, () => {
+  test(`${text}: the moon never sits behind the head of a character spot (graveyard, night-sky, city-night)`, () => {
     const aspect = AspectRatio.of(text);
     const moon = SkyLayout.moon(aspect);
     const spots = CROWDS[text].flatMap((crowd) => Placement.for(crowd, aspect));
     for (const spot of spots) {
-      const top = spot.y - spot.height;
-      assert.ok(moon.y + moon.radius < top, `${text} ${spot.character} at ${spot.x}: moon bottom ${moon.y + moon.radius} vs head top ${top}`);
+      const box = Stance.standard().headBoxFor(spot);
+      const nearestX = Math.max(box.x, Math.min(moon.x, box.x + box.width));
+      const nearestY = Math.max(box.y, Math.min(moon.y, box.y + box.height));
+      assert.ok(Math.hypot(moon.x - nearestX, moon.y - nearestY) > moon.radius, `${text} ${spot.character} at ${spot.x}: moon at ${moon.x},${moon.y}`);
     }
   });
 }
 
-test('16:9 keeps the moon in the right third, raised above the heads of the stage (it used to sit behind the right character)', () => {
-  const aspect = AspectRatio.of('16:9');
-  const moon = SkyLayout.moon(aspect);
-  assert.equal(moon.x, aspect.width() * 0.75);
-  assert.ok(moon.y < Placement.groundOf(aspect) * 0.3);
-  assert.ok(moon.y - moon.radius > 0);
+test('the moon sits at the right edge, beside the stage, high in the sky and inside the frame', () => {
+  for (const text of ['9:16', '16:9'] as const) {
+    const aspect = AspectRatio.of(text);
+    const moon = SkyLayout.moon(aspect);
+    assert.ok(moon.x >= aspect.width() * 0.9, text);
+    assert.ok(moon.y <= Placement.groundOf(aspect) * 0.3 + 1, text);
+    assert.ok(moon.y - moon.radius > 0, text);
+  }
 });

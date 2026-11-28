@@ -86,7 +86,7 @@ test('the caption layout is picked by style: the declared one, or the default of
   const captions = { words: spy('words'), blocks: spy('blocks') };
   const cases: Extras[] = [{ format: 'story' }, { format: 'lesson' }, { format: 'story', captionStyle: 'blocks' }, { format: 'lesson', captionStyle: 'words' }];
   const reports = cases.map((extras) => check(project([{ text: 'Olá.' }], '9:16', extras), createLayoutRegistry(), captions));
-  assert.deepEqual(seen, ['words story', 'blocks lesson', 'blocks story', 'words lesson']);
+  assert.deepEqual([...new Set(seen)], ['words story', 'blocks lesson', 'blocks story', 'words lesson']);
   assert.ok(reports.every((r) => r.errors.some((e) => e.message === 'legenda sai da área segura')));
 });
 test('an explicit style changes what the check sees: a huge word is an error in words, not in blocks', () => {
@@ -162,7 +162,7 @@ test('a hold label is checked in the caption place: a normal one passes, one too
 });
 test('the hold label is checked against the scene, not against the caption it replaces', () => {
   const layouts = LayoutRegistry.empty();
-  layouts.register('quote', (_scene, aspect) => Boxes.of([Box.of('aspas', { x: 100, y: aspect.vertical() ? 1400 : 1000, width: 100, height: 10 })]));
+  layouts.register('quote', (_scene, aspect) => Boxes.of([Box.of('aspas', { x: 100, y: aspect.vertical() ? 1300 : 1000, width: 100, height: 10 })]));
   const r = check(project([{ scene: { type: 'quote', text: 'x' }, holdAfter: { seconds: 2, label: 'Pense' } }], '9:16'), layouts);
   assert.deepEqual(r.errors.map((e) => e.message), ['aspas sobrepõe legenda', 'rótulo da pausa sobrepõe aspas']);
 });
@@ -183,7 +183,7 @@ test('a character whose drawing (a tall hat, a floating ghost) leaves the frame 
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.warnings, [{ line: '1', message: 'personagem ana sai do quadro (chapéu, antena e flutuação incluídos)' }]);
 });
-test('characters under the caption are fine: only leaving the frame warns', () => {
+test('a character on its default spot stands clear of the caption: no warning', () => {
   const scenario: Scene = { type: 'scenario', background: { vector: 'village' }, characters: [{ character: 'ana', position: 'left' }] };
   assert.deepEqual(check(project([{ scene: scenario }], '9:16', { format: 'story' })).warnings, []);
 });
@@ -196,5 +196,40 @@ test('lesson presenters leaving the frame warn once, on the first lesson scene o
       warnings: [],
     },
   );
-  assert.deepEqual(check(lesson).warnings.map((w) => w.line), ['1', '3']);
+  assert.deepEqual(check(lesson).warnings.filter((w) => /sai do quadro/.test(w.message)).map((w) => w.line), ['1', '3']);
+});
+
+type StoryOptions = Readonly<{ texts?: string[]; cast?: Character[] }>;
+const storyWith = (scene: Scene, aspect: string, { texts = ['Oi.'], cast = [member('ana')] }: StoryOptions = {}) => Project.of(
+  { title: 'T', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.of(aspect), voice: { provider: 'qwen' } },
+  {
+    cast: Cast.of(cast),
+    script: Script.of(['Abertura'], Lines.of(texts.map((text, i) => Line.of(CharacterId.of('ana'), { id: String(i + 1), chapter: Chapter.of(1), text, scene: i === 0 ? scene : undefined })))),
+    warnings: [],
+  },
+);
+const coverWarnings = (p: Project) => check(p).warnings.filter((w) => / cobre /.test(w.message));
+
+test('a big text over a character head (a tall hat included) is a warning naming the text and the character', () => {
+  const scene: Scene = { type: 'scenario', background: {}, characters: [{ character: 'ana', position: 'center' }], highlight: { text: 'UAU' } };
+  assert.deepEqual(coverWarnings(storyWith(scene, '9:16')), []);
+  const hatted = storyWith(scene, '9:16', { cast: [member('ana', { top: -40 })] });
+  assert.deepEqual(coverWarnings(hatted), [{ line: '1', message: 'destaque cobre a cabeça de ana' }]);
+});
+test('a tall hat under the HUD is a warning too: the head box reaches up to the hat', () => {
+  const scene: Scene = { type: 'scenario', background: {}, characters: [{ character: 'ana', position: 'left' }], hud: { fields: [{ label: 'DIA', value: '1' }] } };
+  assert.deepEqual(coverWarnings(storyWith(scene, '16:9')), []);
+  const hatted = coverWarnings(storyWith(scene, '16:9', { cast: [member('ana', { top: -10 })] }));
+  assert.deepEqual(hatted.map((w) => w.message), ['HUD (campos) cobre a cabeça de ana']);
+});
+test('a caption over the legs of a character standing low is a warning', () => {
+  const scene: Scene = { type: 'scenario', background: {}, characters: [{ character: 'ana', position: { x: 0.5, y: 0.8 } }] };
+  assert.deepEqual(coverWarnings(storyWith(scene, '9:16')), [{ line: '1', message: 'legenda cobre o corpo de ana (as pernas)' }]);
+});
+test('a lesson caption over the presenters heads is a warning, once per arrangement', () => {
+  const low: CaptionLayout = { box: (_text, aspect) => Box.of('legenda', { x: 86, y: aspect.vertical() ? 1450 : 900, width: 908, height: 100 }) };
+  const lines = [{ scene: title('Olá') }, { scene: title('De novo') }];
+  const r = check(project(lines, '9:16'), createLayoutRegistry(), { words: low, blocks: low });
+  assert.deepEqual(r.warnings.filter((w) => / cobre /.test(w.message)), [{ line: '1', message: 'legenda cobre a cabeça de ana' }]);
+  assert.deepEqual(coverWarnings(project(lines, '9:16')), []);
 });

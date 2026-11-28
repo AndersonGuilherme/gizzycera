@@ -10,24 +10,26 @@ type Named = (typeof NAMED_POSITIONS)[number];
 type Size = Readonly<{ height: number; x: Readonly<Record<Named, number>> }>;
 type Arrangement = Readonly<{ limit: number; ground: number; sizes: readonly Size[]; behind: Readonly<{ scale: number; lift: number }> }>;
 
+// The feet rest just above the caption (9:16 story y 1330; 16:9 lesson y 846, story y 898), so it covers neither legs
+// nor heads, and the heads stay under the big text (`BigTextLayout`).
 // 9:16: one character large in the middle, or two with the second smaller and behind (the narrow frame has no room side by side).
 const VERTICAL: Arrangement = {
   limit: 2,
-  ground: 0.755,
+  ground: 0.69,
   sizes: [
-    { height: 0.4, x: { left: 0.4, center: 0.5, right: 0.6 } },
-    { height: 0.34, x: { left: 0.34, center: 0.5, right: 0.66 } },
+    { height: 0.38, x: { left: 0.4, center: 0.5, right: 0.6 } },
+    { height: 0.32, x: { left: 0.34, center: 0.5, right: 0.66 } },
   ],
   behind: { scale: 0.8, lift: 0.035 },
 };
 // 16:9: up to three side by side, the same size, a little smaller as more come in.
 const HORIZONTAL: Arrangement = {
   limit: 3,
-  ground: 0.915,
+  ground: 0.76,
   sizes: [
-    { height: 0.7, x: { left: 0.3, center: 0.5, right: 0.7 } },
-    { height: 0.66, x: { left: 0.28, center: 0.5, right: 0.72 } },
-    { height: 0.6, x: { left: 0.22, center: 0.5, right: 0.78 } },
+    { height: 0.64, x: { left: 0.3, center: 0.5, right: 0.7 } },
+    { height: 0.6, x: { left: 0.28, center: 0.5, right: 0.72 } },
+    { height: 0.55, x: { left: 0.22, center: 0.5, right: 0.78 } },
   ],
   behind: { scale: 1, lift: 0 },
 };

@@ -35,7 +35,7 @@ export const gizzyDefinition: RigDefinition = {
     glasses: { type: 'boolean', defaultValue: false },
     eyeScale: { type: 'number', defaultValue: 1, min: 0.8, max: 1.4 },
   },
-  stance: { viewBox: VIEW_BOX, feet: { x: 200, y: FEET.y } },
+  stance: { viewBox: VIEW_BOX, feet: { x: 200, y: FEET.y }, head: { x: HEAD.x - HEAD.radius, y: HEAD.y - HEAD.radius, width: 2 * HEAD.radius, height: 2 * HEAD.radius } },
   reach: (parameters) => topOf(lookOf(parameters)),
 };
 

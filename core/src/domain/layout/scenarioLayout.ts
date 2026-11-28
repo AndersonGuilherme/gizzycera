@@ -8,16 +8,17 @@ import { Boxes } from './Boxes.ts';
 import type { LayoutRegistry } from './LayoutRegistry.ts';
 
 /**
- * The text boxes of a scenario (HUD and big text). The characters are not boxes: the caption may cover their legs,
- * as in short story videos. Placing them and aiming the camera still run here, so that too many characters or a
- * camera target out of the scene become `check` errors.
+ * The text boxes of a scenario (HUD and big text, placed clear of the heads). The characters are not text boxes: the
+ * `check` warns apart when a text covers one. Placing them and aiming the camera still run here, so that too many
+ * characters or a camera target out of the scene become `check` errors.
  */
 export function scenarioBoxes(scene: ScenarioScene, aspect: AspectRatio): Boxes {
   const spots = Placement.for(scene.characters, aspect);
   SceneCamera.of(scene.camera, spots, aspect);
   const hud = scene.hud ? HudLayout.for(scene.hud, aspect).boxes() : Boxes.empty();
-  if (!scene.highlight) return hud;
-  return hud.plus(BigTextLayout.for(scene.highlight, aspect).boxes());
+  const { highlight } = scene;
+  if (!highlight) return hud;
+  return hud.plus(BigTextLayout.inScene({ ...scene, highlight }, aspect).boxes());
 }
 
 export function registerScenarioLayout(registry: LayoutRegistry): LayoutRegistry {

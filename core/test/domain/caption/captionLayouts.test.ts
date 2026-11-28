@@ -59,9 +59,9 @@ test('the renderer groups with the same width the check uses', () => {
   }
 });
 
-test('the lesson block caption sits under the content column: 16:9 x 600–1824 at the base of the safe area', () => {
+test('the lesson block caption sits under the content column: 16:9 x 600–1824, ending above the chapter progress (y 984)', () => {
   const box = BLOCK_CAPTIONS.box('Uma fala.', AspectRatio.HORIZONTAL, 'lesson');
-  assert.deepEqual([box.x, box.x + box.width, box.y + box.height], [600, 1824, 1026]);
+  assert.deepEqual([box.x, box.x + box.width, box.y + box.height], [600, 1824, 984]);
 });
 
 test('a long line is split into blocks, and each block fits the box with its padding', () => {
