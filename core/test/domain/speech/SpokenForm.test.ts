@@ -31,3 +31,11 @@ test('pt-BR: a web address is said with "ponto"; the rest of the text is untouch
 test('other languages are left as written (the voices read their numbers)', () => {
   assert.equal(spokenForm('It costs $3 at gizzycera.com', Language.ENGLISH), 'It costs $3 at gizzycera.com');
 });
+
+test('pt-BR: times, ordinals and negative numbers are said as people say them; a number inside a word is untouched', () => {
+  assert.equal(pt('A aula começa às 10h30 e acaba às 1h05.'), 'A aula começa às dez e trinta e acaba às uma e cinco.');
+  assert.equal(pt('Chegou às 2h.'), 'Chegou às duas horas.');
+  assert.equal(pt('Ficou em 1º lugar na 2ª vez e no 21º ano.'), 'Ficou em primeiro lugar na segunda vez e no vigésimo primeiro ano.');
+  assert.equal(pt('Fez -5 graus, de 10-20 dias.'), 'Fez menos cinco graus, de dez-vinte dias.');
+  assert.equal(pt('A versão v2.0 toca mp3 e H264.'), 'A versão v2.0 toca mp3 e H264.');
+});
