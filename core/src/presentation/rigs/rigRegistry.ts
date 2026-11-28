@@ -1,4 +1,5 @@
 import { currentRigId } from '../../domain/cast/formerRigIds.ts';
+import { birdDefinition } from './bird/parameters.ts';
 import { gizzyDefinition } from './gizzy/parameters.ts';
 import { liaStyleDefinition } from './lia-style/parameters.ts';
 import { quadrupedDefinition } from './quadruped/parameters.ts';
@@ -34,4 +35,4 @@ export class RigRegistry<Rig extends RigDefinition> {
 }
 
 /** The definitions, in plain `.ts`: the CLI imports this module without loading React or `.tsx`. */
-export const rigRegistry = RigRegistry.with<RigDefinition>([gizzyDefinition, liaStyleDefinition, quadrupedDefinition]);
+export const rigRegistry = RigRegistry.with<RigDefinition>([gizzyDefinition, liaStyleDefinition, quadrupedDefinition, birdDefinition]);

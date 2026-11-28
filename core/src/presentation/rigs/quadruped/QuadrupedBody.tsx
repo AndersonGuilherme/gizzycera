@@ -1,48 +1,23 @@
-import type { FC, ReactNode } from 'react';
+import type { FC } from 'react';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import type { QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
-import { ChalkStroke } from '../../../domain/drawing/ChalkStroke.ts';
-import { Silhouette, type Point } from '../../../domain/drawing/Silhouette.ts';
-import { CHALK, ChalkLine } from '../../drawing/ChalkLine.tsx';
+import type { Point } from '../../../domain/drawing/Silhouette.ts';
+import { CHALK } from '../../drawing/ChalkLine.tsx';
 import { AnimalFace } from '../animals/AnimalFace.tsx';
-import { shade, useSvgId } from '../svg.ts';
-import { CHALK_WIDTH, type QuadrupedLook } from './parameters.ts';
+import { outlineOf, Part, Shade } from '../animals/AnimalParts.tsx';
+import { shade } from '../svg.ts';
+import type { QuadrupedLook } from './parameters.ts';
 
 type LookProps = Readonly<{ look: QuadrupedLook }>;
-type PartProps = LookProps & Readonly<{ path: string; part: string; fill: string; side?: -1 | 1; children?: ReactNode }>;
 
 const INSIDE = '#4a1119';
 // Where the far legs stand, from the near ones: a little behind and higher, so they peek out behind the near legs.
 const FAR = { x: -16, y: -4 } as const;
-const OUTLINES = new Map<string, Silhouette>();
-const outlineOf = (path: string): Silhouette => OUTLINES.get(path) ?? OUTLINES.set(path, Silhouette.parse(path)).get(path)!;
 
 const lineOf = (look: QuadrupedLook) => shade(look.colors.coat, -0.62);
 
-/** One part: flat fill, what goes on it (accent patches, clipped to it), then its chalk outline. */
-const Part: FC<PartProps> = ({ look, path, part, fill, side, children }) => {
-  const clip = useSvgId('part');
-  return (
-    <g>
-      <clipPath id={clip}><path d={path} /></clipPath>
-      <path d={path} fill={fill} />
-      {children && <g clipPath={`url(#${clip})`}>{children}</g>}
-      {look.chalk && <ChalkLine outline={outlineOf(path)} seed={ChalkStroke.seed(look.id, part, side)} width={CHALK_WIDTH} />}
-    </g>
-  );
-};
-
 /** The accent patches of the design (in its resting place), each drawn only where it falls on the part that clips it. */
 const Marks: FC<LookProps> = ({ look }) => <g fill={look.colors.accent}>{look.design.marks.map((path) => <path key={path} d={path} />)}</g>;
-
-// The side away from the light a little darker: a thick ring offset up and back, clipped to the part.
-const Shade: FC<Readonly<{ path: string; coat: string }>> = ({ path, coat }) => {
-  const points = outlineOf(path).points(12);
-  const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)];
-  const [width, height] = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
-  const center = { x: Math.min(...xs) + width * 0.4, y: Math.min(...ys) + height * 0.36 };
-  return <ellipse cx={center.x} cy={center.y} rx={width * 0.68} ry={height * 0.74} fill="none" stroke={shade(coat, -0.14)} strokeWidth={Math.min(width, height) * 0.4} opacity={0.8} />;
-};
 
 type LegProps = LookProps & Readonly<{ path: string; joint: Point; angle: number; part: string; far: boolean }>;
 

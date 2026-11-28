@@ -52,5 +52,13 @@ const QUADRUPED: readonly Variation[] = [
   { label: 'sem giz', pose: 'shrug', expression: 'confused', side: 1, parameters: { chalk: false } },
 ];
 
+/** Bird recolours: feathers, breast and eyes, and one without the chalk line. */
+const BIRD: readonly Variation[] = [
+  { label: 'cinza · branco', pose: 'wave', expression: 'happy', side: 1, parameters: { coat: '#7d828c', accent: '#f1ede4', eyeColor: '#3a2a1c' } },
+  { label: 'vinho · creme', pose: 'think', expression: 'skeptical', side: -1, parameters: { coat: '#8c3f52', accent: '#efd9a8', eyeColor: '#2a1c14' } },
+  { label: 'areia · ferrugem', pose: 'celebrate', expression: 'excited', side: 1, parameters: { coat: '#d8c39a', accent: '#c4683a', eyeColor: '#4f8fd6' } },
+  { label: 'sem giz', pose: 'shrug', expression: 'confused', side: 1, parameters: { chalk: false } },
+];
+
 /** Parameter variations shown on the sheet, per rig (each rig has its own parameters). */
-export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE, quadruped: QUADRUPED };
+export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE, quadruped: QUADRUPED, bird: BIRD };

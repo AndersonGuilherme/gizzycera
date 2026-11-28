@@ -14,8 +14,10 @@ type Size = Readonly<{ width: number; height: number }>;
 const RIG = { width: 520, height: 630, soles: 620, feet: 260 };
 const TEXT_HEIGHT = 124;
 const FRAMES_PER_CYCLE = 4;
-// The share of the frame a four-legged animal takes across (for fitting the motion frames).
-const ANIMAL_WIDTH = 0.66;
+// The share of the frame an animal takes across from its feet out (for fitting the motion frames: the drawings reach
+// further ahead of the feet than behind them), and the room kept between the frames and the card's sides.
+const ANIMAL_WIDTH = 0.72;
+const CYCLE_INSET = 12;
 // A recolour shown beside the default colours, by colour slot.
 const RECOLOUR: Readonly<Record<string, string>> = { coat: '#6f7480', accent: '#f1ede4', eyeColor: '#d9a63a' };
 const MUTED = '#a9c2b8';
@@ -55,19 +57,26 @@ const Scale: FC<Drawn & Readonly<{ size: Size }>> = ({ model, facts, size }) => 
   );
 };
 
-/** Each travelling motion as frames through one cycle, in a row along the bottom of the card. */
+// The band the motion cycles fill: from under their label down to above the caption, one row per motion.
+function cycleRows(size: Size, rows: number) {
+  const [top, bottom] = [size.height * 0.52 + 30, size.height - TEXT_HEIGHT - 16];
+  const row = (bottom - top) / Math.max(1, rows);
+  return { floorOf: (index: number) => top + row * (index + 1) - (index < rows - 1 ? 6 : 0), row };
+}
+
+/** Each travelling motion as frames through one cycle, a row each above the caption, kept inside the card. */
 const Cycles: FC<Drawn & Readonly<{ size: Size }>> = ({ model, facts, size }) => {
   const moving = facts.motions.filter((motion) => motion !== 'idle');
-  const frames = moving.flatMap((motion) => Array.from({ length: FRAMES_PER_CYCLE }, (_empty, index) => ({ motion, index })));
-  const floor = size.height - TEXT_HEIGHT - 16;
-  const step = size.width / Math.max(1, frames.length);
-  const height = Math.min((floor - size.height * 0.52 - 30) / 0.4, (step * RIG.height) / (RIG.width * ANIMAL_WIDTH));
+  const { floorOf, row } = cycleRows(size, moving.length);
+  const step = (size.width - 2 * CYCLE_INSET) / FRAMES_PER_CYCLE;
+  const height = Math.min(row / 0.42, (step * RIG.height) / (RIG.width * ANIMAL_WIDTH));
+  const frames = moving.flatMap((motion, line) => Array.from({ length: FRAMES_PER_CYCLE }, (_empty, index) => ({ motion, line, index })));
   return (
     <>
-      {frames.map(({ motion, index }, order) => {
-        const hertz = model.gaits?.[motion]?.hertz ?? 1;
-        const seconds = index / (FRAMES_PER_CYCLE * hertz);
-        return <Figure key={`${motion}${index}`} model={model} facts={facts} x={step * (order + 0.5)} floor={floor} height={height} state={walking(seconds)} gait={motion} />;
+      {frames.map(({ motion, line, index }) => {
+        const seconds = index / (FRAMES_PER_CYCLE * (model.gaits?.[motion]?.hertz ?? 1));
+        const x = CYCLE_INSET + step * (index + 0.5);
+        return <Figure key={`${motion}${index}`} model={model} facts={facts} x={x} floor={floorOf(line)} height={height} state={walking(seconds)} gait={motion} />;
       })}
       <div style={{ ...text(17, MUTED), position: 'absolute', left: 16, top: size.height * 0.52 }}>
         {moving.map((motion) => `${motion}: ${FRAMES_PER_CYCLE} quadros por ciclo`).join(' · ')}

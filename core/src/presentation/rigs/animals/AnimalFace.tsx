@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import { FaceGeometry, type Brow, type EyesState, type Lids } from '../../../domain/character/FaceGeometry.ts';
 import { MouthLayout, type MouthParts, type Oval, type Rect } from '../../../domain/character/MouthLayout.ts';
@@ -8,7 +8,8 @@ import type { FaceSpot } from './animalLook.ts';
 
 /** `eye` is the iris, `line` the brows and the mouth outline, `inside` the open mouth, `fur` the lids (the head's colour). */
 export type FaceColors = Readonly<{ eye: string; line: string; inside: string; fur: string }>;
-type FaceProps = Readonly<{ state: CharacterState; spot: FaceSpot; colors: FaceColors }>;
+/** `mouth` draws the viseme mouth its own way (a bird's beak); the default is the open mouth with lips. */
+type FaceProps = Readonly<{ state: CharacterState; spot: FaceSpot; colors: FaceColors; mouth?: (parts: MouthParts) => ReactNode }>;
 
 // Face units (head radius 100). Rounder eyes than a person's; the mouth draws a little larger than the face unit, as
 // Gizzy's does, so the visemes read on a small head.
@@ -111,14 +112,14 @@ const Sweat: FC<Readonly<{ spot: FaceSpot }>> = ({ spot }) => (
  * An animal's face from the same domain geometry as the people's: the eyes, brows and mouth of the state's expression,
  * the gaze and the blink, and the viseme mouth while it speaks (so an animal lip-syncs like anyone in the cast).
  */
-export const AnimalFace: FC<FaceProps> = ({ state, spot, colors }) => {
+export const AnimalFace: FC<FaceProps> = ({ state, spot, colors, mouth }) => {
   const face = FaceGeometry.for(state.expression());
   const eyes = FaceGeometry.eyes(state.expression(), state.gaze(), state.eyeClosure());
   return (
     <g>
       {SIDES.map((side) => <Eye key={side} spot={spot} eyes={eyes} side={side} colors={colors} />)}
       {SIDES.map((side) => <OneBrow key={side} spot={spot} brow={side < 0 ? face.brows.left : face.brows.right} side={side} color={colors.line} />)}
-      <Mouth parts={MouthLayout.for(state)} spot={spot} colors={colors} />
+      {mouth ? mouth(MouthLayout.for(state)) : <Mouth parts={MouthLayout.for(state)} spot={spot} colors={colors} />}
       {face.sweat && <Sweat spot={spot} />}
     </g>
   );

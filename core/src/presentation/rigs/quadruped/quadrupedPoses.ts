@@ -24,14 +24,6 @@ const POSES: Readonly<Record<Pose, QuadrupedPose>> = {
 
 const GAITS: ReadonlySet<AnimalMotion> = new Set(['walk', 'hop']);
 
-/**
- * The motion it shows: the gait the scene asks for (an extra's `motion`), else its own way of travelling while the stage
- * moves it (a cast member walking along a path), else none.
- */
-export function motionOf(given: Readonly<{ gait?: AnimalMotion; moving?: boolean }>, travel: AnimalMotion): AnimalMotion | undefined {
-  return given.gait ?? (given.moving ? travel : undefined);
-}
-
 /** The highest the body rises, in drawing units: the highest pose (celebrate's spring) with a hop on top. */
 export const highestLift = (): number => QUADRUPED_HIGHEST_LIFT - Math.min(...Object.values(POSES).map(({ bodyY }) => bodyY));
 

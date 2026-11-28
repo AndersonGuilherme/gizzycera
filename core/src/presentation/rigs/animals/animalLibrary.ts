@@ -14,4 +14,9 @@ export const ANIMAL_LIBRARY: readonly AnimalFacts[] = [
     id: 'bunny', names: { 'pt-BR': 'coelho', en: 'bunny' }, group: 'quadruped', tags: { 'pt-BR': ['coelho', 'bicho', 'jardim'], en: ['bunny', 'rabbit', 'pet', 'garden'] },
     rig: 'quadruped', parameters: { animal: 'bunny' }, motions: ['idle', 'hop'], travel: 'hop', colors: ['coat', 'accent', 'eyeColor'],
   },
+  {
+    id: 'bird', names: { 'pt-BR': 'passarinho', en: 'bird' }, group: 'bird',
+    tags: { 'pt-BR': ['passarinho', 'pássaro', 'ave', 'bicho', 'céu', 'jardim'], en: ['bird', 'songbird', 'pet', 'sky', 'garden'] },
+    rig: 'bird', parameters: { animal: 'bird' }, motions: ['idle', 'hop', 'fly'], travel: 'fly', colors: ['coat', 'accent', 'eyeColor'],
+  },
 ];

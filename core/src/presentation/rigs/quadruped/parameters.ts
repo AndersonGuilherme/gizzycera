@@ -2,16 +2,10 @@ import { QUADRUPED_GAITS } from '../../../domain/character/gait/QuadrupedGait.ts
 import { AUTO } from '../../../domain/character/Palette.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
-import { animalColorsOf, type AnimalColors } from '../animals/animalLook.ts';
+import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import type { QuadrupedDesign } from './designs/QuadrupedDesign.ts';
 import { QUADRUPED_ANIMALS, quadrupedDesign } from './designs/quadrupedDesigns.ts';
 import { highestLift } from './quadrupedPoses.ts';
-
-/** The frame every rig shares (Gizzy's): a 520 × 630 view box, the soles at y 590. */
-export const VIEW_BOX = { x: -60, y: -30, width: 520, height: 630 } as const;
-export const FEET = { x: 200, y: 590 } as const;
-/** Width of the chalk outline, in drawing units (a little finer than a person's: the animals are smaller). */
-export const CHALK_WIDTH = 5;
 
 const DEFAULT_ANIMAL = QUADRUPED_ANIMALS[0]!;
 // How far a tilted head lifts an ear tip (the tilts go up to 14°).

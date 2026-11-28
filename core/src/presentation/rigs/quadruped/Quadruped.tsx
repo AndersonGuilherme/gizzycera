@@ -2,9 +2,10 @@ import type { FC } from 'react';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import type { QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
 import type { RigProps } from '../RigModel.ts';
-import { FEET, quadrupedLookOf, VIEW_BOX, type QuadrupedLook } from './parameters.ts';
+import { FEET, motionOf, VIEW_BOX } from '../animals/animalLook.ts';
+import { quadrupedLookOf, type QuadrupedLook } from './parameters.ts';
 import { Head, Legs, RaisedPaw, Tail, Torso } from './QuadrupedBody.tsx';
-import { motionOf, quadrupedPoseAt } from './quadrupedPoses.ts';
+import { quadrupedPoseAt } from './quadrupedPoses.ts';
 
 // The shadow shrinks as the body leaves the ground (a hop).
 const SHADOW = { width: 92, height: 9, perUnit: 0.02 } as const;

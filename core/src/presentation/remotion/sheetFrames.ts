@@ -24,6 +24,7 @@ function animalFrame(head: Rectangle, figure: number, middle: number): SheetFram
 // The animal rigs: how much larger the full-figure cards draw them, and the x of the middle of their body.
 const ANIMAL_FIGURES: Readonly<Record<string, Readonly<{ figure: number; middle: number }>>> = {
   quadruped: { figure: 1.4, middle: 210 },
+  bird: { figure: 1.9, middle: 188 },
 };
 
 /** The framing for this rig with these parameters (an animal's head is the one of its design). */

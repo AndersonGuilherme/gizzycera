@@ -1,5 +1,12 @@
 import { chosen } from '../../../domain/character/Palette.ts';
+import type { AnimalMotion } from '../../../domain/script/StageElements.ts';
 import type { ValidatedParameters } from '../RigModel.ts';
+
+/** The frame every rig shares (Gizzy's): a 520 × 630 view box, the soles at y 590. */
+export const VIEW_BOX = { x: -60, y: -30, width: 520, height: 630 } as const;
+export const FEET = { x: 200, y: 590 } as const;
+/** Width of an animal's chalk outline, in drawing units (a little finer than a person's: the animals are smaller). */
+export const CHALK_WIDTH = 5;
 
 /**
  * Where an animal's face goes on its head, in the rig's drawing units: (`x`, `y`) is the point between the eyes,
@@ -15,4 +22,12 @@ export type AnimalColors = Readonly<{ coat: string; accent: string; eyeColor: st
 export function animalColorsOf(parameters: ValidatedParameters, own: AnimalColors): AnimalColors {
   const pick = (name: keyof AnimalColors) => chosen(String(parameters[name] ?? 'auto'), own[name]);
   return { coat: pick('coat'), accent: pick('accent'), eyeColor: pick('eyeColor') };
+}
+
+/**
+ * The motion an animal shows: the gait the scene asks for (an extra's `motion`), else its own way of travelling while
+ * the stage moves it (a cast member walking or flying along a path), else none.
+ */
+export function motionOf(given: Readonly<{ gait?: AnimalMotion; moving?: boolean }>, travel: AnimalMotion): AnimalMotion | undefined {
+  return given.gait ?? (given.moving ? travel : undefined);
 }

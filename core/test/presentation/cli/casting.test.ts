@@ -5,9 +5,9 @@ import { Language } from '../../../src/domain/values/Language.ts';
 import { fromWav } from '../../../src/infrastructure/voice/wav.ts';
 import { FakeVoice } from '../../doubles/FakeVoice.ts';
 
-test('the rig catalog: gizzy, lia-style and quadruped with every parameter definition', () => {
+test('the rig catalog: gizzy, lia-style, quadruped and bird with every parameter definition', () => {
   const rigs = rigCatalog();
-  assert.deepEqual(rigs.map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped']);
+  assert.deepEqual(rigs.map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird']);
   const gizzy = rigs[0]!;
   assert.equal(gizzy.parameters.species!.type, 'option');
   assert.ok(gizzy.parameters.outfit!.options!.includes('hoodie'));

@@ -7,6 +7,7 @@ import { rigRegistry } from '../../../src/presentation/rigs/rigRegistry.ts';
 import { BUNNY } from '../../../src/presentation/rigs/quadruped/designs/bunny.ts';
 import { CAT } from '../../../src/presentation/rigs/quadruped/designs/cat.ts';
 import { DOG } from '../../../src/presentation/rigs/quadruped/designs/dog.ts';
+import { BIRD } from '../../../src/presentation/rigs/bird/designs/bird.ts';
 import { RigCatalogFromRegistry } from '../../../src/presentation/rigs/RigCatalogFromRegistry.ts';
 
 test('every library animal points at a registered rig, a real option, and motions the rig knows', () => {
@@ -67,4 +68,20 @@ test('every id of the four-legged sheet is in the library', async () => {
   assert.equal(sheet.kind, 'animals');
   assert.deepEqual(sheet.ids, ['cat', 'dog', 'bunny']);
   sheet.ids.forEach((id) => assert.ok(ids.has(id), id));
+});
+
+test('the bird is in the library, on the bird rig, flying', () => {
+  assert.deepEqual(ANIMAL_LIBRARY.find(({ id }) => id === 'bird'), {
+    id: 'bird', names: { 'pt-BR': 'passarinho', en: 'bird' }, group: 'bird',
+    tags: { 'pt-BR': ['passarinho', 'pássaro', 'ave', 'bicho', 'céu', 'jardim'], en: ['bird', 'songbird', 'pet', 'sky', 'garden'] },
+    rig: 'bird', parameters: { animal: 'bird' }, motions: ['idle', 'hop', 'fly'], travel: 'fly', colors: ['coat', 'accent', 'eyeColor'],
+  });
+  assert.equal(BIRD.travel, 'fly');
+});
+
+test('every id of the bird sheet is in the library', async () => {
+  const path = fileURLToPath(new URL('../../../library/sheets/animals-bird.json', import.meta.url));
+  const sheet = JSON.parse(await readFile(path, 'utf8')) as { kind: string; ids: string[] };
+  assert.equal(sheet.kind, 'animals');
+  assert.deepEqual(sheet.ids, ['bird']);
 });

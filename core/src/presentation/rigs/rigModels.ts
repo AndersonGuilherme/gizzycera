@@ -1,3 +1,5 @@
+import { Bird } from './bird/Bird.tsx';
+import { birdDefinition } from './bird/parameters.ts';
 import { Gizzy } from './gizzy/Gizzy.tsx';
 import { gizzyDefinition } from './gizzy/parameters.ts';
 import { LiaStyle } from './lia-style/LiaStyle.tsx';
@@ -12,4 +14,5 @@ export const rigModels = RigRegistry.with<RigModel>([
   { ...gizzyDefinition, Component: Gizzy },
   { ...liaStyleDefinition, Component: LiaStyle },
   { ...quadrupedDefinition, Component: Quadruped },
+  { ...birdDefinition, Component: Bird },
 ]);

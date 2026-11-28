@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { motionOf, quadrupedPoseAt, highestLift } from '../../../src/presentation/rigs/quadruped/quadrupedPoses.ts';
+import { motionOf } from '../../../src/presentation/rigs/animals/animalLook.ts';
+import { quadrupedPoseAt, highestLift } from '../../../src/presentation/rigs/quadruped/quadrupedPoses.ts';
 
 test('a cast-member animal moved by the stage (moving, no gait given) travels with its design gait', () => {
   assert.equal(motionOf({ moving: true }, 'walk'), 'walk');
