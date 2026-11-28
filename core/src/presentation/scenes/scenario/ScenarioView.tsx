@@ -14,7 +14,7 @@ import { CharactersInScene } from './CharactersInScene.tsx';
 import { EffectsView } from './EffectsView.tsx';
 import { HudView } from './HudView.tsx';
 import { LightsView } from './stage/LightsView.tsx';
-import { PropsLayer, type PropsLayerProps } from './stage/PropsLayer.tsx';
+import { GlowLayer, PropsLayer, type PropsLayerProps } from './stage/PropsLayer.tsx';
 import { useStageWorld } from './stage/useStageWorld.ts';
 
 // An image that fails to load turns the background into the vector fallback on the next render.
@@ -50,10 +50,21 @@ const World: FC<WorldProps> = ({ effects, characters, props }) => (
   </>
 );
 
+// The night colour over the whole frame, then the glow of the lit lamps and screens over it, where the camera has them.
+const StageLights: FC<Readonly<{ framing: ComponentProps<typeof CameraPlane>['framing']; props: WorldProps['props'] }>> = ({ framing, props }) => (
+  <>
+    <LightsView darkness={props.view.darkness} />
+    <CameraPlane framing={framing}>
+      <GlowLayer {...props} />
+    </CameraPlane>
+  </>
+);
+
 /**
  * The scenario scene, back to front as `SCENARIO_LAYERS` lists it: background (back and middle layers with parallax,
  * leaning in the wind), the world moved by the camera (effects, props, characters and animals), the background's front
- * layer, the stage lights, screen effects, then the HUD and the big text, which stay still.
+ * layer, the stage lights with the glow of lit lamps and screens over them, screen effects, then the HUD and the big
+ * text, which stay still.
  */
 export const ScenarioView: FC<SceneProps<ScenarioScene>> = (props) => {
   const { scene, aspect, camera: clock, motion } = props;
@@ -69,7 +80,7 @@ export const ScenarioView: FC<SceneProps<ScenarioScene>> = (props) => {
         <World effects={effects} characters={stage.characters} props={stage.props} />
       </CameraPlane>
       <BackgroundView {...background} part="front" />
-      <LightsView darkness={stage.view.darkness} />
+      <StageLights framing={camera} props={stage.props} />
       <EffectsView {...effects} layer="screen" />
       <Overlays scene={scene} aspect={aspect} frame={effects.frame} />
     </AbsoluteFill>

@@ -117,7 +117,7 @@ function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<Pla
   const holder = moving ? flight.spec.grasp : prop.at?.of;
   const held = holder === undefined ? {} : { heldBy: holder };
   const motion = prop.motion && { motion: prop.motion };
-  const [open, lit] = [openAt(moment.ramps, moment.frame, prop), moment.where.stage.scene.lights !== 'off'];
+  const [open, lit] = [openAt(moment.ramps, moment.frame, prop), prop.lit !== false];
   return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving, travelSeconds };
 }
 

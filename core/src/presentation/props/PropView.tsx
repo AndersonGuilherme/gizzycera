@@ -8,13 +8,18 @@ import { colorOf, paletteOf, type Palette } from './propPaint.ts';
 
 /**
  * `height` in px of the whole view box; `chalk` is the chalk line width in px; `seed` keeps this instance's wobble
- * apart from another's; `colors` override the slot defaults; `poses` move the parts ('' is the whole item).
+ * apart from another's; `colors` override the slot defaults; `poses` move the parts ('' is the whole item); `only`
+ * draws just those parts (with what nests in them, '' the item's own shapes), posed as ever: a lamp's glow alone.
  */
 export type PropViewProps = Readonly<{
   asset: PropAsset; height: number; seed: string; chalk: number; colors?: Readonly<Record<string, string>>; poses?: PartPoses; side?: -1 | 1;
+  only?: readonly string[];
 }>;
 
-type Drawing = Readonly<{ palette: Palette; chalk: number; seed: string; poses: PartPoses; ground: Point }>;
+type Drawing = Readonly<{ palette: Palette; chalk: number; seed: string; poses: PartPoses; ground: Point; only?: ReadonlySet<string> }>;
+
+// A part is drawn when nothing is picked out, when it is picked, or when it sits inside a part that is.
+const isShown = (drawing: Drawing, id: string, inShown: boolean): boolean => inShown || drawing.only === undefined || drawing.only.has(id);
 
 // A line draws in its own paint and width; a filled shape gets the chalk outline unless it turned it off.
 function chalkLineOf(shape: PropShape, fill: string, drawing: Drawing): Readonly<{ color: string; width: number }> | undefined {
@@ -47,24 +52,29 @@ const Shapes: FC<Readonly<{ shapes: readonly PropShape[]; part: string; drawing:
   <>{shapes.map((shape, index) => <ShapeView key={index} shape={shape} drawing={drawing} seed={`${drawing.seed}/${part}/${index}`} />)}</>
 );
 
-const PartView: FC<Readonly<{ part: PropPart; drawing: Drawing }>> = ({ part, drawing }) => (
-  <Posed pose={drawing.poses[part.id]} pivot={part.pivot ?? drawing.ground}>
-    <Shapes shapes={part.shapes} part={part.id} drawing={drawing} />
-    {part.parts.map((child) => <PartView key={child.id} part={child} drawing={drawing} />)}
-  </Posed>
-);
+const PartView: FC<Readonly<{ part: PropPart; drawing: Drawing; inShown: boolean }>> = ({ part, drawing, inShown }) => {
+  const shown = isShown(drawing, part.id, inShown);
+  return (
+    <Posed pose={drawing.poses[part.id]} pivot={part.pivot ?? drawing.ground}>
+      {shown && <Shapes shapes={part.shapes} part={part.id} drawing={drawing} />}
+      {part.parts.map((child) => <PartView key={child.id} part={child} drawing={drawing} inShown={shown} />)}
+    </Posed>
+  );
+};
 
 /** A library item drawn in chalk: an `<svg>` `height` px tall (sized by its view box, overflow visible); place it with `PropFrame`. */
-export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors, poses = {}, side = 1 }) => {
+export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors, poses = {}, side = 1, only }) => {
   const { viewBox, ground, art } = asset;
-  const drawing: Drawing = { palette: paletteOf(asset.colors, colors), chalk: (chalk * viewBox.height) / height, seed, poses, ground };
+  const picked = only && new Set(only);
+  const drawing: Drawing = { palette: paletteOf(asset.colors, colors), chalk: (chalk * viewBox.height) / height, seed, poses, ground, only: picked };
+  const whole = isShown(drawing, '', false);
   const mirror = side < 0 ? `translate(${2 * ground.x} 0) scale(-1 1)` : undefined;
   return (
     <svg viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`} width={(height * viewBox.width) / viewBox.height} height={height} style={{ overflow: 'visible' }}>
       <g transform={mirror}>
         <Posed pose={poses['']} pivot={PropFrame.of(asset).pivot()}>
-          <Shapes shapes={art.shapes} part="" drawing={drawing} />
-          {art.parts.map((part) => <PartView key={part.id} part={part} drawing={drawing} />)}
+          {whole && <Shapes shapes={art.shapes} part="" drawing={drawing} />}
+          {art.parts.map((part) => <PartView key={part.id} part={part} drawing={drawing} inShown={whole} />)}
         </Posed>
       </g>
     </svg>

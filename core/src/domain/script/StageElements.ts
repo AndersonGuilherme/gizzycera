@@ -39,6 +39,8 @@ export type PropInScene = Readonly<{
   motion?: PropMotion;
   layer?: PropLayer;
   open?: boolean;
+  /** Its own light (a lamp, a screen), on unless `false`: the room lights going off never switch it off. */
+  lit?: boolean;
 }>;
 
 export type ExtraInScene = Readonly<{

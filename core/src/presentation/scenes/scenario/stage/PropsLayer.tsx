@@ -5,6 +5,7 @@ import type { PlacedProp, StageView } from '../../../../domain/stage/StageView.t
 import type { PropLayer } from '../../../../domain/script/StageElements.ts';
 import { propAsset } from '../../../props/propLibrary.ts';
 import { PropView } from '../../../props/PropView.tsx';
+import { glowingProps } from './glowPass.ts';
 import { propMoment, type StageClock } from './propMoment.ts';
 import { propPlacing } from './propPlacing.ts';
 import type { BodyFollow, Holder } from './stageFigures.ts';
@@ -26,7 +27,8 @@ const IN_LAYER: Readonly<Record<PropLayer, (prop: PlacedProp, stage: Stage) => b
 const Held: FC<Readonly<{ follow?: BodyFollow; children: ReactNode }>> = ({ follow, children }) =>
   follow === undefined ? <>{children}</> : <AbsoluteFill style={follow}>{children}</AbsoluteFill>;
 
-const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage }>> = ({ prop, props }) => {
+// `only`: just these parts of it (its glow over the night).
+const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage; only?: readonly string[] }>> = ({ prop, props, only }) => {
   const asset = propAsset(prop.prop);
   if (asset === undefined) return null;
   const holder = prop.heldBy === undefined ? undefined : props.holders.get(prop.heldBy);
@@ -35,7 +37,7 @@ const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage }>> = ({ prop, props
   return (
     <Held follow={holder?.follow}>
       <div style={{ position: 'absolute', left: corner.x, top: corner.y }}>
-        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} />
+        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} only={only} />
       </div>
     </Held>
   );
@@ -49,4 +51,15 @@ export const PropsLayer: FC<PropsLayerProps> = (props) => (
 /** What a character or an animal holds, drawn right over it (in its hand, and behind whoever stands in front of it). */
 export const HeldProps: FC<Readonly<{ holder: string; stage: Stage }>> = ({ holder, stage }) => (
   <>{stage.view.props.filter((prop) => prop.heldBy === holder).map((prop) => <OnStage key={prop.id} prop={prop} props={stage} />)}</>
+);
+
+/** Over the stage lights: the glow of each lit lamp or screen again, as strong as the room is dark (`glowPass`). */
+export const GlowLayer: FC<Stage> = (stage) => (
+  <>
+    {glowingProps(stage.view).map(({ prop, parts, strength }) => (
+      <div key={prop.id} style={{ opacity: strength }}>
+        <OnStage prop={prop} props={stage} only={parts} />
+      </div>
+    ))}
+  </>
 );

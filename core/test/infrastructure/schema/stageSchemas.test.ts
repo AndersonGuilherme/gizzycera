@@ -15,6 +15,12 @@ test('a scenario accepts props, extras, lights and wind', () => {
   assert.equal(result.success, true, messages(result));
 });
 
+test('a prop carries its own light: "lit" is true or false, in the scene and in a change', () => {
+  assert.equal(scenario({ props: [{ prop: 'lamp', position: 'left', lit: false }] }).success, true);
+  assert.equal(line({ props: [{ id: 'lamp', lit: true }] }).success, true);
+  assert.equal(scenario({ props: [{ prop: 'lamp', position: 'left', lit: 'on' }] }).success, false);
+});
+
 test('a prop in a scene takes a position or an attachment: one of the two', () => {
   assert.match(messages(scenario({ props: [{ prop: 'ball' }] })), /use "position" ou "at" \(um dos dois\)/);
   assert.match(messages(scenario({ props: [{ prop: 'ball', position: 'left', at: { of: 'nina' } }] })), /use "position" ou "at" \(um dos dois\)/);

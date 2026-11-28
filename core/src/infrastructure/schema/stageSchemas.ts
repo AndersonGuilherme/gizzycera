@@ -24,6 +24,7 @@ const propFields = {
   motion: z.enum(PROP_MOTIONS).optional(),
   layer: z.enum(PROP_LAYERS).optional(),
   open: z.boolean().optional(),
+  lit: z.boolean().optional(),
 };
 
 const extraFields = {
