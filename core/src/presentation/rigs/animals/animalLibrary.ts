@@ -19,4 +19,9 @@ export const ANIMAL_LIBRARY: readonly AnimalFacts[] = [
     tags: { 'pt-BR': ['passarinho', 'pássaro', 'ave', 'bicho', 'céu', 'jardim'], en: ['bird', 'songbird', 'pet', 'sky', 'garden'] },
     rig: 'bird', parameters: { animal: 'bird' }, motions: ['idle', 'hop', 'fly'], travel: 'fly', colors: ['coat', 'accent', 'eyeColor'],
   },
+  {
+    id: 'fish', names: { 'pt-BR': 'peixe', en: 'fish' }, group: 'swimmer',
+    tags: { 'pt-BR': ['peixe', 'peixinho', 'bicho', 'água', 'mar', 'aquário'], en: ['fish', 'pet', 'water', 'sea', 'aquarium'] },
+    rig: 'swimmer', parameters: { animal: 'fish' }, motions: ['swim'], travel: 'swim', colors: ['coat', 'accent', 'eyeColor'],
+  },
 ];

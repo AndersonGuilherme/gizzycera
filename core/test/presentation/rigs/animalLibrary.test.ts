@@ -85,3 +85,19 @@ test('every id of the bird sheet is in the library', async () => {
   assert.equal(sheet.kind, 'animals');
   assert.deepEqual(sheet.ids, ['bird']);
 });
+
+test('the fish is in the library, on the swimmer rig, always swimming', () => {
+  assert.deepEqual(ANIMAL_LIBRARY.find(({ id }) => id === 'fish'), {
+    id: 'fish', names: { 'pt-BR': 'peixe', en: 'fish' }, group: 'swimmer',
+    tags: { 'pt-BR': ['peixe', 'peixinho', 'bicho', 'água', 'mar', 'aquário'], en: ['fish', 'pet', 'water', 'sea', 'aquarium'] },
+    rig: 'swimmer', parameters: { animal: 'fish' }, motions: ['swim'], travel: 'swim', colors: ['coat', 'accent', 'eyeColor'],
+  });
+  assert.deepEqual(Object.keys(rigRegistry.get('swimmer').gaits!), ['swim']);
+});
+
+test('every id of the swimmer sheet is in the library', async () => {
+  const path = fileURLToPath(new URL('../../../library/sheets/animals-swimmer.json', import.meta.url));
+  const sheet = JSON.parse(await readFile(path, 'utf8')) as { kind: string; ids: string[] };
+  assert.equal(sheet.kind, 'animals');
+  assert.deepEqual(sheet.ids, ['fish']);
+});

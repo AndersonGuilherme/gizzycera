@@ -25,6 +25,7 @@ function animalFrame(head: Rectangle, figure: number, middle: number): SheetFram
 const ANIMAL_FIGURES: Readonly<Record<string, Readonly<{ figure: number; middle: number }>>> = {
   quadruped: { figure: 1.4, middle: 210 },
   bird: { figure: 1.9, middle: 188 },
+  swimmer: { figure: 2.2, middle: 196 },
 };
 
 /** The framing for this rig with these parameters (an animal's head is the one of its design). */

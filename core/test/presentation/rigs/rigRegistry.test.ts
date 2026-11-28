@@ -101,7 +101,7 @@ test('the catalog gives each Gizzy character its reach: tall hats and a floating
 
 test('the registry gives the gizzy rig for its former id (giz), so a cast or sheet written before the rename still draws', () => {
   assert.equal(rigRegistry.get('giz'), rigRegistry.get('gizzy'));
-  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird']);
+  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird', 'swimmer']);
 });
 
 test('the four-legged rig comes registered with its animals as an option list (the cat first) and auto colours', () => {
@@ -131,6 +131,19 @@ test('the bird rig comes registered with its one animal, auto colours, its gaits
   assert.deepEqual(Object.keys(parameters).sort(), ['accent', 'animal', 'chalk', 'coat', 'eyeColor']);
   assert.equal(hand, undefined, 'no hands: nothing can be held');
   assert.deepEqual(gaits, { idle: { hertz: 0.4 }, hop: { hertz: 1.5 }, fly: { hertz: 1.8 } });
+  const gizzy = rigRegistry.get('gizzy').stance;
+  assert.deepEqual([stance.viewBox, stance.feet], [gizzy.viewBox, gizzy.feet]);
+});
+
+test('the swimmer rig comes registered with the fish, auto colours, its swim gait and no hands, in the shared frame', () => {
+  const { parameters, name, hand, gaits, stance } = rigRegistry.get('swimmer');
+  assert.deepEqual(name, { 'pt-BR': 'Nadador', en: 'Swimmer' });
+  assert.deepEqual(parameters.animal, { type: 'option', defaultValue: 'fish', options: ['fish'] });
+  for (const color of ['coat', 'accent', 'eyeColor']) assert.deepEqual(parameters[color], { type: 'color', defaultValue: 'auto' }, color);
+  assert.deepEqual(parameters.chalk, { type: 'boolean', defaultValue: true });
+  assert.deepEqual(Object.keys(parameters).sort(), ['accent', 'animal', 'chalk', 'coat', 'eyeColor']);
+  assert.equal(hand, undefined, 'no hands: nothing can be held');
+  assert.deepEqual(gaits, { swim: { hertz: 0.9 } });
   const gizzy = rigRegistry.get('gizzy').stance;
   assert.deepEqual([stance.viewBox, stance.feet], [gizzy.viewBox, gizzy.feet]);
 });

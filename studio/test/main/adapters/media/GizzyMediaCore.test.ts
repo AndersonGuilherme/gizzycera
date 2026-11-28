@@ -29,7 +29,7 @@ async function withProject(use: (folder: string) => Promise<void>): Promise<void
 
 test('the catalog and the character check come from core\'s real rigs', async () => {
   const catalog = await core.catalog();
-  assert.deepEqual(catalog.rigs.map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird']);
+  assert.deepEqual(catalog.rigs.map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird', 'swimmer']);
   assert.ok(catalog.qwenVoices.includes('vivian'));
   const problems = await core.checkCharacter({ id: 'ana', name: 'Ana', rig: 'gizzy', parameters: { outfit: 'tuxedo' }, voice: { id: 'vivian' }, defaultExpression: 'happy' });
   assert.equal(problems[0]!.path, 'parameters.outfit');

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { Rectangle } from '../../../src/domain/layout/Box.ts';
 import { Silhouette } from '../../../src/domain/drawing/Silhouette.ts';
 import { BIRD } from '../../../src/presentation/rigs/bird/designs/bird.ts';
+import { FISH } from '../../../src/presentation/rigs/swimmer/designs/fish.ts';
 import { BUNNY } from '../../../src/presentation/rigs/quadruped/designs/bunny.ts';
 import { CAT } from '../../../src/presentation/rigs/quadruped/designs/cat.ts';
 import { DOG } from '../../../src/presentation/rigs/quadruped/designs/dog.ts';
@@ -15,6 +16,7 @@ const HEADS: readonly (readonly [string, Rectangle, readonly string[]])[] = [
   ['dog', DOG.headBox, [DOG.headPath, ...DOG.ears]],
   ['bunny', BUNNY.headBox, [BUNNY.headPath, ...BUNNY.ears]],
   ['bird', BIRD.headBox, [BIRD.headPath, ...BIRD.crest]],
+  ['fish', FISH.headBox, [FISH.headPath]],
 ];
 
 test('every animal design\'s head box encloses its head drawing and its ears or crest', () => {

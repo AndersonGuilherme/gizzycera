@@ -60,5 +60,13 @@ const BIRD: readonly Variation[] = [
   { label: 'sem giz', pose: 'shrug', expression: 'confused', side: 1, parameters: { chalk: false } },
 ];
 
+/** Fish recolours: scales, belly and spots, and eyes, and one without the chalk line. */
+const SWIMMER: readonly Variation[] = [
+  { label: 'coral · creme', pose: 'wave', expression: 'happy', side: 1, parameters: { coat: '#e07a63', accent: '#f6e3b4', eyeColor: '#3a2a1c' } },
+  { label: 'verde · limão', pose: 'think', expression: 'skeptical', side: -1, parameters: { coat: '#4f8f6a', accent: '#d9e86a', eyeColor: '#2a1c14' } },
+  { label: 'cinza · rosa', pose: 'celebrate', expression: 'excited', side: 1, parameters: { coat: '#7d828c', accent: '#f2b8c6', eyeColor: '#4f8fd6' } },
+  { label: 'sem giz', pose: 'shrug', expression: 'confused', side: 1, parameters: { chalk: false } },
+];
+
 /** Parameter variations shown on the sheet, per rig (each rig has its own parameters). */
-export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE, quadruped: QUADRUPED, bird: BIRD };
+export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE, quadruped: QUADRUPED, bird: BIRD, swimmer: SWIMMER };
