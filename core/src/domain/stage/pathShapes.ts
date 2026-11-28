@@ -49,7 +49,8 @@ function flyAcross({ from, aspect }: PathRequest): Point[] {
   return sampled((progress) => ({ x: near + (far - near) * progress, y: from.y + wave(progress) }));
 }
 
-const fall = ({ from, aspect }: PathRequest): Point[] => straight(from, { x: from.x, y: Placement.groundOf(aspect) });
+// Straight down to the ground, or to `to` (where a falling character then stands).
+const fall = ({ from, to, aspect }: PathRequest): Point[] => straight(from, to ?? { x: from.x, y: Placement.groundOf(aspect) });
 
 function bounce(request: PathRequest): Point[] {
   const [from, to] = [request.from, target(request)];

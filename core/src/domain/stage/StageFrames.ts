@@ -4,7 +4,7 @@ import type { StageTrack } from './StageTrack.ts';
 import type { PlannedMove, Pointing, StageContext, StageView } from './StageView.ts';
 import type { StageScene } from './elementList.ts';
 import { Postures } from './Postures.ts';
-import { stageOf, type Flight, type Replay } from './stageFlight.ts';
+import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, placedExtra, placedProp, shiftsOf } from './stageLayout.ts';
 import { leaving } from './stageLeaving.ts';
 import { eventPlan, type EventPlan } from './stageMoves.ts';
@@ -31,17 +31,25 @@ function replayed(base: StageState, events: readonly StageEventJson[], replay: R
   }, []);
 }
 
+/** The run replayed again with the entrances its first replay found, when it has any (A1). */
+function withEntrances(base: StageState, track: Omit<StageTrack, 'frame'>, posed: Replay): Readonly<{ replay: Replay; plans: EventPlan[] }> {
+  const first = replayed(base, track.events, posed);
+  const entrances = entrancesOf(first.at(-1)?.flights ?? []);
+  if (entrances.size === 0) return { replay: posed, plans: first };
+  const replay = { ...posed, entrances };
+  return { replay, plans: replayed(base, track.events, replay) };
+}
+
 /**
- * Planned once with the posed hands, then again with the pointing that run found over them (a pointing hand is another
- * hand); a run where nobody points is planned once.
+ * Planned with the posed hands and the run's entrances (a character waiting for its entrance is off screen), then again
+ * with the pointing that run found over them (a pointing hand is another hand); a run where nobody points is planned once.
  */
 function plannedRun(base: StageState, track: Omit<StageTrack, 'frame'>, context: StageContext): Readonly<{ replay: Replay; plans: EventPlan[] }> {
   const scene = { scene: base.toScene(), aspect: context.aspect };
-  const posed: Replay = { context, base: scene, postures: Postures.of(track.poses) };
-  const first = replayed(base, track.events, posed);
+  const { replay: entered, plans: first } = withEntrances(base, track, { context, base: scene, postures: Postures.of(track.poses) });
   const pointing = first.flatMap((plan) => plan.pointing ?? []);
-  if (pointing.length === 0) return { replay: posed, plans: first };
-  const replay = { ...posed, postures: posed.postures.withPointing(pointing) };
+  if (pointing.length === 0) return { replay: entered, plans: first };
+  const replay = { ...entered, postures: entered.postures.withPointing(pointing) };
   return { replay, plans: replayed(base, track.events, replay) };
 }
 

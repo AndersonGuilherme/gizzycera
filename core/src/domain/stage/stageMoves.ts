@@ -1,6 +1,6 @@
 import { isPosition, type HoldJson, type MoveJson, type PointJson, type StageChanges, type Target } from '../script/StageElements.ts';
+import { moveSpec } from './moveSpecs.ts';
 import type { Point } from '../script/SceneElements.ts';
-import { ElementPlacement } from './ElementPlacement.ts';
 import type { MoveKind } from './MoveTiming.ts';
 import type { StageEventJson } from './StageEvents.ts';
 import type { StageState } from './StageState.ts';
@@ -85,26 +85,6 @@ function handedOff(link: Link, handOff: HandOff | undefined, replay: Replay): Li
   const to = elementPoint(endOf(start, next, replay), handOff.prop);
   const spec: MoveSpec = { who: handOff.prop, kind: handOff.kind, path: 'arc', easing: 'smooth', from: drawnPoint(start, handOff.prop), to };
   return withFlight(link, { next, spec, start }, replay);
-}
-
-// A points path whose first point is farther than this (px) from where the element is starts with a leg from there.
-const JOINED = 0.5;
-
-/** The path's points in px, led in from `from` so the element never jumps to the first one. */
-function ledPoints(move: MoveJson, from: Point | undefined, end: Where): Point[] | undefined {
-  const points = move.points?.map((point) => ElementPlacement.pointOf(point, end.context.aspect));
-  const first = points?.[0];
-  const apart = from !== undefined && first !== undefined && Math.hypot(first.x - from.x, first.y - from.y) > JOINED;
-  return apart ? [from, ...points!] : points;
-}
-
-function moveSpec(move: MoveJson, start: Moment, end: Where): MoveSpec {
-  const drawn = drawnPoint(start, move.who);
-  const points = ledPoints(move, drawn, end);
-  const from = drawn ?? points?.[0];
-  // The end is where the element lands in the state; a move with no `to` keeps none, so an arc without one plans nothing (F8).
-  const to = move.to === undefined ? undefined : elementPoint(end, move.who);
-  return { who: move.who, kind: 'travel', path: move.path, easing: move.easing ?? 'smooth', asked: move.duration, from, to, points };
 }
 
 /** The line's moves, each from where its element is drawn when the line's moves begin, each ending in the state it leaves. */

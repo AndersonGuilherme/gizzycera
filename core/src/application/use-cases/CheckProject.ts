@@ -9,7 +9,8 @@ import { beatRule, firstSceneRule, presenterRule, storyOpeningRule } from './che
 import { presenterCoverRule, scenarioCoverRule } from './check/coverRules.ts';
 import { elementIdRule, stageReferenceRule } from './check/elementRules.ts';
 import { handRule } from './check/handRules.ts';
-import { moveComfortRule, moveSpeedRule, waitingTargetRule } from './check/elementMotionRules.ts';
+import { moveComfortRule, moveSpeedRule } from './check/elementMotionRules.ts';
+import { handlingBeforeEntranceRule, waitingTargetRule } from './check/entranceRules.ts';
 import { lightsBlinkRule } from './check/lightRules.ts';
 import { pathFrameRule, pathPeakRule } from './check/pathFrameRules.ts';
 import { elementCoverRule, elementFrameRule } from './check/elementCoverRules.ts';
@@ -57,6 +58,7 @@ export class CheckProject {
       lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule],
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
+        handlingBeforeEntranceRule,
       ],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage)],
     };

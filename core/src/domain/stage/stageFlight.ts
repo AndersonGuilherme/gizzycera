@@ -14,7 +14,9 @@ export const FPS = Fps.DEFAULT.value();
  * What every event is replayed with: the drawing context, the track's base scene (where `anchorOf` finds the hands) and
  * each character's posture over the run (which hand it is).
  */
-export type Replay = Readonly<{ context: StageContext; base: StageScene; postures: Postures }>;
+export type Replay = Readonly<{ context: StageContext; base: StageScene; postures: Postures; entrances?: Entrances }>;
+/** Where each element whose first move in the run is an entrance waits off screen, and the frame that entrance starts. */
+export type Entrances = ReadonlyMap<string, Readonly<{ frame: number; at: Point }>>;
 /** A move to plan, in video px. */
 export type MoveSpec = Readonly<{
   who: string;
@@ -72,16 +74,25 @@ export function cutAt(flights: readonly Flight[], who: string, frame: number): F
   });
 }
 
-/**
- * Where each element whose first move in the run is an entrance still to come waits: off screen, where that entrance
- * starts (so it is not drawn on its place and then jumps off).
- */
-export function waitingAt(flights: readonly Flight[], frame: number): Map<string, Point> {
+/** The elements whose first move of `flights` is an entrance (`enter-*`): where it starts, and when. */
+export function entrancesOf(flights: readonly Flight[]): Entrances {
   const first = new Map<string, Flight>();
   flights.forEach((flight) => {
     const known = first.get(flight.move.who);
     if (known === undefined || flight.move.start < known.move.start) first.set(flight.move.who, flight);
   });
-  const waiting = [...first.values()].filter((flight) => flight.move.start > frame && flight.spec.path.startsWith('enter-'));
-  return new Map(waiting.map((flight) => [flight.move.who, flight.move.path.start()]));
+  const entering = [...first.values()].filter((flight) => flight.spec.path.startsWith('enter-'));
+  return new Map(entering.map((flight) => [flight.move.who, { frame: flight.move.start, at: flight.move.path.start() }]));
+}
+
+/**
+ * Where each element whose first move in the run is an entrance still to come waits: off screen, where that entrance
+ * starts (so it is not drawn on its place and then jumps off). `known` are the run's entrances found before planning it
+ * (A1): while the run is planned, a flight aimed at a character waiting for its entrance sees it where it is drawn.
+ */
+export function waitingAt(flights: readonly Flight[], frame: number, known: Entrances = new Map()): Map<string, Point> {
+  const movedBefore = (who: string, start: number) => flights.some((flight) => flight.move.who === who && flight.move.start < start);
+  const ahead = [...known].filter(([who, entrance]) => !movedBefore(who, entrance.frame));
+  const entrances = new Map([...ahead, ...entrancesOf(flights)]);
+  return new Map([...entrances].filter(([, entrance]) => entrance.frame > frame).map(([who, entrance]) => [who, entrance.at]));
 }

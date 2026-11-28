@@ -33,11 +33,11 @@ const spotPoint = (stage: StageScene, character: string): Point | undefined => {
   return spot === undefined ? undefined : { x: spot.x, y: spot.y };
 };
 
-function timingOf(flights: readonly Flight[], frame: number): Timing {
+function timingOf(flights: readonly Flight[], frame: number, replay: Replay): Timing {
   const running = flights.filter((flight) => runsAt(flight, frame));
   const ended = flights.filter((flight) => endedBy(flight, frame));
   const [active, done] = [new Map(running.map((flight) => [flight.move.who, flight])), new Map(ended.map((flight) => [flight.move.who, flight]))];
-  return { frame, active, ended: done, waiting: waitingAt(flights, frame) };
+  return { frame, active, ended: done, waiting: waitingAt(flights, frame, replay.entrances) };
 }
 
 /** Off screen waiting for its entrance, or on its spot while it is on stage. */
@@ -57,7 +57,7 @@ function feetAt(timing: Timing, where: Pick<Where, 'stage' | 'cast'>, character:
 }
 
 export function momentOf(scope: Scope): Moment {
-  const timing = timingOf(scope.flights, scope.frame);
+  const timing = timingOf(scope.flights, scope.frame, scope.replay);
   const placing = { stage: scope.stage, cast: castOf(scope.stage, scope.replay.base) };
   const characters = scope.replay.base.scene.characters.map(({ character }) => character);
   const feet = new Map(characters.flatMap((character) => {
