@@ -13,6 +13,7 @@ import {
   bigTextSchema,
   hudSchema,
 } from './sceneElementSchemas.ts';
+import { extraInSceneSchema, lightsSchema, propInSceneSchema, windSchema } from './stageSchemas.ts';
 import { colorSchema, characterIdSchema, domainMessage, nonEmptyText, validatedByDomain } from './refinements.ts';
 
 const characterInSceneSchema = z
@@ -74,6 +75,10 @@ const scenarioSchema = z
     effects: z.array(effectSchema).optional(),
     hud: hudSchema.optional(),
     highlight: bigTextSchema.optional(),
+    props: z.array(propInSceneSchema).optional(),
+    extras: z.array(extraInSceneSchema).optional(),
+    lights: lightsSchema.optional(),
+    wind: windSchema.optional(),
   })
   .strict();
 

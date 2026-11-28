@@ -3,6 +3,7 @@ import type { CharacterId } from '../values/CharacterId.ts';
 import { BeatText } from '../timeline/BeatText.ts';
 import type { Chapter } from './Chapter.ts';
 import type { Scene } from './Scene.ts';
+import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
 
 export const GAZES = ['camera', 'other', 'content'] as const;
 export type Gaze = (typeof GAZES)[number];
@@ -15,7 +16,8 @@ export type Reaction = Readonly<{ expression?: Expression; pose?: Pose; look?: G
 
 /** Beat (the old motor beat): applied when the narration reaches the k-th `[span]`; accepts scene fields. */
 export type Beat = Readonly<Record<string, unknown>> &
-  Readonly<{ expression?: Expression; pose?: Pose; sfx?: SoundEffect }>;
+  Readonly<{ expression?: Expression; pose?: Pose; sfx?: SoundEffect }> &
+  StageChanges;
 
 export type HoldAfter = Readonly<{ seconds: number; label: string }>;
 
@@ -34,7 +36,8 @@ export type LineData = Readonly<{
   holdAfter?: HoldAfter;
   reading?: number | false;
   sfx?: SoundEffect;
-}>;
+}> &
+  StageChanges;
 
 const NO_BEATS: readonly Beat[] = [];
 
@@ -113,5 +116,11 @@ export class Line {
 
   sfx(): SoundEffect | undefined {
     return this.#data.sfx;
+  }
+
+  /** The stage fields of the line (they fire at its start); `{}` when it has none. */
+  stageChanges(): StageChanges {
+    const present = STAGE_CHANGE_FIELDS.filter((field) => this.#data[field] !== undefined);
+    return Object.fromEntries(present.map((field) => [field, this.#data[field]]));
   }
 }

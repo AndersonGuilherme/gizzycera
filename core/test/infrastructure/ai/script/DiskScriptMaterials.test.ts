@@ -53,7 +53,7 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  assert.ok(reference.length < 14_000, `${reference.length}`);
+  assert.ok(reference.length < 24_000, `${reference.length}`);
   assert.equal(materials.voices()[0], 'serena');
 });
 

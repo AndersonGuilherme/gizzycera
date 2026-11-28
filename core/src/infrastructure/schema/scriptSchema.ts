@@ -4,6 +4,7 @@ import { SOUND_EFFECTS, GAZES } from '../../domain/script/Line.ts';
 import { backgroundSchema, sceneSchema } from './sceneSchema.ts';
 import { cameraSchema } from './sceneElementSchemas.ts';
 import { LineId } from '../../domain/values/LineId.ts';
+import { stageChangeShape } from './stageSchemas.ts';
 import { characterIdSchema, nonEmptyText, validatedByDomain } from './refinements.ts';
 
 const pose = z.enum(POSES);
@@ -18,7 +19,7 @@ const reactionSchema = z
 // The other scene fields a beat changes pass through; its background is checked like a scene's (the image path rules), and
 // so is its camera (the check measures the shakes a beat asks for).
 const beatSchema = z
-  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional() })
+  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional(), ...stageChangeShape })
   .passthrough();
 
 const holdSchema = z.object({ seconds: z.number().positive(), label: z.string() }).strict();
@@ -41,6 +42,7 @@ export const lineSchema = z
     // The reading hold when the line opens a scene: seconds, or false for none (absent: automatic, for code).
     reading: z.union([z.number().min(0), z.literal(false)]).optional(),
     sfx: sfx.optional(),
+    ...stageChangeShape,
   })
   .strict();
 

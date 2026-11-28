@@ -1,6 +1,7 @@
 import type { LessonScene } from './LessonScenes.ts';
 import type { ImageStyle } from '../scenario/ImageStyle.ts';
 import type { ImageCropJson } from '../scenario/ImageCrop.ts';
+import type { ExtraInScene, PropInScene, StageLight, WindJson } from './StageElements.ts';
 import type { Effect, Hud, CameraMoveJson, Point, BigText } from './SceneElements.ts';
 
 export const NAMED_POSITIONS = ['left', 'center', 'right'] as const;
@@ -34,6 +35,10 @@ export type ScenarioScene = Readonly<{
   effects?: readonly Effect[];
   hud?: Hud;
   highlight?: BigText;
+  props?: readonly PropInScene[];
+  extras?: readonly ExtraInScene[];
+  lights?: StageLight;
+  wind?: WindJson;
 }>;
 
 export type Scene = ScenarioScene | LessonScene;
