@@ -7,6 +7,7 @@ import { HEAD, MOUTH } from './measures.ts';
 import { skinOf, type Look } from './parameters.ts';
 import { SPECIES_OVERLAYS } from './species/speciesOverlays.ts';
 import type { MouthPaint } from './species/SpeciesOverlay.ts';
+import { mouthPath } from '../mouthPaths.ts';
 import { useSvgId } from '../svg.ts';
 
 const PAINT: MouthPaint = { inside: '#4a1119', tongue: '#e2707d', teeth: '#ffffff', lips: '#d0606f' };
@@ -15,30 +16,7 @@ const PAINT: MouthPaint = { inside: '#4a1119', tongue: '#e2707d', teeth: '#fffff
 const px = (units: number) => units * MOUTH.unit;
 const at = (x: number, y: number) => `${HEAD.x + px(x)},${MOUTH.y + px(y)}`;
 
-type Outline<Kind extends MouthOutline['kind']> = Extract<MouthOutline, { kind: Kind }>;
-
-const PATHS: Readonly<{ [Kind in MouthOutline['kind']]: (outline: Outline<Kind>) => string }> = {
-  pressed: ({ width }) => `M${at(-width / 2, 0)} L${at(width / 2, 0)}`,
-  line: ({ width, tilt, bend }) => `M${at(-width / 2, tilt / 2)} Q${at(0, bend)} ${at(width / 2, -tilt / 2)}`,
-  wave: ({ width, tilt, wave }) => `M${at(-width / 2, tilt / 2)} Q${at(-width / 4, tilt / 2 - wave)} ${at(0, 0)} T${at(width / 2, -tilt / 2)}`,
-  cubic: ({ width, tilt, upper, lower }) => {
-    const [left, right] = [-width / 2, width / 2];
-    return `M${at(left, 0)} C${at(left + 2, upper)} ${at(right - 2, upper)} ${at(right, -tilt / 2)}`
-      + ` C${at(right - 1, lower)} ${at(left + 1, lower)} ${at(left, 0)} Z`;
-  },
-  oval: ({ width, height, center }) => {
-    const [rx, ry] = [px(width / 2), px(height / 2)];
-    return `M${at(-width / 2, center)} A${rx},${ry} 0 1,0 ${at(width / 2, center)} A${rx},${ry} 0 1,0 ${at(-width / 2, center)} Z`;
-  },
-  rounded: ({ width, height, center, corner }) => {
-    const [x0, y0, x1, y1] = [-width / 2, center - height / 2, width / 2, center + height / 2];
-    return `M${at(x0 + corner, y0)} L${at(x1 - corner, y0)} Q${at(x1, y0)} ${at(x1, y0 + corner)} L${at(x1, y1 - corner)}`
-      + ` Q${at(x1, y1)} ${at(x1 - corner, y1)} L${at(x0 + corner, y1)} Q${at(x0, y1)} ${at(x0, y1 - corner)}`
-      + ` L${at(x0, y0 + corner)} Q${at(x0, y0)} ${at(x0 + corner, y0)} Z`;
-  },
-};
-
-const pathOf = (outline: MouthOutline) => (PATHS[outline.kind] as (outline: MouthOutline) => string)(outline);
+const pathOf = (outline: MouthOutline) => mouthPath(outline, at, px);
 
 const Band: FC<Readonly<{ rect: Rect; fill: string }>> = ({ rect, fill }) =>
   <rect x={HEAD.x + px(rect.x)} y={MOUTH.y + px(rect.y)} width={px(rect.width)} height={px(rect.height)} fill={fill} />;

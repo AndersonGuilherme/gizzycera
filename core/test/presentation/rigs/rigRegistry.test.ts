@@ -101,5 +101,23 @@ test('the catalog gives each Gizzy character its reach: tall hats and a floating
 
 test('the registry gives the gizzy rig for its former id (giz), so a cast or sheet written before the rename still draws', () => {
   assert.equal(rigRegistry.get('giz'), rigRegistry.get('gizzy'));
-  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style']);
+  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped']);
+});
+
+test('the four-legged rig comes registered with its animals as an option list (the cat first) and auto colours', () => {
+  const { parameters, name, hand } = rigRegistry.get('quadruped');
+  assert.deepEqual(name, { 'pt-BR': 'Quatro patas', en: 'Four-legged' });
+  assert.equal(parameters.animal!.type, 'option');
+  assert.ok(parameters.animal!.options!.includes('cat'));
+  assert.equal(parameters.animal!.defaultValue, 'cat');
+  for (const color of ['coat', 'accent', 'eyeColor']) assert.deepEqual(parameters[color], { type: 'color', defaultValue: 'auto' }, color);
+  assert.deepEqual(parameters.chalk, { type: 'boolean', defaultValue: true });
+  assert.deepEqual(Object.keys(parameters).sort(), ['accent', 'animal', 'chalk', 'coat', 'eyeColor']);
+  assert.equal(hand, undefined, 'no hands: nothing can be held');
+});
+
+test('the four-legged rig stands in the shared frame: the same view box and feet as Gizzy, the head from its design', () => {
+  const [quadruped, gizzy] = [rigRegistry.get('quadruped').stance, rigRegistry.get('gizzy').stance];
+  assert.deepEqual([quadruped.viewBox, quadruped.feet], [gizzy.viewBox, gizzy.feet]);
+  assert.ok(quadruped.head!.y > gizzy.head!.y + gizzy.head!.height, 'an animal head sits far below a person\'s');
 });

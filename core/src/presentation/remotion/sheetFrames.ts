@@ -1,0 +1,25 @@
+import type { Rectangle } from '../../domain/layout/Box.ts';
+import type { Point } from '../../domain/script/SceneElements.ts';
+import { quadrupedDefinition } from '../rigs/quadruped/parameters.ts';
+
+/**
+ * Where the character sheet looks on a rig's drawing (rig units): the face for the expressions, the mouth for the
+ * visemes and the feet for the full-figure cards, and how much each zooms in on the person-sized drawing.
+ */
+export type SheetFrame = Readonly<{ face: Point; mouth: Point; feet: Point; zoom: number; figure: number }>;
+
+// The people rigs: the head of the shared frame (centre 200, 165), the mouth below it, the soles at 590.
+const PERSON: SheetFrame = { face: { x: 200, y: 165 }, mouth: { x: 200, y: 220 }, feet: { x: 200, y: 590 }, zoom: 1, figure: 1 };
+const PERSON_HEAD = 256;
+
+// An animal is much smaller than a person: the face cards zoom to its head, the figure cards to its whole body.
+function animalFrame(head: Rectangle, figure: number, middle: number): SheetFrame {
+  const face = { x: head.x + head.width / 2, y: head.y + head.height / 2 };
+  return { face, mouth: { x: face.x, y: head.y + head.height * 0.8 }, feet: { x: middle, y: 590 }, zoom: PERSON_HEAD / head.width, figure };
+}
+
+const FRAMES: Readonly<Record<string, SheetFrame>> = {
+  quadruped: animalFrame(quadrupedDefinition.stance.head!, 1.4, 210),
+};
+
+export const sheetFrameOf = (rig: string): SheetFrame => FRAMES[rig] ?? PERSON;

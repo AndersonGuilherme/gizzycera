@@ -1,6 +1,7 @@
 import { currentRigId } from '../../domain/cast/formerRigIds.ts';
 import { gizzyDefinition } from './gizzy/parameters.ts';
 import { liaStyleDefinition } from './lia-style/parameters.ts';
+import { quadrupedDefinition } from './quadruped/parameters.ts';
 import type { RigDefinition } from './RigModel.ts';
 
 /** Rigs by id. The same registry serves the definitions (Node) and the models with a component (Remotion). */
@@ -33,4 +34,4 @@ export class RigRegistry<Rig extends RigDefinition> {
 }
 
 /** The definitions, in plain `.ts`: the CLI imports this module without loading React or `.tsx`. */
-export const rigRegistry = RigRegistry.with<RigDefinition>([gizzyDefinition, liaStyleDefinition]);
+export const rigRegistry = RigRegistry.with<RigDefinition>([gizzyDefinition, liaStyleDefinition, quadrupedDefinition]);

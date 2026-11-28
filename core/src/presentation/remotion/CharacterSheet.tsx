@@ -2,10 +2,12 @@ import type { FC } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { EXPRESSIONS, POSES } from '../../domain/cast/PoseAndExpression.ts';
 import { Species } from '../../domain/character/species/Species.ts';
+import type { Point } from '../../domain/script/SceneElements.ts';
 import type { Viseme } from '../../domain/speech/Visemes.ts';
 import type { RigModel, ValidatedParameters } from '../rigs/RigModel.ts';
 import { rigModels } from '../rigs/rigModels.ts';
 import { BOARD, Card, FONT, INK, Placed, Section, stillState } from './sheetParts.tsx';
+import { sheetFrameOf, type SheetFrame } from './sheetFrames.ts';
 import { VARIATIONS } from './sheetVariations.ts';
 
 export type CharacterSheetProps = Readonly<{ rig: string; character?: string; parameters?: ValidatedParameters }>;
@@ -17,19 +19,23 @@ const VISEMES: readonly (readonly [Viseme, string])[] = [
   ['O', 'O  o ó'], ['U', 'U  u'], ['F', 'F  f v'], ['C', 'C  consoante'],
 ];
 
-// Drawing origin: the rig's view box starts at (-60, -30) units, so the head center (200, 165) sits at (260, 195) × scale.
-const scaleOf = (height: number) => height / 630;
+type Sheet = Readonly<{ model: RigModel; parameters: ValidatedParameters; frame: SheetFrame }>;
 
-type Sheet = Readonly<{ model: RigModel; parameters: ValidatedParameters }>;
+// The rig's view box starts at (-60, -30) units and is 630 tall: where to put a drawing `height` tall so that its
+// point `focus` (rig units) lands on (`x`, `y`) of the card.
+function placeOf(focus: Point, height: number, at: Point) {
+  const scale = height / 630;
+  return { left: at.x - (focus.x + 60) * scale, top: at.y - (focus.y + 30) * scale };
+}
 
-const Expressions: FC<Sheet> = ({ model, parameters }) => {
-  const [height, card] = [340, { width: 176, height: 196 }];
-  const scale = scaleOf(height);
+const Expressions: FC<Sheet> = ({ model, parameters, frame }) => {
+  const [height, card] = [340 * frame.zoom, { width: 176, height: 196 }];
+  const place = placeOf(frame.face, height, { x: card.width / 2, y: card.height * 0.56 });
   return (
     <Section title="EXPRESSÕES">
       {EXPRESSIONS.map((expression, index) => (
         <Card key={expression} {...card} label={EXPRESSION_LABELS[index] ?? expression} clip>
-          <Placed left={card.width / 2 - 260 * scale} top={card.height * 0.56 - 195 * scale}>
+          <Placed {...place}>
             <model.Component state={stillState({ expression })} parameters={parameters} height={height} side={1} />
           </Placed>
         </Card>
@@ -38,14 +44,14 @@ const Expressions: FC<Sheet> = ({ model, parameters }) => {
   );
 };
 
-const Poses: FC<Sheet> = ({ model, parameters }) => {
-  const [height, card] = [258, { width: 176, height: 270 }];
-  const scale = scaleOf(height);
+const Poses: FC<Sheet> = ({ model, parameters, frame }) => {
+  const [height, card] = [258 * frame.figure, { width: 176, height: 270 }];
+  const place = placeOf(frame.feet, height, { x: card.width / 2, y: card.height - 4 });
   return (
     <Section title="POSES">
       {POSES.map((pose, index) => (
         <Card key={pose} {...card} label={POSE_LABELS[index] ?? pose}>
-          <Placed left={card.width / 2 - 260 * scale} top={card.height - 620 * scale - 4}>
+          <Placed {...place}>
             <model.Component state={stillState({ pose })} parameters={parameters} height={height} side={1} />
           </Placed>
         </Card>
@@ -54,14 +60,14 @@ const Poses: FC<Sheet> = ({ model, parameters }) => {
   );
 };
 
-const Visemes: FC<Sheet> = ({ model, parameters }) => {
-  const [height, card] = [400, { width: 170, height: 124 }];
-  const scale = scaleOf(height);
+const Visemes: FC<Sheet> = ({ model, parameters, frame }) => {
+  const [height, card] = [400 * frame.zoom, { width: 170, height: 124 }];
+  const place = placeOf(frame.mouth, height, { x: card.width / 2, y: card.height / 2 });
   return (
     <Section title="VISEMAS (BOCA NA FALA)" style={{ width: 910 }} wrap>
       {VISEMES.map(([viseme, label]) => (
         <Card key={viseme} {...card} label={label} clip>
-          <Placed left={card.width / 2 - 260 * scale} top={card.height / 2 - 250 * scale}>
+          <Placed {...place}>
             <model.Component state={stillState({ viseme })} parameters={parameters} height={height} side={1} />
           </Placed>
         </Card>
@@ -73,15 +79,15 @@ const Visemes: FC<Sheet> = ({ model, parameters }) => {
 // A creature keeps its own skin, so its variation cards name only the head shape.
 const isCreature = (parameters: ValidatedParameters) => parameters.species !== undefined && parameters.species !== Species.DEFAULT;
 
-const Variations: FC<Sheet> = ({ model, parameters }) => {
-  const [height, card] = [282, { width: 214, height: 300 }];
-  const scale = scaleOf(height);
+const Variations: FC<Sheet> = ({ model, parameters, frame }) => {
+  const [height, card] = [282 * frame.figure, { width: 214, height: 300 }];
+  const place = placeOf(frame.feet, height, { x: card.width / 2, y: card.height - 4 });
   const creature = isCreature(parameters);
   return (
     <Section title="VARIAÇÕES (PARÂMETROS)" style={{ width: 920 }}>
       {(VARIATIONS[model.id] ?? []).map((variation) => (
         <Card key={variation.label} {...card} label={creature ? variation.head ?? variation.label : variation.label}>
-          <Placed left={card.width / 2 - 260 * scale} top={card.height - 620 * scale - 4}>
+          <Placed {...place}>
             <model.Component state={stillState(variation)} parameters={{ ...parameters, ...variation.parameters }} height={height} side={variation.side} id={variation.label} />
           </Placed>
         </Card>
@@ -92,7 +98,7 @@ const Variations: FC<Sheet> = ({ model, parameters }) => {
 
 /** The character sheet: every expression, pose and viseme, plus outfit and hair variations, on one 1920×1080 frame. */
 export const CharacterSheet: FC<CharacterSheetProps> = ({ rig, parameters = {} }) => {
-  const sheet = { model: rigModels.get(rig), parameters };
+  const sheet = { model: rigModels.get(rig), parameters, frame: sheetFrameOf(rig) };
   return (
     <AbsoluteFill style={{ background: BOARD, padding: '18px 32px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={{ fontFamily: FONT, fontSize: 32, fontWeight: 700, color: INK }}>

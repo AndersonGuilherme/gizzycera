@@ -1,0 +1,52 @@
+import { cyclePhase, cycleWave } from './Gait.ts';
+
+/**
+ * A four-legged body at one moment, in its drawing units: each leg's turn around its shoulder or hip (front-near,
+ * front-far, back-near, back-far; positive swings the foot back), the body's lift (negative is up), the tail's turn
+ * around its base and the head's tilt, in degrees.
+ */
+export type QuadrupedPose = Readonly<{ legs: readonly [number, number, number, number]; bodyY: number; tail: number; headTilt: number }>;
+export type QuadrupedGaitName = 'idle' | 'walk' | 'hop';
+
+/** How often each gait cycles. */
+export const QUADRUPED_GAITS: Readonly<Record<QuadrupedGaitName, Readonly<{ hertz: number }>>> = {
+  idle: { hertz: 0.5 }, walk: { hertz: 1.6 }, hop: { hertz: 1.2 },
+};
+
+// The lifts are written `0 - x` so a body on the ground is at a plain 0, not -0.
+const WALK = { swing: 18, bob: 3, tail: 5, nod: 2 } as const;
+const IDLE = { tail: 8, breath: 1.2 } as const;
+const HOP = { height: 18, tuck: 24, tail: 14 } as const;
+
+const STILL_LEGS = [0, 0, 0, 0] as const;
+
+// The near and far legs of a pair swing against each other, and the front-near leg steps with the back-far one.
+function walk(seconds: number): QuadrupedPose {
+  const { hertz } = QUADRUPED_GAITS.walk;
+  const swing = WALK.swing * cycleWave(seconds, hertz);
+  const nod = WALK.nod * cycleWave(seconds, 2 * hertz);
+  return { legs: [swing, -swing, -swing, swing], bodyY: 0 - WALK.bob * Math.abs(cycleWave(seconds, hertz)), tail: WALK.tail * cycleWave(seconds, hertz), headTilt: nod };
+}
+
+// Legs still, the tail swaying, the body rising a little with each breath.
+function idle(seconds: number): QuadrupedPose {
+  const { hertz } = QUADRUPED_GAITS.idle;
+  const breath = (1 - Math.cos(2 * Math.PI * cyclePhase(seconds, hertz))) / 2;
+  return { legs: STILL_LEGS, bodyY: 0 - IDLE.breath * breath, tail: IDLE.tail * cycleWave(seconds, hertz), headTilt: 0 };
+}
+
+// One hop per cycle: up in an arch and down, the front legs folding back and the back legs forward while in the air.
+function hop(seconds: number): QuadrupedPose {
+  const air = Math.sin(Math.PI * cyclePhase(seconds, QUADRUPED_GAITS.hop.hertz));
+  const tuck = HOP.tuck * air;
+  return { legs: [tuck, tuck, -tuck, -tuck], bodyY: 0 - HOP.height * air, tail: HOP.tail * air, headTilt: 0 };
+}
+
+const GAITS: Readonly<Record<QuadrupedGaitName, (seconds: number) => QuadrupedPose>> = { idle, walk, hop };
+
+/** The four-legged gaits as pure functions of the time: the same second always gives the same pose. */
+export class QuadrupedGait {
+  static at(gait: QuadrupedGaitName, seconds: number): QuadrupedPose {
+    return GAITS[gait](seconds);
+  }
+}

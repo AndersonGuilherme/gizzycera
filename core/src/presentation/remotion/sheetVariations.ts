@@ -44,5 +44,13 @@ const LIA_STYLE: readonly Variation[] = [
   },
 ];
 
+/** Four-legged recolours: coat, patches and eyes, and one without the chalk line. */
+const QUADRUPED: readonly Variation[] = [
+  { label: 'cinza · branco', pose: 'wave', expression: 'happy', side: 1, parameters: { coat: '#7d828c', accent: '#f1ede4', eyeColor: '#d9a63a' } },
+  { label: 'escuro · creme', pose: 'think', expression: 'skeptical', side: -1, parameters: { coat: '#3b3532', accent: '#d8c7ab', eyeColor: '#8cc152' } },
+  { label: 'creme · ruivo', pose: 'celebrate', expression: 'excited', side: 1, parameters: { coat: '#efe6d4', accent: '#c9793e', eyeColor: '#4f8fd6' } },
+  { label: 'sem giz', pose: 'shrug', expression: 'confused', side: 1, parameters: { chalk: false } },
+];
+
 /** Parameter variations shown on the sheet, per rig (each rig has its own parameters). */
-export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE };
+export const VARIATIONS: Readonly<Record<string, readonly Variation[]>> = { gizzy: GIZZY, 'lia-style': LIA_STYLE, quadruped: QUADRUPED };

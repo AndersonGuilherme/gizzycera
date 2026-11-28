@@ -10,10 +10,11 @@ import { propAsset } from '../props/propLibrary.ts';
 import { PropView } from '../props/PropView.tsx';
 import { rigModels } from '../rigs/rigModels.ts';
 import { shade } from '../rigs/svg.ts';
+import { AnimalCard } from './AnimalCard.tsx';
 import { BOARD, FONT, INK, stillState } from './sheetParts.tsx';
 
-/** A contact sheet of library items (`ids`), each beside a Gizzy for scale. Task 18 adds `kind: 'animals'`. */
-export type LibrarySheetProps = Readonly<{ title: string; kind: 'props'; ids: readonly string[] }>;
+/** A contact sheet of library items (`ids`), props or animals, each beside a Gizzy for scale. */
+export type LibrarySheetProps = Readonly<{ title: string; kind: 'props' | 'animals'; ids: readonly string[] }>;
 
 const SIZE = { width: 1920, height: 1080 };
 const MARGIN = { side: 32, top: 92, bottom: 24 };
@@ -99,27 +100,39 @@ const Caption: FC<Readonly<{ asset: PropAsset }>> = ({ asset }) => (
   </div>
 );
 
-const Card: FC<Readonly<{ id: string; size: Size }>> = ({ id, size }) => {
+const PropCard: FC<Readonly<{ id: string; size: Size }>> = ({ id, size }) => {
   const asset = propAsset(id);
   return (
-    <div style={{ ...size, background: CARD, borderRadius: 22, position: 'relative', overflow: 'hidden', boxShadow: '0 3px 8px rgba(0,0,0,0.3)' }}>
+    <>
       {asset && <Stage asset={asset} size={size} />}
       {asset ? <Caption asset={asset} /> : <div style={{ ...text(26, INK), marginTop: size.height / 2 - 20 }}>"{id}" não está na biblioteca</div>}
+    </>
+  );
+};
+
+const CARDS: Readonly<Record<LibrarySheetProps['kind'], FC<Readonly<{ id: string; size: Size }>>>> = { props: PropCard, animals: AnimalCard };
+const SHELVES: Readonly<Record<LibrarySheetProps['kind'], string>> = { props: 'biblioteca de objetos', animals: 'biblioteca de animais' };
+
+const Card: FC<Readonly<{ id: string; size: Size; kind: LibrarySheetProps['kind'] }>> = ({ id, size, kind }) => {
+  const Inside = CARDS[kind];
+  return (
+    <div style={{ ...size, background: CARD, borderRadius: 22, position: 'relative', overflow: 'hidden', boxShadow: '0 3px 8px rgba(0,0,0,0.3)' }}>
+      <Inside id={id} size={size} />
     </div>
   );
 };
 
-/** A gallery of library items for review: each at its default and a darker recolour, beside a Gizzy for scale. */
-export const LibrarySheet: FC<LibrarySheetProps> = ({ title, ids }) => {
+/** A gallery of library items for review: each at its default and a recolour, beside a Gizzy for scale (animals also walk). */
+export const LibrarySheet: FC<LibrarySheetProps> = ({ title, kind, ids }) => {
   const area = { width: SIZE.width - 2 * MARGIN.side, height: SIZE.height - MARGIN.top - MARGIN.bottom };
   const { columns, card } = GalleryGrid.for(Math.max(1, ids.length), area, GAP);
   return (
     <AbsoluteFill style={{ background: BOARD, padding: `24px ${MARGIN.side}px ${MARGIN.bottom}px` }}>
       <div style={{ fontFamily: FONT, fontSize: 36, fontWeight: 700, color: INK, height: MARGIN.top - 24 }}>
-        Gizzycera <span style={{ fontWeight: 400, color: MUTED }}>· biblioteca de objetos · {title}</span>
+        Gizzycera <span style={{ fontWeight: 400, color: MUTED }}>· {SHELVES[kind]} · {title}</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, ${card.width}px)`, gap: GAP }}>
-        {ids.map((id) => <Card key={id} id={id} size={card} />)}
+        {ids.map((id) => <Card key={id} id={id} size={card} kind={kind} />)}
       </div>
     </AbsoluteFill>
   );
