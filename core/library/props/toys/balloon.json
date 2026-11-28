@@ -1,13 +1,48 @@
 {
   "id": "balloon",
-  "names": { "pt-BR": "balão", "en": "balloon" },
+  "names": {
+    "pt-BR": "balão",
+    "en": "balloon"
+  },
   "group": "toys",
-  "tags": { "pt-BR": ["brinquedo", "festa", "bexiga", "aniversário"], "en": ["toy", "party", "birthday"] },
+  "tags": {
+    "pt-BR": [
+      "brinquedo",
+      "festa",
+      "bexiga",
+      "aniversário"
+    ],
+    "en": [
+      "toy",
+      "party",
+      "birthday"
+    ]
+  },
   "size": 0.5,
-  "ground": { "x": 28, "y": 138 },
-  "anchors": { "grip": { "x": 28, "y": 138 } },
-  "colors": { "main": "#f07aa0", "string": "#f3efe2" },
-  "motions": { "bob": {}, "sway": {} },
+  "ground": {
+    "x": 28,
+    "y": 138
+  },
+  "cover": {
+    "x": 2,
+    "y": 2,
+    "width": 52,
+    "height": 63
+  },
+  "anchors": {
+    "grip": {
+      "x": 28,
+      "y": 138
+    }
+  },
+  "colors": {
+    "main": "#f07aa0",
+    "string": "#f3efe2"
+  },
+  "motions": {
+    "bob": {},
+    "sway": {}
+  },
   "wind": "sway",
   "layer": "front"
 }

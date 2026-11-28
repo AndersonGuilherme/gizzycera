@@ -4,6 +4,8 @@ import { PROP_LAYERS, PROP_MOTIONS } from '../../../domain/script/StageElements.
 
 const text = z.string().trim().min(1, 'não pode ser vazio');
 const point = z.object({ x: z.number(), y: z.number() }).strict();
+const length = z.number().positive('precisa ser maior que 0');
+const box = z.object({ x: z.number(), y: z.number(), width: length, height: length }).strict();
 const motion = z.object({ parts: z.array(text).min(1).optional(), angle: z.number().optional(), squeeze: z.number().min(0).max(1).optional() }).strict();
 const motionName = z.enum(PROP_MOTIONS, { error: `use um destes movimentos: ${PROP_MOTIONS.join(', ')}` });
 
@@ -15,6 +17,8 @@ export const sidecarSchema = z.object({
   tags: z.object({ 'pt-BR': z.array(text).min(1, 'dê pelo menos uma'), en: z.array(text).min(1, 'dê pelo menos uma') }).strict(),
   size: z.number().positive('precisa ser maior que 0').max(3, 'no máximo 3 (vezes a altura de uma pessoa)'),
   ground: point,
+  pivot: point.optional(),
+  cover: box.optional(),
   anchors: z.record(text, point),
   colors: z.record(text, z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use #rrggbb')),
   motions: z.partialRecord(motionName, motion),

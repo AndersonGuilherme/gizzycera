@@ -830,6 +830,9 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   no desenho: o `PropView` traça o `ChalkLine` na hora, com semente por instância. O `.json` (estrito) traz `id`, `names`
   (pt-BR/en), `group`, `tags` (pt-BR/en), `size` (× a altura de uma pessoa desenhada), `ground`, `anchors` (`grip` é onde a
   mão segura), `colors` (o valor padrão de cada cor do desenho), `motions` (`{ "spin": { "parts": ["ball"] } }`), e
-  opcionais `wind`, `travel` e `layer` (`front` por padrão). `npm run library` confere os pares e gera
+  opcionais `wind`, `travel`, `layer` (`front` por padrão), `pivot` (o ponto em torno do qual o objeto inteiro balança e
+  se inclina; sem ele, o `ground`: a pipa balança pela amarração e fica de pé pela ponta da rabiola) e `cover` (`{ x, y,
+  width, height }` dentro do viewBox: a parte que pode tapar um rosto, como a copa do guarda-chuva; o `check` usa só
+  ela, e o desenho inteiro quando não há `cover`). `npm run library` confere os pares e gera
   `src/presentation/props/library/propLibrary.generated.ts` (um teste falha se ele estiver desatualizado). A folha para
   revisar: `npx remotion still src/presentation/remotion/index.ts LibrarySheet output/library.png --props='{"title":"lote","kind":"props","ids":["ball"]}'`.

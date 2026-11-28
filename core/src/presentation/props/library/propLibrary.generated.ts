@@ -262,6 +262,12 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
       "x": 28,
       "y": 138
     },
+    "cover": {
+      "x": 2,
+      "y": 2,
+      "width": 52,
+      "height": 63
+    },
     "anchors": {
       "grip": {
         "x": 28,
@@ -1078,7 +1084,17 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     "size": 0.45,
     "ground": {
       "x": 32,
+      "y": 108
+    },
+    "pivot": {
+      "x": 32,
       "y": 34
+    },
+    "cover": {
+      "x": 4,
+      "y": 2,
+      "width": 56,
+      "height": 62
     },
     "anchors": {
       "grip": {
@@ -1638,15 +1654,21 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         "weather"
       ]
     },
-    "size": 0.9,
+    "size": 1,
     "ground": {
       "x": 58,
-      "y": 188
+      "y": 209
+    },
+    "cover": {
+      "x": 5,
+      "y": 1,
+      "width": 120,
+      "height": 55
     },
     "anchors": {
       "grip": {
         "x": 65,
-        "y": 178
+        "y": 199
       }
     },
     "colors": {
@@ -1662,12 +1684,12 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
       "x": 0,
       "y": 0,
       "width": 130,
-      "height": 190
+      "height": 211
     },
     "art": {
       "shapes": [
         {
-          "d": "M65,52 L65,174",
+          "d": "M65,52 L65,195",
           "fill": "none",
           "chalk": true,
           "stroke": {
@@ -1678,7 +1700,7 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
           }
         },
         {
-          "d": "M65,170 L65,179 C65,189 52,190 51,180",
+          "d": "M65,191 L65,200 C65,210 52,211 51,201",
           "fill": "none",
           "chalk": true,
           "stroke": {

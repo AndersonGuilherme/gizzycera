@@ -37,3 +37,8 @@ test("an animal's box is its rig's stance on its spot; without a stance it has n
   assert.deepEqual({ front: cat!.front, held: cat!.held }, { front: true, held: false });
   assert.deepEqual(ElementBoxes.of(viewOf([], [extra]), new FakeSceneLibrary()), []);
 });
+
+test('a prop with a declared cover is judged by that cover only (an umbrella by its canopy, not its shaft)', () => {
+  const [umbrella] = ElementBoxes.of(viewOf([placed('umbrella', { heldBy: 'nina' })]), new FakeSceneLibrary());
+  assert.deepEqual(rectangle(umbrella!.box), { x: 400, y: 600, width: 200, height: 60 });
+});

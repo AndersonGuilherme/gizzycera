@@ -17,7 +17,7 @@ const NO_STANCES: AnimalStances = () => undefined;
 function propBox(prop: PlacedProp, facts: ElementLookup): ElementBox[] {
   const known = facts.prop(prop.prop);
   if (known === undefined) return [];
-  const box = Box.of(`objeto ${prop.id}`, PropFrame.of(known).rectangleFor(prop.ground, prop.height));
+  const box = Box.of(`objeto ${prop.id}`, PropFrame.of(known).coverFor(prop.ground, prop.height));
   return [{ id: prop.id, box, front: prop.layer === 'front', held: prop.heldBy !== undefined }];
 }
 

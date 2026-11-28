@@ -76,3 +76,11 @@ test('a swaying or fluttering part inside another one that sways or flutters is 
   const [alone] = await readLibrary(await brokenLibrary({ motions: { sway: {}, flutter: { parts: ['knob'] }, open: { parts: ['lid'] } } }));
   assert.deepEqual(alone!.motions.flutter, { parts: ['knob'] });
 });
+
+test('a cover or a pivot outside the view box, or an empty cover, is a readable error', async () => {
+  await assert.rejects(readLibrary(await brokenLibrary({ cover: { x: 0, y: 0, width: 100, height: 140 } })), /"cover" fica fora do viewBox/);
+  await assert.rejects(readLibrary(await brokenLibrary({ cover: { x: 10, y: 10, width: 0, height: 20 } })), /sample\.json: cover\.width/);
+  await assert.rejects(readLibrary(await brokenLibrary({ pivot: { x: 150, y: 50 } })), /"pivot" fica fora do viewBox/);
+  const [sample] = await readLibrary(await brokenLibrary({ cover: { x: 0, y: 0, width: 100, height: 40 }, pivot: { x: 50, y: 20 } }));
+  assert.deepEqual([sample!.cover, sample!.pivot], [{ x: 0, y: 0, width: 100, height: 40 }, { x: 50, y: 20 }]);
+});

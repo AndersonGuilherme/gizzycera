@@ -29,6 +29,10 @@ export type PropFacts = Readonly<{
   viewBox: Rectangle;
   /** The point that stands on the floor (or the place it is put). */
   ground: Point;
+  /** The point the whole item turns around (sway, lean); the ground point when absent. */
+  pivot?: Point;
+  /** The part of the drawing that can hide a face (an umbrella's canopy); the whole view box when absent. */
+  cover?: Rectangle;
   anchors: Readonly<Record<string, Point>>;
   /** The default colour of each slot. */
   colors: Readonly<Record<string, string>>;

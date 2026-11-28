@@ -34,7 +34,7 @@ function coversFace({ project, prop, spot, facts }: Holding, pose: Pose): boolea
   const [frame, palm] = [PropFrame.of(known), stance.pointFor(spot, hand)];
   // As the renderer hangs it: by its grip, or by its ground point when it has none.
   const ground = Object.hasOwn(known.anchors, GRIP) ? frame.groundFor(GRIP, palm, prop.height) : palm;
-  return stance.headBoxFor(spot).overlaps(Box.of(`objeto ${prop.id}`, frame.rectangleFor(ground, prop.height)));
+  return stance.headBoxFor(spot).overlaps(Box.of(`objeto ${prop.id}`, frame.coverFor(ground, prop.height)));
 }
 
 /**

@@ -39,8 +39,15 @@ function nestedLeans(parts: readonly PropPart[], leaning: ReadonlySet<string>, a
 }
 
 function checkPoints(sidecar: Sidecar, drawing: ParsedPropSvg): string[] {
-  const points = [['ground', sidecar.ground] as const, ...Object.entries(sidecar.anchors)];
+  const pivot = sidecar.pivot === undefined ? [] : [['pivot', sidecar.pivot] as const];
+  const points = [['ground', sidecar.ground] as const, ...pivot, ...Object.entries(sidecar.anchors)];
   return points.filter(([, point]) => !inside(point, drawing.viewBox)).map(([name]) => `"${name}" fica fora do viewBox`);
+}
+
+function checkCover({ cover }: Sidecar, drawing: ParsedPropSvg): string[] {
+  if (cover === undefined) return [];
+  const far = { x: cover.x + cover.width, y: cover.y + cover.height };
+  return inside(cover, drawing.viewBox) && inside(far, drawing.viewBox) ? [] : ['"cover" fica fora do viewBox'];
 }
 
 function checkPlace(sidecar: Sidecar, group: string, id: string): string[] {
@@ -65,7 +72,7 @@ async function readAsset(folder: string, group: string, svgName: string): Promis
   const jsonPath = join(folder, group, `${id}.json`);
   const drawing = parsePropSvg(await readFile(join(folder, group, svgName), 'utf8'), join(group, svgName));
   const sidecar = parseSidecar(await readSidecar(jsonPath), jsonPath);
-  const problems = [...checkPlace(sidecar, group, id), ...checkSlots(sidecar, drawing), ...checkMotions(sidecar, drawing), ...checkLeans(sidecar, drawing), ...checkPoints(sidecar, drawing)];
+  const problems = [...checkPlace(sidecar, group, id), ...checkSlots(sidecar, drawing), ...checkMotions(sidecar, drawing), ...checkLeans(sidecar, drawing), ...checkPoints(sidecar, drawing), ...checkCover(sidecar, drawing)];
   if (problems.length > 0) throw new Error(problems.map((problem) => `${jsonPath}: ${problem}`).join('\n'));
   return { ...sidecar, viewBox: drawing.viewBox, art: drawing.art };
 }

@@ -19,6 +19,10 @@ const PROPS: readonly PropFacts[] = [
     id: 'kite', names: names('pipa', 'kite'), group: 'toys', tags: tags('pipa', 'kite'), size: 0.45, viewBox: BOX, ground: GROUND,
     anchors: { grip: { x: 50, y: 95 } }, colors: {}, motions: { flutter: { parts: ['tail'] } }, wind: 'flutter', layer: 'front',
   },
+  {
+    id: 'umbrella', names: names('guarda-chuva', 'umbrella'), group: 'home', tags: tags('chuva', 'rain'), size: 0.9, viewBox: BOX, ground: GROUND,
+    anchors: { grip: { x: 50, y: 95 } }, colors: {}, motions: {}, layer: 'front', cover: { x: 0, y: 0, width: 100, height: 30 },
+  },
 ];
 
 const ANIMALS: readonly AnimalFacts[] = [
@@ -28,7 +32,7 @@ const ANIMALS: readonly AnimalFacts[] = [
   },
 ];
 
-/** Three props (`ball` and `kite` can be held, `door` opens behind) and one animal, `cat`, on the rig `test-animal`. */
+/** Four props (`ball`, `kite` and `umbrella` can be held, `door` opens behind; only the umbrella's canopy covers) and one animal, `cat`, on the rig `test-animal`. */
 export class FakeSceneLibrary implements SceneLibrary {
   prop(id: string): PropFacts | undefined {
     return PROPS.find((prop) => prop.id === id);

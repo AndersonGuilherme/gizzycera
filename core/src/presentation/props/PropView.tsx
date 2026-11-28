@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { Silhouette, type Point } from '../../domain/drawing/Silhouette.ts';
 import type { PartPose, PartPoses } from '../../domain/stage/PartPose.ts';
+import { PropFrame } from '../../domain/stage/PropFrame.ts';
 import { CHALK, ChalkLine } from '../drawing/ChalkLine.tsx';
 import type { PropAsset, PropPart, PropShape } from './PropArt.ts';
 import { colorOf, paletteOf, type Palette } from './propPaint.ts';
@@ -61,7 +62,7 @@ export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors
   return (
     <svg viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`} width={(height * viewBox.width) / viewBox.height} height={height} style={{ overflow: 'visible' }}>
       <g transform={mirror}>
-        <Posed pose={poses['']} pivot={ground}>
+        <Posed pose={poses['']} pivot={PropFrame.of(asset).pivot()}>
           <Shapes shapes={art.shapes} part="" drawing={drawing} />
           {art.parts.map((part) => <PartView key={part.id} part={part} drawing={drawing} />)}
         </Posed>

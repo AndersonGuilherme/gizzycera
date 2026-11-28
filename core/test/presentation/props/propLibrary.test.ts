@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Silhouette } from '../../../src/domain/drawing/Silhouette.ts';
 import { PROP_GROUPS } from '../../../src/domain/stage/ElementFacts.ts';
+import { PropFrame } from '../../../src/domain/stage/PropFrame.ts';
 import { libraryModule, readLibrary } from '../../../src/presentation/cli/library/buildLibrary.ts';
 import type { PropArt, PropShape } from '../../../src/presentation/props/PropArt.ts';
 import { PROP_ASSETS, propAsset } from '../../../src/presentation/props/propLibrary.ts';
@@ -39,4 +40,25 @@ test('every id of the objects batch A sheet is in the library', async () => {
   const ids = new Set(PROP_ASSETS.map(({ id }) => id));
   assert.equal(sheet.ids.length, 13);
   sheet.ids.forEach((id) => assert.ok(ids.has(id), id));
+});
+
+test('a kite on the floor stands on the bottom of its drawing, and sways (held or not) around its bridle, where the hand holds it', () => {
+  const kite = propAsset('kite')!;
+  // its ground is the tail's tip, at the bottom of the drawing: nothing of it goes below the floor but that tip's chalk
+  const box = PropFrame.of(kite).rectangleFor({ x: 300, y: 800 }, 200);
+  assert.ok(box.y + box.height - 800 <= 0.02 * 200, `${box.y + box.height}`);
+  assert.ok(kite.ground.y > kite.anchors.grip!.y);
+  assert.deepEqual(PropFrame.of(kite).pivot(), kite.anchors.grip);
+});
+
+test('the umbrella, the kite and the balloon cover faces only with their canopy, sail and ball, not with a shaft or string', () => {
+  for (const id of ['umbrella', 'kite', 'balloon']) {
+    const { cover, viewBox } = propAsset(id)!;
+    assert.ok(cover && cover.height < viewBox.height * 0.7, id);
+  }
+  // the umbrella and the balloon are held below their cover (the kite by the bridle, on its sail)
+  for (const id of ['umbrella', 'balloon']) {
+    const { cover, anchors } = propAsset(id)!;
+    assert.ok(anchors.grip!.y > cover!.y + cover!.height, `${id}: the grip is below the cover`);
+  }
 });

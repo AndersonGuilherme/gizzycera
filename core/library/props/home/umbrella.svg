@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 190">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 211">
   <!-- An open umbrella: a scalloped canopy with alternating shaded panels, a long thin shaft and a hooked handle. The canopy
-       sits about 0.6 of a person above the grip, so a held umbrella clears its holder's head. -->
-  <path d="M65 52 L65 174" fill="none" stroke="#b9b2a4" stroke-width="3"/>
-  <path d="M65 170 L65 179 C65 189 52 190 51 180" fill="none" stroke="var(--c-handle)" stroke-width="6"/>
+       sits about 0.68 of a person above the grip, so an umbrella held up (explain, raise) clears the holder's head. -->
+  <path d="M65 52 L65 195" fill="none" stroke="#b9b2a4" stroke-width="3"/>
+  <path d="M65 191 L65 200 C65 210 52 211 51 201" fill="none" stroke="var(--c-handle)" stroke-width="6"/>
   <path d="M5 54 C5 24 32 8 65 8 C98 8 125 24 125 54 Q110 46 95 54 Q80 46 65 54 Q50 46 35 54 Q20 46 5 54 Z" fill="var(--c-canopy)"/>
   <path d="M65 8 C32 8 5 24 5 54 Q20 46 35 54 C40 34 52 18 65 8 Z" fill="#000000" opacity="0.14" data-chalk="none"/>
   <path d="M65 8 C78 18 90 34 95 54 Q80 46 65 54 Z" fill="#000000" opacity="0.14" data-chalk="none"/>

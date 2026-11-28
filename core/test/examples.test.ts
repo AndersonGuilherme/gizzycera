@@ -116,12 +116,12 @@ test('internet-story with a nine-word big text still has no errors, in 9:16 and 
 });
 
 // The examples have no stage yet: a copy of sneeze-kite gets a ball that rolls on line 06 and a hold on line 07.
-async function stagedSneezeKite(holder: string) {
+async function stagedSneezeKite(holder: string, prop = 'ball') {
   const folder = await mkdtemp(join(tmpdir(), 'gizzy-palco-'));
   await cp(folderOf('sneeze-kite/pt-BR'), folder, { recursive: true });
   const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
   const byId = (id: string) => script.lines.find((line: { id: string }) => line.id === id);
-  byId('06').scene.props = [{ prop: 'ball', id: 'bola', position: { x: 0.62, y: 0.8 } }];
+  byId('06').scene.props = [{ prop, id: 'bola', position: { x: 0.62, y: 0.8 } }];
   byId('06').moves = [{ who: 'bola', path: 'points', points: [{ x: 0.62, y: 0.8 }, { x: 0.4, y: 0.8 }], duration: 3 }];
   byId('07').hold = { character: holder, prop: 'bola' };
   await writeFile(join(folder, 'script.json'), JSON.stringify(script));
@@ -138,4 +138,39 @@ test('sneeze-kite with a ball, a move and a hold still has no errors and no warn
   const raised = await stagedSneezeKite('nina');
   assert.deepEqual(raised.errors, []);
   assert.deepEqual(raised.warnings, [{ line: '07', message: 'objeto bola cobre a cabeça de nina na pose "hand-on-head": segure o objeto com outra pose' }]);
+});
+
+test('a gift box held over the face still warns: it has no cover, so its whole drawing counts', async () => {
+  const raised = await stagedSneezeKite('nina', 'gift-box');
+  assert.deepEqual(raised.warnings, [{ line: '07', message: 'objeto bola cobre a cabeça de nina na pose "hand-on-head": segure o objeto com outra pose' }]);
+});
+
+// A copy of sneeze-kite where Pino holds the umbrella in `pose` while he listens (05, 07) and speaks (06); none: neutral.
+async function sneezeKiteWithUmbrella(pose?: string) {
+  const folder = await mkdtemp(join(tmpdir(), 'gizzy-palco-'));
+  await cp(folderOf('sneeze-kite/pt-BR'), folder, { recursive: true });
+  const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
+  const byId = (id: string) => script.lines.find((line: { id: string }) => line.id === id);
+  byId('05').scene.props = [{ prop: 'umbrella', id: 'chuva', at: { of: 'pino' } }];
+  byId('06').scene.props = [{ prop: 'umbrella', id: 'chuva', at: { of: 'pino' } }];
+  byId('06').pose = pose;
+  for (const id of ['05', '07']) byId(id).reaction = { ...byId(id).reaction, pose };
+  await writeFile(join(folder, 'script.json'), JSON.stringify(script));
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  const project = await new DiskProjectRepository({ catalog: rigs }).load(folder);
+  await rm(folder, { recursive: true, force: true });
+  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new SceneLibraryFromCatalog() }).run(project);
+}
+
+test('an umbrella held up (explain, raise, celebrate, wave, point) keeps its canopy off the face: no warnings', async () => {
+  for (const pose of ['explain', 'raise', 'celebrate', 'wave', 'point']) {
+    const result = await sneezeKiteWithUmbrella(pose);
+    assert.deepEqual([result.errors, result.warnings], [[], []], `${pose}: ${JSON.stringify(result)}`);
+  }
+});
+
+test('an umbrella held at neutral (the arm hanging) has its canopy at face height: a true warning', async () => {
+  const result = await sneezeKiteWithUmbrella();
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.warnings.some(({ line, message }) => line === '05' && message === 'objeto chuva cobre a cabeça de pino na pose "neutral": segure o objeto com outra pose'), JSON.stringify(result));
 });

@@ -26,6 +26,20 @@ export class PropFrame {
     return { x: corner.x, y: corner.y, width: viewBox.width * scale, height };
   }
 
+  /** The part of the drawing that can hide a face on the frame: its declared cover, or its whole view box. */
+  coverFor(ground: Point, height: number): Rectangle {
+    const { cover } = this.#facts;
+    if (cover === undefined) return this.rectangleFor(ground, height);
+    const scale = height / this.#facts.viewBox.height;
+    const corner = this.pointFor(ground, height, cover);
+    return { x: corner.x, y: corner.y, width: cover.width * scale, height: cover.height * scale };
+  }
+
+  /** The point the whole item turns around (view box units): its pivot, or its ground point. */
+  pivot(): Point {
+    return this.#facts.pivot ?? this.#facts.ground;
+  }
+
   /** A point of the drawing (view box units) on the frame. */
   pointFor(ground: Point, height: number, local: Point): Point {
     const scale = height / this.#facts.viewBox.height;

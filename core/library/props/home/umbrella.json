@@ -17,15 +17,21 @@
       "weather"
     ]
   },
-  "size": 0.9,
+  "size": 1.0,
   "ground": {
     "x": 58,
-    "y": 188
+    "y": 209
+  },
+  "cover": {
+    "x": 5,
+    "y": 1,
+    "width": 120,
+    "height": 55
   },
   "anchors": {
     "grip": {
       "x": 65,
-      "y": 178
+      "y": 199
     }
   },
   "colors": {

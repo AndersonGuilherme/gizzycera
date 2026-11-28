@@ -23,3 +23,14 @@ test('a view box that does not start at the origin, wider than tall', () => {
 test('an anchor the prop does not have is a readable error', () => {
   assert.throws(() => PropFrame.of(FACTS).groundFor('string-end', { x: 0, y: 0 }, 100), /"sample" não tem a âncora "string-end"/);
 });
+
+test('the cover box is the part that can hide a face: the declared cover on the frame, or the whole view box', () => {
+  const covered = PropFrame.of({ ...FACTS, cover: { x: 0, y: 0, width: 100, height: 40 } });
+  assert.deepEqual(covered.coverFor({ x: 500, y: 800 }, 200), { x: 400, y: 600, width: 200, height: 80 });
+  assert.deepEqual(PropFrame.of(FACTS).coverFor({ x: 500, y: 800 }, 200), { x: 400, y: 600, width: 200, height: 200 });
+});
+
+test('the whole item turns around its pivot, or around its ground point when it has none', () => {
+  assert.deepEqual(PropFrame.of(FACTS).pivot(), { x: 50, y: 100 });
+  assert.deepEqual(PropFrame.of({ ...FACTS, pivot: { x: 50, y: 30 } }).pivot(), { x: 50, y: 30 });
+});
