@@ -25,3 +25,12 @@ test('without a declared case, captions are upper case', () => {
   assert.equal(captionCaseOf(), 'upper');
   assert.equal(captionCaseOf('asWritten'), 'asWritten');
 });
+test('upper case keeps a plural of capitals (APIs, URLs) and an address with a protocol as written', () => {
+  assert.equal(casedWord('APIs', 'upper'), 'APIs');
+  assert.equal(casedWord('URLs,', 'upper'), 'URLs,');
+  assert.equal(casedWord('https://gizzycera', 'upper'), 'https://gizzycera');
+});
+test('a slash alone is not an address: "e/ou" and "km/h" go to capitals', () => {
+  assert.equal(casedWord('e/ou', 'upper'), 'E/OU');
+  assert.equal(casedWord('km/h', 'upper'), 'KM/H');
+});

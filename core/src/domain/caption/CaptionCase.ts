@@ -4,12 +4,12 @@ export type CaptionCase = (typeof CAPTION_CASES)[number];
 
 const DEFAULT_CAPTION_CASE: CaptionCase = 'upper';
 
-// A capital after a small letter (iPhone, YouTube) or a dot or slash between letters (gizzycera.com): a brand or an
-// address that capitals would spell wrong.
-const MIXED_CASE = /\p{Ll}\p{Lu}/u;
-const DOTTED_NAME = /[\p{L}\p{N}][./][\p{L}\p{N}]/u;
+// A capital after a small letter (iPhone, YouTube), a plural of capitals (APIs, URLs), a dot between letters
+// (gizzycera.com) or a protocol (https://): a brand or an address that capitals would spell wrong. A slash alone
+// ("e/ou", "km/h") is not an address.
+const PROTECTED = [/\p{Ll}\p{Lu}/u, /\p{Lu}{2,}\p{Ll}+/u, /[\p{L}\p{N}]\.[\p{L}\p{N}]/u, /^\p{L}+:\/\//u];
 
-const isProtected = (word: string): boolean => MIXED_CASE.test(word) || DOTTED_NAME.test(word);
+const isProtected = (word: string): boolean => PROTECTED.some((pattern) => pattern.test(word));
 
 /** The declared case, or upper case. */
 export function captionCaseOf(declared?: CaptionCase): CaptionCase {
