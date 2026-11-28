@@ -12,7 +12,7 @@ test('the library reference lists every prop and animal with its motions and the
   assert.match(text, /- ball \(bola; toys; motions: none; can be held\)/);
   assert.match(text, /- door \(porta; home; motions: open; cannot be held\)/);
   assert.match(text, /- kite \(pipa; toys; motions: flutter; can be held\)/);
-  assert.match(text, /^## Animals \(scene "extras"; an animal that talks must already be in the cast\)$/m);
+  assert.match(text, /^## Animals \(scene "extras"; an animal that talks must be a cast member with an animal rig\)$/m);
   assert.match(text, /- cat \(gato; quadruped; motions: idle, walk\)/);
   assert.match(text, /## Positions: far-left, left, center, right, far-right, sky-left, sky-center, sky-right, or \{"x","y"\} fractions/);
   assert.match(text, /## Paths: enter-left, enter-right, exit-left, exit-right, arc, fly-across, fall, bounce, points$/m);

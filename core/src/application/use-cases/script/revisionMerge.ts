@@ -101,11 +101,21 @@ const wordsOf = (text: unknown) => String(text ?? '').replace(/[[\]]/g, '').spli
 function wordProblems(lines: readonly Fields[], current: ScriptShape): string[] {
   const before = new Map(current.lines.map((line) => [line.id, wordsOf(line.text)]));
   const changed = lines.filter((line) => before.has(String(line.id)) && before.get(String(line.id)) !== wordsOf(line.text));
-  return changed.map((line) => `fala ${String(line.id)}: o texto mudou (${JSON.stringify(line.text)}); aqui só mude cena, pose, expressão, olhar e beats (pode pôr [colchetes] nas palavras)`);
+  return changed.map((line) => `fala ${String(line.id)}: o texto mudou (${JSON.stringify(line.text)}); aqui só mude cena, pose, expressão, olhar, beats e os elementos (${STAGE_CHANGE_FIELDS.join(', ')}); pode pôr [colchetes] nas palavras`);
+}
+
+// The fields of the line the person wrote come back with a whole line and are ignored; any other key is a mistake
+// ("move" for "moves") that would otherwise vanish without a word.
+const ECHOED_ON_STAGE: readonly string[] = ['id', 'chapter', 'speaker', 'pronunciation', 'holdAfter', 'reading', 'sfx'];
+
+function unknownFieldProblems(lines: readonly Fields[]): string[] {
+  const known = (key: string) => STAGE_FIELDS.includes(key) || ECHOED_ON_STAGE.includes(key);
+  const unknown = lines.flatMap((line) => Object.keys(line).filter((key) => !known(key)).map((key) => ({ line: String(line.id), key })));
+  return unknown.map(({ line, key }) => `fala ${line}: campo desconhecido "${key}" (aqui só valem ${STAGE_FIELDS.join(', ')})`);
 }
 
 const staged: Merge = (answer, revision, current) => {
-  const problems = [...choiceProblems(answer.lines, revision), ...wordProblems(answer.lines, current)];
+  const problems = [...choiceProblems(answer.lines, revision), ...wordProblems(answer.lines, current), ...unknownFieldProblems(answer.lines)];
   return problems.length > 0 ? { problems } : { script: replaced(answer.lines, current, stagedLine), problems: [] };
 };
 

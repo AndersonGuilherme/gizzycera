@@ -22,7 +22,7 @@ export function libraryReference(library: SceneLibrary, language: Language): str
     '# Scene elements library (use only these ids)',
     '## Props: id (name; group; motions: …; can be held | cannot be held)',
     ...library.props().map((prop) => propLine(prop, language)),
-    '## Animals (scene "extras"; an animal that talks must already be in the cast)',
+    '## Animals (scene "extras"; an animal that talks must be a cast member with an animal rig)',
     ...library.animals().map((animal) => animalLine(animal, language)),
     `## Positions: ${ELEMENT_POSITIONS.join(', ')}, or {"x","y"} fractions`,
     `## Paths: ${PATH_KINDS.join(', ')}`,
