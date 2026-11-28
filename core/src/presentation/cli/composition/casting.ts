@@ -13,7 +13,7 @@ import { externalSettings } from '../../../infrastructure/voice/external/externa
 import { FishVoice } from '../../../infrastructure/voice/external/FishVoice.ts';
 import { LazyVoice } from '../../../infrastructure/voice/LazyVoice.ts';
 import { KOKORO_VOICES } from '../../../infrastructure/voice/kokoro/kokoroModel.ts';
-import { QWEN_VOICES, type QwenModel } from '../../../infrastructure/voice/qwen/qwenModels.ts';
+import { CLEAREST_QWEN, QWEN_VOICES, type QwenModel } from '../../../infrastructure/voice/qwen/qwenModels.ts';
 import { toWav } from '../../../infrastructure/voice/wav.ts';
 import { realWait } from '../../../infrastructure/http/serviceRequest.ts';
 import { RigCatalogFromRegistry } from '../../rigs/RigCatalogFromRegistry.ts';
@@ -36,10 +36,8 @@ export function checkCharacter(json: unknown): readonly Problem[] {
   return characterProblems(json, catalog);
 }
 
-// The local voices clearest in pt-BR (W1, 2026-11-28: the Whisper error on 17 pt-BR lines, see setup/voiceCatalog.ts),
-// as the user picked them: vivian (the narrator, and the voice a new character starts with), then the cartoon cast's.
-// The rest follow, last of all serena, dylan and eric (unclear pt-BR, or questions that fall), never a default.
-const CLEAREST_QWEN = ['vivian', 'aiden', 'ono_anna', 'ryan', 'sohee', 'uncle_fu'];
+// The local voices clearest in pt-BR first (a new character starts with vivian), the rest after them, last of all serena,
+// dylan and eric (unclear pt-BR, or questions that fall), never a default.
 const QWEN_OFFERED = [...CLEAREST_QWEN, ...QWEN_VOICES.filter((voice) => !CLEAREST_QWEN.includes(voice))];
 
 /**

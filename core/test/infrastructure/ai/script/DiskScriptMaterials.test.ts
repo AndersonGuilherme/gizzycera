@@ -58,7 +58,7 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'move', 'place', 'point', 'propChange', 'target', 'wind']);
   assert.ok(reference.includes('"moves":{"type":"array","items":{"$ref":"#/$defs/move"}}'), 'the line and the beat refer to the move');
   assert.doesNotMatch(reference, /"additionalProperties":false|"propertyNames"|"type":"string","enum"/, 'the noise is gone');
-  assert.equal(materials.voices()[0], 'serena');
+  assert.deepEqual(materials.voices(), ['vivian', 'aiden', 'ono_anna', 'ryan', 'sohee', 'uncle_fu'], 'the clearest voices in pt-BR only (B1)');
 });
 
 test('the answer schema accepts the shape the use case reads (a preset id or a whole character)', () => {

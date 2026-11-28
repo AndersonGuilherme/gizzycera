@@ -162,7 +162,7 @@ test('the prompt carries the rules, the idea, the format guide, the answer schem
     assert.match(prompt, /- lia: Lia, mentora de tecnologia \(rig lia-style, voice vivian\)/);
     assert.match(prompt, /## rig "gizzy"\n- species: human \| zombie/);
     assert.match(prompt, /- eyeScale: number from 0\.8 to 1\.4 \(default 1\)/);
-    assert.match(prompt, /# Voices: serena, vivian, uncle_fu/);
+    assert.match(prompt, /# Voices: vivian, aiden, ono_anna, ryan, sohee, uncle_fu\n/);
     assert.match(prompt, /# Vector backgrounds: room, street, field/);
     assert.match(prompt, /- castle-rain \(castelo sob chuva: Céu fechado sobre o castelo, chuva caindo e cores frias\.\): \{"type":"scenario","background":\{"vector":"medieval-castle"/);
   });

@@ -3,7 +3,7 @@ import { basename, join } from 'node:path';
 import type { CastPreset, ScenePreset, ScriptMaterials } from '../../../application/ports/ScriptMaterials.ts';
 import type { Format } from '../../../domain/project/Project.ts';
 import type { Language } from '../../../domain/values/Language.ts';
-import { QWEN_VOICES } from '../../voice/qwen/qwenModels.ts';
+import { CLEAREST_QWEN } from '../../voice/qwen/qwenModels.ts';
 import { answerReference } from './answerSchema.ts';
 
 /** `formats/` (the guides), the folders of ready characters and `presets/scenes/`. */
@@ -53,7 +53,8 @@ export class DiskScriptMaterials implements ScriptMaterials {
     return answerReference();
   }
 
+  /** The voices a generated character may get: the clearest in pt-BR (B1). */
   voices(): readonly string[] {
-    return QWEN_VOICES;
+    return CLEAREST_QWEN;
   }
 }

@@ -21,6 +21,12 @@ export type QwenModel = keyof typeof QWEN_MODELS;
 /** The built-in voices of the Qwen3-TTS CustomVoice models, by speaker id (core owns this list). */
 export const QWEN_VOICES = ['serena', 'vivian', 'uncle_fu', 'ryan', 'aiden', 'ono_anna', 'sohee', 'eric', 'dylan'] as const;
 export type QwenVoiceId = (typeof QWEN_VOICES)[number];
+/**
+ * The voices clearest in pt-BR (W1, 2026-11-28: the Whisper error on 17 pt-BR lines, see setup/voiceCatalog.ts), as the
+ * user picked them: vivian (the narrator), then the cartoon cast's. serena, dylan and eric (unclear pt-BR, or questions
+ * that fall) are never a default nor offered to the AI (B1).
+ */
+export const CLEAREST_QWEN: readonly QwenVoiceId[] = ['vivian', 'aiden', 'ono_anna', 'ryan', 'sohee', 'uncle_fu'];
 
 /** Whether a cast file's `voice.id` is one of the Qwen voices. */
 export const isQwenVoice = (id: string): id is QwenVoiceId => (QWEN_VOICES as readonly string[]).includes(id);

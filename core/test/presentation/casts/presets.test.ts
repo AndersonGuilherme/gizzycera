@@ -57,7 +57,8 @@ test('the presets mix skin tones, head shapes and voices', async () => {
   const characters = all.flat();
   assert.equal(new Set(characters.map(({ parameters }) => parameters.skin)).size, 6);
   assert.equal(new Set(characters.map(({ parameters }) => parameters.headShape)).size, 4);
-  assert.ok(new Set(characters.map(({ voice }) => voice.id)).size >= 8);
+  // every one of the six voices clearest in pt-BR (B1: never dylan, serena or eric)
+  assert.equal(new Set(characters.map(({ voice }) => voice.id)).size, 6);
 });
 
 test('each sheet lists every preset of its era (or the creatures) once (the props of the PresetSheet composition)', async () => {
@@ -72,11 +73,23 @@ test('the creatures: every species but human, each a generic archetype with its 
   const species = creatures.map(({ parameters }) => parameters.species);
   assert.ok(creatures.length >= 8);
   assert.deepEqual([...new Set(species)].sort(), ['alien', 'ghost', 'mummy', 'robot', 'slime-monster', 'vampire', 'werewolf', 'zombie']);
-  assert.ok(new Set(creatures.map(({ voice }) => voice.id)).size >= 7, 'varied voices');
+  assert.equal(new Set(creatures.map(({ voice }) => voice.id)).size, 6, 'varied voices: the six clearest in pt-BR');
 });
 
 test('Bru keeps an original trait: no echo of a famous film scene (a librarian ghost hushing people)', async () => {
   const bru = JSON.parse(await readFile(join(PRESETS, 'creatures', 'bru.json'), 'utf8'));
   assert.doesNotMatch(bru.personality, /bibliotec|silêncio|library|silence/i);
   assert.match(bru.personality, /geladeira/);
+});
+
+// B1 (user ruling, 2026-11-28): the pt-BR voices with unclear pt-BR never come as a default. Every preset (and the
+// example cast) has one of the clearest voices; a project already made keeps the voices it has.
+const UNCLEAR_PT_BR = ['dylan', 'serena', 'eric'];
+test('no preset nor example character carries dylan, serena or eric', async () => {
+  const files = [
+    ...(await Promise.all(FOLDERS.map(async (folder) => (await presetsOf(folder)).map((id) => join(PRESETS, folder, `${id}.json`))))).flat(),
+    ...['lia', 'teo'].map((id) => fileURLToPath(new URL(`../../../casts/example/${id}.json`, import.meta.url))),
+  ];
+  const voices = await Promise.all(files.map(async (file) => [file, JSON.parse(await readFile(file, 'utf8')).voice?.id as string] as const));
+  assert.deepEqual(voices.filter(([, voice]) => UNCLEAR_PT_BR.includes(voice)), []);
 });

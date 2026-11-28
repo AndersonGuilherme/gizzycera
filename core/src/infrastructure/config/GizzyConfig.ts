@@ -45,7 +45,7 @@ export function defaultConfig(home: string): GizzyConfig {
     threads: 0,
     modelsDir: modelsFolderIn(home),
     language: 'portuguese',
-    voices: { lia: 'vivian', teo: 'dylan' },
+    voices: { lia: 'vivian', teo: 'aiden' },
     styles: { lia: '', teo: '' },
     qa: false,
     render: { concurrency: null },

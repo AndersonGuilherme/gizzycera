@@ -72,7 +72,7 @@ test('the example cast (Lia and Téo, lia-style) loads with the production catal
     assert.deepEqual([lia.parameters().browWidth, lia.parameters().browArch, lia.parameters().smile], [7, 7, 30]);
     assert.deepEqual([teo.parameters().hoodieColor, teo.parameters().hoodieShade, teo.parameters().emblem], ['#4F35D9', '#3A22B0', 'code']);
     assert.deepEqual([teo.parameters().browWidth, teo.parameters().browArch, teo.parameters().smile], [10, 2, 24]);
-    assert.deepEqual([lia.voice().id, teo.voice().id], ['vivian', 'dylan']);
+    assert.deepEqual([lia.voice().id, teo.voice().id], ['vivian', 'aiden']);
   } finally {
     await rm(folder, { recursive: true, force: true });
   }

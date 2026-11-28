@@ -12,7 +12,7 @@ Configuração técnica (voz, ritmo, visual): [`motor/src/cast.ts`](../../../mot
 | Personalidade | Carismática, segura, didática. Explica o difícil com exemplos simples e surpreendentes. | Prático, bem-humorado, questionador. Traz os problemas do dia a dia e as dúvidas do aluno. |
 | Posição na tela | Esquerda | Direita (mais perto do conteúdo) |
 | Visual próprio | Coque, moletom violeta com broche de estrela, sobrancelha fina e arqueada, tênis roxo | Cabelo arrepiado, moletom índigo com `</>`, sobrancelha grossa e reta, tênis branco |
-| Voz (Qwen3-TTS) | `vivian` (padrão) — clara e marcante; cada instalação pode trocar no `npm run setup` | `dylan` (padrão) — jovem e natural |
+| Voz (Qwen3-TTS) | `vivian` (padrão) — clara e marcante; cada instalação pode trocar no `npm run setup` | `aiden` (padrão) — clara e ensolarada |
 | Expressões típicas | explicando, sorrindo, pensando, desconfiada, preocupada | empolgado, desconfiado, confuso, surpreso, comemorando |
 
 Por que esses nomes: curtos, fáceis de lembrar e de pronunciar no TTS; **Téo** soa leve e amigável, **Lia**

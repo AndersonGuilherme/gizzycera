@@ -48,7 +48,7 @@ test('the file keys override the defaults, and the nested objects are merged key
   const config = new ConfigFile(path, quiet).load();
   assert.equal(config.device, 'cuda');
   assert.equal(config.model, '1.7b');
-  assert.deepEqual(config.voices, { lia: 'serena', teo: 'dylan' });
+  assert.deepEqual(config.voices, { lia: 'serena', teo: 'aiden' });
   assert.deepEqual(config.render, { concurrency: null });
 });
 
