@@ -5,6 +5,7 @@ import { Fps, type Frame } from '../values/Time.ts';
 import { EffectCenter } from './EffectCenter.ts';
 import { EffectStrength } from './EffectStrength.ts';
 import { Flicker } from './Flicker.ts';
+import { LightSwing } from '../safety/LightSwing.ts';
 import { Particles, type Particle, type ParticleKind } from './Particles.ts';
 
 /** Particles over the whole frame; `size` is the pixel size of a particle of relative size 1 (radius or streak length). */
@@ -22,6 +23,9 @@ const FIELDS: ReadonlyMap<string, Field> = new Map<string, Field>([
 ]);
 const VIGNETTE_GAIN = 1.25;
 const GLOW = { radius: 620, rest: 0.85, breath: 0.15 } as const;
+/** The warm light of a glow without `color`. */
+export const GLOW_COLOR = '#ffb45c';
+const GLOW_FLICKER_MIDDLE = 0.8;
 
 const unitOf = (aspect: AspectRatio): number => Math.min(aspect.width(), aspect.height()) / 1000;
 
@@ -43,7 +47,9 @@ export class EffectLooks {
   /** A soft light that breathes between 85% and 100% of its intensity. */
   static glow(effect: Effect, aspect: AspectRatio, frame: Frame): GlowDrawing {
     const breathing = GLOW.rest + GLOW.breath * Flicker.for('glow').at(frame);
-    const opacity = Math.min(1, EffectStrength.of(effect).intensity() * breathing);
+    const intensity = EffectStrength.of(effect).intensity();
+    const middle = Math.min(1, intensity * (GLOW.rest + GLOW.breath * GLOW_FLICKER_MIDDLE));
+    const opacity = LightSwing.of(effect.color ?? GLOW_COLOR).bounded(Math.min(1, intensity * breathing), middle);
     return { center: EffectCenter.of(effect, aspect), radius: GLOW.radius * unitOf(aspect), opacity };
   }
 

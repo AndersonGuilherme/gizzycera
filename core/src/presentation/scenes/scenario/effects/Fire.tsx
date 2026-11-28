@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { AbsoluteFill } from 'remotion';
-import { FireLayout } from '../../../../domain/scenario/FireLayout.ts';
+import { FIRE_LIGHT_COLOR, FireLayout } from '../../../../domain/scenario/FireLayout.ts';
 import type { Tongue } from '../../../../domain/scenario/Flame.ts';
 import type { Point } from '../../../../domain/script/SceneElements.ts';
 import type { EffectProps } from './EffectModel.ts';
@@ -38,7 +38,7 @@ type LightProps = Readonly<{ center: Point; radius: number; opacity: number }>;
 
 // The light of the fire on the air around it and, flatter, on the floor under it.
 const FireLight: FC<LightProps> = ({ center, radius, opacity }) => {
-  const air = `radial-gradient(circle ${radius}px at ${center.x}px ${center.y - radius * 0.12}px, #ff9a3c, rgba(255,120,40,0.25) 45%, transparent)`;
+  const air = `radial-gradient(circle ${radius}px at ${center.x}px ${center.y - radius * 0.12}px, ${FIRE_LIGHT_COLOR}, rgba(255,120,40,0.25) 45%, transparent)`;
   const floor = `radial-gradient(ellipse ${radius * 0.5}px ${radius * 0.13}px at ${center.x}px ${center.y}px, rgba(255,190,100,0.9), transparent)`;
   return (
     <>
