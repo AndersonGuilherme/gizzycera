@@ -164,7 +164,9 @@ npx remotion still src/presentation/remotion/index.ts Video quadro.png \
 | `language` | sim | `pt-BR`, `en` | O idioma da voz, da legenda e dos rótulos fixos do vídeo. |
 | `aspect` | sim | `9:16` (1080×1920), `16:9` (1920×1080) | A proporção. O vídeo sai a 30 quadros por segundo. |
 | `captionStyle` | não | `words`, `blocks` | O estilo da legenda (seção 9). Sem ele, `story` usa `words` e `lesson` usa `blocks`. |
+| `captionCase` | não | `upper`, `asWritten` | Como a legenda `words` escreve as palavras. Sem ele, `upper`: em maiúsculas, mas uma palavra com maiúscula no meio (`iPhone`, `YouTube`) ou com ponto ou barra entre letras (`gizzycera.com`) fica como no roteiro. `asWritten`: todas como no roteiro (marcas como `Tchr`). |
 | `brand` | não | texto | Uma marca no canto superior esquerdo. Só aparece em aula 16:9. |
+| `lessonFrame` | não | `true`, `false` | A moldura da aula 16:9, como no motor antigo: o título embaixo da marca, uma barra de progresso por capítulo no pé da tela e o nome de cada apresentador embaixo dele (o de quem fala em destaque). Ligada por padrão em `lesson`; `false` desliga. Não existe em `story` nem em 9:16. |
 | `cast` | sim | lista de ids | Quem participa. Cada id precisa de um `cast/<id>.json`. |
 | `voice.provider` | sim | `qwen`, `recording`, `elevenlabs`, `fish` | `qwen`: voz local gerada na GPU (ou CPU). `recording`: você grava cada fala em `recordings/<id-da-fala>.wav` (WAV PCM de 16 bits); o `check` avisa sobre gravação ausente ou inválida, e uma gravação refeita gera a fala de novo. `elevenlabs` e `fish`: os serviços pagos (veja abaixo). |
 | `style` | não | `painted-2d`, `flat-vector`, `watercolor`, `chalk` | O estilo dos cenários gerados por IA (`gizzy images`), igual em todas as cenas. Sem ele, `painted-2d`. |
@@ -480,8 +482,10 @@ a verga da vela) usa a largura de destaque, que fica entre os dois personagens e
 
 Uma imagem própria fica dentro da pasta do projeto, com o caminho relativo a ela (sem `/` no começo, sem `./` e sem
 `..` que saia da pasta: o `check` recusa). Ela deve ter a proporção do vídeo: um PNG ou JPEG com outra proporção (mais
-de 5% de diferença) gera um aviso, porque o render corta as bordas para cobrir o quadro. Se o arquivo não existir, o
-`check` avisa e o vídeo usa o fundo vetorial (o `vector` dado ou `room`):
+de 5% de diferença) gera um aviso, porque o render corta as bordas para cobrir o quadro. Uma foto de celular deitada no
+arquivo (com a orientação no Exif) conta com o tamanho em pé, como aparece no vídeo. Um link simbólico que leve para
+fora da pasta do projeto é recusado (no `check` e no render). Se o arquivo não existir, o `check` avisa e o vídeo usa o
+fundo vetorial (o `vector` dado ou `room`):
 
 ```json
 { "background": { "image": "images/praia.png", "vector": "field" } }
@@ -575,7 +579,7 @@ quadro, para os efeitos que têm um centro).
 | `type` | O que faz |
 |---|---|
 | `vignette` | Escurece as bordas. |
-| `glow` | Um brilho de luz, no alto e no meio da tela por padrão. |
+| `glow` | Um brilho de luz, no alto e no meio da tela por padrão. Fica atrás dos personagens: ilumina o cenário sem apagar os rostos. |
 | `particles` | Partículas de poeira flutuando. |
 | `fire` | Fogueira com brasas e luz tremulando, à direita por padrão. |
 | `rain` | Chuva. |
@@ -603,11 +607,15 @@ Um painel no canto superior esquerdo. Os campos ficam numa linha só, separados 
 ```
 
 Isso aparece como `HORA 3 · SEM SINAL` e, embaixo, a barra `pânico` com `40%`. Para a barra subir ao longo do vídeo,
-declare a cena de novo com outro `value`.
+declare a cena de novo com outro `value`. `color` (o texto) e `accent` (a barra) mudam as cores, em `#rrggbb`:
+`"hud": { "fields": [...], "color": "#ffffff", "accent": "#3fa9f5" }`.
 
 ### 8.6 Texto grande (`highlight`)
 
-Um título em letras grossas entre o HUD e a legenda, com até 3 linhas em 9:16 e 2 em 16:9. `entrance` pode ser `pop`
+Um título em letras grossas, com até 2 linhas, no primeiro lugar livre do HUD, da legenda e das cabeças dos personagens:
+em 9:16, no alto (embaixo do HUD, se houver); em 16:9, à esquerda, senão à direita, senão numa coluna mais estreita de
+um dos lados, senão sobre os corpos, embaixo das cabeças. Um endereço longo (`gizzycera.com/aulas`) quebra depois de
+`.` ou `/`. O `check` avisa quando ainda cobre uma cabeça (um chapéu alto, por exemplo). `entrance` pode ser `pop`
 (cresce com um pequeno salto, o padrão) ou `rise` (sobe de baixo).
 
 ```json
@@ -721,9 +729,11 @@ coluna e uma linha (índices a partir de 0).
 O texto da legenda é sempre o `text` da fala, com os colchetes removidos. Não é o que o reconhecimento de voz ouviu.
 `output/captions.srt` traz as mesmas falas, com o nome de quem fala.
 
-- **`words`**: palavra por palavra, em letras grossas, com a palavra falada destacada em amarelo. Fica no terço de
-  baixo da tela, como nos vídeos curtos. É o padrão de `story`.
-- **`blocks`**: blocos de até 90 caracteres numa faixa escura, um bloco por vez. É o padrão de `lesson`.
+- **`words`**: palavra por palavra, em letras grossas, com a palavra falada destacada em amarelo. Numa história fica
+  logo abaixo dos pés dos personagens, sem cobrir pernas nem rostos. É o padrão de `story`. `captionCase` (seção 4)
+  escolhe entre maiúsculas e o texto como está no roteiro.
+- **`blocks`**: blocos de até 90 caracteres numa faixa escura, um bloco por vez. É o padrão de `lesson`. Numa aula
+  9:16 fica entre o conteúdo e as cabeças dos apresentadores; em 16:9, embaixo do conteúdo, acima da barra de capítulos.
 
 ```json
 { "format": "story", "captionStyle": "words" }
@@ -734,7 +744,9 @@ O texto da legenda é sempre o `text` da fala, com os colchetes removidos. Não 
 
 - Escreva falas curtas. Em 9:16 cabem poucas palavras por linha de legenda, e o `check` avisa quando não cabe.
 - Declare uma `scene` nova para cada mudança de lugar, de câmera ou de HUD. A fala seguinte continua nela.
-- Rode `check` sempre antes do `produce`: ele é rápido e não gera nada.
+- Rode `check` sempre antes do `produce`: ele é rápido e não gera nada. Ele avisa quando um texto cobre a cabeça de um
+  personagem, quando a legenda cobre o corpo (as pernas) e quando uma história fica mais de 2 s sem personagem em cena
+  no começo (comece com quem conta ou vive a história).
 - Uma voz soa estranha? Ajuste o `style`, reescreva a frase ou use `pronunciation`. Só a fala alterada é gerada de novo.
   Nos exemplos, `"pronunciation": "... cúpom ..."` fez as vozes dizerem "cupom" direito.
 - A voz recebe a fala sem os colchetes dos `[trechos]`. Não é preciso repetir o texto em `pronunciation` só para
