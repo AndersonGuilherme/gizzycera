@@ -13,23 +13,36 @@ import { seededRandom, sampleToken, type Sampling } from './sampling.ts';
 import { prefill, talkerStep, type TalkerOutput } from './talker.ts';
 import { talkerPrefix, type Prefix } from './talkerPrefix.ts';
 import { addInto } from './vectors.ts';
+import { firstCodeScores } from './firstCodeScores.ts';
 
 export type GenerateOptions = Readonly<{
   speaker: string; language?: string; instruct?: string; seed?: number; temperature?: number; topK?: number; repetitionPenalty?: number; maxFrames?: number;
+  /** The code predictor's temperature (official `subtalker_temperature`); by default the same as `temperature`. */
+  predictorTemperature?: number;
+  /** The text trails one token per frame (the motor's way) instead of being read whole first (the official default). */
+  streaming?: boolean;
 }>;
 /** Where and how the model runs; with `cuda`, the NVIDIA libraries of `modelsDir` are preloaded first. */
 export type LoadSettings = DeviceSettings & Readonly<{ modelsDir: string }>;
 type Parts = Readonly<{ config: QwenModelConfig; tokenizer: BpeTokenizer; embeddings: QwenEmbeddings; sessions: QwenSessions; speakers: Readonly<Record<string, number>> }>;
-type Run = Readonly<{ prefix: Prefix; sampling: Sampling; penalty: number; maxFrames: number }>;
+type Run = Readonly<{ prefix: Prefix; sampling: Sampling; predictor: Sampling; penalty: number; maxFrames: number }>;
 
 type Generation = Readonly<{ talker: TalkerOutput; frames: number[][]; ended: boolean }>;
 
 const FRAME_GROUPS = 16;
 
-// The motor's sampling defaults: temperature 0.9, top 50, repetition penalty 1.05, at most 12 frames per text token.
-function runOf(prefix: Prefix, options: GenerateOptions): Run {
-  const sampling = { temperature: options.temperature ?? 0.9, topK: options.topK ?? 50, random: seededRandom(options.seed ?? 1) };
-  return { prefix, sampling, penalty: options.repetitionPenalty ?? 1.05, maxFrames: options.maxFrames ?? Math.max(60, prefix.tokens * 12) };
+// The official sampling defaults (generation_config.json): temperature 0.9, top 50, repetition penalty 1.05; at most
+// 12 frames per prompt token (the motor's limit; the role and closing tokens count, as they did).
+const PROMPT_TOKENS = 8;
+const DEFAULTS = { temperature: 0.9, topK: 50, repetitionPenalty: 1.05, seed: 1 };
+// An option passed as undefined keeps its default.
+const definedOf = (options: GenerateOptions) => Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined)) as GenerateOptions;
+function runOf(prefix: Prefix, requested: GenerateOptions): Run {
+  const options = { ...DEFAULTS, ...definedOf(requested) };
+  const sampling = { temperature: options.temperature, topK: options.topK, random: seededRandom(options.seed) };
+  const predictor = { ...sampling, temperature: options.predictorTemperature ?? options.temperature };
+  const maxFrames = options.maxFrames ?? Math.max(60, (prefix.textTokens + PROMPT_TOKENS) * 12);
+  return { prefix, sampling, predictor, penalty: options.repetitionPenalty, maxFrames };
 }
 
 /** The local Qwen3-TTS: text in, 24 kHz mono samples out. */
@@ -56,7 +69,7 @@ export class Qwen3Tts {
   async generate(text: string, options: GenerateOptions): Promise<Float32Array> {
     const speaker = this.#speakerId(options.speaker);
     const language = (options.language ?? 'portuguese').toLowerCase();
-    const prefix = talkerPrefix(this.#parts, { text, speaker, language, instruct: options.instruct });
+    const prefix = talkerPrefix(this.#parts, { text, speaker, language, instruct: options.instruct, streaming: options.streaming });
     const frames = await this.#frames(runOf(prefix, options));
     if (!frames.length) return new Float32Array(0);
     return this.#vocode(frames);
@@ -82,19 +95,15 @@ export class Qwen3Tts {
     if (firstCode === config.talker.codec_eos_token_id) return { ...state, ended: true };
     const predictor: Predictor = { session: sessions.predictor(), embeddings, config };
     const hidden = state.talker.hidden.slice(state.talker.hidden.length - config.talker.hidden_size);
-    const codes = await predictFrame(predictor, { hidden, firstCode }, run.sampling);
+    const codes = await predictFrame(predictor, { hidden, firstCode }, run.predictor);
     const talker = await this.#next(state.talker, { codes, run, step });
     return { talker, frames: [...state.frames, codes], ended: false };
   }
 
-  // Group 0: repetition penalty on every code already used, only audio codes or the end, no end in the first 2 frames.
+  // Group 0, from the scores the official generate() samples from (see firstCodeScores).
   #firstCode(logits: Float32Array, { run, frames, step }: Readonly<{ run: Run; frames: number[][]; step: number }>): number {
-    const { talker, code_predictor: predictor } = this.#parts.config;
-    const scores = logits.slice(logits.length - talker.vocab_size);
-    for (const [code] of frames) scores[code] = scores[code] > 0 ? scores[code] / run.penalty : scores[code] * run.penalty;
-    for (let code = predictor.vocab_size; code < talker.vocab_size; code++) scores[code] = code === talker.codec_eos_token_id ? scores[code] : -Infinity;
-    if (step < 2) scores[talker.codec_eos_token_id] = -Infinity;
-    return sampleToken(scores, run.sampling);
+    const used = frames.map(([code]) => code);
+    return sampleToken(firstCodeScores(logits, { config: this.#parts.config, used, penalty: run.penalty, step }), run.sampling);
   }
 
   // The next talker input: the 16 code embeddings plus the next text token (or tts_pad once the text is over).
