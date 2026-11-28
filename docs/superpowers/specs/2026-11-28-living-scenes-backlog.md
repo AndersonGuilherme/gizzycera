@@ -20,3 +20,8 @@ User (pt-BR): "hoje os vídeos são muito estáticos, exemplo do vídeo do carto
 8. **Quality gates**: per-prop/animal sheets (like CharacterSheet), stills review, and updated examples (the sneeze-kite cartoon showing actual kites flying after the sneeze).
 
 Originality: everything drawn in-house; no copies of existing shows' characters, props or scenes.
+
+## Public catalog on the site (user request, 2026-11-28)
+"No site, mostre o catálogo de criaturas, cenários, objetos, animais quando tudo tiver pronto. Quero que o usuário possa ver todos."
+- When the living-scenes library is ready, the landing site gets a catalog (e.g. `site/catalog/` or a section) showing EVERY item: character presets per era, creatures, backgrounds (with palettes), props/objects, animals, scene presets, effects — each with its name (pt-BR/en), id to use in a script, and a preview image (animated where useful).
+- Generated from core's real data (a `gizzy catalog` build step that renders stills/thumbnails from the rig/background/prop registries), never maintained by hand, so it can't drift; filters/search by type and era; light enough (webp thumbnails, lazy loading).
