@@ -5,6 +5,7 @@ import { scenarioImageFile, type SavedScenarioImage, type ScenarioImageStore } f
 import { hexDigest } from '../../application/use-cases/hexDigest.ts';
 import { ScenarioImageError } from '../../application/use-cases/images/ScenarioImageError.ts';
 import { writeInside } from './atomicWrite.ts';
+import { realPathInside } from './insideProject.ts';
 
 /** `hash`: the cache key of the request; `fileHash`: the SHA-256 of the file written, to know it is still ours. */
 type ImageRecord = Readonly<{ file: string; hash: string; fileHash: string; provider: string; model: string }>;
@@ -13,9 +14,10 @@ type ScriptFile = { lines?: Array<{ id?: string; scene?: SceneJson }> };
 
 const recordFile = (lineId: string) => `scenes/${lineId}.json`;
 
-function recordIn(path: string): Partial<ImageRecord> | undefined {
+// A record missing, broken or behind a link out of the project is no record.
+function recordIn(folder: string, file: string): Partial<ImageRecord> | undefined {
   try {
-    return JSON.parse(readFileSync(path, 'utf8')) as Partial<ImageRecord>;
+    return JSON.parse(readFileSync(realPathInside(folder, file), 'utf8')) as Partial<ImageRecord>;
   } catch {
     return undefined;
   }
@@ -41,15 +43,15 @@ export class DiskScenarioImageStore implements ScenarioImageStore {
   // Without the image, the record does not count: the scene is generated again.
   savedHash(lineId: string): string | undefined {
     if (!existsSync(join(this.#folder, scenarioImageFile(lineId)))) return undefined;
-    return recordIn(join(this.#folder, recordFile(lineId)))?.hash;
+    return recordIn(this.#folder, recordFile(lineId))?.hash;
   }
 
   // A file there with no record of ours, or with other bytes than the ones written, belongs to the person.
   async foreignFile(lineId: string): Promise<boolean> {
-    const path = join(this.#folder, scenarioImageFile(lineId));
-    if (!existsSync(path)) return false;
-    const recorded = recordIn(join(this.#folder, recordFile(lineId)))?.fileHash;
-    return recorded !== (await hexDigest('SHA-256', await readFile(path)));
+    const file = scenarioImageFile(lineId);
+    if (!existsSync(join(this.#folder, file))) return false;
+    const recorded = recordIn(this.#folder, recordFile(lineId))?.fileHash;
+    return recorded !== (await hexDigest('SHA-256', await readFile(realPathInside(this.#folder, file))));
   }
 
   async save({ lineId, image, hash, madeBy }: SavedScenarioImage): Promise<void> {
@@ -64,8 +66,7 @@ export class DiskScenarioImageStore implements ScenarioImageStore {
   // The script is rewritten (2-space JSON, atomically, never through a link out of the project) only when a scene did
   // not point to its image yet.
   async link(lineIds: readonly string[]): Promise<void> {
-    const path = join(this.#folder, 'script.json');
-    const script = JSON.parse(await readFile(path, 'utf8')) as ScriptFile;
+    const script = JSON.parse(await readFile(realPathInside(this.#folder, 'script.json'), 'utf8')) as ScriptFile;
     const lines = (script.lines ?? []).filter((line) => lineIds.includes(line.id ?? ''));
     const changed = lines.map(pointed).some(Boolean);
     if (changed) await writeInside(this.#folder, 'script.json', `${JSON.stringify(script, null, 2)}\n`);

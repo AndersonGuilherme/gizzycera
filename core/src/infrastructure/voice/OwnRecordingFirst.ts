@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import type { VoiceRequest, VoiceProvider } from '../../application/ports/VoiceProvider.ts';
 import { CostEstimate } from '../../domain/ai/CostEstimate.ts';
 import type { Audio } from '../../domain/speech/Audio.ts';
+import { realPathInside } from '../disk/insideProject.ts';
 import { fromWav } from './wav.ts';
 
 /**
@@ -24,14 +25,14 @@ export class OwnRecordingFirst implements VoiceProvider {
   async generate(request: VoiceRequest): Promise<Audio> {
     const take = this.#takeOf(request);
     if (!existsSync(take)) return this.#voice.generate(request);
-    return fromWav(await readFile(take));
+    return fromWav(await readFile(realPathInside(this.#folder, take)));
   }
 
   // A new take (its content changed), or a take added or removed, makes the line again.
   async fingerprint(request: VoiceRequest): Promise<string> {
     const take = this.#takeOf(request);
     if (!existsSync(take)) return (await this.#voice.fingerprint?.(request)) ?? '';
-    return `recording:${createHash('sha1').update(await readFile(take)).digest('hex')}`;
+    return `recording:${createHash('sha1').update(await readFile(realPathInside(this.#folder, take))).digest('hex')}`;
   }
 
   estimate(request: VoiceRequest): CostEstimate {

@@ -50,8 +50,8 @@ function answerFile(answer: string): Readonly<{ name: string; content: string }>
 
 /** Project folders on disk; the drafts go to a temporary folder, a failed one next to the project. */
 export class DiskProjectFolder implements ProjectFolder {
-  readIdea(folder: string): Promise<unknown> {
-    return readJson(join(folder, IDEA));
+  async readIdea(folder: string): Promise<unknown> {
+    return readJson(realPathInside(folder, IDEA));
   }
 
   // The cast ids name files: only valid character ids are read (a "../" never leaves the folder), each at its real path
@@ -66,7 +66,9 @@ export class DiskProjectFolder implements ProjectFolder {
 
   // A missing or broken project.json keeps nothing: the regenerated project is validated anyway.
   async storedVoice(folder: string): Promise<ProjectVoice | undefined> {
-    const reading = readFile(join(folder, 'project.json'), 'utf8').then((text) => JSON.parse(text) as { voice?: ProjectVoice });
+    const reading = Promise.resolve(folder)
+      .then((project) => readFile(realPathInside(project, 'project.json'), 'utf8'))
+      .then((text) => JSON.parse(text) as { voice?: ProjectVoice });
     const project = await reading.catch(() => undefined);
     return project?.voice;
   }

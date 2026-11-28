@@ -70,3 +70,48 @@ test('a voice record that is a link out of the project is not read', async () =>
   symlinkSync(join(root, 'secret.json'), join(project, 'voice', '1.json'));
   await assert.rejects(new DiskVoiceStore(project).read('1'), /voice\/1\.json leva para fora da pasta do projeto/);
 });
+
+// Every other read of a project file: a link out of the project is never read.
+test('scenario image records and images that are links out are not read', async () => {
+  const { DiskScenarioImageStore } = await import('../../../src/infrastructure/disk/DiskScenarioImageStore.ts');
+  const { root, project } = setup();
+  mkdirSync(join(project, 'scenes'));
+  writeFileSync(join(root, 'record.json'), '{"hash":"s3cr3t","fileHash":"x"}');
+  symlinkSync(join(root, 'record.json'), join(project, 'scenes', '1.json'));
+  writeFileSync(join(project, 'scenes', '1.png'), 'png');
+  const store = new DiskScenarioImageStore(project);
+  assert.equal(store.savedHash('1'), undefined);
+  symlinkSync(join(root, 'secret.json'), join(project, 'scenes', '2.png'));
+  await assert.rejects(store.foreignFile('2'), /scenes\/2\.png leva para fora da pasta do projeto/);
+});
+test('a voice record hash, a line audio and the idea that are links out are not read', async () => {
+  const { DiskVoiceStore } = await import('../../../src/infrastructure/disk/DiskVoiceStore.ts');
+  const { lineAudio } = await import('../../../src/infrastructure/qa/lineAudio.ts');
+  const { DiskProjectFolder } = await import('../../../src/infrastructure/disk/DiskProjectFolder.ts');
+  const { root, project } = setup();
+  mkdirSync(join(project, 'voice'));
+  writeFileSync(join(project, 'voice', '1.wav'), 'wav');
+  writeFileSync(join(root, 'record.json'), '{"hash":"s3cr3t"}');
+  symlinkSync(join(root, 'record.json'), join(project, 'voice', '1.json'));
+  assert.equal(new DiskVoiceStore(project).savedHash('1'), undefined);
+  symlinkSync(join(root, 'secret.json'), join(project, 'voice', '2.wav'));
+  await assert.rejects(lineAudio(project, '2'), /voice\/2\.wav leva para fora da pasta do projeto/);
+  symlinkSync(join(root, 'secret.json'), join(project, 'idea.json'));
+  await assert.rejects(new DiskProjectFolder().readIdea(project), /idea\.json leva para fora da pasta do projeto/);
+  writeFileSync(join(root, 'project.json'), '{"voice":{"provider":"qwen"}}');
+  symlinkSync(join(root, 'project.json'), join(project, 'project.json'));
+  assert.equal(await new DiskProjectFolder().storedVoice(project), undefined);
+});
+test('a recording that is a link out is not read, by the recording voice nor by the own-recording-first voice', async () => {
+  const { RecordingVoice } = await import('../../../src/infrastructure/voice/RecordingVoice.ts');
+  const { OwnRecordingFirst } = await import('../../../src/infrastructure/voice/OwnRecordingFirst.ts');
+  const { root, project } = setup();
+  mkdirSync(join(project, 'recordings'));
+  symlinkSync(join(root, 'secret.json'), join(project, 'recordings', '1.wav'));
+  const request = { lineId: '1', text: 'oi', voice: { id: 'x' }, language: 'pt-BR' } as never;
+  await assert.rejects(new RecordingVoice(project).generate(request), /leva para fora da pasta do projeto/);
+  await assert.rejects(new RecordingVoice(project).fingerprint(request), /leva para fora da pasta do projeto/);
+  const inner = { generate: async () => { throw new Error('inner'); } };
+  await assert.rejects(new OwnRecordingFirst(inner as never, project).generate(request), /leva para fora da pasta do projeto/);
+  await assert.rejects(new OwnRecordingFirst(inner as never, project).fingerprint(request), /leva para fora da pasta do projeto/);
+});

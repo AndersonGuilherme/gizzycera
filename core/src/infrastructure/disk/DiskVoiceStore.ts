@@ -9,9 +9,10 @@ import { realPathInside } from './insideProject.ts';
 
 const voiceRecordFile = (lineId: string) => `voice/${lineId}.json`;
 
-function fileHash(path: string): string | undefined {
+// A record missing, broken or behind a link out of the project has no hash: the line is generated again.
+function fileHash(folder: string, file: string): string | undefined {
   try {
-    return (JSON.parse(readFileSync(path, 'utf8')) as Partial<RecordedVoice>).hash;
+    return (JSON.parse(readFileSync(realPathInside(folder, file), 'utf8')) as Partial<RecordedVoice>).hash;
   } catch {
     return undefined;
   }
@@ -28,7 +29,7 @@ export class DiskVoiceStore implements VoiceStore {
   // Without the wav, the record does not count: the line is generated again.
   savedHash(lineId: string): string | undefined {
     if (!existsSync(join(this.#folder, voiceFile(lineId)))) return undefined;
-    return fileHash(join(this.#folder, voiceRecordFile(lineId)));
+    return fileHash(this.#folder, voiceRecordFile(lineId));
   }
 
   // Each file whole or not at all (a quit or a cancel mid-line never leaves half a wav); the record goes last.
