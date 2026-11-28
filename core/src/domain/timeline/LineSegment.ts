@@ -2,6 +2,9 @@ import type { Cast } from '../cast/Cast.ts';
 import { Words } from '../speech/Words.ts';
 import type { Line, HoldAfter } from '../script/Line.ts';
 import type { Language } from '../values/Language.ts';
+import type { AspectRatio } from '../values/AspectRatio.ts';
+import { stageEventsOf } from '../stage/StageEvents.ts';
+import { StageState } from '../stage/StageState.ts';
 import { Fps, Seconds } from '../values/Time.ts';
 import { segmentSoundEffects } from './SoundEffects.ts';
 import { lineStates } from './LineStates.ts';
@@ -49,10 +52,11 @@ export class LineSegment {
   static build(line: Line, voice: LineVoice, context: SegmentContext): LineSegment {
     const { speaker, times, words, hold } = fromLine(line, voice, context);
     const beats = Beats.fromLine(line, times);
+    const beatList = beats.toJson();
     const { scene, key } = context.scene;
     const json: SegmentJson = {
       lineId: line.id(), speaker, chapter: chapterOf(line), start: context.start, lineDuration: times.frames(), totalDuration: totalDuration(times.frames(), hold, context.pause),
-      scene, sceneKey: key, words, beats: beats.toJson(), states: lineStates(line, context.cast, scene),
+      scene, sceneKey: key, words, beats: beatList, events: stageEventsOf(line, beatList), states: lineStates(line, context.cast, scene),
       audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}),
     };
     return new LineSegment(json, segmentSoundEffects(line, json, context.scene));
@@ -63,10 +67,13 @@ export class LineSegment {
     return this.#json.start + this.#json.totalDuration;
   }
 
-  /** The scene with the beat changes of this segment, for the next line that inherits it. */
-  sceneAfter(): ResolvedScene {
+  /** The scene with the beat and stage changes of this segment, for the next line that inherits it (the stage only in a scenario). */
+  sceneAfter(aspect: AspectRatio): ResolvedScene {
     const beats = Beats.fromJson(this.#json.beats);
-    return beats.appliedTo(this.#json.scene);
+    const scene = beats.appliedTo(this.#json.scene);
+    if (scene.type !== 'scenario') return scene;
+    const changes = (this.#json.events ?? []).map((event) => event.changes);
+    return StageState.of(scene, aspect).applyAll(changes).toScene();
   }
 
   /** The sounds of the segment, in absolute frames. */

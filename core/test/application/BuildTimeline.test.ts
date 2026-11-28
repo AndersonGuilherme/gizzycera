@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import type { RecordedVoice } from '../../src/application/ports/VoiceStore.ts';
 import { BuildTimeline } from '../../src/application/use-cases/BuildTimeline.ts';
 import { Cast } from '../../src/domain/cast/Cast.ts';
@@ -7,7 +9,7 @@ import { Character } from '../../src/domain/cast/Character.ts';
 import type { WordJson } from '../../src/domain/speech/WordJson.ts';
 import { type ProjectVoice, Project } from '../../src/domain/project/Project.ts';
 import { Chapter } from '../../src/domain/script/Chapter.ts';
-import type { Scene } from '../../src/domain/script/Scene.ts';
+import type { ScenarioScene, Scene } from '../../src/domain/script/Scene.ts';
 import { Line, type LineData } from '../../src/domain/script/Line.ts';
 import { Lines } from '../../src/domain/script/Lines.ts';
 import { Script } from '../../src/domain/script/Script.ts';
@@ -15,6 +17,10 @@ import { CharacterId } from '../../src/domain/values/CharacterId.ts';
 import { Language } from '../../src/domain/values/Language.ts';
 import { AspectRatio } from '../../src/domain/values/AspectRatio.ts';
 import { InMemoryVoiceStore } from '../doubles/InMemoryVoiceStore.ts';
+import { DiskProjectRepository } from '../../src/infrastructure/disk/DiskProjectRepository.ts';
+import { DiskVoiceStore } from '../../src/infrastructure/disk/DiskVoiceStore.ts';
+import { RigCatalogFromRegistry } from '../../src/presentation/rigs/RigCatalogFromRegistry.ts';
+import { rigRegistry } from '../../src/presentation/rigs/rigRegistry.ts';
 
 type TestLine = Omit<LineData, 'chapter'> & { speaker?: string };
 
@@ -233,4 +239,43 @@ test('the props say whether the lesson frame shows', async () => {
 test('the props carry the motion mode of the project (standard by default)', async () => {
   const props = await build([voice('1', 30)]).run(project([withScene('1', 'Oi.')]));
   assert.equal(props.motion, 'standard');
+});
+
+// A project folder built with its own recorded voices, as `gizzy video` does.
+async function buildFolder(folder: string) {
+  const repository = new DiskProjectRepository({ catalog: new RigCatalogFromRegistry(rigRegistry) });
+  const loaded = await repository.load(folder);
+  return new BuildTimeline({ store: new DiskVoiceStore(folder) }).run(loaded);
+}
+const buildMinimalProject = () => buildFolder(fileURLToPath(new URL('../fixtures/minimal-project', import.meta.url)));
+const readFixture = async (file: string) => JSON.parse(await readFile(new URL(`../fixtures/${file}`, import.meta.url), 'utf8'));
+
+test('a script without stage fields builds the same segments as before, with no events', async () => {
+  const props = await buildMinimalProject();
+  const expected = await readFixture('minimal-project/expected-segments.json');
+  assert.deepEqual(props.segments.map(({ events, ...rest }) => (assert.deepEqual(events, []), rest)), expected);
+});
+
+test('sneeze-kite keeps the scenes, scene keys, beats and starts it had before the stage events', async () => {
+  const props = await buildFolder(fileURLToPath(new URL('../../examples/sneeze-kite/pt-BR', import.meta.url)));
+  const expected = await readFixture('sneeze-kite-pt-BR-segments.json');
+  assert.deepEqual(props.segments.map(({ scene, sceneKey, beats, start }) => ({ scene, sceneKey, beats, start })), expected);
+});
+
+const FIELD_WITH_BALL: ScenarioScene = { type: 'scenario', background: { vector: 'field' }, characters: [{ character: 'ana', position: 'left' }], props: [{ prop: 'ball', position: 'center' }] };
+const buildLines = (lines: Partial<TestLine>[]) =>
+  build(lines.map((_line, index) => voice(String(index + 1), 30))).run(project(lines.map((line, index) => ({ id: String(index + 1), text: 'Olha.', ...line }))));
+
+test('the next line inherits the stage as the moves left it', async () => {
+  // line 1 opens a field scene with a ball at center and moves it out with exit-right; line 2 inherits
+  const props = await buildLines([{ scene: FIELD_WITH_BALL, moves: [{ who: 'ball', path: 'exit-right' }] }, {}]);
+  assert.equal((props.segments[1]!.scene as ScenarioScene).props, undefined);
+  assert.deepEqual(props.segments[0]!.events, [{ frame: 0, changes: { moves: [{ who: 'ball', path: 'exit-right' }] } }]);
+});
+
+test('a stage change in a beat reaches the next line, not the scene of its own line', async () => {
+  const props = await buildLines([{ scene: FIELD_WITH_BALL, text: 'Olha [lá].', beats: [{ lights: 'off' }] }, {}]);
+  assert.equal((props.segments[0]!.scene as ScenarioScene).lights, undefined);
+  assert.deepEqual(props.segments[0]!.events, [{ frame: props.segments[0]!.beats[0]!.frame, changes: { lights: 'off' } }]);
+  assert.equal((props.segments[1]!.scene as ScenarioScene).lights, 'off');
 });

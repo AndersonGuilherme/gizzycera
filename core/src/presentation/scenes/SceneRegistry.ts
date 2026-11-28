@@ -4,6 +4,7 @@ import type { MotionMode } from '../../domain/camera/MotionMode.ts';
 import type { CharacterState } from '../../domain/character/CharacterState.ts';
 import type { SceneLayout, SceneOfType, SceneType } from '../../domain/layout/LayoutRegistry.ts';
 import type { Scene } from '../../domain/script/Scene.ts';
+import type { StageTrack } from '../../domain/stage/StageTrack.ts';
 import type { CharacterJson } from '../../domain/timeline/VideoProps.ts';
 import type { AspectRatio } from '../../domain/values/AspectRatio.ts';
 import type { Language } from '../../domain/values/Language.ts';
@@ -22,6 +23,7 @@ export type SceneProps<S extends Scene = Scene> = Readonly<{
   motion?: MotionMode; // how much the camera may move (absent: standard)
   cast: readonly CastMember[];
   stateOf: (characterId: string) => CharacterState;
+  stage?: StageTrack; // a scenario's elements: its first scene, the stage events and the frame, counted from the start of the scene
 }>;
 
 /** A scene type: the component that draws it and the boxes the `check` verifies (the same domain layout). */

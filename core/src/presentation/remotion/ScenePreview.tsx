@@ -6,6 +6,9 @@ import { Words } from '../../domain/speech/Words.ts';
 import { Frame } from '../../domain/values/Time.ts';
 import { CaptionView } from '../captions/captionRegistry.tsx';
 import { sceneRegistry } from '../scenes/scenes.ts';
+import type { Scene } from '../../domain/script/Scene.ts';
+import { stillTrack, type StageTrack } from '../../domain/stage/StageTrack.ts';
+import type { StageEventJson } from '../../domain/stage/StageEvents.ts';
 import type { ScenePreviewProps } from './previewScene.ts';
 import { useBundledFonts } from './bundledFonts.ts';
 import { previewState } from './previewState.ts';
@@ -22,8 +25,14 @@ const PreviewCaption: FC<Readonly<{ caption: NonNullable<ScenePreviewProps['capt
   return <CaptionView style={caption.style} format={caption.format} words={words} lineDuration={frames} aspect={aspect} frame={Frame.of(frame)} />;
 };
 
+// A scenario's stage in the preview: the scene as it is, with the preview's events (none: it stays still).
+function previewStage(scene: Scene, events: readonly StageEventJson[] | undefined, frame: number): StageTrack | undefined {
+  if (scene.type !== 'scenario') return undefined;
+  return { ...stillTrack(scene, frame), events: events ?? [] };
+}
+
 /** One scene JSON alone, for N frames, with fixed character states (no audio): for checking a scene by eye. */
-export const ScenePreview: FC<ScenePreviewProps> = ({ scene, aspect, language = 'pt-BR', frames, cast, states, caption }) => {
+export const ScenePreview: FC<ScenePreviewProps> = ({ scene, aspect, language = 'pt-BR', frames, cast, states, caption, events }) => {
   useBundledFonts();
   const frame = useCurrentFrame();
   const { Component } = sceneRegistry.get(scene.type);
@@ -32,7 +41,7 @@ export const ScenePreview: FC<ScenePreviewProps> = ({ scene, aspect, language = 
   const ratio = AspectRatio.of(aspect);
   return (
     <>
-      <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} camera={{ frame, frames }} cast={cast} stateOf={stateOf} />
+      <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} camera={{ frame, frames }} cast={cast} stateOf={stateOf} stage={previewStage(scene, events, frame)} />
       {caption && <PreviewCaption caption={caption} aspect={ratio} frames={frames} frame={frame} />}
     </>
   );

@@ -53,6 +53,11 @@ function sceneIdProblems(scene: ScenarioScene): string[] {
   return [...new Set(problems)];
 }
 
+/** A list emptied by removals and exits is left out, as in a scene that never had one. */
+function withoutEmptyLists(scene: ScenarioScene): ScenarioScene {
+  return (['props', 'extras'] as const).reduce<ScenarioScene>((left, key) => (left[key]?.length === 0 ? omitted(left, key) : left), scene);
+}
+
 const problemOf = (message: string | undefined): StageOutcome | undefined => (message === undefined ? undefined : { problem: message });
 
 /** Why the change is skipped, if it is: a removal of an unknown id, or a new element that is incomplete or badly named. */
@@ -125,7 +130,7 @@ export class StageState {
 
   /** The scene as it ends: characters, props, extras, lights and wind. */
   toScene(): ScenarioScene {
-    return this.#stage.scene;
+    return withoutEmptyLists(this.#stage.scene);
   }
 
   #after(outcome: StageOutcome): StageState {

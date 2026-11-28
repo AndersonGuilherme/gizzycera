@@ -63,3 +63,36 @@ test('the camera clock counts from the run start, or from the beat that changed 
   assert.deepEqual(run.sceneAt(only!, 15 + 31).camera, { frame: 1, frames: duration - 45 });
   assert.deepEqual(run.sceneAt(only!, 15 + 70).camera, { frame: 40, frames: duration - 45 }, 'the next line inherits the shake, it does not shake again');
 });
+
+const FIELD: Scene = { type: 'scenario', background: { vector: 'field' }, characters: [{ character: 'ana', position: 'left' }] };
+const SECOND_START = 50;
+// Two segments on the same scene key; the second has an event at its frame 5.
+const VIDEO_WITH_EVENTS = props([
+  segment({ lineId: '1', start: 0, totalDuration: 50, scene: FIELD, sceneKey: 0, events: [] }),
+  segment({ lineId: '2', start: SECOND_START, totalDuration: 40, scene: FIELD, sceneKey: 0, events: [{ frame: 5, changes: { lights: 'off' } }] }),
+]);
+// Props from before this phase: segments without `events`.
+const OLD_VIDEO = props([segment({ lineId: '1', start: 0, totalDuration: 50, scene: FIELD, sceneKey: 0 })]);
+
+test('a run gathers its segments\' events in run frames; old segments without events give none', () => {
+  const clock = VideoClock.of(VIDEO_WITH_EVENTS.totalFrames);
+  const [run] = SceneRuns.of(VIDEO_WITH_EVENTS, clock).each();
+  const onScreen = SceneRuns.of(VIDEO_WITH_EVENTS, clock).sceneAt(run!, 0);
+  assert.deepEqual(onScreen.stage?.events, [{ frame: clock.toVideo(SECOND_START + 5) - run!.from, changes: { lights: 'off' } }]);
+  const oldClock = VideoClock.of(OLD_VIDEO.totalFrames);
+  const [oldRun] = SceneRuns.of(OLD_VIDEO, oldClock).each();
+  assert.deepEqual(SceneRuns.of(OLD_VIDEO, oldClock).sceneAt(oldRun!, 0).stage?.events, []);
+});
+
+test('the stage track starts from the first segment scene and counts frames from the run start', () => {
+  const clock = VideoClock.of(VIDEO_WITH_EVENTS.totalFrames);
+  const [run] = SceneRuns.of(VIDEO_WITH_EVENTS, clock).each();
+  const stage = SceneRuns.of(VIDEO_WITH_EVENTS, clock).sceneAt(run!, 33).stage;
+  assert.deepEqual(stage?.base, FIELD);
+  assert.equal(stage?.frame, 33);
+});
+
+test('a lesson run has no stage track', () => {
+  const [first] = runs().each();
+  assert.equal(runs().sceneAt(first!, 0).stage, undefined);
+});

@@ -73,7 +73,7 @@ function buildSegments(lines: readonly Line[], voices: readonly LineVoice[], pro
     const voice = voices[index] as LineVoice;
     const pause = pauseAfter(line, { linePause, nextOpensScene: lines[index + 1]?.scene() !== undefined });
     const segment = LineSegment.build(line, voice, { ...context, start: assembly.totalFrames, scene: scenes.sceneOf(line), pause });
-    scenes.continueWith(segment.sceneAfter());
+    scenes.continueWith(segment.sceneAfter(project.aspect()));
     assembly.segments.push(segment.toJson());
     assembly.soundEffects.push(...segment.soundEffects());
     assembly.totalFrames = segment.end();

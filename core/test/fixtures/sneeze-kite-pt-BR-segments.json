@@ -1,0 +1,771 @@
+[
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "room"
+      },
+      "characters": [
+        {
+          "character": "fofo",
+          "position": "center"
+        }
+      ],
+      "camera": {
+        "type": "zoom-in"
+      },
+      "effects": [
+        {
+          "type": "vignette",
+          "intensity": 0.5
+        }
+      ],
+      "highlight": {
+        "text": "O SEGREDO DO FOFO",
+        "color": "#ffd166",
+        "entrance": "pop"
+      }
+    },
+    "sceneKey": 0,
+    "beats": [],
+    "start": 0
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "room"
+      },
+      "characters": [
+        {
+          "character": "fofo",
+          "position": "center"
+        }
+      ],
+      "camera": {
+        "type": "follow",
+        "target": "fofo"
+      },
+      "effects": [
+        {
+          "type": "vignette",
+          "intensity": 0.4
+        }
+      ]
+    },
+    "sceneKey": 1,
+    "beats": [],
+    "start": 81
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "village"
+      },
+      "characters": [
+        {
+          "character": "fofo",
+          "position": "center"
+        }
+      ],
+      "camera": {
+        "type": "shake",
+        "intensity": 0.8
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 1.2
+        },
+        {
+          "type": "tint",
+          "intensity": 0.25,
+          "color": "#f2b134"
+        },
+        {
+          "type": "vignette",
+          "intensity": 0.6
+        }
+      ]
+    },
+    "sceneKey": 2,
+    "beats": [],
+    "start": 227
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "village"
+      },
+      "characters": [
+        {
+          "character": "fofo",
+          "position": "center"
+        }
+      ],
+      "camera": {
+        "type": "shake",
+        "intensity": 0.8
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 1.2
+        },
+        {
+          "type": "tint",
+          "intensity": 0.25,
+          "color": "#f2b134"
+        },
+        {
+          "type": "vignette",
+          "intensity": 0.6
+        }
+      ]
+    },
+    "sceneKey": 2,
+    "beats": [],
+    "start": 464
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "pino",
+          "position": "center"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "pan"
+      },
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "0"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 0
+        }
+      }
+    },
+    "sceneKey": 3,
+    "beats": [],
+    "start": 608
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "pino",
+          "position": "center"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "follow",
+        "target": "pino"
+      },
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "0"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 0
+        }
+      }
+    },
+    "sceneKey": 4,
+    "beats": [],
+    "start": 775
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "pino",
+          "position": "center"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "follow",
+        "target": "pino"
+      },
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "0"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 0
+        }
+      }
+    },
+    "sceneKey": 4,
+    "beats": [],
+    "start": 956
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "follow",
+        "target": "fofo"
+      },
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "0"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 0
+        }
+      }
+    },
+    "sceneKey": 5,
+    "beats": [],
+    "start": 1107
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "follow",
+        "target": "fofo"
+      },
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "0"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 0
+        }
+      }
+    },
+    "sceneKey": 5,
+    "beats": [],
+    "start": 1228
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "zoom-in",
+        "to": {
+          "x": 0,
+          "y": 0.06,
+          "zoom": 1.12
+        },
+        "easing": "smooth"
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 0.8,
+          "color": "#fff1c1"
+        },
+        {
+          "type": "glow",
+          "intensity": 0.3,
+          "color": "#fff1c1"
+        }
+      ],
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "0"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 0
+        }
+      }
+    },
+    "sceneKey": 6,
+    "beats": [],
+    "start": 1361
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "zoom-in",
+        "to": {
+          "x": 0,
+          "y": 0.06,
+          "zoom": 1.12
+        },
+        "easing": "smooth"
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 0.8,
+          "color": "#fff1c1"
+        },
+        {
+          "type": "glow",
+          "intensity": 0.3,
+          "color": "#fff1c1"
+        }
+      ],
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "0"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 0
+        }
+      }
+    },
+    "sceneKey": 6,
+    "beats": [],
+    "start": 1509
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": {
+            "x": 0.62,
+            "y": 0.76
+          },
+          "direction": "right"
+        },
+        {
+          "character": "fofo",
+          "position": {
+            "x": 0.87,
+            "y": 0.76
+          },
+          "direction": "left"
+        }
+      ],
+      "camera": {
+        "type": "shake",
+        "intensity": 1
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 3
+        }
+      ],
+      "highlight": {
+        "text": "ATCHIIIM!",
+        "color": "#7ee0ff",
+        "entrance": "pop"
+      }
+    },
+    "sceneKey": 7,
+    "beats": [],
+    "start": 1658
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "pino",
+          "position": "center"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "zoom-out",
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.12
+        },
+        "easing": "smooth"
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 2.5
+        },
+        {
+          "type": "glow",
+          "intensity": 0.3,
+          "color": "#fff1c1"
+        }
+      ],
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "99"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 100
+        }
+      }
+    },
+    "sceneKey": 8,
+    "beats": [],
+    "start": 1725
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "pino",
+          "position": "center"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "zoom-out",
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.12
+        },
+        "easing": "smooth"
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 2.5
+        },
+        {
+          "type": "glow",
+          "intensity": 0.3,
+          "color": "#fff1c1"
+        }
+      ],
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "99"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 100
+        }
+      }
+    },
+    "sceneKey": 8,
+    "beats": [],
+    "start": 1920
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "field"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "pino",
+          "position": "center"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "zoom-out",
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1.12
+        },
+        "easing": "smooth"
+      },
+      "effects": [
+        {
+          "type": "particles",
+          "intensity": 2.5
+        },
+        {
+          "type": "glow",
+          "intensity": 0.3,
+          "color": "#fff1c1"
+        }
+      ],
+      "hud": {
+        "fields": [
+          {
+            "label": "VENTO",
+            "value": "99"
+          }
+        ],
+        "bar": {
+          "label": "pipas no céu",
+          "value": 100
+        }
+      }
+    },
+    "sceneKey": 8,
+    "beats": [],
+    "start": 2065
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "night-sky"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "zoom-out",
+        "easing": "smooth"
+      },
+      "effects": [
+        {
+          "type": "fire",
+          "intensity": 0.8
+        },
+        {
+          "type": "particles",
+          "intensity": 0.6,
+          "color": "#fff1a8"
+        },
+        {
+          "type": "vignette",
+          "intensity": 0.5
+        }
+      ]
+    },
+    "sceneKey": 9,
+    "beats": [],
+    "start": 2220
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "night-sky"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "follow",
+        "target": "nina"
+      },
+      "effects": [
+        {
+          "type": "fire",
+          "intensity": 0.8
+        },
+        {
+          "type": "particles",
+          "intensity": 0.6,
+          "color": "#fff1a8"
+        },
+        {
+          "type": "vignette",
+          "intensity": 0.5
+        }
+      ]
+    },
+    "sceneKey": 10,
+    "beats": [],
+    "start": 2421
+  },
+  {
+    "scene": {
+      "type": "scenario",
+      "background": {
+        "vector": "night-sky"
+      },
+      "characters": [
+        {
+          "character": "nina",
+          "position": "left"
+        },
+        {
+          "character": "fofo",
+          "position": "right"
+        }
+      ],
+      "camera": {
+        "type": "follow",
+        "target": "fofo"
+      },
+      "effects": [
+        {
+          "type": "fire",
+          "intensity": 0.8
+        },
+        {
+          "type": "particles",
+          "intensity": 0.6,
+          "color": "#fff1a8"
+        },
+        {
+          "type": "vignette",
+          "intensity": 0.5
+        }
+      ]
+    },
+    "sceneKey": 11,
+    "beats": [],
+    "start": 2538
+  }
+]

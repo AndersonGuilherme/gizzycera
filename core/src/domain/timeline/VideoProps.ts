@@ -6,6 +6,7 @@ import type { CaptionCase } from '../caption/CaptionCase.ts';
 import type { MotionMode } from '../camera/MotionMode.ts';
 import type { Scene } from '../script/Scene.ts';
 import type { SoundEffect, Gaze, HoldAfter } from '../script/Line.ts';
+import type { StageEventJson } from '../stage/StageEvents.ts';
 
 /** What Remotion receives: JSON only (no class instances nor Float32Array). Frames at 30 fps. */
 
@@ -14,7 +15,7 @@ export type ResolvedScene = Scene;
 
 export type StateJson = { pose: Pose; expression: Expression; look: Gaze };
 
-/** `frame` is relative to the start of the segment; `changes` holds the scene fields plus the expression, pose and sound. */
+/** `frame` is relative to the start of the segment; `changes` holds the scene fields plus the expression, pose, sound and stage fields. */
 export type BeatJson = { frame: number; changes: Record<string, unknown> };
 
 /** `frame` is absolute (from the start of the video). */
@@ -35,6 +36,8 @@ export type SegmentJson = {
   sceneKey: number;
   words: WordInFrames[];
   beats: BeatJson[];
+  /** The stage changes of the line (its own at frame 0, then its beats'); absent in props from before this phase. */
+  events?: StageEventJson[];
   /** Only characters with a body: the narrator is left out. */
   states: Record<string, StateJson>;
   audio?: string;

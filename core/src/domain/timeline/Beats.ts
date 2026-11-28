@@ -1,5 +1,6 @@
 import { DomainError } from '../DomainError.ts';
 import type { SoundEffect, Line } from '../script/Line.ts';
+import { STAGE_CHANGE_FIELDS } from '../script/StageElements.ts';
 import type { ResolvedScene, SoundEffectJson, BeatJson } from './VideoProps.ts';
 import type { LineTimings } from './LineTimings.ts';
 import { BeatText } from './BeatText.ts';
@@ -40,9 +41,10 @@ function beatFrames(source: BeatSource, times: LineTimings): number[] {
   });
 }
 
-const CHARACTER_FIELDS = new Set(['expression', 'pose', 'sfx']);
+// Not scene fields: the character fields, and the stage fields (they reach the scene through StageState).
+const NOT_SCENE_FIELDS: ReadonlySet<string> = new Set(['expression', 'pose', 'sfx', ...STAGE_CHANGE_FIELDS]);
 
-const sceneFieldsOf = (beat: BeatJson) => Object.entries(beat.changes).filter(([field]) => !CHARACTER_FIELDS.has(field));
+const sceneFieldsOf = (beat: BeatJson) => Object.entries(beat.changes).filter(([field]) => !NOT_SCENE_FIELDS.has(field));
 
 /** The beats of a line: the k-th `[span]` of the text fires the k-th beat. */
 export class Beats {
@@ -63,7 +65,7 @@ export class Beats {
     return new Beats(list);
   }
 
-  /** The scene after all the beats: only the scene fields (no expression, pose or sound). */
+  /** The scene after all the beats: only the scene fields (no expression, pose, sound or stage field). */
   appliedTo(scene: ResolvedScene): ResolvedScene {
     return this.appliedUntil(scene, Number.POSITIVE_INFINITY);
   }

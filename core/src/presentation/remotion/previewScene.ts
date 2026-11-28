@@ -1,5 +1,6 @@
 import type { CaptionStyle, Format } from '../../domain/project/Project.ts';
 import type { Scene } from '../../domain/script/Scene.ts';
+import type { StageEventJson } from '../../domain/stage/StageEvents.ts';
 import type { AspectRatioText } from '../../domain/values/AspectRatio.ts';
 import type { CastMember } from '../scenes/SceneRegistry.ts';
 import type { PreviewState } from './previewState.ts';
@@ -13,6 +14,8 @@ export type ScenePreviewProps = Readonly<{
   states: Readonly<Record<string, PreviewState>>;
   /** A line said over the whole preview, with the caption `style` (or the default of `format`); words spread by letters, no audio. */
   caption?: Readonly<{ text: string; format: Format; style?: CaptionStyle }>;
+  /** Stage changes of a scenario, in frames from the preview start; absent: the stage stays as the scene sets it. */
+  events?: StageEventJson[];
 }>;
 
 // The test scene: two friends in the village on the third day without internet, one explaining, one unconvinced.
