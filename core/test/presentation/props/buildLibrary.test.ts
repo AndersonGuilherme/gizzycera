@@ -84,3 +84,17 @@ test('a cover or a pivot outside the view box, or an empty cover, is a readable 
   const [sample] = await readLibrary(await brokenLibrary({ cover: { x: 0, y: 0, width: 100, height: 40 }, pivot: { x: 50, y: 20 } }));
   assert.deepEqual([sample!.cover, sample!.pivot], [{ x: 0, y: 0, width: 100, height: 40 }, { x: 50, y: 20 }]);
 });
+
+test('a slot named like an object key (constructor) still needs its own value in "colors"', async () => {
+  const folder = await brokenLibrary({ colors: { main: '#ffffff', accent: '#000000' } });
+  const svg = await readFile(join(folder, 'toys', 'sample.svg'), 'utf8');
+  await writeFile(join(folder, 'toys', 'sample.svg'), svg.replace('var(--c-main)', 'var(--c-constructor)'));
+  await assert.rejects(readLibrary(folder), /cor "constructor" usada no desenho sem valor em "colors"/);
+});
+
+// The generated module the bundle imports is what `npm run library` writes from core/library/props: never edited by hand.
+test('propLibrary.generated.ts is what `npm run library` writes from the library folder', async () => {
+  const library = fileURLToPath(new URL('../../../library/props', import.meta.url));
+  const generated = fileURLToPath(new URL('../../../src/presentation/props/library/propLibrary.generated.ts', import.meta.url));
+  assert.equal(await readFile(generated, 'utf8'), libraryModule(await readLibrary(library)), 'run `npm run library`');
+});

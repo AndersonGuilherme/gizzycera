@@ -19,9 +19,6 @@ const FLY = { wing: 40, bob: 6, tail: 6 } as const;
 // Spec §7, no flapping crowds: in gentle motion the wings beat half as wide, slower.
 const GENTLE_FLY = { wing: 20, bob: 3, tail: 3, hertz: 1.2 } as const;
 
-/** The highest any gait lifts the body (a hop), in drawing units. */
-export const BIRD_HIGHEST_LIFT = HOP.height;
-
 // The head dips forward once a cycle and comes back (0 at the start), the body breathing with it.
 function idle(seconds: number): BirdPose {
   const { hertz } = BIRD_GAITS.idle;

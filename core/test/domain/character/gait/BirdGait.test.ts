@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAIT_LIMITS, gaitStyleOf } from '../../../../src/domain/character/gait/Gait.ts';
-import { BIRD_GAITS, BIRD_HIGHEST_LIFT, BirdGait } from '../../../../src/domain/character/gait/BirdGait.ts';
+import { BIRD_GAITS, BirdGait } from '../../../../src/domain/character/gait/BirdGait.ts';
 
 const SAMPLES = Array.from({ length: 121 }, (_empty, index) => index / 40); // 3 s, every 25 ms
 
@@ -32,6 +32,8 @@ test('perching pecks: the head tilts forward a little once a cycle and comes bac
   assert.ok(poses.every(({ wing }) => wing === 0));
 });
 
+// A hop lifts the body 16 drawing units at most.
+const BIRD_HIGHEST_LIFT = 16;
 test('a hop rises at most the highest lift and lands at 0; the wings flick only a little', () => {
   const lifts = SAMPLES.map((seconds) => BirdGait.at('hop', seconds).bodyY);
   assert.ok(Math.min(...lifts) >= -BIRD_HIGHEST_LIFT && Math.min(...lifts) < -BIRD_HIGHEST_LIFT + 0.5);

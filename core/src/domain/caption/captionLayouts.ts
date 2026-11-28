@@ -7,6 +7,9 @@ import type { AspectRatio } from '../values/AspectRatio.ts';
 import { BlockCaption } from './BlockCaption.ts';
 import { ACTIVE_WORD_SCALE, WORD_CAPTION_FONT, WordCaption } from './WordCaption.ts';
 
+/** The caption's label in the boxes the `check` judges (what its messages call it). */
+export const CAPTION_LABEL = 'legenda';
+
 /** What the `check` sees of the caption of a line; the renderer draws from the same layout object. */
 export type CaptionLayout = Readonly<{ box: (text: string, aspect: AspectRatio, format: Format) => Box }>;
 
@@ -29,7 +32,7 @@ export const WORD_CAPTIONS = {
   caption: (words: Words, aspect: AspectRatio, format: Format): WordCaption => WordCaption.of(words, WORD_CAPTIONS.rectangle(aspect, format).width),
   box: (text: string, aspect: AspectRatio, format: Format): Box => {
     const fitted = WORD_CAPTIONS.caption(Words.fromText(text), aspect, format);
-    return Box.fitted('legenda', WORD_CAPTIONS.rectangle(aspect, format), { fits: fitted.fits() });
+    return Box.fitted(CAPTION_LABEL, WORD_CAPTIONS.rectangle(aspect, format), { fits: fitted.fits() });
   },
 } as const;
 
@@ -68,7 +71,7 @@ export const BLOCK_CAPTIONS = {
   blocks: (text: string): string[] => BLOCK_CAPTIONS.caption(Words.fromText(text)).cues().map((cue) => cue.text),
   box: (text: string, aspect: AspectRatio, format: Format): Box => {
     const fits = BLOCK_CAPTIONS.blocks(text).every((block) => BLOCK_CAPTIONS.pill(block, aspect, format).fit.fits);
-    return Box.fitted('legenda', BLOCK_CAPTIONS.rectangle(aspect, format), { fits });
+    return Box.fitted(CAPTION_LABEL, BLOCK_CAPTIONS.rectangle(aspect, format), { fits });
   },
 } as const;
 

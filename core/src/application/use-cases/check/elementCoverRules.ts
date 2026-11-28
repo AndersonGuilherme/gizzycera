@@ -1,4 +1,5 @@
 import type { Box } from '../../../domain/layout/Box.ts';
+import { CAPTION_LABEL } from '../../../domain/caption/captionLayouts.ts';
 import { Boxes } from '../../../domain/layout/Boxes.ts';
 import { framedBox } from '../../../domain/layout/framedBox.ts';
 import type { Project } from '../../../domain/project/Project.ts';
@@ -65,7 +66,6 @@ function textsOr(dependencies: LayoutDependencies, placed: PlacedLine, opening: 
   }
 }
 
-const CAPTION = 'legenda';
 
 // Where the opening camera ends (a zoom without a target) the props and animals grow toward the HUD and the big text; the
 // caption is left out there, as the cover rules do for the heads (a close-up always takes the floor under it).
@@ -73,7 +73,7 @@ function framedCovers({ project, line }: PlacedLine, elements: readonly ElementB
   const scene = line.scene();
   const framing = scene?.type === 'scenario' ? endFraming(scene) : undefined;
   if (framing === undefined) return [];
-  const upper = texts.except(CAPTION);
+  const upper = texts.except(CAPTION_LABEL);
   return elements.flatMap(({ box }) => upper.overlapping(framedBox(box, framing, project.aspect())).map((text) => `${text.label} cobre o ${box.label}`));
 }
 
