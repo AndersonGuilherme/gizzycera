@@ -5,10 +5,9 @@ type LanguageCode = ReturnType<Language['code']>;
 // Words spoken per second, pauses included: ~1.8 measured with the pt-BR Qwen voice; English is read a bit faster.
 const WORDS_PER_SECOND: Readonly<Record<LanguageCode, number>> = { 'pt-BR': 1.8, en: 2.2 };
 
-/** About how long a text takes to say, in seconds (by its word count). */
-export function speechSeconds(text: string, language: Language): number {
-  const words = text.split(/\s+/).filter(Boolean);
-  return words.length / WORDS_PER_SECOND[language.code()];
+/** Words said per second in a language, pauses included. */
+export function speechPaceOf(language: Language): number {
+  return WORDS_PER_SECOND[language.code()];
 }
 
 /** How many words of speech fit in a duration, in a language. */

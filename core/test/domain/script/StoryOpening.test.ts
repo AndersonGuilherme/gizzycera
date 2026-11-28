@@ -26,3 +26,14 @@ test('the opening may stay empty for a moment: the limit is two seconds', () => 
   assert.equal(StoryOpening.isTooLong(2), false);
   assert.equal(StoryOpening.isTooLong(2.5), true);
 });
+test('a character who enters with a beat mid-line ends the empty opening at the word of that beat', () => {
+  const entering = Line.of(CharacterId.NARRATOR, {
+    id: 'b', chapter: Chapter.of(1), text: 'um dois três quatro cinco [seis] sete oito nove', scene: empty,
+    beats: [{ characters: [{ character: 'ana', position: 'center' }] }],
+  });
+  assert.equal(StoryOpening.emptySeconds([line(NINE_WORDS, empty), entering, line(NINE_WORDS)], Language.PORTUGUESE), 14 / 1.8);
+});
+test('a beat that changes something else does not end the empty opening', () => {
+  const other = Line.of(CharacterId.NARRATOR, { id: 'c', chapter: Chapter.of(1), text: 'um dois [três]', scene: empty, beats: [{ hud: { fields: [] } }] });
+  assert.equal(StoryOpening.emptySeconds([other], Language.PORTUGUESE), 3 / 1.8);
+});

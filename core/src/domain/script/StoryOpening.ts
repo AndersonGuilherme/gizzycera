@@ -1,4 +1,5 @@
-import { speechSeconds } from '../idea/speechPace.ts';
+import { speechPaceOf } from '../idea/speechPace.ts';
+import { BeatText } from '../timeline/BeatText.ts';
 import type { Language } from '../values/Language.ts';
 import type { Line } from './Line.ts';
 import type { Scene } from './Scene.ts';
@@ -8,14 +9,29 @@ const LONGEST_EMPTY_OPENING = 2;
 
 const isEmpty = (scene: Scene | undefined): boolean => scene?.type === 'scenario' && scene.characters.length === 0;
 
+const bringsCharacters = (beat: Readonly<Record<string, unknown>>): boolean => Array.isArray(beat.characters) && beat.characters.length > 0;
+
+// The words of a line said on the empty set: all of them, or the ones before the beat that brings a character in.
+function emptyWords(line: Line): number {
+  const words = line.pronunciation().split(/\s+/).filter(Boolean).length;
+  const entering = line.beats().findIndex(bringsCharacters);
+  if (entering === -1) return words;
+  return BeatText.of(line.text()).openingWords()[entering] ?? words;
+}
+
 /** How long a story keeps the screen without a character at its start. */
 export class StoryOpening {
-  /** The estimated seconds of the first lines whose scene (declared or inherited) is a scenario with no character. */
+  /**
+   * The estimated seconds of the first lines whose scene (declared or inherited) is a scenario with no character, up to
+   * the word where a beat brings a character in.
+   */
   static emptySeconds(lines: readonly Line[], language: Language): number {
     const scenes = lines.reduce<Array<Scene | undefined>>((list, line) => [...list, line.scene() ?? list.at(-1)], []);
     const firstShown = scenes.findIndex((scene) => !isEmpty(scene));
     const opening = lines.slice(0, firstShown === -1 ? lines.length : firstShown);
-    return opening.reduce((seconds, line) => seconds + speechSeconds(line.text(), language), 0);
+    const entered = opening.findIndex((line) => line.beats().some(bringsCharacters));
+    const said = entered === -1 ? opening : opening.slice(0, entered + 1);
+    return said.reduce((words, line) => words + emptyWords(line), 0) / speechPaceOf(language);
   }
 
   static isTooLong(seconds: number): boolean {
