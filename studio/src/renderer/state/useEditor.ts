@@ -19,13 +19,20 @@ function useLoaded(api: GizzyApi, folder: string) {
       if (document.ok && vocabulary.ok && report.ok) setLoaded({ document: document.value, vocabulary: vocabulary.value, report: report.value });
     });
   }, [api, folder]);
-  return { loaded, failure };
+  // The cast changed on disk (a character added from the editor): only the cast is read again; the script opened, and
+  // so the history of its edits, stays.
+  const castChanged = useCallback(async (): Promise<void> => {
+    const read = await api.script.read(folder);
+    if (read.ok) setLoaded((current) => current && { ...current, document: { ...current.document, cast: read.value.cast } });
+  }, [api, folder]);
+  return { loaded, failure, castChanged };
 }
 
 /** The history of the script: every change is one step to undo (or the same step, while one field is typed). */
 function useHistory(loaded: Loaded | null) {
   const [history, setHistory] = useState<History | null>(null);
-  useEffect(() => void (loaded && setHistory(historyOf(loaded.document.script))), [loaded]);
+  const opened = loaded?.document.script;
+  useEffect(() => void (opened && setHistory(historyOf(opened))), [opened]);
   const edit = useCallback((change: (script: ScriptJson) => ScriptJson, key?: string) => {
     const mark = key ? { key, at: Date.now() } : undefined;
     setHistory((current) => current && edited(current, change(current.present), mark));
@@ -55,11 +62,11 @@ function useImageLinks(api: GizzyApi, folder: string, relink: Relink): void {
 
 /** The script being edited, saved (and checked) a moment after the typing stops. */
 export function useEditor(api: GizzyApi, folder: string) {
-  const { loaded, failure } = useLoaded(api, folder);
+  const { loaded, failure, castChanged } = useLoaded(api, folder);
   const { history, ...changes } = useHistory(loaded);
   useImageLinks(api, folder, changes.relink);
   const save = useAutosave(api, folder, shownOf(history, loaded));
-  return { loaded, failure, history, ...changes, report: latestReport(save.report, loaded), saving: save.status, saveFailure: save.failure };
+  return { loaded, failure, history, ...changes, castChanged, report: latestReport(save.report, loaded), saving: save.status, saveFailure: save.failure };
 }
 
 export type Editor = ReturnType<typeof useEditor>;

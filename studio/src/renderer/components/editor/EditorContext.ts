@@ -13,6 +13,8 @@ export type EditorTools = Readonly<{
   /** The safe minimum of each move a line asks, from the last check. */
   moves: readonly CheckedMove[];
   edit: (change: (script: ScriptJson) => ScriptJson, key?: string) => void;
+  /** The cast changed on disk (a character added from the editor): reads it again, keeping the script and its history. */
+  castChanged: () => Promise<void>;
   selected: number | null;
   select: (line: number | null) => void;
   /** Some JSON box holds text that does not parse: that text is not saved. */

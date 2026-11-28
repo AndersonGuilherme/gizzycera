@@ -25,7 +25,9 @@ test('a character is checked against the real rigs (a "roxo" skin color on lia-s
 
 test('the voices a character can get, and the default style per language', () => {
   const voices = castVoices();
-  assert.ok(voices.qwen.includes('vivian'));
+  assert.equal(voices.qwen[0], 'vivian', 'a new character starts with the narrator voice the user picked');
+  assert.deepEqual([...voices.qwen].sort(), ['aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian'], 'every Qwen voice, once');
+  assert.deepEqual(voices.qwen.slice(-3), ['serena', 'eric', 'dylan'], 'the voices unclear in pt-BR come last');
   assert.deepEqual([...voices.providers], ['qwen', 'kokoro', 'recording', 'elevenlabs', 'fish']);
   assert.deepEqual([...voices.kokoro], ['pf_dora', 'pm_alex', 'pm_santa']);
   assert.match(voices.styles['pt-BR'], /português do Brasil/);

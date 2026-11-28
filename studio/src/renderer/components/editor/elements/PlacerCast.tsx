@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { ScenePreviewProps } from 'gizzycera-core/src/presentation/studio/index.ts';
 import type { GizzyApi } from '../../../../shared/GizzyApi.ts';
+import type { EditorCastMember } from '../../../../shared/script.ts';
 import { drawableParameters } from '../../../cast/characterDraft.ts';
 import { sharedLoad } from '../../../editor/sharedLoad.ts';
 
@@ -18,9 +19,12 @@ async function castOf(api: GizzyApi, folder: string): Promise<Cast> {
   return document.value.members.flatMap(({ file }) => catalog.value.rigs.filter(({ id }) => id === file.rig).map((rig) => ({ id: file.id, rig: rig.id, parameters: drawableParameters(file, rig).parameters })));
 }
 
-/** The cast the editor's scene previews draw, read once per opened project when the first preview asks (again after a failure). */
-export function PlacerCastProvider({ api, folder, children }: Readonly<{ api: GizzyApi; folder: string; children: ReactNode }>) {
-  const loader = useMemo(() => sharedLoad(() => castOf(api, folder), NO_CAST), [api, folder]);
+/**
+ * The cast the editor's scene previews draw, read once per opened project when the first preview asks (again after a
+ * failure, and when `cast`, the editor's list of members, changes: a character added from the editor).
+ */
+export function PlacerCastProvider({ api, folder, cast, children }: Readonly<{ api: GizzyApi; folder: string; cast: readonly EditorCastMember[]; children: ReactNode }>) {
+  const loader = useMemo(() => sharedLoad(() => castOf(api, folder), NO_CAST), [api, folder, cast]);
   return <CastContext.Provider value={loader}>{children}</CastContext.Provider>;
 }
 

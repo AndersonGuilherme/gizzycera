@@ -5,10 +5,11 @@ import type { ElementItem } from '../../../editor/sceneElements.ts';
 import { Picker } from '../../common/Picker.tsx';
 import { useEditorTools } from '../EditorContext.ts';
 import { ElementStill } from './ElementStill.tsx';
+import { PromoteButton } from './PromoteDialog.tsx';
 
 type Patch = Readonly<Record<string, unknown>>;
 /** `change`: a patch of the element (`key`: what is dragged or typed, for one undo step). */
-export type ElementRowProps = Readonly<{ item: ElementItem; entry?: LibraryEntry; name: string; selected: boolean; select: () => void; change: (patch: Patch, key?: string) => void; remove: () => void }>;
+export type ElementRowProps = Readonly<{ index: number; item: ElementItem; entry?: LibraryEntry; name: string; selected: boolean; select: () => void; change: (patch: Patch, key?: string) => void; remove: () => void }>;
 
 type NamedPlace = Parameters<typeof positionPointOf>[0];
 
@@ -61,10 +62,13 @@ function ColorFields({ item, entry, change }: ElementRowProps) {
   );
 }
 
-/** One element of the line: its drawing and name, where it stands, how it moves, its layer and colours, and its removal. */
+/**
+ * One element of the line: its drawing and name, where it stands, how it moves, its layer and colours, "Fazer falar"
+ * (an animal), and its removal.
+ */
 export function ElementRow(props: ElementRowProps) {
   const translate = useTranslate();
-  const { item, entry, name, selected, select, remove } = props;
+  const { index, item, entry, name, selected, select, remove } = props;
   return (
     <li className={`element-row${selected ? ' selected' : ''}`} data-testid={`element-${item.id}`}>
       <button type="button" className="element-pick" aria-pressed={selected} title={translate('editor.elementSelect', { name })} onClick={select}>
@@ -75,6 +79,7 @@ export function ElementRow(props: ElementRowProps) {
         <PlaceField {...props} />
         <MotionAndLayer {...props} />
         <ColorFields {...props} />
+        {entry && <PromoteButton index={index} item={item} entry={entry} />}
       </div>
       <button type="button" className="chalk-button small quiet" data-testid={`element-remove-${item.id}`} aria-label={translate('editor.removeElement', { name })} title={translate('editor.removeElement', { name })} onClick={remove}>×</button>
     </li>

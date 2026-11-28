@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  filled, handsOn, holdableIds, lightableIds, litChoiceOf, litOf, movableIds, movesOf, onPath, openableIds, stageElementsOf, stageSceneAt, standingOf,
+  awayIdsAt, filled, firstMove, handsOn, holdableIds, lightableIds, litChoiceOf, litOf, movableIds, movesOf, onPath, openableIds, stageElementsOf, stageSceneAt, standingOf, whoFor,
   withMove, withoutMove, withPropLit, withStageField,
 } from '../../src/renderer/editor/stageChanges.ts';
 import type { LineJson } from '../../src/shared/script.ts';
@@ -89,6 +89,21 @@ test('what went off screen (exit-*) on an earlier line is not on stage; an entra
   assert.deepEqual(third?.characters, []);
   // the line's own exit fires at its start: what leaves now can still be moved on it
   assert.deepEqual(movableIds(opening, undefined, [{ id: 'nina', name: 'Nina', body: true }]), ['kite', 'ball', 'nina']);
+});
+
+test('what left the stage is offered again only to an entrance (enter-*)', () => {
+  const opening: LineJson = { ...OPENING, scene: { ...(OPENING.scene as object), characters: [{ character: 'nina', position: 'left' }], props: [{ prop: 'kite', position: 'left' }, { prop: 'ball', position: 'center' }] }, moves: [{ who: 'ball', path: 'exit-right' }] };
+  const lines: LineJson[] = [opening, { ...INHERITING, moves: [{ who: 'nina', path: 'exit-left' }] }, { ...INHERITING, id: '03' }];
+  assert.deepEqual(awayIdsAt(lines, 0), []);
+  assert.deepEqual(awayIdsAt(lines, 1), ['ball']);
+  assert.deepEqual(awayIdsAt(lines, 2), ['ball', 'nina']);
+  const movable = ['kite'];
+  assert.deepEqual(whoFor('enter-left', movable, ['ball', 'nina']), ['kite', 'ball', 'nina']);
+  assert.deepEqual(whoFor('arc', movable, ['ball', 'nina']), ['kite']);
+  // a new move: something on stage on an arc; with all on stage already moving, an entrance of what left
+  assert.deepEqual(firstMove(movable, ['ball'], []), { who: 'kite', path: 'arc', to: 'center' });
+  assert.deepEqual(firstMove(movable, ['ball'], ['kite']), { who: 'ball', path: 'enter-left' });
+  assert.equal(firstMove(movable, [], ['kite']), undefined);
 });
 
 test('another path keeps the target where it aims, gives one where it must, drops it where it has none', () => {

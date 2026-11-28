@@ -3,7 +3,7 @@
 import type { CheckedMove, LineJson } from '../../shared/script.ts';
 import { idOf, isScenario, listOf, withElementPatch, withKey, type Json } from './sceneElements.ts';
 
-export { charactersOn, handsOn, holdableIds, lightableIds, movableIds, openableIds, stageElementsOf, stageSceneAt } from './stageCast.ts';
+export { awayIdsAt, charactersOn, handsOn, holdableIds, lightableIds, movableIds, openableIds, stageElementsOf, stageSceneAt } from './stageCast.ts';
 
 export type StageField = 'moves' | 'hold' | 'give' | 'throw' | 'point' | 'wind' | 'lights' | 'open';
 /** A move as the script writes it (`duration` in seconds; none: the engine's safe, comfortable pace). */
@@ -35,6 +35,18 @@ export const withStageField = (line: LineJson, field: Exclude<StageField, 'moves
 const AIMED: Readonly<Record<string, 'required' | 'optional'>> = { arc: 'required', bounce: 'required', 'enter-left': 'optional', 'enter-right': 'optional' };
 /** Where a new move or a required target aims first. */
 export const FIRST_TARGET = 'center';
+
+const ENTRANCE = /^enter-/;
+/** Who a move on `path` can move: what is on stage, and for an entrance also what left it before. */
+export const whoFor = (path: string, movable: readonly string[], away: readonly string[]): readonly string[] => (ENTRANCE.test(path) ? [...movable, ...away] : movable);
+
+/** A new move: the first free element on stage on an arc; else the first that left, coming back in; else none. */
+export function firstMove(movable: readonly string[], away: readonly string[], moving: readonly string[]): MoveJson | undefined {
+  const onStage = movable.find((id) => !moving.includes(id));
+  if (onStage) return { who: onStage, path: 'arc', to: FIRST_TARGET };
+  const left = away.find((id) => !moving.includes(id));
+  return left === undefined ? undefined : { who: left, path: 'enter-left' };
+}
 
 /** Whether a path aims at a target: one it must have, one it may have, or none. */
 export const aimOf = (path: string): 'required' | 'optional' | undefined => AIMED[path];

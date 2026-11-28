@@ -1,17 +1,22 @@
 // The T28 part of the smoke test: "Elementos da cena" in the Script tab. On the W3 story (its line 01 opens a scenario,
 // staged with the rehearsal ball), a kite ("pipa") comes from the gallery, is dragged on the small preview, gets
 // nudged with the arrow keys, gets `flutter`, and the folded row shows its chip; script.json holds it.
-import { readFile } from 'node:fs/promises';
+// The T30 part: the kite goes to `sky-left`, a cat ("gato") comes from the gallery and is made to talk as "Mia" (a cast
+// member on the four-legged rig, standing where the cat stood), and the Cast tab draws her with the animal option grid.
+import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
 import { choose, openLine, type Context } from './scriptSteps.ts';
 
 type Prop = Readonly<{ prop: string; id: string; position?: unknown; motion?: string }>;
-type Line = Readonly<{ scene?: Readonly<{ props?: readonly Prop[] }> }>;
+type Scene = Readonly<{ props?: readonly Prop[]; extras?: readonly Readonly<{ animal: string; id?: string }>[]; characters?: readonly Readonly<{ character: string; position?: unknown }>[] }>;
+type Line = Readonly<{ scene?: Scene }>;
 
 const FOLDER = (home: string) => join(home, 'Gizzycera', 'projetos', 'gatos-detetives');
-const kiteOf = async (home: string) => ((JSON.parse(await readFile(join(FOLDER(home), 'script.json'), 'utf8')) as { lines: Line[] }).lines[0]?.scene?.props ?? []).find(({ prop }) => prop === 'kite');
+const sceneOf = async (home: string): Promise<Scene> => (JSON.parse(await readFile(join(FOLDER(home), 'script.json'), 'utf8')) as { lines: Line[] }).lines[0]?.scene ?? {};
+const kiteOf = async (home: string) => ((await sceneOf(home)).props ?? []).find(({ prop }) => prop === 'kite');
+const exists = (file: string) => access(file).then(() => true, () => false);
 const until = async (check: () => Promise<boolean>, what: string, deadline = Date.now() + 60_000): Promise<void> => {
   if (await check()) return;
   if (Date.now() > deadline) throw new Error(`timed out waiting for: ${what}`);
@@ -65,6 +70,73 @@ export async function sceneElements({ page, shoot, home }: Context): Promise<voi
   await page.untilText('[data-testid="line-0"] .row-facts', /pipa/);
   await page.evaluate('window.scrollTo(0, 0)');
   await shoot(page, 'vivos-03-fala-recolhida');
+  await page.click('[data-testid="go-home"]');
+  await page.click('[data-testid="project-um-robo-aprende-a-cozinhar"] [data-testid="project-open"]');
+  await page.until('[data-testid="check-report"]');
+}
+
+// The part on top of the window, laid out at the shot's own size first (a wider window wraps less: the same scroll
+// would land elsewhere).
+async function inView(page: Page, selector: string): Promise<void> {
+  await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 860, deviceScaleFactor: 1, mobile: false });
+  await page.evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({ block: 'start' }); window.scrollBy(0, -90)`);
+}
+
+// A text box's whole value replaced by typing (select all, then the new text).
+async function retype(page: Page, selector: string, text: string): Promise<void> {
+  await page.evaluate(`document.querySelector(${JSON.stringify(selector)}).select()`);
+  await page.type(selector, text);
+}
+
+/** The kite to `sky-left`, then a cat from the gallery made to talk as "Mia"; the Cast tab shows her on her animal rig. */
+export async function promoteExtra({ page, shoot, home }: Context): Promise<void> {
+  await page.click('[data-testid="go-home"]');
+  await page.click('[data-testid="project-gatos-detetives"] [data-testid="project-open"]');
+  await page.until('[data-testid="check-report"]');
+  await openLine(page, 0);
+  await page.evaluate(`document.querySelector('[data-testid="elements-0"]').open = true`);
+  await choose(page, '[data-testid="element-position-kite"]', 'sky-left');
+  await until(async () => (await kiteOf(home))?.position === 'sky-left', 'the kite at sky-left');
+  await page.click('[data-testid="add-element-0"]');
+  await page.type('[data-testid="gallery-search"]', 'gato');
+  await page.click('[data-testid="gallery-animal-cat"]');
+  await until(async () => ((await sceneOf(home)).extras ?? []).some(({ animal }) => animal === 'cat'), 'the cat saved among the extras');
+  await page.click('[data-testid="element-promote-cat"]');
+  await page.untilText('[data-testid="promote-dialog"]', /Fazer gato falar/);
+  assert.equal(await page.evaluate(`document.querySelector('[data-testid="promote-name"]').value`), 'Gato', "the animal's name in the project language comes first");
+  // bia and caio already stand on line 01: a third character passes the 9:16 limit, and the dialog says so first
+  await page.untilText('[data-testid="promote-crowded"]', /já tem 2 personagens, o máximo em 9:16/);
+  await retype(page, '[data-testid="promote-name"]', 'Mia');
+  await page.untilText('[data-testid="promote-dialog"]', /cast\/mia\.json/);
+  await shoot(page, 'vivos-06-fazer-falar');
+  await page.click('[data-testid="promote-confirm"]');
+  await until(async () => ((await sceneOf(home)).characters ?? []).some(({ character }) => character === 'mia'), 'Mia among the characters of line 01');
+  const scene = await sceneOf(home);
+  assert.equal((scene.extras ?? []).some(({ animal }) => animal === 'cat'), false, 'the cat left the extras');
+  assert.deepEqual(scene.characters?.find(({ character }) => character === 'mia'), { character: 'mia', position: 'left' }, 'far-left stands at left');
+  assert.equal((await kiteOf(home))?.position, 'sky-left');
+  assert.ok(await exists(join(FOLDER(home), 'cast', 'mia.json')), 'cast/mia.json written');
+  const mia = JSON.parse(await readFile(join(FOLDER(home), 'cast', 'mia.json'), 'utf8')) as { rig: string; parameters: object; voice: { id: string } };
+  assert.deepEqual([mia.rig, mia.parameters, mia.voice.id], ['quadruped', { animal: 'cat' }, 'vivian']);
+  await page.until('[data-testid="save-status"][data-status="saved"]');
+  await page.untilText('[data-testid="check-report"]', /no máximo 2 personagens em 9:16 \(a cena tem 3\)/);
+  await page.evaluate(`document.querySelector('[data-testid="elements-0"]').open = true`);
+  // three characters in 9:16 is the check's error, and the small preview cannot place them: it shows its warning mark
+  await page.until('[data-testid="scene-placer-0"] .placer-broken');
+  await inView(page, '[data-testid="elements-0"]');
+  await shoot(page, 'vivos-07-mia-em-cena');
+  await page.click('[data-testid="tab-cast"]');
+  await page.click('[data-testid="cast-screen"] [data-testid="member-mia"]');
+  await page.untilText('[data-testid="character-rig"] [aria-checked="true"]', /Quatro patas/);
+  await page.click('[data-testid="param-animal"] .option-current');
+  await page.until('[data-testid="param-animal"] .option-choice[data-value="dog"] svg');
+  await page.until('[data-testid="live-preview"] .player-frame svg');
+  await page.until('[data-testid="member-mia"] svg');
+  await inView(page, '[data-testid="body-fields"]');
+  await shoot(page, 'vivos-08-elenco-animal');
+  await page.click('[data-testid="param-animal"] .option-current');
+  await page.click('[data-testid="tab-script"]');
+  await page.until('[data-testid="check-report"]');
   await page.click('[data-testid="go-home"]');
   await page.click('[data-testid="project-um-robo-aprende-a-cozinhar"] [data-testid="project-open"]');
   await page.until('[data-testid="check-report"]');

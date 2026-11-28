@@ -74,11 +74,11 @@ function AddElement({ index, edits, choose, language, added }: ListProps) {
 // The rows of the line's elements and the button that opens the gallery.
 function ElementList(props: ListProps) {
   const translate = useTranslate();
-  const { items, chosen, choose, nameOf, edits } = props;
+  const { index, items, chosen, choose, nameOf, edits } = props;
   return (
     <div className="elements-side">
       {items.length === 0 && <p className="muted small">{translate('editor.elementsNone')}</p>}
-      <ul className="element-list">{items.map((item) => <ElementRow key={`${item.kind}-${item.id}`} item={item} entry={entryOf(item)} name={nameOf(item)} selected={item === chosen} select={() => choose(item.id)} change={(patch, key) => edits.change(item.id, patch, key)} remove={() => edits.remove(item)} />)}</ul>
+      <ul className="element-list">{items.map((item) => <ElementRow key={`${item.kind}-${item.id}`} index={index} item={item} entry={entryOf(item)} name={nameOf(item)} selected={item === chosen} select={() => choose(item.id)} change={(patch, key) => edits.change(item.id, patch, key)} remove={() => edits.remove(item)} />)}</ul>
       <AddElement {...props} />
     </div>
   );

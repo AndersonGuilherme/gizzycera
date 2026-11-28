@@ -33,10 +33,19 @@ export function checkCharacter(json: unknown): readonly Problem[] {
   return characterProblems(json, catalog);
 }
 
-/** The voices a character can get: the services, the local voice's models and voice ids, the default style per language. */
+// The local voices clearest in pt-BR (W1, 2026-11-28: the Whisper error on 17 pt-BR lines, see setup/voiceCatalog.ts),
+// as the user picked them: vivian (the narrator, and the voice a new character starts with), then the cartoon cast's.
+// The rest follow, last of all serena, dylan and eric (unclear pt-BR, or questions that fall), never a default.
+const CLEAREST_QWEN = ['vivian', 'aiden', 'ono_anna', 'ryan', 'sohee', 'uncle_fu'];
+const QWEN_OFFERED = [...CLEAREST_QWEN, ...QWEN_VOICES.filter((voice) => !CLEAREST_QWEN.includes(voice))];
+
+/**
+ * The voices a character can get: the services, the local voice's models and voice ids (the clearest first: a new
+ * character gets the first), the default style per language.
+ */
 export function castVoices() {
   const styles = { 'pt-BR': defaultVoiceStyle(Language.PORTUGUESE), en: defaultVoiceStyle(Language.ENGLISH) };
-  return { providers: VOICE_PROVIDERS, models: VOICE_MODELS, qwen: QWEN_VOICES, kokoro: KOKORO_VOICES, styles };
+  return { providers: VOICE_PROVIDERS, models: VOICE_MODELS, qwen: QWEN_OFFERED, kokoro: KOKORO_VOICES, styles };
 }
 
 export type SampleVoice = Readonly<{ provider: Exclude<VoiceProviderName, 'recording'>; model?: QwenModel; keys: VoiceKeys }>;

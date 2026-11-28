@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import type { CastCatalog, CastDocument, CastPreset } from '../../../shared/cast.ts';
+import type { CastCatalog, CastChoice, CastDocument, CastPreset } from '../../../shared/cast.ts';
+import { plainIdOf } from '../../editor/promotion.ts';
 import { useTranslate } from '../../i18n.ts';
 import { Modal } from '../common/Modal.tsx';
 import { TextField } from '../common/TextField.tsx';
 import { Face } from './CastList.tsx';
 
-type Choice = Readonly<{ preset?: string; id?: string; name?: string }>;
+type Choice = CastChoice;
 type Props = Readonly<{ document: CastDocument; catalog: CastCatalog; onClose: () => void; onAdd: (choice: Choice) => void }>;
 
 const PLAIN = /^[a-z0-9][a-z0-9_-]*$/;
-const idOf = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function Presets({ presets, catalog, onAdd }: Readonly<{ presets: readonly CastPreset[]; catalog: CastCatalog; onAdd: (choice: Choice) => void }>) {
   return (
@@ -29,7 +29,7 @@ function Presets({ presets, catalog, onAdd }: Readonly<{ presets: readonly CastP
 function NewCharacter({ onAdd }: Readonly<{ onAdd: (choice: Choice) => void }>) {
   const translate = useTranslate();
   const [name, setName] = useState('');
-  const id = idOf(name);
+  const id = plainIdOf(name);
   return (
     <div className="form-row">
       <div className="field grow"><TextField label={translate('cast.newName')} value={name} onChange={setName} testId="new-character-name" hint={id ? translate('cast.newId', { id }) : undefined} /></div>

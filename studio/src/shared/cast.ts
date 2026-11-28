@@ -16,7 +16,8 @@ export type QwenModel = (typeof QWEN_MODELS)[number];
 /** What the cast editor offers: the rigs, the local voice ids and the default voice style per video language. */
 export type CastCatalog = Readonly<{ rigs: readonly RigInfo[]; qwenVoices: readonly string[]; styles: Readonly<Record<'pt-BR' | 'en', string>> }>;
 
-export type CharacterVoice = Readonly<{ id: string; style?: string }>;
+/** `pitch`: semitones the voice is shifted (core's `voice.pitch`, kept as the file has it). */
+export type CharacterVoice = Readonly<{ id: string; style?: string; pitch?: number }>;
 /** A cast/<id>.json as the editor keeps it (`rig` absent: the narrator, a voice without a body). */
 export type CharacterFile = Readonly<{
   id: string;
@@ -30,7 +31,10 @@ export type CharacterFile = Readonly<{
 
 /** A character of the project and how many lines it says; `problem` when its file could not be read. */
 export type CastMember = Readonly<{ file: CharacterFile; lines: number; problem?: string }>;
-export type ProjectVoice = Readonly<{ provider: CastVoiceProvider; model?: QwenModel }>;
+/** The project voice; `pace`, `linePause` and `emotion` (core's own tuning, see `ProjectVoice` in core) are kept as written. */
+export type ProjectVoice = Readonly<{ provider: CastVoiceProvider; model?: QwenModel; pace?: number; linePause?: number; emotion?: boolean }>;
+/** A new character: a ready one (`preset`), or `id` and `name` drawn from scratch (on `rig` with `parameters`, else gizzy). */
+export type CastChoice = Readonly<{ preset?: string; id?: string; name?: string; rig?: string; parameters?: Readonly<Record<string, ParameterValue>> }>;
 /** A ready character (`casts/presets`) to add, with the file that is copied. */
 export type CastPreset = Readonly<{ id: string; name: string; personality: string; file: CharacterFile }>;
 
@@ -64,8 +68,8 @@ export type CastChannels = Readonly<{
   'cast.check': Channel<Readonly<{ character: CharacterFile }>, readonly CharacterProblem[]>;
   /** Saves cast/<id>.json atomically when core finds no problem. */
   'cast.save': Channel<FolderRequest & Readonly<{ character: CharacterFile }>, CharacterSaved>;
-  /** Adds a ready character (`preset`) or a new one (`id` and `name`) to the project. */
-  'cast.add': Channel<FolderRequest & Readonly<{ preset?: string; id?: string; name?: string }>, CastDocument>;
+  /** Adds a ready character (`preset`) or a new one (`id` and `name`, on `rig` with `parameters` when given) to the project. */
+  'cast.add': Channel<FolderRequest & CastChoice, CastDocument>;
   /** Takes a character out of the project (refused while a line still says it); its file stays. */
   'cast.remove': Channel<FolderRequest & Readonly<{ id: string }>, CastDocument>;
   'cast.voice': Channel<FolderRequest & Readonly<{ voice: ProjectVoice }>, CastDocument>;

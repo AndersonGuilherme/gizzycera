@@ -1,12 +1,13 @@
-import type { CastCatalog, CastDocument, CharacterFile, CharacterProblem, CharacterSaved, CharacterVoice, ProjectVoice, VoiceSample } from '../../../shared/cast.ts';
+import type { CastCatalog, CastChoice, CastDocument, CharacterFile, CharacterProblem, CharacterSaved, CharacterVoice, ProjectVoice, VoiceSample } from '../../../shared/cast.ts';
 import type { MediaCore, MediaFiles, SampleVoice } from '../../ports/MediaCore.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
 import { translate } from '../../text.ts';
 import type { FolderGrants } from '../FolderGrants.ts';
 import type { FolderQueue } from '../FolderQueue.ts';
 import { StudioError } from '../StudioError.ts';
-import { languageOf, memberOf, presetFile, presetsOf, projectVoiceOf, savedFile } from './castFiles.ts';
-import { castIdsOf, PLAIN_ID, projectOf, scriptOf, type Json } from './projectJson.ts';
+import { blankCharacter } from './blankCharacter.ts';
+import { languageOf, memberOf, presetFile, presetsOf, projectVoiceOf, savedFile, voiceTuningOf } from './castFiles.ts';
+import { castIdsOf, isObject, projectOf, scriptOf, type Json } from './projectJson.ts';
 import { modelNeeded, type LocalVoiceReady } from './localVoice.ts';
 import { SampleShelf } from './samples.ts';
 
@@ -59,11 +60,11 @@ export class CastService {
     });
   }
 
-  add(folder: string, choice: Readonly<{ preset?: string; id?: string; name?: string }>): Promise<CastDocument> {
+  add(folder: string, choice: CastChoice): Promise<CastDocument> {
     return this.#serially(folder, (path) => this.#add(path, choice));
   }
 
-  async #add(path: string, choice: Readonly<{ preset?: string; id?: string; name?: string }>): Promise<CastDocument> {
+  async #add(path: string, choice: CastChoice): Promise<CastDocument> {
     const project = await projectOf(this.#dependencies.disk, path);
     const file = await this.#newFile(project, choice);
     if (castIdsOf(project).includes(file.id)) throw new StudioError('invalid-request', translate('cast.alreadyIn', { id: file.id }));
@@ -94,7 +95,9 @@ export class CastService {
     return this.#serially(folder, async (path) => {
       const project = await projectOf(this.#dependencies.disk, path);
       const model = voice.provider === 'qwen' && voice.model ? { model: voice.model } : {};
-      await this.#writeProject(path, { ...project, voice: { provider: voice.provider, ...model } });
+      // The pace, pause and emotion stay as they were unless this change says them.
+      const tuning = { ...voiceTuningOf(isObject(project.voice) ? project.voice : {}), ...voiceTuningOf(voice) };
+      await this.#writeProject(path, { ...project, voice: { provider: voice.provider, ...model, ...tuning } });
       return this.read(path);
     });
   }
@@ -115,17 +118,10 @@ export class CastService {
     return { provider, key: await this.#dependencies.keyOf(provider) };
   }
 
-  async #newFile(project: Json, choice: Readonly<{ preset?: string; id?: string; name?: string }>): Promise<CharacterFile> {
+  async #newFile(project: Json, choice: CastChoice): Promise<CharacterFile> {
     const language = languageOf(project);
     if (choice.preset) return presetFile(await presetsOf(this.#dependencies.core, language), choice.preset);
-    return this.#blank(language, { id: (choice.id ?? '').trim().toLowerCase(), name: (choice.name ?? '').trim() });
-  }
-
-  // A new character: the gizzy rig with its defaults, the first local voice and the language's style.
-  async #blank(language: 'pt-BR' | 'en', { id, name }: Readonly<{ id: string; name: string }>): Promise<CharacterFile> {
-    if (!PLAIN_ID.test(id)) throw new StudioError('invalid-request', translate('cast.badId'));
-    const { qwenVoices, styles } = await this.#dependencies.core.catalog();
-    return { id, name: name || id, rig: 'gizzy', parameters: {}, voice: { id: qwenVoices[0] ?? 'vivian', style: styles[language] }, defaultExpression: 'neutral' };
+    return blankCharacter(choice, await this.#dependencies.core.catalog(), language);
   }
 
   // A character file already in cast/ (taken out of the project before) comes back as it was.

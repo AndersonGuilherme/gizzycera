@@ -44,6 +44,12 @@ export function stageSceneAt(lines: readonly LineJson[], index: number): SceneJs
   return withoutAway(changed, awayAfter(lines.slice(at.index, index)));
 }
 
+/** What is off screen when the line starts (sent off by an `exit-*` above it in the scene): only an entrance brings it back. */
+export function awayIdsAt(lines: readonly LineJson[], index: number): readonly string[] {
+  const at = sceneAt(lines, index);
+  return isScenario(at?.scene) ? [...awayAfter(lines.slice(at.index, index))] : [];
+}
+
 // What stands on stage while the line plays: the scenario it opens, or `scene` (the stage above it) after its own changes.
 const stageOf = (line: LineJson, scene: unknown): SceneJson | undefined => {
   if (isScenario(line.scene)) return line.scene;

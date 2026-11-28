@@ -1,5 +1,5 @@
 // The part of `window.gizzy` for the Cast, Scenarios and Voices stages (see GizzyApi.ts).
-import type { CastCatalog, CastDocument, CharacterFile, CharacterProblem, CharacterSaved, CharacterVoice, ProjectVoice, VoiceSample } from './cast.ts';
+import type { CastCatalog, CastChoice, CastDocument, CharacterFile, CharacterProblem, CharacterSaved, CharacterVoice, ProjectVoice, VoiceSample } from './cast.ts';
 import type { Result } from './contract.ts';
 import type { ImageCrop, ImageEstimate, ImageProgress, ImageStyle, ScenariosDocument, SceneImageProvider } from './scenarios.ts';
 import type { VoiceProgress, VoicesDocument } from './voices.ts';
@@ -13,7 +13,7 @@ export type MediaApi = Readonly<{
     read(folder: string): Reply<CastDocument>;
     check(character: CharacterFile): Reply<readonly CharacterProblem[]>;
     save(folder: string, character: CharacterFile): Reply<CharacterSaved>;
-    add(folder: string, choice: Readonly<{ preset?: string; id?: string; name?: string }>): Reply<CastDocument>;
+    add(folder: string, choice: CastChoice): Reply<CastDocument>;
     remove(folder: string, id: string): Reply<CastDocument>;
     voice(folder: string, voice: ProjectVoice): Reply<CastDocument>;
     sample(folder: string, voice: CharacterVoice, text: string): Reply<VoiceSample>;

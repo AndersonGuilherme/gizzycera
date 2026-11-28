@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PROP_ASSETS } from '../../../src/presentation/props/propLibrary.ts';
 import { ANIMAL_LIBRARY } from '../../../src/presentation/rigs/animals/animalLibrary.ts';
 import { LIBRARY_ENTRIES } from '../../../src/presentation/studio/libraryEntries.ts';
-import { characterPositionOf, ELEMENT_POSITIONS, positionPointOf } from '../../../src/presentation/studio/stagePlaces.ts';
+import { characterLimitOf, characterPositionOf, ELEMENT_POSITIONS, positionPointOf } from '../../../src/presentation/studio/stagePlaces.ts';
 
 test('the Studio sees every prop and animal of the library', () => {
   assert.equal(LIBRARY_ENTRIES.filter(({ kind }) => kind === 'prop').length, PROP_ASSETS.length);
@@ -31,6 +31,7 @@ test('the stage places the Studio uses come from the domain', () => {
   assert.equal(positionPointOf('center', '9:16').x, 0.5);
   assert.ok(positionPointOf('center', '9:16').y > 0.5, 'a ground position stands low in the frame');
   assert.equal(characterPositionOf('far-left'), 'left');
+  assert.deepEqual([characterLimitOf('9:16'), characterLimitOf('16:9')], [2, 3]);
   assert.equal(characterPositionOf('sky-right'), 'right');
   assert.equal(characterPositionOf('center'), 'center');
   assert.deepEqual(characterPositionOf({ x: 0.4, y: 0.6 }), { x: 0.4, y: 0.6 });

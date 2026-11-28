@@ -28,3 +28,14 @@ test("the gizzy rig's real reach: the chef hat and the knight's plume reach abov
     assert.ok(portraitFrame({ ...gizzyDefinition.stance, top: reach }).y < reach);
   }
 });
+
+test("an animal's head stands low (a cat's at its shoulder height): the portrait is a square around it", () => {
+  const head = { x: 209, y: 347, width: 155, height: 166 };
+  const frame = portraitFrame({ ...stance, head, top: head.y - 6 });
+  assert.equal(frame.width, frame.height);
+  assert.ok(frame.x < head.x && frame.x + frame.width > head.x + head.width, 'the whole head across');
+  assert.ok(frame.y < head.y && frame.y + frame.height > head.y + head.height, 'the whole head up and down');
+  assert.equal(frame.x + frame.width / 2, head.x + head.width / 2);
+  // a person's head (on top of the body) keeps the head-and-shoulders frame
+  assert.deepEqual(portraitFrame({ ...stance, head: { x: 72, y: 37, width: 256, height: 256 } }), portraitFrame(stance));
+});

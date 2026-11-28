@@ -35,12 +35,12 @@ function useLocal(): Local {
 const NO_PROBLEMS = { errors: [], warnings: [], moves: [] } as const;
 
 function useTools(api: GizzyApi, editor: Editor, selection: Local): EditorTools | null {
-  const { loaded, history, report, edit } = editor;
+  const { loaded, history, report, edit, castChanged } = editor;
   return useMemo(() => {
     if (!loaded || !history) return null;
     const { errors, warnings, moves = [] } = report ?? NO_PROBLEMS;
-    return { api, document: loaded.document, vocabulary: loaded.vocabulary, script: history.present, errors, warnings, moves, edit, ...selection };
-  }, [api, loaded, history, report, edit, selection]);
+    return { api, document: loaded.document, vocabulary: loaded.vocabulary, script: history.present, errors, warnings, moves, edit, castChanged, ...selection };
+  }, [api, loaded, history, report, edit, castChanged, selection]);
 }
 
 function Body({ editor }: Readonly<{ editor: Editor }>) {
@@ -96,7 +96,7 @@ export function EditorScreen({ api, folder, focus }: Props) {
   if (!tools) return <p className="hint">{translate('editor.loading')}</p>;
   return (
     <EditorContext.Provider value={tools}>
-      <FoldingContext.Provider value={folding}><PlacerCastProvider api={api} folder={folder}><Board editor={editor} tools={tools} tour={tour} /></PlacerCastProvider></FoldingContext.Provider>
+      <FoldingContext.Provider value={folding}><PlacerCastProvider api={api} folder={folder} cast={tools.document.cast}><Board editor={editor} tools={tools} tour={tour} /></PlacerCastProvider></FoldingContext.Provider>
     </EditorContext.Provider>
   );
 }

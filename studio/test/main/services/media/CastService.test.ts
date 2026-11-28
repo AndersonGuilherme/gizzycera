@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { FolderGrants } from '../../../../src/main/services/FolderGrants.ts';
 import { FolderQueue } from '../../../../src/main/services/FolderQueue.ts';
 import { CastService } from '../../../../src/main/services/media/CastService.ts';
-import { FakeMediaCore, MemoryMediaFiles } from '../../../doubles/mediaFakes.ts';
+import { CATALOG, FakeMediaCore, MemoryMediaFiles } from '../../../doubles/mediaFakes.ts';
 import { MemoryDisk } from '../../../doubles/scriptFakes.ts';
 
 const FOLDER = '/projects/cats';
@@ -72,6 +72,25 @@ test('add a preset (its file copied, with the style) or a new one (gizzy rig, fi
   await assert.rejects(service.add(FOLDER, { id: '../x' }), { code: 'invalid-request' });
 });
 
+test('the cast service adds a blank character on the rig asked for', async () => {
+  const { service, disk, core } = build();
+  const document = await service.add(FOLDER, { id: 'mia', name: 'Mia', rig: 'quadruped', parameters: { animal: 'cat' } });
+  assert.deepEqual(await disk.readJson(FOLDER, 'cast/mia.json'), {
+    id: 'mia', name: 'Mia', rig: 'quadruped', parameters: { animal: 'cat' }, voice: { id: CATALOG.qwenVoices[0], style: CATALOG.styles['pt-BR'] }, defaultExpression: 'neutral',
+  });
+  assert.deepEqual(((await disk.readJson(FOLDER, 'project.json')) as { cast: string[] }).cast, ['ana', 'narrator', 'mia']);
+  assert.deepEqual(document.members.map(({ file }) => file.id), ['ana', 'narrator', 'mia']);
+  assert.equal((core.checked.at(-1) as { rig: string }).rig, 'quadruped', 'core checks the new file on its rig');
+});
+
+test('a promoted character whose rig core refuses is not added (nothing written)', async () => {
+  const { service, disk, core } = build();
+  core.problems = [{ path: 'parameters.animal', message: 'não existe' }];
+  await assert.rejects(service.add(FOLDER, { id: 'mia', name: 'Mia', rig: 'quadruped', parameters: { animal: 'unicorn' } }), { code: 'invalid-request' });
+  assert.equal(await disk.exists(`${FOLDER}/cast/mia.json`), false);
+  assert.deepEqual(((await disk.readJson(FOLDER, 'project.json')) as { cast: string[] }).cast, ['ana', 'narrator']);
+});
+
 test('remove: refused while a line says the character; otherwise only project.json forgets it', async () => {
   const { service, disk } = build();
   await assert.rejects(service.remove(FOLDER, 'ana'), /ainda diz 2 fala/);
@@ -85,6 +104,23 @@ test('the project voice: provider and model (the model only for the local voice)
   const { service, disk } = build();
   await service.voice(FOLDER, { provider: 'elevenlabs', model: '1.7b' });
   assert.deepEqual(((await disk.readJson(FOLDER, 'project.json')) as { voice: unknown }).voice, { provider: 'elevenlabs' });
+});
+
+test('the project voice keeps its pace, pause and emotion; a character keeps its pitch through read and save', async () => {
+  const { service, disk } = build();
+  const project = (await disk.readJson(FOLDER, 'project.json')) as object;
+  disk.put(FOLDER, 'project.json', { ...project, voice: { provider: 'qwen', model: '0.6b', pace: 1.1, linePause: 0.4, emotion: false } });
+  const read = await service.read(FOLDER);
+  assert.deepEqual(read.voice, { provider: 'qwen', model: '0.6b', pace: 1.1, linePause: 0.4, emotion: false });
+  await service.voice(FOLDER, { provider: 'qwen', model: '1.7b' });
+  assert.deepEqual(((await disk.readJson(FOLDER, 'project.json')) as { voice: unknown }).voice, { provider: 'qwen', model: '1.7b', pace: 1.1, linePause: 0.4, emotion: false });
+  await service.voice(FOLDER, { provider: 'qwen', model: '1.7b', emotion: true });
+  assert.equal(((await disk.readJson(FOLDER, 'project.json')) as { voice: { emotion: boolean } }).voice.emotion, true);
+  disk.put(FOLDER, 'cast/ana.json', { ...ANA, voice: { id: 'vivian', pitch: -2 } });
+  const ana = (await service.read(FOLDER)).members.find(({ file }) => file.id === 'ana')!.file;
+  assert.deepEqual(ana.voice, { id: 'vivian', pitch: -2 });
+  await service.save(FOLDER, { ...ana, name: 'Ana Clara' });
+  assert.deepEqual(((await disk.readJson(FOLDER, 'cast/ana.json')) as { voice: unknown }).voice, { id: 'vivian', pitch: -2 });
 });
 
 test('a sample: said with the project voice, kept and served from the samples folder; the same one again calls nothing', async () => {

@@ -31,6 +31,12 @@ test('read gives the profile, the cast (who has a body, who has hands) and the s
   });
 });
 
+test('a character written before the rename (rig "giz") has the hands of the rig it is now', async () => {
+  const { service, disk } = setup();
+  disk.put(FOLDER, 'cast/bia.json', { id: 'bia', name: 'Bia', rig: 'giz' });
+  assert.deepEqual((await service.read(FOLDER)).cast[0], { id: 'bia', name: 'Bia', body: true, hands: true });
+});
+
 test('no script.json yet opens as an empty script', async () => {
   const { service, disk } = setup();
   disk.files.delete(`${FOLDER}/script.json`);

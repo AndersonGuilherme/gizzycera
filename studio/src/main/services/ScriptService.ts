@@ -1,3 +1,4 @@
+import { currentRigId } from 'gizzycera-core/src/domain/cast/formerRigIds.ts';
 import type { EditorCastMember, EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary } from '../../shared/script.ts';
 import type { ProjectDisk } from '../ports/ProjectDisk.ts';
 import type { ScriptCore } from '../ports/ScriptCore.ts';
@@ -89,6 +90,7 @@ export class ScriptService {
   async #member(folder: string, id: string, handed: readonly string[]): Promise<EditorCastMember> {
     const json = (await this.#dependencies.disk.readJson(folder, `cast/${id}.json`).catch(() => ({}))) as Json;
     const body = typeof json.rig === 'string' || isObject(json.parameters);
-    return { id, name: textOf(json.name) || id, body, hands: body && handed.includes(textOf(json.rig)) };
+    // A file written before the rename (rig "giz") is drawn as the rig it is now, with its hands.
+    return { id, name: textOf(json.name) || id, body, hands: body && handed.includes(currentRigId(textOf(json.rig))) };
   }
 }

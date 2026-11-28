@@ -46,7 +46,7 @@ export function drawableParameters(file: CharacterFile, rig: RigInfo): Readonly<
 }
 
 /** The options with a drawn preview (a small character with each option), in the order the editor shows them. */
-export const PREVIEWED = ['species', 'skin', 'headShape', 'hair', 'facialHair', 'outfit', 'headwear', 'emblem'] as const;
+export const PREVIEWED = ['animal', 'species', 'skin', 'headShape', 'hair', 'facialHair', 'outfit', 'headwear', 'emblem'] as const;
 export const isPreviewed = (name: string): boolean => (PREVIEWED as readonly string[]).includes(name);
 
 /** The slider's step: whole numbers on a wide range, hundredths on a narrow one. */
