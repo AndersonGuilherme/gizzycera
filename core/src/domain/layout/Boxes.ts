@@ -28,6 +28,11 @@ export class Boxes {
     return new Boxes([...this.#list, ...other.#list]);
   }
 
+  /** The same boxes but those labelled `label`. */
+  except(label: string): Boxes {
+    return new Boxes(this.#list.filter((box) => box.label !== label));
+  }
+
   overlappingPairs(): Array<[Box, Box]> {
     return pairsOf(this.#list).filter(([first, second]) => first.overlaps(second));
   }

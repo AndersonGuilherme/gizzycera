@@ -114,3 +114,28 @@ test('internet-story with a nine-word big text still has no errors, in 9:16 and 
   for (const aspect of ['9:16', '16:9']) assert.deepEqual(check.run(project.inAspect(AspectRatio.of(aspect))).errors, [], aspect);
   await rm(folder, { recursive: true, force: true });
 });
+
+// The examples have no stage yet: a copy of sneeze-kite gets a ball that rolls on line 06 and a hold on line 07.
+async function stagedSneezeKite(holder: string) {
+  const folder = await mkdtemp(join(tmpdir(), 'gizzy-palco-'));
+  await cp(folderOf('sneeze-kite/pt-BR'), folder, { recursive: true });
+  const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
+  const byId = (id: string) => script.lines.find((line: { id: string }) => line.id === id);
+  byId('06').scene.props = [{ prop: 'ball', id: 'bola', position: { x: 0.62, y: 0.8 } }];
+  byId('06').moves = [{ who: 'bola', path: 'points', points: [{ x: 0.62, y: 0.8 }, { x: 0.4, y: 0.8 }], duration: 3 }];
+  byId('07').hold = { character: holder, prop: 'bola' };
+  await writeFile(join(folder, 'script.json'), JSON.stringify(script));
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  const project = await new DiskProjectRepository({ catalog: rigs }).load(folder);
+  await rm(folder, { recursive: true, force: true });
+  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new SceneLibraryFromCatalog() }).run(project);
+}
+
+test('sneeze-kite with a ball, a move and a hold still has no errors and no warnings; held over a raised hand it warns', async () => {
+  const calm = await stagedSneezeKite('pino');
+  assert.deepEqual([calm.errors, calm.warnings], [[], []], JSON.stringify(calm));
+  // Nina says line 07 with her hand on her head (the real rig), so the ball she holds there covers her face
+  const raised = await stagedSneezeKite('nina');
+  assert.deepEqual(raised.errors, []);
+  assert.deepEqual(raised.warnings, [{ line: '07', message: 'objeto bola cobre a cabeça de nina na pose "hand-on-head": segure o objeto com outra pose' }]);
+});

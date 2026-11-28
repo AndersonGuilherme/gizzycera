@@ -60,7 +60,7 @@ test('an animal over a head warns, and is named as an animal', () => {
 
 test('a line with stage changes is measured at its end, after its moves; a line without them is not measured again', () => {
   const scene: ScenarioScene = { ...FIELD, characters: [{ character: 'nina', position: 'left' }] };
-  const found = warnings(stageProject([{ scene }, { props: [{ id: 'door', prop: 'door', position: 'center' }], moves: [{ who: 'door', path: 'points', points: [{ x: 0.5, y: 0.1 }] }] }, {}]));
+  const found = warnings(stageProject([{ scene }, { props: [{ id: 'door', prop: 'door', position: 'center' }], moves: [{ who: 'door', path: 'points', points: [{ x: 0.5, y: 0.7 }, { x: 0.5, y: 0.1 }] }] }, {}]));
   assert.deepEqual(found.filter((warning) => /door sai do quadro/.test(warning)), ['2: objeto door sai do quadro']);
 });
 
@@ -77,8 +77,41 @@ test('a held prop is not judged over the heads at rest, but warns when the pose 
   assert.ok(listening.some((warning) => /^2: objeto ball cobre a cabeça de nina na pose "think"/.test(warning)), listening.join('\n'));
 });
 
-test('a hold given while the holder still thinks (a pose from an earlier line) warns on the hold', () => {
-  const scene: ScenarioScene = { ...FIELD, characters: [{ character: 'nina', position: 'center' }], props: [{ prop: 'ball', position: 'right' }] };
-  const found = warnings(stageProject([{ scene, pose: 'think' }, {}, { hold: { character: 'nina', prop: 'ball' } }]), new ThinkingRigCatalog());
-  assert.ok(found.includes('3: objeto ball cobre a cabeça de nina na pose "think": segure o objeto com outra pose'), found.join('\n'));
+const HOLDING: ScenarioScene = { ...FIELD, characters: [{ character: 'nina', position: 'center' }], props: [{ prop: 'ball', position: 'right' }] };
+const faceWarnings = (found: readonly string[]) => found.filter((warning) => /cobre a cabeça de nina/.test(warning));
+
+test('poses reset on every line, as the renderer draws them: a think from an earlier line does not carry into a hold', () => {
+  const found = warnings(stageProject([{ scene: HOLDING, pose: 'think' }, {}, { hold: { character: 'nina', prop: 'ball' } }]), new ThinkingRigCatalog());
+  assert.deepEqual(faceWarnings(found), [], found.join('\n'));
+});
+
+test('a prop held through a think line warns on that line only', () => {
+  const found = warnings(stageProject([{ scene: HOLDING, hold: { character: 'nina', prop: 'ball' } }, {}, { pose: 'think' }, {}]), new ThinkingRigCatalog());
+  assert.deepEqual(faceWarnings(found), ['3: objeto ball cobre a cabeça de nina na pose "think": segure o objeto com outra pose']);
+});
+
+test('a held prop without a grip hangs by its ground point and is still judged', () => {
+  const scene: ScenarioScene = { ...HOLDING, props: [{ prop: 'door', position: 'right', scale: 0.3 }] };
+  const found = warnings(stageProject([{ scene, hold: { character: 'nina', prop: 'door' } }, { pose: 'think' }]), new ThinkingRigCatalog());
+  assert.ok(found.includes('2: objeto door cobre a cabeça de nina na pose "think": segure o objeto com outra pose'), found.join('\n'));
+});
+
+test('a line is judged before the next stage change and before the run ends, even when its move runs on', () => {
+  // the ball's long move would end after line 2 removes the door: line 1 is still judged with the door up there
+  const scene: ScenarioScene = { ...FIELD, characters: [], props: [{ prop: 'door', position: { x: 0.5, y: 0.1 } }, { prop: 'ball', position: 'left' }] };
+  const removed = warnings(stageProject([{ scene, moves: [{ who: 'ball', path: 'points', points: [{ x: 0.2, y: 0.7 }, { x: 0.6, y: 0.7 }], duration: 20 }] }, { props: [{ id: 'door', remove: true }] }]));
+  assert.ok(removed.includes('1: objeto door sai do quadro'), removed.join('\n'));
+  // a move cut by the end of the video is judged where the video leaves it: still at the top
+  const cut = warnings(stageProject([{ scene: { ...FIELD, characters: [], props: [{ prop: 'door', position: { x: 0.5, y: 0.1 } }] }, moves: [{ who: 'door', path: 'points', points: [{ x: 0.5, y: 0.1 }, { x: 0.5, y: 0.9 }], duration: 30 }] }]));
+  assert.ok(cut.includes('1: objeto door sai do quadro'), cut.join('\n'));
+});
+
+test('where an opening zoom ends, a prop pushed up into the big text warns; a zoom aimed at a character is not framed', () => {
+  const scene: ScenarioScene = { ...FIELD, characters: [{ character: 'nina', position: 'right' }], highlight: { text: 'PIPAS' }, props: [{ prop: 'ball', position: { x: 0.3, y: 0.5 } }] };
+  const covers = (found: readonly string[]) => found.filter((warning) => /cobre o objeto ball/.test(warning));
+  assert.deepEqual(covers(warnings(stageProject([{ scene }]))), []);
+  const zoomed = warnings(stageProject([{ scene: { ...scene, camera: { type: 'zoom-in', to: { zoom: 1.6, x: 0, y: 0 } } } }]));
+  assert.deepEqual(covers(zoomed), ['1: destaque cobre o objeto ball']);
+  const aimed = warnings(stageProject([{ scene: { ...scene, camera: { type: 'zoom-in', target: 'nina' } } }]));
+  assert.deepEqual(covers(aimed), []);
 });

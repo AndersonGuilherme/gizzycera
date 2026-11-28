@@ -44,7 +44,7 @@ function textsOr(dependencies: LayoutDependencies, placed: PlacedLine): Boxes {
 
 // Where the camera ends: a zoom brings the heads up toward the HUD. A move aimed at a character (`target`) frames that
 // character, so it is measured where the characters stand.
-function endFraming(scene: ScenarioScene): Framing | undefined {
+export function endFraming(scene: ScenarioScene): Framing | undefined {
   const { camera } = scene;
   if (!camera || camera.target !== undefined) return undefined;
   return CameraMove.of(camera).framingAt(1, Frame.of(0));

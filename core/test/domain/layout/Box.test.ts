@@ -44,3 +44,7 @@ test('overlapping lists the boxes of the list that one box overlaps, without pai
   const boxes = Boxes.of([box('título', [0, 0]), box('legenda', [50, 50]), box('rodapé', [0, 500])]);
   assert.deepEqual(boxes.overlapping(box('pausa', [0, 450])).map((c) => c.label), ['rodapé']);
 });
+test('except leaves out the boxes with that label', () => {
+  const boxes = Boxes.of([box('hud', [0, 0]), box('legenda', [0, 0]), box('destaque', [0, 0])]);
+  assert.deepEqual(boxes.except('legenda').overlapping(box('pipa', [10, 10])).map((c) => c.label), ['hud', 'destaque']);
+});

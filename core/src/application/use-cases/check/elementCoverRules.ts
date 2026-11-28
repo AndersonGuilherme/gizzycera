@@ -1,4 +1,5 @@
 import { Boxes } from '../../../domain/layout/Boxes.ts';
+import { framedBox } from '../../../domain/layout/framedBox.ts';
 import type { Figure } from '../../../domain/layout/CharacterCover.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { Placement, type Spot } from '../../../domain/scenario/Placement.ts';
@@ -11,7 +12,7 @@ import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import { spotsOr } from './characterRules.ts';
 import { animalStances, plannedRun, type StageFacts } from './checkAnchors.ts';
 import type { LineRule, PlacedLine } from './CheckRule.ts';
-import { figuresOf } from './coverRules.ts';
+import { endFraming, figuresOf } from './coverRules.ts';
 import { runTextBoxesOf, type LayoutDependencies } from './layoutRule.ts';
 import { estimatedRuns, type EstimatedRun } from './stageTracks.ts';
 import { changesOf } from './stageWalk.ts';
@@ -20,11 +21,16 @@ type ElementDependencies = Readonly<{ rigs: RigCatalog; library: SceneLibrary }>
 /** A line of a scene run and the stage as it stands when the line ends. */
 export type LineView = Readonly<{ run: EstimatedRun; view: StageView }>;
 
-// The line's last frame, or later when a move it starts runs past it: the stage is judged where the line leaves it.
+const changesStage = (line: Line): boolean => line.scene() !== undefined || changesOf(line).length > 0;
+
+// The line's last frame, or later when a move it starts runs past it: the stage is judged where the line leaves it. Never
+// past the run's end, nor into the next line that changes the stage (whose events are that line's to judge).
 function endFrame(run: EstimatedRun, index: number, frames: StageFrames): number {
   const [start, end] = [run.ends[index - 1] ?? 0, run.ends[index]!];
   const started = frames.moves().filter((move) => move.start >= start && move.start < end);
-  return Math.max(end - 1, ...started.map((move) => move.start + move.frames));
+  const next = run.lines.findIndex((line, later) => later > index && changesStage(line));
+  const limit = next === -1 ? run.ends.at(-1)! : run.ends[next - 1]!;
+  return Math.min(Math.max(end - 1, ...started.map((move) => move.start + move.frames)), limit - 1);
 }
 
 /** The stage at the end of `line` (`undefined`: the line is not on a scenario). */
@@ -37,8 +43,7 @@ export function lineView(project: Project, line: Line, facts: StageFacts): LineV
 
 // The stage changes only where a scene opens or a line changes it: the other lines would repeat the same warnings.
 function changedView(project: Project, line: Line, facts: StageFacts): LineView | undefined {
-  const opens = line.scene() !== undefined;
-  return opens || changesOf(line).length > 0 ? lineView(project, line, facts) : undefined;
+  return changesStage(line) ? lineView(project, line, facts) : undefined;
 }
 
 /** Each character of the run's scene where it stands in the view: moved by the stage, turned to where it points. */
@@ -60,6 +65,18 @@ function textsOr(dependencies: LayoutDependencies, placed: PlacedLine, opening: 
   }
 }
 
+const CAPTION = 'legenda';
+
+// Where the opening camera ends (a zoom without a target) the props and animals grow toward the HUD and the big text; the
+// caption is left out there, as the cover rules do for the heads (a close-up always takes the floor under it).
+function framedCovers({ project, line }: PlacedLine, elements: readonly ElementBox[], texts: Boxes): string[] {
+  const scene = line.scene();
+  const framing = scene?.type === 'scenario' ? endFraming(scene) : undefined;
+  if (framing === undefined) return [];
+  const upper = texts.except(CAPTION);
+  return elements.flatMap(({ box }) => upper.overlapping(framedBox(box, framing, project.aspect())).map((text) => `${text.label} cobre o ${box.label}`));
+}
+
 function coveredHeads(elements: readonly ElementBox[], figures: readonly Figure[]): string[] {
   const covering = elements.filter(({ front, held }) => front && !held);
   return covering.flatMap(({ box }) => figures.filter(({ head }) => head.overlaps(box)).map(({ id }) => `${box.label} cobre a cabeça de ${id}`));
@@ -78,7 +95,7 @@ export function elementCoverRule(dependencies: LayoutDependencies & ElementDepen
     const texts = textsOr(dependencies, placed, measured.run.lines[0]!);
     const covered = elements.flatMap(({ box }) => texts.overlapping(box).map((text) => `${text.label} cobre o ${box.label}`));
     const figures = figuresOf(project, standingSpots(project, measured), dependencies.rigs);
-    return [...new Set([...covered, ...coveredHeads(elements, figures)])];
+    return [...new Set([...covered, ...framedCovers(placed, elements, texts), ...coveredHeads(elements, figures)])];
   };
 }
 
