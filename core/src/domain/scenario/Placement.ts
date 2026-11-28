@@ -73,6 +73,11 @@ export class Placement {
     return arrangementOf(aspect).ground * aspect.height();
   }
 
+  /** The spot height of one character alone on stage: what a prop or an extra scales from. */
+  static soloHeightOf(aspect: AspectRatio): number {
+    return arrangementOf(aspect).sizes[0]!.height * aspect.height();
+  }
+
   static #spot(character: CharacterInScene, order: { index: number; count: number }, aspect: AspectRatio): Spot {
     const { sizes, behind } = arrangementOf(aspect);
     const size = sizes[order.count - 1] ?? sizes[0]!;

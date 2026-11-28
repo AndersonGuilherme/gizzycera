@@ -83,3 +83,9 @@ test('the ground line is the same one the backgrounds draw their floor on', () =
   const [spot] = Placement.for([at('ana', 'center')], VERTICAL);
   assert.equal(spot!.y, Placement.groundOf(VERTICAL));
 });
+
+test('the solo height is the spot height of one character alone', () => {
+  const [spot] = Placement.for([{ character: 'robot', position: 'center' }], AspectRatio.of('16:9'));
+  assert.equal(Placement.soloHeightOf(AspectRatio.of('16:9')), spot!.height);
+  assert.equal(Placement.soloHeightOf(AspectRatio.of('9:16')), 0.37 * 1920);
+});
