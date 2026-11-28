@@ -4,7 +4,7 @@ import type { QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait
 import type { RigProps } from '../RigModel.ts';
 import { FEET, quadrupedLookOf, VIEW_BOX, type QuadrupedLook } from './parameters.ts';
 import { Head, Legs, RaisedPaw, Tail, Torso } from './QuadrupedBody.tsx';
-import { quadrupedPoseAt } from './quadrupedPoses.ts';
+import { motionOf, quadrupedPoseAt } from './quadrupedPoses.ts';
 
 // The shadow shrinks as the body leaves the ground (a hop).
 const SHADOW = { width: 92, height: 9, perUnit: 0.02 } as const;
@@ -31,9 +31,9 @@ const Body: FC<Readonly<{ look: QuadrupedLook; pose: QuadrupedPose; state: Chara
  * cast poses its own way, walks or hops while it travels (the gait on the video time, so a walk runs on across segments)
  * and talks with the same viseme mouth as the people.
  */
-export const Quadruped: FC<RigProps> = ({ state, parameters, height, side, id, gait }) => {
+export const Quadruped: FC<RigProps> = ({ state, parameters, height, side, id, gait, moving }) => {
   const look = quadrupedLookOf(parameters, id);
-  const pose = quadrupedPoseAt(state.pose(), gait, state.videoSeconds());
+  const pose = quadrupedPoseAt(state.pose(), motionOf({ gait, moving }, look.design.travel), state.videoSeconds());
   const { y, rotation, scale } = state.bodyOffset();
   const width = (height * VIEW_BOX.width) / VIEW_BOX.height;
   const shadow = Math.max(0.5, 1 + SHADOW.perUnit * Math.min(0, pose.bodyY));

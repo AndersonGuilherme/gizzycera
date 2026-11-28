@@ -21,7 +21,7 @@ test('a tall hat above the view box: the frame starts above the hat top and stil
 });
 
 test("the gizzy rig's real reach: the chef hat and the knight's plume reach above the view box, and the frame holds them", () => {
-  const top = (headwear: string) => gizzyDefinition.reach!({ headwear });
+  const top = (headwear: string) => gizzyDefinition.stanceFor!({ headwear }).top!;
   for (const headwear of ['chef-hat', 'knight-helmet']) {
     const reach = top(headwear);
     assert.ok(reach < gizzyDefinition.stance.viewBox.y, `${headwear} goes above the view box (${reach})`);

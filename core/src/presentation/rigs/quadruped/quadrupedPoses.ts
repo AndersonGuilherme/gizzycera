@@ -1,5 +1,5 @@
 import type { Pose } from '../../../domain/cast/PoseAndExpression.ts';
-import { QuadrupedGait, type QuadrupedGaitName, type QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
+import { QUADRUPED_HIGHEST_LIFT, QuadrupedGait, type QuadrupedGaitName, type QuadrupedPose } from '../../../domain/character/gait/QuadrupedGait.ts';
 import type { AnimalMotion } from '../../../domain/script/StageElements.ts';
 
 // `paw` is the near front leg's turn (negative lifts it forward), `crouch` the body's drop (negative springs up).
@@ -23,6 +23,17 @@ const POSES: Readonly<Record<Pose, QuadrupedPose>> = {
 };
 
 const GAITS: ReadonlySet<AnimalMotion> = new Set(['walk', 'hop']);
+
+/**
+ * The motion it shows: the gait the scene asks for (an extra's `motion`), else its own way of travelling while the stage
+ * moves it (a cast member walking along a path), else none.
+ */
+export function motionOf(given: Readonly<{ gait?: AnimalMotion; moving?: boolean }>, travel: AnimalMotion): AnimalMotion | undefined {
+  return given.gait ?? (given.moving ? travel : undefined);
+}
+
+/** The highest the body rises, in drawing units: the highest pose (celebrate's spring) with a hop on top. */
+export const highestLift = (): number => QUADRUPED_HIGHEST_LIFT - Math.min(...Object.values(POSES).map(({ bodyY }) => bodyY));
 
 /** The gait it shows: walking or hopping when told to, otherwise standing (idle). */
 export const gaitOf = (motion: AnimalMotion | undefined): QuadrupedGaitName => (motion && GAITS.has(motion) ? (motion as QuadrupedGaitName) : 'idle');

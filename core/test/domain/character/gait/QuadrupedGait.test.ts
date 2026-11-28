@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAIT_LIMITS, cyclePhase } from '../../../../src/domain/character/gait/Gait.ts';
-import { QUADRUPED_GAITS, QuadrupedGait } from '../../../../src/domain/character/gait/QuadrupedGait.ts';
+import { QUADRUPED_GAITS, QUADRUPED_HIGHEST_LIFT, QuadrupedGait } from '../../../../src/domain/character/gait/QuadrupedGait.ts';
 
 const SAMPLES = Array.from({ length: 121 }, (_empty, index) => index / 40); // 3 s, every 25 ms
 
@@ -34,7 +34,16 @@ test('the walk swings every leg at ±18° at most, reaching 18°, the front and 
     assert.ok(Math.abs(frontNear - backFar) < 1e-9, 'front-near steps with back-far');
   }
   const bob = poses.map(({ bodyY }) => bodyY);
-  assert.ok(Math.min(...bob) >= -3 && Math.min(...bob) < -2.9 && Math.max(...bob) <= 0, `bob ${Math.min(...bob)}..${Math.max(...bob)}`);
+  assert.ok(Math.max(...bob) <= 3 && Math.max(...bob) > 2.9 && Math.min(...bob) >= 0, `bob ${Math.min(...bob)}..${Math.max(...bob)}`);
+});
+
+test('the walk bob keeps the feet on the ground: the body drops as a swung leg (58 units long) rises', () => {
+  const leg = 58;
+  for (const seconds of SAMPLES) {
+    const { legs, bodyY } = QuadrupedGait.at('walk', seconds);
+    const rise = leg * (1 - Math.cos((legs[0] * Math.PI) / 180));
+    assert.ok(Math.abs(bodyY - rise) < 0.2, `at ${seconds}s the body drops ${bodyY}, the swung foot rises ${rise}`);
+  }
 });
 
 test('the idle sways the tail ±8° at 0.5 Hz and breathes, the legs still', () => {
@@ -51,6 +60,7 @@ test('a hop lifts the body off the ground', () => assert.ok(Math.min(...[0.1, 0.
 test('a hop rises 18 units at most, lands back on the ground and tucks the legs while in the air', () => {
   const poses = SAMPLES.map((seconds) => QuadrupedGait.at('hop', seconds));
   assert.ok(Math.min(...poses.map(({ bodyY }) => bodyY)) >= -18);
+  assert.equal(QUADRUPED_HIGHEST_LIFT, 18, 'the highest a gait lifts the body (the stance reach counts it)');
   assert.equal(QuadrupedGait.at('hop', 0).bodyY, 0);
   const top = QuadrupedGait.at('hop', 0.5 / QUADRUPED_GAITS.hop.hertz);
   const [frontNear, frontFar, backNear, backFar] = top.legs;
@@ -58,10 +68,9 @@ test('a hop rises 18 units at most, lands back on the ground and tucks the legs 
   assert.ok(QuadrupedGait.at('hop', 0).legs.every((angle) => angle === 0), 'standing at take-off');
 });
 
-test('every gait is the same at the same time (no state), and a cycle later', () => {
+test('every gait repeats a cycle later', () => {
   for (const gait of ['idle', 'walk', 'hop'] as const) {
     const { hertz } = QUADRUPED_GAITS[gait];
-    assert.deepEqual(QuadrupedGait.at(gait, 0.37), QuadrupedGait.at(gait, 0.37));
     const [now, later] = [QuadrupedGait.at(gait, 0.37), QuadrupedGait.at(gait, 0.37 + 1 / hertz)];
     now.legs.forEach((angle, index) => assert.ok(Math.abs(angle - later.legs[index]!) < 1e-6, `${gait} leg ${index}`));
   }

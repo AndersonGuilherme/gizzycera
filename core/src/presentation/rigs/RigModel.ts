@@ -26,8 +26,13 @@ export type RigDefinition = Readonly<{
   name: Readonly<{ 'pt-BR': string; en: string }>;
   parameters: ParameterDefinitions;
   stance: StanceData;
-  /** The highest point a character with these parameters draws, in rig units (a tall hat, a floating ghost); absent: the view box top. */
-  reach?: (parameters: ValidatedParameters) => number;
+  /**
+   * The stance of a character with these parameters: how high it reaches (a tall hat, a floating ghost, a hopping
+   * animal) and where its head is (each animal design has its own); absent: `stance` for everyone.
+   */
+  stanceFor?: (parameters: ValidatedParameters) => StanceData;
+  /** How often each of an animal rig's motions cycles; absent for the people rigs. */
+  gaits?: Readonly<Partial<Record<AnimalMotion, Readonly<{ hertz: number }>>>>;
   /** Where the hand on the facing side is in this pose (rig units, facing right), where a held prop's grip goes; absent: no hands. */
   hand?: (pose: Pose) => Point;
 }>;

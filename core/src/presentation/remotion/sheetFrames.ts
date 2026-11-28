@@ -1,6 +1,7 @@
 import type { Rectangle } from '../../domain/layout/Box.ts';
 import type { Point } from '../../domain/script/SceneElements.ts';
-import { quadrupedDefinition } from '../rigs/quadruped/parameters.ts';
+import type { RigDefinition, ValidatedParameters } from '../rigs/RigModel.ts';
+import { stanceOf } from '../rigs/rigStance.ts';
 
 /**
  * Where the character sheet looks on a rig's drawing (rig units): the face for the expressions, the mouth for the
@@ -18,8 +19,14 @@ function animalFrame(head: Rectangle, figure: number, middle: number): SheetFram
   return { face, mouth: { x: face.x, y: head.y + head.height * 0.8 }, feet: { x: middle, y: 590 }, zoom: PERSON_HEAD / head.width, figure };
 }
 
-const FRAMES: Readonly<Record<string, SheetFrame>> = {
-  quadruped: animalFrame(quadrupedDefinition.stance.head!, 1.4, 210),
+// The animal rigs: how much larger the full-figure cards draw them, and the x of the middle of their body.
+const ANIMAL_FIGURES: Readonly<Record<string, Readonly<{ figure: number; middle: number }>>> = {
+  quadruped: { figure: 1.4, middle: 210 },
 };
 
-export const sheetFrameOf = (rig: string): SheetFrame => FRAMES[rig] ?? PERSON;
+/** The framing for this rig with these parameters (an animal's head is the one of its design). */
+export function sheetFrameOf(rig: RigDefinition, parameters: ValidatedParameters): SheetFrame {
+  const animal = ANIMAL_FIGURES[rig.id];
+  const head = stanceOf(rig, parameters).head;
+  return animal && head ? animalFrame(head, animal.figure, animal.middle) : PERSON;
+}

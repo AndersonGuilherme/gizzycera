@@ -18,14 +18,23 @@ const WALK = { swing: 18, bob: 3, tail: 5, nod: 2 } as const;
 const IDLE = { tail: 8, breath: 1.2 } as const;
 const HOP = { height: 18, tuck: 24, tail: 14 } as const;
 
+/** The highest any gait lifts the body (a hop), in drawing units: how far above its drawing an animal may reach. */
+export const QUADRUPED_HIGHEST_LIFT = HOP.height;
+
+const radians = (degrees: number) => (degrees * Math.PI) / 180;
+// A leg swung out of plumb lifts its foot by (1 - cos) of its length: the body drops by as much, scaled so that the
+// full swing drops it `WALK.bob`, so the feet stay on the ground.
+const dropOf = (swing: number) => (WALK.bob * (1 - Math.cos(radians(swing)))) / (1 - Math.cos(radians(WALK.swing)));
+
 const STILL_LEGS = [0, 0, 0, 0] as const;
 
-// The near and far legs of a pair swing against each other, and the front-near leg steps with the back-far one.
+// The near and far legs of a pair swing against each other, and the front-near leg steps with the back-far one; the
+// body bobs down as the legs swing out.
 function walk(seconds: number): QuadrupedPose {
   const { hertz } = QUADRUPED_GAITS.walk;
   const swing = WALK.swing * cycleWave(seconds, hertz);
   const nod = WALK.nod * cycleWave(seconds, 2 * hertz);
-  return { legs: [swing, -swing, -swing, swing], bodyY: 0 - WALK.bob * Math.abs(cycleWave(seconds, hertz)), tail: WALK.tail * cycleWave(seconds, hertz), headTilt: nod };
+  return { legs: [swing, -swing, -swing, swing], bodyY: dropOf(swing), tail: WALK.tail * cycleWave(seconds, hertz), headTilt: nod };
 }
 
 // Legs still, the tail swaying, the body rising a little with each breath.

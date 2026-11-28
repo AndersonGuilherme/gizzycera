@@ -1,6 +1,5 @@
 import type { CSSProperties, FC } from 'react';
 import { CharacterState } from '../../domain/character/CharacterState.ts';
-import { QUADRUPED_GAITS, type QuadrupedGaitName } from '../../domain/character/gait/QuadrupedGait.ts';
 import type { AnimalFacts } from '../../domain/stage/ElementFacts.ts';
 import type { AnimalMotion } from '../../domain/script/StageElements.ts';
 import { SCENE_LIBRARY } from '../props/SceneLibraryFromCatalog.ts';
@@ -66,7 +65,7 @@ const Cycles: FC<Drawn & Readonly<{ size: Size }>> = ({ model, facts, size }) =>
   return (
     <>
       {frames.map(({ motion, index }, order) => {
-        const hertz = QUADRUPED_GAITS[motion as QuadrupedGaitName]?.hertz ?? 1;
+        const hertz = model.gaits?.[motion]?.hertz ?? 1;
         const seconds = index / (FRAMES_PER_CYCLE * hertz);
         return <Figure key={`${motion}${index}`} model={model} facts={facts} x={step * (order + 0.5)} floor={floor} height={height} state={walking(seconds)} gait={motion} />;
       })}

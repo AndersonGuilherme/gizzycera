@@ -98,7 +98,8 @@ const Variations: FC<Sheet> = ({ model, parameters, frame }) => {
 
 /** The character sheet: every expression, pose and viseme, plus outfit and hair variations, on one 1920×1080 frame. */
 export const CharacterSheet: FC<CharacterSheetProps> = ({ rig, parameters = {} }) => {
-  const sheet = { model: rigModels.get(rig), parameters, frame: sheetFrameOf(rig) };
+  const model = rigModels.get(rig);
+  const sheet = { model, parameters, frame: sheetFrameOf(model, parameters) };
   return (
     <AbsoluteFill style={{ background: BOARD, padding: '18px 32px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={{ fontFamily: FONT, fontSize: 32, fontWeight: 700, color: INK }}>

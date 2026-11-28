@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { ANIMAL_LIBRARY } from '../../../src/presentation/rigs/animals/animalLibrary.ts';
 import { rigRegistry } from '../../../src/presentation/rigs/rigRegistry.ts';
+import { CAT } from '../../../src/presentation/rigs/quadruped/designs/cat.ts';
 import { RigCatalogFromRegistry } from '../../../src/presentation/rigs/RigCatalogFromRegistry.ts';
 
 test('every library animal points at a registered rig, a real option, and motions the rig knows', () => {
@@ -29,6 +30,8 @@ test('the catalog gives an animal no hand, so a hold on it is refused, and a sta
   const stance = catalog.stance('quadruped', { animal: 'cat' })!;
   assert.ok(stance.top! > stance.viewBox.y + 250, `a cat is much shorter than a person (top ${stance.top})`);
   assert.ok(stance.head!.y >= stance.top! && stance.head!.y + stance.head!.height < stance.feet.y, 'the head is inside the drawing, above the feet');
+  assert.deepEqual(stance.head, CAT.headBox, 'the head box is the animal design\'s');
+  assert.ok(stance.top! <= CAT.headBox.y - 30, `the top counts a hop while celebrating (top ${stance.top})`);
 });
 
 test('every id of the four-legged sheet is in the library', async () => {

@@ -6,6 +6,7 @@ import type { StanceData } from '../../domain/scenario/Stance.ts';
 import type { Point } from '../../domain/script/SceneElements.ts';
 import type { RigDefinition } from './RigModel.ts';
 import type { RigRegistry } from './rigRegistry.ts';
+import { stanceOf } from './rigStance.ts';
 
 /** The real rig catalog: parameter definitions come from the rig registry (a former rig id gives the rig it is now). */
 export class RigCatalogFromRegistry implements RigCatalog {
@@ -25,8 +26,7 @@ export class RigCatalogFromRegistry implements RigCatalog {
 
   stance(rigId: string, parameters: Readonly<Record<string, ParameterValue>>): StanceData | undefined {
     const rig = this.#rigOf(rigId);
-    if (!rig) return undefined;
-    return rig.reach ? { ...rig.stance, top: rig.reach(parameters) } : rig.stance;
+    return rig && stanceOf(rig, parameters);
   }
 
   hand(rigId: string, pose: Pose): Point | undefined {
