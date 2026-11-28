@@ -67,9 +67,6 @@ export function withElementAmong(line: LineJson, { entry, place, taken = [] }: A
   return withList(line, entry.kind, (list) => [...list, element]);
 }
 
-/** Adds a library item at `place`: into the scene the line opens, or as a change of the line. */
-export const withElement = (line: LineJson, entry: LibraryEntry, place: unknown): LineJson => withElementAmong(line, { entry, place });
-
 const kindOf = (line: LineJson, id: string): Kind | undefined => KINDS.find((kind) => listOf(holderOf(line), kind).some((element) => idOf(kind, element) === id));
 
 /**

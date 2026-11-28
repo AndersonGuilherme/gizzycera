@@ -54,30 +54,43 @@ function usePreviewProps(index: number): ScenePreviewProps | undefined {
   }, [run, aspect, document.language, cast]);
 }
 
-// The still, or why there is none: a scene with more characters than the aspect holds is said in words (core cannot
-// place them); a drawing that fails says so inside the still, scaled down from the video size, so its text is sized up.
-function PlacerStill({ index, inputProps }: Readonly<{ index: number; inputProps: ScenePreviewProps }>) {
+// The still; a drawing that fails says so inside the still, scaled down from the video size, so its text is sized up.
+function PlacerStill({ inputProps }: Readonly<{ inputProps: ScenePreviewProps }>) {
   const translate = useTranslate();
   const { width, height } = SIZES[inputProps.aspect];
-  if (placerTrouble(inputProps.scene as SceneJson, inputProps.aspect) === 'crowded') return <p className="placer-note" data-testid={`placer-crowded-${index}`}>⚠ {translate('editor.placerCrowded', { aspect: inputProps.aspect })}</p>;
   const broken = () => <span className="placer-broken" style={{ fontSize: Math.round(width / 12) }}>{translate('editor.placerBroken')}</span>;
   return <Thumbnail component={ScenePreview} inputProps={inputProps} frameToDisplay={0} durationInFrames={1} compositionWidth={width} compositionHeight={height} fps={30} style={{ width: '100%', height: '100%' }} errorFallback={broken} />;
 }
 
-/** A small still of the line's scenario at its first frame, with its elements; dragging (or the arrow keys) places the chosen element. */
-export function ScenePlacer(props: Props) {
+function CrowdedNote({ index, aspect }: Readonly<{ index: number; aspect: Aspect }>) {
   const translate = useTranslate();
-  const { index, name } = props;
-  const controls = useControls(props);
-  const inputProps = usePreviewProps(index);
-  if (!inputProps) return <p className="muted small">{translate('editor.placerEmpty')}</p>;
+  return <p className="placer-note" data-testid={`placer-crowded-${index}`}>⚠ {translate('editor.placerCrowded', { aspect })}</p>;
+}
+
+type Controls = ReturnType<typeof useControls>;
+
+function PlacerFigure({ index, name, inputProps, controls }: Readonly<{ index: number; name?: string; inputProps: ScenePreviewProps; controls: Controls }>) {
+  const translate = useTranslate();
   const label = name ? translate('editor.placerLabel', { name }) : translate('editor.placerIdle');
   return (
     <figure className={`scene-placer ${SHAPES[inputProps.aspect]}`}>
       <div className="placer-frame" data-testid={`scene-placer-${index}`} role="application" aria-label={label} tabIndex={name ? 0 : -1} {...(name ? controls : {})}>
-        <PlacerStill index={index} inputProps={inputProps} />
+        <PlacerStill inputProps={inputProps} />
       </div>
       {name && <figcaption className="small muted">{translate('editor.dragToPlace', { name })}</figcaption>}
     </figure>
   );
+}
+
+/**
+ * A small still of the line's scenario at its first frame, with its elements; dragging (or the arrow keys) places the
+ * chosen element. A crowded scene has no still to place on: the note says why, with no drag or arrow keys over nothing.
+ */
+export function ScenePlacer(props: Props) {
+  const translate = useTranslate();
+  const controls = useControls(props);
+  const inputProps = usePreviewProps(props.index);
+  if (!inputProps) return <p className="muted small">{translate('editor.placerEmpty')}</p>;
+  if (placerTrouble(inputProps.scene as SceneJson, inputProps.aspect) === 'crowded') return <CrowdedNote index={props.index} aspect={inputProps.aspect} />;
+  return <PlacerFigure index={props.index} name={props.name} inputProps={inputProps} controls={controls} />;
 }

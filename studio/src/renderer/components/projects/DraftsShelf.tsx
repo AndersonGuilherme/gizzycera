@@ -26,7 +26,7 @@ function DraftRow({ draft, onOpen, onTrash }: RowProps) {
 /** The drafts failed AI runs left in the projects folder: named and listed, so what was paid for is never hidden. */
 export function DraftsShelf({ api }: Readonly<{ api: GizzyApi }>) {
   const translate = useTranslate();
-  const { drafts, open, trash } = useDrafts(api);
+  const { drafts, failure, open, trash } = useDrafts(api);
   const [trashing, setTrashing] = useState<AiDraft | null>(null);
   if (drafts.length === 0) return null;
   return (
@@ -34,6 +34,7 @@ export function DraftsShelf({ api }: Readonly<{ api: GizzyApi }>) {
       <h3>{translate('drafts.title')}</h3>
       <p>{translate('drafts.intro')}</p>
       <ul className="draft-list">{drafts.map((draft) => <DraftRow key={draft.folder} draft={draft} onOpen={open} onTrash={setTrashing} />)}</ul>
+      {failure && <p className="warning-text" role="alert" data-testid="draft-failed">{failure}</p>}
       {trashing && (
         <ConfirmDialog title={translate('drafts.trashTitle')} confirm={translate('home.trashConfirm')} danger onCancel={() => setTrashing(null)} onConfirm={() => [trash(trashing.folder), setTrashing(null)]}>
           <p>{translate('drafts.trashQuestion', { name: trashing.name })}</p>

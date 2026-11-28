@@ -74,7 +74,7 @@ function Instruction({ choice, change }: Part) {
   );
 }
 
-const PROBLEM_VALUES = { min: REVISION_LIMITS.count.min, max: REVISION_LIMITS.count.max, most: REVISION_LIMITS.instruction };
+const PROBLEM_VALUES = { min: REVISION_LIMITS.count.min, max: REVISION_LIMITS.count.max, most: REVISION_LIMITS.instruction, lines: REVISION_LIMITS.lines };
 
 /** What the AI should do: the kind, then its count or lines, and a request in the person's words. */
 export function ScriptAiForm({ ai, choice }: Readonly<{ ai: ScriptAi; choice: AiChoice }>) {

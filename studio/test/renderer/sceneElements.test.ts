@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { elementsOf, freshElementId, matchesSearch, positionFromPointer, sceneAt, takenIdsAt, withElement, withElementAmong, withElementPatch, withoutElement } from '../../src/renderer/editor/sceneElements.ts';
+import { elementsOf, freshElementId, matchesSearch, positionFromPointer, sceneAt, takenIdsAt, withElementAmong, withElementPatch, withoutElement } from '../../src/renderer/editor/sceneElements.ts';
 import type { LineJson } from '../../src/shared/script.ts';
-import { CAT, INHERITING, KITE, OPENING } from './elementFixtures.ts';
+import { CAT, INHERITING, KITE, OPENING, withElement } from './elementFixtures.ts';
 
 test('an element added to a line that opens a scenario goes into its scene, with a fresh id', () => {
   const once = withElement(OPENING, KITE, 'center'); const twice = withElement(once, KITE, 'left');

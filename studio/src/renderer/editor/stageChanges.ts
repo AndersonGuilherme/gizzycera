@@ -34,7 +34,7 @@ export const withStageField = (line: LineJson, field: Exclude<StageField, 'moves
 // The paths that aim somewhere: an arc and a bounce must (core refuses them without `to`), an entrance may.
 const AIMED: Readonly<Record<string, 'required' | 'optional'>> = { arc: 'required', bounce: 'required', 'enter-left': 'optional', 'enter-right': 'optional' };
 /** Where a new move or a required target aims first. */
-export const FIRST_TARGET = 'center';
+const FIRST_TARGET = 'center';
 
 const ENTRANCE = /^enter-/;
 /** Who a move on `path` can move: what is on stage, and for an entrance also what left it before. */

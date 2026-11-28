@@ -1,4 +1,5 @@
 import type { CharacterFile, ParameterInfo, ParameterValue, RigInfo } from '../../shared/cast.ts';
+import type { EditorCastMember } from '../../shared/script.ts';
 
 /** Every parameter of the rig: the file's value, or the rig's default (what the drawing and the controls show). */
 export function parametersOf(file: CharacterFile, rig: RigInfo | undefined): Record<string, ParameterValue> {
@@ -53,4 +54,10 @@ export const isPreviewed = (name: string): boolean => (PREVIEWED as readonly str
 export const numberStep = (info: ParameterInfo): number => ((info.max ?? 1) - (info.min ?? 0) > 5 ? 1 : 0.05);
 
 /** The labels of the poses: a person's (hands on the mouth…), or an animal's, named by what its body does. */
-export const poseLabelsOf = (rig: RigInfo | undefined): 'pose' | 'animalPose' => (rig?.hands === false ? 'animalPose' : 'pose');
+export const poseLabelsOf = (rig: RigInfo | EditorCastMember | undefined): 'pose' | 'animalPose' => (rig?.hands === false ? 'animalPose' : 'pose');
+
+/** The labels of the poses of a line's speaker: an animal's for a cast member with an animal body, a person's otherwise. */
+export function speakerPoseLabels(cast: readonly EditorCastMember[], speaker: string): 'pose' | 'animalPose' {
+  const member = cast.find(({ id }) => id === speaker);
+  return member?.body ? poseLabelsOf(member) : 'pose';
+}

@@ -4,7 +4,7 @@ import { REVISION_LIMITS, type RevisionFields, type RevisionKind } from '../../s
 
 /** The person's choice in the dialog: every kind's field is kept while they switch kinds. */
 export type AiChoice = Readonly<{ kind: RevisionKind; count: number; lineIds: readonly string[]; instruction: string }>;
-export type ChoiceProblem = 'scriptAi.pickLines' | 'scriptAi.noLines' | 'scriptAi.countRange' | 'scriptAi.instructionLong';
+export type ChoiceProblem = 'scriptAi.pickLines' | 'scriptAi.tooManyLines' | 'scriptAi.noLines' | 'scriptAi.countRange' | 'scriptAi.instructionLong';
 export type AppliedKey = `scriptAi.applied.${RevisionKind}`;
 
 const DEFAULT_COUNT = 3;
@@ -36,6 +36,14 @@ export function revisionOf(choice: AiChoice, script: ScriptJson): RevisionFields
   return { kind: choice.kind, ...said };
 }
 
+// A rewrite or a staging needs at least one chosen line, and at most as many as the AI is sent at once.
+function linesProblem(choice: AiChoice, script: ScriptJson): ChoiceProblem | null {
+  if (!LINE_KINDS.includes(choice.kind)) return null;
+  const chosen = chosenIn(choice, script).length;
+  if (chosen === 0) return 'scriptAi.pickLines';
+  return chosen > REVISION_LIMITS.lines ? 'scriptAi.tooManyLines' : null;
+}
+
 function countProblem(choice: AiChoice): ChoiceProblem | null {
   const { min, max } = REVISION_LIMITS.count;
   const inRange = Number.isInteger(choice.count) && choice.count >= min && choice.count <= max;
@@ -46,8 +54,7 @@ function countProblem(choice: AiChoice): ChoiceProblem | null {
 export function choiceProblem(choice: AiChoice, script: ScriptJson): ChoiceProblem | null {
   if (choice.instruction.length > REVISION_LIMITS.instruction) return 'scriptAi.instructionLong';
   if (choice.kind !== 'whole' && script.lines.length === 0) return 'scriptAi.noLines';
-  if (LINE_KINDS.includes(choice.kind) && chosenIn(choice, script).length === 0) return 'scriptAi.pickLines';
-  return countProblem(choice);
+  return linesProblem(choice, script) ?? countProblem(choice);
 }
 
 const changedLines = (before: ScriptJson, after: ScriptJson) =>

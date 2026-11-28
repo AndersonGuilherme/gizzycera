@@ -1,3 +1,4 @@
+import { speakerPoseLabels } from '../../cast/characterDraft.ts';
 import { useTranslate } from '../../i18n.ts';
 import { fittedBeats, spanCount } from '../../editor/textSpans.ts';
 import { Picker } from '../common/Picker.tsx';
@@ -10,14 +11,14 @@ const textOf = (value: unknown) => (typeof value === 'string' ? value : undefine
 
 function BeatRow({ index, beat, at, change }: Readonly<{ index: number; beat: Beat; at: number; change: (beat: Beat) => void }>) {
   const translate = useTranslate();
-  const { vocabulary } = useLine(index);
+  const { vocabulary, document, text } = useLine(index);
   const unset = translate('editor.unset');
   const field = (name: string) => (value: string | undefined) => change(value === undefined ? withoutKey(beat, name) : { ...beat, [name]: value });
   return (
     <li className="beat" data-testid={`beat-${index}-${at}`}>
       <span className="beat-number">{at + 1}</span>
       <Picker label={translate('editor.expression')} value={textOf(beat.expression)} options={vocabulary.expressions} group="expression" empty={unset} onChange={field('expression')} />
-      <Picker label={translate('editor.pose')} value={textOf(beat.pose)} options={vocabulary.poses} group="pose" empty={unset} onChange={field('pose')} />
+      <Picker label={translate('editor.pose')} value={textOf(beat.pose)} options={vocabulary.poses} group={speakerPoseLabels(document.cast, text('speaker') ?? '')} empty={unset} onChange={field('pose')} />
       <Picker label={translate('editor.sfx')} value={textOf(beat.sfx)} options={vocabulary.sounds} group="sfx" empty={unset} onChange={field('sfx')} />
       <BeatScene beat={beat} change={change} draftKey={`beat-${index}-${at}`} />
     </li>

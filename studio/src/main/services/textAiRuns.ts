@@ -3,14 +3,14 @@ import { translate } from '../text.ts';
 import { StudioError } from './StudioError.ts';
 
 /** What a text AI run that did not end well answers: cancelled, or failed with the problems and the draft kept. */
-export function failureOfGeneration(error: unknown, signal: AbortSignal): unknown {
+function failureOfGeneration(error: unknown, signal: AbortSignal): unknown {
   if (signal.aborted) return new StudioError('cancelled', translate('errors.generationCancelled'));
   if (!(error instanceof GenerationFailure)) return error;
   return new StudioError('failed', translate('errors.scriptNotValid'), { details: error.problems, path: error.draft });
 }
 
 // A cancel answers at once: the call in flight is aborted on its own, and core saves nothing after the abort.
-export function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   const aborted = new Promise<never>((_done, fail) => signal.addEventListener('abort', () => fail(signal.reason), { once: true }));
   return Promise.race([work, aborted]);
 }

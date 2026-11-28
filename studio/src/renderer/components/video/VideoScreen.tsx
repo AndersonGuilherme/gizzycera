@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { ASPECTS } from '../../../shared/contract.ts';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
 import { MOTIONS, type Motion, type VideoDocument } from '../../../shared/video.ts';
@@ -25,13 +25,16 @@ function AspectChoice({ document, load }: Pick<Loaded, 'document' | 'load'>) {
 // A project setting: how much the camera may move (gentle: no shake, slower moves, for sensitive viewers).
 function MotionChoice({ api, document, load }: Omit<Loaded, 'onStage'>) {
   const translate = useTranslate();
+  const [failure, setFailure] = useState<string | null>(null);
   const choose = async (motion: Motion) => {
     const answer = await api.video.setMotion(document.folder, motion);
+    setFailure(answer.ok ? null : answer.failure.message);
     if (answer.ok) await load(document.aspect);
   };
   return (
     <div className="motion-choice" title={translate('video.motionHint')}>
       <Segmented label={translate('video.motion')} value={document.motion} options={MOTIONS} name={(motion) => translate(`video.motion.${motion}`)} testId="video-motion" onChange={(motion) => void choose(motion)} />
+      {failure && <p className="warning-text" role="alert" data-testid="video-motion-failed">{failure}</p>}
     </div>
   );
 }

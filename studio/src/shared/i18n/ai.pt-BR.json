@@ -35,6 +35,7 @@
   "scriptAi.confirm": "Gerar",
   "scriptAi.confirmReplace": "Substituir o roteiro",
   "scriptAi.pickLines": "Escolha ao menos uma fala.",
+  "scriptAi.tooManyLines": "Escolha até {lines} falas de cada vez.",
   "scriptAi.noLines": "O roteiro ainda não tem falas: escolha “Escrever tudo de novo”.",
   "scriptAi.countRange": "De {min} a {max} falas.",
   "scriptAi.instructionLong": "O pedido pode ter até {most} caracteres.",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef, useState, type Dispatch } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type Dispatch } from 'react';
 import type { RevisionRequest } from '../../shared/scriptAi.ts';
 import type { ScriptJson } from '../../shared/script.ts';
 import type { GizzyApi } from '../../shared/GizzyApi.ts';
@@ -39,10 +39,15 @@ function useLatest(script: ScriptJson) {
   return latest;
 }
 
-/** The notice of the last AI step, gone as soon as the script is no longer that step's (an edit, an undo). */
+/**
+ * The notice of the last AI step, gone as soon as the script is no longer that step's (an edit, an undo). The same
+ * object is that step's; another one is compared by its text only when the script or the notice changes, never per
+ * render.
+ */
 function useApplied(script: ScriptJson) {
   const [applied, setApplied] = useState<AiApplied | null>(null);
-  const stale = applied !== null && applied.script !== script && JSON.stringify(applied.script) !== JSON.stringify(script);
+  const appliedText = useMemo(() => (applied === null ? null : JSON.stringify(applied.script)), [applied]);
+  const stale = useMemo(() => applied !== null && applied.script !== script && JSON.stringify(script) !== appliedText, [applied, script, appliedText]);
   useEffect(() => void (stale && setApplied(null)), [stale]);
   return { applied: stale ? null : applied, setApplied };
 }

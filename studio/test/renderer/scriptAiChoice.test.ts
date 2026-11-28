@@ -45,6 +45,13 @@ test('what keeps the AI from being asked: no lines chosen, no lines to continue 
   assert.equal(choiceProblem(withKind(choiceOf(SCRIPT, null), 'whole'), SCRIPT), null);
 });
 
+test('more lines chosen than the AI is sent at once (40) is said before asking, not refused after', () => {
+  const long = { ...SCRIPT, lines: Array.from({ length: 41 }, (_line, index) => ({ id: String(index + 1), chapter: 1, speaker: 'bia', text: 'Oi.' })) };
+  const all = { ...withKind(choiceOf(long, null), 'rewrite'), lineIds: long.lines.map(({ id }) => id) };
+  assert.equal(choiceProblem(all, long), 'scriptAi.tooManyLines');
+  assert.equal(choiceProblem({ ...all, lineIds: all.lineIds.slice(0, 40) }, long), null);
+});
+
 test('after it lands: what changed, said in one line', () => {
   const longer = { ...SCRIPT, lines: [...SCRIPT.lines, { id: '04', chapter: 1, speaker: 'bia', text: 'Mais.' }] };
   assert.deepEqual(appliedSummary('continue', SCRIPT, longer), { key: 'scriptAi.applied.continue', count: 1 });

@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { elementAddition, elementEditKey, withLineChanged } from '../../src/renderer/editor/elementEdits.ts';
 import { edited, historyOf, undone } from '../../src/renderer/editor/editorHistory.ts';
-import { elementsOf, withElement, withElementPatch } from '../../src/renderer/editor/sceneElements.ts';
+import { elementsOf, withElementPatch } from '../../src/renderer/editor/sceneElements.ts';
 import type { ScriptJson } from '../../src/shared/script.ts';
-import { CAT, INHERITING, KITE, OPENING } from './elementFixtures.ts';
+import { CAT, INHERITING, KITE, OPENING, withElement } from './elementFixtures.ts';
 
 const script = (lines = [OPENING, INHERITING]): ScriptJson => ({ chapters: ['x'], lines });
 

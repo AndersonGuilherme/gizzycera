@@ -35,6 +35,7 @@
   "scriptAi.confirm": "Generate",
   "scriptAi.confirmReplace": "Replace the script",
   "scriptAi.pickLines": "Choose at least one line.",
+  "scriptAi.tooManyLines": "Choose up to {lines} lines at a time.",
   "scriptAi.noLines": "The script has no lines yet: choose “Write it all again”.",
   "scriptAi.countRange": "From {min} to {max} lines.",
   "scriptAi.instructionLong": "The request can have up to {most} characters.",

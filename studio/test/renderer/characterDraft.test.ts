@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { accepts, drawableParameters, parametersOf, poseLabelsOf, withParameter, withRig } from '../../src/renderer/cast/characterDraft.ts';
+import { accepts, drawableParameters, parametersOf, poseLabelsOf, speakerPoseLabels, withParameter, withRig } from '../../src/renderer/cast/characterDraft.ts';
 import type { CharacterFile, RigInfo } from '../../src/shared/cast.ts';
 
 const gizzy: RigInfo = { id: 'gizzy', name: { 'pt-BR': 'Gizzy', en: 'Gizzy' }, parameters: { skin: { type: 'option', defaultValue: 'light', options: ['light', 'deep'] }, glasses: { type: 'boolean', defaultValue: false } } };
@@ -53,4 +53,16 @@ test('a rig without hands (an animal) names its poses by what the body does, not
   assert.equal(poseLabelsOf({ ...gizzy, hands: true }), 'pose');
   assert.equal(poseLabelsOf({ ...gizzy, id: 'quadruped', hands: false }), 'animalPose');
   assert.equal(poseLabelsOf(gizzy), 'pose', 'a catalog without the flag keeps the person labels');
+});
+
+test('the Script tab names the poses of a talking animal as an animal\'s; a person or the narrator keeps the person labels', () => {
+  const cast = [
+    { id: 'nina', name: 'Nina', body: true, hands: true, rig: 'gizzy' },
+    { id: 'mingau', name: 'Mingau', body: true, hands: false, rig: 'quadruped' },
+    { id: 'narrator', name: 'Narradora', body: false, hands: false },
+  ];
+  assert.equal(speakerPoseLabels(cast, 'mingau'), 'animalPose');
+  assert.equal(speakerPoseLabels(cast, 'nina'), 'pose');
+  assert.equal(speakerPoseLabels(cast, 'narrator'), 'pose');
+  assert.equal(speakerPoseLabels(cast, 'ghost'), 'pose');
 });
