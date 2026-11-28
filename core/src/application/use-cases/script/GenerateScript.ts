@@ -3,11 +3,13 @@ import type { Idea } from '../../../domain/idea/Idea.ts';
 import type { ProjectVoice } from '../../../domain/project/Project.ts';
 import type { ProjectFiles } from '../../ports/ProjectFolder.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
+import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 import type { TextAnswer, TextProvider, TextRequest, TokenUsage } from '../../ports/TextProvider.ts';
 import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { draftErrors, type Reviewers } from './draftReview.ts';
 import { checkIdeaChoices } from './ideaChoices.ts';
+import { libraryReference } from './libraryReference.ts';
 import { rigReference } from './rigReference.ts';
 import { draftOf, jsonText, type DraftContext } from './scriptDraft.ts';
 import { ScriptGenerationError, shownProblems } from './ScriptGenerationError.ts';
@@ -17,7 +19,7 @@ export { MAX_REPAIRS } from './repairRounds.ts';
 // A new project speaks with the local voice; `gizzy script` keeps the voice the project already has.
 const DEFAULT_VOICE: ProjectVoice = { provider: 'qwen' };
 
-type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; rigs: RigCatalog }>;
+type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; rigs: RigCatalog; library: SceneLibrary }>;
 /**
  * `onCall(call, most)` is told before each call to the AI (1 of 4, then 2 of 4 for a repair...); an aborted `signal`
  * stops before the next call and before anything is saved (the answer of a call already made is then thrown away).
@@ -62,10 +64,11 @@ export class GenerateScript {
   }
 
   async #prepared(idea: Idea): Promise<Prepared> {
-    const { materials, rigs } = this.#dependencies;
+    const { materials, rigs, library } = this.#dependencies;
     const [guide, castPresets, scenePresets] = await Promise.all([materials.guide(idea.format(), idea.language()), materials.castPresets(), materials.scenePresets()]);
     checkIdeaChoices(idea, { cast: castPresets, scenes: scenePresets });
-    const sources = { guide, reference: materials.answerReference(), castPresets, scenePresets, rigs: rigReference(rigs), voices: materials.voices() };
+    const references = { reference: materials.answerReference(), rigs: rigReference(rigs), library: libraryReference(library, idea.language()) };
+    const sources = { guide, ...references, castPresets, scenePresets, voices: materials.voices() };
     return { request: scriptRequest(idea, sources), draft: { idea, presets: castPresets } };
   }
 

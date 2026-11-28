@@ -53,7 +53,11 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  assert.ok(reference.length < 24_000, `${reference.length}`);
+  assert.ok(reference.length < 15_000, `${reference.length}`);
+  // What a line, a scene and a beat share is written once and referred to by name.
+  assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'move', 'place', 'point', 'propChange', 'target', 'wind']);
+  assert.ok(reference.includes('"moves":{"type":"array","items":{"$ref":"#/$defs/move"}}'), 'the line and the beat refer to the move');
+  assert.doesNotMatch(reference, /"additionalProperties":false|"propertyNames"|"type":"string","enum"/, 'the noise is gone');
   assert.equal(materials.voices()[0], 'serena');
 });
 

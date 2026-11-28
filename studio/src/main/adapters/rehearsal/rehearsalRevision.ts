@@ -25,11 +25,21 @@ function whole(script: ScriptJson, texts: Texts): Line[] {
   return texts.whole.map((text, index) => ({ ...(index === 0 ? withoutBeats(opening) : { speaker: opening.speaker }), id: `0${index + 1}`, chapter: 1, text }));
 }
 
+// Staging may add scene elements from the library: a line that opens a scenario gets a ball beside the characters.
+const BALL = { prop: 'ball', id: 'rehearsal-ball', position: 'far-right' } as const;
+
+function staged(line: Line): Line {
+  const scene = line.scene as Line | undefined;
+  if (scene?.type !== 'scenario') return { ...line, expression: 'happy' };
+  const props = ((scene.props ?? []) as readonly Line[]).filter(({ id }) => id !== BALL.id);
+  return { ...line, expression: 'happy', scene: { ...scene, props: [...props, BALL] } };
+}
+
 const ANSWERS: Readonly<Record<RevisionKind, (script: ScriptJson, revision: RevisionFields, texts: Texts) => Line[]>> = {
   whole: (script, _revision, texts) => whole(script, texts),
   continue: continued,
   rewrite: (script, revision, texts) => chosen(script, revision).map((line) => ({ ...withoutBeats(line), text: texts.rewritten })),
-  stage: (script, revision) => chosen(script, revision).map((line) => ({ ...line, expression: 'happy' })),
+  stage: (script, revision) => chosen(script, revision).map(staged),
 };
 
 /**

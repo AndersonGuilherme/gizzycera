@@ -12,6 +12,8 @@ export type PromptMaterials = Readonly<{
   scenePresets: readonly ScenePreset[];
   rigs: string;
   voices: readonly string[];
+  /** The props, animals, positions and paths a scene may use (see `libraryReference`). */
+  library: string;
 }>;
 
 const LANGUAGE_NAMES = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' } as const;
@@ -51,7 +53,7 @@ function answerSection(reference: string): string {
     'A JSON object with "project" ({ "title", optional "captionStyle", optional "motion": "gentle" for children or a sensitive audience }), "cast" and "script".',
     '"cast" lists everyone who speaks or appears: a cast preset id as a string, or a whole new character object (a narrator has no "rig").',
     '"script" is the script.json: "chapters" and "lines". Every "speaker" and scene "characters[].character" must be in "cast".',
-    'JSON schema of the answer:',
+    'JSON schema of the answer (parts shared by lines, scenes and beats are under "$defs"). No object takes keys beyond the ones its schema lists.',
     reference,
   ].join('\n');
 }
@@ -78,6 +80,7 @@ function librarySection(idea: Idea, materials: PromptMaterials): string {
     `# Vector backgrounds: ${VECTOR_BACKGROUNDS.join(', ')}`,
     '# Scene presets (copy the JSON into the line\'s "scene" and fill "characters")',
     ...scenePresetsOf(idea, materials.scenePresets).map(sceneLine),
+    materials.library,
   ].join('\n');
 }
 

@@ -5,9 +5,9 @@ import {
 import { pointSchema } from './sceneElementSchemas.ts';
 import { characterIdSchema, nonEmptyText } from './refinements.ts';
 
-const place = z.union([z.enum(ELEMENT_POSITIONS), pointSchema]);
+export const placeSchema = z.union([z.enum(ELEMENT_POSITIONS), pointSchema]);
 // A string that is not a position name is an element id.
-const target = z.union([z.enum(ELEMENT_POSITIONS), characterIdSchema]);
+export const targetSchema = z.union([z.enum(ELEMENT_POSITIONS), characterIdSchema]);
 const scale = z.number().positive().max(3);
 // A slot colour of a library item: #rrggbb only (the drawings and the darker/lighter shades work on six digits).
 const colors = z.record(z.string(), z.string().regex(/^#[0-9a-fA-F]{6}$/, 'cor inválida (use #rrggbb)'));
@@ -17,7 +17,7 @@ const attachmentSchema = z.object({ of: characterIdSchema, anchor: nonEmptyText.
 const propFields = {
   prop: characterIdSchema,
   id: characterIdSchema.optional(),
-  position: place.optional(),
+  position: placeSchema.optional(),
   at: attachmentSchema.optional(),
   scale: scale.optional(),
   colors: colors.optional(),
@@ -30,7 +30,7 @@ const propFields = {
 const extraFields = {
   animal: characterIdSchema,
   id: characterIdSchema.optional(),
-  position: place,
+  position: placeSchema,
   scale: scale.optional(),
   direction: z.enum(['left', 'right']).optional(),
   motion: z.enum(ANIMAL_MOTIONS).optional(),
@@ -53,8 +53,8 @@ export const extraInSceneSchema = z.object(extraFields).strict();
 // What a beat or a line changes in an element already on stage: every field optional but `id`. Whether it may omit both
 // "position" and "at" depends on the element being new, which the check judges.
 const changeKeys = { id: characterIdSchema, remove: z.literal(true).optional() };
-const propChangeSchema = z.object({ ...z.object(propFields).partial().shape, ...changeKeys }).strict();
-const extraChangeSchema = z.object({ ...z.object(extraFields).partial().shape, ...changeKeys }).strict();
+export const propChangeSchema = z.object({ ...z.object(propFields).partial().shape, ...changeKeys }).strict();
+export const extraChangeSchema = z.object({ ...z.object(extraFields).partial().shape, ...changeKeys }).strict();
 
 export const windSchema = z.object({ strength: z.number().min(0).max(1), from: z.enum(WIND_SIDES).optional() }).strict();
 export const lightsSchema = z.enum(LIGHTS);
@@ -72,11 +72,11 @@ function moveTargetProblem(move: MoveRuleInput): string | undefined {
   return needsTarget && move.to === undefined ? `o trajeto "${move.path}" precisa de "to"` : undefined;
 }
 
-const moveSchema = z
+export const moveSchema = z
   .object({
     who: characterIdSchema,
     path: z.enum(PATH_KINDS),
-    to: target.optional(),
+    to: targetSchema.optional(),
     points: z.array(pointSchema).optional(),
     duration: z.number().positive().optional(),
     easing: z.enum(MOVE_EASINGS).optional(),
@@ -95,8 +95,8 @@ export const stageChangeShape = {
   moves: z.array(moveSchema).optional(),
   hold: z.object({ character: characterIdSchema, prop: characterIdSchema }).strict().optional(),
   give: z.object({ from: characterIdSchema, to: characterIdSchema, prop: characterIdSchema }).strict().optional(),
-  throw: z.object({ character: characterIdSchema, prop: characterIdSchema, to: target.optional() }).strict().optional(),
-  point: z.object({ character: characterIdSchema, at: target }).strict().optional(),
+  throw: z.object({ character: characterIdSchema, prop: characterIdSchema, to: targetSchema.optional() }).strict().optional(),
+  point: z.object({ character: characterIdSchema, at: targetSchema }).strict().optional(),
   wind: windSchema.optional(),
   lights: lightsSchema.optional(),
   open: z.object({ prop: characterIdSchema, closed: z.boolean().optional() }).strict().optional(),

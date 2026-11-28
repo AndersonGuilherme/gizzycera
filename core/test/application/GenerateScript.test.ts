@@ -38,7 +38,7 @@ INVALID.script.lines[2]!.speaker = 'zeca';
 
 function generator(answers: readonly unknown[], cut: readonly number[] = []) {
   const text = new FakeTextProvider(answers, cut);
-  const generate = new GenerateScript({ text, materials, rigs, folder: new DiskProjectFolder(), repository, check });
+  const generate = new GenerateScript({ text, materials, rigs, library: new FakeSceneLibrary(), folder: new DiskProjectFolder(), repository, check });
   return { text, generate };
 }
 
@@ -137,7 +137,7 @@ test('the prompt carries the rules, the idea, the format guide, the answer schem
     assert.match(system, /Brazilian Portuguese \(pt-BR\)/);
     assert.equal(maxTokens, 11_000);
     assert.equal(json, true);
-    const sections = ['# Idea', '# Format guide', '# Answer', '# Cast presets', '# Rigs and parameters', '# Voices:', '# Vector backgrounds:', '# Scene presets'];
+    const sections = ['# Idea', '# Format guide', '# Answer', '# Cast presets', '# Rigs and parameters', '# Voices:', '# Vector backgrounds:', '# Scene presets', '# Scene elements library (use only these ids)'];
     const positions = sections.map((section) => prompt.indexOf(section));
     assert.ok(positions.every((position) => position >= 0), JSON.stringify(positions));
     assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'the sections come in order');
@@ -154,7 +154,10 @@ test('the prompt carries the rules, the idea, the format guide, the answer schem
     assert.equal(text.requests[0]!.stablePrefix, prompt.length);
     assert.match(prompt, /1,8 palavras por segundo/);
     assert.match(prompt, /\{"type":"object","properties":\{"project":/);
-    assert.match(prompt, /"defaultExpression":\{"type":"string","enum":\["neutral","happy"/);
+    assert.match(prompt, /"defaultExpression":\{"enum":\["neutral","happy"/);
+    assert.match(prompt, /No object takes keys beyond the ones its schema lists\./);
+    assert.match(prompt, /- ball \(bola; toys; motions: none; can be held\)/);
+    assert.match(prompt, /- cat \(gato; quadruped; motions: idle, walk\)/);
     assert.match(prompt, /- bia: Bia, streamer animada que narra a própria vida em voz alta \(rig gizzy, voice vivian\)/);
     assert.match(prompt, /- lia: Lia, mentora de tecnologia \(rig lia-style, voice vivian\)/);
     assert.match(prompt, /## rig "gizzy"\n- species: human \| zombie/);
@@ -288,7 +291,7 @@ test('an answer that arrives after the abort is not saved', async () => {
     const controller = new AbortController();
     const text = new FakeTextProvider([VALID]);
     const late = { generate: async (request: Parameters<typeof text.generate>[0]) => { const answer = await text.generate(request); controller.abort(); return answer; }, estimate: text.estimate.bind(text) };
-    const generate = new GenerateScript({ text: late, materials, rigs, folder: new DiskProjectFolder(), repository, check });
+    const generate = new GenerateScript({ text: late, materials, rigs, library: new FakeSceneLibrary(), folder: new DiskProjectFolder(), repository, check });
     await assert.rejects(generate.run(Idea.fromJson(IDEA), { folder, signal: controller.signal }), { name: 'AbortError' });
     assert.equal(await exists(folder), false);
   });
@@ -309,5 +312,23 @@ test('an answer may ask for gentle motion (a sensitive audience): project.json k
     await generate.run(Idea.fromJson(IDEA), { folder });
     assert.equal((await readJson(folder, 'project.json')).motion, 'gentle');
     assert.match(text.requests[0]!.prompt, /optional "motion"/);
+  });
+});
+
+// The valid answer with a kite in its opening scene: `kite` is in the library, `kiet` is not.
+function withProp(prop: string) {
+  const answer = structuredClone(VALID);
+  answer.script.lines[0].scene.props = [{ prop, id: 'pipa', position: 'far-right' }];
+  return answer;
+}
+
+test('a prop the library does not have goes back to the AI with the close matches, and the corrected answer is saved', async () => {
+  await withFolder(async (folder) => {
+    const { text, generate } = generator([withProp('kiet'), withProp('kite')]);
+    const result = await generate.run(Idea.fromJson(IDEA), { folder });
+    assert.equal(result.repairs, 1);
+    assert.match(text.requests[1]!.prompt, /objeto "kiet" não existe na biblioteca/);
+    assert.match(text.requests[1]!.prompt, /kite/);
+    assert.deepEqual((await readJson(folder, 'script.json')).lines[0].scene.props, [{ prop: 'kite', id: 'pipa', position: 'far-right' }]);
   });
 });

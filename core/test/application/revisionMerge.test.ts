@@ -89,3 +89,32 @@ test('a line that comes twice in the answer is a problem sent back', () => {
   const twice = { lines: [{ id: '02', chapter: 1, speaker: 'caio', text: 'A.' }, { id: '02', chapter: 1, speaker: 'caio', text: 'B.' }] };
   assert.deepEqual(revisedScript(JSON.stringify(twice), revision({ kind: 'rewrite', lineIds: ['02'] }), CURRENT).problems, ['a fala "02" aparece duas vezes na resposta: devolva cada fala uma vez só']);
 });
+
+// Line 01 staged before: the lights went off on it.
+const LIGHTS_OFF = scriptShapeOf({
+  chapters: ['Começo'],
+  lines: [
+    { id: '01', chapter: 1, speaker: 'bia', text: 'Oi.', lights: 'off', wind: { strength: 1 }, sfx: 'pop', scene: { type: 'scenario', background: { vector: 'room' }, characters: [] } },
+  ],
+});
+
+test('staging keeps the moves and stage changes the answer brings and drops the old ones', () => {
+  const merged = revisedScript('{"lines":[{"id":"01","text":"Oi.","moves":[{"who":"ball","path":"fall"}]}]}', revision({ kind: 'stage', lineIds: ['01'] }), LIGHTS_OFF);
+  assert.deepEqual(merged.problems, []);
+  const line = merged.script!.lines[0]!;
+  assert.deepEqual(line.moves, [{ who: 'ball', path: 'fall' }]);
+  assert.equal(line.lights, undefined);
+  assert.equal(line.wind, undefined);
+  assert.equal(line.sfx, 'pop', 'the sound stays as the person wrote it');
+});
+
+test('staging takes every element field from the answer: props, extras, moves, hold, give, throw, point, wind, lights, open', () => {
+  const fields = {
+    moves: [{ who: 'gato', path: 'enter-left' }], hold: { character: 'bia', prop: 'bola' }, give: { from: 'bia', to: 'caio', prop: 'bola' },
+    throw: { character: 'bia', prop: 'bola', to: 'right' }, point: { character: 'bia', at: 'gato' }, wind: { strength: 0.4 }, lights: 'dim', open: { prop: 'porta' },
+    props: [{ id: 'bola', remove: true }], extras: [{ id: 'gato', position: 'left' }],
+  };
+  const merged = revisedScript(JSON.stringify({ lines: [{ id: '01', text: 'Oi.', ...fields }] }), revision({ kind: 'stage', lineIds: ['01'] }), LIGHTS_OFF);
+  assert.deepEqual(merged.problems, []);
+  assert.deepEqual(merged.script?.lines[0], { id: '01', chapter: 1, speaker: 'bia', sfx: 'pop', text: 'Oi.', ...fields });
+});

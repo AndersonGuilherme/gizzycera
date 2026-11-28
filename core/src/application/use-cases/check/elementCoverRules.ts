@@ -110,6 +110,6 @@ export function elementFrameRule(dependencies: ElementDependencies): LineRule {
     const height = project.aspect().height();
     const elements = ElementBoxes.of(measured.view, dependencies.library, animalStances(dependencies.rigs));
     const outside = elements.filter(({ drawing }) => leavesFrame(drawing, height));
-    return [...new Set(outside.map(({ drawing }) => `${drawing.label} sai do quadro`))];
+    return [...new Set(outside.map(({ drawing }) => `${drawing.label} sai do quadro: mude a posição ou diminua a escala`))];
   };
 }

@@ -8,6 +8,7 @@ import { StartScript } from '../../../application/use-cases/script/StartScript.t
 import { TEXT_PROVIDERS, type TextProviderName } from '../../../domain/ai/TextProviderName.ts';
 import { DiskScriptMaterials } from '../../../infrastructure/ai/script/DiskScriptMaterials.ts';
 import { DiskProjectFolder } from '../../../infrastructure/disk/DiskProjectFolder.ts';
+import { SCENE_LIBRARY } from '../../props/SceneLibraryFromCatalog.ts';
 import { RigCatalogFromRegistry } from '../../rigs/RigCatalogFromRegistry.ts';
 import { rigRegistry } from '../../rigs/rigRegistry.ts';
 import { checkProject, projectRepository } from '../composition.ts';
@@ -31,13 +32,13 @@ export function scriptGenerator(name: TextProviderName, overrides: AiOverrides =
 
 /** The script generator with any text provider (the Studio's rehearsal mode passes a pretend one). */
 export function scriptGeneratorWith(text: TextProvider): GenerateScript {
-  const dependencies = { text, materials: scriptMaterials(), rigs: new RigCatalogFromRegistry(rigRegistry) };
+  const dependencies = { text, materials: scriptMaterials(), rigs: new RigCatalogFromRegistry(rigRegistry), library: SCENE_LIBRARY };
   return new GenerateScript({ ...dependencies, folder: projectFolder(), repository: projectRepository(), check: checkProject() });
 }
 
 /** The Studio's "Gerar com IA" inside the Script tab: a script that exists, changed with any text provider. */
 export function scriptReviserWith(text: TextProvider): ReviseScript {
-  return new ReviseScript({ text, materials: scriptMaterials(), folder: projectFolder(), repository: projectRepository(), check: checkProject() });
+  return new ReviseScript({ text, materials: scriptMaterials(), library: SCENE_LIBRARY, folder: projectFolder(), repository: projectRepository(), check: checkProject() });
 }
 
 /** The guides and the ready characters and scenes (the Studio lists the presets from here). */

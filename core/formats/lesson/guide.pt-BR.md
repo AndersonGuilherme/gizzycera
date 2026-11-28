@@ -70,6 +70,33 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
 - `table`: `columns` são só as colunas das células (a coluna do `label` não tem cabeçalho).
 - `graph`: nós vizinhos à esquerda, à direita ou na diagonal; nós alinhados na vertical e próximos escondem a seta.
 
+## Elementos da cena
+
+- Os elementos só aparecem nas cenas `scenario` (a abertura e o fecho com os apresentadores). Use `props` (objetos) e
+  `extras` (animais) para mostrar aquilo de que a aula fala: o livro de uma aula de história, o bolo de uma aula de
+  receita. Use de 1 a 3 elementos por cena, e só ids da lista da biblioteca (no fim deste pedido).
+  Cada elemento diz o item da biblioteca (`prop` ou `animal`) e ganha um `id` seu: `{ "prop": "book", "id": "livro", "position": "right" }`.
+- Uma fala ou um beat muda um elemento pelo `id` (`"props": [{ "id": "livro", "position": "left" }]`; `"remove": true`
+  tira de cena), e o estado fica até mudar de novo. Uma cena nova começa da própria lista.
+- `moves` são suaves: `{ "who": "pipa", "path": "fly-across" }`. Deixe `duration` de fora, a menos que o momento
+  precise de mais tempo (nunca a use para acelerar). Personagens e animais também podem se mover (`enter-left`,
+  `exit-right`…).
+- Interações: `hold`, `give`, `throw`, `point`. Só personagens com mãos seguram, e um animal nunca segura. Segure um
+  guarda-chuva na pose `explain`: nas poses de braço erguido ele sai do quadro em 16:9, e em `neutral` a copa cobre o
+  rosto.
+- Reações: `wind` (folhas, pipas e árvores balançam), `lights` (`on`, `dim`, `off`, no máximo uma mudança por segundo:
+  deixe ao menos 1 s entre duas mudanças) e `open` (portas, caixas, livros).
+- Mantenha os elementos longe dos rostos, da legenda, do HUD e do texto grande. Em 9:16, use as posições do céu
+  (`sky-left`, `sky-center`, `sky-right`) só sem texto grande ali. Em 16:9, as posições do céu podem tirar pássaros e
+  borboletas do quadro: prefira um ponto mais baixo do céu (`{"x", "y"}` com `y` maior) ou um `scale` menor.
+- Um animal que só aparece é um `extra`. Um animal que fala precisa de um personagem do elenco com rig de animal. Ao
+  revisar um roteiro, nunca acrescente personagens ao elenco.
+- Limites de movimento (o check recusa o que passar deles): um objeto ou um animal anda no máximo 0,6 da largura do
+  quadro por segundo, e um arremesso chega a 1,0 por no máximo 0,4 s. Objetos e animais não tremem: o `shake` é só da
+  câmera.
+- Em movimento suave (`"motion": "gentle"`), tudo já se move mais devagar sozinho (velocidade e balanço do vento pela
+  metade): não tente compensar.
+
 ## Acessibilidade e segurança
 
 - A aula mantém a câmera calma: nada de `shake` nos cenários da aula, a não ser que o momento peça mesmo (`intensity`

@@ -4,10 +4,12 @@ import type { ScriptRevision } from '../../../domain/idea/ScriptRevision.ts';
 import type { Format } from '../../../domain/project/Project.ts';
 import { Language } from '../../../domain/values/Language.ts';
 import type { StoredProject } from '../../ports/ProjectFolder.ts';
+import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 import type { TextAnswer, TextProvider, TextRequest, TokenUsage } from '../../ports/TextProvider.ts';
 import { draftReview, type DraftReview, type Reviewers } from './draftReview.ts';
 import type { ScriptEstimate, ScriptUsage } from './GenerateScript.ts';
+import { libraryReference } from './libraryReference.ts';
 import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { revisedScript, scriptShapeOf, type ScriptShape } from './revisionMerge.ts';
 import { readableProblems, requireLoadable } from './revisionProblems.ts';
@@ -16,7 +18,7 @@ import { jsonText } from './scriptDraft.ts';
 import { ScriptGenerationError, shownProblems } from './ScriptGenerationError.ts';
 import { repairRequest } from './scriptPrompt.ts';
 
-type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials }>;
+type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; library: SceneLibrary }>;
 /**
  * `script`: the script as the person is editing it (maybe not saved yet); `draftNear`: where a failed run's last answer
  * goes (`<draftNear>.draft`; the project folder when absent); `onCall` and `signal` as in GenerateScript.
@@ -63,7 +65,7 @@ export class ReviseScript {
   }
 
   async #prepared(revision: ScriptRevision, target: RevisionTarget): Promise<Prepared> {
-    const { folder, materials } = this.#dependencies;
+    const { folder, materials, library } = this.#dependencies;
     const current = scriptShapeOf(target.script);
     revision.requireLines(current.lines.map(({ id }) => id));
     const stored = await folder.storedProject(target.folder);
@@ -72,7 +74,8 @@ export class ReviseScript {
     requireLoadable(review, revision.kind(), current);
     const language = Language.of(String(stored.project.language));
     const [guide, scenePresets] = await Promise.all([materials.guide(stored.project.format as Format, language), materials.scenePresets()]);
-    const sources = { project: stored.project, cast: stored.cast, script: current, guide, reference: materials.answerReference(), scenePresets };
+    const references = { guide, reference: materials.answerReference(), scenePresets, library: libraryReference(library, language) };
+    const sources = { project: stored.project, cast: stored.cast, script: current, ...references };
     const before = revision.kind() === 'whole' ? [] : review.check;
     return { request: revisionRequest(revision, idea ? { ...sources, idea } : sources), stored, current, before };
   }

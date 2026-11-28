@@ -46,7 +46,7 @@ function poseMessages(holding: Holding, pose: Pose): string[] {
   const [id, holder] = [holding.prop.id, holding.spot.character];
   const face = where.head.overlaps(where.cover) ? [`objeto ${id} cobre a cabeça de ${holder} na pose "${pose}": segure o objeto com outra pose`] : [];
   const height = holding.project.aspect().height();
-  return [...face, ...(leavesFrame(where.drawing, height) ? [`objeto ${id} sai do quadro na pose "${pose}" de ${holder}`] : [])];
+  return [...face, ...(leavesFrame(where.drawing, height) ? [`objeto ${id} sai do quadro na pose "${pose}" de ${holder}: use outra pose ou diminua o objeto`] : [])];
 }
 
 /**

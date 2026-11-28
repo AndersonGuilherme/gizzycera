@@ -77,3 +77,15 @@ test('a revision core refuses (a line the script does not have) is a readable er
     await assert.rejects(core.reviseEstimate({ folder, script, revision: { kind: 'stage', lineIds: ['99'] } }, 'anthropic'), /a fala "99" não existe/);
   });
 });
+
+test('stage: the rehearsal AI puts a ball in the scene of a staged line that opens a scenario, and it passes the check without warnings', async () => {
+  await withProject(async (folder, script) => {
+    const revised = await core.revise({ folder, script, revision: { kind: 'stage', lineIds: ['01', '02'] } }, job());
+    const opening = revised.script.lines[0] as { scene?: { props?: unknown[] } };
+    assert.deepEqual(opening.scene?.props, [{ prop: 'ball', id: 'rehearsal-ball', position: 'far-right' }]);
+    assert.equal((revised.script.lines[1] as { scene?: unknown }).scene, undefined, 'a line without a scene gets no ball');
+    await writeFile(join(folder, 'script.json'), JSON.stringify(revised.script));
+    const report = await core.validate(folder);
+    assert.deepEqual([report.errors, report.warnings], [[], []]);
+  });
+});

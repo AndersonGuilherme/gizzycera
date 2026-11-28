@@ -68,6 +68,31 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
 - `table`: `columns` are only the columns of the cells (the `label` column has no header).
 - `graph`: put neighbouring nodes to the left, right or diagonal; close nodes stacked vertically hide the arrow.
 
+## Scene elements
+
+- Elements only appear in `scenario` scenes (the opening and the closing with the presenters). Use `props` and
+  `extras` (animals) to show what the lesson talks about: the book of a history lesson, the cake of a cooking lesson.
+  Use 1–3 elements per scene, and only ids from the library list (at the end of this request).
+  Each element names its library item (`prop` or `animal`) and gets its own `id`: `{ "prop": "book", "id": "book", "position": "right" }`.
+- A line or a beat changes elements by `id` (`"props": [{ "id": "book", "position": "left" }]`; `"remove": true` takes
+  one off), and the state stays until changed. A new scene starts from its own list.
+- `moves` are gentle: `{ "who": "kite", "path": "fly-across" }`. Leave `duration` out unless the moment needs more
+  time (never use it to speed things up). Characters and animals may move too (`enter-left`, `exit-right`…).
+- Interactions: `hold`, `give`, `throw`, `point`. Only characters with hands hold, and an animal never holds. Hold an
+  umbrella in the `explain` pose: in the raised-arm poses it leaves the 16:9 frame, and in `neutral` the canopy covers
+  the face.
+- Reactions: `wind` (leaves, kites and trees sway), `lights` (`on`, `dim`, `off`, at most one change a second: leave at
+  least 1 s between two changes) and `open` (doors, boxes, books).
+- Keep elements away from faces, the caption, the HUD and the big text. In 9:16, use the sky positions (`sky-left`,
+  `sky-center`, `sky-right`) only without a big text there. In 16:9, the sky positions can push birds and butterflies
+  out of the frame: prefer a lower point in the sky (`{"x", "y"}` with a larger `y`) or a smaller `scale`.
+- An animal that only appears is an `extra`. An animal that talks needs a cast member with an animal rig. When
+  revising a script, never add cast members.
+- Motion limits (the check refuses anything beyond them): a prop or an animal travels at most 0.6 frame widths per
+  second, and a throw peaks at 1.0 for at most 0.4 s. Props and animals never shake: `shake` is for the camera only.
+- In gentle motion (`"motion": "gentle"`), everything moves slower on its own (half the speed and half the wind
+  sway): do not try to compensate.
+
 ## Accessibility and safety
 
 - Lessons keep the camera calm: no `shake` on a lesson's scenarios unless the moment truly needs it (`intensity` 1 at

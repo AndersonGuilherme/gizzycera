@@ -1,5 +1,6 @@
 import { DomainError } from '../../../domain/DomainError.ts';
 import type { RevisionKind, ScriptRevision } from '../../../domain/idea/ScriptRevision.ts';
+import { STAGE_CHANGE_FIELDS } from '../../../domain/script/StageElements.ts';
 import { jsonText } from './scriptDraft.ts';
 
 type Fields = Readonly<Record<string, unknown>>;
@@ -75,8 +76,9 @@ type LinePick = (line: ScriptLine, answer: Fields) => ScriptLine;
 const without = (line: Fields, fields: readonly string[]) => Object.fromEntries(Object.entries(line).filter(([key]) => !fields.includes(key)));
 const only = (line: Fields, fields: readonly string[]) => Object.fromEntries(Object.entries(line).filter(([key]) => fields.includes(key)));
 
-// Staging decides how a line is shown; who says it, what is heard and when stay as the person wrote them.
-const STAGE_FIELDS = ['scene', 'pose', 'expression', 'look', 'reaction', 'beats', 'text'];
+// Staging decides how a line is shown, its scene elements included; who says it, what is heard and when stay as the
+// person wrote them. A staging field the answer leaves out is gone: the answer is the line's whole staging.
+const STAGE_FIELDS: readonly string[] = ['scene', 'pose', 'expression', 'look', 'reaction', 'beats', 'text', ...STAGE_CHANGE_FIELDS];
 // A rewrite changes what is said; the timing and the sound effect stay unless the answer sets them.
 const KEPT_ON_REWRITE = ['holdAfter', 'reading', 'sfx'];
 

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
 import { fillIdea, type Context } from './scriptSteps.ts';
 
-type Line = Readonly<{ id: string; text: string; expression?: string }>;
+type Line = Readonly<{ id: string; text: string; expression?: string; scene?: Readonly<{ props?: ReadonlyArray<Readonly<{ prop: string; id: string }>> }> }>;
 
 const PROJECTS = (home: string) => join(home, 'Gizzycera', 'projetos');
 const FOLDER = (home: string) => join(PROJECTS(home), 'gatos-detetives');
@@ -80,16 +80,18 @@ async function continueStory({ page, shoot, home }: Context): Promise<void> {
   await savedLines(home, (lines) => lines.length === 5, 'redo brings it again');
 }
 
-/** "Reescrever" line 03 and "Cenas e gestos" for line 02: only those lines change. */
+/** "Reescrever" line 03 and "Cenas e gestos" for lines 01 and 02 (01 opens the scenario, so it gets the rehearsal ball). */
 async function rewriteAndStage({ page, shoot, home }: Context): Promise<void> {
   await ask(page, 'rewrite', ['03']);
   await replace(page, '[data-testid="ai-instruction"]', 'mais curto');
   await confirmAndLand(page, /reescreveu 1 fala/);
   await savedLines(home, (lines) => lines[2]!.text === 'Fala reescrita, mais curta.' && lines.length === 5, 'line 03 rewritten');
   await shoot(page, 'w3-06-reescrita');
-  await ask(page, 'stage', ['02']);
-  await confirmAndLand(page, /cena e gestos a 1 fala/);
+  await ask(page, 'stage', ['01', '02']);
+  await confirmAndLand(page, /cena e gestos a 2 falas/);
   await savedLines(home, (lines) => lines[1]!.expression === 'happy', 'line 02 staged');
+  const ball = (lines: readonly Line[]) => lines[0]!.scene?.props?.some(({ prop, id }) => prop === 'ball' && id === 'rehearsal-ball') === true;
+  await savedLines(home, ball, 'line 01 staged with the rehearsal ball in its scene');
 }
 
 /** "Escrever tudo de novo": the replace warning before paying, the new script, and undo brings the old one back. */

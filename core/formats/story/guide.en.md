@@ -69,6 +69,30 @@ Split the target duration into these parts (the times are proportional):
 - `hud` for counters that change (hour, day, panic level); declare the scene again to change the value.
 - `highlight`: up to 4 words. No text may leave the safe area: short texts fit.
 
+## Scene elements
+
+- Use `props` and `extras` (animals) in the `scene` to show what the story talks about: the kite of a kite festival,
+  the cat of a cat story. Use 1–3 elements per scene, and only ids from the library list (at the end of this request).
+  Each element names its library item (`prop` or `animal`) and gets its own `id`: `{ "prop": "kite", "id": "kite", "position": "right" }`.
+- A line or a beat changes elements by `id` (`"props": [{ "id": "kite", "position": "left" }]`; `"remove": true` takes
+  one off), and the state stays until changed. A new scene starts from its own list.
+- `moves` are gentle: `{ "who": "kite", "path": "fly-across" }`. Leave `duration` out unless the moment needs more
+  time (never use it to speed things up). Characters and animals may move too (`enter-left`, `exit-right`…).
+- Interactions: `hold`, `give`, `throw`, `point`. Only characters with hands hold, and an animal never holds. Hold an
+  umbrella in the `explain` pose: in the raised-arm poses it leaves the 16:9 frame, and in `neutral` the canopy covers
+  the face.
+- Reactions: `wind` (leaves, kites and trees sway), `lights` (`on`, `dim`, `off`, at most one change a second: leave at
+  least 1 s between two changes) and `open` (doors, boxes, books).
+- Keep elements away from faces, the caption, the HUD and the big text. In 9:16, use the sky positions (`sky-left`,
+  `sky-center`, `sky-right`) only without a big text there. In 16:9, the sky positions can push birds and butterflies
+  out of the frame: prefer a lower point in the sky (`{"x", "y"}` with a larger `y`) or a smaller `scale`.
+- An animal that only appears is an `extra`. An animal that talks needs a cast member with an animal rig. When
+  revising a script, never add cast members.
+- Motion limits (the check refuses anything beyond them): a prop or an animal travels at most 0.6 frame widths per
+  second, and a throw peaks at 1.0 for at most 0.4 s. Props and animals never shake: `shake` is for the camera only.
+- In gentle motion (`"motion": "gentle"`), everything moves slower on its own (half the speed and half the wind
+  sway): do not try to compensate.
+
 ## Accessibility and safety
 
 Viewers with photosensitive epilepsy, vestibular disorders or motion sickness watch these videos too.

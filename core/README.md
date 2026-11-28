@@ -317,6 +317,31 @@ diálogo) e a ficha visual (`lia-teo-sheet.png`).
 { "rig": "lia-style", "parameters": { "hair": "short", "hoodieColor": "#4F35D9", "hoodieShade": "#3A22B0", "emblem": "code" } }
 ```
 
+### Rigs de animal (`quadruped`, `bird`, `swimmer`, `insect`)
+
+Um rig por plano de corpo, com o mesmo contorno de giz. Um animal que só aparece na cena é um `extra` (seção 8.8) e não
+precisa estar no elenco; um animal que fala é um personagem do elenco com um destes rigs (a boca fala como a de
+qualquer personagem). Animais não têm mãos: não seguram nem recebem objetos.
+
+| Rig | `animal` | Movimentos (`motion` de um extra) |
+|---|---|---|
+| `quadruped` | `cat` (padrão), `dog`, `bunny` | `idle`, `walk` (o coelho: `idle`, `hop`) |
+| `bird` | `bird` | `idle`, `hop`, `fly` |
+| `swimmer` | `fish` | `swim` |
+| `insect` | `butterfly` | `flutter`, `idle` |
+
+| Parâmetro | Tipo | Padrão | Valores |
+|---|---|---|---|
+| `animal` | opção | o primeiro da tabela | o animal desenhado pelo rig |
+| `coat` | cor | `auto` | o pelo, as penas, as escamas ou as asas |
+| `accent` | cor | `auto` | os detalhes (manchas, bico, nadadeiras) |
+| `eyeColor` | cor | `auto` | |
+| `chalk` | sim/não | `true` | o contorno de giz |
+
+```json
+{ "id": "mingau", "name": "Mingau", "rig": "quadruped", "parameters": { "animal": "cat", "coat": "#e8a23c" }, "voice": { "id": "aiden" }, "defaultExpression": "happy" }
+```
+
 ## 7. O roteiro (`script.json`)
 
 ```json
@@ -349,6 +374,10 @@ diálogo) e a ficha visual (`lia-teo-sheet.png`).
 | `beats` | não | lista | Uma mudança para cada `[trecho]` do texto, na mesma ordem. Veja abaixo. |
 | `holdAfter` | não | `{ "seconds": 3, "label": "Ache o bug" }` | Uma pausa depois da fala, para quem assiste pensar, marcada por um tique a cada segundo. Durante a pausa, o rótulo aparece com a contagem regressiva no lugar da legenda. |
 | `sfx` | não | veja abaixo | Um som no começo da fala. |
+| `props`, `extras` | não | seção 8.8 | Muda objetos e animais que já estão em cena, pelo `id` (ou põe um novo, com `prop`/`animal` e `position`). |
+| `moves` | não | `[{ "who", "path", "to"?, "points"?, "duration"?, "easing"? }]` | Leva um objeto, um animal ou um personagem por um trajeto, sempre suave. |
+| `hold`, `give`, `throw`, `point` | não | seção 8.8 | Um personagem segura, entrega, joga ou aponta um elemento. |
+| `wind`, `lights`, `open` | não | seção 8.8 | O vento, as luzes da cena e uma porta, caixa ou livro que abre. |
 
 Poses: `neutral`, `explain`, `point`, `wave`, `raise`, `think`, `shrug`, `celebrate`, `hand-on-head`, `hands-on-mouth`.
 
@@ -381,8 +410,8 @@ Uma pronúncia diferente da legenda:
 ### `beats`: mudanças no meio da fala
 
 Cada `[trecho]` do texto dispara o beat de mesma posição quando a voz chega nele. O `check` dá erro se houver mais
-trechos que beats, ou o contrário. Um beat pode trazer `expression`, `pose` e `sfx` para quem fala, e qualquer campo
-da cena atual. Assim um cartão revela um item, o código destaca uma linha ou o terminal mostra a saída.
+trechos que beats, ou o contrário. Um beat pode trazer `expression`, `pose` e `sfx` para quem fala, os campos de
+elementos da fala (`props`, `moves`, `hold`… seção 8.8) e qualquer campo da cena atual. Assim um cartão revela um item, o código destaca uma linha ou o terminal mostra a saída.
 
 ```json
 {
@@ -728,6 +757,74 @@ coluna e uma linha (índices a partir de 0).
 ```json
 { "type": "talk" }
 ```
+
+### 8.8 Elementos da cena
+
+Objetos (`props`) e animais (`extras`) da biblioteca entram numa cena `scenario` e mudam no meio dela. A lista completa,
+com miniaturas, está no catálogo do site; os ids são os de `library/props/` e dos animais (seção 6). Use de 1 a 3 por
+cena, a serviço do que a fala conta.
+
+```json
+{
+  "type": "scenario",
+  "background": { "vector": "field" },
+  "characters": [{ "character": "bia", "position": "left" }],
+  "props": [{ "prop": "kite", "id": "pipa", "at": { "of": "bia" } }, { "prop": "tree", "id": "arvore", "position": "far-right", "layer": "behind" }],
+  "extras": [{ "animal": "cat", "id": "gato", "position": "center", "direction": "left" }]
+}
+```
+
+**Objeto na cena** (`props[]`): `prop` (o id da biblioteca), `id` (o nome dele no roteiro; o padrão é o próprio `prop`),
+`position` **ou** `at` (`{ "of": "<id>", "anchor"? }`: pendurado num personagem, na mão quando não há âncora), `scale`
+(até 3), `colors` (`{ "<parte>": "#rrggbb" }`, só as partes que o objeto tem), `motion` (um dos movimentos dele:
+`sway`, `flutter`, `spin`, `bob`, `open`, `light`), `layer` (`behind` atrás dos personagens ou `front`), `open` e `lit`
+(o estado inicial de uma porta ou de um abajur).
+
+**Animal na cena** (`extras[]`): `animal`, `id`, `position`, `scale`, `direction` (`left` ou `right`), `motion` e
+`colors` (`coat`, `accent`, `eyeColor`).
+
+**Posições**: `far-left`, `left`, `center`, `right`, `far-right` (no chão), `sky-left`, `sky-center`, `sky-right` (no
+alto), ou `{ "x": 0.4, "y": 0.3 }` em frações do quadro (de 0 a 1, `y` a partir do alto). Em 16:9, as posições do céu
+podem tirar um pássaro ou uma borboleta do quadro: use um `y` maior ou um `scale` menor.
+
+**O que uma fala ou um beat muda** (todos opcionais, pelo `id` do elemento):
+
+| Campo | Valores | O que faz |
+|---|---|---|
+| `props`, `extras` | `[{ "id", …campos acima, "remove"?: true }]` | Muda o que for dito (posição, cor, movimento, estado) ou tira de cena com `remove`. Um `id` novo entra com `prop`/`animal` e `position`. |
+| `moves` | `[{ "who", "path", "to"?, "points"?, "duration"?, "easing"? }]` | Um trajeto: `enter-left`, `enter-right`, `exit-left`, `exit-right`, `arc` e `bounce` (com `to`), `fly-across`, `fall`, `points` (2 pontos ou mais). `to` é uma posição ou o `id` de alguém. `easing`: `smooth` (padrão) ou `soft`. Sem `duration`, o motor escolhe um tempo seguro. |
+| `hold` | `{ "character", "prop" }` | O personagem segura o objeto (só quem tem mãos, e só objetos com ponto de pegar). |
+| `give` | `{ "from", "to", "prop" }` | Entrega o objeto, de mão em mão. |
+| `throw` | `{ "character", "prop", "to"? }` | Joga o objeto, num arco. |
+| `point` | `{ "character", "at" }` | Aponta para uma posição ou para um elemento. |
+| `wind` | `{ "strength": 0..1, "from"?: "left" \| "right" }` | Vento: folhas, pipas e árvores balançam. |
+| `lights` | `on`, `dim`, `off` | As luzes da cena. Abajures, telas e TVs têm a luz própria (`lit`). |
+| `open` | `{ "prop", "closed"?: true }` | Abre (ou fecha) uma porta, uma caixa, um livro ou um notebook. |
+
+**Estado**: o que uma fala ou um beat muda fica assim até outra mudança. Uma cena nova começa só com o que a lista dela
+traz. Um objeto na mão de quem sai de cena sai junto.
+
+**Limites de segurança** (seção 10.1; o `check` dá erro acima deles): um objeto ou um animal anda no máximo 0,6 da
+largura do quadro por segundo, no ponto mais rápido; um arremesso chega a 1,0 por no máximo 0,4 s; todo trajeto começa
+e termina devagar. O vento balança no máximo 1 vez por segundo e 12°, crescendo e sumindo aos poucos. Uma luz (a da
+cena ou a de um objeto) muda no máximo uma vez por segundo. Objetos e animais não tremem (o `shake` é só da câmera).
+Em `motion: "gentle"`, a velocidade e o balanço do vento caem pela metade sozinhos.
+
+**Mensagens do `check`**:
+
+- Erros: `objeto "kiet" não existe na biblioteca (parecidos: kite)`; `cor "x" desconhecida no objeto "ball" (use main)`;
+  `o objeto "door" não tem o movimento "spin" (tem: open)`; `"pipa" é novo e precisa de "prop" e "position" (ou "at")`;
+  `"pipa" não está em cena nesta fala`; `gato não tem mãos para segurar "pipa"`; `o objeto "door" não pode ser segurado
+  (não tem ponto de pegar)`; `o trajeto "arc" precisa de "to"`; `o ponto (1.2, 0.5) de "ball" sai do quadro (x e y vão
+  de 0 a 1)`; `o movimento de "ball" pede 0.5 s, mas o mais rápido seguro é 1.2 s (…): tire "duration" ou use 1.2 ou
+  mais`; `as luzes mudam de novo 0.5 s depois (fala 03): … deixe ao menos 1 s entre mudanças`.
+- Avisos: `o movimento de "ball" está perto do limite de velocidade`; `o projeto usa movimento suave (motion: gentle):
+  o movimento de "ball" fica mais lento`; `o movimento de "ball" leva 2 s e a cena muda antes de ele terminar`;
+  `o trajeto de "ball" sai do quadro por cima no meio do movimento: aproxime o destino ou use outro trajeto`;
+  `legenda cobre o objeto pipa`; `objeto pipa cobre a cabeça de bia`; `objeto door sai do quadro: mude a posição ou
+  diminua a escala`; `objeto chuva cobre a cabeça de nina na pose "neutral": segure o objeto com outra pose`;
+  `objeto chuva sai do quadro na pose "celebrate" de nina: use outra pose ou diminua o objeto` (segure guarda-chuvas
+  na pose `explain`); `a câmera mira "gato", que entra andando depois: …`.
 
 ## 9. Legendas
 

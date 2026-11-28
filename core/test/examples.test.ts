@@ -176,7 +176,7 @@ test('an umbrella at the chest (explain) stays in the frame; raised (celebrate) 
   const celebrated = await sneezeKiteWithUmbrella('celebrate');
   // 05 and 06 open scenes; 07 (Pino listening) changes nothing on the stage and is judged at his pose all the same
   assert.deepEqual(celebrated.warnings.map(({ line }) => line), ['05', '06', '07']);
-  assert.ok(celebrated.warnings.every(({ message }) => message === 'objeto chuva sai do quadro na pose "celebrate" de pino'), JSON.stringify(celebrated));
+  assert.ok(celebrated.warnings.every(({ message }) => message === 'objeto chuva sai do quadro na pose "celebrate" de pino: use outra pose ou diminua o objeto'), JSON.stringify(celebrated));
 });
 
 test('an umbrella held at neutral (the arm hanging) has its canopy at face height: a true warning', async () => {

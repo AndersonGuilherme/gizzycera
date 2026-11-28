@@ -42,7 +42,7 @@ async function withProject(use: (folder: string) => Promise<void>): Promise<void
   const parent = await mkdtemp(join(tmpdir(), 'gizzy-revise-'));
   try {
     const folder = join(parent, 'gatos');
-    const generate = new GenerateScript({ text: new FakeTextProvider([VALID]), materials, rigs, folder: folders, repository, check });
+    const generate = new GenerateScript({ text: new FakeTextProvider([VALID]), materials, rigs, library: new FakeSceneLibrary(), folder: folders, repository, check });
     await generate.run(Idea.fromJson(IDEA), { folder });
     await use(folder);
   } finally {
@@ -52,7 +52,7 @@ async function withProject(use: (folder: string) => Promise<void>): Promise<void
 
 function reviser(answers: readonly unknown[]) {
   const text = new FakeTextProvider(answers);
-  return { text, revise: new ReviseScript({ text, materials, folder: folders, repository, check }) };
+  return { text, revise: new ReviseScript({ text, materials, library: new FakeSceneLibrary(), folder: folders, repository, check }) };
 }
 
 const NEW_LINE = { id: 'qualquer', chapter: 2, speaker: 'bia', text: 'E o meu pediu férias!' };
@@ -230,5 +230,34 @@ test('a project.json that cannot be read is a readable error', async () => {
     await writeFile(join(folder, 'project.json'), '{ quebrado');
     const { revise } = reviser([{}]);
     await assert.rejects(revise.estimate(revision({ kind: 'continue', count: 1 }), { folder, script: SCRIPT }), /project\.json: JSON inválido/);
+  });
+});
+
+test('stage: the prompt carries the library and may add elements; the answer\'s props, moves and wind are kept and checked', async () => {
+  await withProject(async (folder) => {
+    const opening = SCRIPT.lines[1];
+    const staged = { ...opening, scene: { ...opening.scene, props: [{ prop: 'kite', id: 'pipa', position: 'far-right' }] }, moves: [{ who: 'pipa', path: 'fall' }], wind: { strength: 0.5 } };
+    const { text, revise } = reviser([{ lines: [staged] }]);
+    const result = await revise.run(revision({ kind: 'stage', lineIds: ['02'] }), { folder, script: SCRIPT });
+    assert.equal(result.repairs, 0);
+    assert.deepEqual(result.script.lines[1], staged);
+    const [request] = text.requests;
+    assert.match(request!.prompt, /# Scene elements library \(use only these ids\)/);
+    assert.match(request!.prompt, /- kite \(pipa; toys; motions: flutter; can be held\)/);
+    assert.match(request!.prompt, /may add elements from the scene elements library/);
+    assert.match(request!.prompt, /never add cast members/);
+    assert.match(request!.prompt, /no object takes keys beyond the ones its schema lists/);
+  });
+});
+
+test('stage: a prop the library does not have goes back to the AI', async () => {
+  await withProject(async (folder) => {
+    const opening = SCRIPT.lines[1];
+    const wrong = { ...opening, scene: { ...opening.scene, props: [{ prop: 'kiet', id: 'pipa', position: 'far-right' }] } };
+    const right = { ...opening, scene: { ...opening.scene, props: [{ prop: 'kite', id: 'pipa', position: 'far-right' }] } };
+    const { text, revise } = reviser([{ lines: [wrong] }, { lines: [right] }]);
+    const result = await revise.run(revision({ kind: 'stage', lineIds: ['02'] }), { folder, script: SCRIPT });
+    assert.equal(result.repairs, 1);
+    assert.match(text.requests[1]!.prompt, /objeto "kiet" não existe na biblioteca/);
   });
 });

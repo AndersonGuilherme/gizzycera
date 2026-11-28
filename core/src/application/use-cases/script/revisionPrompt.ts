@@ -16,6 +16,8 @@ export type RevisionSources = Readonly<{
   guide: string;
   reference: string;
   scenePresets: readonly ScenePreset[];
+  /** The props, animals, positions and paths a scene may use (see `libraryReference`). */
+  library: string;
 }>;
 
 const LANGUAGE_NAMES: Readonly<Record<string, string>> = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' };
@@ -54,9 +56,10 @@ const sceneLine = (preset: ScenePreset) => `- ${preset.id} (${preset.name}): ${J
 function referenceSection(sources: RevisionSources): string {
   return [
     `# Format guide\n<format-guide>\n${sources.guide.replace(/^#/gm, '###')}\n</format-guide>`,
-    `# JSON schema (the "script" part describes script.json and its lines)\n${sources.reference}`,
+    `# JSON schema (the "script" part describes script.json and its lines; shared parts are under "$defs"; no object takes keys beyond the ones its schema lists)\n${sources.reference}`,
     `# Vector backgrounds: ${VECTOR_BACKGROUNDS.join(', ')}`,
     ['# Scene presets (a line\'s "scene" may copy one and fill "characters")', ...sources.scenePresets.map(sceneLine)].join('\n'),
+    sources.library,
   ].join('\n\n');
 }
 
@@ -67,7 +70,12 @@ const TASKS: Readonly<Record<RevisionKind, (revision: ScriptRevision) => string>
   whole: () => 'Write the whole script again from the project and its idea, replacing the current one. Answer {"chapters": [...], "lines": [...]}: the complete new script.json.',
   continue: (revision) => `Continue the story: write exactly ${revision.count()} new line(s) that come after the last line, in an existing chapter. Answer {"lines": [...]} with only the new lines (their ids are given afterwards).`,
   rewrite: (revision) => `Rewrite the lines ${CHOSEN(revision)}. Keep each id; anything of the line may change. Answer {"lines": [...]} with only those lines, whole.`,
-  stage: (revision) => `Stage the lines ${CHOSEN(revision)}: choose their scene, pose, expression, look and beats (put [brackets] around the words a beat starts on). Never change the words. Answer {"lines": [...]} with only those lines, whole, same ids.`,
+  stage: (revision) => [
+    `Stage the lines ${CHOSEN(revision)}: choose their scene, pose, expression, look and beats (put [brackets] around the words a beat starts on).`,
+    'You may add elements from the scene elements library: props and extras in a scene, and moves, hold, give, throw, point, wind, lights and open on a line or a beat (by element id).',
+    'Never change the words, and never add cast members (an animal that is not in the cast is an extra and does not talk).',
+    'Answer {"lines": [...]} with only those lines, whole, same ids (a staging field a line leaves out is removed from it).',
+  ].join(' '),
 };
 
 function taskSection(revision: ScriptRevision): string {

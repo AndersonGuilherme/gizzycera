@@ -45,7 +45,7 @@ test('a big front prop over a head warns; the same prop behind the characters do
 
 test('a prop that leaves the frame at the top is a warning', () => {
   const scene: ScenarioScene = { ...FIELD, characters: [], props: [{ prop: 'door', position: { x: 0.5, y: 0.1 } }] };
-  assert.ok(warnings(stageProject([{ scene }])).includes('1: objeto door sai do quadro'));
+  assert.ok(warnings(stageProject([{ scene }])).includes('1: objeto door sai do quadro: mude a posição ou diminua a escala'));
 });
 
 test('the sides of the frame are not judged: a prop half out at the left says nothing', () => {
@@ -61,7 +61,7 @@ test('an animal over a head warns, and is named as an animal', () => {
 test('a line with stage changes is measured at its end, after its moves; a line without them is not measured again', () => {
   const scene: ScenarioScene = { ...FIELD, characters: [{ character: 'nina', position: 'left' }] };
   const found = warnings(stageProject([{ scene }, { props: [{ id: 'door', prop: 'door', position: 'center' }], moves: [{ who: 'door', path: 'points', points: [{ x: 0.5, y: 0.7 }, { x: 0.5, y: 0.1 }] }] }, {}]));
-  assert.deepEqual(found.filter((warning) => /door sai do quadro/.test(warning)), ['2: objeto door sai do quadro']);
+  assert.deepEqual(found.filter((warning) => /door sai do quadro/.test(warning)), ['2: objeto door sai do quadro: mude a posição ou diminua a escala']);
 });
 
 test('a held prop is not judged over the heads at rest, but warns when the pose brings it over its holder’s face (think)', () => {
@@ -100,10 +100,10 @@ test('a line is judged before the next stage change and before the run ends, eve
   // the ball's long move would end after line 2 removes the door: line 1 is still judged with the door up there
   const scene: ScenarioScene = { ...FIELD, characters: [], props: [{ prop: 'door', position: { x: 0.5, y: 0.1 } }, { prop: 'ball', position: 'left' }] };
   const removed = warnings(stageProject([{ scene, moves: [{ who: 'ball', path: 'points', points: [{ x: 0.2, y: 0.7 }, { x: 0.6, y: 0.7 }], duration: 20 }] }, { props: [{ id: 'door', remove: true }] }]));
-  assert.ok(removed.includes('1: objeto door sai do quadro'), removed.join('\n'));
+  assert.ok(removed.includes('1: objeto door sai do quadro: mude a posição ou diminua a escala'), removed.join('\n'));
   // a move cut by the end of the video is judged where the video leaves it: still at the top
   const cut = warnings(stageProject([{ scene: { ...FIELD, characters: [], props: [{ prop: 'door', position: { x: 0.5, y: 0.1 } }] }, moves: [{ who: 'door', path: 'points', points: [{ x: 0.5, y: 0.1 }, { x: 0.5, y: 0.9 }], duration: 30 }] }]));
-  assert.ok(cut.includes('1: objeto door sai do quadro'), cut.join('\n'));
+  assert.ok(cut.includes('1: objeto door sai do quadro: mude a posição ou diminua a escala'), cut.join('\n'));
 });
 
 test('where an opening zoom ends, a prop pushed up into the big text warns; a zoom aimed at a character is not framed', () => {
@@ -130,6 +130,6 @@ test('a held prop raised out of the top of the frame by a pose warns, even on a 
   const frameWarnings = (pose: Pose) =>
     warnings(stageProject([{ scene }, {}, { pose }]), new RaisingRigCatalog()).filter((warning) => /sai do quadro/.test(warning));
   // the whole drawing counts (the shaft and handle too), not only the canopy the face checks use
-  assert.deepEqual(frameWarnings('celebrate'), ['3: objeto chuva sai do quadro na pose "celebrate" de nina']);
+  assert.deepEqual(frameWarnings('celebrate'), ['3: objeto chuva sai do quadro na pose "celebrate" de nina: use outra pose ou diminua o objeto']);
   assert.deepEqual(frameWarnings('explain'), []);
 });
