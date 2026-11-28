@@ -1,11 +1,12 @@
 import type { MotionMode } from '../camera/MotionMode.ts';
 import { WIND_LIMITS } from '../safety/ElementMotion.ts';
 import type { ScenarioScene } from '../script/Scene.ts';
-import type { PropInScene, StageLight } from '../script/StageElements.ts';
+import type { PropInScene } from '../script/StageElements.ts';
 import { LightLevel } from './LightLevel.ts';
 import { MoveTiming } from './MoveTiming.ts';
 import { WindSway, type WindNow } from './WindSway.ts';
 import { propIdOf } from './elementList.ts';
+import { FPS } from './stageFlight.ts';
 
 /** A scene before and after the event at `frame`. */
 export type SceneChange = Readonly<{ frame: number; before: ScenarioScene; after: ScenarioScene }>;
@@ -13,9 +14,8 @@ type Ramp<T> = Readonly<{ frame: number; from: T; to: T }>;
 type WindRamp = Ramp<number> & Readonly<{ side: -1 | 1 }>;
 type OpenRamp = Ramp<number> & Readonly<{ id: string }>;
 /** How the wind, the lights and each prop's opening ease from one value to the next, in run frames. */
-export type Ramps = Readonly<{ wind: readonly WindRamp[]; lights: readonly Ramp<StageLight>[]; open: readonly OpenRamp[] }>;
+export type Ramps = Readonly<{ wind: readonly WindRamp[]; lights: readonly Ramp<number>[]; open: readonly OpenRamp[] }>;
 
-const FPS = 30;
 // A door or a book opens (or closes) over this long, eased like every move.
 const OPEN_SECONDS = 0.6;
 const ALWAYS = Number.NEGATIVE_INFINITY;
@@ -45,10 +45,16 @@ function windRamps(base: ScenarioScene, changes: readonly SceneChange[]): WindRa
   }, [first]);
 }
 
-function lightRamps(base: ScenarioScene, changes: readonly SceneChange[]): Ramp<StageLight>[] {
-  const light = (scene: ScenarioScene): StageLight => scene.lights ?? 'on';
-  const turned = changes.filter(({ before, after }) => light(before) !== light(after));
-  return [{ frame: ALWAYS, from: light(base), to: light(base) }, ...turned.map(({ frame, before, after }) => ({ frame, from: light(before), to: light(after) }))];
+const darkness = (scene: ScenarioScene): number => LightLevel.darknessOf(scene.lights ?? 'on');
+const darkened = (ramp: Ramp<number>, frame: number): number => LightLevel.between(ramp.from, ramp.to, secondsSince(ramp, frame));
+
+/** Like the wind, a change of light starts from the darkness at that instant. */
+function lightRamps(base: ScenarioScene, changes: readonly SceneChange[]): Ramp<number>[] {
+  const first = { frame: ALWAYS, from: darkness(base), to: darkness(base) };
+  return changes.reduce<Ramp<number>[]>((ramps, { frame, before, after }) => {
+    if (darkness(before) === darkness(after)) return ramps;
+    return [...ramps, { frame, from: darkened(latest(ramps, frame)!, frame), to: darkness(after) }];
+  }, [first]);
 }
 
 function openFrom(ramps: readonly OpenRamp[], frame: number, prop: PropInScene): number {
@@ -80,8 +86,7 @@ export function windAt(ramps: Ramps, frame: number, mode: MotionMode): WindNow {
 }
 
 export function darknessAt(ramps: Ramps, frame: number): number {
-  const ramp = latest(ramps.lights, frame)!;
-  return LightLevel.darknessAt({ from: ramp.from, to: ramp.to, since: secondsSince(ramp, frame) });
+  return darkened(latest(ramps.lights, frame)!, frame);
 }
 
 /** How open a prop is, 0 to 1: its own state, or eased toward it after a change. */

@@ -12,8 +12,11 @@ export class LightLevel {
   }
 
   static darknessAt(change: LightChange): number {
-    const from = LightLevel.darknessOf(change.from);
-    const eased = MoveTiming.progressAt('smooth', change.since / LIGHT_LIMITS.rampSeconds);
-    return from + (LightLevel.darknessOf(change.to) - from) * eased;
+    return LightLevel.between(LightLevel.darknessOf(change.from), LightLevel.darknessOf(change.to), change.since);
+  }
+
+  /** The darkness `since` seconds into a change from `from` to `to` (levels, so a change can start mid-ramp). */
+  static between(from: number, to: number, since: number): number {
+    return from + (to - from) * MoveTiming.progressAt('smooth', since / LIGHT_LIMITS.rampSeconds);
   }
 }

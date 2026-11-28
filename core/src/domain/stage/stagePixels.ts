@@ -91,14 +91,3 @@ export function targetPoint(where: Where, target: Target): Point | undefined {
   if (typeof target === 'object' || isPosition(target)) return ElementPlacement.pointOf(target, where.context.aspect);
   return elementPoint(where, target);
 }
-
-const ZERO: Point = { x: 0, y: 0 };
-
-/** A state drawn with its characters standing still: each one's shift is from its base spot to its spot in `stage`. */
-export function stillWhere(stage: StageScene, context: StageContext, base: StageScene): Where {
-  const shiftOf = (character: string): Point => {
-    const [now, was] = [spotOf(stage, character), spotOf(base, character)];
-    return now === undefined || was === undefined ? ZERO : { x: now.x - was.x, y: now.y - was.y };
-  };
-  return { stage, context, shiftOf };
-}
