@@ -25,16 +25,18 @@ function quietRuns(quiet: readonly boolean[]): Run[] {
   return runs;
 }
 
-/** Seconds of speech: from the first to the last voiced frame, without the silences longer than MEASURED_GAP. */
+const frameSeconds = (audio: Audio): number => frameLength(audio) / audio.rate();
+
+// The silences with voice on both sides: the ends of the audio are not between words.
+const internalRuns = (quiet: readonly boolean[]): Run[] => quietRuns(quiet).filter((run) => run.start > 0 && run.end < quiet.length);
+
+/** Seconds of speech: the voiced time plus the silences between words, without those longer than MEASURED_GAP. */
 export function spokenSeconds(audio: Audio): number {
   const quiet = quietFrames(audio);
-  const runs = quietRuns(quiet);
-  const first = runs[0]?.start === 0 ? runs[0].end : 0;
-  const last = runs.at(-1)?.end === quiet.length ? runs.at(-1)!.start : quiet.length;
-  const longGap = Math.round(MEASURED_GAP / (frameLength(audio) / audio.rate()));
-  const inside = runs.filter((run) => run.start >= first && run.end <= last && run.end - run.start > longGap);
-  const dropped = inside.reduce((sum, run) => sum + run.end - run.start, 0);
-  return Math.max(0, last - first - dropped) * (frameLength(audio) / audio.rate());
+  const longGap = Math.round(MEASURED_GAP / frameSeconds(audio));
+  const kept = internalRuns(quiet).filter((run) => run.end - run.start <= longGap);
+  const frames = quiet.filter((isQuiet) => !isQuiet).length + kept.reduce((sum, run) => sum + run.end - run.start, 0);
+  return frames * frameSeconds(audio);
 }
 
 /** Words per spoken second; undefined when the text or the speech is too short to trust the measure. */
@@ -44,25 +46,24 @@ export function wordsPerSpokenSecond(text: string, audio: Audio): number | undef
   return words < MIN_WORDS || spoken < MIN_SPOKEN ? undefined : words / spoken;
 }
 
-// The sample ranges to keep: the whole audio but the middle of each silence longer than `keep` samples.
-function keptRanges(audio: Audio, keep: number): Run[] {
-  const quiet = quietFrames(audio);
+// The sample ranges to keep: the whole audio but the middle of each internal silence longer than `keep` samples.
+function keptRanges(quiet: readonly boolean[], audio: Audio, keep: number): Run[] {
   const frame = frameLength(audio);
+  const span = (run: Run): Run => ({ start: run.start * frame, end: run.end * frame });
+  const longs = internalRuns(quiet).map(span).filter((run) => run.end - run.start > keep);
   const total = audio.samples().length;
-  const span = (run: Run): Run => ({ start: run.start * frame, end: run.end === quiet.length ? total : run.end * frame });
-  const longs = quietRuns(quiet).map(span).filter((run) => run.end - run.start > keep);
   const starts = [0, ...longs.map((run) => run.end - Math.ceil(keep / 2))];
   const ends = [...longs.map((run) => run.start + Math.floor(keep / 2)), total];
   return starts.map((start, index) => ({ start, end: ends[index] }));
 }
 
-/** The audio with every silence longer than `longest` seconds cut to it (its first and last halves are kept). */
+/** The audio with every internal silence longer than `longest` seconds cut to it (its first and last halves are kept). */
 export function cappedSilences(audio: Audio, longest: number): Audio {
   const quiet = quietFrames(audio);
   if (quiet.every(Boolean)) return audio;
   const samples = audio.samples();
   const keep = Math.round(longest * audio.rate());
-  const ranges = keptRanges(audio, keep);
+  const ranges = keptRanges(quiet, audio, keep);
   const output = new Float32Array(ranges.reduce((sum, range) => sum + range.end - range.start, 0));
   let write = 0;
   for (const range of ranges) {

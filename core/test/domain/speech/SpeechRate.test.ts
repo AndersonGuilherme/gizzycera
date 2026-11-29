@@ -33,3 +33,13 @@ test('all silence stays as it is', () => {
   const silent = Audio.of(new Float32Array(500), 1000);
   assert.equal(cappedSilences(silent, 0.4).samples().length, 500);
 });
+
+test('silences at the ends stay as they are while an internal one is capped', () => {
+  const capped = cappedSilences(speech([0, 700, 300, 900, 300, 800]), 0.4);
+  assert.equal(capped.samples().length, 700 + 300 + 400 + 300 + 800);
+});
+
+test('a gap of exactly 0.25 s counts as spoken time, a 0.3 s gap does not', () => {
+  assert.ok(Math.abs(spokenSeconds(speech([500, 250, 500])) - 1.25) < 0.001);
+  assert.ok(Math.abs(spokenSeconds(speech([500, 300, 500])) - 1.0) < 0.001);
+});
