@@ -29,6 +29,11 @@ test('save writes idea.json, project.json, script.json and cast/<id>.json, creat
     assert.deepEqual(await folder.storedVoice(target), { provider: 'fish' });
     await writeFile(join(target, 'project.json'), '{ quebrado');
     assert.equal(await folder.storedVoice(target), undefined);
+    assert.deepEqual(await folder.storedSettings(target), {}, 'a broken project.json keeps nothing');
+    await writeFile(join(target, 'project.json'), JSON.stringify({ audience: 'kids', motion: 'gentle' }));
+    assert.deepEqual(await folder.storedSettings(target), { audience: 'kids', motion: 'gentle' });
+    await writeFile(join(target, 'project.json'), JSON.stringify({ audience: 'teens', motion: 'wild' }));
+    assert.deepEqual(await folder.storedSettings(target), {}, 'an unknown audience or motion is not kept');
   } finally {
     await rm(parent, { recursive: true, force: true });
   }

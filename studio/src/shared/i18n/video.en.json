@@ -14,7 +14,7 @@
   "video.audience.general": "General",
   "video.audience.kids": "Kids",
   "video.audience.none": "Not set",
-  "video.audienceHint": "Who the video is for: Kids speaks at a calmer pace and General at a conversational pace; Not set leaves the voices as they come out. After changing the audience, the voices need to be generated again.",
+  "video.audienceHint": "Who the video is for: Kids aims at a slightly lower speaking speed than General; Not set leaves the voices as they come out. After changing the audience, the voices need to be generated again.",
   "video.play": "Play",
   "video.pause": "Pause",
   "video.seek": "Position in the video",

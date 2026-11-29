@@ -112,11 +112,12 @@ export async function newCommand(args: readonly string[], overrides: AiOverrides
   await generated(idea, { folder: options.folder, ...(audience ? { audience } : {}) }, { ...options, overrides });
 }
 
-/** `gizzy script <folder>`: the script of an existing project written again from its idea.json, keeping its voice. */
+/** `gizzy script <folder>`: the script of an existing project written again from its idea.json, keeping its voice, audience and motion. */
 export async function scriptCommand(args: readonly string[], overrides: AiOverrides = {}): Promise<void> {
   const options = optionsOf(args, SCRIPT_USAGE);
   if (options.idea || options.audience) throw new UsageError(SCRIPT_USAGE);
   const folder = (await script()).projectFolder();
   const idea = ideaOf(await folder.readIdea(options.folder), join(options.folder, 'idea.json'));
-  await generated(idea, { folder: options.folder, voice: await folder.storedVoice(options.folder) }, { ...options, overrides });
+  const [voice, kept] = await Promise.all([folder.storedVoice(options.folder), folder.storedSettings(options.folder)]);
+  await generated(idea, { folder: options.folder, voice, kept }, { ...options, overrides });
 }

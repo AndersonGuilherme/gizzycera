@@ -1,7 +1,9 @@
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
-import type { CastFile, FailedDraft, ProjectFiles, ProjectFolder, StoredProject } from '../../application/ports/ProjectFolder.ts';
+import type { CastFile, FailedDraft, KeptSettings, ProjectFiles, ProjectFolder, StoredProject } from '../../application/ports/ProjectFolder.ts';
+import { MOTION_MODES } from '../../domain/camera/MotionMode.ts';
+import { AUDIENCES } from '../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../domain/project/Project.ts';
 import { CharacterId } from '../../domain/values/CharacterId.ts';
 import { realPathInside } from './insideProject.ts';
@@ -36,6 +38,15 @@ async function ideaIn(folder: string): Promise<unknown> {
 }
 
 // The first `<folder>.draft`, `<folder>-2.draft`… that does not exist yet: a draft never overwrites an earlier one.
+// A missing or broken project.json keeps nothing: the regenerated project is validated anyway.
+async function storedJson(folder: string): Promise<Readonly<Record<string, unknown>>> {
+  const reading = Promise.resolve(folder)
+    .then((project) => readFile(realPathInside(project, 'project.json'), 'utf8'))
+    .then((text) => JSON.parse(text) as unknown);
+  const json = await reading.catch(() => undefined);
+  return typeof json === 'object' && json !== null && !Array.isArray(json) ? (json as Record<string, unknown>) : {};
+}
+
 async function freeDraft(base: string, attempt = 1): Promise<string> {
   const target = `${base}${attempt === 1 ? '' : `-${attempt}`}.draft`;
   const taken = await access(target).then(() => true, () => false);
@@ -83,13 +94,15 @@ export class DiskProjectFolder implements ProjectFolder {
     return { ...(idea === undefined ? {} : { idea }), project, cast };
   }
 
-  // A missing or broken project.json keeps nothing: the regenerated project is validated anyway.
   async storedVoice(folder: string): Promise<ProjectVoice | undefined> {
-    const reading = Promise.resolve(folder)
-      .then((project) => readFile(realPathInside(project, 'project.json'), 'utf8'))
-      .then((text) => JSON.parse(text) as { voice?: ProjectVoice });
-    const project = await reading.catch(() => undefined);
-    return project?.voice;
+    return ((await storedJson(folder)) as { voice?: ProjectVoice }).voice;
+  }
+
+  // Only a known audience or motion is kept: anything else is left out, never guessed.
+  async storedSettings(folder: string): Promise<KeptSettings> {
+    const { audience, motion } = await storedJson(folder);
+    const kept = { audience: AUDIENCES.find((known) => known === audience), motion: MOTION_MODES.find((known) => known === motion) };
+    return Object.fromEntries(Object.entries(kept).filter(([, value]) => value !== undefined)) as KeptSettings;
   }
 
   async staged<T>(files: ProjectFiles, use: (folder: string) => Promise<T>): Promise<T> {

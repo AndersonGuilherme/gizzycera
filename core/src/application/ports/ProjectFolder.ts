@@ -1,4 +1,6 @@
+import type { MotionMode } from '../../domain/camera/MotionMode.ts';
 import type { IdeaJson } from '../../domain/idea/Idea.ts';
+import type { Audience } from '../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../domain/project/Project.ts';
 
 /** One character file, `cast/<id>.json`. */
@@ -13,6 +15,8 @@ export type ProjectFiles = Readonly<{
 }>;
 
 /** A project already on disk, as JSON: `idea.json` when there is one, `project.json` and the files of its cast. */
+/** The person's settings of a project.json kept when its script is regenerated (only the ones it has). */
+export type KeptSettings = Readonly<{ audience?: Audience; motion?: MotionMode }>;
 export type StoredProject = Readonly<{ idea?: unknown; project: Readonly<Record<string, unknown>>; cast: readonly CastFile[] }>;
 
 /** The last answer of a generation that never became valid, and its problems. */
@@ -24,6 +28,8 @@ export interface ProjectFolder {
   readIdea(folder: string): Promise<unknown>;
   /** The `voice` of the folder's `project.json`, to keep it when the script is regenerated; undefined without one. */
   storedVoice(folder: string): Promise<ProjectVoice | undefined>;
+  /** The valid `audience` and `motion` of the folder's `project.json`, to keep them too; empty without them. */
+  storedSettings(folder: string): Promise<KeptSettings>;
   /** The project as it is on disk (for a revision of its script); a readable error when project.json cannot be read. */
   storedProject(folder: string): Promise<StoredProject>;
   /** Writes the files to a scratch folder, runs `use` on it and removes it (the draft never touches the project). */

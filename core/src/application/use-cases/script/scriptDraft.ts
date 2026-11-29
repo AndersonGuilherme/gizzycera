@@ -4,14 +4,14 @@ import type { Idea } from '../../../domain/idea/Idea.ts';
 import { CharacterId } from '../../../domain/values/CharacterId.ts';
 import type { Audience } from '../../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../../domain/project/Project.ts';
-import type { CastFile, ProjectFiles } from '../../ports/ProjectFolder.ts';
+import type { CastFile, KeptSettings, ProjectFiles } from '../../ports/ProjectFolder.ts';
 import type { CastPreset } from '../../ports/ScriptMaterials.ts';
 
 /**
- * What turns an answer into project files: the idea, the presets the answer may name, the project voice and, when the
- * person chose one, who watches (`audience`).
+ * What turns an answer into project files: the idea, the presets the answer may name, the project voice, who watches
+ * when the person chose it for a new project (`audience`) and, for a regenerated one, the settings it keeps (`kept`).
  */
-export type DraftContext = Readonly<{ idea: Idea; presets: readonly CastPreset[]; voice: ProjectVoice; audience?: Audience }>;
+export type DraftContext = Readonly<{ idea: Idea; presets: readonly CastPreset[]; voice: ProjectVoice; audience?: Audience; kept?: KeptSettings }>;
 /** The project files of an answer, or the problems that kept it from being one. */
 export type Draft = Readonly<{ files?: ProjectFiles; problems: readonly string[] }>;
 
@@ -94,11 +94,11 @@ function audienceFields(audience: Audience | undefined, motion: unknown): Readon
 }
 
 function projectJson(answer: Answer, context: DraftContext, cast: readonly CastFile[]): Readonly<Record<string, unknown>> {
-  const { idea, voice, audience } = context;
+  const { idea, voice, audience, kept } = context;
   const { title, captionStyle, motion } = answer.project;
   const profile = { format: idea.format(), language: idea.language().code(), aspect: idea.aspect().text() };
   const style = captionStyle === undefined ? {} : { captionStyle };
-  return { version: 2, title, ...profile, ...style, ...audienceFields(audience, motion), cast: cast.map(({ id }) => id), voice };
+  return { version: 2, title, ...profile, ...style, ...audienceFields(audience, motion), ...kept, cast: cast.map(({ id }) => id), voice };
 }
 
 /** The answer of the AI as project files: the project fields from the idea, the named presets copied, the script as it came. */

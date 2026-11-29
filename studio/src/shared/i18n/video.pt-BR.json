@@ -14,7 +14,7 @@
   "video.audience.general": "Geral",
   "video.audience.kids": "Infantil",
   "video.audience.none": "Não definido",
-  "video.audienceHint": "Para quem é o vídeo: Infantil fala num ritmo mais calmo e Geral num ritmo de conversa; Não definido deixa as vozes como saem. Ao trocar o público, as vozes precisam ser geradas de novo.",
+  "video.audienceHint": "Para quem é o vídeo: Infantil mira uma velocidade de fala um pouco menor que Geral; Não definido deixa as vozes como saem. Ao trocar o público, as vozes precisam ser geradas de novo.",
   "video.play": "Tocar",
   "video.pause": "Pausar",
   "video.seek": "Posição no vídeo",

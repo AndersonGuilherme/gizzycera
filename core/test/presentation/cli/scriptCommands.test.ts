@@ -66,6 +66,7 @@ test('gizzy new: the estimate first, then the project written from the idea; giz
   await printed(() => scriptCommand([folder, '--provider', 'anthropic'], overrides));
   assert.equal(calls.length, 2);
   assert.deepEqual(JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8')).voice, { provider: 'qwen', model: '0.6b' });
+  assert.deepEqual(['audience', 'motion'].filter((field) => field in JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'))), [], 'nothing invented');
 
   const check = gizzy(['check', folder]);
   assert.match(check.stdout, /0 erro\(s\)/);
@@ -77,6 +78,14 @@ test('gizzy new --audience: the audience goes to project.json (kids also moves t
   await printed(() => newCommand(['--idea', IDEA_FILE, folder, '--provider', 'anthropic', '--audience', 'kids'], overrides));
   const project = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'));
   assert.deepEqual([project.audience, project.motion], ['kids', 'gentle']);
+  writeFileSync(join(folder, 'project.json'), JSON.stringify({ ...project, motion: 'standard' }));
+  await printed(() => scriptCommand([folder, '--provider', 'anthropic'], overrides));
+  const again = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'));
+  assert.deepEqual([again.audience, again.motion], ['kids', 'standard'], 'gizzy script keeps the stored audience and motion');
+  writeFileSync(join(folder, 'project.json'), JSON.stringify({ ...project, audience: 'general', motion: undefined }));
+  await printed(() => scriptCommand([folder, '--provider', 'anthropic'], overrides));
+  const general = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'));
+  assert.deepEqual([general.audience, 'motion' in general], ['general', false], 'a kept audience never invents a motion');
   const wrong = gizzy(['new', '--idea', IDEA_FILE, join(temporary('gizzy-new-'), 'p'), '--audience', 'teens']);
   assert.equal(wrong.status, 2);
   assert.match(wrong.stderr, /público "teens" inválido \(use general, kids\)/);
