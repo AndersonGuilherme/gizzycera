@@ -85,3 +85,17 @@ test('an unknown preset is refused before anything is written', async () => {
     await assert.rejects(access(folder));
   });
 });
+
+test('the audience chosen goes to project.json; a project for kids also moves the camera gently', async () => {
+  await withFolder(async (folder) => {
+    await start.run(Idea.fromJson(STORY), { folder, audience: 'kids' });
+    const project = await readJson(folder, 'project.json');
+    assert.deepEqual([project.audience, project.motion], ['kids', 'gentle']);
+    assert.deepEqual(check.run(await repository.load(folder)).errors, []);
+  });
+  await withFolder(async (folder) => {
+    await start.run(Idea.fromJson(STORY), { folder, audience: 'general' });
+    const project = await readJson(folder, 'project.json');
+    assert.deepEqual([project.audience, project.motion], ['general', undefined]);
+  });
+});

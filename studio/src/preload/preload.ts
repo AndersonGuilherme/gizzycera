@@ -61,6 +61,7 @@ const gizzy: GizzyApi = {
     onProgress: listen(RENDER_PROGRESS_EVENT),
     preview: (folder, aspect) => call('video.preview', { folder, ...(aspect ? { aspect } : {}) }),
     setMotion: (folder, motion) => call('video.setMotion', { folder, motion }),
+    setAudience: (folder, audience) => call('video.setAudience', audience === undefined ? { folder } : { folder, audience }),
     openFolder: (folder) => call('video.openFolder', { folder }),
     copyCaptions: (folder, aspect) => call('video.copyCaptions', { folder, aspect }),
     exportCaptions: (folder, aspect) => call('video.exportCaptions', { folder, aspect }),

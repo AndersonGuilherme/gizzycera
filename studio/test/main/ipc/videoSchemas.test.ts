@@ -13,3 +13,9 @@ test('the Video channels take a folder and an aspect, never a file path nor anot
   assert.equal(VIDEO_SCHEMAS['video.cancel'].safeParse({ folder: '/p' }).success, true);
   assert.equal(VIDEO_SCHEMAS['video.cancel'].safeParse({}).success, false, 'a cancel names the folder it stops');
 });
+
+test('the audience is general, kids or left out (none); anything else is refused', () => {
+  assert.equal(VIDEO_SCHEMAS['video.setAudience'].safeParse({ folder: '/p', audience: 'kids' }).success, true);
+  assert.equal(VIDEO_SCHEMAS['video.setAudience'].safeParse({ folder: '/p' }).success, true);
+  assert.equal(VIDEO_SCHEMAS['video.setAudience'].safeParse({ folder: '/p', audience: 'teens' }).success, false);
+});

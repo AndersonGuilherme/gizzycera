@@ -15,6 +15,8 @@ test('an idea within core limits passes; outside them, or with a path as a prese
   assert.equal(ok('script.estimate', { idea: { ...IDEA, format: 'podcast' } }), false);
   assert.equal(ok('projects.create', { idea: { ...IDEA, cast: ['../../etc'] } }), false);
   assert.equal(ok('projects.create', { idea: { ...IDEA, extra: 1 } }), false);
+  assert.equal(ok('projects.create', { idea: { ...IDEA, viewers: 'kids' } }), true);
+  assert.equal(ok('projects.create', { idea: { ...IDEA, viewers: 'teens' } }), false);
 });
 
 test('a script in the middle of an edit can be saved; anything that is not a script cannot', () => {

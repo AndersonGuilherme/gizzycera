@@ -37,8 +37,11 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
   5 min ≈ 540 palavras. Some as palavras de todas as falas e fique a até 10% do alvo.
 - Cada bloco de código novo (a pausa de leitura) e cada `holdAfter` tomam ~6 s: desconte ~11 palavras do alvo para
   cada um.
-- Falas curtas: até ~10 palavras. Uma fala mais longa precisa de um `beat` (um destaque, uma revelação) no meio, e é
-  seguida de uma reação curta do outro.
+- Cada fala tem de 3 a 12 palavras e uma ideia só. Uma fala mais longa precisa de um `beat` (um destaque, uma revelação)
+  no meio, e é seguida de uma reação curta do outro.
+- Uma explicação comprida vira uma troca: divida-a em falas curtas entre os apresentadores, com o narrador
+  (quando houver) ligando as partes, em vez de esticar uma fala só.
+- Nunca peça no `voice.style` nem no texto para falar devagar ou pausado: o ritmo da voz é ajustado sozinho.
 - O `text` é legenda: curto, com o nome técnico. O que a voz diz por extenso vai em `pronunciation`.
 - Código novo na tela ganha uma pausa de leitura automática (4 a 9 s). Não narre por cima: a fala seguinte traz a
   consequência. Código com até ~20 linhas curtas.

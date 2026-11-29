@@ -28,3 +28,15 @@ test('the pace of a line (the voices that take a speed): a little faster when ex
   assert.equal(deliveryPace(line('Hmm.', { expression: 'thinking' }), 0.9), 0.855);
   assert.equal(deliveryPace(line('Oi.'), 1), 1);
 });
+
+test('a paced line (a project with an audience) asks for a lively pace in the base style; unpaced, the style is as before', () => {
+  const paced = { ...fofo, paced: true };
+  assert.equal(deliveryStyle(line('O Fofo tem um segredo.'), paced, Language.PORTUGUESE),
+    'Fale em português do Brasil, com voz doce e tímida, em ritmo de conversa animada, sem arrastar as palavras');
+  assert.equal(deliveryStyle(line('Viu?'), paced, Language.PORTUGUESE),
+    'Fale em português do Brasil, com voz doce e tímida, em ritmo de conversa animada, sem arrastar as palavras. Nesta fala: perguntando, com curiosidade, subindo o tom no fim.');
+  assert.equal(deliveryStyle(line('Wow!', { expression: 'excited' }), { paced: true }, Language.ENGLISH),
+    'Speak in natural American English, at a lively conversational pace, not drawn out. In this line: excited, with emphasis.');
+  assert.equal(deliveryStyle(line('O Fofo tem um segredo.'), { ...fofo, paced: false }, Language.PORTUGUESE), fofo.style);
+  assert.doesNotMatch(deliveryStyle(line('Viu?'), fofo, Language.PORTUGUESE), /ritmo/);
+});

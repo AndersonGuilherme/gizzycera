@@ -71,6 +71,18 @@ test('gizzy new: the estimate first, then the project written from the idea; giz
   assert.match(check.stdout, /0 erro\(s\)/);
 });
 
+test('gizzy new --audience: the audience goes to project.json (kids also moves the camera gently); an unknown one is a usage error', async () => {
+  const folder = join(temporary('gizzy-new-'), 'gatos');
+  const { overrides } = fakeAnthropic();
+  await printed(() => newCommand(['--idea', IDEA_FILE, folder, '--provider', 'anthropic', '--audience', 'kids'], overrides));
+  const project = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'));
+  assert.deepEqual([project.audience, project.motion], ['kids', 'gentle']);
+  const wrong = gizzy(['new', '--idea', IDEA_FILE, join(temporary('gizzy-new-'), 'p'), '--audience', 'teens']);
+  assert.equal(wrong.status, 2);
+  assert.match(wrong.stderr, /público "teens" inválido \(use general, kids\)/);
+  assert.equal(gizzy(['script', folder, '--audience', 'kids']).status, 2);
+});
+
 test('--estimate prints the cost and calls nothing', async () => {
   const folder = join(temporary('gizzy-new-'), 'gatos');
   const { calls, overrides } = fakeAnthropic();

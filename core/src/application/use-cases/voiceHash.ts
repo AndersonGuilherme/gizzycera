@@ -15,12 +15,12 @@ type Source = Readonly<{ request: VoiceRequest; fingerprint: string; target: num
 
 const sha1 = (text: string): Promise<string> => hexDigest('SHA-1', text);
 
-// How the line is said, by provider: Qwen follows a style built from the line (unless voice.emotion is false); Kokoro
-// takes a speed. The other voices get the character style as it is, so their hashes do not change.
+// How the line is said, by provider: Qwen follows a style built from the line (unless voice.emotion is false), which
+// asks for a lively pace when the project has an audience; Kokoro takes a speed. The other voices get the character style as it is, so their hashes do not change.
 function delivery(project: Project, line: Line, character: Character): Pick<VoiceRequest, 'style' | 'pace'> {
   const { provider, emotion, pace } = project.voice();
   const { style } = character.voice();
-  if (provider === 'qwen' && emotion !== false) return { style: deliveryStyle(line, { style, personality: character.personality() }, project.language()) };
+  if (provider === 'qwen' && emotion !== false) return { style: deliveryStyle(line, { style, personality: character.personality(), paced: project.audience() !== undefined }, project.language()) };
   if (provider === 'kokoro') return { style, pace: deliveryPace(line, pace ?? 1) };
   return { style };
 }

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ASPECTS } from '../../shared/contract.ts';
-import { FORMATS, IDEA_LIMITS } from '../../shared/projects.ts';
+import { AUDIENCES, FORMATS, IDEA_LIMITS } from '../../shared/projects.ts';
 import type { ScriptJson } from '../../shared/script.ts';
 import { INTERFACE_LANGUAGES } from '../../shared/settings.ts';
 import { REVISION_KINDS, REVISION_LIMITS, type RevisionRequest } from '../../shared/scriptAi.ts';
@@ -22,6 +22,7 @@ export const IDEA_REQUEST = z.object({
     language: z.enum(INTERFACE_LANGUAGES),
     cast: z.array(plainName).max(12).optional(),
     scenes: z.array(plainName).max(12).optional(),
+    viewers: z.enum(AUDIENCES).optional(),
   }).strict(),
 }).strict();
 

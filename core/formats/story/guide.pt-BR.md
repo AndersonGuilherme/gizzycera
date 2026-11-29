@@ -29,7 +29,10 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 
 - A voz Qwen em pt-BR fala cerca de **1,8 palavras por segundo**, pausas incluídas: 30 s ≈ 54 palavras,
   60 s ≈ 108 palavras. Some as palavras de todas as falas e fique a até 10% do alvo.
-- Falas curtas: até ~10 palavras. Uma fala mais longa precisa de um `beat` ou de uma mudança de câmera no meio.
+- Cada fala tem de 3 a 12 palavras e uma ideia só. Uma fala mais longa precisa de um `beat` ou de uma mudança de câmera
+  no meio.
+- Uma explicação comprida vira uma troca: divida-a em falas curtas entre os personagens, com o narrador ligando as
+  partes, em vez de esticar uma fala só.
 - O `text` é legenda: curto. O que a voz diz por extenso (números, siglas, nomes) vai em `pronunciation`.
 - Uma cena nova a cada 5 a 10 s (a cada 1 a 3 falas). A tela nunca fica parada mais de ~6 s sem uma mudança
   (cena, câmera, reação, HUD, texto grande).
@@ -52,7 +55,8 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 - No máximo 2 personagens com corpo na mesma cena em 9:16 e 3 em 16:9. Quem fala (menos o narrador) está em cena.
 - O narrador é um personagem sem `rig` (id `narrator`), com voz e `defaultExpression: "neutral"`.
 - Personagem novo: use um rig e só os parâmetros listados. O `voice.style` em pt-BR começa com
-  "Fale em português do Brasil, com sotaque brasileiro, …".
+  "Fale em português do Brasil, com sotaque brasileiro, …". Nunca peça no `voice.style` nem no texto para falar devagar
+  ou pausado: o ritmo da voz é ajustado sozinho.
 - Movimento contido: gesto forte (`celebrate`, `hand-on-head`, `hands-on-mouth`) só no pico de emoção. No resto,
   `explain`, `point`, `think` ou `neutral`, com `happy`, `neutral` ou `thinking`. A mesma expressão no máximo 3 falas
   seguidas.

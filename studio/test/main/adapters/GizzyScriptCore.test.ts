@@ -39,6 +39,15 @@ test('a hand-written project starts valid; a change in its script shows up as a 
   });
 });
 
+test('who watches goes to project.json (a project for kids also moves the camera gently), never to idea.json', async () => {
+  await withFolder(async (folder) => {
+    await core.start({ ...IDEA, viewers: 'kids' }, folder);
+    const project = JSON.parse(await readFile(join(folder, 'project.json'), 'utf8'));
+    assert.deepEqual([project.audience, project.motion], ['kids', 'gentle']);
+    assert.equal('viewers' in JSON.parse(await readFile(join(folder, 'idea.json'), 'utf8')), false);
+  });
+});
+
 test('a move a line asks comes with its safe minimum, rounded up as the check shows it', async () => {
   await withFolder(async (folder) => {
     await core.start(IDEA, folder);

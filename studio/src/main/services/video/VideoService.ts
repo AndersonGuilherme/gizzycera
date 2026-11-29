@@ -1,6 +1,6 @@
 import { basename, dirname, join } from 'node:path';
 import { ASPECTS, type Aspect } from '../../../shared/contract.ts';
-import { MOTIONS, type Motion, type RenderedVideo, type VideoDocument, type VideoMissing, type VideoMontage } from '../../../shared/video.ts';
+import { AUDIENCES, MOTIONS, type Audience, type Motion, type RenderedVideo, type VideoDocument, type VideoMissing, type VideoMontage } from '../../../shared/video.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
 import type { FolderQueue } from '../FolderQueue.ts';
 import { projectOf } from '../media/projectJson.ts';
@@ -35,26 +35,38 @@ export class VideoService {
   async preview(folder: string, aspect?: Aspect): Promise<VideoDocument> {
     const made = await this.#dependencies.build.montage(folder, aspect);
     const { inspection } = made;
-    const [montage, rendered, renders, motion] = await Promise.all([this.#montageOf(made), this.#rendered(made), historyOf(this.#dependencies.files, made.folder), this.#motionOf(made.folder)]);
+    const [montage, rendered, renders, settings] = await Promise.all([this.#montageOf(made), this.#rendered(made), historyOf(this.#dependencies.files, made.folder), this.#settingsOf(made.folder)]);
     const lines = inspection.lines.map((line, index) => ({ ...line, number: index + 1 }));
-    const base = { folder: made.folder, title: inspection.title, projectAspect: inspection.projectAspect, aspect: made.aspect, motion, lines, check: inspection.check };
+    const base = { folder: made.folder, title: inspection.title, projectAspect: inspection.projectAspect, aspect: made.aspect, ...settings, lines, check: inspection.check };
     return { ...base, missing: missingOf(made), stages: made.items.stages, montage, failure: made.failure, rendered, renders };
   }
 
   /** How much the camera may move: `gentle` is written to project.json, `standard` (the default) takes the field out. */
-  async setMotion(folder: string, motion: Motion): Promise<true> {
+  setMotion(folder: string, motion: Motion): Promise<true> {
+    return this.#setField(folder, 'motion', motion === 'standard' ? undefined : motion);
+  }
+
+  /** Who watches: written to project.json; undefined (none chosen) takes the field out. */
+  setAudience(folder: string, audience: Audience | undefined): Promise<true> {
+    return this.#setField(folder, 'audience', audience);
+  }
+
+  // One field of project.json, written in the folder's turn: undefined takes it out.
+  async #setField(folder: string, name: string, value: string | undefined): Promise<true> {
     const { disk, grants, saves } = this.#dependencies;
     const path = grants.require(folder);
     return saves.run(path, async () => {
-      const project = Object.entries(await projectOf(disk, path)).filter(([field]) => field !== 'motion');
-      await disk.writeJson(path, 'project.json', Object.fromEntries(motion === 'standard' ? project : [...project, ['motion', motion]]));
+      const project = Object.entries(await projectOf(disk, path)).filter(([field]) => field !== name);
+      await disk.writeJson(path, 'project.json', Object.fromEntries(value === undefined ? project : [...project, [name, value]]));
       return true as const;
     });
   }
 
-  async #motionOf(folder: string): Promise<Motion> {
+  async #settingsOf(folder: string): Promise<Pick<VideoDocument, 'motion' | 'audience'>> {
     const project = await projectOf(this.#dependencies.disk, folder).catch(() => ({}) as Record<string, unknown>);
-    return MOTIONS.find((motion) => motion === project.motion) ?? 'standard';
+    const motion = MOTIONS.find((candidate) => candidate === project.motion) ?? 'standard';
+    const audience = AUDIENCES.find((candidate) => candidate === project.audience);
+    return audience === undefined ? { motion } : { motion, audience };
   }
 
   /** The output folder; the project folder while there is none, or when `output` is not a folder (never a file to run). */

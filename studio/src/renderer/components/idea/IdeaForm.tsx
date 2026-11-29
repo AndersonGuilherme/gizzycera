@@ -1,5 +1,5 @@
 import { ASPECTS } from '../../../shared/contract.ts';
-import { FORMATS, IDEA_LIMITS } from '../../../shared/projects.ts';
+import { AUDIENCES, FORMATS, IDEA_LIMITS } from '../../../shared/projects.ts';
 import { INTERFACE_LANGUAGES } from '../../../shared/settings.ts';
 import { useTranslate } from '../../i18n.ts';
 import type { DraftField, IdeaDraft } from '../../idea/ideaDraft.ts';
@@ -16,11 +16,14 @@ function Profile({ draft, change }: Omit<Props, 'problems'>) {
       <Segmented label={translate('idea.format')} value={draft.format} options={FORMATS} name={(format) => translate(`format.${format}`)} onChange={(format) => change({ format })} testId="idea-format" />
       <Segmented label={translate('idea.aspect')} value={draft.aspect} options={ASPECTS} name={(aspect) => translate(`idea.aspect.${aspect}`)} onChange={(aspect) => change({ aspect })} testId="idea-aspect" />
       <Segmented label={translate('idea.language')} value={draft.language} options={INTERFACE_LANGUAGES} name={(language) => translate(`language.${language}`)} onChange={(language) => change({ language })} testId="idea-language" />
+      <div title={translate('idea.viewersHint')}>
+        <Segmented label={translate('idea.viewers')} value={draft.viewers} options={AUDIENCES} name={(viewers) => translate(`idea.viewers.${viewers}`)} onChange={(viewers) => change({ viewers })} testId="idea-viewers" />
+      </div>
     </div>
   );
 }
 
-/** The idea's own fields: format, aspect, language, duration, theme, audience and tone. */
+/** The idea's own fields: format, aspect, language, who watches, duration, theme, audience and tone. */
 export function IdeaForm({ draft, change, problems }: Props) {
   const translate = useTranslate();
   const touched = (field: 'theme' | 'audience' | 'tone') => draft[field] !== '' && problems.includes(field);

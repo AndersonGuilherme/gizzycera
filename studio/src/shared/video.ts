@@ -1,7 +1,9 @@
 // The Video stage: the preview of the whole video ("montar" first), the check in the chosen aspect, what is missing,
 // the render and what it left (the video, its captions and the last renders).
 import type { Aspect } from './contract.ts';
-import type { StageBrief } from './projects.ts';
+import type { Audience, StageBrief } from './projects.ts';
+
+export { AUDIENCES, type Audience } from './projects.ts';
 
 /** A line of the script as the Video stage lists it (its number counts from 1). */
 export type VideoLine = Readonly<{ lineId: string; number: number; text: string; speakerName: string }>;
@@ -42,6 +44,8 @@ export type VideoDocument = Readonly<{
   aspect: Aspect;
   /** The project's motion (project.json `motion`; standard when absent). */
   motion: Motion;
+  /** The project's audience (project.json `audience`); undefined when none was chosen. */
+  audience?: Audience;
   lines: readonly VideoLine[];
   check: VideoCheck;
   missing: VideoMissing;
@@ -63,6 +67,8 @@ export type VideoChannels = Readonly<{
   /** Writes the project's motion to project.json (standard takes the field out). */
   'video.setMotion': Channel<Readonly<{ folder: string; motion: Motion }>, true>;
   /** Opens the project's output folder in the system's file manager. */
+  /** Writes the project's audience to project.json (undefined takes the field out). */
+  'video.setAudience': Channel<Readonly<{ folder: string; audience?: Audience }>, true>;
   'video.openFolder': Channel<Readonly<{ folder: string }>, true>;
   /** Copies the captions (SRT) of the last render in that aspect to the clipboard. */
   'video.copyCaptions': Channel<AspectRequest, true>;

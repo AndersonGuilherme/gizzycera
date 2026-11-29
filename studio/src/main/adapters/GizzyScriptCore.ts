@@ -12,6 +12,12 @@ import { validationOf } from './validation.ts';
 
 type Generator = Awaited<ReturnType<typeof generatorOf>>;
 
+// Core's idea (idea.json) and who watches (project.json `audience`, when chosen): `viewers` never goes into the idea.
+async function coreIdeaOf({ viewers, ...fields }: IdeaFields) {
+  const { Idea } = await coreIdea();
+  return { idea: Idea.fromJson(fields), audience: viewers === undefined ? {} : { audience: viewers } };
+}
+
 /** `rehearsal`: a pretend text AI answers (no network, no key), as the rest of rehearsal mode. */
 async function generatorOf(idea: IdeaFields, provider: TextProviderName, options: Readonly<{ key?: string; rehearsal: boolean }>) {
   const script = await coreScript();
@@ -40,9 +46,9 @@ export class GizzyScriptCore implements ScriptCore {
     return validationOf(folder, await coreComposition(), await coreEditing());
   }
 
-  async start(idea: IdeaFields, folder: string): Promise<void> {
-    const { Idea } = await coreIdea();
-    await (await coreScript()).startScript().run(Idea.fromJson(idea), { folder });
+  async start(fields: IdeaFields, folder: string): Promise<void> {
+    const { idea, audience } = await coreIdeaOf(fields);
+    await (await coreScript()).startScript().run(idea, { folder, ...audience });
   }
 
   async presets(): Promise<Presets> {
@@ -61,18 +67,18 @@ export class GizzyScriptCore implements ScriptCore {
     return drawnPortraits(folder, presets, (await coreComposition()).castPortraits());
   }
 
-  async estimate(idea: IdeaFields, provider: TextProviderName): Promise<ScriptEstimate> {
-    const { Idea } = await coreIdea();
-    const { generate, model } = await generatorOf(idea, provider, { rehearsal: this.#rehearsal });
-    const { firstCall, maximum } = await generate.estimate(Idea.fromJson(idea));
+  async estimate(fields: IdeaFields, provider: TextProviderName): Promise<ScriptEstimate> {
+    const { idea } = await coreIdeaOf(fields);
+    const { generate, model } = await generatorOf(fields, provider, { rehearsal: this.#rehearsal });
+    const { firstCall, maximum } = await generate.estimate(idea);
     const repairs = (await coreGeneration()).MAX_REPAIRS;
     return { provider, model, firstCall: firstCall.dollars() ?? null, maximum: maximum.dollars() ?? null, calls: repairs + 1, repairs };
   }
 
-  async generate(idea: IdeaFields, job: GenerationJob): Promise<Generation> {
-    const { Idea } = await coreIdea();
-    const { generate } = await generatorOf(idea, job.provider, { key: job.key, rehearsal: this.#rehearsal });
-    return run(generate, Idea.fromJson(idea), job);
+  async generate(fields: IdeaFields, job: GenerationJob): Promise<Generation> {
+    const { idea, audience } = await coreIdeaOf(fields);
+    const { generate } = await generatorOf(fields, job.provider, { key: job.key, rehearsal: this.#rehearsal });
+    return run(generate, { idea, audience }, job);
   }
 
   reviseEstimate(request: RevisionRequest, provider: TextProviderName): Promise<ScriptEstimate> {
@@ -96,9 +102,11 @@ export class GizzyScriptCore implements ScriptCore {
   }
 }
 
-async function run(generate: Generator['generate'], idea: Parameters<Generator['generate']['run']>[0], job: GenerationJob): Promise<Generation> {
+type CoreIdea = Awaited<ReturnType<typeof coreIdeaOf>>;
+
+async function run(generate: Generator['generate'], { idea, audience }: CoreIdea, job: GenerationJob): Promise<Generation> {
   try {
-    const { repairs, usage } = await generate.run(idea, { folder: job.folder, onCall: job.onCall, signal: job.signal });
+    const { repairs, usage } = await generate.run(idea, { folder: job.folder, onCall: job.onCall, signal: job.signal, ...audience });
     return { repairs, calls: usage.calls };
   } catch (error) {
     throw isGenerationError(error) ? new GenerationFailure(error.problems, error.draft) : error;

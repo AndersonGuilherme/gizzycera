@@ -29,7 +29,9 @@ Split the target duration into these parts (the times are proportional):
 
 - The voice speaks about **2.2 words per second** in English, pauses included: 30 s ≈ 66 words, 60 s ≈ 132 words.
   Add up the words of all lines and stay within 10% of the target.
-- Short lines: about 10 words at most. A longer line needs a `beat` or a camera change in the middle.
+- Each line has 3 to 12 words and one idea. A longer line needs a `beat` or a camera change in the middle.
+- A long explanation becomes an exchange: split it into short lines between the characters, with the narrator linking
+  the parts, instead of stretching one line.
 - `text` is a caption: keep it short. What the voice spells out (numbers, acronyms, names) goes in `pronunciation`.
 - A new scene every 5 to 10 s (every 1 to 3 lines). The screen never stays still for more than ~6 s without a
   change (scene, camera, reaction, HUD, big text).
@@ -53,7 +55,8 @@ Split the target duration into these parts (the times are proportional):
   is on stage.
 - The narrator is a character without a `rig` (id `narrator`), with a voice and `defaultExpression: "neutral"`.
 - A new character uses a rig and only the listed parameters. Its English `voice.style` starts with
-  "Speak in natural American English, …".
+  "Speak in natural American English, …". Never ask in `voice.style` or in the text for slow or drawn-out speech: the
+  voice pace is adjusted on its own.
 - Restrained motion: a strong gesture (`celebrate`, `hand-on-head`, `hands-on-mouth`) only at an emotional peak.
   Otherwise `explain`, `point`, `think` or `neutral`, with `happy`, `neutral` or `thinking`. The same expression for
   at most 3 lines in a row.

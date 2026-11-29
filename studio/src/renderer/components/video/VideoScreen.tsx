@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { ASPECTS } from '../../../shared/contract.ts';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
-import { MOTIONS, type Motion, type VideoDocument } from '../../../shared/video.ts';
+import { AUDIENCES, MOTIONS, type Motion, type VideoDocument } from '../../../shared/video.ts';
 import { useTranslate } from '../../i18n.ts';
 import { useVideoDocument } from '../../state/useVideoDocument.ts';
 import { ScreenHead } from '../common/ScreenHead.tsx';
@@ -39,6 +39,27 @@ function MotionChoice({ api, document, load }: Omit<Loaded, 'onStage'>) {
   );
 }
 
+// A project setting: who watches (the pace of the voices); `none` takes the audience out of project.json.
+const AUDIENCE_CHOICES = [...AUDIENCES, 'none'] as const;
+type AudienceChoice = (typeof AUDIENCE_CHOICES)[number];
+
+function AudienceChoice({ api, document, load }: Omit<Loaded, 'onStage'>) {
+  const translate = useTranslate();
+  const [failure, setFailure] = useState<string | null>(null);
+  const choose = async (choice: AudienceChoice) => {
+    const answer = await api.video.setAudience(document.folder, choice === 'none' ? undefined : choice);
+    setFailure(answer.ok ? null : answer.failure.message);
+    if (answer.ok) await load(document.aspect);
+  };
+  const value: AudienceChoice = document.audience ?? 'none';
+  return (
+    <div className="motion-choice" title={translate('video.audienceHint')}>
+      <Segmented label={translate('video.audience')} value={value} options={AUDIENCE_CHOICES} name={(choice) => translate(`video.audience.${choice}`)} testId="video-audience" onChange={(choice) => void choose(choice)} />
+      {failure && <p className="warning-text" role="alert" data-testid="video-audience-failed">{failure}</p>}
+    </div>
+  );
+}
+
 function Stage({ api, document, load, onStage }: Loaded) {
   const reload = useCallback(() => void load(document.aspect), [load, document.aspect]);
   const preview = document.montage
@@ -66,6 +87,7 @@ export function VideoScreen({ api, folder, onStage }: StageProps) {
       <ScreenHead title={translate('video.title')} hint={translate('video.hint')} stages={document.stages}>
         <AspectChoice document={document} load={load} />
         <MotionChoice api={api} document={document} load={load} />
+        <AudienceChoice api={api} document={document} load={load} />
       </ScreenHead>
       {failure && <FailurePanel failure={failure} />}
       <Stage api={api} document={document} load={load} onStage={onStage} />

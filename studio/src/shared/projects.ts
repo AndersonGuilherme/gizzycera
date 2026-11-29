@@ -25,12 +25,20 @@ export type ProjectListing = Readonly<{
   problem?: string;
 }>;
 
+/** Who watches (project.json `audience`): `kids` speaks slower; no audience keeps the voice as it always was. */
+export const AUDIENCES = ['general', 'kids'] as const;
+export type Audience = (typeof AUDIENCES)[number];
+
 export const FORMATS = ['story', 'lesson'] as const;
 export type Format = (typeof FORMATS)[number];
 /** The video's language (always pt-BR or en, like the interface). */
 export type VideoLanguage = InterfaceLanguage;
 
-/** What the wizard asks (core's idea.json): `cast` are preset ids, `scenes` vector backgrounds or scene presets. */
+/**
+ * What the wizard asks (core's idea.json): `cast` are preset ids, `scenes` vector backgrounds or scene presets.
+ * `viewers`: who watches, written to project.json `audience` (never to idea.json; `audience` here is the free text the
+ * text AI writes for).
+ */
 export type IdeaFields = Readonly<{
   format: Format;
   aspect: Aspect;
@@ -41,6 +49,7 @@ export type IdeaFields = Readonly<{
   language: VideoLanguage;
   cast?: readonly string[];
   scenes?: readonly string[];
+  viewers?: Audience;
 }>;
 
 /** The limits core's Idea checks; the wizard shows them and the main process refuses anything outside. */

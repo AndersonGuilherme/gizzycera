@@ -15,7 +15,7 @@ test('a new draft asks for the theme, the audience and the tone; the duration ha
 
 test('the idea sent has trimmed texts and leaves the empty lists out', () => {
   const draft = { ...emptyDraft('en'), theme: '  Gatos ', audience: 'jovens', tone: 'leve' };
-  assert.deepEqual(ideaOf(draft), { format: 'story', aspect: '9:16', targetSeconds: 60, theme: 'Gatos', audience: 'jovens', tone: 'leve', language: 'en' });
+  assert.deepEqual(ideaOf(draft), { format: 'story', aspect: '9:16', targetSeconds: 60, theme: 'Gatos', audience: 'jovens', tone: 'leve', language: 'en', viewers: 'general' });
   assert.deepEqual(ideaOf({ ...draft, cast: ['bia'], scenes: ['street'] }).cast, ['bia']);
   assert.deepEqual(toggled(toggled(['bia'], 'caio'), 'bia'), ['caio']);
 });

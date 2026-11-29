@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util';
 import type { ScriptResult, ScriptTarget } from '../../../application/use-cases/script/GenerateScript.ts';
 import { isTextProvider, TEXT_PROVIDERS } from '../../../domain/ai/TextProviderName.ts';
 import { DomainError } from '../../../domain/DomainError.ts';
+import { AUDIENCES, type Audience } from '../../../domain/project/Audience.ts';
 import { Idea } from '../../../domain/idea/Idea.ts';
 import type { AiOverrides } from '../composition/aiOverrides.ts';
 import { dollars } from '../dollars.ts';
@@ -12,11 +13,11 @@ import { UsageError } from '../usage.ts';
 // `gizzy new` and `gizzy script`: the script written by a text AI. The composition part loads on demand.
 const script = () => import('../composition/script.ts');
 const OPTIONS_USAGE = `[--provider ${TEXT_PROVIDERS.join('|')}] [--estimate]`;
-const NEW_USAGE = `uso: gizzy new --idea <ideia.json> <pasta> ${OPTIONS_USAGE}`;
+const NEW_USAGE = `uso: gizzy new --idea <ideia.json> <pasta> ${OPTIONS_USAGE} [--audience ${AUDIENCES.join('|')}]`;
 const SCRIPT_USAGE = `uso: gizzy script <pasta> ${OPTIONS_USAGE}`;
-const OPTIONS = { idea: { type: 'string' }, provider: { type: 'string' }, estimate: { type: 'boolean' } } as const;
+const OPTIONS = { idea: { type: 'string' }, provider: { type: 'string' }, estimate: { type: 'boolean' }, audience: { type: 'string' } } as const;
 
-type Options = Readonly<{ folder: string; idea?: string; provider?: string; estimate: boolean }>;
+type Options = Readonly<{ folder: string; idea?: string; provider?: string; estimate: boolean; audience?: string }>;
 
 function parsed(args: readonly string[], usage: string) {
   try {
@@ -29,7 +30,7 @@ function parsed(args: readonly string[], usage: string) {
 function optionsOf(args: readonly string[], usage: string): Options {
   const { values, positionals } = parsed(args, usage);
   if (positionals.length !== 1) throw new UsageError(usage);
-  return { folder: resolve(positionals[0]!), idea: values.idea, provider: values.provider, estimate: values.estimate ?? false };
+  return { folder: resolve(positionals[0]!), idea: values.idea, provider: values.provider, estimate: values.estimate ?? false, audience: values.audience };
 }
 
 // The idea's problems name the file they came from.
@@ -93,19 +94,28 @@ async function generated(idea: Idea, target: ScriptTarget, options: Options & { 
 
 const exists = (path: string) => access(path).then(() => true, () => false);
 
-/** `gizzy new --idea <idea.json> <folder>`: a new project written by the text AI; the idea is kept as idea.json. */
+// Who watches the new project (`--audience`); undefined when not given.
+function audienceOf(option: string | undefined): Audience | undefined {
+  if (option === undefined) return undefined;
+  const audience = AUDIENCES.find((candidate) => candidate === option);
+  if (!audience) throw new UsageError(`público "${option}" inválido (use ${AUDIENCES.join(', ')})`);
+  return audience;
+}
+
+/** `gizzy new --idea <idea.json> <folder> [--audience general|kids]`: a new project written by the text AI; the idea is kept as idea.json. */
 export async function newCommand(args: readonly string[], overrides: AiOverrides = {}): Promise<void> {
   const options = optionsOf(args, NEW_USAGE);
   if (!options.idea) throw new UsageError(NEW_USAGE);
   if (await exists(join(options.folder, 'project.json'))) throw new Error(`já existe um projeto em ${options.folder} (para refazer o roteiro: gizzy script ${options.folder})`);
+  const audience = audienceOf(options.audience);
   const idea = await ideaFile(resolve(options.idea));
-  await generated(idea, { folder: options.folder }, { ...options, overrides });
+  await generated(idea, { folder: options.folder, ...(audience ? { audience } : {}) }, { ...options, overrides });
 }
 
 /** `gizzy script <folder>`: the script of an existing project written again from its idea.json, keeping its voice. */
 export async function scriptCommand(args: readonly string[], overrides: AiOverrides = {}): Promise<void> {
   const options = optionsOf(args, SCRIPT_USAGE);
-  if (options.idea) throw new UsageError(SCRIPT_USAGE);
+  if (options.idea || options.audience) throw new UsageError(SCRIPT_USAGE);
   const folder = (await script()).projectFolder();
   const idea = ideaOf(await folder.readIdea(options.folder), join(options.folder, 'idea.json'));
   await generated(idea, { folder: options.folder, voice: await folder.storedVoice(options.folder) }, { ...options, overrides });

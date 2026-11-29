@@ -1,5 +1,5 @@
 import type { Aspect } from '../../shared/contract.ts';
-import { IDEA_LIMITS, type Format, type IdeaFields, type VideoLanguage } from '../../shared/projects.ts';
+import { IDEA_LIMITS, type Audience, type Format, type IdeaFields, type VideoLanguage } from '../../shared/projects.ts';
 
 /** The wizard's form: the idea fields as typed, the chosen ready characters and scenes. */
 export type IdeaDraft = Readonly<{
@@ -12,6 +12,8 @@ export type IdeaDraft = Readonly<{
   language: VideoLanguage;
   cast: readonly string[];
   scenes: readonly string[];
+  /** Who watches (project.json `audience`): general by default; kids also starts with gentle motion. */
+  viewers: Audience;
 }>;
 
 export type DraftField = 'theme' | 'audience' | 'tone' | 'targetSeconds' | 'cast';
@@ -20,7 +22,7 @@ export type DraftField = 'theme' | 'audience' | 'tone' | 'targetSeconds' | 'cast
 export const LESSON_PRESENTERS = 2;
 
 export const emptyDraft = (language: VideoLanguage): IdeaDraft => ({
-  format: 'story', aspect: '9:16', targetSeconds: 60, theme: '', audience: '', tone: '', language, cast: [], scenes: [],
+  format: 'story', aspect: '9:16', targetSeconds: 60, theme: '', audience: '', tone: '', language, cast: [], scenes: [], viewers: 'general',
 });
 
 /** The id added to the list, or taken out when it is there. */

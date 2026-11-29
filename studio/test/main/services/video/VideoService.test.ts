@@ -98,3 +98,14 @@ test('the motion of the project: standard until it is set; gentle is written to 
   assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9' });
   await assert.rejects(service.setMotion('/etc', 'gentle'), { code: 'invalid-request' });
 });
+
+test('the audience of the project: none until it is set; kids is written to project.json, none takes it out', async () => {
+  const { disk, service } = setup();
+  assert.equal((await service.preview('/p')).audience, undefined);
+  await service.setAudience('/p', 'kids');
+  assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9', audience: 'kids' });
+  assert.equal((await service.preview('/p')).audience, 'kids');
+  await service.setAudience('/p', undefined);
+  assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9' });
+  await assert.rejects(service.setAudience('/etc', 'kids'), { code: 'invalid-request' });
+});

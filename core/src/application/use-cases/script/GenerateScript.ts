@@ -1,5 +1,6 @@
 import type { CostEstimate } from '../../../domain/ai/CostEstimate.ts';
 import type { Idea } from '../../../domain/idea/Idea.ts';
+import type { Audience } from '../../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../../domain/project/Project.ts';
 import type { ProjectFiles } from '../../ports/ProjectFolder.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
@@ -23,14 +24,15 @@ type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: Script
 /**
  * `onCall(call, most)` is told before each call to the AI (1 of 4, then 2 of 4 for a repair...); an aborted `signal`
  * stops before the next call and before anything is saved (the answer of a call already made is then thrown away).
+ * `audience`: who watches, when the person chose it (written to project.json).
  */
-export type ScriptTarget = Readonly<{ folder: string; voice?: ProjectVoice; onCall?: (call: number, most: number) => void; signal?: AbortSignal }>;
+export type ScriptTarget = Readonly<{ folder: string; voice?: ProjectVoice; audience?: Audience; onCall?: (call: number, most: number) => void; signal?: AbortSignal }>;
 export type ScriptUsage = Readonly<{ calls: number; inputTokens: number; outputTokens: number }>;
 export type ScriptResult = Readonly<{ files: ProjectFiles; repairs: number; usage: ScriptUsage }>;
 /** Before calling: the first call, and the most it can cost with every repair round (each resends the answer). */
 export type ScriptEstimate = Readonly<{ firstCall: CostEstimate; maximum: CostEstimate }>;
 
-type Prepared = Readonly<{ request: TextRequest; draft: Omit<DraftContext, 'voice'> }>;
+type Prepared = Readonly<{ request: TextRequest; draft: Omit<DraftContext, 'voice' | 'audience'> }>;
 type Context = Readonly<{ base: TextRequest; draft: DraftContext; target: ScriptTarget }>;
 type Attempt = Readonly<{ request: TextRequest; repairs: number; usage: ScriptUsage }>;
 type Review = Readonly<{ files?: ProjectFiles; problems: readonly string[] }>;
@@ -59,7 +61,7 @@ export class GenerateScript {
   /** The valid project is saved into `target.folder`; nothing is written there while the answers are invalid. */
   async run(idea: Idea, target: ScriptTarget): Promise<ScriptResult> {
     const { request, draft } = await this.#prepared(idea);
-    const context = { base: request, draft: { ...draft, voice: target.voice ?? DEFAULT_VOICE }, target };
+    const context = { base: request, draft: { ...draft, voice: target.voice ?? DEFAULT_VOICE, audience: target.audience }, target };
     return this.#attempt(context, { request, repairs: 0, usage: NO_USAGE });
   }
 

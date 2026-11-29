@@ -6,9 +6,12 @@ import type { Language } from '../values/Language.ts';
 
 type Code = ReturnType<Language['code']>;
 type Spoken = Readonly<{ text(): string; expression(): Expression | undefined; pose(): Pose | undefined }>;
-/** What the character brings: its voice style and personality (both optional). */
-export type Speaker = Readonly<{ style?: string; personality?: string }>;
-type Words = Readonly<{ expressions: Partial<Record<Expression, string>>; poses: Partial<Record<Pose, string>>; question: string; exclamation: string; hesitation: string; lead: string; like: string }>;
+/**
+ * What the character brings: its voice style and personality (both optional); `paced` (a project with an audience)
+ * also asks it for a lively pace.
+ */
+export type Speaker = Readonly<{ style?: string; personality?: string; paced?: boolean }>;
+type Words = Readonly<{ expressions: Partial<Record<Expression, string>>; poses: Partial<Record<Pose, string>>; question: string; exclamation: string; hesitation: string; lead: string; like: string; paced: string }>;
 
 const WORDS: Readonly<Record<Code, Words>> = {
   'pt-BR': {
@@ -18,7 +21,7 @@ const WORDS: Readonly<Record<Code, Words>> = {
     },
     poses: { 'hands-on-mouth': 'baixinho, como quem conta um segredo', celebrate: 'comemorando', 'hand-on-head': 'com aflição', shrug: 'meio sem jeito' },
     question: 'perguntando, com curiosidade, subindo o tom no fim', exclamation: 'com ênfase', hesitation: 'com hesitação nas reticências',
-    lead: 'Nesta fala:', like: 'como',
+    lead: 'Nesta fala:', like: 'como', paced: 'em ritmo de conversa animada, sem arrastar as palavras',
   },
   en: {
     expressions: {
@@ -27,7 +30,7 @@ const WORDS: Readonly<Record<Code, Words>> = {
     },
     poses: { 'hands-on-mouth': 'softly, like telling a secret', celebrate: 'celebrating', 'hand-on-head': 'distressed', shrug: 'a bit awkward' },
     question: 'asking, curious, rising at the end', exclamation: 'with emphasis', hesitation: 'hesitating at the ellipsis',
-    lead: 'In this line:', like: 'like',
+    lead: 'In this line:', like: 'like', paced: 'at a lively conversational pace, not drawn out',
   },
 };
 
@@ -52,12 +55,18 @@ function baseStyle(speaker: Speaker, language: Language, words: Words): string {
   return speaker.personality ? `${general}, ${words.like} ${speaker.personality}` : general;
 }
 
-/** The style instruction of a line: the character's, with the hints of the line after it when it has any. */
+const trimmed = (style: string): string => style.replace(/[.\s]+$/u, '');
+
+/**
+ * The style instruction of a line: the character's, with the hints of the line after it when it has any. A paced
+ * speaker's style also asks for a lively pace; unpaced, the style is exactly as it always was.
+ */
 export function deliveryStyle(line: Spoken, speaker: Speaker, language: Language): string {
   const words = WORDS[language.code()];
-  const base = baseStyle(speaker, language, words);
+  const character = baseStyle(speaker, language, words);
+  const base = speaker.paced === true ? `${trimmed(character)}, ${words.paced}` : character;
   const hints = hintsOf(line, words);
-  return hints.length ? `${base.replace(/[.\s]+$/u, '')}. ${words.lead} ${hints.join(', ')}.` : base;
+  return hints.length ? `${trimmed(base)}. ${words.lead} ${hints.join(', ')}.` : base;
 }
 
 const FASTER: ReadonlySet<Expression | undefined> = new Set(['excited', 'angry', 'scared', 'surprised']);
