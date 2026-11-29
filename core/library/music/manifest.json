@@ -1,1 +1,419 @@
-{ "tracks": [] }
+{
+  "tracks": [
+    {
+      "id": "lively-farmyard",
+      "names": {
+        "pt-BR": "Fazendinha animada",
+        "en": "Lively farmyard"
+      },
+      "moods": [
+        "happy",
+        "playful"
+      ],
+      "seconds": 99.07,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "defaultFor": [
+        "general"
+      ],
+      "file": "lively-farmyard.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Barnville.mp3",
+      "sha256": "c2a9dd409c14f65bd17e3637aded37aa8376b4a2d15e0dc93cba52ab4cef6522"
+    },
+    {
+      "id": "hopping-chick",
+      "names": {
+        "pt-BR": "Pintinho saltitante",
+        "en": "Hopping chick"
+      },
+      "moods": [
+        "happy",
+        "funny"
+      ],
+      "seconds": 166.65,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "hopping-chick.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Spring%20Chicken.mp3",
+      "sha256": "f524bdd292d2b136478a594dc1d0537fe665fa68771db8a95fbeee699b42ebe5"
+    },
+    {
+      "id": "fancy-family",
+      "names": {
+        "pt-BR": "Família chique",
+        "en": "Fancy family"
+      },
+      "moods": [
+        "funny",
+        "playful"
+      ],
+      "seconds": 66.55,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "fancy-family.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Fancy%20Family.mp3",
+      "sha256": "1dc95bc16a957bd3cda3bfe2131056c3b9e82f0f593289ef1925b0aa4891a38b"
+    },
+    {
+      "id": "sunny-morning",
+      "names": {
+        "pt-BR": "Manhã de sol",
+        "en": "Sunny morning"
+      },
+      "moods": [
+        "happy",
+        "calm"
+      ],
+      "seconds": 173.72,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "sunny-morning.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/chill/Adding%20the%20Sun.mp3",
+      "sha256": "fd296fe28378e3d95c2a961d5bc53e018d2014823715352db64473993bbc84f8"
+    },
+    {
+      "id": "pajama-mischief",
+      "names": {
+        "pt-BR": "Travessura de pijama",
+        "en": "Pajama mischief"
+      },
+      "moods": [
+        "playful",
+        "funny"
+      ],
+      "seconds": 95.41,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "pajama-mischief.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Llama%20in%20Pajama.mp3",
+      "sha256": "16b058cab70a302e049caf36347b9ea3348721121d7a65aa978cb535696dcf98"
+    },
+    {
+      "id": "big-bunny-pal",
+      "names": {
+        "pt-BR": "Amigo coelhão",
+        "en": "Big bunny pal"
+      },
+      "moods": [
+        "playful",
+        "tender"
+      ],
+      "seconds": 162.04,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "defaultFor": [
+        "kids"
+      ],
+      "file": "big-bunny-pal.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/My%20Giant%20Bunny%20Friend.mp3",
+      "sha256": "2850d098f39d2dd31adb9cbc237cc96ef1a3f63c7b0be4fc55ad6070e1c90044"
+    },
+    {
+      "id": "mischief-afoot",
+      "names": {
+        "pt-BR": "Arte em andamento",
+        "en": "Mischief afoot"
+      },
+      "moods": [
+        "playful",
+        "funny"
+      ],
+      "seconds": 42.68,
+      "loopable": true,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "mischief-afoot.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Comic%20Game%20Loop%20-%20Mischief.mp3",
+      "sha256": "a34a8c353d1f0554c715c44c28732aafe1db89745a1547faa985b252098f084e"
+    },
+    {
+      "id": "slapstick",
+      "names": {
+        "pt-BR": "Trapalhada",
+        "en": "Slapstick"
+      },
+      "moods": [
+        "funny"
+      ],
+      "seconds": 118.69,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "slapstick.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Wakka%20Wakka.mp3",
+      "sha256": "625aadc3869e77fdc2a9aa85527d7af1ae8c5a209567b79a6f051acef993fd52"
+    },
+    {
+      "id": "magic-cauldron",
+      "names": {
+        "pt-BR": "Caldeirão mágico",
+        "en": "Magic cauldron"
+      },
+      "moods": [
+        "curious",
+        "playful"
+      ],
+      "seconds": 93.23,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "magic-cauldron.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/fantasy/Brewing%20Potions.mp3",
+      "sha256": "95a7669d4a3d306090d4e3fed9568181add1c8bc7e42134b011c0d3b0b406752"
+    },
+    {
+      "id": "mystery-chest",
+      "names": {
+        "pt-BR": "Baú misterioso",
+        "en": "Mystery chest"
+      },
+      "moods": [
+        "curious",
+        "tense"
+      ],
+      "seconds": 66.33,
+      "loopable": false,
+      "audiences": [
+        "general"
+      ],
+      "file": "mystery-chest.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Attic%20Secrets.mp3",
+      "sha256": "e637b4093f99c2905bdf46b5dad417cad0f88b8072eea608e0acf9a00a500a11"
+    },
+    {
+      "id": "off-to-adventure",
+      "names": {
+        "pt-BR": "Rumo à aventura",
+        "en": "Off to adventure"
+      },
+      "moods": [
+        "adventure",
+        "epic"
+      ],
+      "seconds": 84.57,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "off-to-adventure.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/epic/Adventure.mp3",
+      "sha256": "dbd517441136154b1663d809bc3095373753c73a0092c6dd898e1ee26eec130b"
+    },
+    {
+      "id": "jungle-expedition",
+      "names": {
+        "pt-BR": "Expedição na selva",
+        "en": "Jungle expedition"
+      },
+      "moods": [
+        "adventure",
+        "curious"
+      ],
+      "seconds": 186.29,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "jungle-expedition.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/comedy/Jungle%20Mission.mp3",
+      "sha256": "5cb3efc9d6a49bc99cd0ac212999a063e2593571cda283da373e71c4b09b9aa9"
+    },
+    {
+      "id": "heroic-journey",
+      "names": {
+        "pt-BR": "Jornada heroica",
+        "en": "Heroic journey"
+      },
+      "moods": [
+        "adventure",
+        "epic"
+      ],
+      "seconds": 140.92,
+      "loopable": false,
+      "audiences": [
+        "general"
+      ],
+      "file": "heroic-journey.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/epic/Heroic%20Adventure.mp3",
+      "sha256": "588c6229fd8d26a383f1c987a082a85c521723754f2faec28e0001151dec563d"
+    },
+    {
+      "id": "riverside",
+      "names": {
+        "pt-BR": "Beira do rio",
+        "en": "Riverside"
+      },
+      "moods": [
+        "calm"
+      ],
+      "seconds": 165.22,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "riverside.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/misc/River%20Meditation.mp3",
+      "sha256": "801a6a23d0a67540db9b53afe2cec96383737e9b8b6dfb656695d575b8c49fb4"
+    },
+    {
+      "id": "gentle-piano",
+      "names": {
+        "pt-BR": "Piano carinhoso",
+        "en": "Gentle piano"
+      },
+      "moods": [
+        "tender",
+        "sad"
+      ],
+      "seconds": 95.75,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "gentle-piano.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/romantic/Lovely%20Piano%20Song.mp3",
+      "sha256": "d37c0d547ba4b8e3eb893a8b30d7f7142f7a8c40a2573d3f1b6b6fb0c3e1e4a4"
+    },
+    {
+      "id": "strange-lights",
+      "names": {
+        "pt-BR": "Luzes misteriosas",
+        "en": "Strange lights"
+      },
+      "moods": [
+        "tense",
+        "curious"
+      ],
+      "seconds": 176.55,
+      "loopable": false,
+      "audiences": [
+        "general"
+      ],
+      "file": "strange-lights.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/horror/Mysterious%20Lights.mp3",
+      "sha256": "1722e8c64c66ab351466ea5457e6d979d9fc3ee869b2d583203ce3388ea346e7"
+    },
+    {
+      "id": "after-the-rain",
+      "names": {
+        "pt-BR": "Depois da chuva",
+        "en": "After the rain"
+      },
+      "moods": [
+        "sad"
+      ],
+      "seconds": 95.73,
+      "loopable": false,
+      "audiences": [
+        "general"
+      ],
+      "file": "after-the-rain.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/scoring/After%20the%20End.mp3",
+      "sha256": "2afb9813f5d0d5c9f34863740b452177b4fe3841d1a49c8b55223ddd4d0c2dfd"
+    },
+    {
+      "id": "oath",
+      "names": {
+        "pt-BR": "Juramento",
+        "en": "Oath"
+      },
+      "moods": [
+        "epic"
+      ],
+      "seconds": 169.61,
+      "loopable": false,
+      "audiences": [
+        "general"
+      ],
+      "file": "oath.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/epic/Honor%20Bound.mp3",
+      "sha256": "b994381b5679588b61f8950fa5f5346e9d6799c669bec99ae86a57997e931897"
+    },
+    {
+      "id": "everyday-life",
+      "names": {
+        "pt-BR": "Dia a dia",
+        "en": "Everyday life"
+      },
+      "moods": [
+        "happy",
+        "calm"
+      ],
+      "seconds": 139.39,
+      "loopable": false,
+      "audiences": [
+        "general",
+        "kids"
+      ],
+      "file": "everyday-life.ogg",
+      "source": "FreePD",
+      "licence": "CC0-1.0",
+      "url": "https://a.ocv.me/pub/stuff/music/freepd/scoring/Slice%20of%20Life.mp3",
+      "sha256": "f7f00f2032781efea998477cbf82e753d04f0a4ee412322072888bc636bb9def"
+    }
+  ]
+}

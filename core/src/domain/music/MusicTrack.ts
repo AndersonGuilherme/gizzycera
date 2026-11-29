@@ -10,6 +10,8 @@ export type MusicTrack = Readonly<{
   moods: readonly Mood[];
   seconds: number;
   loopable: boolean;
+  /** Audiences whose videos this track's tone suits (e.g. no horror bed under a kids' cartoon). */
+  audiences: readonly Audience[];
   defaultFor?: readonly Audience[];
   file: string;
   source: string;

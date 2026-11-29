@@ -11,6 +11,7 @@ const trackSchema = z
     moods: z.array(z.enum(MOODS)).min(1),
     seconds: z.number().positive(),
     loopable: z.boolean(),
+    audiences: z.array(z.enum(AUDIENCES)).min(1),
     defaultFor: z.array(z.enum(AUDIENCES)).optional(),
     file: text,
     source: text,

@@ -23,6 +23,10 @@ export class DiskMusicLibrary implements MusicLibrary {
     return this.#tracks.find((track) => track.id === id);
   }
 
+  tracksFor(audience: Audience): readonly MusicTrack[] {
+    return this.#tracks.filter((track) => track.audiences.includes(audience));
+  }
+
   defaultFor(audience: Audience): MusicTrack | undefined {
     return this.#tracks.find((track) => track.defaultFor?.includes(audience));
   }

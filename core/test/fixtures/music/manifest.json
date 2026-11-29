@@ -6,6 +6,7 @@
       "moods": ["calm"],
       "seconds": 1,
       "loopable": true,
+      "audiences": ["general", "kids"],
       "defaultFor": ["kids"],
       "file": "silence.ogg",
       "source": "test fixture",
