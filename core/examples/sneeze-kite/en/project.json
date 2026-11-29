@@ -11,6 +11,7 @@
     "nina",
     "pino"
   ],
+  "audience": "kids",
   "voice": {
     "provider": "qwen",
     "model": "1.7b"
