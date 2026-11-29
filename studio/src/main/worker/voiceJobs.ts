@@ -1,4 +1,4 @@
-import type { SpokenSample } from '../ports/MediaCore.ts';
+import type { LineDone, SpokenSample } from '../ports/MediaCore.ts';
 import type { VoiceWork } from '../ports/VoiceWork.ts';
 import { setInterfaceLanguage, translate } from '../text.ts';
 import { MOST_MESSAGE, toVoiceWorker, type FromVoiceWorker, type ToVoiceWorker } from './voiceMessages.ts';
@@ -49,7 +49,7 @@ export class VoiceJobs {
 
   async #perform(job: Job, signal: AbortSignal): Promise<SpokenSample | undefined> {
     if (job.type === 'sample') return this.#work.sample(job.voice, job.request);
-    const onLine = (done: number, total: number, lineId: string) => this.#tell({ type: 'line', id: job.id, done, total, lineId });
+    const onLine = ({ done, total, lineId, slow }: LineDone) => this.#tell({ type: 'line', id: job.id, done, total, lineId, ...(slow === true ? { slow: true } : {}) });
     await this.#work.generate(job.folder, { only: job.only, key: job.key, signal, onLine });
     return undefined;
   }

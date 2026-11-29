@@ -271,6 +271,7 @@
   "voices.allDone": "Every line is up to date",
   "voices.generateAll": "Make all pending",
   "voices.progress": "line {done} of {total}",
+  "voices.stillSlow": "Lines still slow: {lines}",
   "voices.state.done": "up to date",
   "voices.state.stale": "out of date",
   "voices.state.missing": "no voice yet",

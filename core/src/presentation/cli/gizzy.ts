@@ -48,6 +48,7 @@ async function voice([folder]: readonly string[]): Promise<void> {
   const project = await projectRepository().load(path);
   const report = await generateVoices(path, project).run(project, showProgress);
   console.log(`${report.generated.length} gerada(s), ${report.skipped.length} já em dia`);
+  if (report.slow.length > 0) console.log(`AVISO falas ainda lentas: ${report.slow.join(', ')}`);
 }
 
 async function check([folder]: readonly string[]): Promise<void> {

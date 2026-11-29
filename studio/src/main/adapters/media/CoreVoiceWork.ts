@@ -1,5 +1,5 @@
 import type { VoiceProvider } from 'gizzycera-core/src/application/ports/VoiceProvider.ts';
-import type { SampleVoice, SpokenSample, VoiceJob } from '../../ports/MediaCore.ts';
+import type { LineDone, SampleVoice, SpokenSample, VoiceJob } from '../../ports/MediaCore.ts';
 import type { SampleRequest, VoiceWork } from '../../ports/VoiceWork.ts';
 import { voiceKeys } from './coreJobs.ts';
 import { coreCasting, coreLanguage, coreMain, coreWorkshop } from './mediaModules.ts';
@@ -21,7 +21,7 @@ export class CoreVoiceWork implements VoiceWork {
   async generate(folder: string, job: VoiceJob): Promise<void> {
     const [workshop, project] = [await this.#opened(), await (await coreMain()).projectRepository().load(folder)];
     const options = this.#standIn ? { voice: this.#standIn, whisper: false } : { keys: voiceKeys(job.key) };
-    const onProgress = ({ done, total, lineId }: Readonly<{ done: number; total: number; lineId: string }>) => job.onLine?.(done, total, lineId);
+    const onProgress = ({ done, total, lineId, slow }: LineDone) => job.onLine?.({ done, total, lineId, slow });
     const only = job.only === undefined ? undefined : [job.only];
     await workshop.lines(folder, project, options).run(project, onProgress, { only, force: job.only !== undefined, signal: job.signal });
   }

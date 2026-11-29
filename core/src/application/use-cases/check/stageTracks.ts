@@ -4,7 +4,7 @@ import type { Line } from '../../../domain/script/Line.ts';
 import type { ScenarioScene } from '../../../domain/script/Scene.ts';
 import { stageEventsOf, type StageEventJson } from '../../../domain/stage/StageEvents.ts';
 import { BeatText } from '../../../domain/timeline/BeatText.ts';
-import { DEFAULT_LINE_PAUSE, pauseAfter } from '../../../domain/timeline/LinePause.ts';
+import { linePauseOf, pauseAfter } from '../../../domain/timeline/LinePause.ts';
 import { lineHold } from '../../../domain/timeline/ReadingHold.ts';
 import { Fps } from '../../../domain/values/Time.ts';
 
@@ -42,7 +42,7 @@ function lineEvents(line: Line, start: number, spoken: number): StageEventJson[]
 
 // As `BuildTimeline` and `LineSegment` time it: the words, the hold of a line that opens its scene, then the pause.
 function timings(project: Project, lines: readonly Line[]): Map<Line, Timing> {
-  const [language, linePause] = [project.language(), project.voice().linePause ?? DEFAULT_LINE_PAUSE];
+  const [language, linePause] = [project.language(), linePauseOf(project.voice().linePause, project.audience())];
   return new Map(lines.map((line, index) => {
     const words = lineSeconds(line, language);
     const hold = lineHold(line, line.scene(), language)?.seconds ?? 0;

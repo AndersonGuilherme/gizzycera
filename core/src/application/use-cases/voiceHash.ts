@@ -2,11 +2,16 @@ import type { Project } from '../../domain/project/Project.ts';
 import type { Line } from '../../domain/script/Line.ts';
 import type { Character } from '../../domain/cast/Character.ts';
 import { deliveryPace, deliveryStyle } from '../../domain/speech/LineDelivery.ts';
+import { speechTargetOf } from '../../domain/speech/SpeechTarget.ts';
 import type { VoiceRequest, VoiceProvider } from '../ports/VoiceProvider.ts';
 import { hexDigest } from './hexDigest.ts';
 
-/** What the voice of a line would be made from now, and its hash (compared with the saved one). */
-export type CurrentVoice = Readonly<{ request: VoiceRequest; hash: string }>;
+/**
+ * What the voice of a line would be made from now, and its hash (compared with the saved one). `target`: the words per
+ * second a generated line of a project with an audience is sped up to; absent for an own recording or without audience.
+ */
+export type CurrentVoice = Readonly<{ request: VoiceRequest; hash: string; target?: number }>;
+type Source = Readonly<{ request: VoiceRequest; fingerprint: string; target: number | undefined }>;
 
 const sha1 = (text: string): Promise<string> => hexDigest('SHA-1', text);
 
@@ -31,19 +36,30 @@ function lineRequest(project: Project, line: Line): VoiceRequest {
 
 // Changing any of these fields re-records the line; the rest (pose, scene...) does not touch the voice. The model and
 // the provider fingerprint (a recording take) go in only when present, so the hash of a line without them is unchanged.
-function lineHash(project: Project, line: Line, source: Readonly<{ request: VoiceRequest; fingerprint: string }>): Promise<string> {
+function lineHash(project: Project, line: Line, source: Source): Promise<string> {
   const { provider, model, linePause } = project.voice();
-  const { request, fingerprint } = source;
+  const { request, fingerprint, target } = source;
   const language = request.language;
   const fields = [line.text(), request.text, request.voice, request.style ?? '', language.code(), provider];
   const tuning = [linePause === undefined ? '' : `pause ${linePause}`, request.pace === undefined ? '' : `pace ${request.pace}`, request.pitch === undefined ? '' : `pitch ${request.pitch}`];
-  const extras = [model, fingerprint, ...tuning].filter((field) => field);
+  const extras = [model, fingerprint, ...tuning, target === undefined ? '' : `target ${target}`].filter((field) => field);
   return sha1([...fields, ...extras].join('|'));
+}
+
+// The pace a generated line aims at: the audience's, scaled by the character (a slow turtle aims lower). The person's own
+// recording is never sped up, so it has none (and its hash does not change with the audience).
+async function paceTarget(project: Project, line: Line, source: Readonly<{ voice: VoiceProvider; request: VoiceRequest }>): Promise<number | undefined> {
+  const target = speechTargetOf(project.audience(), project.language());
+  if (target === undefined || (await source.voice.recorded?.(source.request)) === true) return undefined;
+  const { paceScale } = project.cast().character(line.speaker()).voice();
+  return Math.round(target * (paceScale ?? 1) * 100) / 100;
 }
 
 /** The request of the line for the project voice and its hash: the same line, voice and settings give the same hash. */
 export async function currentVoice(project: Project, line: Line, voice: VoiceProvider): Promise<CurrentVoice> {
   const request = lineRequest(project, line);
   const fingerprint = (await voice.fingerprint?.(request)) ?? '';
-  return { request, hash: await lineHash(project, line, { request, fingerprint }) };
+  const target = await paceTarget(project, line, { voice, request });
+  const hash = await lineHash(project, line, { request, fingerprint, target });
+  return target === undefined ? { request, hash } : { request, hash, target };
 }

@@ -28,6 +28,11 @@ export class RecordingVoice implements VoiceProvider {
     return createHash('sha1').update(await readFile(realPathInside(this.#folder, path))).digest('hex');
   }
 
+  // Every line is the person's own recording.
+  async recorded(): Promise<boolean> {
+    return true;
+  }
+
   #pathOf(request: VoiceRequest): string {
     return join(this.#folder, 'recordings', `${request.lineId}.wav`);
   }

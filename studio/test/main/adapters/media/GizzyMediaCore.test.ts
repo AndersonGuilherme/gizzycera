@@ -60,7 +60,7 @@ test('a scene image: estimate, then made by the painter, saved and linked; the s
 test('the voices: every pending line, then one line again; an own take makes its line from the take', async () => {
   await withProject(async (folder) => {
     const lines: string[] = [];
-    await core.generateVoices(folder, { onLine: (_done, _total, lineId) => lines.push(lineId) });
+    await core.generateVoices(folder, { onLine: ({ lineId }) => lines.push(lineId) });
     assert.deepEqual(lines, ['1', '2']);
     assert.deepEqual((await core.items(folder)).voices, { stale: [], missing: [] });
     const before = voice.requests.length;

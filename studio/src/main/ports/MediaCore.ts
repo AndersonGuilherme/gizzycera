@@ -29,8 +29,10 @@ export type ImageJob = Readonly<{
   queued?: (write: () => Promise<void>) => Promise<void>;
 }>;
 export type ImageCost = Readonly<{ model: string; pending: number; dollars: number | null }>;
+/** One line of a voice job done (`done` of `total`); `slow`: made and, even sped up to the audience pace, still clearly slow. */
+export type LineDone = Readonly<{ done: number; total: number; lineId: string; slow?: boolean }>;
 /** The lines to make (`only` one, made again; or every pending one), the paid voice's key, cancel and progress. */
-export type VoiceJob = Readonly<{ only?: string; key?: string; signal?: AbortSignal; onLine?: (done: number, total: number, lineId: string) => void }>;
+export type VoiceJob = Readonly<{ only?: string; key?: string; signal?: AbortSignal; onLine?: (line: LineDone) => void }>;
 
 /** Core's cast, scenarios and voices stages as the Studio uses them. */
 export interface MediaCore {

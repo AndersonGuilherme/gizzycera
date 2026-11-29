@@ -20,4 +20,6 @@ test('what the voice worker answers: a line done, the end (with a sample\'s audi
   assert.equal(fromVoiceWorker.safeParse({ type: 'failed', id: 1, message: 'sem modelo' }).success, true);
   assert.equal(fromVoiceWorker.safeParse({ type: 'ended', id: 2, sample: { ...sample, wav: 'AAA' } }).success, false);
   assert.equal(fromVoiceWorker.safeParse({ type: 'line', id: 1 }).success, false);
+  assert.equal(fromVoiceWorker.safeParse({ type: 'line', id: 1, done: 1, total: 2, lineId: '1', slow: true }).success, true);
+  assert.equal(fromVoiceWorker.safeParse({ type: 'line', id: 1, done: 1, total: 2, lineId: '1', slow: 'sim' }).success, false);
 });

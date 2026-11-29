@@ -22,7 +22,7 @@ class SteppedWork implements VoiceWork {
     for (const lineId of ['1', '2']) {
       job.signal?.throwIfAborted();
       await new Promise<void>((resolve) => this.#steps.push(resolve));
-      job.onLine?.(Number(lineId), 2, lineId);
+      job.onLine?.({ done: Number(lineId), total: 2, lineId, slow: lineId === '2' }); // the second line stays slow after the pace correction
     }
   }
 
@@ -40,7 +40,7 @@ function jobsWith(work: VoiceWork) {
   return { jobs: new VoiceJobs(work, (message) => told.push(message)), told };
 }
 
-test('a lines job: each line done is told, then its end; the key reaches the work, not the messages', async () => {
+test('a lines job: each line done is told (a slow one as slow), then its end; the key reaches the work, not the messages', async () => {
   const work = new SteppedWork();
   const { jobs, told } = jobsWith(work);
   jobs.receive({ type: 'voices', id: 1, folder: '/p', key: 'segredo', language: 'pt-BR' });
@@ -51,7 +51,7 @@ test('a lines job: each line done is told, then its end; the key reaches the wor
   await settle();
   assert.deepEqual(told, [
     { type: 'line', id: 1, done: 1, total: 2, lineId: '1' },
-    { type: 'line', id: 1, done: 2, total: 2, lineId: '2' },
+    { type: 'line', id: 1, done: 2, total: 2, lineId: '2', slow: true },
     { type: 'ended', id: 1 },
   ]);
   assert.equal(work.jobs[0]!.job.key, 'segredo');

@@ -4,8 +4,11 @@ import type { Expression } from './PoseAndExpression.ts';
 
 export type ParameterValue = string | number | boolean;
 
-/** `pitch`: semitones the voice is raised (+) or lowered (−) after it is made, keeping its timbre (−6 to 6). */
-export type CharacterVoice = Readonly<{ id: string; style?: string; pitch?: number }>;
+/**
+ * `pitch`: semitones the voice is raised (+) or lowered (−) after it is made, keeping its timbre (−6 to 6);
+ * `paceScale`: how much of the audience speech pace this character aims at (a slow turtle 0.7; 0.5 to 1.2).
+ */
+export type CharacterVoice = Readonly<{ id: string; style?: string; pitch?: number; paceScale?: number }>;
 
 /** `parameters` already validated by the rig, with defaults applied. Without `rig`, only the narrator (a voice without a body). */
 export type CharacterProfile = Readonly<{

@@ -35,3 +35,9 @@ test('an unknown rig, and a body without rig that is not the narrator', () => {
   assert.equal(characterProblems(withoutRig, catalog)[0]!.path, 'rig');
   assert.deepEqual(characterProblems({ id: 'narrator', name: 'Narrador', voice: { id: 'ryan' }, defaultExpression: 'neutral' }, catalog), []);
 });
+
+test('a voice pace scale goes from 0.5 to 1.2 (a slow turtle 0.7)', () => {
+  assert.deepEqual(characterProblems({ ...valid, voice: { id: 'vivian', paceScale: 0.7 } }, catalog), []);
+  assert.equal(characterProblems({ ...valid, voice: { id: 'vivian', paceScale: 0.3 } }, catalog)[0]!.path, 'voice.paceScale');
+  assert.equal(characterProblems({ ...valid, voice: { id: 'vivian', paceScale: 1.5 } }, catalog)[0]!.path, 'voice.paceScale');
+});

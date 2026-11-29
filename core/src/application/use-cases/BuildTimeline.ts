@@ -4,7 +4,7 @@ import type { SoundEffectJson, CharacterJson, VideoProps, SegmentJson } from '..
 import { SceneSequence } from '../../domain/timeline/SceneSequence.ts';
 import type { LineVoice } from '../../domain/timeline/LineTimings.ts';
 import { LineSegment } from '../../domain/timeline/LineSegment.ts';
-import { DEFAULT_LINE_PAUSE, pauseAfter } from '../../domain/timeline/LinePause.ts';
+import { linePauseOf, pauseAfter } from '../../domain/timeline/LinePause.ts';
 import type { Project } from '../../domain/project/Project.ts';
 import type { Line } from '../../domain/script/Line.ts';
 import { Fps } from '../../domain/values/Time.ts';
@@ -66,7 +66,7 @@ export class BuildTimeline {
 // The lines in sequence: the scene carries from one to the next and each segment starts where the previous one ends.
 function buildSegments(lines: readonly Line[], voices: readonly LineVoice[], project: Project): Assembly {
   const context = { cast: project.cast(), language: project.language() };
-  const linePause = project.voice().linePause ?? DEFAULT_LINE_PAUSE;
+  const linePause = linePauseOf(project.voice().linePause, project.audience());
   const scenes = new SceneSequence();
   const assembly: Assembly = { segments: [], soundEffects: [], totalFrames: 0 };
   lines.forEach((line, index) => {

@@ -56,7 +56,7 @@ test('changing the text of one line regenerates only that line', async () => {
   await useCase.run(project());
   const report = await useCase.run(project({ texts: ['Oi, eu sou a Ana.', 'Hoje vamos aprender muito.'] }));
   assert.equal(voice.calls, 3);
-  assert.deepEqual(report, { generated: ['2'], skipped: ['1'] });
+  assert.deepEqual(report, { generated: ['2'], skipped: ['1'], slow: [] });
 });
 
 test('changing style, pronunciation or provider regenerates', async () => {
@@ -83,7 +83,7 @@ test('a new take of a recording (another fingerprint from the provider) regenera
   await useCase.run(project({ provider: 'recording' }));
   voice.fingerprints = { '1': 'take-2', '2': 'take-1' };
   const report = await useCase.run(project({ provider: 'recording' }));
-  assert.deepEqual(report, { generated: ['1'], skipped: ['2'] });
+  assert.deepEqual(report, { generated: ['1'], skipped: ['2'], slow: [] });
 });
 
 test('the request uses the pronunciation, voice, style and language', async () => {
@@ -119,10 +119,10 @@ test('progress is reported for every line', async () => {
   await useCase.run(project(), (progress) => warnings.push(progress));
   await useCase.run(project(), (progress) => warnings.push(progress));
   assert.deepEqual(warnings, [
-    { done: 1, total: 2, lineId: '1', generated: true },
-    { done: 2, total: 2, lineId: '2', generated: true },
-    { done: 1, total: 2, lineId: '1', generated: false },
-    { done: 2, total: 2, lineId: '2', generated: false },
+    { done: 1, total: 2, lineId: '1', generated: true, slow: false },
+    { done: 2, total: 2, lineId: '2', generated: true, slow: false },
+    { done: 1, total: 2, lineId: '1', generated: false, slow: false },
+    { done: 2, total: 2, lineId: '2', generated: false, slow: false },
   ]);
 });
 
@@ -170,7 +170,7 @@ test('changing the lexicon regenerates only the lines it affects; without a lexi
   await useCase.run(project({ texts, lexicon: Lexicon.EMPTY }));
   assert.equal(voice.calls, 2);
   const report = await useCase.run(project({ texts, lexicon: Lexicon.of({ deploy: 'diplói' }) }));
-  assert.deepEqual(report, { generated: ['1'], skipped: ['2'] });
+  assert.deepEqual(report, { generated: ['1'], skipped: ['2'], slow: [] });
 });
 
 test('the pause the voice made at a comma is stretched to the project pause share (0.4 × linePause)', async () => {

@@ -58,7 +58,7 @@ export class FakeMediaCore implements MediaCore {
 
   async generateVoices(_folder: string, job: VoiceJob): Promise<void> {
     this.voiceJobs.push(job);
-    job.onLine?.(1, 1, job.only ?? '1');
+    job.onLine?.({ done: 1, total: 1, lineId: job.only ?? '1' });
     await this.during(job);
     job.signal?.throwIfAborted();
   }

@@ -58,11 +58,22 @@ test('the worker is opened on the first job only, and kept for the next ones', a
   assert.deepEqual(channels[0]!.sent.map(({ id }) => id), [1, 2]);
 });
 
+test('a line still slow after the pace correction reaches onLine as slow', async () => {
+  const { work, channels } = runner();
+  const slow: boolean[] = [];
+  const job = work.generate('/p', { onLine: ({ slow: isSlow }) => slow.push(isSlow === true) });
+  channels[0]!.answer({ type: 'line', id: 1, done: 1, total: 2, lineId: '1', slow: true });
+  channels[0]!.answer({ type: 'line', id: 1, done: 2, total: 2, lineId: '2' });
+  channels[0]!.answer({ type: 'ended', id: 1 });
+  await job;
+  assert.deepEqual(slow, [true, false]);
+});
+
 test('a lines job: each line reaches onLine; it ends only when the worker says it ended', async () => {
   const { work, channels } = runner();
   const lines: string[] = [];
   let ended = false;
-  const job = work.generate('/p', { only: '2', key: 'k', onLine: (_done, _total, lineId) => lines.push(lineId) }).then(() => (ended = true));
+  const job = work.generate('/p', { only: '2', key: 'k', onLine: ({ lineId }) => lines.push(lineId) }).then(() => (ended = true));
   const channel = channels[0]!;
   assert.deepEqual(channel.sent[0], { type: 'voices', id: 1, folder: '/p', only: '2', key: 'k', language: 'pt-BR' });
   channel.answer({ type: 'line', id: 1, done: 1, total: 1, lineId: '2' });

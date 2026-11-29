@@ -1,7 +1,10 @@
 import type { Audio } from '../../domain/speech/Audio.ts';
 import type { WordJson } from '../../domain/speech/WordJson.ts';
 
-/** What is saved for each line, in `voice/<id>.json`; the audio is in `file` (`voice/<id>.wav`). */
+/**
+ * What is saved for each line, in `voice/<id>.json`; the audio is in `file` (`voice/<id>.wav`). `paceFactor` (the
+ * speed-up applied) and `wordsPerSecond` (the pace after it): only for a generated line of a project with an audience.
+ */
 export type RecordedVoice = {
   file: string;
   hash: string;
@@ -9,6 +12,8 @@ export type RecordedVoice = {
   envelope: number[];
   visemes: string;
   words?: WordJson[];
+  paceFactor?: number;
+  wordsPerSecond?: number;
 };
 
 /** Path of the line audio, relative to the project folder. */

@@ -96,7 +96,7 @@ export class WorkerVoiceWork implements VoiceWork {
   #answer(message: FromVoiceWorker): void {
     const pending = this.#pending.get(message.id);
     if (!pending) return;
-    if (message.type === 'line') return pending.job?.onLine?.(message.done, message.total, message.lineId);
+    if (message.type === 'line') return pending.job?.onLine?.({ done: message.done, total: message.total, lineId: message.lineId, slow: message.slow === true });
     this.#pending.delete(message.id);
     this.#settle(pending, message);
     this.#closeWhenIdle();

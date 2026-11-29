@@ -10,6 +10,7 @@ import { characterOf, projectVoiceOf } from './castFiles.ts';
 import { refuseWithoutModel, type LocalVoiceReady } from './localVoice.ts';
 import { mediaUrlOf } from './mediaUrls.ts';
 import { OneJob } from './OneJob.ts';
+import { voiceProgress } from './voiceProgress.ts';
 import { castIdsOf, lineIn, projectOf, scriptOf, type ScriptLine } from './projectJson.ts';
 
 /** `saves`: each folder's writes in turn (shared with the script editor); `keyOf` reads a paid voice's key in main. */
@@ -109,14 +110,13 @@ export class VoiceService {
 
   // Inside the job: the lines made, with progress; the end is told once the work really ends (a screen opened later reloads).
   async #made(path: string, lineId: string | undefined, signal: AbortSignal): Promise<VoicesDocument> {
-    let last: VoiceProgress = { done: 0, total: 0, lineId: lineId ?? '' };
+    const progress = voiceProgress(this.#dependencies.progress, lineId ?? '');
     try {
       const key = await this.#key(path);
-      const onLine = (done: number, total: number, line: string) => this.#dependencies.progress((last = { done, total, lineId: line }));
-      await this.#dependencies.core.generateVoices(path, { only: lineId, key, signal, onLine });
+      await this.#dependencies.core.generateVoices(path, { only: lineId, key, signal, onLine: progress.line });
       return await this.read(path);
     } finally {
-      this.#dependencies.progress({ ...last, ended: true });
+      progress.ended();
     }
   }
 

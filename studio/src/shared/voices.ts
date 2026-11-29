@@ -29,8 +29,11 @@ export type VoicesDocument = Readonly<{
   generating: boolean;
 }>;
 
-/** One line made (`done` of `total`); `ended`: the job is over (made, failed or cancelled), the last counts kept. */
-export type VoiceProgress = Readonly<{ done: number; total: number; lineId: string; ended?: boolean }>;
+/**
+ * One line made (`done` of `total`); `ended`: the job is over (made, failed or cancelled), the last counts kept;
+ * `slow`: the lines of this job still clearly slower than the audience pace, even sped up (absent: none).
+ */
+export type VoiceProgress = Readonly<{ done: number; total: number; lineId: string; ended?: boolean; slow?: readonly string[] }>;
 export const VOICES_PROGRESS_EVENT = 'voices.progress';
 /** The most a recorded take may weigh (about 10 minutes of 16-bit mono at 48 kHz). */
 export const MAXIMUM_RECORDING_BYTES = 60 * 1024 * 1024;

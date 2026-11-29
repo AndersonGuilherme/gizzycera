@@ -13,14 +13,25 @@ import { VoiceRow, type LineActions } from './VoiceRow.tsx';
 type Props = Readonly<{ api: GizzyApi; folder: string }>;
 type Stage = ReturnType<typeof useStageDocument<VoicesDocument>>;
 
-// The job's progress; when it ends the document is read again (a job started before this screen opened ends here too).
-function useProgress(api: GizzyApi, onEnded: () => void): VoiceProgress | null {
-  const [progress, setProgress] = useState<VoiceProgress | null>(null);
+type Steps = Readonly<{ progress: VoiceProgress | null; slow: readonly string[] }>;
+
+// The job's progress and its lines still slow (kept after the end); when it ends the document is read again (a job
+// started before this screen opened ends here too).
+function useProgress(api: GizzyApi, onEnded: () => void): Steps {
+  const [steps, setSteps] = useState<Steps>({ progress: null, slow: [] });
   useEffect(() => api.voices.onProgress((step) => {
-    setProgress(step.ended ? null : step);
+    setSteps({ progress: step.ended ? null : step, slow: step.slow ?? [] });
     if (step.ended) onEnded();
   }), [api, onEnded]);
-  return progress;
+  return steps;
+}
+
+// The lines that, even sped up to the audience pace, are still slow: by their number in the script.
+function SlowLines({ slow, document }: Readonly<{ slow: readonly string[]; document: VoicesDocument }>) {
+  const translate = useTranslate();
+  if (slow.length === 0) return null;
+  const numberOf = (lineId: string) => String(document.lines.find((line) => line.lineId === lineId)?.number ?? lineId);
+  return <p className="warning-text" data-testid="voices-slow">{translate('voices.stillSlow', { lines: slow.map(numberOf).join(', ') })}</p>;
 }
 
 function Progress({ progress }: Readonly<{ progress: VoiceProgress }>) {
@@ -33,7 +44,7 @@ function Progress({ progress }: Readonly<{ progress: VoiceProgress }>) {
   );
 }
 
-type PendingProps = Readonly<{ document: VoicesDocument; stage: Stage; api: GizzyApi; working: boolean; progress: VoiceProgress | null }>;
+type PendingProps = Readonly<{ document: VoicesDocument; stage: Stage; api: GizzyApi; working: boolean; steps: Steps }>;
 
 // A paid voice asks first, with what the pending lines cost; the local voice and a recording start at once.
 function PaidConfirm({ open, document, onYes, onNo }: Readonly<{ open: boolean; document: VoicesDocument; onYes: () => void; onNo: () => void }>) {
@@ -47,7 +58,7 @@ function PaidConfirm({ open, document, onYes, onNo }: Readonly<{ open: boolean; 
   );
 }
 
-function Pending({ document, stage, api, working, progress }: PendingProps) {
+function Pending({ document, stage, api, working, steps: { progress, slow } }: PendingProps) {
   const translate = useTranslate();
   const [asking, setAsking] = useState(false);
   const generate = () => void stage.apply(api.voices.generate(document.folder));
@@ -56,6 +67,7 @@ function Pending({ document, stage, api, working, progress }: PendingProps) {
     <section className="card voices-pending" data-testid="voices-pending">
       <p><b>{translate(document.pending > 0 ? 'voices.pending' : 'voices.allDone', { count: document.pending })}</b> · {translate(`voiceProvider.${document.provider}`)} · <span data-testid="voices-cost">{costText(document.dollars, translate)}</span></p>
       {working && progress && <Progress progress={progress} />}
+      <SlowLines slow={slow} document={document} />
       <div className="dialog-actions">
         {working && <button type="button" className="chalk-button" data-testid="voices-cancel" onClick={() => void api.voices.cancel()}>{translate('common.cancel')}</button>}
         <button type="button" className="chalk-button primary" data-testid="voices-generate-all" disabled={working || document.pending === 0} onClick={onGenerate}>{translate('voices.generateAll')}</button>
@@ -83,7 +95,7 @@ export function VoicesScreen({ api, folder }: Props) {
   const translate = useTranslate();
   const load = useCallback(() => api.voices.read(folder), [api, folder]);
   const stage = useStageDocument(load);
-  const progress = useProgress(api, stage.reload);
+  const steps = useProgress(api, stage.reload);
   const recorder = useRecorder();
   const { document, failure } = stage;
   if (!document) return failure ? <main className="board"><FailurePanel failure={failure} /></main> : <p className="hint">{translate('editor.loading')}</p>;
@@ -92,7 +104,7 @@ export function VoicesScreen({ api, folder }: Props) {
   return (
     <main className="board wide stage-screen" data-testid="voices-screen">
       <ScreenHead title={translate('voices.title')} hint={translate('voices.hint')} stages={document.stages} />
-      <Pending document={document} stage={stage} api={api} working={working} progress={progress} />
+      <Pending document={document} stage={stage} api={api} working={working} steps={steps} />
       {failure && <FailurePanel failure={failure} />}
       {recorder.failure && <p className="warning-text" role="alert">{translate('voices.micFailed', { reason: recorder.failure })}</p>}
       <ol className="voice-list" data-testid="voice-list">{document.lines.map((line) => <VoiceRow key={line.lineId} line={line} busy={working} recording={recorder.recording} actions={actions} />)}</ol>

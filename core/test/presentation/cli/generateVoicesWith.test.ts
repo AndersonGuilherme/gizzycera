@@ -29,5 +29,5 @@ test('the Studio voices: a line the person recorded comes from the take, the oth
   assert.ok(Math.abs(saved.durationSeconds - 1) < 0.1, 'the take, trimmed and normalized');
   await writeFile(join(folder, 'recordings', '1.wav'), toWav(Audio.of(take.samples().subarray(0, 12000), 24000)));
   const second = await generateVoicesWith(folder, project, { voice, whisper: false }).run(project);
-  assert.deepEqual(second, { generated: ['1'], skipped: ['2'] });
+  assert.deepEqual(second, { generated: ['1'], skipped: ['2'], slow: [] });
 });

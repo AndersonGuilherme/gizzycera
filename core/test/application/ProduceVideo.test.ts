@@ -34,7 +34,7 @@ function dependencies({ report = clean, log = [], renderer = new FakeRenderer(lo
   return {
     repository: { load: async () => (log.push('load'), PROJECT) },
     check: { run: () => (log.push('check'), report) },
-    voices: () => ({ run: async () => (log.push('voices'), { generated: [], skipped: [] }) }),
+    voices: () => ({ run: async () => (log.push('voices'), { generated: [], skipped: [], slow: [] }) }),
     render: new RenderVideo({ build, renderer, captions: writer }),
   };
 }

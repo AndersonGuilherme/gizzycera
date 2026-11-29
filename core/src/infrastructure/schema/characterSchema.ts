@@ -13,7 +13,9 @@ export const characterSchema = z
     name: nonEmptyText,
     rig: nonEmptyText.transform(currentRigId).optional(),
     parameters: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).default({}),
-    voice: z.object({ id: nonEmptyText, style: nonEmptyText.optional(), pitch: z.number().min(-6).max(6).optional() }).strict(),
+    voice: z
+      .object({ id: nonEmptyText, style: nonEmptyText.optional(), pitch: z.number().min(-6).max(6).optional(), paceScale: z.number().min(0.5).max(1.2).optional() })
+      .strict(),
     personality: z.string().optional(),
     defaultExpression: z.enum(EXPRESSIONS),
   })

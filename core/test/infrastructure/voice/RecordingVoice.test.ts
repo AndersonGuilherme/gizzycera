@@ -35,3 +35,7 @@ test('the fingerprint is the content of the recording: a new take changes it, a 
   assert.notEqual(await voice.fingerprint(request('5')), first);
   assert.equal(await voice.fingerprint(request('404')), '');
 });
+
+test('every line of RecordingVoice is the person\'s own recording', async () => {
+  assert.equal(await new RecordingVoice(folder).recorded(), true);
+});

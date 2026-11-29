@@ -35,6 +35,11 @@ export class OwnRecordingFirst implements VoiceProvider {
     return `recording:${createHash('sha1').update(await readFile(realPathInside(this.#folder, take))).digest('hex')}`;
   }
 
+  // A line with its own take is the person's recording; the others come from the inner voice (a generated one).
+  async recorded(request: VoiceRequest): Promise<boolean> {
+    return existsSync(this.#takeOf(request));
+  }
+
   estimate(request: VoiceRequest): CostEstimate {
     if (existsSync(this.#takeOf(request))) return CostEstimate.ZERO;
     return this.#voice.estimate?.(request) ?? CostEstimate.ZERO;

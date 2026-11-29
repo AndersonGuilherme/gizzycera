@@ -15,6 +15,8 @@ export interface VoiceProvider {
    * there generates the line again. Absent or empty: nothing beyond the request.
    */
   fingerprint?(request: VoiceRequest): Promise<string>;
+  /** True when the line comes from the person's own recording: never sped up. Absent: false. */
+  recorded?(request: VoiceRequest): Promise<boolean>;
   /** What generating the line costs, before calling (the text the service bills, its model). Absent: free (local). */
   estimate?(request: VoiceRequest): CostEstimate;
 }

@@ -36,10 +36,10 @@ test('only: just the named lines are looked at (a current one is kept)', async (
   const { voice, useCase } = build();
   const progress: Progress[] = [];
   const report = await useCase.run(project(), (step) => progress.push(step), { only: ['2'] });
-  assert.deepEqual(report, { generated: ['2'], skipped: [] });
-  assert.deepEqual(progress, [{ done: 1, total: 1, lineId: '2', generated: true }]);
+  assert.deepEqual(report, { generated: ['2'], skipped: [], slow: [] });
+  assert.deepEqual(progress, [{ done: 1, total: 1, lineId: '2', generated: true, slow: false }]);
   const again = await useCase.run(project(), undefined, { only: ['2'] });
-  assert.deepEqual(again, { generated: [], skipped: ['2'] });
+  assert.deepEqual(again, { generated: [], skipped: ['2'], slow: [] });
   assert.equal(voice.calls, 1);
 });
 
@@ -47,7 +47,7 @@ test('force: the named line is made again even when its hash is current', async 
   const { voice, useCase } = build();
   await useCase.run(project());
   const report = await useCase.run(project(), undefined, { only: ['3'], force: true });
-  assert.deepEqual(report, { generated: ['3'], skipped: [] });
+  assert.deepEqual(report, { generated: ['3'], skipped: [], slow: [] });
   assert.equal(voice.calls, 4);
 });
 
@@ -64,5 +64,5 @@ test('a cancel stops before the next line: what was made is kept, nothing more i
   await assert.rejects(run, { name: 'AbortError' });
   assert.equal(voice.calls, 1);
   const rest = await useCase.run(project());
-  assert.deepEqual(rest, { generated: ['2', '3'], skipped: ['1'] });
+  assert.deepEqual(rest, { generated: ['2', '3'], skipped: ['1'], slow: [] });
 });

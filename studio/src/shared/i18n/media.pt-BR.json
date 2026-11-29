@@ -271,6 +271,7 @@
   "voices.allDone": "Todas as falas estão em dia",
   "voices.generateAll": "Gerar todas as pendentes",
   "voices.progress": "fala {done} de {total}",
+  "voices.stillSlow": "Falas ainda lentas: {lines}",
   "voices.state.done": "em dia",
   "voices.state.stale": "desatualizada",
   "voices.state.missing": "sem voz",
