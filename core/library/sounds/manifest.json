@@ -1,0 +1,53 @@
+{
+  "sounds": [
+    {
+      "id": "ding",
+      "file": "ding.wav",
+      "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
+      "licence": "own",
+      "sha256": "e72494dcb6d9f6121e2bcfeccebecff82300fa1add10cc5d0e2533b12658aefd"
+    },
+    {
+      "id": "dings",
+      "file": "dings.wav",
+      "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
+      "licence": "own",
+      "sha256": "66fef2e53e7679303ca41b3ffe6d6ee7e184642ed8928e238ec8831d91999872"
+    },
+    {
+      "id": "error",
+      "file": "error.wav",
+      "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
+      "licence": "own",
+      "sha256": "2bf63447a194dbb9d7ba825d51e5b412007a1905e56d6faec44d08af7158e767"
+    },
+    {
+      "id": "pop",
+      "file": "pop.wav",
+      "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
+      "licence": "own",
+      "sha256": "81b9ef99708373996278ee0f8cc8f69bc094e840317126d7f84d6d80a60cc8dc"
+    },
+    {
+      "id": "success",
+      "file": "success.wav",
+      "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
+      "licence": "own",
+      "sha256": "fc1c3e6f2dfaa1d5bf9cc77e2ea05e12aced4b6375888f0927e9026f075f5ae2"
+    },
+    {
+      "id": "tick",
+      "file": "tick.wav",
+      "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
+      "licence": "own",
+      "sha256": "f5c3a92795392ffdf8e1fa441b65be2b323c29e75ec7f56c162404911b917843"
+    },
+    {
+      "id": "whoosh",
+      "file": "whoosh.wav",
+      "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
+      "licence": "own",
+      "sha256": "67030f9f1f9777e3d31d649ae47f0d34ab12a7c77b66e115f893e5dd66e7305b"
+    }
+  ]
+}

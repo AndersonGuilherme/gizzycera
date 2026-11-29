@@ -1,0 +1,16 @@
+{
+  "tracks": [
+    {
+      "id": "quiet",
+      "names": { "pt-BR": "Quieto", "en": "Quiet" },
+      "moods": ["calm"],
+      "seconds": 1,
+      "loopable": true,
+      "defaultFor": ["kids"],
+      "file": "silence.ogg",
+      "source": "test fixture",
+      "licence": "own",
+      "sha256": "508cc6c61deb841e6f621cbccdebc01e7579269eb6baeb5f26830b8dd0e37f4c"
+    }
+  ]
+}
