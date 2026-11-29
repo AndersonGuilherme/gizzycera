@@ -295,6 +295,12 @@ test('captionStyle is optional: without it the format picks the default, with it
   assert.equal((await loadWith('project.json', (json) => ({ ...omit(json), format: 'lesson' }))).captionStyle(), 'blocks');
   assert.equal((await loadWithProject({ captionStyle: 'blocks' })).captionStyle(), 'blocks');
 });
+test('audience is absent by default, accepts general and kids and refuses anything else', async () => {
+  assert.equal((await loadWithProject({})).audience(), undefined);
+  assert.equal((await loadWithProject({ audience: 'kids' })).audience(), 'kids');
+  await assert.rejects(loadWithProject({ audience: 'teens' }), /project\.json › audience/);
+});
+
 test('captionCase is upper by default, accepts asWritten and refuses anything else', async () => {
   assert.equal((await loadWithProject({})).captionCase(), 'upper');
   assert.equal((await loadWithProject({ captionCase: 'asWritten' })).captionCase(), 'asWritten');

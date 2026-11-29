@@ -7,6 +7,7 @@ import type { ImageProviderName } from '../ai/ImageProviderName.ts';
 import { DEFAULT_IMAGE_STYLE, type ImageStyle } from '../scenario/ImageStyle.ts';
 import { captionCaseOf, type CaptionCase } from '../caption/CaptionCase.ts';
 import { motionModeOf, type MotionMode } from '../camera/MotionMode.ts';
+import type { Audience } from './Audience.ts';
 
 export const FORMATS = ['story', 'lesson'] as const;
 export type Format = (typeof FORMATS)[number];
@@ -39,6 +40,8 @@ export type ProjectProfile = Readonly<{
   lessonFrame?: boolean;
   /** Optional: how much the camera may move (without it, `standard`, already safe; `gentle` is calmer). */
   motion?: MotionMode;
+  /** Optional: who watches (general or kids); it sets the speech pace target, and later the cut pace and music level. Without it, today's behaviour. */
+  audience?: Audience;
   voice: ProjectVoice;
   /** Optional: the style of the AI-generated scenarios (without it, `DEFAULT_IMAGE_STYLE`). */
   style?: ImageStyle;
@@ -109,6 +112,11 @@ export class Project {
   /** How much the camera may move (declared, or standard). */
   motion(): MotionMode {
     return motionModeOf(this.#profile.motion);
+  }
+
+  /** Who watches, when declared. */
+  audience(): Audience | undefined {
+    return this.#profile.audience;
   }
 
   voice(): ProjectVoice {

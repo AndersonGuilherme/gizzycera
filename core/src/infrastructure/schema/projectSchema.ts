@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CAPTION_CASES } from '../../domain/caption/CaptionCase.ts';
+import { AUDIENCES } from '../../domain/project/Audience.ts';
 import { MOTION_MODES } from '../../domain/camera/MotionMode.ts';
 import { CAPTION_STYLES, FORMATS, VOICE_MODELS, VOICE_PROVIDERS } from '../../domain/project/Project.ts';
 import { IMAGE_PROVIDERS } from '../../domain/ai/ImageProviderName.ts';
@@ -20,6 +21,7 @@ export const projectSchema = z
     captionCase: z.enum(CAPTION_CASES).optional(),
     lessonFrame: z.boolean().optional(),
     motion: z.enum(MOTION_MODES).optional(),
+    audience: z.enum(AUDIENCES).optional(),
     cast: z.array(characterIdSchema).min(1),
     voice: z.object({
       provider: z.enum(VOICE_PROVIDERS), model: z.enum(VOICE_MODELS).optional(),
