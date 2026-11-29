@@ -2,6 +2,7 @@
 // breathe. The local voices rush them (measured: Kokoro 0.2 s, Qwen 0.3 s, sometimes none). Only silences the voice
 // already made are stretched: the longest ones are taken as the sentence ends, the next ones as the commas.
 import { Audio } from './Audio.ts';
+import { frameLength, quietFrames } from './Quiet.ts';
 
 /** Seconds of silence, at least, after a sentence end (. ! ? … : ;) and after a comma inside the line. */
 export type InnerPauses = Readonly<{ sentence: number; comma: number }>;
@@ -9,10 +10,8 @@ type Gap = Readonly<{ start: number; length: number }>;
 
 const SENTENCE_SHARE = 0.8;
 const COMMA_SHARE = 0.4;
-const FRAME_SECONDS = 0.01;
 // Shorter silences are the closure of a consonant, not a pause.
 const SHORTEST_GAP_FRAMES = 8;
-const QUIET_SHARE = 0.03;
 
 /** The inner pauses that go with a line pause (voice.linePause). */
 export const innerPauses = (linePause: number): InnerPauses => ({ sentence: linePause * SENTENCE_SHARE, comma: linePause * COMMA_SHARE });
@@ -22,24 +21,14 @@ const countInside = (text: string, mark: RegExp) => [...text.matchAll(mark)].len
 const SENTENCE_INSIDE = /[.!?…:;]+["'”»)]*\s+(?=\S)/gu;
 const COMMA_INSIDE = /,\s+(?=\S)/gu;
 
-function loudness(samples: Float32Array, frame: number): number[] {
-  const count = Math.floor(samples.length / frame);
-  return Array.from({ length: count }, (_value, index) => {
-    const part = samples.subarray(index * frame, (index + 1) * frame);
-    return Math.sqrt(part.reduce((sum, sample) => sum + sample * sample, 0) / frame);
-  });
-}
-
 // The silent runs between the first and the last voiced frame, in samples.
-function gapsOf(samples: Float32Array, frame: number): Gap[] {
-  const levels = loudness(samples, frame);
-  const quiet = Math.max(...levels) * QUIET_SHARE;
-  const voiced = levels.map((level) => level > quiet);
+function gapsOf(audio: Audio, frame: number): Gap[] {
+  const quiet = quietFrames(audio);
   const runs: Gap[] = [];
   let start = -1;
-  voiced.forEach((isVoiced, index) => {
-    if (!isVoiced && start < 0) start = index;
-    if (!isVoiced) return;
+  quiet.forEach((isQuiet, index) => {
+    if (isQuiet && start < 0) start = index;
+    if (isQuiet) return;
     if (start > 0 && index - start >= SHORTEST_GAP_FRAMES) runs.push({ start: start * frame, length: (index - start) * frame });
     start = -1;
   });
@@ -75,6 +64,6 @@ export function withPunctuationPauses(audio: Audio, text: string, pauses: InnerP
     ...Array<number>(countInside(text, SENTENCE_INSIDE)).fill(toSamples(pauses.sentence)),
     ...Array<number>(countInside(text, COMMA_INSIDE)).fill(toSamples(pauses.comma)),
   ];
-  const stretches = stretchesOf(gapsOf(audio.samples(), toSamples(FRAME_SECONDS)), targets);
+  const stretches = stretchesOf(gapsOf(audio, frameLength(audio)), targets);
   return stretches.length ? Audio.of(withSilences(audio.samples(), stretches), rate) : audio;
 }
