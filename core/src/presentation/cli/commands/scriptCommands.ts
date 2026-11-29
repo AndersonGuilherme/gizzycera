@@ -13,7 +13,7 @@ import { UsageError } from '../usage.ts';
 // `gizzy new` and `gizzy script`: the script written by a text AI. The composition part loads on demand.
 const script = () => import('../composition/script.ts');
 const OPTIONS_USAGE = `[--provider ${TEXT_PROVIDERS.join('|')}] [--estimate]`;
-const NEW_USAGE = `uso: gizzy new --idea <ideia.json> <pasta> ${OPTIONS_USAGE} [--audience ${AUDIENCES.join('|')}]`;
+const NEW_USAGE = `uso: gizzy new --idea <ideia.json> <pasta> ${OPTIONS_USAGE} [--audience ${AUDIENCES.join('|')}]\n  sem --audience o projeto mantém o ritmo de hoje (sem meta de velocidade); o Studio pergunta e usa Geral por padrão.`;
 const SCRIPT_USAGE = `uso: gizzy script <pasta> ${OPTIONS_USAGE}`;
 const OPTIONS = { idea: { type: 'string' }, provider: { type: 'string' }, estimate: { type: 'boolean' }, audience: { type: 'string' } } as const;
 

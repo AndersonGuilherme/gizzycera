@@ -37,7 +37,6 @@ async function ideaIn(folder: string): Promise<unknown> {
   }
 }
 
-// The first `<folder>.draft`, `<folder>-2.draft`… that does not exist yet: a draft never overwrites an earlier one.
 // A missing or broken project.json keeps nothing: the regenerated project is validated anyway.
 async function storedJson(folder: string): Promise<Readonly<Record<string, unknown>>> {
   const reading = Promise.resolve(folder)
@@ -47,6 +46,7 @@ async function storedJson(folder: string): Promise<Readonly<Record<string, unkno
   return typeof json === 'object' && json !== null && !Array.isArray(json) ? (json as Record<string, unknown>) : {};
 }
 
+// The first `<folder>.draft`, `<folder>-2.draft`… that does not exist yet: a draft never overwrites an earlier one.
 async function freeDraft(base: string, attempt = 1): Promise<string> {
   const target = `${base}${attempt === 1 ? '' : `-${attempt}`}.draft`;
   const taken = await access(target).then(() => true, () => false);

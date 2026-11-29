@@ -2,6 +2,7 @@ import type { Project } from '../../domain/project/Project.ts';
 import type { Line } from '../../domain/script/Line.ts';
 import type { Character } from '../../domain/cast/Character.ts';
 import { deliveryPace, deliveryStyle } from '../../domain/speech/LineDelivery.ts';
+import { linePauseOf } from '../../domain/timeline/LinePause.ts';
 import { speechTargetOf } from '../../domain/speech/SpeechTarget.ts';
 import type { VoiceRequest, VoiceProvider } from '../ports/VoiceProvider.ts';
 import { hexDigest } from './hexDigest.ts';
@@ -34,6 +35,13 @@ function lineRequest(project: Project, line: Line): VoiceRequest {
   return { lineId: line.id(), text: lexicon.apply(line.pronunciation()), voice: id, language: project.language(), ...delivery(project, line, character), ...extra };
 }
 
+// The audience's own line pause counts too for a generated line (kids and general differ); without audience, or for the
+// person's own recording (no target), the hash stays as it was.
+function pauseField(project: Project, linePause: number | undefined, paced: boolean): string {
+  if (linePause === undefined && !paced) return '';
+  return `pause ${linePauseOf(linePause, project.audience())}`;
+}
+
 // Changing any of these fields re-records the line; the rest (pose, scene...) does not touch the voice. The model and
 // the provider fingerprint (a recording take) go in only when present, so the hash of a line without them is unchanged.
 function lineHash(project: Project, line: Line, source: Source): Promise<string> {
@@ -41,7 +49,7 @@ function lineHash(project: Project, line: Line, source: Source): Promise<string>
   const { request, fingerprint, target } = source;
   const language = request.language;
   const fields = [line.text(), request.text, request.voice, request.style ?? '', language.code(), provider];
-  const tuning = [linePause === undefined ? '' : `pause ${linePause}`, request.pace === undefined ? '' : `pace ${request.pace}`, request.pitch === undefined ? '' : `pitch ${request.pitch}`];
+  const tuning = [pauseField(project, linePause, target !== undefined), request.pace === undefined ? '' : `pace ${request.pace}`, request.pitch === undefined ? '' : `pitch ${request.pitch}`];
   const extras = [model, fingerprint, ...tuning, target === undefined ? '' : `target ${target}`].filter((field) => field);
   return sha1([...fields, ...extras].join('|'));
 }

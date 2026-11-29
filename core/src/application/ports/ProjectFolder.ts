@@ -14,9 +14,9 @@ export type ProjectFiles = Readonly<{
   cast: readonly CastFile[];
 }>;
 
-/** A project already on disk, as JSON: `idea.json` when there is one, `project.json` and the files of its cast. */
 /** The person's settings of a project.json kept when its script is regenerated (only the ones it has). */
 export type KeptSettings = Readonly<{ audience?: Audience; motion?: MotionMode }>;
+/** A project already on disk, as JSON: `idea.json` when there is one, `project.json` and the files of its cast. */
 export type StoredProject = Readonly<{ idea?: unknown; project: Readonly<Record<string, unknown>>; cast: readonly CastFile[] }>;
 
 /** The last answer of a generation that never became valid, and its problems. */

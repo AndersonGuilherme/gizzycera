@@ -102,6 +102,15 @@ test('a character pace scale lowers its target: a slow turtle (0.7) in pt-BR gen
   assert.notEqual((await store.read('1')).hash, (await unscaled.store.read('1')).hash);
 });
 
+test('general and kids lines with the same rounded target (2.2 × 1.0 vs 2.0 × 1.1) still differ: the audience line pause is hashed', async () => {
+  const general = build(slowVoice());
+  await general.useCase.run(project({ audience: 'general', paceScale: 1 }));
+  const kids = build(slowVoice());
+  await kids.useCase.run(project({ audience: 'kids', paceScale: 1.1 }));
+  assert.equal((await general.store.read('1')).paceFactor, (await kids.store.read('1')).paceFactor);
+  assert.notEqual((await general.store.read('1')).hash, (await kids.store.read('1')).hash);
+});
+
 // The longest run of silent samples, in seconds.
 function longestSilence(audio: Audio): number {
   const samples = audio.samples();
