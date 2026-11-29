@@ -40,3 +40,10 @@ test('a paced line (a project with an audience) asks for a lively pace in the ba
   assert.equal(deliveryStyle(line('O Fofo tem um segredo.'), { ...fofo, paced: false }, Language.PORTUGUESE), fofo.style);
   assert.doesNotMatch(deliveryStyle(line('Viu?'), fofo, Language.PORTUGUESE), /ritmo/);
 });
+
+test('a paced line does not hesitate at an ellipsis; an unpaced one still does', () => {
+  const line = { text: () => 'Eu até podia ajudar... mas e se eu derrubar tudo', expression: () => undefined, pose: () => undefined };
+  const language = Language.of('pt-BR');
+  assert.ok(deliveryStyle(line, {}, language).includes('hesitação'));
+  assert.ok(!deliveryStyle(line, { paced: true }, language).includes('hesitação'));
+});

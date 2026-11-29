@@ -127,5 +127,5 @@ test('a 1 s pause between sentences is capped, yet kept at least the sentence pa
   const { store, useCase } = build(voice);
   await useCase.run(project({ text: 'Oi. Tudo bem com você?', audience: 'general' }));
   const gap = longestSilence(store.audios.get('1')!);
-  assert.ok(gap >= innerPauses(0.35).sentence - 0.01 && gap <= 0.4 + 0.01, `pausa ${gap}`);
+  assert.ok(gap >= innerPauses(0.2).sentence - 0.01 && gap <= 0.4 + 0.01, `pausa ${gap}`);
 });

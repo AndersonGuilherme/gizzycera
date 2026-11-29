@@ -16,9 +16,9 @@ test('a new scene after the line adds 0.3 s; a pause of 0 is kept (the project a
   assert.equal(pauseAfter(line('Fim!'), { linePause: 0, nextOpensScene: false }), 0);
 });
 
-test('the line pause of a project: its own value wins; else 0.35 s for a general audience, 0.45 s for kids, 0.5 s without one', () => {
-  assert.equal(linePauseOf(undefined, 'general'), 0.35);
-  assert.equal(linePauseOf(undefined, 'kids'), 0.45);
+test('the line pause of a project: its own value wins; else 0.2 s for a general audience, 0.25 s for kids, 0.5 s without one', () => {
+  assert.equal(linePauseOf(undefined, 'general'), 0.2);
+  assert.equal(linePauseOf(undefined, 'kids'), 0.25);
   assert.equal(linePauseOf(undefined, undefined), 0.5);
   assert.equal(linePauseOf(0.8, 'general'), 0.8);
 });

@@ -34,19 +34,21 @@ const WORDS: Readonly<Record<Code, Words>> = {
   },
 };
 
-// The ending decides: a question rises; an exclamation (anywhere) stresses; an ellipsis hesitates.
-function punctuationHints(text: string, words: Words): string[] {
+// The ending decides: a question rises; an exclamation (anywhere) stresses; an ellipsis hesitates, except in a paced
+// project, where the hesitation made the lines drag (user, 2026-11-29).
+function punctuationHints(text: string, words: Words, paced: boolean): string[] {
   const trimmed = text.trim();
   if (trimmed.endsWith('?')) return [words.question];
-  const hints = [/!/.test(trimmed) ? words.exclamation : '', /\.\.\.|…/.test(trimmed) ? words.hesitation : ''];
+  const hesitates = !paced && /\.\.\.|…/.test(trimmed);
+  const hints = [/!/.test(trimmed) ? words.exclamation : '', hesitates ? words.hesitation : ''];
   return hints.filter(Boolean);
 }
 
-function hintsOf(line: Spoken, words: Words): string[] {
+function hintsOf(line: Spoken, words: Words, paced: boolean): string[] {
   const expression = line.expression();
   const pose = line.pose();
   const felt = [expression && words.expressions[expression], pose && words.poses[pose]];
-  return [...felt.filter((hint): hint is string => Boolean(hint)), ...punctuationHints(line.text(), words)];
+  return [...felt.filter((hint): hint is string => Boolean(hint)), ...punctuationHints(line.text(), words, paced)];
 }
 
 function baseStyle(speaker: Speaker, language: Language, words: Words): string {
@@ -65,7 +67,7 @@ export function deliveryStyle(line: Spoken, speaker: Speaker, language: Language
   const words = WORDS[language.code()];
   const character = baseStyle(speaker, language, words);
   const base = speaker.paced === true ? `${trimmed(character)}, ${words.paced}` : character;
-  const hints = hintsOf(line, words);
+  const hints = hintsOf(line, words, speaker.paced === true);
   return hints.length ? `${trimmed(base)}. ${words.lead} ${hints.join(', ')}.` : base;
 }
 

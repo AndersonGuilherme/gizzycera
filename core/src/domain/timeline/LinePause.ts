@@ -3,8 +3,8 @@ import type { Audience } from '../project/Audience.ts';
 // The silence between one line and the next: without it the lines run into each other (user, 2026-11-28).
 /** Seconds of silence after a line when the project says neither `voice.linePause` nor an audience. */
 export const DEFAULT_LINE_PAUSE = 0.5;
-// An audience gets a tighter rhythm: a general one the tightest, kids a little more room.
-const AUDIENCE_LINE_PAUSE: Readonly<Record<Audience, number>> = { general: 0.35, kids: 0.45 };
+// An audience gets a tight, conversational rhythm (the reference channel answers in ~0.3 s; user found 0.35/0.45 still dragging, 2026-11-29): general the tightest, kids a little more room.
+const AUDIENCE_LINE_PAUSE: Readonly<Record<Audience, number>> = { general: 0.2, kids: 0.25 };
 // A question or an exclamation is answered after a longer breath; a new scene gets a beat more.
 const STRONG_ENDING = /[?!]["'”»)\]]*\s*$/u;
 const STRONG_FACTOR = 1.3;
