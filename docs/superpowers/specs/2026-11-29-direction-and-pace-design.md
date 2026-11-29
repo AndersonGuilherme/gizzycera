@@ -110,3 +110,11 @@ Unchanged from the living-scenes design, now benefiting from inserts.
 
 ## Left to the builder
 Time-stretch algorithm and where it runs; exact ducking levels and ramps; shot framing math and the planner's scoring; manifest schema details and audio codec; the exact track list (CC0 only, variety of moods: happy, curious, tense, sad, adventure, calm); naming of the long format; component layout of screens and gauges within the existing style.
+
+## Added 2026-11-29: character-to-character interactions (user)
+The user saw that "A Nina fez cosquinha no nariz dele" shows nothing on screen and asked for interactions between characters. They chose **all** of them, which overrides the living-scenes non-goal "no hugging choreography":
+- **Touch interactions:** reach (an arm, with or without a held prop, goes to another character's nose, head, shoulder or hand), with tickle, poke, touch and pat-on-the-head motions, and the **target's reaction** (nose twitch, scrunched face, giggle, flinch).
+- **Two-character interactions:** high-five, hug and holding hands, with both bodies coordinated.
+- The W5 motion limits and W2 clearance apply.
+
+Its own plan comes right after the music plan and before the TV cuts, so the close-ups can show these moments. It needs its own short design pass when that plan is written.
