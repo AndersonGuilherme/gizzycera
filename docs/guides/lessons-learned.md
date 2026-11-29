@@ -66,3 +66,10 @@ Toda aula nova começa lendo este arquivo. Cada item veio de um problema real, m
 27. **Abertura silenciosa de 1,5 s.** Quando a primeira fala começa colada no play, a pessoa perde o começo. O build agora abre a primeira cena 1,5 s antes da primeira fala (`LEAD_IN_SEC`, pode mudar por variável de ambiente). As legendas e o `legendas.srt` acompanham o deslocamento.
 
 28. **Sotaque brasileiro vem da instrução de estilo.** As vozes do Qwen3-TTS não são nativas de português, e `language: portuguese` não diferencia Brasil de Portugal: sem instrução, a fala puxa para o português de Portugal. No modelo 1.7B, começar o estilo com "Fale em português do Brasil, com sotaque brasileiro de São Paulo, ..." deixa a fala brasileira e natural (comparado de ouvido com 3 alternativas, inclusive instruções em inglês). Virou o padrão do `npm run setup`.
+
+29. **"Arrastado" vem do que está em volta das palavras, não só da velocidade.** No "O Atchim do Fofo" v4 a voz já falava 2,6 palavras por segundo falado, mais rápido que o canal de referência (2,2 a 2,4), e mesmo assim o vídeo soava arrastado. O tempo estava em três lugares:
+    - **pausas de 0,6 a 0,9 s entre falas**: o canal responde em ~0,3 s. Com `audience`, a pausa base agora é 0,2 s (geral) ou 0,25 s (infantil);
+    - **reticências de efeito**, que fazem a voz hesitar: num projeto com `audience`, elas não pedem mais hesitação;
+    - **falas escritas como narração**: elas ficam melhores como troca curta e direta entre os personagens.
+
+    Depois de cada render, meça a velocidade da fala, as pausas entre falas e as palavras por segundo do vídeo inteiro. O ritmo de quem assiste também vem da imagem e do som: cortes a cada 2 ou 3 s e trilha contínua.

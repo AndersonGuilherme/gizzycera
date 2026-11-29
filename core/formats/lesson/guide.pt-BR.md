@@ -37,6 +37,10 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
   5 min ≈ 540 palavras. Some as palavras de todas as falas e fique a até 10% do alvo.
 - Cada bloco de código novo (a pausa de leitura) e cada `holdAfter` tomam ~6 s: desconte ~11 palavras do alvo para
   cada um.
+- **Ritmo de conversa, não de narração** (aprendido com o "O Atchim do Fofo", 2026-11-29): falas de 3 a 10 palavras,
+  diretas ("Meu espirro derruba tudo!", não "O meu espirro é tão forte que derruba tudo."); o narrador só faz as pontes.
+- Sem reticências de efeito ("Medindo o vento...", "Eu até podia ajudar... mas"): a voz hesita e o vídeo arrasta. Use
+  ponto ou "!". Alongar a palavra pode ("Ventooo! Muuuito vento!").
 - Cada fala tem de 3 a 12 palavras e uma ideia só. Uma fala mais longa precisa de um `beat` (um destaque, uma revelação)
   no meio, e é seguida de uma reação curta do outro.
 - Uma explicação comprida vira uma troca: divida-a em falas curtas entre os apresentadores, com o narrador
@@ -57,7 +61,7 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
 
 - Dois profissionais, não professora e aluno: quem pergunta tem boas ideias e às vezes escolhe a solução que parece
   certa; quem explica também é desafiado e pode dizer "depende".
-- Falado, não escrito: "Percebeu o padrão?", "Pera aí…". Não leia o código linha a linha.
+- Falado, não escrito: "Percebeu o padrão?", "Pera aí!". Não leia o código linha a linha.
 - Quem escuta reage (`reaction`); o olhar tem intenção (`look`: `camera` quando fala com quem assiste, `other` com o
   colega, `content` para a cena). Pergunta para quem assiste é `look: "camera"`.
 - Frase-chave uma vez só, no fim. Nada de piada que depende de meme do momento.

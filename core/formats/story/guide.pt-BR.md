@@ -29,6 +29,10 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 
 - A voz Qwen em pt-BR fala cerca de **1,8 palavras por segundo**, pausas incluídas: 30 s ≈ 54 palavras,
   60 s ≈ 108 palavras. Some as palavras de todas as falas e fique a até 10% do alvo.
+- **Ritmo de conversa, não de narração** (aprendido com o "O Atchim do Fofo", 2026-11-29): falas de 3 a 10 palavras,
+  diretas ("Meu espirro derruba tudo!", não "O meu espirro é tão forte que derruba tudo."); o narrador só faz as pontes.
+- Sem reticências de efeito ("Medindo o vento...", "Eu até podia ajudar... mas"): a voz hesita e o vídeo arrasta. Use
+  ponto ou "!". Alongar a palavra pode ("Ventooo! Muuuito vento!").
 - Cada fala tem de 3 a 12 palavras e uma ideia só. Uma fala mais longa precisa de um `beat` ou de uma mudança de câmera
   no meio.
 - Uma explicação comprida vira uma troca: divida-a em falas curtas entre os personagens, com o narrador ligando as
@@ -45,7 +49,7 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 
 ## Tom e diálogo
 
-- Falado, não escrito: "Pera aí…", "Olha o estrago", nada de "Neste vídeo veremos…".
+- Falado, não escrito: "Pera aí!", "Olha o estrago", nada de "Neste vídeo veremos…".
 - O humor vem da situação e da personalidade de cada personagem (use a `personality` dos personagens prontos).
 - Não descreva o que a tela já mostra: aponte a consequência.
 - Uma fala longa é seguida de uma reação curta de outro personagem.

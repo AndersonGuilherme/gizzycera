@@ -29,6 +29,11 @@ Split the target duration into these parts (the times are proportional):
 
 - The voice speaks about **2.2 words per second** in English, pauses included: 30 s ≈ 66 words, 60 s ≈ 132 words.
   Add up the words of all lines and stay within 10% of the target.
+- **Conversation pace, not narration** (learned on "O Atchim do Fofo", 2026-11-29): lines of 3 to 10 words, direct
+  ("My sneezes knock everything over!", not "My sneezes are so strong that they knock everything over."); the narrator
+  only bridges.
+- No ellipses for effect ("Measuring the wind...", "I could help... but"): the voice hesitates and the video drags. Use
+  a period or "!". Stretching a word is fine ("Wiiind! Sooo much wind!").
 - Each line has 3 to 12 words and one idea. A longer line needs a `beat` or a camera change in the middle.
 - A long explanation becomes an exchange: split it into short lines between the characters, with the narrator linking
   the parts, instead of stretching one line.

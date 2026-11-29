@@ -36,6 +36,11 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
 - The voice speaks about **2.2 words per second** in English, pauses included: 60 s ≈ 132 words, 5 min ≈ 660 words.
   Add up the words of all lines and stay within 10% of the target.
 - Each new code block (its reading pause) and each `holdAfter` take ~6 s: subtract ~13 words from the target for each.
+- **Conversation pace, not narration** (learned on "O Atchim do Fofo", 2026-11-29): lines of 3 to 10 words, direct
+  ("My sneezes knock everything over!", not "My sneezes are so strong that they knock everything over."); the narrator
+  only bridges.
+- No ellipses for effect ("Measuring the wind...", "I could help... but"): the voice hesitates and the video drags. Use
+  a period or "!". Stretching a word is fine ("Wiiind! Sooo much wind!").
 - Each line has 3 to 12 words and one idea. A longer line needs a `beat` (a highlight, a reveal) in the middle, and is
   followed by a short reaction from the other.
 - A long explanation becomes an exchange: split it into short lines between the presenters, with the narrator
