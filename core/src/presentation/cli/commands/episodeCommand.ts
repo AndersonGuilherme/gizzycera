@@ -6,6 +6,7 @@ import { UsageError } from '../usage.ts';
 import { askYesNo } from './confirm.ts';
 import { USAGE, type Call, type EpisodeComposition, type EpisodeDependencies, type Values } from './episodeCall.ts';
 import { reviseAction } from './episodeRevise.ts';
+import { readSuggestions } from './suggestionsFile.ts';
 import { partLine } from './partLine.ts';
 
 const OPTIONS = { force: { type: 'boolean' }, yes: { type: 'boolean' }, provider: { type: 'string' }, suggestions: { type: 'string' } } as const;
@@ -48,6 +49,11 @@ async function publish({ folder, rest, deps }: Call): Promise<void> {
   console.log(partLine(await (await deps.composition()).publishPart(folder, numberOf(rest))));
 }
 
+// The options each action takes; any other is a mistake.
+const TAKES: Readonly<Record<string, readonly string[]>> = {
+  status: [], publish: [], part: ['force'], full: ['force'], next: ['yes', 'provider', 'suggestions'], blocks: ['yes', 'provider'],
+};
+
 const ACTIONS: Readonly<Record<string, (call: Call) => Promise<void>>> = {
   status, publish,
   part: (call) => rendered(call, { part: numberOf(call.rest) }),
@@ -68,13 +74,15 @@ function parsed(args: readonly string[]): Readonly<{ action: string; folder: str
   const { values, positionals } = optionsOf(args);
   const [action, folder, ...rest] = positionals;
   if (!action || !folder || !Object.hasOwn(ACTIONS, action)) throw new UsageError(USAGE);
+  const stray = Object.keys(values).find((name) => !TAKES[action]!.includes(name));
+  if (stray) throw new UsageError(`${USAGE}\n  --${stray} não vale para "${action}"`);
   return { action, folder: resolve(folder), rest, values };
 }
 
 const defaults = {
   composition: () => import('../composition/episode.ts') as Promise<EpisodeComposition>,
   confirm: askYesNo,
-  read: (path: string) => import('node:fs/promises').then(({ readFile }) => readFile(path, 'utf8')),
+  read: readSuggestions,
 };
 
 /** `gizzy episode <status|publish|part|full|next|blocks> <folder> …`: the parts of a long episode, their cuts and the AI's next part. */

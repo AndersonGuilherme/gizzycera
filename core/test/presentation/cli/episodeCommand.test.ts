@@ -1,5 +1,11 @@
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { PassThrough } from 'node:stream';
+import { askYesNo } from '../../../src/presentation/cli/commands/confirm.ts';
+import { CostEstimate } from '../../../src/domain/ai/CostEstimate.ts';
 import { episodeCommand, type EpisodeComposition } from '../../../src/presentation/cli/commands/episodeCommand.ts';
 import { UsageError } from '../../../src/presentation/cli/usage.ts';
 
@@ -73,8 +79,6 @@ test('part twice prints the files, then já em dia; full renders the 16:9 target
   assert.deepEqual(calls.slice(1), ['render {"part":2} force=false', 'render {"full":true} force=true']);
 });
 
-import { CostEstimate } from '../../../src/domain/ai/CostEstimate.ts';
-
 function fakeReviser(seen: unknown[]): Overrides {
   const revised = { lines: 30, parts: 2, repairs: 0, usage: { calls: 1, inputTokens: 100, outputTokens: 50 } };
   return {
@@ -111,4 +115,49 @@ test('blocks runs without suggestions; suggestions on blocks, an unknown provide
   await assert.rejects(() => episodeCommand(['blocks', '/p', '--suggestions=comentarios.txt'], {}, deps), UsageError);
   await assert.rejects(() => episodeCommand(['blocks', '/p', '--provider=foo'], {}, deps), UsageError);
   await assert.rejects(() => episodeCommand(['next', '/p', '--suggestions=nao-existe.txt'], {}, deps), /nao-existe\.txt: não foi possível ler/);
+});
+
+function suggestionsFile(content: string): string {
+  const folder = mkdtempSync(join(tmpdir(), 'gizzy-episode-'));
+  TEMPORARY.push(folder);
+  writeFileSync(join(folder, 's.txt'), content);
+  return join(folder, 's.txt');
+}
+
+const TEMPORARY: string[] = [];
+after(() => TEMPORARY.forEach((folder) => rmSync(folder, { recursive: true, force: true })));
+
+test('a suggestions file over the limit is refused (read only a bounded size), one of exactly 2000 characters plus a newline is accepted', async () => {
+  const seen: unknown[] = [];
+  const { composition: load } = composition(fakeReviser(seen));
+  const run = (path: string) => episodeCommand(['next', '/p', `--suggestions=${path}`, '--yes'], {}, { composition: load });
+  await assert.rejects(() => run(suggestionsFile('a'.repeat(1_000_000))), /no máximo 2000 caracteres/);
+  await assert.rejects(() => run(suggestionsFile('c'.repeat(2001))), /no máximo 2000 caracteres/);
+  await printed(() => run(suggestionsFile(`${'b'.repeat(2000)}\n`)));
+  assert.equal((seen[0] as { suggestions: string }).suggestions, 'b'.repeat(2000));
+});
+
+test('--force only on part and full; --yes only on next and blocks', async () => {
+  const { composition: load } = composition(fakeReviser([]));
+  const deps = { composition: load, read: READ };
+  for (const args of [['status', '/p', '--force'], ['publish', '/p', '1', '--force'], ['next', '/p', '--suggestions=comentarios.txt', '--force'], ['part', '/p', '1', '--yes'], ['full', '/p', '--yes'], ['status', '/p', '--yes']]) {
+    await assert.rejects(() => episodeCommand(args, {}, deps), UsageError, args.join(' '));
+  }
+});
+
+test('confirm: without a terminal it answers no and points to --yes; a closed terminal answers no', async () => {
+  const input = new PassThrough();
+  const output = new PassThrough();
+  let text = '';
+  output.on('data', (chunk) => (text += String(chunk)));
+  assert.equal(await askYesNo('Chamar?', { input, output }), false);
+  assert.match(text, /--yes/);
+  const tty = Object.assign(new PassThrough(), { isTTY: true });
+  const closing = askYesNo('Chamar?', { input: tty, output: new PassThrough() });
+  tty.end();
+  assert.equal(await closing, false);
+  const answering = Object.assign(new PassThrough(), { isTTY: true });
+  const yes = askYesNo('Chamar?', { input: answering, output: new PassThrough() });
+  answering.write('s\n');
+  assert.equal(await yes, true);
 });

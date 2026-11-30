@@ -2,6 +2,7 @@ import { isTextProvider, TEXT_PROVIDERS, type TextProviderName } from '../../../
 import { UsageError } from '../usage.ts';
 import { dollars } from '../dollars.ts';
 import type { ScriptEstimate } from '../../../application/use-cases/script/GenerateScript.ts';
+import { limited } from './suggestionsFile.ts';
 import { USAGE, type Call, type Revised, type ReviseRequest, type Reviser } from './episodeCall.ts';
 
 function providerOf(name: string | undefined): TextProviderName | undefined {
@@ -16,9 +17,10 @@ async function suggestionsOf(kind: ReviseRequest['kind'], call: Call): Promise<s
   if (kind === 'blocks' && suggestions !== undefined) throw new UsageError(USAGE);
   if (kind === 'blocks') return undefined;
   if (suggestions === undefined) throw new UsageError(`${USAGE}\n  next precisa de --suggestions=<arquivo.txt> (os comentários do público)`);
-  return call.deps.read(suggestions).catch((error: Error) => {
+  const text = await call.deps.read(suggestions).catch((error: Error) => {
     throw new Error(`${suggestions}: não foi possível ler (${error.message})`);
   });
+  return limited(text);
 }
 
 async function requestOf(kind: ReviseRequest['kind'], call: Call): Promise<ReviseRequest> {
