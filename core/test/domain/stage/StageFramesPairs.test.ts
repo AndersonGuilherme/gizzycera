@@ -314,3 +314,16 @@ test('an entrance while holding hands: both come in side by side, in step, the h
   assert.ok(Math.abs(feet.get('fofo')!.x - feet.get('nina')!.x - 0.11 * WIDE.width()) < 1, 'side by side, the pair offset apart');
   assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 200 }), []);
 });
+
+test('a line that moves only one of the pair (a bounce is not copied) still walks into reach to take hands', () => {
+  const scene = sceneOf([at('nina', 0.2), at('fofo', 0.6)]);
+  const events = [{ frame: 0, changes: { holdHands: HOLD_PAIR, moves: [{ who: 'nina', path: 'bounce' as const, to: { x: 0.3, y: 0.76 } }] } }];
+  const frames = StageFrames.of({ base: scene, events, ends: [150, 300] }, contextOf(scene));
+  assert.ok(frames.moves().length > 0 && frames.moves().every(({ who }) => who === 'nina'), 'only Nina moves');
+  const reached = Math.max(...frames.contacts().map(({ reached }) => reached));
+  assert.ok(reached > 12, `the hold starts once she arrives (${reached})`);
+  for (let frame = reached; frame <= reached + 30; frame += 1) {
+    const [one, other] = holdingHands(frames, frame, scene);
+    assert.ok(Math.hypot(one!.hand.x - other!.hand.x, one!.hand.y - other!.hand.y) <= 2, `frame ${frame}: ${JSON.stringify([one, other])}`);
+  }
+});

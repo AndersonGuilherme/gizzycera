@@ -26,16 +26,20 @@ function looseWalk<Planned extends Link>(link: Planned, step: Readonly<{ pair: P
   return { ...walked, state: walked.state.apply({ holdHands: step.pair }) };
 }
 
-/** Whether the stage holds the pair's hands after the line's own `holdHands` (not when it was rejected, or forms a chain). */
-/** Whether the line already walks one of the pair (then both, side by side): they take hands as they go, no walk to take them. */
-const walkingNow = (link: Link, pair: PairJson): boolean => link.flights.some(({ move }) => move.start === link.frame && pair.between.includes(move.who));
+/**
+ * Whether the line already walks both of the pair (a walk and its copy, or both coming in): they take hands as they go,
+ * with no walk to take them. A line that moves only one still walks into reach.
+ */
+const walkingNow = (link: Link, pair: PairJson): boolean =>
+  pair.between.every((id) => link.flights.some(({ move }) => move.start === link.frame && move.who === id));
 
-/** The walk `between[0]` takes to take hands; none when the line already walks one of them. */
+/** The walk `between[0]` takes to take hands; none when the line already walks both of them. */
 function takingWalk(link: Link, at: Readonly<{ pair: PairJson; moment: Moment; partners: readonly [Partner, Partner] }>): MoveJson | undefined {
   const [first, second] = at.partners;
   return walkingNow(link, at.pair) ? undefined : walkOf(at.moment, first, holdAdvance(first.body, second.body, first.side));
 }
 
+/** Whether the stage holds the pair's hands after the line's own `holdHands` (not when it was rejected, or forms a chain). */
 const accepted = (link: Link, pair: PairJson): boolean => link.state.bonds().some((bond) => holdsPair(bond, pair.between));
 
 /**
