@@ -62,6 +62,8 @@ export function generateVoicesWith(folder: string, project: Project, options: St
 const MUSIC_FOLDER = fileURLToPath(new URL('../../../library/music', import.meta.url));
 let music: MusicLibrary | undefined;
 export const musicLibrary = (): MusicLibrary => (music ??= new DiskMusicLibrary(MUSIC_FOLDER));
+/** The folder of the music pack's tracks, which the Studio's preview plays from. */
+export const musicFolder = (): string => MUSIC_FOLDER;
 
 export function checkProject(): CheckProject {
   const rigs = new RigCatalogFromRegistry(rigRegistry);

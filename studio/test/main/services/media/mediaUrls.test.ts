@@ -16,3 +16,9 @@ test('only pictures and WAV audio, at a plain absolute path: anything else names
   assert.equal(mediaPathOf('gizzy-media://file/%E0%A4%A'), undefined);
   assert.equal(mediaPathOf(mediaUrlOf('/home/ana/voice/1.WAV', 1)), '/home/ana/voice/1.WAV');
 });
+
+test('the music bed is served too: the pack tracks (Ogg) and an own MP3 or Ogg file', () => {
+  for (const path of ['/core/library/music/big-bunny-pal.ogg', '/home/ana/cats/music/theme.mp3', '/home/ana/cats/music/theme.OGG']) {
+    assert.equal(mediaPathOf(mediaUrlOf(path, 1)), path, path);
+  }
+});

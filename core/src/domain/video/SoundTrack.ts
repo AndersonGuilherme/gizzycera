@@ -1,3 +1,4 @@
+import type { MusicCueJson } from '../music/MusicPlan.ts';
 import type { SoundEffect } from '../script/Line.ts';
 import type { SoundEffectJson, SegmentJson, VideoProps } from '../timeline/VideoProps.ts';
 import { Fps, Seconds } from '../values/Time.ts';
@@ -5,6 +6,9 @@ import type { VideoClock } from './VideoClock.ts';
 
 /** A sound placed in the video: the file (relative to the public folder), its first frame, how long it plays and its volume. */
 export type SoundCue = Readonly<{ file: string; from: number; duration: number; volume: number }>;
+
+/** A stretch of the music bed in video frames: the file loops from `from` for `duration`; `keyframes` ([frame, volume], from its start) shape its volume. */
+export type MusicCue = Readonly<MusicCueJson>;
 
 // The motor volumes (`motor/src/Lesson.tsx`): the effects stay under the voice.
 const EFFECT_VOLUMES: Readonly<Record<SoundEffect, number>> = { pop: 0.35, whoosh: 0.18, ding: 0.3, dings: 0.28, error: 0.32, success: 0.3, tick: 0.25 };
@@ -14,7 +18,7 @@ const VOICE_VOLUME = 1;
 /** The files of the sound effects, copied from `motor/assets/sfx` with the same names as the script sounds. */
 export const soundFile = (sound: SoundEffect): string => `sounds/${sound}.wav`;
 
-/** What the video plays: the voice of each segment and the sound effects, in video frames. */
+/** What the video plays: the voice of each segment, the sound effects and the music bed, in video frames. */
 export class SoundTrack {
   readonly #props: VideoProps;
   readonly #clock: VideoClock;
@@ -35,6 +39,11 @@ export class SoundTrack {
   /** Each effect plays for up to 3 s, never past the end of the video. */
   effects(): SoundCue[] {
     return this.#props.soundEffects.map((effect) => this.#effect(effect));
+  }
+
+  /** The music bed, moved by the lead-in like the voices; props from before the option have none. */
+  music(): MusicCue[] {
+    return (this.#props.music ?? []).map((cue) => ({ ...cue, from: this.#clock.toVideo(cue.from) }));
   }
 
   #voice(segment: SegmentJson): SoundCue[] {

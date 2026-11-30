@@ -7,6 +7,7 @@ import { OverlayLayout } from '../../domain/video/OverlayLayout.ts';
 import type { SceneRun } from '../../domain/video/SceneRuns.ts';
 import { VideoClock } from '../../domain/video/VideoClock.ts';
 import { sceneRegistry } from '../scenes/scenes.ts';
+import { MusicBed } from './MusicBed.tsx';
 import { Overlay } from './Overlay.tsx';
 import { Segment } from './Segment.tsx';
 import { Sounds } from './Sounds.tsx';
@@ -33,7 +34,7 @@ const SceneOnScreenView: FC<Readonly<{ run: SceneRun; plan: VideoPlan }>> = ({ r
   );
 };
 
-/** The whole video: the scenes one after the other, the frame, each line caption, the voices and the sound effects. */
+/** The whole video: the scenes one after the other, the frame, each line caption, the voices, the sound effects and the music bed under them. */
 export const Video: FC<VideoProps> = (props) => {
   useBundledFonts();
   const plan = useMemo(() => videoPlan(props), [props]);
@@ -46,6 +47,7 @@ export const Video: FC<VideoProps> = (props) => {
       ))}
       {props.segments.map((segment) => <Segment key={segment.lineId} segment={segment} plan={plan} />)}
       <Sounds cues={[...plan.sounds.voices(), ...plan.sounds.effects()]} />
+      <MusicBed cues={plan.sounds.music()} />
     </AbsoluteFill>
   );
 };

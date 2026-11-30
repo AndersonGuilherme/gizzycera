@@ -3,8 +3,10 @@ import { extname, isAbsolute, normalize } from 'node:path';
 /** The scheme the window loads the projects' pictures and audio from (the main process serves only granted folders). */
 export const MEDIA_SCHEME = 'gizzy-media';
 const PREFIX = `${MEDIA_SCHEME}://file/`;
-/** The only files the scheme serves: pictures, the lines' audio, the rendered videos and core's bundled fonts. */
-export const MEDIA_TYPES: Readonly<Record<string, string>> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.wav': 'audio/wav', '.mp4': 'video/mp4', '.ttf': 'font/ttf' };
+/** The only files the scheme serves: pictures, the lines' audio, the music bed, the rendered videos and core's bundled fonts. */
+export const MEDIA_TYPES: Readonly<Record<string, string>> = {
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.ttf': 'font/ttf',
+};
 
 /** The URL of a file for the window; `version` (its last change) makes a changed file load again. */
 export function mediaUrlOf(path: string, version: number): string {

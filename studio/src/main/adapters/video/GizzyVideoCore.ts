@@ -68,8 +68,8 @@ export class GizzyVideoCore implements VideoCore {
   }
 
   async servedFolders(): Promise<readonly string[]> {
-    const publicFolder = (await coreMain()).publicFolder();
-    return [join(publicFolder, 'sounds'), join(publicFolder, 'fonts')];
+    const main = await coreMain();
+    return [join(main.publicFolder(), 'sounds'), join(main.publicFolder(), 'fonts'), main.musicFolder()];
   }
 
   async outputFiles(variant: string | undefined): Promise<OutputFiles> {

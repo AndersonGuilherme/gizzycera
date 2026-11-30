@@ -30,7 +30,7 @@ export interface VideoCore {
   aspectOf(folder: string): Promise<Aspect>;
   items(folder: string): Promise<StageItems>;
   build(folder: string, aspect: Aspect): Promise<VideoBuild>;
-  /** Core's own folders the preview plays from (its sound effects and fonts): served by the media scheme, never granted. */
+  /** Core's own folders the preview plays from (its sound effects, fonts and music pack): served by the media scheme, never granted. */
   servedFolders(): Promise<readonly string[]>;
   /** Core's naming of a variant's output files (the one rule the render follows). */
   outputFiles(variant: string | undefined): Promise<OutputFiles>;

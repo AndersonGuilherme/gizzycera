@@ -11,9 +11,9 @@ export function registerMediaScheme(): void {
 }
 
 /**
- * Serves `gizzy-media://file/<path>`: only the media types (pictures, WAV audio, rendered videos, core's fonts), only
+ * Serves `gizzy-media://file/<path>`: only the media types (pictures, WAV audio, the music bed, rendered videos, core's fonts), only
  * inside a folder the media scheme may serve (`allowed`: the granted project folders and the Studio's own folders:
- * the voice samples, core's sounds and fonts); anything else is a 404.
+ * the voice samples, core's sounds, fonts and music pack); anything else is a 404.
  */
 export function serveMedia(allowed: (path: string) => boolean): void {
   protocol.handle(MEDIA_SCHEME, mediaResponder({ allowed, fetch: (url, init) => net.fetch(url, init) }));

@@ -29,3 +29,11 @@ test('every sound of the script has a file and a volume', () => {
   assert.deepEqual(effects.map((effect) => effect.file), all.map((sound) => `sounds/${sound}.wav`));
   assert.ok(effects.every((effect) => effect.volume > 0 && effect.volume < 1));
 });
+test('each music cue plays from its start moved by the lead-in, with its keyframes relative to that start', () => {
+  const keyframes: [number, number][] = [[0, 0], [30, 0.12], [140, 0]];
+  const withMusic = props([segment({ totalDuration: 140 })], { music: [{ file: 'music-pack/big-bunny-pal.ogg', from: 0, duration: 140, keyframes }] });
+  assert.deepEqual(SoundTrack.of(withMusic, VideoClock.of(withMusic.totalFrames)).music(), [{ file: 'music-pack/big-bunny-pal.ogg', from: 15, duration: 140, keyframes }]);
+});
+test('props from before the music option play no music', () => {
+  assert.deepEqual(track().music(), []);
+});
