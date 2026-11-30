@@ -2,18 +2,15 @@ import { SUMMARY_LIMIT } from '../../../domain/episode/episodeTypes.ts';
 import type { RevisionKind, ScriptRevision } from '../../../domain/idea/ScriptRevision.ts';
 import { targetWords } from '../../../domain/idea/speechPace.ts';
 import { Language } from '../../../domain/values/Language.ts';
-import type { EpisodeContext } from './episodeContext.ts';
-import type { ScriptShape } from './revisionShapes.ts';
+import type { PartContext } from './episodeContext.ts';
+import { dataJson, escaped, type ScriptShape } from './revisionShapes.ts';
 
 /** What the task of an episode kind is written from: the project (its language) and, for a part, its context. */
-type TaskSources = Readonly<{ project: Readonly<Record<string, unknown>>; part?: EpisodeContext }>;
+type TaskSources = Readonly<{ project: Readonly<Record<string, unknown>>; part?: PartContext }>;
 type Task = (revision: ScriptRevision, sources: TaskSources) => string;
 
 // A part lasts 60 to 90 s: its words are counted at the middle.
 const PART_SECONDS = 75;
-
-// The pasted comments are data: one block the text inside cannot close or open again.
-const escaped = (text: string) => text.replace(/</g, '&lt;');
 
 function suggestionsBlock(suggestions: string): string {
   if (suggestions === '') return 'The audience sent no suggestions this time: continue the story your way.';
@@ -43,10 +40,10 @@ export const EPISODE_TASKS: Readonly<Record<'part' | 'blocks', Task>> = { part, 
 export const EPISODE_ANSWER_LINES: Partial<Record<RevisionKind, number>> = { part: 30, blocks: 15 };
 
 /** For a part, what replaces the current script.json: the earlier parts, the last part's lines whole and the chapters. */
-export function partContextSection(context: EpisodeContext, script: ScriptShape): string {
+export function partContextSection(context: PartContext, script: ScriptShape): string {
   return [
     `# Earlier parts (compact dialogue: [part id], then "speaker: text" per line)\n${context.earlier || '(none yet: this is the first part)'}`,
-    `# The last part's lines (script.json; the new part goes after them)\n${JSON.stringify(context.lastPart)}`,
+    `# The last part's lines (script.json; the new part goes after them)\n${dataJson(context.lastPart)}`,
     `# Chapters (a line's "chapter" is the number of one of these, from 1)\n${JSON.stringify(script.chapters)}`,
   ].join('\n\n');
 }

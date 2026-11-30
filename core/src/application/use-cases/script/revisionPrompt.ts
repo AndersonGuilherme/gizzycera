@@ -5,7 +5,7 @@ import { scriptOutputTokens } from '../../../domain/idea/speechPace.ts';
 import type { CastFile } from '../../ports/ProjectFolder.ts';
 import type { ScenePreset } from '../../ports/ScriptMaterials.ts';
 import type { TextRequest } from '../../ports/TextProvider.ts';
-import type { EpisodeContext } from './episodeContext.ts';
+import type { PartContext } from './episodeContext.ts';
 import { EPISODE_ANSWER_LINES, EPISODE_TASKS, partContextSection } from './episodeTasks.ts';
 import type { ScriptShape } from './revisionMerge.ts';
 
@@ -23,7 +23,7 @@ export type RevisionSources = Readonly<{
   /** The music tracks the AI may choose and how (see `musicReference`); empty when none is offered. */
   music: string;
   /** For a part: the earlier parts, which replace the current script.json (see `episodeContext`). */
-  part?: EpisodeContext;
+  part?: PartContext;
 }>;
 
 const LANGUAGE_NAMES: Readonly<Record<string, string>> = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' };

@@ -18,6 +18,14 @@ export type Revised = Readonly<{ script?: ScriptShape; episode?: EpisodeJson; pr
 export type Answer = Readonly<{ fields: Fields; lines: readonly Fields[] }>;
 export type Merge = (answer: Answer, revision: ScriptRevision, context: RevisionContext) => Revised;
 
+/**
+ * Text that is data for the prompt (the audience's suggestions, the running summary, earlier lines), with "<" escaped:
+ * it can neither close the block it is in nor open another.
+ */
+export const escaped = (text: string) => text.replace(/</g, '&lt;');
+/** JSON for the prompt with "<" written as \u003c: the same JSON, and no tag inside it. */
+export const dataJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+
 export const isObject = (value: unknown): value is Fields => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 // Numbered ids ("01", "02"...) go on counting with the same width, as the editor's "+ Fala" does.

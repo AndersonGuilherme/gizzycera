@@ -205,3 +205,9 @@ test('blocks: an answer without the hook, the title or the closing goes back to 
 test('the other kinds leave the episode alone', () => {
   assert.equal(revisedScript(answer({ lines: [{ chapter: 1, speaker: 'bia', text: 'Mais.' }] }), revision({ kind: 'continue', count: 1 }), IN_EPISODE).episode, undefined);
 });
+
+test('part and blocks refuse a script without its episode (ReviseScript refuses it before any call)', () => {
+  const lines = answer({ lines: NEW_PART, summary: 'Ok.' });
+  assert.throws(() => revisedScript(lines, revision({ kind: 'part' }), { script: EPISODE_SCRIPT }), /este projeto não tem episode\.json/);
+  assert.throws(() => revisedScript(answer({ hook: HOOK, title: TITLE, closing: CLOSING }), revision({ kind: 'blocks' }), { script: EPISODE_SCRIPT }), /este projeto não tem episode\.json/);
+});

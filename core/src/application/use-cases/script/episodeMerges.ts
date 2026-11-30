@@ -1,13 +1,18 @@
+import { DomainError } from '../../../domain/DomainError.ts';
 import { Episode } from '../../../domain/episode/Episode.ts';
 import { BLOCKS, SUMMARY_LIMIT, type Block, type EpisodeJson, type LineRange } from '../../../domain/episode/episodeTypes.ts';
 import type { RevisionKind } from '../../../domain/idea/ScriptRevision.ts';
+import { NO_EPISODE_JSON } from './episodeContext.ts';
 import { freshIds, isObject, type Answer, type Fields, type Merge, type ScriptLine } from './revisionShapes.ts';
 
 /** The kinds whose answer has no "lines" of its own. */
 export const LINELESS_KINDS: readonly RevisionKind[] = ['blocks'];
 
-// A project written before its episode.json: the part or the blocks start one.
-const NO_EPISODE: EpisodeJson = { version: 1, mode: 'following', parts: [] };
+// ReviseScript refuses a part or the blocks without an episode before any call; a merge never makes one up.
+function episodeOf(episode: EpisodeJson | undefined): EpisodeJson {
+  if (episode === undefined) throw new DomainError(NO_EPISODE_JSON);
+  return episode;
+}
 const SUMMARY_PROBLEM = `"summary" precisa de um texto de até ${SUMMARY_LIMIT} caracteres`;
 
 const idsOf = (lines: readonly ScriptLine[]) => lines.map(({ id }) => id);
@@ -33,8 +38,8 @@ function inserted(lines: readonly ScriptLine[], added: readonly ScriptLine[], be
 }
 
 /** The next part: its lines after the last part (fresh ids), a new draft part over them, and the story so far. */
-const part: Merge = (answer, _revision, { script, episode = NO_EPISODE }) => {
-  const problems = partProblems(answer);
+const part: Merge = (answer, _revision, context) => {
+  const [{ script }, episode, problems] = [context, episodeOf(context.episode), partProblems(answer)];
   if (problems.length > 0) return { problems };
   const ids = freshIds(script, answer.lines.length);
   const lines = inserted(script.lines, withIds(answer.lines, ids), episode.blocks?.closing?.from);
@@ -71,8 +76,8 @@ function blockRanges(answer: BlockLines, ids: readonly string[]): EpisodeJson['b
 }
 
 /** The hook, the title card and the closing, with fresh ids; blocks written before are replaced, their lines removed. */
-const blocks: Merge = ({ fields }, _revision, { script, episode = NO_EPISODE }) => {
-  const problems = blockProblems(fields);
+const blocks: Merge = ({ fields }, _revision, context) => {
+  const [{ script }, episode, problems] = [context, episodeOf(context.episode), blockProblems(fields)];
   if (problems.length > 0) return { problems };
   const answer = fields as BlockLines;
   const ids = freshIds(script, answer.hook.length + 1 + answer.closing.length);
