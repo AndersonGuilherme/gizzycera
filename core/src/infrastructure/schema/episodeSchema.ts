@@ -1,0 +1,28 @@
+import { z } from 'zod';
+import { BLOCKS, EPISODE_MODES, PART_STATUSES } from '../../domain/episode/episodeTypes.ts';
+import { nonEmptyText } from './refinements.ts';
+
+const lineRange = z.object({ from: nonEmptyText, to: nonEmptyText }).strict();
+const published = z.object({ at: nonEmptyText, lines: nonEmptyText, voices: nonEmptyText }).strict();
+
+const part = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]{1,32}$/, 'use letras minúsculas, números e hífen (até 32)'),
+    from: nonEmptyText,
+    to: nonEmptyText,
+    status: z.enum(PART_STATUSES),
+    published: published.optional(),
+  })
+  .strict();
+
+const blocks = z.object(Object.fromEntries(BLOCKS.map((block) => [block, lineRange.optional()]))).strict();
+
+export const episodeSchema = z
+  .object({
+    version: z.literal(1),
+    mode: z.enum(EPISODE_MODES).optional(),
+    blocks: blocks.optional(),
+    parts: z.array(part),
+    summary: z.object({ text: z.string().max(1200), through: nonEmptyText }).strict().optional(),
+  })
+  .strict();
