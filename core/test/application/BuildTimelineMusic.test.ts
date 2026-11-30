@@ -14,6 +14,7 @@ import { Script } from '../../src/domain/script/Script.ts';
 import { AspectRatio } from '../../src/domain/values/AspectRatio.ts';
 import { CharacterId } from '../../src/domain/values/CharacterId.ts';
 import { Language } from '../../src/domain/values/Language.ts';
+import { VideoClock } from '../../src/domain/video/VideoClock.ts';
 import { FakeMusicLibrary } from '../doubles/FakeMusicLibrary.ts';
 import { InMemoryVoiceStore } from '../doubles/InMemoryVoiceStore.ts';
 
@@ -42,10 +43,21 @@ test('an old project (no audience, no music) gets an empty music list', async ()
   assert.deepEqual((await build({}, false)).music, []);
 });
 
-test('a kids project without music plays the kids default track over the whole video', async () => {
+test('a kids project without music plays the kids default track over the whole video, through the still tail', async () => {
   const props = await build({ audience: 'kids' });
+  const clock = VideoClock.of(props.totalFrames);
+  const toEnd = clock.durationInFrames() - clock.leadIn();
   assert.equal(props.music!.length, 1);
-  assert.deepEqual({ ...props.music![0], keyframes: undefined }, { file: 'music-pack/bunny-hop.ogg', from: 0, duration: props.totalFrames, keyframes: undefined });
+  assert.deepEqual({ ...props.music![0], keyframes: undefined }, { file: 'music-pack/bunny-hop.ogg', from: 0, duration: toEnd, keyframes: undefined });
+  assert.deepEqual(props.music![0]!.keyframes.at(-1), [toEnd, 0], 'the fade out ends with the video');
+});
+
+test('only the last stretch reaches the end of the video; the one before ends where the next starts', async () => {
+  const props = await build({ audience: 'kids', lines: [undefined, { track: 'sunny-day' }, undefined] });
+  const clock = VideoClock.of(props.totalFrames);
+  const [first, last] = props.music!;
+  assert.equal(first!.duration, last!.from);
+  assert.equal(clock.toVideo(last!.from + last!.duration), clock.durationInFrames());
 });
 
 test('the music dips under the speech of the lines (their start .. start + lineDuration)', async () => {

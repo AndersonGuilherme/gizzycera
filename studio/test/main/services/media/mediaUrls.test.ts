@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mediaPathOf, mediaUrlOf } from '../../../../src/main/services/media/mediaUrls.ts';
+import { MUSIC_FILE_EXTENSIONS } from 'gizzycera-core/src/domain/music/MusicSettings.ts';
+import { MEDIA_TYPES, mediaPathOf, mediaUrlOf } from '../../../../src/main/services/media/mediaUrls.ts';
 
 test('a media URL names one absolute file and its version; it reads back to the same path', () => {
   const url = mediaUrlOf('/home/ana/Gizzycera/cats/scenes/1 own.png', 1234.6);
@@ -8,7 +9,7 @@ test('a media URL names one absolute file and its version; it reads back to the 
   assert.equal(mediaPathOf(url), '/home/ana/Gizzycera/cats/scenes/1 own.png');
 });
 
-test('only pictures and WAV audio, at a plain absolute path: anything else names no file', () => {
+test('only the media types, at a plain absolute path: anything else names no file', () => {
   for (const path of ['/etc/passwd', '/home/ana/keys.json', 'relative/1.png', '/home/ana/../etc/x.png', '/a/b.png\0.txt']) {
     assert.equal(mediaPathOf(mediaUrlOf(path, 1)), undefined, path);
   }
@@ -17,8 +18,13 @@ test('only pictures and WAV audio, at a plain absolute path: anything else names
   assert.equal(mediaPathOf(mediaUrlOf('/home/ana/voice/1.WAV', 1)), '/home/ana/voice/1.WAV');
 });
 
-test('the music bed is served too: the pack tracks (Ogg) and an own MP3 or Ogg file', () => {
-  for (const path of ['/core/library/music/big-bunny-pal.ogg', '/home/ana/cats/music/theme.mp3', '/home/ana/cats/music/theme.OGG']) {
+test('the music bed is served in exactly the formats core accepts for a music file, as audio', () => {
+  for (const extension of MUSIC_FILE_EXTENSIONS) {
+    const path = `/home/ana/cats/music/theme${extension}`;
     assert.equal(mediaPathOf(mediaUrlOf(path, 1)), path, path);
+    assert.match(MEDIA_TYPES[extension]!, /^audio\//, extension);
   }
+  const audio = Object.keys(MEDIA_TYPES).filter((extension) => MEDIA_TYPES[extension]!.startsWith('audio/'));
+  assert.deepEqual(audio.sort(), [...MUSIC_FILE_EXTENSIONS].sort());
+  assert.equal(mediaPathOf(mediaUrlOf('/core/library/music/big-bunny-pal.ogg', 1)), '/core/library/music/big-bunny-pal.ogg');
 });

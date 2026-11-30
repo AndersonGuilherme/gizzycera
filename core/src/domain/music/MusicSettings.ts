@@ -14,3 +14,12 @@ export const DUCK_UP_S = 0.6;
 export const FADE_IN_S = 1;
 export const FADE_OUT_S = 1.5;
 export const VOLUME_FACTOR_RANGE = { min: 0.5, max: 1.5 } as const;
+
+/** The audio formats an own music file may have (the render and the Studio's preview both play them), with their media type. */
+export const MUSIC_FILE_TYPES: Readonly<Record<string, string>> = {
+  '.ogg': 'audio/ogg', '.oga': 'audio/ogg', '.opus': 'audio/ogg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.flac': 'audio/flac',
+};
+export const MUSIC_FILE_EXTENSIONS: readonly string[] = Object.keys(MUSIC_FILE_TYPES);
+
+/** Whether a file name has one of those formats (any letter case). */
+export const isMusicFile = (file: string): boolean => MUSIC_FILE_EXTENSIONS.some((extension) => file.toLowerCase().endsWith(extension));

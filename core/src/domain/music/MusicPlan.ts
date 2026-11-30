@@ -2,11 +2,16 @@ import type { Audience } from '../project/Audience.ts';
 import { duckedKeyframes } from './Ducking.ts';
 import { BASE_VOLUME, VOLUME_FACTOR_RANGE, type MusicChange, type MusicChoice, type SpeechSpan } from './MusicSettings.ts';
 
+/**
+ * A stretch of the bed in timeline frames (frame 0 is the first word, after the video's still lead-in, so the fade in
+ * starts there); `keyframes` ([frame, volume]) count from `from`.
+ */
 export type MusicCueJson = { file: string; from: number; duration: number; keyframes: [number, number][] };
 
 type PlanInput = Readonly<{
   changes: readonly MusicChange[];
   speech: readonly SpeechSpan[];
+  /** Where the bed ends: the end of the video (its still tail included), in timeline frames. */
   totalFrames: number;
   fps: number;
   audience?: Audience;

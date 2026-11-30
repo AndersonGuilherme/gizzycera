@@ -67,6 +67,14 @@ test('an own file in the reserved pack folder, or both track and file, is an err
   assert.match(errors({ music: { track: 'sunny-day', file: 'mine.ogg' } })[0]!.message, /use "track" ou "file", não os dois/);
 });
 
+test('an own file must be an audio format the render and the preview both play', () => {
+  for (const file of ['a.ogg', 'a.oga', 'a.opus', 'a.mp3', 'a.wav', 'a.m4a', 'a.FLAC']) assert.deepEqual(errors({ music: { file } }), [], file);
+  const [refused] = errors({ lines: [{ file: 'music/theme.aac' }] });
+  assert.equal(refused!.line, '1');
+  assert.match(refused!.message, /music\.file: music\/theme\.aac não é um formato de áudio aceito \(use \.ogg, \.oga, \.opus, \.mp3, \.wav, \.m4a ou \.flac\)/);
+  assert.match(errors({ music: { file: 'music/theme' } })[0]!.message, /não é um formato de áudio aceito/);
+});
+
 test('a volume out of 0.5–1.5 is an error', () => {
   assert.match(errors({ music: { volume: 2 } })[0]!.message, /music\.volume 2 fora do intervalo 0\.5–1\.5/);
   assert.match(errors({ lines: [{ track: 'sunny-day', volume: 0.1 }] })[0]!.message, /music\.volume 0\.1 fora/);

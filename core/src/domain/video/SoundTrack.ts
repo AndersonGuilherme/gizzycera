@@ -41,7 +41,7 @@ export class SoundTrack {
     return this.#props.soundEffects.map((effect) => this.#effect(effect));
   }
 
-  /** The music bed, moved by the lead-in like the voices; props from before the option have none. */
+  /** The music bed, moved by the lead-in like the voices (its fade in starts with the first word, the lead-in stays silent); props from before the option have none. */
   music(): MusicCue[] {
     return (this.#props.music ?? []).map((cue) => ({ ...cue, from: this.#clock.toVideo(cue.from) }));
   }

@@ -4,6 +4,7 @@ import type { MusicTrack } from '../../domain/music/MusicTrack.ts';
 import type { Project } from '../../domain/project/Project.ts';
 import type { SegmentJson } from '../../domain/timeline/VideoProps.ts';
 import { Fps } from '../../domain/values/Time.ts';
+import { VideoClock } from '../../domain/video/VideoClock.ts';
 import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 
 /** The folder of the video reserved for the pack: an own file is never staged there, so the two never swap. */
@@ -53,9 +54,16 @@ function resolverOf(project: Project, library: MusicLibrary | undefined) {
   };
 }
 
+// The bed plays to the end of the video, the still tail after the last word included, so its fade out ends with the
+// video; its frames count from the timeline start (the lead-in before it stays silent, the fade in starts with the first word).
+function framesToVideoEnd(timelineFrames: number): number {
+  const clock = VideoClock.of(timelineFrames);
+  return clock.toTimeline(clock.durationInFrames());
+}
+
 /** The music cues of the video: none for a project without audience nor music (as before the option). */
 export function timelineMusic(project: Project, timed: Timed, library?: MusicLibrary): MusicCueJson[] {
   const speech = timed.segments.map((segment) => ({ from: segment.start, to: segment.start + segment.lineDuration }));
-  const input = { changes: changesOf(project, timed.segments), speech, totalFrames: timed.totalFrames, fps: Fps.DEFAULT.value() };
+  const input = { changes: changesOf(project, timed.segments), speech, totalFrames: framesToVideoEnd(timed.totalFrames), fps: Fps.DEFAULT.value() };
   return musicCues({ ...input, audience: project.audience(), resolve: resolverOf(project, library) });
 }

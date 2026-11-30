@@ -1,5 +1,5 @@
 import type { MusicChoice } from '../../../domain/music/MusicSettings.ts';
-import { VOLUME_FACTOR_RANGE } from '../../../domain/music/MusicSettings.ts';
+import { isMusicFile, MUSIC_FILE_EXTENSIONS, VOLUME_FACTOR_RANGE } from '../../../domain/music/MusicSettings.ts';
 import type { Audience } from '../../../domain/project/Audience.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { closeMatches } from '../../../domain/stage/closeMatches.ts';
@@ -41,9 +41,12 @@ function pathProblem(file: string): string[] {
   }
 }
 
+const FORMATS = `${MUSIC_FILE_EXTENSIONS.slice(0, -1).join(', ')} ou ${MUSIC_FILE_EXTENSIONS.at(-1)}`;
+const formatProblem = (file: string): string[] => (isMusicFile(file) ? [] : [`music.file: ${file} não é um formato de áudio aceito (use ${FORMATS})`]);
+
 function fileProblem({ project }: Context, file: string | undefined): string[] {
   if (file === undefined) return [];
-  const refused = pathProblem(file);
+  const refused = [...pathProblem(file), ...formatProblem(file)];
   if (refused.length > 0) return refused;
   if (project.absentFiles().includes(file)) return [`music.file: ${file} não foi encontrado na pasta do projeto`];
   return inPackFolder(file) ? [`music.file: a pasta ${PACK_FOLDER}/ é reservada às trilhas do pacote; mova "${file}" para outra pasta`] : [];
@@ -65,7 +68,7 @@ const inProjectFile = (message: string): string => `project.json › ${message.s
 const asProblems = (placed: Placed, messages: readonly string[]): Problem[] =>
   messages.map((message) => ({ line: placed.line, message: placed.line ? message : inProjectFile(message) }));
 
-/** Errors: an unknown pack track (with the close ids), an own file outside the project or missing, a volume out of range. */
+/** Errors: an unknown pack track (with the close ids), an own file outside the project, missing or of another format, a volume out of range. */
 export function musicErrorRule(library: MusicLibrary): ProjectRule {
   return (project) => choicesOf(project).flatMap((placed) => asProblems(placed, problemsOf({ library, project }, placed.settings)));
 }
