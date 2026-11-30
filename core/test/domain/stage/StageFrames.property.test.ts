@@ -211,7 +211,7 @@ test(`${CASES} random scripts without contacts give the same views with bodies, 
     const context: StageContext = { aspect: WIDE, motion: script.motion, facts: new FakeSceneLibrary(), anchorOf: HANDS };
     const [plain, bodied] = [StageFrames.of({ base: script.base, events: script.events }, context), StageFrames.of({ base: script.base, events: script.events }, { ...context, bodyOf: body })];
     const frames = Array.from({ length: 40 }, (_empty, index) => index * 5);
-    const differs = frames.some((frame) => JSON.stringify(plain.at(frame)) !== JSON.stringify(bodied.at(frame)) || plain.at(frame).reaches.length > 0 || plain.at(frame).fronts.length > 0);
+    const differs = frames.some((frame) => JSON.stringify(plain.at(frame)) !== JSON.stringify(bodied.at(frame)) || plain.at(frame).reaches.length > 0 || plain.at(frame).fronts.length > 0 || plain.at(frame).responses.length > 0);
     return differs || plain.contacts().length > 0 ? [script] : [];
   });
   assert.deepEqual(failures.slice(0, 1), []);

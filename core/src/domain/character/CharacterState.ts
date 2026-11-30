@@ -45,9 +45,9 @@ export class CharacterState {
     return new CharacterState({ ...this.#data, pose });
   }
 
-  /** The same state with the stage's overlay over it (replacing any earlier overlay). */
+  /** The same state with the stage's overlay over it (its parts replace those of an earlier overlay; the rest stay). */
   withOverlay(overlay: StageOverlay): CharacterState {
-    return new CharacterState({ ...this.#data, overlay });
+    return new CharacterState({ ...this.#data, overlay: { ...this.#data.overlay, ...overlay } });
   }
 
   /** The overlay's expression when it has one, else the state's own. */

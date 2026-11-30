@@ -6,6 +6,7 @@ import type { StageScene } from './elementList.ts';
 import { Postures } from './Postures.ts';
 import { contactReaches } from './contactFrames.ts';
 import { frontsOf } from './contactFronts.ts';
+import { responsesAt } from './contactResponses.ts';
 import { windowsOf, type ContactWindow } from './contactWindows.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, shiftsOf, type Moment } from './stageLayout.ts';
@@ -106,8 +107,8 @@ export class StageFrames {
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
     const reaches = contactReaches(moment, replay.postures);
-    const fronts = frontsOf(this.#timeline.contacts, stage, props);
-    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, ...air };
+    const [fronts, responses] = [frontsOf(this.#timeline.contacts, stage, props), responsesAt(this.#timeline.contacts, moment, replay.postures)];
+    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, responses, ...air };
   }
 
   /** Where each character's feet are at `frame`: on its spot, off screen waiting to walk in, along its move, or where its exit left it. */

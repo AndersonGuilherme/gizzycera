@@ -7,14 +7,22 @@ export type Brow = Readonly<{ height: number; innerAngle: number }>;
 export type MouthShape = Readonly<{ width: number; curve: number; opening: number; tilt: number; wave: number }>;
 export type Point = Readonly<{ x: number; y: number }>;
 
-/** Everything in face units (head radius = 100); lids go from 0 (open) to 1 (closed). */
+/**
+ * Everything in face units (head radius = 100); lids go from 0 (open) to 1 (closed). `squeeze` from 0.8 shuts the eyes
+ * tight (drawn as arcs); `noseLift` moves the nose (negative: up). Both absent: none.
+ */
 export type Face = Readonly<{
   brows: Readonly<{ left: Brow; right: Brow }>;
   lids: Readonly<{ upper: number; lower: number }>;
   pupil: Readonly<{ scale: number; offset: Point }>;
   mouth: MouthShape;
   sweat: boolean;
+  squeeze?: number;
+  noseLift?: number;
 }>;
+
+/** From this `squeeze` on, the eyes are shut tight. */
+export const SQUEEZED = 0.8;
 
 const pair = (height: number, innerAngle: number) => {
   const brow = { height, innerAngle };
@@ -46,6 +54,10 @@ const FACES: Readonly<Record<Expression, Face>> = {
   worried: { brows: pair(-10, -18), lids: lids(0.1, 0), pupil: pupil(0.9), mouth: mouth(26, -7, { wave: 2 }), sweat: true },
   angry: { brows: pair(6, 22), lids: lids(0.28, 0.1), pupil: pupil(0.85), mouth: mouth(34, -6, { opening: 6 }), sweat: false },
   scared: { brows: pair(-20, -16), lids: lids(0, 0), pupil: pupil(0.55), mouth: mouth(30, -10, { opening: 22 }), sweat: true },
+  // Tickled: the eyes squeezed shut under lowered brows, the nose pulled up, a laughing mouth.
+  scrunch: { brows: pair(8, 10), lids: lids(0.9, 0.4), pupil: pupil(1), mouth: mouth(36, 12, { opening: 16 }), sweat: false, squeeze: 0.9, noseLift: -6 },
+  // Patted: a content smile, the cheeks pushing the lower lids up into happy crescents.
+  'squint-happy': { brows: pair(-6, 0), lids: lids(0.22, 0.6), pupil: pupil(1), mouth: mouth(32, 14), sweat: false },
 };
 
 // Where the pupil goes (-1 to 1); positive `x` is the side the character faces.
@@ -60,7 +72,8 @@ export type Lids = Readonly<{ upper: number; lower: number; tilt: number }>;
 /** Final pupil position (-1 to 1, positive x toward the facing side) and size, plus each eye's lids. */
 /** Catchlight in units of the iris radius, relative to the iris center: up and toward the light (upper right). */
 export type Catchlight = Readonly<{ radius: number; x: number; y: number }>;
-export type EyesState = Readonly<{ pupil: Readonly<{ x: number; y: number; scale: number; catchlight: Catchlight }>; left: Lids; right: Lids }>;
+/** `squeeze`: the expression's (absent: none). */
+export type EyesState = Readonly<{ pupil: Readonly<{ x: number; y: number; scale: number; catchlight: Catchlight }>; left: Lids; right: Lids; squeeze?: number }>;
 
 const LID_TILT_PER_BROW_ANGLE = 0.6;
 const MINIMUM_CATCHLIGHT = 0.16; // a tiny scared pupil still keeps a visible highlight
@@ -90,6 +103,7 @@ export class FaceGeometry {
     const target = GAZES[gaze];
     const { scale } = face.pupil;
     const pupil = { x: clamp(target.x + face.pupil.offset.x), y: clamp(target.y + face.pupil.offset.y), scale, catchlight: catchlightOf(scale) };
-    return { pupil, left: lidsOf(face, face.brows.left, blink), right: lidsOf(face, face.brows.right, blink) };
+    const squeeze = face.squeeze === undefined ? {} : { squeeze: face.squeeze };
+    return { pupil, left: lidsOf(face, face.brows.left, blink), right: lidsOf(face, face.brows.right, blink), ...squeeze };
   }
 }

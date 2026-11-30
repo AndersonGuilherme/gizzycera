@@ -37,14 +37,15 @@ export function nearShoulder(body: FigureBody, from: Point): BodyAnchor {
   return distance('left') <= distance('right') ? 'shoulder-left' : 'shoulder-right';
 }
 
-type Found = Readonly<{ body: FigureBody; shift: Point }>;
+/** A target's body, how far it is shifted, and an animal extra's feet (it reacts around them; a character's drawing moves it). */
+type Found = Readonly<{ body: FigureBody; shift: Point; feet?: Point }>;
 
 function animalBody(moment: Moment, target: string, extra: ExtraInScene): Found | undefined {
   const { context } = moment.where;
   const facts = context.facts.animal(extra.animal);
   const spot = { ...ElementPlacement.extraSpot(extra, target, context.aspect), ...drawnPoint(moment, target) };
   const body = facts && context.animalBodyOf?.(facts, spot);
-  return body && { body, shift: { x: 0, y: 0 } };
+  return body && { body, shift: { x: 0, y: 0 }, feet: { x: spot.x, y: spot.y } };
 }
 
 /** A target's body as drawn now: a character's (on its base spot, then shifted where it is), or an animal's on its spot. */

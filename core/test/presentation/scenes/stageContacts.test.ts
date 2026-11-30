@@ -75,7 +75,8 @@ for (const cast of [[LIA('nina'), GIZZY('teo')], [GIZZY('nina'), GIZZY('teo')]])
   test(`a tickle wiggles the hand on every rig (${cast[0]!.rig} here), at 2 Hz`, () => {
     const { frames, at } = runOf(cast);
     const { reached } = frames.contacts()[0]!;
-    const hands = Array.from({ length: 31 }, (_empty, index) => at(reached + index, 'belly').hand);
+    // From 0.4 s after the arrival: the target's giggle (Task 6), which the hand follows, has eased in by then.
+    const hands = Array.from({ length: 31 }, (_empty, index) => at(reached + 12 + index, 'belly').hand);
     const spread = Math.max(...hands.map((hand) => Math.max(...hands.map((other) => distance(hand, other)))));
     assert.ok(spread >= 6, `${cast[0]!.rig}: the hand moves only ${spread} px`);
     for (const index of [0, 4, 9]) assert.ok(distance(hands[index]!, hands[index + 15]!) < 1.5, `${cast[0]!.rig}: not a 15-frame period at +${index}`);

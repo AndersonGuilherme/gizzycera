@@ -18,6 +18,7 @@ const WORDS: Readonly<Record<Code, Words>> = {
     expressions: {
       happy: 'com alegria', excited: 'com empolgação', surprised: 'com surpresa', confused: 'sem entender direito', thinking: 'pensando em voz alta',
       skeptical: 'com desconfiança', worried: 'com preocupação', angry: 'com irritação', scared: 'com medo',
+      scrunch: 'rindo, se contorcendo de cócegas', 'squint-happy': 'com um sorriso contente',
     },
     poses: { 'hands-on-mouth': 'baixinho, como quem conta um segredo', celebrate: 'comemorando', 'hand-on-head': 'com aflição', shrug: 'meio sem jeito' },
     question: 'perguntando, com curiosidade, subindo o tom no fim', exclamation: 'com ênfase', hesitation: 'com hesitação nas reticências',
@@ -27,6 +28,7 @@ const WORDS: Readonly<Record<Code, Words>> = {
     expressions: {
       happy: 'happily', excited: 'excited', surprised: 'surprised', confused: 'puzzled', thinking: 'thinking aloud',
       skeptical: 'skeptical', worried: 'worried', angry: 'annoyed', scared: 'scared',
+      scrunch: 'giggling, squirming as if tickled', 'squint-happy': 'contentedly',
     },
     poses: { 'hands-on-mouth': 'softly, like telling a secret', celebrate: 'celebrating', 'hand-on-head': 'distressed', shrug: 'a bit awkward' },
     question: 'asking, curious, rising at the end', exclamation: 'with emphasis', hesitation: 'hesitating at the ellipsis',

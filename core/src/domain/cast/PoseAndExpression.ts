@@ -5,5 +5,6 @@ export type Pose = (typeof POSES)[number];
 
 export const EXPRESSIONS = [
   'neutral', 'happy', 'excited', 'surprised', 'confused', 'thinking', 'skeptical', 'worried', 'angry', 'scared',
+  'scrunch', 'squint-happy',
 ] as const;
 export type Expression = (typeof EXPRESSIONS)[number];

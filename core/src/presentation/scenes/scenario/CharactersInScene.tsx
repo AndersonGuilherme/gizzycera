@@ -63,7 +63,8 @@ function armsOf(props: CharactersProps): Layering[] {
 function animalsOf(props: CharactersProps): Standing[] {
   const { stage } = props;
   return stage.view.extras.map((extra) => {
-    const node = <><ExtraFigure extra={extra} frame={stage.clock.frame} {...airOf(props)} /><HeldProps holder={extra.id} stage={stage} /></>;
+    const response = stage.view.responses.find(({ id }) => id === extra.id);
+    const node = <><ExtraFigure extra={extra} frame={stage.clock.frame} {...airOf(props)} response={response} /><HeldProps holder={extra.id} stage={stage} /></>;
     return { key: `extra/${extra.id}`, id: extra.id, feet: extra.spot.y, node };
   });
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { EXPRESSIONS } from '../../../src/domain/cast/PoseAndExpression.ts';
 import { GAZES } from '../../../src/domain/script/Line.ts';
 import { FaceGeometry } from '../../../src/domain/character/FaceGeometry.ts';
+import { LiaStyleGeometry } from '../../../src/domain/character/LiaStyleGeometry.ts';
 
 test('the angry expression lowers the brows toward the center', () => {
   const { brows } = FaceGeometry.for('angry');
@@ -36,7 +37,7 @@ test('happy smiles and worried does not', () => {
   assert.ok(FaceGeometry.for('worried').mouth.curve < 0);
 });
 
-test('all 10 expressions have a geometry and they are all different', () => {
+test('every expression has a geometry and they are all different', () => {
   const faces = EXPRESSIONS.map((expression) => JSON.stringify(FaceGeometry.for(expression)));
   assert.equal(new Set(faces).size, EXPRESSIONS.length);
 });
@@ -81,4 +82,24 @@ test('eyes: the catchlight sits on the upper right of the iris and scales with t
   assert.equal(scared.radius, 0.16);
   assert.deepEqual([scared.x, scared.y], [0.42, -0.42], 'the position does not follow the pupil size');
   assert.ok(Math.hypot(scared.x, scared.y) + scared.radius < 1, 'the highlight stays inside the iris');
+});
+
+// Task 6: the touched one's faces.
+test('scrunch squeezes the eyes shut and lifts the nose', () => {
+  const scrunch = FaceGeometry.for('scrunch');
+  assert.ok((scrunch.squeeze ?? 0) >= 0.8);
+  assert.ok((scrunch.noseLift ?? 0) < 0);
+  assert.ok((FaceGeometry.eyes('scrunch', 'camera', 0).squeeze ?? 0) >= 0.8, 'the eyes know they are squeezed');
+});
+
+test('squint-happy narrows the eyes over a smile', () => {
+  const squint = FaceGeometry.for('squint-happy');
+  assert.ok(Math.max(squint.lids.upper, squint.lids.lower) >= 0.5, 'a lid covers half the eye');
+  assert.ok(squint.mouth.curve > 0);
+  assert.ok((squint.squeeze ?? 0) < 0.8, 'the eyes stay open');
+});
+
+test('every expression has a lia-style face', () => {
+  for (const expression of EXPRESSIONS) assert.ok(LiaStyleGeometry.face(expression).mouth !== undefined, expression);
+  assert.ok(EXPRESSIONS.includes('scrunch') && EXPRESSIONS.includes('squint-happy'));
 });

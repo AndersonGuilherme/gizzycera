@@ -67,6 +67,8 @@ const RAW_FACES: Readonly<Record<Expression, RawFace>> = {
   worried: [[-6, -12, -6, 12], [0.1, 0], 0, 'frown'],
   angry: [[6, 14, 6, -14], [0.3, 0.12], 0, 'grit'],
   scared: [[-15, -14, -15, 14], [0, 0], 0, 'gasp'],
+  scrunch: [[8, 12, 8, -12], [0.52, 0.48], 0, 'big'],
+  'squint-happy': [[-7, 0, -7, 0], [0.5, 0.4], 0, 'grin'],
 };
 
 function faceOf([brows, lids, eyeDrop, mouth]: RawFace): LiaFace {

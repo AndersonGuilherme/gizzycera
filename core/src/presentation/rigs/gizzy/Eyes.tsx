@@ -1,5 +1,5 @@
-import type { FC } from 'react';
-import type { EyesState } from '../../../domain/character/FaceGeometry.ts';
+import type { FC, ReactNode } from 'react';
+import { SQUEEZED, type EyesState } from '../../../domain/character/FaceGeometry.ts';
 import { Species } from '../../../domain/character/species/Species.ts';
 import type { EyeStyle } from '../../../domain/character/species/SpeciesDesign.ts';
 import { Led } from './LedEye.tsx';
@@ -54,16 +54,49 @@ const EYE_STYLES: Readonly<Record<EyeStyle, Readonly<{ sclera: string; Inside: F
 
 type LidsProps = Readonly<{ eye: EyeBox; upper: number; lower: number; tilt: number; color: string }>;
 
+/** The lower lid's ellipse: its top arches up into the eye as the lid rises. */
+const lowerLid = (eye: EyeBox, lower: number) => ({ cx: eye.cx, cy: eye.cy + 2 * eye.halfHeight * (1 - lower) + 1, rx: eye.halfWidth * 1.7, ry: eye.halfHeight });
+
 // Lids are skin-colored ellipses: the upper one closes from above (tilted like the brow), the lower one smiles.
 const Lids: FC<LidsProps> = ({ eye, upper, lower, tilt, color }) => {
   const top = eye.cy - 2 * eye.halfHeight * (1 - upper) - 1;
-  const bottom = eye.cy + 2 * eye.halfHeight * (1 - lower) + 1;
   return (
     <g fill={color}>
       <ellipse cx={eye.cx} cy={top} rx={eye.halfWidth * 1.7} ry={eye.halfHeight + 1} transform={`rotate(${tilt} ${eye.cx} ${eye.cy})`} />
-      <ellipse cx={eye.cx} cy={bottom} rx={eye.halfWidth * 1.7} ry={eye.halfHeight} />
+      <ellipse {...lowerLid(eye, lower)} />
     </g>
   );
+};
+
+// From this lower lid on, the cheek pushes the eye into a happy crescent: the eye stops at the lid's arch, a line.
+const CRESCENT = 0.5;
+
+type CrescentProps = Readonly<{ eye: EyeBox; lower: number; color: string; children: ReactNode }>;
+
+/** The eye as drawn; a crescent leaves out all the lower lid covers (the outline too) and draws the lid's arch inside it. */
+const Crescent: FC<CrescentProps> = ({ eye, lower, color, children }) => {
+  const [cover, clip] = [useSvgId('cover'), useSvgId('arch')];
+  if (lower < CRESCENT) return <>{children}</>;
+  const [width, height] = [eye.halfWidth * 4, eye.halfHeight * 4];
+  return (
+    <g>
+      <mask id={cover}>
+        <rect x={eye.cx - width / 2} y={eye.cy - height / 2} width={width} height={height} fill="#ffffff" />
+        <ellipse {...lowerLid(eye, lower)} fill="#000000" />
+      </mask>
+      <clipPath id={clip}><Sclera eye={eye} fill="#000000" /></clipPath>
+      <g mask={`url(#${cover})`}>{children}</g>
+      <ellipse {...lowerLid(eye, lower)} fill="none" stroke={color} strokeWidth={4} clipPath={`url(#${clip})`} />
+    </g>
+  );
+};
+
+// Shut tight: a curved chevron in the outline's color, pointing to the nose ("> <"), over the eye's own width.
+const Squeezed: FC<EyesProps & Readonly<{ side: -1 | 1 }>> = ({ look, side }) => {
+  const eye = eyeBox(side, eyeScaleOf(look));
+  const [outer, inner, rise] = [eye.cx + side * eye.halfWidth * 0.95, eye.cx - side * eye.halfWidth * 0.85, eye.halfHeight * 0.62];
+  const path = `M${outer},${eye.cy - rise} Q${eye.cx},${eye.cy - rise * 0.35} ${inner},${eye.cy} Q${eye.cx},${eye.cy + rise * 0.35} ${outer},${eye.cy + rise}`;
+  return <path d={path} fill="none" stroke={skinOf(look).line} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />;
 };
 
 const Eye: FC<EyesProps & Readonly<{ side: -1 | 1 }>> = ({ eyes, look, side }) => {
@@ -73,24 +106,30 @@ const Eye: FC<EyesProps & Readonly<{ side: -1 | 1 }>> = ({ eyes, look, side }) =
   const skin = skinOf(look);
   const { sclera, Inside } = EYE_STYLES[Species.eyeStyle(look.species)];
   return (
-    <g>
-      <clipPath id={clip}><Sclera eye={eye} fill="#000000" /></clipPath>
-      <Sclera eye={eye} fill={sclera} />
-      <g clipPath={`url(#${clip})`}>
-        <Inside eye={eye} pupil={eyes.pupil} look={look} />
-        <Lids eye={eye} upper={lids.upper} lower={lids.lower} tilt={-side * lids.tilt} color={skin.base} />
+    <Crescent eye={eye} lower={lids.lower} color={skin.line}>
+      <g>
+        <clipPath id={clip}><Sclera eye={eye} fill="#000000" /></clipPath>
+        <Sclera eye={eye} fill={sclera} />
+        <g clipPath={`url(#${clip})`}>
+          <Inside eye={eye} pupil={eyes.pupil} look={look} />
+          <Lids eye={eye} upper={lids.upper} lower={lids.lower} tilt={-side * lids.tilt} color={skin.base} />
+        </g>
+        <Sclera eye={eye} fill="none" stroke={skin.line} />
       </g>
-      <Sclera eye={eye} fill="none" stroke={skin.line} />
-    </g>
+    </Crescent>
   );
 };
 
-export const Eyes: FC<EyesProps> = (props) => (
-  <g>
-    <Eye {...props} side={-1} />
-    <Eye {...props} side={1} />
-  </g>
-);
+/** Both eyes: open (lids, gaze), or shut tight when the expression squeezes them. */
+export const Eyes: FC<EyesProps> = (props) => {
+  const Drawn = (props.eyes.squeeze ?? 0) >= SQUEEZED ? Squeezed : Eye;
+  return (
+    <g>
+      <Drawn {...props} side={-1} />
+      <Drawn {...props} side={1} />
+    </g>
+  );
+};
 
 /** Round glasses around the eyes, in a deep tone of the outfit's accent (light accents would vanish on light skin). */
 export const Glasses: FC<Readonly<{ look: Look }>> = ({ look }) => {

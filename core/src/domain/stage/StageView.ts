@@ -6,6 +6,7 @@ import type { AnimalMotion, CharacterAnchor, MoveEasing, PropLayer, PropMotion }
 import type { AspectRatio } from '../values/AspectRatio.ts';
 import type { ArmOverride } from '../character/ArmOverride.ts';
 import type { FigureBody } from './contactReach.ts';
+import type { BodyResponse } from './contactResponses.ts';
 import type { AnimalFacts, ElementLookup } from './ElementFacts.ts';
 import type { MovePath } from './MovePath.ts';
 import type { MoveKind } from './MoveTiming.ts';
@@ -80,6 +81,8 @@ export type StageView = Readonly<{
    * what that hand holds, right over the target (not over anyone else).
    */
   fronts: readonly FrontArm[];
+  /** How each touched one reacts now (its face, its giggle or lean away), while the touch lasts and as it eases off. */
+  responses: readonly BodyResponse[];
   wind: WindNow;
   blowing: Blowing;
   darkness: number;

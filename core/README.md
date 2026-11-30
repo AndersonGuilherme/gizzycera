@@ -394,7 +394,7 @@ qualquer personagem). Animais não têm mãos: não seguram nem recebem objetos.
 
 Poses: `neutral`, `explain`, `point`, `wave`, `raise`, `think`, `shrug`, `celebrate`, `hand-on-head`, `hands-on-mouth`.
 
-Expressões: `neutral`, `happy`, `excited`, `surprised`, `confused`, `thinking`, `skeptical`, `worried`, `angry`, `scared`.
+Expressões: `neutral`, `happy`, `excited`, `surprised`, `confused`, `thinking`, `skeptical`, `worried`, `angry`, `scared`, `scrunch` (olhos espremidos, nariz franzido: cócegas), `squint-happy` (sorriso de olhos apertados: carinho).
 
 Sons (`sfx`): `pop`, `whoosh`, `ding`, `dings`, `error`, `success`, `tick` e os de comédia `boing`, `coin`, `notify`,
 `gong`, `rimshot` (ba-dum-tss), `drumroll`. Além deles, toda cena nova depois da

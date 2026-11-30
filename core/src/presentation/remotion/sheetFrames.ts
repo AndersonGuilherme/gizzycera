@@ -17,7 +17,8 @@ export type SheetFrame = Readonly<{ face: Point; mouth: Point; feet: Point; zoom
 
 /** A clipped card of the sheet: its size (px), how tall it draws the rig at zoom 1, and where its focus point goes (shares). */
 export type CardShape = Readonly<{ width: number; height: number; base: number; focus: Point }>;
-export const FACE_CARD: CardShape = { width: 176, height: 196, base: 340, focus: { x: 0.5, y: 0.56 } };
+// Twelve face cards fill the sheet's width in one row.
+export const FACE_CARD: CardShape = { width: 144, height: 176, base: 300, focus: { x: 0.5, y: 0.56 } };
 export const MOUTH_CARD: CardShape = { width: 170, height: 124, base: 400, focus: { x: 0.5, y: 0.5 } };
 
 // The people rigs: the head of the shared frame (centre 200, 165), the mouth below it, the soles at 590.

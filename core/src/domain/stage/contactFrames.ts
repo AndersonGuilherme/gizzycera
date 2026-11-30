@@ -2,6 +2,7 @@ import type { Hand } from '../character/ArmGeometry.ts';
 import type { ArmOverride } from '../character/ArmOverride.ts';
 import { overlayAt, reachBlend } from './contactMotion.ts';
 import { flanked, targetBody } from './contactReach.ts';
+import { asAnimal, respondedPoint, responseAt } from './contactResponses.ts';
 import { within } from './contactRise.ts';
 import type { ContactKind, ContactWindow } from './contactWindows.ts';
 import type { Posture, Postures } from './Postures.ts';
@@ -13,13 +14,16 @@ import type { Point } from '../script/SceneElements.ts';
 // The hand shape of each contact; one holding a prop grips it.
 const HANDS: Readonly<Record<ContactKind, Hand>> = { tickle: 'open', poke: 'index', touch: 'open', pat: 'open', 'high-five': 'open', 'hold-hands': 'fist', hug: 'open' };
 
-/** The target's anchor as drawn now (px), and its head's width. */
+/** The target's anchor as drawn now (px), and its head's width; an animal extra's moves with its bob or lean away. */
 function aimOf(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ anchor: Point; head: number }> | undefined {
   const found = targetBody(moment, window.target, postures.at(window.target, moment.frame));
   const anchor = found?.body.anchor(window.anchor);
   if (found === undefined || anchor === undefined) return undefined;
   const aim = { anchor: window.anchor, kind: window.kind, from: moment.feet.get(window.actor)?.feet.x };
-  return { anchor: flanked({ x: anchor.x + found.shift.x, y: anchor.y + found.shift.y }, found.body, aim), head: found.body.head };
+  const point = flanked({ x: anchor.x + found.shift.x, y: anchor.y + found.shift.y }, found.body, aim);
+  if (found.feet === undefined) return { anchor: point, head: found.body.head };
+  const response = responseAt(asAnimal(window), moment.frame / FPS, found.body.height);
+  return { anchor: respondedPoint(point, response, found.feet), head: found.body.head };
 }
 
 const shifted = (point: Point | undefined, shift: Point): Point | undefined => point && { x: point.x + shift.x, y: point.y + shift.y };

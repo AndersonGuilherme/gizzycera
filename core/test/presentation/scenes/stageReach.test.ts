@@ -18,7 +18,7 @@ const WIDE = AspectRatio.of('16:9');
 const spotsAt = (x: number) => Placement.for([{ character: 'nina', position: { x, y: 0.76 } }, { character: 'teo', position: { x: 0.56, y: 0.76 } }], WIDE);
 const stateOf = (pose: Pose, body: BodyOffset, seconds = 0) =>
   CharacterState.of({ pose, expression: 'neutral', look: 'other', speaking: false, viseme: 'X', opening: 0, blink: 0, body, seconds });
-const VIEW: Omit<StageView, 'reaches'> = { fronts: [], props: [], extras: [], shifts: [], pointing: [], wind: { strength: 0, side: 1 } as unknown as StageView['wind'], blowing: { strength: 0, seconds: 0 }, darkness: 0 };
+const VIEW: Omit<StageView, 'reaches'> = { fronts: [], responses: [], props: [], extras: [], shifts: [], pointing: [], wind: { strength: 0, side: 1 } as unknown as StageView['wind'], blowing: { strength: 0, seconds: 0 }, darkness: 0 };
 
 const CASES = [
   {

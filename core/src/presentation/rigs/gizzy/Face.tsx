@@ -20,8 +20,11 @@ const Sweat: FC = () => (
 
 const SIDES = [-1, 1] as const;
 
-/** A small nose dot, the optional cheeks and freckles. */
-const Details: FC<Readonly<{ look: Look }>> = ({ look }) => {
+// Face units (head radius 100) in rig units.
+const FACE_UNIT = HEAD.radius / 100;
+
+/** A small nose dot (raised by `noseLift`, face units), the optional cheeks and freckles. */
+const Details: FC<Readonly<{ look: Look; noseLift: number }>> = ({ look, noseLift }) => {
   const skin = skinOf(look);
   return (
     <g>
@@ -31,7 +34,7 @@ const Details: FC<Readonly<{ look: Look }>> = ({ look }) => {
       {look.freckles && SIDES.flatMap((side) => FRECKLES.map(([x, y]) => (
         <circle key={`${side}${x}${y}`} cx={HEAD.x + side * (CHEEKS.x + x)} cy={CHEEKS.y + y} r={2.6} fill={skin.line} opacity={0.45} />
       )))}
-      <ellipse cx={HEAD.x} cy={NOSE.y} rx={NOSE.radiusX} ry={NOSE.radiusY} fill={skin.line} opacity={0.55} />
+      <ellipse cx={HEAD.x} cy={NOSE.y + noseLift * FACE_UNIT} rx={NOSE.radiusX} ry={NOSE.radiusY} fill={skin.line} opacity={0.55} />
     </g>
   );
 };
@@ -42,7 +45,7 @@ export const Face: FC<Readonly<{ state: CharacterState; look: Look }>> = ({ stat
   const eyes = Species.eyes(look.species, FaceGeometry.eyes(state.expression(), state.gaze(), state.eyeClosure()));
   return (
     <g>
-      <Details look={look} />
+      <Details look={look} noseLift={face.noseLift ?? 0} />
       <Eyes eyes={eyes} look={look} />
       {look.glasses && <Glasses look={look} />}
       <Brows pair={face.brows} look={look} />
