@@ -7,7 +7,10 @@ import type { Beat } from '../../../src/domain/script/Line.ts';
 import { placedAt } from '../../../src/application/use-cases/check/shotPlacement.ts';
 import { estimatedRuns } from '../../../src/application/use-cases/check/stageTracks.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
-import { dialogue, PAIR, shotFacts, shotProject, type ShotTestLine } from '../shots/shotFixture.ts';
+import { fitMessage } from '../../../src/application/use-cases/check/namedShotFit.ts';
+import { timelineShots } from '../../../src/application/use-cases/shots/timelineShots.ts';
+import { Framing } from '../../../src/domain/camera/Framing.ts';
+import { built, dialogue, PAIR, shotFacts, shotProject, type ShotTestLine } from '../shots/shotFixture.ts';
 
 // Task 8: named shots and runs without cuts, as `check` errors and warnings (pt-BR).
 const check = (project: Project) => new CheckProject({ ...shotFacts(new FakeRigCatalog()) }).run(project);
@@ -44,12 +47,27 @@ test('an insert needs a prop or an animal of the scene', () => {
   assert.deepEqual(errorsOf(dialogue(2, scene, { 0: { shot: { type: 'insert', who: 'ball' } } })), []);
 });
 
-test('a named shot that cannot keep the face clear of the text falls back, and the check says so', () => {
-  const cat: ScenarioScene = { ...PAIR, extras: [{ animal: 'cat', id: 'cat', position: { x: 0.3, y: 0.9 } }] };
-  const message = '1: plano "close" de a deixaria o rosto sob o texto ou fora do quadro: vira plano geral';
-  has(warningsOf(dialogue(2, cat, { 0: { shot: { type: 'close', who: 'a' } } }), { aspect: '9:16' }), message);
-  none(warningsOf(dialogue(2, cat, { 0: { shot: { type: 'wide' } } }), { aspect: '9:16' }), 'vira plano geral');
-  none(warningsOf(dialogue(2, PAIR, { 0: { shot: { type: 'close', who: 'a' } } })), 'vira plano geral');
+test('a named shot that has to zoom out to keep the faces clear: the check says how far, as the build frames it', async () => {
+  // A cat lying on the caption line beside a: the close on a opens up so the cat's face is not under the caption.
+  const cat: ScenarioScene = { ...PAIR, extras: [{ animal: 'cat', id: 'cat', position: { x: 0.3, y: 0.95 } }] };
+  const lines = dialogue(2, cat, { 0: { shot: { type: 'close', who: 'a' } } });
+  const warning = warningsOf(lines).find((each) => each.startsWith('1: plano "close" de a'));
+  assert.ok(warning, warningsOf(lines).join('\n'));
+  const [, zoom] = /abre para zoom (\d,\d)$/.exec(warning) ?? [];
+  const project = shotProject(lines);
+  const close = timelineShots(project, await built(project, false), shotFacts()).find(({ type }) => type === 'close')!;
+  assert.equal(zoom, close.framing.zoom.toFixed(1).replace('.', ','), 'the check and the build frame the shot alike');
+  none(warningsOf(dialogue(2, cat, { 0: { shot: { type: 'wide' } } })), 'plano "wide"');
+  none(warningsOf(dialogue(2, PAIR, { 0: { shot: { type: 'close', who: 'a' } } })), 'plano "close"');
+});
+
+test('a named shot that falls back to wide, or under the visibility floor, gets its own message', () => {
+  const at = (zoom: number, fell: boolean) => ({ framing: Framing.of({ zoom, x: 0, y: 0, rotation: 0 }), fell });
+  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(1, true)), ['plano "close" de a deixaria o rosto sob o texto ou fora do quadro: vira plano geral']);
+  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(1.2, true)), ['plano "close" de a ficaria quase igual ao plano geral (zoom 1,2): vira plano médio ou geral']);
+  assert.deepEqual(fitMessage({ type: 'two', who: ['a', 'b'] }, at(1.1, false)), ['plano "two" de a e b ficaria quase igual ao plano geral (zoom 1,1): vira plano geral']);
+  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(1.8, true)), ['plano "close" de a deixaria o rosto sob o texto ou fora do quadro: abre para zoom 1,8']);
+  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(2.2, false)), []);
 });
 
 test('a scene with a camera move turns the automatic cuts off, said once when it stays uncut longer than 3 × the longest shot', () => {
