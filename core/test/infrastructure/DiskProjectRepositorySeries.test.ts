@@ -1,6 +1,6 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, symlink, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,4 +65,24 @@ test('an example without series keeps its audience, pacing and music', async () 
   assert.equal(project.audience(), 'kids');
   assert.equal(project.pacing(), 'calm');
   assert.equal(project.music(), undefined);
+});
+
+test('a series symlink that leaves the project parent is refused without reading it', async () => {
+  const folder = await projectWith('series.json');
+  const outside = await mkdtemp(join(tmpdir(), 'gizzy-outside-'));
+  roots.push(outside);
+  await writeFile(join(outside, 'secret.json'), JSON.stringify({ version: 1, name: 'SEGREDO-FORA' }));
+  await symlink(join(outside, 'secret.json'), join(folder, 'series.json'));
+  const error = await repository().load(folder).then(() => assert.fail('expected ProjectError'), (caught: unknown) => caught);
+  assert.ok(error instanceof ProjectError);
+  assert.equal(error.problems[0]?.file, 'series.json');
+  assert.match(error.problems[0]?.message ?? '', /leva para fora da pasta do projeto/);
+  assert.doesNotMatch(JSON.stringify(error.problems), /SEGREDO-FORA/);
+});
+
+test('a series symlink inside the project parent is read', async () => {
+  const folder = await projectWith('series.json');
+  await writeFile(join(folder, '..', 'real.json'), JSON.stringify({ version: 1, name: 'Dentro' }));
+  await symlink(join(folder, '..', 'real.json'), join(folder, 'series.json'));
+  assert.equal((await repository().load(folder)).series()?.name(), 'Dentro');
 });
