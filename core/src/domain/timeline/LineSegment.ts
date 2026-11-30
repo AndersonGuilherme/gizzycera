@@ -59,7 +59,7 @@ export class LineSegment {
       scene, sceneKey: key, words, beats: beatList, events: stageEventsOf(line, beatList), states: lineStates(line, context.cast, scene),
       audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}),
     };
-    return new LineSegment(json, segmentSoundEffects(line, json, context.scene, context.sceneSound));
+    return new LineSegment(json, segmentSoundEffects(line, json, { scene: context.scene, sceneSound: context.sceneSound }));
   }
 
   /** The (absolute) frame where the next segment starts. */

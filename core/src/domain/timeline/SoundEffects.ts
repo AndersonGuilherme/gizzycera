@@ -27,7 +27,7 @@ function fromHold(line: Line, segment: SegmentJson): SoundEffectJson[] {
  * The sounds of a segment, in absolute frames, in the motor order: scene change, line, beats and hold. `sceneSound`:
  * the automatic whoosh at a scene change (on by default; a line's own `sfx` always plays).
  */
-export function segmentSoundEffects(line: Line, segment: SegmentJson, scene: LineScene, sceneSound = true): SoundEffectJson[] {
+export function segmentSoundEffects(line: Line, segment: SegmentJson, { scene, sceneSound = true }: Readonly<{ scene: LineScene; sceneSound?: boolean }>): SoundEffectJson[] {
   const beats = Beats.fromJson(segment.beats);
   return [...fromSceneChange(scene, segment.start, sceneSound), ...fromLine(line, segment.start), ...beats.soundEffects(segment.start), ...fromHold(line, segment)];
 }
