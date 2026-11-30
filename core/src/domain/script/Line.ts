@@ -3,6 +3,7 @@ import type { CharacterId } from '../values/CharacterId.ts';
 import { BeatText } from '../timeline/BeatText.ts';
 import type { MusicChoice } from '../music/MusicSettings.ts';
 import type { Chapter } from './Chapter.ts';
+import type { ShotRequest } from '../shot/ShotType.ts';
 import type { Scene } from './Scene.ts';
 import { withTogether } from './scenePairs.ts';
 import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
@@ -39,6 +40,7 @@ export type LineData = Readonly<{
   reading?: number | false;
   sfx?: SoundEffect;
   music?: MusicChoice;
+  shot?: ShotRequest;
 }> &
   StageChanges;
 
@@ -126,6 +128,11 @@ export class Line {
   /** A change of the music bed from the start of the line (`false`: it stops); absent: the music goes on. */
   music(): MusicChoice | undefined {
     return this.#data.music;
+  }
+
+  /** The named shot the line asks for from its start; absent: the planner chooses. */
+  shot(): ShotRequest | undefined {
+    return this.#data.shot;
   }
 
   /** The stage fields of the line (they fire at its start); `{}` when it has none. */

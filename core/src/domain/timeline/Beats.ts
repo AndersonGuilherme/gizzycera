@@ -42,7 +42,7 @@ function beatFrames(source: BeatSource, times: LineTimings): number[] {
 }
 
 // Not scene fields: the character fields, and the stage fields (they reach the scene through StageState).
-const NOT_SCENE_FIELDS: ReadonlySet<string> = new Set(['expression', 'pose', 'sfx', ...STAGE_CHANGE_FIELDS]);
+const NOT_SCENE_FIELDS: ReadonlySet<string> = new Set(['expression', 'pose', 'sfx', 'shot', ...STAGE_CHANGE_FIELDS]);
 
 const sceneFieldsOf = (beat: BeatJson) => Object.entries(beat.changes).filter(([field]) => !NOT_SCENE_FIELDS.has(field));
 

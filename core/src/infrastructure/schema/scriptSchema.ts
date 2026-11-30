@@ -6,6 +6,7 @@ import { cameraSchema } from './sceneElementSchemas.ts';
 import { LineId } from '../../domain/values/LineId.ts';
 import { stageChangeShape } from './stageSchemas.ts';
 import { characterIdSchema, nonEmptyText, validatedByDomain } from './refinements.ts';
+import { shotSchema } from './shotSchema.ts';
 import { musicChoiceSchema } from './musicChoiceSchema.ts';
 
 const pose = z.enum(POSES);
@@ -20,7 +21,7 @@ const reactionSchema = z
 // The other scene fields a beat changes pass through; its background is checked like a scene's (the image path rules), and
 // so is its camera (the check measures the shakes a beat asks for).
 const beatSchema = z
-  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional(), ...stageChangeShape })
+  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional(), shot: shotSchema.optional(), ...stageChangeShape })
   .passthrough();
 
 const holdSchema = z.object({ seconds: z.number().positive(), label: z.string() }).strict();
@@ -45,6 +46,7 @@ export const lineSchema = z
     sfx: sfx.optional(),
     // Changes the music bed from the start of the line (false: stops it).
     music: musicChoiceSchema.optional(),
+    shot: shotSchema.optional(),
     ...stageChangeShape,
   })
   .strict();

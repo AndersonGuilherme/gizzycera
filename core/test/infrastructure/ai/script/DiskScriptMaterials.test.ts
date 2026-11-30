@@ -66,8 +66,8 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  // Measured 16 092 with the touch and pair schemas shared under "$defs" (17 168 before sharing them).
-  assert.ok(reference.length < 16_100, `${reference.length}`);
+  // Measured 16 638 with the named shot (16 092 before it), with the touch and pair schemas shared under "$defs" (17 168 before sharing them).
+  assert.ok(reference.length < 16_700, `${reference.length}`);
   assert.ok(reference.includes('"tickle"') && reference.includes('"between"'), 'the touch and pair fields are in the reference');
   // What a line, a scene and a beat share is written once and referred to by name.
   assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'highFive', 'move', 'pair', 'place', 'point', 'propChange', 'target', 'touch', 'wind']);

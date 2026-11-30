@@ -16,3 +16,9 @@ test('a beat with a scene field and a stage field changes only the scene field',
   assert.deepEqual(beats.appliedTo(SCENE), { ...SCENE, highlight: { text: 'Oi' } });
   assert.equal(beats.lastSceneChangeUntil(20), 10);
 });
+
+test('a beat shot is never applied to the scene', () => {
+  const beats = Beats.fromJson([{ frame: 5, changes: { shot: { type: 'wide' } } }]);
+  assert.equal('shot' in beats.appliedTo(SCENE), false);
+  assert.equal(beats.lastSceneChangeUntil(20), undefined);
+});
