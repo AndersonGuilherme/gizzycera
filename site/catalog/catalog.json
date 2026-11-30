@@ -3913,6 +3913,150 @@
   },
   {
     "kind": "background",
+    "id": "bus-interior",
+    "names": {
+      "pt-BR": "dentro do ônibus",
+      "en": "inside a bus"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "ceiling",
+      "light",
+      "wallTop",
+      "wall",
+      "stripe",
+      "windowFrame",
+      "skyTop",
+      "skyBottom",
+      "street",
+      "streetNear",
+      "rail",
+      "strap",
+      "grip",
+      "seat",
+      "seatShade",
+      "floorFar",
+      "floor",
+      "seam",
+      "pole",
+      "poleShade"
+    ],
+    "palette": {
+      "ceiling": "#e6dfcd",
+      "light": "#fff1c4",
+      "wallTop": "#d9e3d6",
+      "wall": "#c3d6cb",
+      "stripe": "#3d8a8a",
+      "windowFrame": "#5f6b73",
+      "skyTop": "#a9d3e6",
+      "skyBottom": "#e6f2ee",
+      "street": "#9fb2b5",
+      "streetNear": "#83999d",
+      "rail": "#a9b4bd",
+      "strap": "#5a4636",
+      "grip": "#f2b134",
+      "seat": "#3d6fb0",
+      "seatShade": "#2f5a91",
+      "floorFar": "#8c8a84",
+      "floor": "#77756f",
+      "seam": "#5f5d58",
+      "pole": "#f0b85c",
+      "poleShade": "#c98a52"
+    },
+    "thumb": "thumbs/background/bus-interior.webp?v=594bc819ba"
+  },
+  {
+    "kind": "background",
+    "id": "bus-stop",
+    "names": {
+      "pt-BR": "ponto de ônibus",
+      "en": "bus stop"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "houseA",
+      "houseB",
+      "cornice",
+      "houseWindow",
+      "asphalt",
+      "laneMark",
+      "curb",
+      "sidewalkFar",
+      "sidewalk",
+      "seam",
+      "roof",
+      "frame",
+      "glass",
+      "board",
+      "bench",
+      "benchShade",
+      "trunk",
+      "leaves",
+      "leavesShade",
+      "signPole",
+      "sign",
+      "bush",
+      "planter",
+      "bin"
+    ],
+    "palette": {
+      "skyTop": "#8fc8e6",
+      "skyBottom": "#e3f1ee",
+      "houseA": "#e9c48f",
+      "houseB": "#b9cdb4",
+      "cornice": "#c98a52",
+      "houseWindow": "#f3efe2",
+      "asphalt": "#6f6d6a",
+      "laneMark": "#e8e2d2",
+      "curb": "#c4bcae",
+      "sidewalkFar": "#d6cdbb",
+      "sidewalk": "#c9bfab",
+      "seam": "#a89e8a",
+      "roof": "#3d8a8a",
+      "frame": "#5f6b73",
+      "glass": "#cfe6ea",
+      "board": "#f3efe2",
+      "bench": "#d29a62",
+      "benchShade": "#a87648",
+      "trunk": "#8a5a3a",
+      "leaves": "#5f9a5b",
+      "leavesShade": "#467a48",
+      "signPole": "#a9b4bd",
+      "sign": "#3d6fb0",
+      "bush": "#4f8a5b",
+      "planter": "#c4bcae",
+      "bin": "#e8735a"
+    },
+    "thumb": "thumbs/background/bus-stop.webp?v=93a71b17b6"
+  },
+  {
+    "kind": "background",
     "id": "kitchen",
     "names": {
       "pt-BR": "cozinha",
@@ -3990,6 +4134,82 @@
       "chair": "#8a5a3a"
     },
     "thumb": "thumbs/background/kitchen.webp?v=5a2676f56c"
+  },
+  {
+    "kind": "background",
+    "id": "town-square",
+    "names": {
+      "pt-BR": "praça",
+      "en": "town square"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "houseA",
+      "houseB",
+      "houseC",
+      "cornice",
+      "houseWindow",
+      "pavement",
+      "wave",
+      "stone",
+      "stoneShade",
+      "water",
+      "waterLight",
+      "fountainGlow",
+      "bench",
+      "benchShade",
+      "iron",
+      "lamp",
+      "trunk",
+      "leaves",
+      "leavesShade",
+      "bed",
+      "grass",
+      "flower",
+      "flowerLight"
+    ],
+    "palette": {
+      "skyTop": "#8fc8e6",
+      "skyBottom": "#e3f1ee",
+      "houseA": "#f0c27a",
+      "houseB": "#e8a08a",
+      "houseC": "#a8c8b0",
+      "cornice": "#f3efe2",
+      "houseWindow": "#5f7a86",
+      "pavement": "#ece6da",
+      "wave": "#3d3a40",
+      "stone": "#d6cdbb",
+      "stoneShade": "#b3a690",
+      "water": "#7fb8d9",
+      "waterLight": "#e6f4fa",
+      "fountainGlow": "#bfe3f2",
+      "bench": "#d29a62",
+      "benchShade": "#a87648",
+      "iron": "#4f5a62",
+      "lamp": "#fff1c4",
+      "trunk": "#8a5a3a",
+      "leaves": "#5f9a5b",
+      "leavesShade": "#467a48",
+      "bed": "#a87648",
+      "grass": "#5f9a5b",
+      "flower": "#e8735a",
+      "flowerLight": "#f2b134"
+    },
+    "thumb": "thumbs/background/town-square.webp?v=d888964e17"
   },
   {
     "kind": "background",
@@ -4214,6 +4434,66 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/bathroom-morning.webp?v=0380778227"
+  },
+  {
+    "kind": "scene",
+    "id": "bus-morning",
+    "names": {
+      "pt-BR": "ônibus de manhã",
+      "en": "bus in the morning"
+    },
+    "group": "bus-interior",
+    "groupNames": {
+      "pt-BR": "dentro do ônibus",
+      "en": "inside a bus"
+    },
+    "tags": {
+      "pt-BR": [
+        "Dentro do ônibus da cidade de manhã, com a rua passando pela janela e as alças balançando.",
+        "dentro do ônibus",
+        "glow",
+        "zoom-in"
+      ],
+      "en": [
+        "inside a bus",
+        "glow",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/bus-morning.webp?v=42cd7023d7"
+  },
+  {
+    "kind": "scene",
+    "id": "bus-stop-rain",
+    "names": {
+      "pt-BR": "ponto de ônibus na chuva",
+      "en": "bus stop in the rain"
+    },
+    "group": "bus-stop",
+    "groupNames": {
+      "pt-BR": "ponto de ônibus",
+      "en": "bus stop"
+    },
+    "tags": {
+      "pt-BR": [
+        "Esperando o ônibus debaixo do abrigo, com o céu fechado e a chuva caindo na rua.",
+        "ponto de ônibus",
+        "rain",
+        "tint",
+        "vignette",
+        "zoom-out"
+      ],
+      "en": [
+        "bus stop",
+        "rain",
+        "tint",
+        "vignette",
+        "zoom-out"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/bus-stop-rain.webp?v=57cbb808e4"
   },
   {
     "kind": "scene",
@@ -4646,6 +4926,66 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/station-alert.webp?v=cbf5103057"
+  },
+  {
+    "kind": "scene",
+    "id": "town-square-evening",
+    "names": {
+      "pt-BR": "praça ao entardecer",
+      "en": "town square at dusk"
+    },
+    "group": "town-square",
+    "groupNames": {
+      "pt-BR": "praça",
+      "en": "town square"
+    },
+    "tags": {
+      "pt-BR": [
+        "A praça do bairro no fim da tarde, com o céu alaranjado, a fonte e os bancos no calçadão.",
+        "praça",
+        "glow",
+        "zoom-in"
+      ],
+      "en": [
+        "town square",
+        "glow",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/town-square-evening.webp?v=0d0013e8f1"
+  },
+  {
+    "kind": "scene",
+    "id": "town-square-night",
+    "names": {
+      "pt-BR": "praça à noite",
+      "en": "town square at night"
+    },
+    "group": "town-square",
+    "groupNames": {
+      "pt-BR": "praça",
+      "en": "town square"
+    },
+    "tags": {
+      "pt-BR": [
+        "A praça de noite, com os postes acesos e a fonte iluminada no meio do calçadão.",
+        "praça",
+        "tint",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "town square",
+        "tint",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/town-square-night.webp?v=93778b796d"
   },
   {
     "kind": "scene",

@@ -7,7 +7,7 @@ test('the vector backgrounds have English names', () => {
     'room', 'street', 'field', 'night-sky', 'lab', 'village',
     'cave', 'ancient-egypt', 'ancient-rome', 'medieval-castle', 'pirate-ship', 'victorian-street', 'fifties-diner',
     'classroom', 'office', 'city-night', 'space-station', 'cyber-city', 'graveyard', 'haunted-house',
-    'kitchen', 'bathroom',
+    'kitchen', 'bathroom', 'bus-interior', 'bus-stop', 'town-square',
   ]);
 });
 

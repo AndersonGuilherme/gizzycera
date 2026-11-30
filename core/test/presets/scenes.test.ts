@@ -20,7 +20,7 @@ const ERA_BACKGROUNDS = [
   'classroom', 'office', 'city-night', 'space-station', 'cyber-city', 'graveyard', 'haunted-house',
 ];
 // The daily-life ("cotidiano") backgrounds of the library's phase 2: each one has at least one ready scene too.
-const ROUTINE_BACKGROUNDS = ['kitchen', 'bathroom'];
+const ROUTINE_BACKGROUNDS = ['kitchen', 'bathroom', 'bus-interior', 'bus-stop', 'town-square'];
 
 type Preset = Readonly<{ file: string; name: string; description: string; scene: ScenarioScene }>;
 

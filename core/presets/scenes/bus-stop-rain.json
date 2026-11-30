@@ -1,0 +1,35 @@
+{
+  "name": "ponto de ônibus na chuva",
+  "description": "Esperando o ônibus debaixo do abrigo, com o céu fechado e a chuva caindo na rua.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bus-stop",
+      "colors": {
+        "skyTop": "#4f5d6e",
+        "skyBottom": "#8d99a6",
+        "asphalt": "#4f5258"
+      }
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-out",
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "rain",
+        "intensity": 1
+      },
+      {
+        "type": "tint",
+        "color": "#4a6a8a",
+        "intensity": 0.4
+      },
+      {
+        "type": "vignette",
+        "intensity": 0.6
+      }
+    ]
+  }
+}

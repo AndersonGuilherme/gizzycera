@@ -1,8 +1,8 @@
 import type { FC } from 'react';
-import { ChalkBox, ChalkShape } from './parts.tsx';
+import { ChalkBox, ChalkShape, Placed } from './parts.tsx';
 import type { LayerProps } from './VectorBackgroundModel.ts';
 
-// Drawing pieces shared by the daily-life backgrounds (kitchen, bathroom…). Sizes are in units unless said; every color
+// Drawing pieces shared by the daily-life backgrounds (kitchen, bathroom, bus stop, town square…). Sizes are in units unless said; every color
 // comes in as a prop, so each background still reads its own palette names.
 
 type TilesProps = Readonly<{ layer: LayerProps; top: number; bottom: number; size: number; tile: string; grout: string }>;
@@ -63,3 +63,46 @@ export const PottedPlant: FC<LeafyProps> = ({ leaves, leavesDark, pot, seed }) =
     <ChalkShape path="M -70 -120 H 70 L 54 0 H -54 Z" fill={pot} chalk={{ seed, width: 5 }} />
   </g>
 );
+
+type BenchProps = Readonly<{ wood: string; shade: string; iron: string; seed: string }>;
+
+/** A slatted bench seen from the front, standing on (0, 0), 320 units wide, on iron legs. */
+export const Bench: FC<BenchProps> = ({ wood, shade, iron, seed }) => (
+  <g>
+    <path d="M -130 0 V -70 M 130 0 V -70 M -120 -84 V -176 M 120 -84 V -176" stroke={iron} strokeWidth={12} strokeLinecap="round" />
+    <ChalkBox x={-150} y={-180} width={300} height={30} corner={6} fill={wood} chalk={{ seed: `${seed}-back`, width: 4 }} />
+    <rect x={-150} y={-140} width={300} height={22} rx={6} fill={shade} />
+    <ChalkBox x={-160} y={-86} width={320} height={26} corner={6} fill={wood} chalk={{ seed: `${seed}-seat`, width: 4 }} />
+  </g>
+);
+
+type HouseProps = Readonly<{ wall: string; cornice: string; window: string; tall: number; seed: string }>;
+
+// A low house front, 260 units wide and `tall` high, standing on (0, 0) from x = 0: a window per floor and side.
+const House: FC<HouseProps> = ({ wall, cornice, window, tall, seed }) => {
+  const floors = Array.from({ length: Math.floor(tall / 110) }, (_empty, index) => -80 - index * 110);
+  return (
+    <g>
+      <ChalkBox x={0} y={-tall} width={260} height={tall} fill={wall} chalk={{ seed, width: 4 }} />
+      <rect x={-6} y={-tall - 16} width={272} height={22} rx={4} fill={cornice} />
+      {floors.map((y) => <path key={y} d={`M 50 ${y} h 50 v 60 h -50 Z M 160 ${y} h 50 v 60 h -50 Z`} fill={window} />)}
+    </g>
+  );
+};
+
+type HousesProps = Readonly<{ layer: LayerProps; base: number; walls: readonly string[]; cornice: string; window: string }>;
+
+/** A row of low houses side by side across the layer, standing on `base` (video pixels), one or two floors high. */
+export const Houses: FC<HousesProps> = ({ layer, base, walls, cornice, window }) => {
+  const { width, unit } = layer;
+  const lots = Array.from({ length: Math.ceil((width * 1.2) / (270 * unit)) + 1 }, (_empty, index) => index);
+  return (
+    <>
+      {lots.map((lot) => (
+        <Placed key={lot} x={-width * 0.1 + lot * 270 * unit} y={base} scale={unit}>
+          <House wall={walls[lot % walls.length]!} cornice={cornice} window={window} tall={lot % 3 === 1 ? 170 : 250} seed={`house-${lot}`} />
+        </Placed>
+      ))}
+    </>
+  );
+};

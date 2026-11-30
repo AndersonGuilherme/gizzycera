@@ -2,6 +2,8 @@ import type { VectorBackground } from '../../../../domain/scenario/BackgroundSou
 import { ancientEgypt } from './ancient-egypt.tsx';
 import { ancientRome } from './ancient-rome.tsx';
 import { bathroom } from './bathroom.tsx';
+import { busInterior } from './bus-interior.tsx';
+import { busStop } from './bus-stop.tsx';
 import { cave } from './cave.tsx';
 import { cityNight } from './city-night.tsx';
 import { classroom } from './classroom.tsx';
@@ -19,6 +21,7 @@ import { pirateShip } from './pirate-ship.tsx';
 import { room } from './room.tsx';
 import { spaceStation } from './space-station.tsx';
 import { street } from './street.tsx';
+import { townSquare } from './town-square.tsx';
 import type { ColorsOf, VectorBackgroundModel } from './VectorBackgroundModel.ts';
 import { victorianStreet } from './victorian-street.tsx';
 import { village } from './village.tsx';
@@ -50,4 +53,7 @@ export const backgroundRegistry: { readonly [B in VectorBackground]: VectorBackg
   'haunted-house': hauntedHouse,
   kitchen,
   bathroom,
+  'bus-interior': busInterior,
+  'bus-stop': busStop,
+  'town-square': townSquare,
 };

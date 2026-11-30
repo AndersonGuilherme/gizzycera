@@ -1,0 +1,44 @@
+{
+  "name": "praça à noite",
+  "description": "A praça de noite, com os postes acesos e a fonte iluminada no meio do calçadão.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "town-square",
+      "colors": {
+        "skyTop": "#141c33",
+        "skyBottom": "#2f3f66",
+        "houseWindow": "#ffd98a",
+        "lamp": "#ffe3a0",
+        "fountainGlow": "#ffd98a",
+        "waterLight": "#fff4cf"
+      }
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.06
+      },
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "tint",
+        "color": "#3a4a8a",
+        "intensity": 0.35
+      },
+      {
+        "type": "glow",
+        "color": "#ffd98a",
+        "intensity": 0.4
+      },
+      {
+        "type": "vignette",
+        "intensity": 0.7
+      }
+    ]
+  }
+}

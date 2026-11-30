@@ -31,6 +31,9 @@ export const BACKGROUND_NAMES: Readonly<Record<VectorBackground, CatalogNames>> 
   'haunted-house': names('casarão assombrado', 'haunted house'),
   kitchen: names('cozinha', 'kitchen'),
   bathroom: names('banheiro', 'bathroom'),
+  'bus-interior': names('dentro do ônibus', 'inside a bus'),
+  'bus-stop': names('ponto de ônibus', 'bus stop'),
+  'town-square': names('praça', 'town square'),
 };
 
 export const EFFECT_NAMES: Readonly<Record<(typeof EFFECT_TYPES)[number], CatalogNames>> = {
@@ -109,6 +112,10 @@ export const SCENE_NAMES_EN: Readonly<Record<string, string>> = {
   'bathroom-morning': 'bathroom in the morning',
   'kitchen-morning': 'kitchen in the morning',
   'kitchen-night': 'late-night snack',
+  'bus-morning': 'bus in the morning',
+  'bus-stop-rain': 'bus stop in the rain',
+  'town-square-evening': 'town square at dusk',
+  'town-square-night': 'town square at night',
   'office-late': 'office in the late afternoon',
   'starry-camp': 'camping under the stars',
   'station-alert': 'space station on alert',

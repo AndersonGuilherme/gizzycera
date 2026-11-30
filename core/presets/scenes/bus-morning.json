@@ -1,0 +1,27 @@
+{
+  "name": "ônibus de manhã",
+  "description": "Dentro do ônibus da cidade de manhã, com a rua passando pela janela e as alças balançando.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bus-interior"
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.05
+      },
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "glow",
+        "color": "#fff1c4",
+        "intensity": 0.3
+      }
+    ]
+  }
+}

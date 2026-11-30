@@ -63,6 +63,8 @@ test('the daily-life backgrounds are their own catalog group, named in both lang
   assert.equal(kitchen.group, 'routine');
   assert.deepEqual(kitchen.groupNames, { 'pt-BR': 'cotidiano', en: 'daily life' });
   assert.deepEqual(backgroundItem('bathroom').names, { 'pt-BR': 'banheiro', en: 'bathroom' });
+  for (const background of ['bus-interior', 'bus-stop', 'town-square'] as const) assert.equal(backgroundItem(background).group, 'routine', background);
+  assert.deepEqual(backgroundItem('town-square').names, { 'pt-BR': 'praça', en: 'town square' });
 });
 
 // The site's committed catalog (site/catalog/catalog.json, written by `gizzy catalog`) lists what the registries have:
