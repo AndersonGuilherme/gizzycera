@@ -12,7 +12,10 @@
 .stage-title h2 { margin: 0; font-size: 26px; }
 .stage-title p { margin: 4px 0 0; max-width: 560px; }
 .stage-head .stage-bar { flex-basis: 100%; order: 3; }
-.stage-head-actions { display: flex; align-items: flex-end; gap: 12px; }
+.stage-head-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; min-width: 0; max-width: 100%; }
+/* A choice keeps its options on one row; when the row is too narrow the whole choice moves to the next line. */
+.stage-head-actions .segmented { flex-wrap: nowrap; max-width: 100%; }
+.stage-head-actions .segmented button { white-space: nowrap; }
 
 /* Cast */
 .project-voice { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; padding: 14px 20px; }
