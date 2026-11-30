@@ -2,8 +2,8 @@ import { Framing } from '../../../domain/camera/Framing.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { cutPointsOf } from '../../../domain/shot/CutPoints.ts';
 import { presetOf } from '../../../domain/shot/Pacing.ts';
-import { frameShot, type ShotFit } from '../../../domain/shot/ShotFraming.ts';
-import { samplesOf, type ElementMove } from '../../../domain/shot/shotSamples.ts';
+import { frameShot, type ShotFit, type ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
+import { fastestWalk, insertMoment, motionCap, samplesOf, withElementAt, type ElementMove } from '../../../domain/shot/shotSamples.ts';
 import { inTightnessOrder, type FramedShot } from '../../../domain/shot/shotTightness.ts';
 import { visibleShots } from '../../../domain/shot/shotVisibility.ts';
 import type { PlannedShot, ShotInput } from '../../../domain/shot/ShotInput.ts';
@@ -59,17 +59,25 @@ type ShotSpan = Pick<FramedShot, 'shot' | 'to'>;
 const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
 
 /**
- * How a shot spanning `[shot.from, to)` frames (zoomed at most `cap`): from the geometry at its samples (`samplesOf`),
- * kept clear of the text of every line it spans. A wide shot is the neutral framing (it reads nothing).
+ * How a shot spanning `[shot.from, to)` frames (zoomed at most `cap`, and at most `motionCap` of the fastest walk in it,
+ * W5): from the geometry at its samples (`samplesOf`), kept clear of the text of every line it spans. A wide shot is the neutral framing (it reads nothing).
  */
 function fitOf(framer: Framer, { shot, to }: ShotSpan, cap?: number): ShotFit {
   if (shot.type === 'wide') return WIDE;
   const stage = framer.stages.find(({ from, to: end }) => from <= shot.from && shot.from < end)!;
   const spanned = stage.run.segments.filter((segment) => segment.start < to && shot.from < segmentEnd(segment));
   const keepOut = framer.keepOut(spanned.map(({ lineId }) => framer.lines.get(lineId)!), framer.lines.get(stage.run.segments[0]!.lineId)!);
-  const samples = samplesOf(shot, { from: shot.from, to }, movesOf(stage, framer.clock));
-  const capped = cap === undefined ? shot : { ...shot, cap };
-  return frameShot(capped, geometryOf(framer.facts, stage, samples), { aspect: framer.project.aspect(), keepOut, raster: isRaster(stage) });
+  const samples = samplesOf({ from: shot.from, to });
+  const capped = { ...shot, cap: Math.min(cap ?? Infinity, motionCap(fastestWalk(stage.feet, samples))) };
+  return frameShot(capped, seenBy(framer, stage, { shot, to }), { aspect: framer.project.aspect(), keepOut, raster: isRaster(stage) });
+}
+
+/** What a shot sees over its span: every box all along, an insert's element at its moment (`insertMoment`). */
+function seenBy(framer: Framer, stage: RunStage, { shot, to }: ShotSpan): ShotGeometry {
+  const along = geometryOf(framer.facts, stage, samplesOf({ from: shot.from, to }));
+  if (shot.type !== 'insert') return along;
+  const moment = insertMoment(shot.who[0], { from: shot.from, to }, movesOf(stage, framer.clock));
+  return withElementAt(along, geometryOf(framer.facts, stage, [moment]), shot.who[0]!);
 }
 
 function jsonOf({ shot, fit: { framing } }: FramedShot): ShotJson {

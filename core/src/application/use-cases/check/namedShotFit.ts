@@ -2,7 +2,7 @@ import type { Project } from '../../../domain/project/Project.ts';
 import { Placement } from '../../../domain/scenario/Placement.ts';
 import type { Line } from '../../../domain/script/Line.ts';
 import { frameShot, type ShotFit, type ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
-import { samplesOf } from '../../../domain/shot/shotSamples.ts';
+import { fastestWalk, insertMoment, motionCap, samplesOf, withElementAt } from '../../../domain/shot/shotSamples.ts';
 import type { ShotRequest, ShotType } from '../../../domain/shot/ShotType.ts';
 import { isVisible } from '../../../domain/shot/shotVisibility.ts';
 import { placedOf, standing, turnsOf } from '../shots/shotFigures.ts';
@@ -32,13 +32,20 @@ function geometryAt(project: Project, { at, frames }: Readonly<{ at: Placed; fra
   return { figures: sampled.flatMap(({ figures }) => figures), elements: sampled.flatMap(({ elements }) => elements) };
 }
 
-/** How a named shot frames, as the build frames it: sampled over its span to the line's end, clear of the line's text. */
+/**
+ * How a named shot frames, as the build frames it: sampled over its span to the line's end (an insert's element at its
+ * moment), clear of the line's text, capped by the fastest walk (W5).
+ */
 export function namedShotFit(place: NamedPlace, shot: Shot): ShotFit {
   const { project, line, at, facts } = place;
-  const asked = { type: shot.request.type, who: whoOf(shot.request) };
-  const frames = samplesOf(asked, { from: shot.frame, to: Math.max(at.end, shot.frame + 1) }, at.frames.moves());
+  const span = { from: shot.frame, to: Math.max(at.end, shot.frame + 1) };
+  const frames = samplesOf(span);
+  const asked = { type: shot.request.type, who: whoOf(shot.request), cap: motionCap(fastestWalk((frame) => at.frames.feet(frame), frames)) };
   const scene = { aspect: project.aspect(), keepOut: keepOutOf(project, facts)([line], at.run.lines[0]!), raster: at.run.base.background.image !== undefined };
-  return frameShot(asked, geometryAt(project, { at, frames }, facts), scene);
+  const along = geometryAt(project, { at, frames }, facts);
+  if (asked.type !== 'insert') return frameShot(asked, along, scene);
+  const moment = geometryAt(project, { at, frames: [insertMoment(asked.who[0], span, at.frames.moves())] }, facts);
+  return frameShot(asked, withElementAt(along, moment, asked.who[0]!), scene);
 }
 
 const zoomText = (fit: ShotFit): string => fit.framing.zoom.toFixed(1).replace('.', ',');

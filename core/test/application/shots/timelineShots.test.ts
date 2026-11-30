@@ -87,13 +87,32 @@ test('a touch: one two-shot on the pair covers the whole contact window', async 
   assert.deepEqual({ type: covering[0]!.type, who: [...(covering[0]!.who ?? [])].sort() }, { type: 'two', who: ['a', 'b'] });
 });
 
-test('a medium frames at most 0.85 × a close on the same subject in its run (the closes zoom out to clear the text)', async () => {
+test('a medium frames at most 0.75 × a close on the same subject in its run (the closes zoom out to clear the text)', async () => {
   const { shots } = await shotsFor(shotProject(dialogue(8), { audience: 'general' }));
   const closes = shots.filter(({ type }) => type === 'close');
   const mediums = shots.filter(({ type }) => type === 'medium');
   assert.ok(closes.length > 0 && mediums.length > 0, shots.map(({ type, from }) => `${type}@${from}`).join(' '));
   mediums.forEach((medium) => {
     const same = closes.filter((close) => close.sceneKey === medium.sceneKey && close.who?.[0] === medium.who?.[0]);
-    same.forEach((close) => assert.ok(medium.framing.zoom <= 0.85 * close.framing.zoom + 1e-4, `medium@${medium.from} ${medium.framing.zoom} vs close@${close.from} ${close.framing.zoom}`));
+    same.forEach((close) => assert.ok(medium.framing.zoom <= 0.75 * close.framing.zoom + 1e-4, `medium@${medium.from} ${medium.framing.zoom} vs close@${close.from} ${close.framing.zoom}`));
   });
+});
+
+test('W5: a shot over a walk zooms at most so the walk crosses 65 screen px a frame', async () => {
+  const lines = (walk: boolean) => dialogue(4, PAIR, { 2: { shot: { type: 'close', who: 'a' }, ...(walk ? { moves: [{ who: 'b', path: 'enter-left' as const }] } : {}) } });
+  const [still, walking] = [await shotsFor(shotProject(lines(false))), await shotsFor(shotProject(lines(true)))];
+  const closeOf = (shots: readonly ShotJson[]) => shots.find(({ type }) => type === 'close')!;
+  const project = shotProject(lines(true));
+  const clock = VideoClock.of(walking.props.totalFrames);
+  const run = SceneRuns.of(walking.props, clock).each()[0]!;
+  const frames = StageFrames.of(run.track!, stageContextOf(project, run.track!.base, shotFacts()));
+  const close = closeOf(walking.shots);
+  const span = Array.from({ length: endOf(walking.shots, walking.shots.indexOf(close), walking.props) - close.from }, (_unused, step) => clock.toVideo(close.from + step) - run.from);
+  const speed = Math.max(...span.slice(1).map((frame, index) => {
+    const [before, after] = [frames.feet(span[index]!).get('b')!, frames.feet(frame).get('b')!];
+    return Math.hypot(after.x - before.x, after.y - before.y) / Math.max(1, frame - span[index]!);
+  }));
+  assert.ok(speed > 0, 'b walks during the close');
+  assert.ok(close.framing.zoom < closeOf(still.shots).framing.zoom, `${close.framing.zoom} vs ${closeOf(still.shots).framing.zoom}`);
+  assert.ok(close.framing.zoom * speed <= 65 * 1.05, `zoom ${close.framing.zoom} × ${speed.toFixed(1)} px/frame`);
 });

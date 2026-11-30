@@ -90,3 +90,20 @@ test('a cat lying on the caption line among the trio (Fofo\'s field): tv shots k
   assert.ok(shots.every(({ type, framing }) => type === 'wide' || framing.zoom >= 1.3), shots.map(({ type, framing }) => `${type} ${framing.zoom}`).join(', '));
   assert.ok(shots.some(({ type, framing }) => type === 'close' && framing.zoom >= 1.8), 'a close away from the cat is still a real close');
 });
+
+test('a named insert on a flower Nina picks up and walks over to tickle Fofo with: every face off the text all along, the flower framed whole', async () => {
+  const scene = field([{ character: 'nina', position: 'left' }, { character: 'fofo', position: 'right' }], {
+    props: [{ prop: 'flower', id: 'flower', position: { x: 0.42, y: 0.76 }, layer: 'behind' }], extras: [{ ...CAT_AT_CAPTION, position: { x: 0.5, y: 0.76 } }],
+  });
+  const tickle: ShotTestLine = {
+    speaker: 'pino', text: 'A Nina [fez cosquinha no nariz dele] com uma flor.', scene, hold: { character: 'nina', prop: 'flower' }, shot: { type: 'insert', who: 'flower' },
+    beats: [{ touch: { by: 'nina', target: 'fofo', kind: 'tickle', at: 'nose', with: 'flower' } }],
+  };
+  const project = realProject([tickle, { speaker: 'fofo' }, { speaker: 'nina' }], { pacing: 'tv' });
+  const { props, shots } = await shotsOf(project);
+  const insert = shots.find(({ type }) => type === 'insert');
+  assert.ok(insert && insert.framing.zoom >= 1.3, shots.map(({ type, framing }) => `${type} ${framing.zoom}`).join(', '));
+  assert.deepEqual(facesUnderText(project, props, shots), []);
+  assert.ok(shots.some(({ type, who }) => type === 'two' && [...(who ?? [])].sort().join() === 'fofo,nina'),
+    `the tickle gets the two of the pair: ${shots.map(({ type, from, framing }) => `${type}@${from} ${framing.zoom} ${framing.x}`).join(', ')}`);
+});
