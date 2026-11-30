@@ -9,13 +9,13 @@ import { riseOf } from './contactRise.ts';
 import type { ContactPlan } from './contactWindows.ts';
 import { ElementPlacement } from './ElementPlacement.ts';
 import { momentAt, type Link } from './flightLinks.ts';
+import { FPS } from './stageFlight.ts';
 import type { Moment } from './stageLayout.ts';
 import { spotOf } from './stagePlaces.ts';
-import { Fps } from '../values/Time.ts';
 
 // A high-five is one shot of 0.8 s from the arrival to the ease back: the hands rise (0.4 s, longer when the W5 cap asks
 // for it), then stay together for the rest, never under 4 frames (0.13 s).
-const ONE_SHOT_FRAMES = 0.8 * Fps.DEFAULT.value();
+const ONE_SHOT_FRAMES = 0.8 * FPS;
 const LEAST_HOLD = 4;
 const holdAfter = (rise: number): number => Math.max(LEAST_HOLD, ONE_SHOT_FRAMES - rise);
 const ARM = 'right';

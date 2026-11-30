@@ -73,16 +73,23 @@ function clearWay(first: FigureBody, second: FigureBody, side: -1 | 1): number {
   return Math.min(apart(left.fullHead, right.face), apart(left.face, right.fullHead));
 }
 
+/** How far `first` must come toward `second` (px, never back) for a meeting point at `height` to be in reach of both arms. */
+function reachingWay(first: FigureBody, second: FigureBody, height: number): number {
+  const [one, other] = [facingArm(first, second), facingArm(second, first)];
+  const room = 2 * Math.min(spare(one, height - one.shoulder.y), spare(other, height - other.shoulder.y));
+  return Math.max(0, Math.abs(other.shoulder.x - one.shoulder.x) - room);
+}
+
 /**
- * How far `first` walks toward `second` (px; negative: back) facing `side`: until the meeting point, at its height, is
- * in reach of both arms, but never so near that either whole head covers the other's face.
+ * How far `first` walks toward `second` (px; negative: back) facing `side`: until the meeting point is in reach of both
+ * arms at the height it is used at there (0.6 of the shorter arm up, or lower, under a face a palm would lie beside),
+ * but never so near that either whole head covers the other's face.
  */
 export function pairAdvance(first: FigureBody, second: FigureBody, side: -1 | 1): number {
-  const [one, other] = [facingArm(first, second), facingArm(second, first)];
-  const height = wantedHeight(one, other);
-  const room = 2 * Math.min(spare(one, height - one.shoulder.y), spare(other, height - other.shoulder.y));
-  const wanted = Math.max(0, Math.abs(other.shoulder.x - one.shoulder.x) - room);
-  return Math.min(wanted, clearWay(first, second, side));
+  const [clear, arms] = [clearWay(first, second, side), [facingArm(first, second), facingArm(second, first)] as const];
+  const near = Math.min(reachingWay(first, second, wantedHeight(...arms)), clear);
+  const height = meetingPoint(movedBody(first, { x: side * near, y: 0 }), second).y;
+  return Math.min(reachingWay(first, second, height), clear);
 }
 
 /** A character's body as drawn now (px), in its posture now; none without one or without arms. */

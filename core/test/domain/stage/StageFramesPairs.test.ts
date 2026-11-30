@@ -14,6 +14,9 @@ import { fastSteps } from '../../../src/domain/stage/stageSpeeds.ts';
 import type { AnchorResolver, StageContext } from '../../../src/domain/stage/StageView.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
+import { SceneRuns } from '../../../src/domain/video/SceneRuns.ts';
+import { VideoClock } from '../../../src/domain/video/VideoClock.ts';
+import { props, segment } from '../video/videoFixtures.ts';
 
 // Task 8: a high-five walks `between[0]` into reach, both face each other and ease their facing hands, open, onto one
 // meeting point above and between them; the hands meet at the peak (a pop there when asked) and both ease back: ~0.8 s.
@@ -152,4 +155,36 @@ test('pop: true plays one pop at the peak; without it, none', () => {
   const popping = framesOf(pairOf({ pop: true }));
   assert.deepEqual(contactPops(popping.contacts()), [popping.contacts()[0]!.peak]);
   assert.deepEqual(contactPops(framesOf(pairOf()).contacts()), []);
+});
+
+test('a character touching someone in a line is not free for a high-five in that line: only the touch is drawn, one override per arm', () => {
+  const touch = { by: 'nina', target: 'fofo', kind: 'touch' } as const;
+  const both = StageFrames.of({ base: APART, events: [{ frame: 0, changes: { touch, highFive: pairOf({ pop: true }) } }], ends: [150, 300] }, contextOf(APART));
+  const alone = StageFrames.of({ base: APART, events: [{ frame: 0, changes: { touch } }], ends: [150, 300] }, contextOf(APART));
+  assert.deepEqual(both.contacts(), alone.contacts());
+  assert.deepEqual(both.moves(), alone.moves());
+  assert.deepEqual(contactPops(both.contacts()), []);
+  const frames = [0, 30, 60, 149];
+  for (const frame of frames) assert.deepEqual(both.at(frame).reaches, alone.at(frame).reaches, `frame ${frame}`);
+  const overrides = frames.flatMap((frame) => both.at(frame).reaches.map(({ arms }) => arms.map(({ arm }) => arm)));
+  assert.ok(overrides.length > 0 && overrides.every((arms) => new Set(arms).size === arms.length), 'one override per arm');
+});
+
+test('in a scenario run that starts after frame 0, the pop is at the run frame the hands meet (the scene plays it from its run start)', () => {
+  const video = props([
+    segment({ lineId: '1', start: 0, totalDuration: 60, scene: { type: 'talk' }, sceneKey: 0 }),
+    segment({ lineId: '2', start: 60, totalDuration: 200, scene: APART, sceneKey: 1, events: [{ frame: 5, changes: { highFive: pairOf({ pop: true }) } }] }),
+  ]);
+  const clock = VideoClock.of(video.totalFrames);
+  const runs = SceneRuns.of(video, clock);
+  const run = runs.each()[1]!;
+  assert.ok(run.from > 0, 'the scenario run starts later in the video');
+  const stage = runs.sceneAt(run, 0).stage!;
+  const frames = StageFrames.of(stage, contextOf(APART));
+  const [window] = frames.contacts();
+  const eventInRun = clock.toVideo(60 + 5) - run.from;
+  assert.equal(window!.start, eventInRun, 'the event lands in run frames');
+  assert.deepEqual(frames.at(0).pops, [window!.peak]);
+  assert.equal(run.from + window!.peak!, clock.toVideo(60 + 5) + (window!.peak! - window!.start), 'pop in the video: run start + its run frame');
+  assert.equal(runs.sceneAt(run, window!.peak!).stage!.frame, window!.peak, 'the scene\'s frame is the run frame its <Sequence from> counts in');
 });
