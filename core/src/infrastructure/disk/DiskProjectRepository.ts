@@ -18,6 +18,7 @@ import { readValidated } from './fileReading.ts';
 import { readLexicon } from './lexiconFile.ts';
 import { absentMusicFiles } from './musicFiles.ts';
 import { readEpisode } from './episodeFiles.ts';
+import { readSeries } from './seriesFile.ts';
 
 type Loaded = Readonly<{ project: ProjectJson; script: ScriptJson; characters: readonly Character[] }>;
 
@@ -64,10 +65,11 @@ export class DiskProjectRepository implements ProjectRepository {
     if (provider === 'kokoro') checkKokoroVoices(cast, Language.of(loaded.project.language), collector);
     const lexicon = await readLexicon(folder, provider, collector);
     const episode = await readEpisode(folder, loaded.script, collector);
+    const series = await readSeries(folder, loaded.project.series, collector);
     collector.failIfAny();
     const images = await imageWarnings(folder, loaded.script, AspectRatio.of(loaded.project.aspect));
     const recordings = provider === 'recording' ? await recordingWarnings(folder, script) : [];
     const absentFiles = await absentMusicFiles(folder, loaded);
-    return projectToDomain(loaded.project, { cast, script, warnings: [...images, ...recordings], lexicon, absentFiles, episode });
+    return projectToDomain(loaded.project, { cast, script, warnings: [...images, ...recordings], lexicon, absentFiles, episode, series });
   }
 }

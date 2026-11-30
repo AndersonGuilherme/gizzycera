@@ -5,6 +5,7 @@ import { Line } from '../../domain/script/Line.ts';
 import { Lines } from '../../domain/script/Lines.ts';
 import { Script } from '../../domain/script/Script.ts';
 import { CharacterId } from '../../domain/values/CharacterId.ts';
+import { seriesDefaults } from '../../domain/series/seriesDefaults.ts';
 import { Language } from '../../domain/values/Language.ts';
 import { AspectRatio } from '../../domain/values/AspectRatio.ts';
 import type { CharacterJson } from './characterSchema.ts';
@@ -38,11 +39,10 @@ export function projectToDomain(json: ProjectJson, content: ProjectContent): Pro
     lessonFrame: json.lessonFrame,
     motion: json.motion,
     audience: json.audience,
-    pacing: json.pacing,
-    music: json.music,
+    pacing: json.pacing, music: json.music, series: json.series,
     voice: json.voice,
     style: json.style,
     imageProvider: json.imageProvider,
   };
-  return Project.of(profile, content);
+  return Project.of(seriesDefaults(profile, content.series), content);
 }

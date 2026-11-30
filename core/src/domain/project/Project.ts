@@ -1,4 +1,5 @@
 import type { Episode } from '../episode/Episode.ts';
+import type { Series } from '../series/Series.ts';
 import type { Cast } from '../cast/Cast.ts';
 import type { Script } from '../script/Script.ts';
 import type { Language } from '../values/Language.ts';
@@ -22,7 +23,7 @@ export { VOICE_PROVIDERS, VOICE_MODELS, type VoiceProviderName, type ProjectVoic
  * pronunciation dictionary of the project voice service (none: the voice reads the text as it is); `absentFiles`: the
  * project files the script names that must be there and are not (an own music file).
  */
-export type ProjectContent = Readonly<{ cast: Cast; script: Script; warnings: readonly string[]; lexicon?: Lexicon; absentFiles?: readonly string[]; episode?: Episode }>;
+export type ProjectContent = Readonly<{ cast: Cast; script: Script; warnings: readonly string[]; lexicon?: Lexicon; absentFiles?: readonly string[]; episode?: Episode; series?: Series }>;
 
 export class Project {
   readonly #profile: ProjectProfile;
@@ -134,5 +135,9 @@ export class Project {
 
   episode(): Episode | undefined {
     return this.#content.episode;
+  }
+
+  series(): Series | undefined {
+    return this.#content.series;
   }
 }

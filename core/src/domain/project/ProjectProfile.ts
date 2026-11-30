@@ -43,6 +43,8 @@ export type ProjectProfile = Readonly<{
   pacing?: Pacing;
   /** Optional: the music bed of the whole video (`false`: none); without it, the audience's default track, or none without an audience. */
   music?: MusicChoice;
+  /** Optional: path (relative to the project folder, at most one `../`) of the `series.json` its episodes share. */
+  series?: string;
   voice: ProjectVoice;
   /** Optional: the style of the AI-generated scenarios (without it, `DEFAULT_IMAGE_STYLE`). */
   style?: ImageStyle;

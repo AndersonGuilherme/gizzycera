@@ -10,6 +10,7 @@ import { Language } from '../../domain/values/Language.ts';
 import { AspectRatio } from '../../domain/values/AspectRatio.ts';
 import { characterIdSchema, nonEmptyText, validatedByDomain } from './refinements.ts';
 import { musicChoiceSchema } from './musicChoiceSchema.ts';
+import { seriesPathSchema } from './seriesSchema.ts';
 
 export const projectSchema = z
   .object({
@@ -26,6 +27,7 @@ export const projectSchema = z
     audience: z.enum(AUDIENCES).optional(),
     pacing: z.enum(PACINGS).optional(),
     music: musicChoiceSchema.optional(),
+    series: seriesPathSchema.optional(),
     cast: z.array(characterIdSchema).min(1),
     voice: z.object({
       provider: z.enum(VOICE_PROVIDERS), model: z.enum(VOICE_MODELS).optional(),
