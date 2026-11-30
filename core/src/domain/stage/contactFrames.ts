@@ -86,7 +86,7 @@ function aimNow(window: ContactWindow, moment: Moment, postures: Postures): Read
 
 /** How far a held prop with a tip tilts once the hand is there (degrees clockwise): toward the anchor; others: none. */
 function fullTilt(window: ContactWindow, moment: Moment, way: Readonly<{ shoulder?: Point; anchor: Point }>): number {
-  return way.shoulder === undefined || !touchesByTip(moment, window.with) ? 0 : tiltToward(way.shoulder, way.anchor);
+  return way.shoulder === undefined || !touchesByTip(moment, window.with) ? 0 : tiltToward(way.shoulder, way.anchor, window.side);
 }
 
 /** The tilt of the contact's held prop this frame (degrees clockwise, around its grip), eased on and off with the reach. */

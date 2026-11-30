@@ -85,6 +85,14 @@ test('less than 0.8 s of touch left in the line is a warning, a contact with no 
   assert.ok(!listed(warnings).some((warning) => /sobra menos/.test(warning)), listed(warnings).join('\n'));
 });
 
+// Final review: a touch the next line repeats goes on (one window), so a short next line does not warn for it.
+test('a touch going on over a short next line is not short: the hand stays on', () => {
+  const touch = { by: 'nina', target: 'pino', kind: 'touch' } as const;
+  has(listed(run(stageProject([{ scene: PAIR }, { text: 'Isso.', touch }])).warnings), '2: sobra menos de 0.8 s de toque nesta fala: comece numa fala ou batida anterior');
+  const { warnings } = run(stageProject([{ scene: PAIR, touch }, { text: 'Isso.', touch }]));
+  assert.ok(!listed(warnings).some((warning) => /sobra menos/.test(warning)), listed(warnings).join('\n'));
+});
+
 test('a hand already holding a prop cannot reach or take hands', () => {
   const scene = sceneOf(['nina', 'pino'], { props: [{ prop: 'ball', at: { of: 'nina' } }] });
   has(listed(run(stageProject([{ scene, touch: { by: 'nina', target: 'pino', kind: 'tickle' } }])).errors), '1: nina já está segurando "ball" com essa mão');

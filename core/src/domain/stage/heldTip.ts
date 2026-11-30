@@ -51,9 +51,11 @@ export function tipOffset(where: Where, prop: PropInScene, way: HeldWay = UPRIGH
 
 /**
  * How far a held prop tilts to touch `anchor` (degrees clockwise): along the arm's way from the shoulder (the forearm
- * points there when it reaches), at most `TILT_LIMIT` from upright.
+ * points there when it reaches), at most `TILT_LIMIT` from upright. Below the shoulder it leans all the way toward the
+ * `side` its holder faces (when given), so an anchor crossing under the shoulder does not flip it.
  */
-export function tiltToward(shoulder: Point, anchor: Point): number {
+export function tiltToward(shoulder: Point, anchor: Point, side?: -1 | 1): number {
+  if (side !== undefined && anchor.y > shoulder.y) return side * TILT_LIMIT;
   const degrees = (Math.atan2(anchor.x - shoulder.x, shoulder.y - anchor.y) * 180) / Math.PI;
   return Math.max(-TILT_LIMIT, Math.min(TILT_LIMIT, degrees));
 }

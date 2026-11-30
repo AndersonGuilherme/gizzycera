@@ -1,4 +1,6 @@
+import { REACH_FRAMES } from './contactMotion.ts';
 import type { ContactWindow } from './contactWindows.ts';
+import { phased } from './holdWindows.ts';
 import { propIn, type StageScene } from './elementList.ts';
 import { anchorName } from './stagePixels.ts';
 import type { FrontArm, PlacedProp } from './StageView.ts';
@@ -9,11 +11,25 @@ function inHand(stage: StageScene, props: readonly PlacedProp[], character: stri
   return props.filter((prop) => prop.heldBy === character && handHeld(prop)).map(({ id }) => id);
 }
 
+/** Whether the window's hand is on or easing at `frame`. */
+const active = (window: ContactWindow, frame: number): boolean => window.start <= frame && frame < window.end + (window.rise ?? REACH_FRAMES);
+
+/** The actor's window at `frame`: the one active then, else the last that ended, else the next one. */
+function currentOf(windows: readonly ContactWindow[], frame: number): ContactWindow {
+  const ended = windows.filter((window) => window.start <= frame);
+  return windows.filter((window) => active(window, frame)).at(-1) ?? ended.at(-1) ?? windows[0]!;
+}
+
 /**
- * The run's touching characters, one each (its last contact's arm and target), with what their reaching hand holds at
- * this frame (`stage` and `props` as drawn now). A hug is layered apart (`StageView.front`): both its arms go with the body.
+ * The run's touching characters, one each (the arm and target of its contact at this frame: `currentOf`, as it is then),
+ * with what their reaching hand holds (`stage` and `props` as drawn now). A hug is layered apart (`StageView.front`):
+ * both its arms go with the body.
  */
-export function frontsOf(contacts: readonly ContactWindow[], stage: StageScene, props: readonly PlacedProp[]): FrontArm[] {
-  const last = new Map(contacts.filter(({ hug }) => hug === undefined).map((window) => [window.actor, window]));
-  return [...last.values()].map(({ actor, arm, target }) => ({ character: actor, arm, target, hand: inHand(stage, props, actor) }));
+export function frontsOf(contacts: readonly ContactWindow[], frame: number, drawn: Readonly<{ stage: StageScene; props: readonly PlacedProp[] }>): FrontArm[] {
+  const reaching = contacts.filter(({ hug }) => hug === undefined);
+  const actors = [...new Set(reaching.map(({ actor }) => actor))];
+  return actors.map((actor) => {
+    const { arm, target } = phased(currentOf(reaching.filter((window) => window.actor === actor), frame), frame);
+    return { character: actor, arm, target, hand: inHand(drawn.stage, drawn.props, actor) };
+  });
 }

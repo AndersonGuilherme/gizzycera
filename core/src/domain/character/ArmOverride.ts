@@ -57,7 +57,7 @@ function gizzyArm(base: Arm, override: ArmOverride, rig: ChainFrame): Arm {
   const { shoulder, elbow, foreshortening = 1 } = overriddenAngles(base, override, rig);
   const late = override.blend >= 0.5;
   const shape = late ? { hand: override.hand, inFront: override.inFront ?? base.inFront } : {};
-  return { ...base, shoulder, elbow, foreshortening, wrist: mix(base.wrist, override.wrist ?? 0, override.blend), ...shape };
+  return { ...base, shoulder, elbow, foreshortening, wrist: mix(base.wrist, override.wrist ?? base.wrist, override.blend), ...shape };
 }
 
 /** The Gizzy pose with each override over its arm (the latest wins); the base pose itself without overrides. */

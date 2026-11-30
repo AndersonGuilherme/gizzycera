@@ -80,3 +80,13 @@ test('the reached hand follows the posture\'s overrides for that arm, and the po
   near(reachedHand(GIZZY_BODY, { pose: 'wave' }, { arm: 'right', frame: FRAME })!, GIZZY_BODY.anchors('wave')['hand-right']!, 1e-9);
   assert.equal(reachedHand({ anchors: () => ({}), width: 10 }, { pose: 'neutral' }, { arm: 'right', frame: FRAME }), undefined);
 });
+
+// Final review: an override without a wrist of its own leaves the pose's wrist bend as it is (a waving hand stays bent).
+test('an override without a wrist eases toward the base wrist, not to 0', () => {
+  const base = ArmGeometry.for('wave');
+  assert.equal(base.right.wrist, 30);
+  for (const blend of [0.25, 0.5, 1]) {
+    const { right } = overriddenArmPose(base, [reach(blend)], { chains: GIZZY_ARMS, frame: FRAME });
+    assert.equal(right.wrist, 30, `blend ${blend}`);
+  }
+});

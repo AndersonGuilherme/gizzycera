@@ -1,6 +1,7 @@
 import type { ArmSide, BodyAnchor } from '../character/BodyAnchors.ts';
 import type { HugArms } from '../character/HugPoses.ts';
 import type { ContactReaction, TouchKind } from '../script/StageElements.ts';
+import { joinedPlans, lineEnd } from './contactJoins.ts';
 import { REACH_FRAMES } from './contactMotion.ts';
 import { omitted } from './elementList.ts';
 
@@ -43,11 +44,6 @@ export type HoldWalk = Readonly<{ from: number; to: number; side: -1 | 1 }>;
  */
 export type ContactPlan = Omit<ContactWindow, 'start' | 'reached' | 'end' | 'peak'> & Readonly<{ frame: number; arrival: number; hold?: number; until?: number }>;
 
-/** The end of the line the frame is in (the first end after it), or the run's last end; none known: it lasts. */
-function lineEnd(frame: number, ends: readonly number[]): number {
-  return ends.find((end) => end > frame) ?? ends.at(-1) ?? Number.POSITIVE_INFINITY;
-}
-
 // A contact with fewer run frames left than this after its event is dropped (the check warns): no room to ease on and off.
 const ROOM = 4;
 
@@ -80,8 +76,11 @@ export function windowOf(plan: ContactPlan, ends: readonly number[] = []): Conta
   return { ...contact, ...shortened(plan, rise), start: frame, reached, end, ...peak };
 }
 
-/** The windows of a run's contacts, in the order their events come (one with no room left before the run ends: none). */
-export const windowsOf = (plans: readonly ContactPlan[], ends?: readonly number[]): ContactWindow[] => plans.flatMap((plan) => windowOf(plan, ends) ?? []);
+/**
+ * The windows of a run's contacts, in the order their events come (one with no room left before the run ends: none); a
+ * touch or hug the next line repeats goes on in one window.
+ */
+export const windowsOf = (plans: readonly ContactPlan[], ends?: readonly number[]): ContactWindow[] => joinedPlans(plans, ends).flatMap((plan) => windowOf(plan, ends) ?? []);
 
 /** The run frames a pop plays at: each one-shot's peak that asks for one, once (a pair's two windows share it). */
 export const contactPops = (windows: readonly ContactWindow[]): number[] =>

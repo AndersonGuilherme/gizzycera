@@ -74,7 +74,7 @@ function startOf(toucher: Toucher, target: Target): Start | undefined {
 function handOf(toucher: Toucher, point: Point): Point {
   const { moment, touch, side, feet } = toucher;
   const arm = actorArm(moment, { id: touch.by, arm: ARM, side });
-  const tilt = arm && tiltToward({ x: feet.x + arm.shoulder.x, y: feet.y + arm.shoulder.y }, point);
+  const tilt = arm && tiltToward({ x: feet.x + arm.shoulder.x, y: feet.y + arm.shoulder.y }, point, side);
   return handFor(moment, { with: touch.with, side, tilt }, point);
 }
 

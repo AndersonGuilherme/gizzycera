@@ -47,3 +47,14 @@ test('the tilt toward an anchor follows the way from the shoulder, at most 45° 
   assert.ok(Math.abs(tiltToward(shoulder, { x: 100, y: -300 }) - (Math.atan2(100, 300) * 180) / Math.PI) < 1e-9);
   assert.equal(tiltToward(shoulder, { x: 0, y: -100 }), 0);
 });
+
+// Final review: below the shoulder the way's angle passes ±180° as the anchor crosses under it; the tilt keeps the side
+// the holder faces instead of jumping from +45° to −45° in one frame.
+test('an anchor below the shoulder crossing under it keeps the facing side\'s tilt: no ±45° jump', () => {
+  const shoulder = { x: 0, y: 0 };
+  for (const side of [1, -1] as const) {
+    const tilts = [-3, -1, 0, 1, 3].map((x) => tiltToward(shoulder, { x, y: 80 }, side));
+    assert.deepEqual(tilts, Array(5).fill(side * 45), `facing ${side}: ${tilts}`);
+  }
+  assert.equal(tiltToward(shoulder, { x: -100, y: -300 }, 1), (Math.atan2(-100, 300) * 180) / Math.PI, 'above: the way itself');
+});

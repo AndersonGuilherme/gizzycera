@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import type { MoveJson } from '../../../src/domain/script/StageElements.ts';
 import { nearArm, withPartnerMoves } from '../../../src/domain/stage/handHolds.ts';
+import { SCREEN_MARGIN } from '../../../src/domain/stage/screenMargin.ts';
 import { StageState } from '../../../src/domain/stage/StageState.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 
@@ -122,4 +123,13 @@ test('one busy in the line\'s touch or high-five does not take hands in that lin
   assert.deepEqual(state().apply({ highFive: { between: ['fofo', 'pino'] }, holdHands: pair }).bonds(), []);
   assert.deepEqual(state().apply({ highFive: { between: ['fofo', 'pino'] }, touch: { by: 'pino', target: 'nina', kind: 'touch' }, holdHands: pair }).bonds(), [], 'the touch keeps pino and nina');
   assert.deepEqual(state().apply({ touch: { by: 'pino', target: 'pino', kind: 'touch' }, holdHands: pair }).bonds(), [['nina', 'fofo']]);
+});
+
+// Final review: the partner's copy keeps its offset only while that stays on screen; past an edge it stops at the margin.
+test('a copied walk or entrance that would take the partner off screen stops at the frame margin', () => {
+  const [, fofo] = withPartnerMoves([{ who: 'nina', path: 'points', points: [{ x: 0.5, y: 0.76 }, { x: 0.9, y: 0.76 }] }], HELD.bonds, HELD);
+  near(fofo!.points![0]!.x, 0.7);
+  near(fofo!.points![1]!.x, 1 - SCREEN_MARGIN);
+  const [, nina] = withPartnerMoves([{ who: 'fofo', path: 'enter-left', to: { x: 0.1, y: 0.76 } }], HELD.bonds, HELD);
+  near((nina!.to as { x: number }).x, SCREEN_MARGIN);
 });

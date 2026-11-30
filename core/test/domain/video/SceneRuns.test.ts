@@ -121,13 +121,28 @@ test('the stage track carries the poses of each segment\'s characters and the sp
 });
 
 // Task 4 (character interactions): where each line of a scenario run ends, in run frames.
+// Final review: only a run with a contact event carries the ends; a contact-free run keeps the track's earlier shape.
+const VIDEO_WITH_TOUCH = props([
+  segment({ lineId: '1', start: 0, totalDuration: 50, scene: FIELD, sceneKey: 0, events: [] }),
+  segment({ lineId: '2', start: SECOND_START, totalDuration: 40, scene: FIELD, sceneKey: 0, events: [{ frame: 5, changes: { touch: { by: 'ana', target: 'bia', kind: 'pat' } } }] }),
+]);
+
 test('the stage track holds each line\'s end in run frames, and keeps its base, events and poses', () => {
+  const clock = VideoClock.of(VIDEO_WITH_TOUCH.totalFrames);
+  const [run] = SceneRuns.of(VIDEO_WITH_TOUCH, clock).each();
+  const at = (frame: number) => clock.toVideo(frame) - run!.from;
+  const stage = SceneRuns.of(VIDEO_WITH_TOUCH, clock).sceneAt(run!, 0).stage!;
+  assert.deepEqual(stage.ends, [at(SECOND_START), at(SECOND_START + 40)]);
+  assert.deepEqual(stage.base, FIELD);
+  assert.deepEqual(stage.events, [{ frame: at(SECOND_START + 5), changes: { touch: { by: 'ana', target: 'bia', kind: 'pat' } } }]);
+  assert.deepEqual(stage.poses, []);
+});
+
+test('a run without contacts has the track it had before contacts: no ends key', () => {
   const clock = VideoClock.of(VIDEO_WITH_EVENTS.totalFrames);
   const [run] = SceneRuns.of(VIDEO_WITH_EVENTS, clock).each();
   const at = (frame: number) => clock.toVideo(frame) - run!.from;
   const stage = SceneRuns.of(VIDEO_WITH_EVENTS, clock).sceneAt(run!, 0).stage!;
-  assert.deepEqual(stage.ends, [at(SECOND_START), at(SECOND_START + 40)]);
-  assert.deepEqual(stage.base, FIELD);
-  assert.deepEqual(stage.events, [{ frame: at(SECOND_START + 5), changes: { lights: 'off' } }]);
-  assert.deepEqual(stage.poses, []);
+  assert.deepEqual(Object.keys(stage).sort(), ['base', 'events', 'frame', 'poses']);
+  assert.equal(JSON.stringify(stage), JSON.stringify({ base: FIELD, events: [{ frame: at(SECOND_START + 5), changes: { lights: 'off' } }], poses: [], frame: 0 }));
 });

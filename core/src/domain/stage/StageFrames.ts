@@ -9,7 +9,7 @@ import { frontsOf } from './contactFronts.ts';
 import { responsesAt } from './contactResponses.ts';
 import { tiltedProps } from './contactTilts.ts';
 import { contactPops, type ContactWindow } from './contactWindows.ts';
-import { phased, runWindows } from './holdWindows.ts';
+import { runWindows } from './holdWindows.ts';
 import { hugFronts } from './hugFrames.ts';
 import { hugSteps } from './hugSteps.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
@@ -115,7 +115,7 @@ export class StageFrames {
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
     const reaches = contactReaches(moment, replay.postures);
-    const [fronts, responses] = [frontsOf(this.#timeline.contacts.map((window) => phased(window, frame)), stage, props), responsesAt(this.#timeline.contacts, moment, replay.postures)];
+    const [fronts, responses] = [frontsOf(this.#timeline.contacts, frame, { stage, props }), responsesAt(this.#timeline.contacts, moment, replay.postures)];
     const front = hugFronts(this.#timeline.contacts);
     return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, front, responses, pops: contactPops(this.#timeline.contacts), ...air };
   }

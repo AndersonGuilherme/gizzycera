@@ -4,6 +4,7 @@ import { isPosition, type MoveJson, type PathKind } from '../script/StageElement
 import type { FigureBody } from './contactBodies.ts';
 import type { HandHold, StageScene } from './elementList.ts';
 import { exitX } from './pathShapes.ts';
+import { onScreen } from './screenMargin.ts';
 import type { MoveSpec } from './stageFlight.ts';
 import { currentPlace, shareOf } from './stagePlaces.ts';
 
@@ -42,16 +43,16 @@ function partnerIn(bond: HandHold, who: string): string | undefined {
 
 type Copy = (move: MoveJson, way: Readonly<{ offset: number; stage: StageScene }>) => MoveJson;
 const asItIs: Copy = (move) => move;
-const shifted: Copy = (move, { offset }) => ({ ...move, points: move.points?.map((point) => ({ x: point.x + offset, y: point.y })) });
+const shifted: Copy = (move, { offset }) => ({ ...move, points: move.points?.map((point) => ({ x: onScreen(point.x + offset), y: point.y })) });
 
-/** An entrance to where its mover goes, moved by the partner's offset (frame widths): side by side, not on one spot. */
+/** An entrance to where its mover goes, moved by the partner's offset (frame widths, kept on screen): side by side. */
 const besideTo: Copy = (move, { offset, stage }) => {
   const place = move.to === undefined || typeof move.to === 'object' || isPosition(move.to) ? move.to : currentPlace(stage, move.to);
   if (place === undefined) return move;
   const at = shareOf(stage, place);
-  return { ...move, to: { x: at.x + offset, y: at.y } };
+  return { ...move, to: { x: onScreen(at.x + offset), y: at.y } };
 };
-// How a partner's move is copied: a walk along points or an entrance keeps the partner's offset, an exit takes the same
+// How a partner's move is copied: a walk along points or an entrance keeps the partner's offset (on screen), an exit the same
 // way (planned to leave together); an arc, a fall, a bounce or a fly-across is not copied (the check reports it).
 const COPIES: Readonly<Partial<Record<PathKind, Copy>>> = {
   points: shifted, 'enter-left': besideTo, 'enter-right': besideTo, 'exit-left': asItIs, 'exit-right': asItIs,

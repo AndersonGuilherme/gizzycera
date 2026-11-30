@@ -61,11 +61,15 @@ function runEvents(run: SceneRun, clock: VideoClock): StageEventJson[] {
 const runEnds = (run: SceneRun, clock: VideoClock): number[] =>
   run.segments.map((segment) => clock.toVideo(segment.start + segment.totalDuration) - run.from);
 
+// The event fields that plan a contact: only a run with one needs its lines' ends (a run without keeps its earlier track).
+const CONTACTS = ['touch', 'highFive', 'holdHands', 'release', 'hug'] as const;
+const touches = (events: readonly StageEventJson[]): boolean => events.some(({ changes }) => CONTACTS.some((field) => changes[field] !== undefined));
+
 function trackOf(run: SceneRun, clock: VideoClock): Readonly<{ track?: Omit<StageTrack, 'frame'> }> {
   const base = run.segments[0]!.scene;
   if (base.type !== 'scenario') return {};
-  const poses = runPoses(run.segments, (frame) => clock.toVideo(frame) - run.from);
-  return { track: { base, events: runEvents(run, clock), poses, ends: runEnds(run, clock) } };
+  const [poses, events] = [runPoses(run.segments, (frame) => clock.toVideo(frame) - run.from), runEvents(run, clock)];
+  return { track: { base, events, poses, ...(touches(events) && { ends: runEnds(run, clock) }) } };
 }
 
 const stageOf = (run: SceneRun, frame: number): Readonly<{ stage?: StageTrack }> => (run.track === undefined ? {} : { stage: { ...run.track, frame } });
