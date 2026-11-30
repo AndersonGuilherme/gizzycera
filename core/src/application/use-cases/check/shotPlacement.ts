@@ -12,14 +12,17 @@ type Placements = Readonly<{ runs: Map<Line, EstimatedRun>; placed: Map<Line, Pl
 
 const cache = new WeakMap<SceneLibrary, WeakMap<Project, Placements>>();
 
+// Keyed by project and library: a Project is immutable, so what is worked out for it never goes stale.
 function placementsOf(project: Project, library: SceneLibrary): Placements {
   const projects = cache.get(library) ?? new WeakMap<Project, Placements>();
   cache.set(library, projects);
-  const runs = new Map(estimatedRuns(project).flatMap((run) => run.lines.map((line): [Line, EstimatedRun] => [line, run])));
-  const known = projects.get(project) ?? { runs, placed: new Map<Line, Placed>() };
+  const known = projects.get(project) ?? { runs: runsByLine(project), placed: new Map<Line, Placed>() };
   projects.set(project, known);
   return known;
 }
+
+const runsByLine = (project: Project): Map<Line, EstimatedRun> =>
+  new Map(estimatedRuns(project).flatMap((run) => run.lines.map((line): [Line, EstimatedRun] => [line, run])));
 
 /** The estimated run a line belongs to (worked out once per project). */
 export const runOf = (project: Project, line: Line, library: SceneLibrary): EstimatedRun | undefined => placementsOf(project, library).runs.get(line);

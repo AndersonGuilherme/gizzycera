@@ -93,7 +93,7 @@ test('the answer reference names the shot and its six types once', () => {
   const schema = JSON.parse(reference);
   assert.ok(schema.$defs.shot, 'shot is a shared part');
   ['wide', 'close', 'medium', 'two', 'insert', 'reaction'].forEach((type) => assert.ok(reference.includes(`"${type}"`), type));
-  assert.equal(reference.split('"enum":["wide"').length - 1, 1, 'the types are written once');
+  assert.equal(reference.match(/"enum":\[[^\]]*"wide"[^\]]*\]/g)?.length, 1, 'the types are written once');
 });
 
 test('the answer schema accepts the shape the use case reads (a preset id or a whole character)', () => {

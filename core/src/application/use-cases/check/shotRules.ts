@@ -61,6 +61,7 @@ function requestProblems(project: Project, at: Placed, shot: Shot): string[] {
   const { type } = shot.request;
   const who = whoOf(shot.request);
   if (type === 'insert') return insertProblems(at, shot);
+  if (type === 'two' && who[0] === who[1]) return ['um plano de dois precisa de dois personagens diferentes'];
   if (who.length !== WHO_COUNT[type]) return [`plano "${type}" precisa de ${WHO_COUNT[type]} personagem(ns) em "who"`];
   const present = onStage(project, at, shot.frame);
   return who.filter((one) => !present(one)).map((one) => `plano "${type}": "${one}" não está em cena nesta fala`);

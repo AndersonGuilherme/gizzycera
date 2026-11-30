@@ -4,6 +4,8 @@ import { CheckProject } from '../../../src/application/use-cases/CheckProject.ts
 import type { Project } from '../../../src/domain/project/Project.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import type { Beat } from '../../../src/domain/script/Line.ts';
+import { placedAt } from '../../../src/application/use-cases/check/shotPlacement.ts';
+import { estimatedRuns } from '../../../src/application/use-cases/check/stageTracks.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
 import { dialogue, PAIR, shotFacts, shotProject, type ShotTestLine } from '../shots/shotFixture.ts';
 
@@ -88,13 +90,16 @@ test('an insert may name its object in a one-item list, never two; a two-shot ma
   const insert = (who: string | [string, string]) => errorsOf(dialogue(2, scene, { 0: { shot: { type: 'insert', who } } }));
   assert.deepEqual(errorsOf(dialogue(2, scene, { 0: { shot: { type: 'insert', who: ['ball'] as unknown as string } } })), []);
   has(insert(['ball', 'a']), '1: plano "insert" precisa de um objeto ou animal da cena em "who"');
-  // Two names, one character: the count is right and both are on stage, so the check lets it through (the framing frames that one head).
-  assert.deepEqual(errorsOf(withShot({ type: 'two', who: ['a', 'a'] })), []);
+  has(errorsOf(withShot({ type: 'two', who: ['a', 'a'] })), '1: um plano de dois precisa de dois personagens diferentes');
 });
 
-test('a long project is checked from per-run memos: every line of one run shares its planned run', () => {
-  const lines = dialogue(40, PAIR, Object.fromEntries(Array.from({ length: 20 }, (_, index) => [index * 2, { shot: { type: 'close', who: 'a' } }])));
-  const started = performance.now();
-  assert.deepEqual(errorsOf(lines), []);
-  assert.ok(performance.now() - started < 5_000, 'no quadratic planning');
+test('a long project is planned once per run: every line of a run shares its run and its frames', () => {
+  const project = shotProject(dialogue(40, PAIR, Object.fromEntries(Array.from({ length: 20 }, (_, index) => [index * 2, { shot: { type: 'close', who: 'a' } }]))));
+  const facts = shotFacts(new FakeRigCatalog());
+  const lines = project.script().lines().each();
+  const placed = lines.map((line) => placedAt(project, line, facts)!);
+  assert.equal(estimatedRuns(project), estimatedRuns(project), 'the runs are worked out once per project');
+  assert.ok(placed.every((each) => each.frames === placed[0]!.frames && each.run === placed[0]!.run), 'one run, planned once');
+  assert.equal(placedAt(project, lines[3]!, facts), placed[3], 'a line is placed once');
+  assert.deepEqual(errorsOf(dialogue(40, PAIR)), []);
 });
