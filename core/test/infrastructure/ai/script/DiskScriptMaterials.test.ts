@@ -134,10 +134,10 @@ test('the episode guides teach the structure, the short lines, the kit and the r
 test('the episode answer reference adds the blocks (hook, title, closing as line ranges), lean', () => {
   const reference = materials.answerReference([], { episode: true });
   const schema = JSON.parse(reference);
-  assert.deepEqual(schema.required, ['project', 'cast', 'script'], 'the blocks are optional');
+  assert.deepEqual(schema.required, ['project', 'cast', 'script', 'episode'], 'a whole episode answers with its blocks');
   assert.deepEqual(Object.keys(schema.properties.episode.properties), ['hook', 'title', 'closing']);
   ['"series-title"', '"screen"', '"gauges"'].forEach((name) => assert.ok(reference.includes(name), name));
-  // Measured 323 more than the reference without episode (18 641 against 18 318): the range is shared under "$defs".
+  // Measured 333 more than the reference without episode (18 651 against 18 318): the range is shared under "$defs".
   assert.equal(schema.properties.episode.properties.hook.$ref, '#/$defs/range');
   assert.ok(reference.length - materials.answerReference().length < 350, `${reference.length - materials.answerReference().length}`);
   assert.equal(materials.answerReference([], { episode: false }), materials.answerReference(), 'no episode: today\'s reference');
@@ -149,5 +149,6 @@ test('the episode answer schema accepts the blocks and refuses an unknown block'
   const schema = answerSchemaFor([], { episode: true });
   assert.equal(schema.safeParse({ ...answer, episode: { hook: range, title: range, closing: range } }).success, true);
   assert.equal(schema.safeParse({ ...answer, episode: { hook: range, title: range, closing: range, extra: range } }).success, false);
+  assert.equal(schema.safeParse(answer).success, false, 'a whole episode needs its blocks');
   assert.equal(answerSchema.safeParse({ ...answer, episode: { hook: range, title: range, closing: range } }).success, false, 'no episode without asking');
 });

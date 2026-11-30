@@ -73,6 +73,10 @@ export class DiskProjectFolder implements ProjectFolder {
     return { ...(idea === undefined ? {} : { idea }), ...(episode === undefined ? {} : { episode }), project, cast };
   }
 
+  storedEpisode(folder: string): Promise<unknown> {
+    return optionalJsonIn(folder, EPISODE).catch(() => undefined);
+  }
+
   async storedVoice(folder: string): Promise<ProjectVoice | undefined> {
     return ((await storedJson(folder)) as { voice?: ProjectVoice }).voice;
   }

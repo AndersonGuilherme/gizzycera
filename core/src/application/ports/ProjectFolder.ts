@@ -36,6 +36,8 @@ export interface ProjectFolder {
   storedVoice(folder: string): Promise<ProjectVoice | undefined>;
   /** The valid `audience` and `motion` of the folder's `project.json`, to keep them too; empty without them. */
   storedSettings(folder: string): Promise<KeptSettings>;
+  /** The folder's `episode.json`, as JSON; undefined when it is missing or not JSON (a regeneration keeps its published parts). */
+  storedEpisode(folder: string): Promise<unknown>;
   /** The project as it is on disk (for a revision of its script); a readable error when project.json cannot be read. */
   storedProject(folder: string): Promise<StoredProject>;
   /** Writes the files to a scratch folder, runs `use` on it and removes it (the draft never touches the project). */

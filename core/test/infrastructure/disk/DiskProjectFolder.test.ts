@@ -151,8 +151,11 @@ test('save writes episode.json only when the files have an episode, and storedPr
     await folder.save(target, { ...FILES, project, episode });
     assert.deepEqual(JSON.parse(await readFile(join(target, 'episode.json'), 'utf8')), episode);
     assert.deepEqual((await folder.storedProject(target)).episode, episode);
+    assert.deepEqual(await folder.storedEpisode(target), episode);
     await writeFile(join(target, 'episode.json'), '{ quebrado');
     await assert.rejects(folder.storedProject(target), /episode\.json: JSON inválido/);
+    assert.equal(await folder.storedEpisode(target), undefined, 'a broken one keeps nothing');
+    assert.equal(await folder.storedEpisode(join(parent, 'nada')), undefined, 'a missing one keeps nothing');
   } finally {
     await rm(parent, { recursive: true, force: true });
   }

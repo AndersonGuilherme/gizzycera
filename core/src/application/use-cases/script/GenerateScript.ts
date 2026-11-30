@@ -11,6 +11,7 @@ import type { TextAnswer, TextProvider, TextRequest, TokenUsage } from '../../po
 import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { draftErrors, type Reviewers } from './draftReview.ts';
 import { episodeGuideOf } from './episodeDraft.ts';
+import { keptPublished } from './keptPublished.ts';
 import { checkIdeaChoices } from './ideaChoices.ts';
 import { libraryReference } from './libraryReference.ts';
 import { musicProblems, musicReference, offeredTracks } from './musicReference.ts';
@@ -112,9 +113,10 @@ export class GenerateScript {
   }
 
   async #saved(target: ScriptTarget, result: ScriptResult): Promise<ScriptResult> {
+    const files = await keptPublished(this.#dependencies.folder, target.folder, result.files);
     target.signal?.throwIfAborted();
-    await this.#dependencies.folder.save(target.folder, result.files);
-    return result;
+    await this.#dependencies.folder.save(target.folder, files);
+    return { ...result, files };
   }
 
   // The last answer is kept next to the project folder (never inside it) for whoever wants to fix it by hand.

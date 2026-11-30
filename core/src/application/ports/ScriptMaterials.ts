@@ -25,7 +25,7 @@ export interface ScriptMaterials {
   episodeGuide(language: Language, audience?: Audience): Promise<string>;
   /**
    * The JSON schema of the answer, generated from the real project schemas (never copied by hand); `tracks`: the music
-   * ids the answer may use; `episode`: a whole long episode, whose answer may also give its blocks.
+   * ids the answer may use; `episode`: a whole long episode, whose answer also gives its blocks.
    */
   answerReference(tracks?: readonly string[], options?: Readonly<{ episode?: boolean }>): string;
   /** The voice ids of the local voice (Qwen). */

@@ -4,7 +4,8 @@ import { splitParts, type PartCandidate } from '../../../domain/episode/splitPar
 import type { Idea } from '../../../domain/idea/Idea.ts';
 import { speechPaceOf } from '../../../domain/idea/speechPace.ts';
 import type { Audience } from '../../../domain/project/Audience.ts';
-import { DEFAULT_LINE_PAUSE } from '../../../domain/timeline/LinePause.ts';
+import type { ProjectVoice } from '../../../domain/project/ProjectVoice.ts';
+import { linePauseOf, pauseAfter } from '../../../domain/timeline/LinePause.ts';
 import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 
 type Json = Readonly<Record<string, unknown>>;
@@ -18,14 +19,24 @@ export async function episodeGuideOf(materials: ScriptMaterials, idea: Idea, aud
   return idea.episode() === undefined ? undefined : materials.episodeGuide(idea.language(), audience);
 }
 
-// The lines of the answer's script (not validated yet: whatever is not a line with an id is left out).
-function candidatesOf(script: unknown, idea: Idea): PartCandidate[] {
-  const lines = isObject(script) && Array.isArray(script.lines) ? script.lines.filter(isObject) : [];
-  const pace = speechPaceOf(idea.language());
-  return lines.filter((line) => typeof line.id === 'string').map((line) => ({
-    id: line.id as string,
+/** What the episode of a draft is cut with: the idea, and the voice and audience that set the pause after each line. */
+export type EpisodeContext = Readonly<{ idea: Idea; voice?: ProjectVoice; audience?: Audience }>;
+
+type LineJson = Json & Readonly<{ id: string }>;
+const isLine = (value: unknown): value is LineJson => isObject(value) && typeof value.id === 'string';
+const wordsOf = (line: Json) => String(line.text ?? '').split(/\s+/).filter(Boolean).length;
+
+/**
+ * The lines of the answer's script as part candidates (not validated yet: whatever is not a line with an id is left
+ * out): the words at the language pace plus the pause after the line, the same pause the check counts.
+ */
+export function partCandidates(script: unknown, context: EpisodeContext): PartCandidate[] {
+  const lines = isObject(script) && Array.isArray(script.lines) ? script.lines.filter(isLine) : [];
+  const [pace, linePause] = [speechPaceOf(context.idea.language()), linePauseOf(context.voice?.linePause, context.audience)];
+  return lines.map((line, index) => ({
+    id: line.id,
     opensScene: line.scene !== undefined,
-    seconds: String(line.text ?? '').split(/\s+/).filter(Boolean).length / pace + DEFAULT_LINE_PAUSE,
+    seconds: wordsOf(line) / pace + pauseAfter({ text: () => String(line.text ?? '') }, { linePause, nextOpensScene: lines[index + 1]?.scene !== undefined }),
   }));
 }
 
@@ -66,10 +77,20 @@ const EPISODES: Readonly<Record<EpisodeMode, (answer: unknown, lines: readonly P
  * and parts of 60 to 90 s cut at scene openings between the title and the closing. Part by part: one draft part over
  * every line, and no blocks yet.
  */
-export function episodeOf(answer: unknown, script: unknown, idea: Idea): EpisodeJson | undefined {
-  const mode = idea.episode()?.mode;
+export function episodeOf(answer: unknown, script: unknown, context: EpisodeContext): EpisodeJson | undefined {
+  const mode = context.idea.episode()?.mode;
   if (mode === undefined) return undefined;
-  return EPISODES[mode](answer, candidatesOf(script, idea));
+  return EPISODES[mode](answer, partCandidates(script, context));
+}
+
+const MISSING_BLOCKS = 'episode: a resposta de um episódio inteiro precisa de "episode" com "hook", "title" e "closing", cada um { "from", "to" } com ids de falas';
+
+/** What keeps the answer of a whole episode from cutting its parts right: a block it left out (the AI gets it back). */
+export function episodeProblems(answer: unknown, idea: Idea): string[] {
+  if (idea.episode()?.mode !== 'whole') return [];
+  const given = isObject(answer) && isObject(answer.episode) ? answer.episode : undefined;
+  if (given === undefined) return [MISSING_BLOCKS];
+  return BLOCKS.filter((block) => !isRange(given[block])).map((block) => `episode.${block}: obrigatório ({ "from", "to" } com ids de falas)`);
 }
 
 /** `{ episode }` to spread into the project files, or nothing (a project without an episode gets no new key). */

@@ -28,12 +28,12 @@ export type AnswerOptions = Readonly<{ episode?: boolean }>;
  * The answer the text AI gives, built from the real schemas: the project fields the AI chooses, the cast (a preset id
  * or a whole character) and the script. Only its JSON schema is sent; the answer itself is validated by loading it.
  * `tracks`: the music ids the AI is offered (those that suit the audience); the answer accepts no other, and none when
- * no track is offered. `episode`: a whole long episode, whose answer may also give its blocks (hook, title, closing).
+ * no track is offered. `episode`: a whole long episode, whose answer also gives its blocks (hook, title, closing).
  */
 export function answerSchemaFor(tracks: readonly string[] = [], options: AnswerOptions = {}) {
   const [first, ...rest] = tracks;
   const music = first === undefined ? undefined : offeredMusic([first, ...rest]);
-  const episode = options.episode ? { episode: blocksSchema.optional() } : {};
+  const episode = options.episode ? { episode: blocksSchema } : {};
   return z.object({ project: projectOf(music), cast: z.array(z.union([characterIdSchema, characterSchema])).min(1), script: music ? scriptOf(music) : scriptSchema, ...episode }).strict();
 }
 

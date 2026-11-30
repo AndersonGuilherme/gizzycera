@@ -6,7 +6,7 @@ import type { Audience } from '../../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../../domain/project/Project.ts';
 import type { CastFile, KeptSettings, ProjectFiles } from '../../ports/ProjectFolder.ts';
 import type { CastPreset } from '../../ports/ScriptMaterials.ts';
-import { episodeEntry, episodeOf } from './episodeDraft.ts';
+import { episodeEntry, episodeOf, episodeProblems } from './episodeDraft.ts';
 
 /**
  * What turns an answer into project files: the idea, the presets the answer may name, the project voice, who watches
@@ -110,8 +110,8 @@ export function draftOf(text: string, context: DraftContext): Draft {
   const answer = json as Answer;
   const entries = answer.cast.map((entry, index) => castEntry(entry, index, context));
   const cast = entries.flatMap(({ file }) => (file ? [file] : []));
-  const all = [...entries.flatMap(({ problem }) => (problem ? [problem] : [])), ...castProblems(cast, context.idea)];
+  const all = [...entries.flatMap(({ problem }) => (problem ? [problem] : [])), ...castProblems(cast, context.idea), ...episodeProblems(json, context.idea)];
   if (all.length > 0) return { problems: all };
-  const files = { idea: context.idea.toJson(), project: projectJson(answer, context, cast), script: answer.script, cast, ...episodeEntry(episodeOf(answer, answer.script, context.idea)) };
+  const files = { idea: context.idea.toJson(), project: projectJson(answer, context, cast), script: answer.script, cast, ...episodeEntry(episodeOf(answer, answer.script, context)) };
   return { files, problems: [] };
 }

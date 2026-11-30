@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -420,4 +420,57 @@ test('the idea refuses an unknown episode mode', () => {
   assert.throws(() => Idea.fromJson({ ...IDEA, episode: { mode: 'whole', parts: 3 } }), /episode\.parts: campo desconhecido/);
   assert.deepEqual(Idea.fromJson({ ...IDEA, episode: { mode: 'following' } }).episode(), { mode: 'following' });
   assert.equal(Idea.fromJson(IDEA).episode(), undefined);
+});
+
+test('a whole episode answer without its blocks goes back to the AI, and the corrected one is saved', async () => {
+  await withFolder(async (folder) => {
+    const missing = episodeAnswer();
+    delete missing.episode;
+    const partial = episodeAnswer();
+    delete partial.episode.closing;
+    const { text, generate } = generator([missing, partial, episodeAnswer()]);
+    const result = await generate.run(Idea.fromJson({ ...IDEA, targetSeconds: 180, episode: { mode: 'whole' } }), { folder });
+    assert.equal(result.repairs, 2);
+    assert.match(text.requests[1]!.prompt, /- episode: a resposta de um episódio inteiro precisa de "episode" com "hook", "title" e "closing"/);
+    assert.match(text.requests[2]!.prompt, /- episode\.closing: obrigatório/);
+    assert.doesNotMatch(text.requests[2]!.prompt, /- episode\.hook: obrigatório/);
+    assert.deepEqual((await readJson(folder, 'episode.json')).blocks, episodeAnswer().episode);
+  });
+});
+
+test('part by part, an answer needs no blocks', async () => {
+  await withFolder(async (folder) => {
+    const { text, generate } = generator([VALID]);
+    await generate.run(Idea.fromJson({ ...IDEA, episode: { mode: 'following' } }), { folder });
+    assert.equal(text.requests.length, 1);
+  });
+});
+
+test('regenerating a whole episode into its folder keeps the published records of the parts whose ids still exist', async () => {
+  await withFolder(async (folder) => {
+    const published = { at: '2026-11-30T10:00:00.000Z', lines: 'abc', voices: 'def' };
+    const old = { version: 1, mode: 'whole', parts: [
+      { id: 'part-1', from: 's1', to: 's10', status: 'published', published },
+      { id: 'part-3', from: 's16', to: 's20', status: 'published', published },
+    ] };
+    await mkdir(folder, { recursive: true });
+    await writeFile(join(folder, 'episode.json'), JSON.stringify(old));
+    const { generate } = generator([episodeAnswer()]);
+    const result = await generate.run(Idea.fromJson({ ...IDEA, targetSeconds: 180, episode: { mode: 'whole' } }), { folder });
+    const saved = await readJson(folder, 'episode.json');
+    assert.deepEqual(saved.parts[0], { id: 'part-1', from: 's1', to: 's10', status: 'published', published });
+    assert.deepEqual(saved.parts[1], { id: 'part-2', from: 's11', to: 's20', status: 'draft' }, 'a part that was never published stays a draft');
+    assert.equal(saved.parts.length, 2, 'a published part whose id is gone is not brought back');
+    assert.deepEqual(result.files.episode, saved);
+  });
+});
+
+test('a broken old episode.json keeps nothing and does not stop the regeneration', async () => {
+  await withFolder(async (folder) => {
+    await mkdir(folder, { recursive: true });
+    await writeFile(join(folder, 'episode.json'), '{ quebrado');
+    const { generate } = generator([episodeAnswer()]);
+    await generate.run(Idea.fromJson({ ...IDEA, targetSeconds: 180, episode: { mode: 'whole' } }), { folder });
+    assert.ok((await readJson(folder, 'episode.json')).parts.every((part: { status: string }) => part.status === 'draft'));
+  });
 });
