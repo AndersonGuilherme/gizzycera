@@ -3837,6 +3837,74 @@
   },
   {
     "kind": "background",
+    "id": "arcade",
+    "names": {
+      "pt-BR": "fliperama",
+      "en": "arcade"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "neonA",
+      "neonB",
+      "neonC",
+      "cabinetA",
+      "cabinetB",
+      "cabinetC",
+      "cabinetShade",
+      "screen",
+      "screenA",
+      "screenB",
+      "screenC",
+      "button",
+      "buttonB",
+      "stick",
+      "carpetFar",
+      "carpet",
+      "carpetA",
+      "carpetB",
+      "carpetC"
+    ],
+    "palette": {
+      "wallTop": "#181a30",
+      "wall": "#262a48",
+      "neonA": "#f27ba8",
+      "neonB": "#6fd6e0",
+      "neonC": "#f2d05c",
+      "cabinetA": "#3d6fb0",
+      "cabinetB": "#8a5aa0",
+      "cabinetC": "#d8664e",
+      "cabinetShade": "#1c1f33",
+      "screen": "#141828",
+      "screenA": "#6fd6e0",
+      "screenB": "#f2b134",
+      "screenC": "#7fc27a",
+      "button": "#f2b134",
+      "buttonB": "#e8735a",
+      "stick": "#26242a",
+      "carpetFar": "#2b2450",
+      "carpet": "#352c5e",
+      "carpetA": "#f2b134",
+      "carpetB": "#6fd6e0",
+      "carpetC": "#e8735a"
+    },
+    "thumb": "thumbs/background/arcade.webp?v=9bc842b61e"
+  },
+  {
+    "kind": "background",
     "id": "bathroom",
     "names": {
       "pt-BR": "banheiro",
@@ -4137,6 +4205,132 @@
   },
   {
     "kind": "background",
+    "id": "sports-court",
+    "names": {
+      "pt-BR": "quadra",
+      "en": "sports court"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "trunk",
+      "leaves",
+      "leavesShade",
+      "wall",
+      "wallShade",
+      "fencePost",
+      "fenceWire",
+      "board",
+      "hoop",
+      "border",
+      "courtFar",
+      "court",
+      "courtLine",
+      "goal",
+      "goalShade",
+      "net"
+    ],
+    "palette": {
+      "skyTop": "#8fc8e6",
+      "skyBottom": "#e3f1ee",
+      "trunk": "#8a5a3a",
+      "leaves": "#5f9a5b",
+      "leavesShade": "#467a48",
+      "wall": "#e6d2b0",
+      "wallShade": "#c9b08a",
+      "fencePost": "#5f6b73",
+      "fenceWire": "#8c979e",
+      "board": "#f3efe2",
+      "hoop": "#e8735a",
+      "border": "#c9785a",
+      "courtFar": "#5a9a84",
+      "court": "#4a8a74",
+      "courtLine": "#f3efe2",
+      "goal": "#f3efe2",
+      "goalShade": "#c4bcae",
+      "net": "#e6dfcd"
+    },
+    "thumb": "thumbs/background/sports-court.webp?v=c1bc08cacc"
+  },
+  {
+    "kind": "background",
+    "id": "stadium-stands",
+    "names": {
+      "pt-BR": "arquibancada",
+      "en": "stadium stands"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "roof",
+      "roofShade",
+      "tower",
+      "floodlight",
+      "step",
+      "stepShade",
+      "seatA",
+      "seatB",
+      "seatShade",
+      "aisle",
+      "barrier",
+      "barrierTop",
+      "floorFar",
+      "floor",
+      "seam",
+      "rail",
+      "railShade"
+    ],
+    "palette": {
+      "skyTop": "#8fc8e6",
+      "skyBottom": "#e3f1ee",
+      "roof": "#5f6b73",
+      "roofShade": "#4f5a62",
+      "tower": "#a9b4bd",
+      "floodlight": "#fff1c4",
+      "step": "#d6cdbb",
+      "stepShade": "#b3a690",
+      "seatA": "#3d8a8a",
+      "seatB": "#f0b85c",
+      "seatShade": "#5a4636",
+      "aisle": "#c4bcae",
+      "barrier": "#e8735a",
+      "barrierTop": "#f3efe2",
+      "floorFar": "#b9b2a3",
+      "floor": "#a89e8a",
+      "seam": "#8c826e",
+      "rail": "#a9b4bd",
+      "railShade": "#77808a"
+    },
+    "thumb": "thumbs/background/stadium-stands.webp?v=ddbefe0511"
+  },
+  {
+    "kind": "background",
     "id": "town-square",
     "names": {
       "pt-BR": "praça",
@@ -4210,6 +4404,70 @@
       "flowerLight": "#f2b134"
     },
     "thumb": "thumbs/background/town-square.webp?v=d888964e17"
+  },
+  {
+    "kind": "background",
+    "id": "tv-studio",
+    "names": {
+      "pt-BR": "estúdio de TV",
+      "en": "TV studio"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "panel",
+      "shapeA",
+      "shapeB",
+      "shapeC",
+      "shapeD",
+      "truss",
+      "lampBody",
+      "lamp",
+      "floorFar",
+      "floor",
+      "shine",
+      "riser",
+      "riserTop",
+      "riserLight",
+      "camera",
+      "cameraShade",
+      "lens"
+    ],
+    "palette": {
+      "wallTop": "#1f2238",
+      "wall": "#2f3352",
+      "panel": "#3d4266",
+      "shapeA": "#e8735a",
+      "shapeB": "#f2b134",
+      "shapeC": "#3d8a8a",
+      "shapeD": "#7fa8c9",
+      "truss": "#8c979e",
+      "lampBody": "#3d3a40",
+      "lamp": "#fff1c4",
+      "floorFar": "#3a3550",
+      "floor": "#2a2640",
+      "shine": "#5a5578",
+      "riser": "#4a4470",
+      "riserTop": "#5f5890",
+      "riserLight": "#f2b134",
+      "camera": "#3d3a40",
+      "cameraShade": "#26242a",
+      "lens": "#7fa8c9"
+    },
+    "thumb": "thumbs/background/tv-studio.webp?v=2c43f6f981"
   },
   {
     "kind": "background",
@@ -4406,6 +4664,36 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/forum-noon.webp?v=e289c6bc11"
+  },
+  {
+    "kind": "scene",
+    "id": "arcade-night",
+    "names": {
+      "pt-BR": "fliperama à noite",
+      "en": "arcade at night"
+    },
+    "group": "arcade",
+    "groupNames": {
+      "pt-BR": "fliperama",
+      "en": "arcade"
+    },
+    "tags": {
+      "pt-BR": [
+        "O fliperama à noite, com as luzes de neon na parede e as máquinas brilhando enfileiradas.",
+        "fliperama",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "arcade",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/arcade-night.webp?v=ff47b58617"
   },
   {
     "kind": "scene",
@@ -4929,6 +5217,62 @@
   },
   {
     "kind": "scene",
+    "id": "court-afternoon",
+    "names": {
+      "pt-BR": "quadra à tarde",
+      "en": "court in the afternoon"
+    },
+    "group": "sports-court",
+    "groupNames": {
+      "pt-BR": "quadra",
+      "en": "sports court"
+    },
+    "tags": {
+      "pt-BR": [
+        "A quadra do bairro à tarde, com as árvores balançando atrás do alambrado e as traves prontas para o jogo.",
+        "quadra",
+        "glow",
+        "zoom-in"
+      ],
+      "en": [
+        "sports court",
+        "glow",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/court-afternoon.webp?v=e3b4a734d7"
+  },
+  {
+    "kind": "scene",
+    "id": "stands-game-day",
+    "names": {
+      "pt-BR": "arquibancada em dia de jogo",
+      "en": "stands on game day"
+    },
+    "group": "stadium-stands",
+    "groupNames": {
+      "pt-BR": "arquibancada",
+      "en": "stadium stands"
+    },
+    "tags": {
+      "pt-BR": [
+        "A arquibancada do estádio em dia de jogo, com os refletores acesos e os lugares esperando a torcida.",
+        "arquibancada",
+        "glow",
+        "zoom-in"
+      ],
+      "en": [
+        "stadium stands",
+        "glow",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/stands-game-day.webp?v=0a603d72ff"
+  },
+  {
+    "kind": "scene",
     "id": "town-square-evening",
     "names": {
       "pt-BR": "praça ao entardecer",
@@ -4986,6 +5330,36 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/town-square-night.webp?v=93778b796d"
+  },
+  {
+    "kind": "scene",
+    "id": "tv-studio-live",
+    "names": {
+      "pt-BR": "estúdio de TV ao vivo",
+      "en": "live TV studio"
+    },
+    "group": "tv-studio",
+    "groupNames": {
+      "pt-BR": "estúdio de TV",
+      "en": "TV studio"
+    },
+    "tags": {
+      "pt-BR": [
+        "Um estúdio de TV no ar, com os holofotes acesos sobre o palco e a câmera apontada para quem fala.",
+        "estúdio de TV",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "TV studio",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/tv-studio-live.webp?v=2bc9477f6c"
   },
   {
     "kind": "scene",

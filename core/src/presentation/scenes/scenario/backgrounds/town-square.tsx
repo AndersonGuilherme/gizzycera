@@ -14,7 +14,7 @@ type Colors = ColorsOf<'town-square'>;
 // The fountain on (0, 0): a round basin and a column `tall` units high up to a bowl with its water, drawn in units.
 const Fountain: FC<Readonly<{ colors: Colors; tall: number }>> = ({ colors, tall }) => (
   <g>
-    <ChalkBox x={-22} y={-tall + 20} width={44} height={tall - 100} fill={colors.stoneShade} chalk={{ seed: 'square-column', width: 4 }} />
+    <ChalkBox x={-22} y={-tall + 20} width={44} height={Math.max(tall - 100, 0)} fill={colors.stoneShade} chalk={{ seed: 'square-column', width: 4 }} />
     <path d={`M -100 ${-tall + 8} q -30 20 -36 60 M 100 ${-tall + 8} q 30 20 36 60`} stroke={colors.water} strokeWidth={10} strokeLinecap="round" fill="none" opacity={0.7} />
     <ChalkShape path={`M -110 ${-tall} H 110 Q 90 ${-tall + 56} 0 ${-tall + 56} Q -90 ${-tall + 56} -110 ${-tall} Z`} fill={colors.stone} chalk={{ seed: 'square-bowl', width: 4 }} />
     <path d={`M 0 ${-tall - 10} Q -50 ${-tall - 80} -96 ${-tall + 2} M 0 ${-tall - 10} Q 50 ${-tall - 80} 96 ${-tall + 2} M 0 ${-tall} V ${-tall - 70}`} stroke={colors.waterLight} strokeWidth={8} strokeLinecap="round" fill="none" />

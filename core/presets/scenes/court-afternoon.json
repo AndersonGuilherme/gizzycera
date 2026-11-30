@@ -1,0 +1,31 @@
+{
+  "name": "quadra à tarde",
+  "description": "A quadra do bairro à tarde, com as árvores balançando atrás do alambrado e as traves prontas para o jogo.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "sports-court",
+      "colors": {
+        "skyTop": "#9cc4e0",
+        "skyBottom": "#f3dfb8"
+      }
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.05
+      },
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "glow",
+        "color": "#ffd98a",
+        "intensity": 0.35
+      }
+    ]
+  }
+}

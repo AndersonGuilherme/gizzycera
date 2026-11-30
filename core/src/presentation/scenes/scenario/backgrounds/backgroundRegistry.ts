@@ -1,6 +1,7 @@
 import type { VectorBackground } from '../../../../domain/scenario/BackgroundSource.ts';
 import { ancientEgypt } from './ancient-egypt.tsx';
 import { ancientRome } from './ancient-rome.tsx';
+import { arcade } from './arcade.tsx';
 import { bathroom } from './bathroom.tsx';
 import { busInterior } from './bus-interior.tsx';
 import { busStop } from './bus-stop.tsx';
@@ -20,8 +21,11 @@ import { office } from './office.tsx';
 import { pirateShip } from './pirate-ship.tsx';
 import { room } from './room.tsx';
 import { spaceStation } from './space-station.tsx';
+import { sportsCourt } from './sports-court.tsx';
+import { stadiumStands } from './stadium-stands.tsx';
 import { street } from './street.tsx';
 import { townSquare } from './town-square.tsx';
+import { tvStudio } from './tv-studio.tsx';
 import type { ColorsOf, VectorBackgroundModel } from './VectorBackgroundModel.ts';
 import { victorianStreet } from './victorian-street.tsx';
 import { village } from './village.tsx';
@@ -56,4 +60,8 @@ export const backgroundRegistry: { readonly [B in VectorBackground]: VectorBackg
   'bus-interior': busInterior,
   'bus-stop': busStop,
   'town-square': townSquare,
+  'sports-court': sportsCourt,
+  'stadium-stands': stadiumStands,
+  'tv-studio': tvStudio,
+  arcade,
 };

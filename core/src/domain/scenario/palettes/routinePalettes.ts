@@ -1,3 +1,5 @@
+import { LEISURE_PALETTES } from './leisurePalettes.ts';
+
 /** The daily-life ("cotidiano") settings: the named colors of each vector background (its default palette). */
 export const ROUTINE_PALETTES = {
   kitchen: {
@@ -133,4 +135,5 @@ export const ROUTINE_PALETTES = {
     flower: '#e8735a',
     flowerLight: '#f2b134',
   },
+  ...LEISURE_PALETTES,
 } as const;

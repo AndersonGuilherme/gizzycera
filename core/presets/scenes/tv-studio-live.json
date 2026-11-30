@@ -1,0 +1,31 @@
+{
+  "name": "estúdio de TV ao vivo",
+  "description": "Um estúdio de TV no ar, com os holofotes acesos sobre o palco e a câmera apontada para quem fala.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "tv-studio"
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.06
+      },
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "glow",
+        "color": "#fff1c4",
+        "intensity": 0.45
+      },
+      {
+        "type": "vignette",
+        "intensity": 0.5
+      }
+    ]
+  }
+}

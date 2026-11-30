@@ -34,6 +34,10 @@ export const BACKGROUND_NAMES: Readonly<Record<VectorBackground, CatalogNames>> 
   'bus-interior': names('dentro do ônibus', 'inside a bus'),
   'bus-stop': names('ponto de ônibus', 'bus stop'),
   'town-square': names('praça', 'town square'),
+  'sports-court': names('quadra', 'sports court'),
+  'stadium-stands': names('arquibancada', 'stadium stands'),
+  'tv-studio': names('estúdio de TV', 'TV studio'),
+  arcade: names('fliperama', 'arcade'),
 };
 
 export const EFFECT_NAMES: Readonly<Record<(typeof EFFECT_TYPES)[number], CatalogNames>> = {
@@ -116,6 +120,10 @@ export const SCENE_NAMES_EN: Readonly<Record<string, string>> = {
   'bus-stop-rain': 'bus stop in the rain',
   'town-square-evening': 'town square at dusk',
   'town-square-night': 'town square at night',
+  'court-afternoon': 'court in the afternoon',
+  'stands-game-day': 'stands on game day',
+  'tv-studio-live': 'live TV studio',
+  'arcade-night': 'arcade at night',
   'office-late': 'office in the late afternoon',
   'starry-camp': 'camping under the stars',
   'station-alert': 'space station on alert',

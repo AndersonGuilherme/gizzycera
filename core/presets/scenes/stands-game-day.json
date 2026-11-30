@@ -1,0 +1,27 @@
+{
+  "name": "arquibancada em dia de jogo",
+  "description": "A arquibancada do estádio em dia de jogo, com os refletores acesos e os lugares esperando a torcida.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "stadium-stands"
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.06
+      },
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "glow",
+        "color": "#fff1c4",
+        "intensity": 0.3
+      }
+    ]
+  }
+}
