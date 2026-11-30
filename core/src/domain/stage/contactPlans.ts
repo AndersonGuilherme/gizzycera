@@ -3,7 +3,7 @@ import type { Rectangle } from '../layout/Box.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { MoveJson, TouchJson } from '../script/StageElements.ts';
 import { actorArm, defaultAnchor, nearShoulder, reachesHeight, targetBody, targetPoint, type FigureBody } from './contactReach.ts';
-import { approachMove, facing } from './contactApproach.ts';
+import { approachMove, facing, type Clearance } from './contactApproach.ts';
 import type { ContactPlan } from './contactWindows.ts';
 import type { Posture } from './Postures.ts';
 import type { StageState } from './StageState.ts';
@@ -25,7 +25,7 @@ const momentAt = (link: Planned, replay: Replay): Moment =>
   momentOf({ flights: link.flights, stage: stageOf(link.state, replay), frame: link.frame, replay, ramps: NO_RAMPS });
 
 type Toucher = Readonly<{ moment: Moment; touch: TouchJson; side: -1 | 1; feet: Point }>;
-type Target = Readonly<{ body: FigureBody; posture: Posture; face?: Rectangle; head?: Rectangle }>;
+type Target = Readonly<{ body: FigureBody; posture: Posture; clear: Clearance }>;
 
 /** The anchors an actor reaches by walking: in reach vertically, and of the target's shoulders only the near one. */
 function anchorOf(toucher: Toucher, body: Target): BodyAnchor | undefined {
@@ -33,14 +33,20 @@ function anchorOf(toucher: Toucher, body: Target): BodyAnchor | undefined {
   const arm = actorArm(moment, { id: touch.by, arm: ARM, side });
   if (arm === undefined) return undefined;
   const reachable = (anchor: BodyAnchor) => {
-    const point = targetPoint(moment, { id: touch.target, anchor, posture: body.posture });
+    const point = targetPoint(moment, { id: touch.target, anchor, posture: body.posture, kind: touch.kind, from: feet.x });
     const near = !SHOULDERS.has(anchor) || anchor === nearShoulder(body.body, feet);
     return point !== undefined && near && reachesHeight(arm, feet, point);
   };
   return touch.at ?? defaultAnchor(touch.kind, reachable, touch.with !== undefined);
 }
 
-type Start = Readonly<{ toucher: Toucher; anchor: BodyAnchor; point: Point; face?: Rectangle; head?: Rectangle }>;
+type Start = Readonly<{ toucher: Toucher; anchor: BodyAnchor; point: Point; clear: Clearance }>;
+
+/** What the actor keeps clear of, as the target is drawn now: its face, its whole head (it is drawn in front), see-through or not. */
+function clearanceOf(body: FigureBody, moved: (box: Rectangle) => Rectangle): Clearance {
+  const face = body.face && { face: moved(body.face) };
+  return { ...face, head: moved(body.fullHead), ...(body.seeThrough && { seeThrough: true }) };
+}
 
 /** The touch as it starts: who faces which way, and the anchor its hand goes to; none without both bodies. */
 function toucherOf(moment: Moment, touch: TouchJson, replay: Replay): Start | undefined {
@@ -50,13 +56,14 @@ function toucherOf(moment: Moment, touch: TouchJson, replay: Replay): Start | un
   if (feet === undefined || there === undefined || found === undefined) return undefined;
   const toucher = { moment, touch, feet, side: facing(moment, touch.by, there) };
   const moved = (box: Rectangle): Rectangle => ({ ...box, x: box.x + found.shift.x, y: box.y + found.shift.y });
-  return startOf(toucher, { body: found.body, posture, face: found.body.face && moved(found.body.face), head: moved(found.body.skull) });
+  return startOf(toucher, { body: found.body, posture, clear: clearanceOf(found.body, moved) });
 }
 
 function startOf(toucher: Toucher, target: Target): Start | undefined {
   const anchor = anchorOf(toucher, target);
-  const point = anchor && targetPoint(toucher.moment, { id: toucher.touch.target, anchor, posture: target.posture });
-  return anchor === undefined || point === undefined ? undefined : { toucher, anchor, point, ...(target.face && { face: target.face }), ...(target.head && { head: target.head }) };
+  const aiming = { kind: toucher.touch.kind, from: toucher.feet.x };
+  const point = anchor && targetPoint(toucher.moment, { id: toucher.touch.target, anchor, posture: target.posture, ...aiming });
+  return anchor === undefined || point === undefined ? undefined : { toucher, anchor, point, clear: target.clear };
 }
 
 /** When the actor arrives: the end of the walk the event planned for it, or the event itself. */
@@ -76,7 +83,7 @@ export function contactPlan<Link extends Planned>(link: Link, touch: TouchJson |
   if (touch === undefined || !accepted(link.state, touch)) return { link };
   const start = toucherOf(momentAt(link, ways.replay), touch, ways.replay);
   if (start === undefined) return { link };
-  const move = approachMove({ by: touch.by, target: start.point, arm: ARM, face: start.face, head: start.head }, start.toucher.moment);
+  const move = approachMove({ by: touch.by, target: start.point, arm: ARM, clear: start.clear }, start.toucher.moment);
   const walked = move === undefined ? link : ways.walk(link, move);
   const rise = riseOf(start.toucher.moment, { actor: touch.by, arm: ARM, side: start.toucher.side, stand: standOf(start, move), target: start.point });
   return { link: walked, contact: contactOf(start, { arrival: arrivalOf(walked.flights, touch.by, link.frame), rise }) };

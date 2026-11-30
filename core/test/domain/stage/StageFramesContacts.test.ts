@@ -44,7 +44,7 @@ function contextOf(scene: ScenarioScene): StageContext {
       return { x: Math.min(one.x, other.x), y: one.y, width, height };
     };
     const arms = { left: shoulder('left'), right: shoulder('right') };
-    return { rig: 'fake', anchor, arms, width: 160, height: 600, head: 200, headBox: box({ x: -100, y: -600, width: 200, height: 200 }), skull: box({ x: -100, y: -600, width: 200, height: 200 }), face: box({ x: -30, y: -500, width: 100, height: 120 }) };
+    return { rig: 'fake', anchor, arms, width: 160, height: 600, head: 200, headBox: box({ x: -100, y: -600, width: 200, height: 200 }), skull: box({ x: -100, y: -600, width: 200, height: 200 }), fullHead: box({ x: -100, y: -600, width: 200, height: 200 }), face: box({ x: -30, y: -500, width: 100, height: 120 }) };
   };
   const anchorOf: AnchorResolver = (character, _anchor, posture) => {
     const spot = spots.find((item) => item.character === character);
@@ -88,7 +88,8 @@ test('at the reached frame the facing arm is on Fofo\'s tummy (a bare-hand tickl
   assert.ok(arm !== undefined && 'toward' in arm);
   assert.deepEqual([arm.arm, arm.blend, arm.hand, arm.follow], ['right', 1, 'open', 'fofo']);
   const feet = frames.feet(reached).get('nina')!;
-  near({ x: feet.x + arm.toward.x, y: feet.y + arm.toward.y }, fofoAnchor(scene, 'belly'), 'hand on the tummy');
+  const belly = fofoAnchor(scene, 'belly');
+  near({ x: feet.x + arm.toward.x, y: feet.y + arm.toward.y }, { x: belly.x - 0.6 * 80, y: belly.y }, 'hand on the near flank (60 % of the half-width toward Nina)');
 });
 
 test('0.4 s after the line ends nothing reaches, and Nina stays where she arrived', () => {
@@ -161,4 +162,15 @@ test('a character that touches someone has its reaching arm drawn over the other
   for (const frame of [0, 100, 400]) assert.deepEqual(frames.at(frame).fronts, [{ character: 'nina', arm: 'right' }]);
   const still = StageFrames.of({ base: sceneOf(APART), events: [] }, contextOf(sceneOf(APART)));
   assert.deepEqual(still.at(0).fronts, []);
+});
+
+test('a touch or a pat at the belly stays in the middle; a poke there goes to the near flank too', () => {
+  for (const [kind, over] of [['touch', 0], ['pat', 0], ['poke', -48]] as const) {
+    const { scene, frames } = framesOf(touchOf({ kind, at: 'belly' }));
+    const { reached } = frames.contacts()[0]!;
+    const arm = frames.at(reached).reaches[0]!.arms[0]!;
+    assert.ok('toward' in arm);
+    const [feet, belly] = [frames.feet(reached).get('nina')!, fofoAnchor(scene, 'belly')];
+    near({ x: feet.x + arm.toward.x, y: feet.y + arm.toward.y }, { x: belly.x + over, y: belly.y }, kind);
+  }
 });

@@ -44,9 +44,13 @@ export function drawnHand(figure: DrawnFigure): Point {
   return drawn(figure, HandReach.of(angles, chain), motionOf(figure));
 }
 
-/** Where a figure's body anchor is drawn (its pose's, leaning with it, floating as it floats). */
-export function drawnAnchor(figure: DrawnFigure, anchor: BodyAnchor): Point {
-  const point = figure.rig!.bodyFor!(figure.member!.parameters).anchors(figure.state.pose())[anchor]!;
+/**
+ * Where a figure's body anchor is drawn (its pose's, leaning with it, floating as it floats); `over` moves it along
+ * the screen's x first (rig units, positive: toward the right of the screen).
+ */
+export function drawnAnchor(figure: DrawnFigure, anchor: BodyAnchor, over = 0): Point {
+  const own = figure.rig!.bodyFor!(figure.member!.parameters).anchors(figure.state.pose())[anchor]!;
+  const point = { x: own.x + over * figure.spot.side, y: own.y };
   const motion = motionOf(figure);
   const lean = figure.rig!.id === 'lia-style' ? LiaStyleGeometry.pose(figure.state.pose()).lean : 0;
   return drawn(figure, point, { ...motion, degrees: motion.degrees - lean });

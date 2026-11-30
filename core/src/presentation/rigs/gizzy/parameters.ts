@@ -11,7 +11,8 @@ import { OUTFITS, Wardrobe, type OutfitName } from '../../../domain/character/wa
 import type { Rectangle } from '../../../domain/layout/Box.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
-import { HeadReach } from '../../../domain/character/HeadReach.ts';
+import { HeadReach, type HeadLayers } from '../../../domain/character/HeadReach.ts';
+import type { RigBody } from '../../../domain/character/BodyAnchors.ts';
 import { CHALK_WIDTH, FEET, HEAD, UNIT, VIEW_BOX } from './measures.ts';
 import { GIZZY_BODY, gizzyHand } from './body.ts';
 
@@ -45,7 +46,7 @@ export const gizzyDefinition: RigDefinition = {
   stance: STANCE,
   stanceFor: (parameters) => ({ ...STANCE, top: topOf(lookOf(parameters)) }),
   hand: (pose) => gizzyHand(pose, 'right'),
-  bodyFor: (parameters) => ({ ...GIZZY_BODY, headBox: headBoxOf(lookOf(parameters)) }),
+  bodyFor: (parameters) => bodyOf(lookOf(parameters)),
   bodyMotion: (state, parameters) => {
     const { y, rotation, scale } = state.bodyOffset();
     const lift = Species.lift(lookOf(parameters).species, state.videoSeconds());
@@ -86,10 +87,16 @@ export function lookOf(parameters: ValidatedParameters, id = 'gizzy'): Look {
 
 // The box the head draws in with what is drawn over it (headwear, species features, the hair's cap), with the chalk
 // line; hair hanging behind the head (a ponytail) is left out: a character that touches someone is drawn behind it.
-function headBoxOf(look: Look): Rectangle {
-  const { left, right, top, bottom } = HeadReach.extent(look, 'front');
+function headBoxOf(look: Look, layers: HeadLayers): Rectangle {
+  const { left, right, top, bottom } = HeadReach.extent(look, layers);
   const [x, y] = [HEAD.x - left * UNIT - CHALK_WIDTH, HEAD.y - top * UNIT - CHALK_WIDTH];
   return { x, y, width: (left + right) * UNIT + 2 * CHALK_WIDTH, height: (top + bottom) * UNIT + 2 * CHALK_WIDTH };
+}
+
+// The body with the head's boxes (what is drawn over it; with all its hair) and whether the creature is see-through.
+function bodyOf(look: Look): RigBody {
+  const seeThrough = Species.opacity(look.species) < 1;
+  return { ...GIZZY_BODY, headBox: headBoxOf(look, 'front'), fullHeadBox: headBoxOf(look, 'all'), ...(seeThrough && { seeThrough }) };
 }
 
 // The head's highest point (hair, headwear, species features) in drawing units, lifted by the highest float, plus the chalk.

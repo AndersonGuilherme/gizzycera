@@ -6,6 +6,7 @@ import type { ExtraInScene, TouchKind } from '../script/StageElements.ts';
 import { ElementPlacement } from './ElementPlacement.ts';
 import { extraIn } from './elementList.ts';
 import type { Posture } from './Postures.ts';
+import type { ContactKind } from './contactWindows.ts';
 import { drawnPoint, type Moment } from './stageLayout.ts';
 
 export type { ArmSpan, FigureBody } from './contactBodies.ts';
@@ -55,10 +56,26 @@ export function targetBody(moment: Moment, target: string, posture: Posture): Fo
 }
 
 /** A target's anchor as drawn now, in px. */
-export function targetPoint(moment: Moment, target: Readonly<{ id: string; anchor: BodyAnchor; posture: Posture }>): Point | undefined {
+export function targetPoint(moment: Moment, target: Readonly<{ id: string; anchor: BodyAnchor; posture: Posture } & Partial<Aiming>>): Point | undefined {
   const found = targetBody(moment, target.id, target.posture);
   const point = found?.body.anchor(target.anchor);
-  return point && found && { x: point.x + found.shift.x, y: point.y + found.shift.y };
+  return point && found && flanked({ x: point.x + found.shift.x, y: point.y + found.shift.y }, found.body, target);
+}
+
+/** Who aims at an anchor: the contact's kind and where the actor stands (x, px). */
+export type Aiming = Readonly<{ kind: ContactKind; from: number }>;
+
+// A tickle or a poke at the belly goes to the near flank (the side of the tummy), this share of the half-width over.
+const FLANK_SHARE = 0.6;
+const FLANKED: ReadonlySet<ContactKind> = new Set(['tickle', 'poke']);
+
+/**
+ * Where a contact's hand goes on an anchor (px): a tickle or a poke at the belly goes to its flank nearer the actor, 60 %
+ * of the body's half-width over (inside its outline); everything else to the anchor itself.
+ */
+export function flanked(point: Point, body: FigureBody, aim: Readonly<{ anchor: BodyAnchor } & Partial<Aiming>>): Point {
+  if (aim.kind === undefined || aim.from === undefined || aim.anchor !== 'belly' || !FLANKED.has(aim.kind)) return point;
+  return { x: point.x + (Math.sign(aim.from - point.x) || 1) * FLANK_SHARE * (body.width / 2), y: point.y };
 }
 
 export type ActorArm = Readonly<{ shoulder: Point; reach: number }>;

@@ -12,12 +12,13 @@ export type ArmSpan = Readonly<{ shoulder: Point; length: number }>;
 /**
  * A drawn body as another character's hand reaches it, in px at its base spot (an animal: at the spot it is given), in
  * the posture's side, lifted as it floats: its anchors, its arms (absent: armless), its width and height, its head's
- * width, the box of its head (with what is drawn over it: headwear, the hair's cap), of its skull alone and of its face
- * (eyes to mouth; absent: none to keep clear).
+ * width, the box of its head (with what is drawn over it: headwear, the hair's cap), of its whole head (all its hair
+ * too), of its skull alone and of its face (eyes to mouth; absent: none to keep clear); `seeThrough`: what is behind it
+ * shows through.
  */
 export type FigureBody = Readonly<{
   rig: string; anchor: (name: BodyAnchor) => Point | undefined; arms?: Readonly<Record<ArmSide, ArmSpan>>; width: number; height: number; head: number;
-  headBox: Rectangle; skull: Rectangle; face?: Rectangle;
+  headBox: Rectangle; fullHead: Rectangle; skull: Rectangle; face?: Rectangle; seeThrough?: boolean;
 }>;
 
 /** A rig's body and where it draws; `lift` (rig units, negative: up) is how high it floats at rest. */
@@ -38,6 +39,14 @@ function union(one: Rectangle, other: Rectangle): Rectangle {
   return { x, y, width: Math.max(one.x + one.width, other.x + other.width) - x, height: Math.max(one.y + one.height, other.y + other.height) - y };
 }
 
+/** The head's boxes in px: the skull (the stance's head), with what is drawn over it, and with all its hair. */
+function headsOf(drawing: Drawing, placed: Spot): Readonly<{ skull: Rectangle; headBox: Rectangle; fullHead: Rectangle }> {
+  const box = drawing.stance.headBoxFor(placed);
+  const skull = { x: box.x, y: box.y + (drawing.lift ?? 0) * drawing.stance.frameFor(placed).unit, width: box.width, height: box.height };
+  const around = (rig: Rectangle | undefined) => (rig === undefined ? skull : union(boxOn(drawing, placed, rig), skull));
+  return { skull, headBox: around(drawing.body.headBox), fullHead: around(drawing.body.fullHeadBox ?? drawing.body.headBox) };
+}
+
 /** A rig body drawn on a spot (its side the posture's), in px. */
 export function figureBodyOf(drawing: Drawing, spot: Spot, posture: Posture): FigureBody {
   const { body, stance, lift = 0 } = drawing;
@@ -49,9 +58,8 @@ export function figureBodyOf(drawing: Drawing, spot: Spot, posture: Posture): Fi
   };
   const span = (side: ArmSide): ArmSpan => ({ shoulder: stance.pointFor(placed, lifted(body.arms![side].shoulder, lift)), length: armLength(body.arms![side]) * frame.unit });
   const arms = body.arms && { arms: { left: span('left'), right: span('right') } };
-  const box = stance.headBoxFor(placed);
-  const own = { x: box.x, y: box.y + lift * frame.unit, width: box.width, height: box.height };
-  const headBox = body.headBox === undefined ? own : union(boxOn(drawing, placed, body.headBox), own);
+  const heads = headsOf(drawing, placed);
   const face = body.face && { face: boxOn(drawing, placed, body.face) };
-  return { rig: drawing.rig, anchor, ...arms, width: body.width * frame.unit, height: placed.height, head: box.width, headBox, skull: own, ...face };
+  const seeThrough = body.seeThrough && { seeThrough: true };
+  return { rig: drawing.rig, anchor, ...arms, width: body.width * frame.unit, height: placed.height, head: heads.skull.width, ...heads, ...face, ...seeThrough };
 }

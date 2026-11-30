@@ -19,7 +19,8 @@ export type ArmSide = 'left' | 'right';
  * A rig's body, in rig units, facing right: where each anchor is in a pose, the arm chains (absent: armless) with the
  * pose's angles in each chain's own convention, so `HandReach.of(armAngles(pose, side), arms[side])` lands on the
  * `hand-<side>` anchor, how wide the body is, where its face is (eyes to mouth, which nothing may cover; absent: no
- * face to keep clear) and the box its head draws in with its hair, headwear and features (absent: the stance's head).
+ * face to keep clear), the box its head draws in with what is drawn over it (headwear, features, the hair's cap) and
+ * with all its hair (a ponytail hanging behind it too; absent: the stance's head), and whether the body is see-through.
  */
 export type RigBody = Readonly<{
   anchors: (pose: Pose) => Partial<Record<BodyAnchor, Point>>;
@@ -28,6 +29,8 @@ export type RigBody = Readonly<{
   width: number;
   face?: Rectangle;
   headBox?: Rectangle;
+  fullHeadBox?: Rectangle;
+  seeThrough?: boolean;
 }>;
 
 /** The anchor of a paired part on one side: `sided('hand', 'left')` is `hand-left`. */

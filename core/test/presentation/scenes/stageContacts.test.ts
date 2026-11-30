@@ -107,20 +107,25 @@ const FOFO = GIZZY('teo', { species: 'werewolf', hair: 'curly', headShape: 'roun
 
 for (const [label, target] of [['Fofo', FOFO], ['a lia-style', LIA('teo')], ['a floating ghost', GIZZY('teo', { species: 'ghost' })]] as const) {
   test(`a ponytailed Nina reaches ${label}'s belly, her head off its face`, () => {
-    const { frames, spots, cast, at } = runOf([NINA, target]);
+    const { frames, spots, cast } = runOf([NINA, target]);
     const { reached } = frames.contacts()[0]!;
-    const { hand, target: belly } = at(reached, 'belly');
-    assert.ok(distance(hand, belly) < 1, `hand ${JSON.stringify(hand)} vs belly ${JSON.stringify(belly)}`);
+    const figures = drawnFigures(spots, frames.at(reached), { stateOf: (id) => previewState(id, {}, Frame.of(reached)), cast });
+    const [nina, teo] = ['nina', 'teo'].map((id) => figures.find(({ spot }) => spot.character === id)!);
+    // The near flank: 60 % of the half-width toward Nina (on the left of the screen).
+    const flank = drawnAnchor(teo!, 'belly', -0.6 * (teo!.rig!.bodyFor!(teo!.member!.parameters).width / 2));
+    const hand = drawnHand(nina!);
+    assert.ok(distance(hand, flank) < 1, `hand ${JSON.stringify(hand)} vs flank ${JSON.stringify(flank)}`);
     const shift = frames.feet(reached).get('nina')!.x - spots[0]!.x;
     const head = bodiesFor(spots, cast)('nina', { pose: 'neutral', side: 1 })!.headBox;
     const face = bodiesFor(spots, cast)('teo', { pose: 'neutral' })!.face!;
     assert.ok(head.x + head.width + shift <= face.x + 1e-6, `head ends at ${head.x + head.width + shift}, face starts at ${face.x}`);
-    const [ownFace, skull] = [bodiesFor(spots, cast)('nina', { pose: 'neutral', side: 1 })!.face!, bodiesFor(spots, cast)('teo', { pose: 'neutral' })!.skull];
+    const [ownFace, skull] = [bodiesFor(spots, cast)('nina', { pose: 'neutral', side: 1 })!.face!, bodiesFor(spots, cast)('teo', { pose: 'neutral' })!.fullHead];
     assert.ok(ownFace.x + ownFace.width + shift <= skull.x + 1e-6, `Nina's face ends at ${ownFace.x + ownFace.width + shift}, the head in front of it starts at ${skull.x}`);
-    // The ponytail itself does reach past that edge: it is the layering (her body behind the target) that keeps it off.
+    // The ponytail is drawn behind an opaque target with the rest of her body: only a see-through one must keep clear of it.
     const strands = HairStyle.parts('ponytail', 'oval').filter((part) => part.layer === 'back').flatMap((part) => part.outline.points(4));
     const tip = spots[0]!.x + shift + (GIZZY_HEAD.x + Math.max(...strands.map(({ x }) => x)) * GIZZY_UNIT - 200) * (spots[0]!.height / 630);
-    assert.ok(tip > face.x, `the ponytail's tip ${tip} stays short of the face at ${face.x}: nothing to show`);
+    // A see-through target would show the ponytail through its face: then the whole hair keeps clear of it.
+    if (label === 'a floating ghost') assert.ok(tip <= face.x + 1e-6, `the ponytail's tip ${tip} shows through the face at ${face.x}`);
   });
 }
 

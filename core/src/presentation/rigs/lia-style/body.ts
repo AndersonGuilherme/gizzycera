@@ -66,6 +66,9 @@ export const LIA_HEAD_BOXES: Readonly<Record<Hair, Rectangle>> = {
   bun: { x: 26, y: 6, width: 315, height: 294 },
 };
 
+/** The same with all the hair: the long hair's back panel hangs down to the shoulders. */
+export const LIA_FULL_HEAD_BOXES: Readonly<Record<Hair, Rectangle>> = { ...LIA_HEAD_BOXES, long: { x: 26, y: 44, width: 316, height: 310 } };
+
 export const LIA_STYLE_BODY: RigBody = {
   anchors, arms: LIA_ARMS, armAngles, width: TORSO.right - TORSO.left,
   // From the outer edge of the eyes and their top down to under the mouth.

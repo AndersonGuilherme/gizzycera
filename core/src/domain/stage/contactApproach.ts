@@ -8,11 +8,15 @@ import type { Moment } from './stageLayout.ts';
 import { spotOf } from './stagePlaces.ts';
 
 /**
- * The touch to walk into reach of: the target point (px) and, to keep clear of, the target's face and skull as drawn
- * now (px): the actor's head never lies over the target's face, and the target's skull (drawn in front of the actor)
- * never over the actor's face.
+ * What the actor keeps clear of, as the target is drawn now (px): its face (eyes to mouth), its whole head (drawn in
+ * front of the actor: fur, hair, ears, headwear), and whether it is see-through (then all the actor's hair counts).
  */
-type Approach = Readonly<{ by: string; target: Point; arm: ArmSide; face?: Rectangle; head?: Rectangle }>;
+export type Clearance = Readonly<{ face?: Rectangle; head?: Rectangle; seeThrough?: boolean }>;
+/**
+ * The touch to walk into reach of: the target point (px), and what to keep clear of: the actor's head never lies over
+ * the target's face, and the target's head never over the actor's face.
+ */
+type Approach = Readonly<{ by: string; target: Point; arm: ArmSide; clear?: Clearance }>;
 
 /** The way to face from one point to another (`own` when straight above or below). */
 export const sideToward = (from: Point, to: Point, own: -1 | 1): -1 | 1 => (Math.sign(to.x - from.x) || own) as -1 | 1;
@@ -37,18 +41,22 @@ function clearX(fixed: Rectangle, moving: Span, side: -1 | 1): number {
 
 const spanOfBox = (box: Rectangle, base: number): Span => ({ left: box.x - base, right: box.x + box.width - base });
 
-/** The actor's head and face boxes from its feet (px), facing `side`. */
-function boxesOf(moment: Moment, actor: Readonly<{ id: string; side: -1 | 1 }>): Readonly<{ head: Span; face?: Span }> | undefined {
+/**
+ * The actor's head and face boxes from its feet (px), facing `side`: its head with what is drawn over it (its hair
+ * hanging behind is behind the target too), or (`whole`: the target is see-through) with all its hair.
+ */
+function boxesOf(moment: Moment, actor: Readonly<{ id: string; side: -1 | 1; whole: boolean }>): Readonly<{ head: Span; face?: Span }> | undefined {
   const body = moment.where.context.bodyOf?.(actor.id, { pose: moment.where.postureOf(actor.id).pose, side: actor.side });
   if (body === undefined) return undefined;
   const base = moment.feet.get(actor.id)!.feet.x - moment.where.shiftOf(actor.id).x;
-  return { head: spanOfBox(body.headBox, base), ...(body.face && { face: spanOfBox(body.face, base) }) };
+  return { head: spanOfBox(actor.whole ? body.fullHead : body.headBox, base), ...(body.face && { face: spanOfBox(body.face, base) }) };
 }
 
-/** The nearest the feet may come (x): the actor's head off the target's face, and the target's skull off the actor's face. */
+/** The nearest the feet may come (x): the actor's head off the target's face, and the target's head off the actor's face. */
 function limitOf(moment: Moment, touch: Approach, side: -1 | 1): number | undefined {
-  const own = boxesOf(moment, { id: touch.by, side });
-  const pairs = own === undefined ? [] : [[touch.face, own.head], [touch.head, own.face]] as const;
+  const { face, head, seeThrough = false } = touch.clear ?? {};
+  const own = boxesOf(moment, { id: touch.by, side, whole: seeThrough });
+  const pairs = own === undefined ? [] : [[face, own.head], [head, own.face]] as const;
   const limits = pairs.flatMap(([fixed, moving]) => (fixed === undefined || moving === undefined ? [] : [clearX(fixed, moving, side)]));
   if (limits.length === 0) return undefined;
   return side > 0 ? Math.min(...limits) : Math.max(...limits);
