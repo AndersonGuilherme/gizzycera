@@ -5,7 +5,7 @@ import { FONT, INK } from '../sheetParts.tsx';
 /** Every thumbnail is this tall, in pixels: a square for a figure, 16:9 for a set (a background, a scene, an effect). */
 export const THUMB_HEIGHT = 240;
 const WIDE_WIDTH = Math.round((THUMB_HEIGHT * 16) / 9);
-const WIDE: readonly CatalogKind[] = ['background', 'scene', 'effect'];
+const WIDE: readonly CatalogKind[] = ['background', 'scene', 'interaction', 'effect'];
 
 export const thumbSizeOf = (kind: CatalogKind) => ({ width: WIDE.includes(kind) ? WIDE_WIDTH : THUMB_HEIGHT, height: THUMB_HEIGHT });
 

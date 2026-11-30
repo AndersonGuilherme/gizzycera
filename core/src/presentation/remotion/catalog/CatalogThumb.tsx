@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import { AbsoluteFill, Composition, type CalculateMetadataFunction } from 'remotion';
 import type { DrawnKind } from '../../../application/ports/Catalog.ts';
 import { AnimalThumb, CharacterThumb, PropThumb } from './FigureThumbs.tsx';
+import { InteractionThumb } from './InteractionThumb.tsx';
 import { BackgroundThumb, EffectThumb, SceneThumb, SET_FRAMES } from './SetThumbs.tsx';
 import { thumbSizeOf } from './thumbSizes.tsx';
 
@@ -17,6 +18,7 @@ const THUMBS: Readonly<Record<DrawnKind, FC<Readonly<{ look: any }>>>> = {
   prop: PropThumb,
   background: BackgroundThumb,
   scene: SceneThumb,
+  interaction: InteractionThumb,
   effect: EffectThumb,
 };
 

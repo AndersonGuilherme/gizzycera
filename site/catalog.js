@@ -6,8 +6,8 @@
 
 const LANG_KEY = 'gizzycera-lang';
 const INDEX_URL = 'catalog/catalog.json';
-const KINDS = ['character', 'creature', 'animal', 'prop', 'background', 'scene', 'effect', 'sound', 'music'];
-const WIDE = new Set(['background', 'scene', 'effect']);
+const KINDS = ['character', 'creature', 'animal', 'prop', 'background', 'scene', 'interaction', 'effect', 'sound', 'music'];
+const WIDE = new Set(['background', 'scene', 'interaction', 'effect']);
 // Heard, not seen: a sound effect and a music track have an audio preview instead of a thumbnail.
 const HEARD = new Set(['sound', 'music']);
 
@@ -34,8 +34,8 @@ const DYN = {
     title: 'Catálogo — Gizzycera',
     all: 'Todos',
     allGroups: 'Todos os grupos',
-    kinds: { character: 'Personagens', creature: 'Criaturas', animal: 'Animais', prop: 'Objetos', background: 'Cenários', scene: 'Cenas prontas', effect: 'Efeitos', sound: 'Sons', music: 'Músicas' },
-    kind: { character: 'personagem', creature: 'criatura', animal: 'animal', prop: 'objeto', background: 'cenário', scene: 'cena pronta', effect: 'efeito', sound: 'som', music: 'música' },
+    kinds: { character: 'Personagens', creature: 'Criaturas', animal: 'Animais', prop: 'Objetos', background: 'Cenários', scene: 'Cenas prontas', interaction: 'Interações', effect: 'Efeitos', sound: 'Sons', music: 'Músicas' },
+    kind: { character: 'personagem', creature: 'criatura', animal: 'animal', prop: 'objeto', background: 'cenário', scene: 'cena pronta', interaction: 'interação', effect: 'efeito', sound: 'som', music: 'música' },
     count: (shown, total) => (shown === total ? `${total} itens` : `${shown} de ${total} itens`),
     none: 'Nada encontrado. Tente outra palavra ou limpe os filtros.',
     copy: (id) => `Copiar o id ${id} para usar no roteiro`,
@@ -61,8 +61,8 @@ const DYN = {
     title: 'Catalog — Gizzycera',
     all: 'All',
     allGroups: 'All groups',
-    kinds: { character: 'Characters', creature: 'Creatures', animal: 'Animals', prop: 'Props', background: 'Scenarios', scene: 'Ready scenes', effect: 'Effects', sound: 'Sounds', music: 'Music' },
-    kind: { character: 'character', creature: 'creature', animal: 'animal', prop: 'prop', background: 'scenario', scene: 'ready scene', effect: 'effect', sound: 'sound', music: 'music track' },
+    kinds: { character: 'Characters', creature: 'Creatures', animal: 'Animals', prop: 'Props', background: 'Scenarios', scene: 'Ready scenes', interaction: 'Interactions', effect: 'Effects', sound: 'Sounds', music: 'Music' },
+    kind: { character: 'character', creature: 'creature', animal: 'animal', prop: 'prop', background: 'scenario', scene: 'ready scene', interaction: 'interaction', effect: 'effect', sound: 'sound', music: 'music track' },
     count: (shown, total) => (shown === total ? `${total} items` : `${shown} of ${total} items`),
     none: 'Nothing found. Try another word or clear the filters.',
     copy: (id) => `Copy the id ${id} to use in a script`,

@@ -1,0 +1,67 @@
+{
+  "aspect": "16:9",
+  "frames": 90,
+  "ends": [
+    90
+  ],
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "field"
+    },
+    "characters": [
+      {
+        "character": "lia",
+        "position": "left"
+      },
+      {
+        "character": "nina",
+        "position": "right"
+      }
+    ],
+    "props": []
+  },
+  "cast": [
+    {
+      "id": "lia",
+      "rig": "lia-style",
+      "parameters": {}
+    },
+    {
+      "id": "nina",
+      "rig": "gizzy",
+      "parameters": {
+        "outfit": "casual",
+        "outfitColor": "#f2b134",
+        "accessoryColor": "#e8735a",
+        "skin": "brown",
+        "headShape": "oval",
+        "hair": "ponytail",
+        "hairColor": "#2a1a12",
+        "eyeColor": "#5a3a22",
+        "freckles": true,
+        "eyeScale": 1.15
+      }
+    }
+  ],
+  "states": {
+    "lia": {
+      "expression": "happy"
+    },
+    "nina": {
+      "expression": "happy"
+    }
+  },
+  "events": [
+    {
+      "frame": 0,
+      "changes": {
+        "touch": {
+          "by": "lia",
+          "target": "nina",
+          "kind": "poke"
+        }
+      }
+    }
+  ]
+}

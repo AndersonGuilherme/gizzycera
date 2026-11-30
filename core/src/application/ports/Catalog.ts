@@ -1,5 +1,5 @@
 /** The kinds of library items the public catalog shows, in the order it lists them. */
-export const CATALOG_KINDS = ['character', 'creature', 'animal', 'prop', 'background', 'scene', 'effect', 'sound', 'music'] as const;
+export const CATALOG_KINDS = ['character', 'creature', 'animal', 'prop', 'background', 'scene', 'interaction', 'effect', 'sound', 'music'] as const;
 export type CatalogKind = (typeof CATALOG_KINDS)[number];
 /** The kinds shown by a thumbnail (the others, a sound and a music track, are heard). */
 export type DrawnKind = Exclude<CatalogKind, 'sound' | 'music'>;

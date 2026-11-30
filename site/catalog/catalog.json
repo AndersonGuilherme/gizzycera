@@ -4466,6 +4466,181 @@
     "thumb": "thumbs/scene/village-morning.webp?v=c56a180fb4"
   },
   {
+    "kind": "interaction",
+    "id": "high-five",
+    "names": {
+      "pt-BR": "toca aqui",
+      "en": "high five"
+    },
+    "group": "pair",
+    "groupNames": {
+      "pt-BR": "em dupla",
+      "en": "in pairs"
+    },
+    "tags": {
+      "pt-BR": [
+        "toca aqui",
+        "em dupla"
+      ],
+      "en": [
+        "high five",
+        "in pairs"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/high-five.webp?v=f3b1f8fa82"
+  },
+  {
+    "kind": "interaction",
+    "id": "hold-hands",
+    "names": {
+      "pt-BR": "de mãos dadas",
+      "en": "holding hands"
+    },
+    "group": "pair",
+    "groupNames": {
+      "pt-BR": "em dupla",
+      "en": "in pairs"
+    },
+    "tags": {
+      "pt-BR": [
+        "mãos dadas",
+        "em dupla"
+      ],
+      "en": [
+        "holding hands",
+        "in pairs"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/hold-hands.webp?v=604a41bcb8"
+  },
+  {
+    "kind": "interaction",
+    "id": "hug",
+    "names": {
+      "pt-BR": "abraço",
+      "en": "hug"
+    },
+    "group": "pair",
+    "groupNames": {
+      "pt-BR": "em dupla",
+      "en": "in pairs"
+    },
+    "tags": {
+      "pt-BR": [
+        "abraço",
+        "em dupla"
+      ],
+      "en": [
+        "hug",
+        "in pairs"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/hug.webp?v=bd4082ced0"
+  },
+  {
+    "kind": "interaction",
+    "id": "pat",
+    "names": {
+      "pt-BR": "afago",
+      "en": "pat"
+    },
+    "group": "touch",
+    "groupNames": {
+      "pt-BR": "toques",
+      "en": "touches"
+    },
+    "tags": {
+      "pt-BR": [
+        "afagar",
+        "toques"
+      ],
+      "en": [
+        "pat",
+        "touches"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/pat.webp?v=c860d32f4b"
+  },
+  {
+    "kind": "interaction",
+    "id": "poke",
+    "names": {
+      "pt-BR": "cutucar",
+      "en": "poke"
+    },
+    "group": "touch",
+    "groupNames": {
+      "pt-BR": "toques",
+      "en": "touches"
+    },
+    "tags": {
+      "pt-BR": [
+        "cutucar",
+        "toques"
+      ],
+      "en": [
+        "poke",
+        "touches"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/poke.webp?v=9630c210c4"
+  },
+  {
+    "kind": "interaction",
+    "id": "tickle",
+    "names": {
+      "pt-BR": "cócegas",
+      "en": "tickle"
+    },
+    "group": "touch",
+    "groupNames": {
+      "pt-BR": "toques",
+      "en": "touches"
+    },
+    "tags": {
+      "pt-BR": [
+        "cócegas",
+        "toques"
+      ],
+      "en": [
+        "tickle",
+        "touches"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/tickle.webp?v=656875639c"
+  },
+  {
+    "kind": "interaction",
+    "id": "touch",
+    "names": {
+      "pt-BR": "tocar",
+      "en": "touch"
+    },
+    "group": "touch",
+    "groupNames": {
+      "pt-BR": "toques",
+      "en": "touches"
+    },
+    "tags": {
+      "pt-BR": [
+        "tocar",
+        "toques"
+      ],
+      "en": [
+        "touch",
+        "touches"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/touch.webp?v=af67182d04"
+  },
+  {
     "kind": "effect",
     "id": "glow",
     "names": {

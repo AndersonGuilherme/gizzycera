@@ -19,7 +19,7 @@ const ignoreImageError = () => undefined;
  * A whole 1920 × 1080 frame shrunk into the 16:9 thumbnail; `zoom` (> 1) shows only its middle, bigger (thin rain and
  * snow would vanish at a fifth of their size).
  */
-const Shrunk: FC<Readonly<{ children: ReactNode; zoom?: number }>> = ({ children, zoom = 1 }) => {
+export const Shrunk: FC<Readonly<{ children: ReactNode; zoom?: number }>> = ({ children, zoom = 1 }) => {
   const shift = (side: number) => (side * SCALE * (1 - zoom)) / 2;
   const transform = `translate(${shift(WIDE.width())}px, ${shift(WIDE.height())}px) scale(${SCALE * zoom})`;
   return (

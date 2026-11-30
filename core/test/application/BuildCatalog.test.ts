@@ -55,3 +55,10 @@ test('a sound or a track gets an audio preview, after the drawn kinds, and no th
 test('a sound and a track with the same id would share a preview file: an error', async () => {
   await assert.rejects(doubles([heard('music', 'gong'), heard('sound', 'gong')]).use.run('/out'), /audio\/gong\.mp3/);
 });
+
+test('interaction entries come after the ready scenes and before the effects, each with its thumbnail', async () => {
+  const { use, rendered } = doubles([item('effect', 'rain'), item('interaction', 'hug'), item('scene', 'cave'), item('interaction', 'high-five')]);
+  const index = await use.run('/out');
+  assert.deepEqual(index.map(({ kind, id }) => `${kind}/${id}`), ['scene/cave', 'interaction/high-five', 'interaction/hug', 'effect/rain']);
+  assert.deepEqual(rendered.filter(({ item }) => item.kind === 'interaction').map(({ path }) => path), ['thumbs/interaction/high-five.webp', 'thumbs/interaction/hug.webp']);
+});
