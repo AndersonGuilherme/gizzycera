@@ -8,10 +8,11 @@ export const SERVICE_RATE = QWEN_RATE;
 /** What an external voice needs from outside: the HTTP client, the key (read when a line is generated) and a timer. */
 export type ServiceDependencies = Readonly<{ fetch: typeof fetch; key: () => string; wait: Wait }>;
 
-function pcm16(bytes: Buffer): Audio {
+/** Raw PCM 16-bit little-endian mono bytes at the given rate (the service rate unless the service states another). */
+export function pcm16(bytes: Buffer, rate: number = SERVICE_RATE): Audio {
   const samples = new Float32Array(bytes.length >> 1);
   for (let index = 0; index < samples.length; index++) samples[index] = bytes.readInt16LE(index * 2) / 32768;
-  return Audio.of(samples, SERVICE_RATE);
+  return Audio.of(samples, rate);
 }
 
 /** Sends the request until it answers 2xx (with the motor's retries) and reads the PCM audio. */
