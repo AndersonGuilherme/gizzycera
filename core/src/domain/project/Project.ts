@@ -8,6 +8,7 @@ import { DEFAULT_IMAGE_STYLE, type ImageStyle } from '../scenario/ImageStyle.ts'
 import { captionCaseOf, type CaptionCase } from '../caption/CaptionCase.ts';
 import { motionModeOf, type MotionMode } from '../camera/MotionMode.ts';
 import type { MusicChoice } from '../music/MusicSettings.ts';
+import { pacingOf, type Pacing } from '../shot/Pacing.ts';
 import type { Audience } from './Audience.ts';
 import { captionStyleOf, type CaptionStyle, type Format, type ProjectProfile } from './ProjectProfile.ts';
 import type { ProjectVoice } from './ProjectVoice.ts';
@@ -84,6 +85,11 @@ export class Project {
   /** Who watches, when declared. */
   audience(): Audience | undefined {
     return this.#profile.audience;
+  }
+
+  /** How often the video cuts (declared, or the audience's default, or calm). */
+  pacing(): Pacing {
+    return pacingOf(this.#profile.pacing, this.#profile.audience);
   }
 
   /** The music bed set for the whole video, when declared (`false`: none). */

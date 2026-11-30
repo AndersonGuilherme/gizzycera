@@ -5,6 +5,7 @@ import type { ImageStyle } from '../scenario/ImageStyle.ts';
 import type { CaptionCase } from '../caption/CaptionCase.ts';
 import type { MotionMode } from '../camera/MotionMode.ts';
 import type { MusicChoice } from '../music/MusicSettings.ts';
+import type { Pacing } from '../shot/Pacing.ts';
 import type { Audience } from './Audience.ts';
 import type { ProjectVoice } from './ProjectVoice.ts';
 
@@ -38,6 +39,8 @@ export type ProjectProfile = Readonly<{
   motion?: MotionMode;
   /** Optional: who watches (general or kids); it sets the speech pace target, and later the cut pace and music level. Without it, today's behaviour. */
   audience?: Audience;
+  /** Optional: how often the video cuts between shots; without it, the audience's default (`calm` without an audience). */
+  pacing?: Pacing;
   /** Optional: the music bed of the whole video (`false`: none); without it, the audience's default track, or none without an audience. */
   music?: MusicChoice;
   voice: ProjectVoice;
