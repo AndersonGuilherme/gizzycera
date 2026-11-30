@@ -31,6 +31,12 @@ function boxOn(drawing: Drawing, spot: Spot, box: Rectangle): Rectangle {
   return { x: Math.min(from!.x, to!.x), y: Math.min(from!.y, to!.y), width: Math.abs(to!.x - from!.x), height: Math.abs(to!.y - from!.y) };
 }
 
+/** The box around two boxes. */
+function union(one: Rectangle, other: Rectangle): Rectangle {
+  const [x, y] = [Math.min(one.x, other.x), Math.min(one.y, other.y)];
+  return { x, y, width: Math.max(one.x + one.width, other.x + other.width) - x, height: Math.max(one.y + one.height, other.y + other.height) - y };
+}
+
 /** A rig body drawn on a spot (its side the posture's), in px. */
 export function figureBodyOf(drawing: Drawing, spot: Spot, posture: Posture): FigureBody {
   const { body, stance, lift = 0 } = drawing;
@@ -43,7 +49,8 @@ export function figureBodyOf(drawing: Drawing, spot: Spot, posture: Posture): Fi
   const span = (side: ArmSide): ArmSpan => ({ shoulder: stance.pointFor(placed, lifted(body.arms![side].shoulder, lift)), length: armLength(body.arms![side]) * frame.unit });
   const arms = body.arms && { arms: { left: span('left'), right: span('right') } };
   const box = stance.headBoxFor(placed);
-  const headBox = { x: box.x, y: box.y + lift * frame.unit, width: box.width, height: box.height };
+  const own = { x: box.x, y: box.y + lift * frame.unit, width: box.width, height: box.height };
+  const headBox = body.headBox === undefined ? own : union(boxOn(drawing, placed, body.headBox), own);
   const face = body.face && { face: boxOn(drawing, placed, body.face) };
-  return { rig: drawing.rig, anchor, ...arms, width: body.width * frame.unit, height: placed.height, head: headBox.width, headBox, ...face };
+  return { rig: drawing.rig, anchor, ...arms, width: body.width * frame.unit, height: placed.height, head: box.width, headBox, ...face };
 }

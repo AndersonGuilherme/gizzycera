@@ -25,16 +25,17 @@ function eased(share: number): number {
 
 /** From the ease's start (never before the window's) to `reached`: 0 at the start, 1 on arrival. */
 function rising(window: ContactWindow, frame: number): number {
-  const from = Math.max(window.start, window.reached - REACH_FRAMES);
+  const from = Math.max(window.start, window.reached - (window.rise ?? REACH_FRAMES));
   if (window.reached <= from) return frame >= window.reached ? 1 : 0;
   return eased((frame - from) / (window.reached - from));
 }
 
 /** How far the arm is on its way to the target at `frame` (eased, 0…1), easing back off over `REACH_SECONDS` after `end`. */
 export function reachBlend(window: ContactWindow, frame: number): number {
-  if (frame < window.start || frame >= window.end + REACH_FRAMES) return 0;
+  const fall = window.rise ?? REACH_FRAMES;
+  if (frame < window.start || frame >= window.end + fall) return 0;
   if (frame <= window.end) return rising(window, frame);
-  return Math.min(rising(window, frame), 1 - eased((frame - window.end) / REACH_FRAMES));
+  return Math.min(rising(window, frame), 1 - eased((frame - window.end) / fall));
 }
 
 const STILL: Overlay = { swing: 0, extend: 0, lift: 0 };

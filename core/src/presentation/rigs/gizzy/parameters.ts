@@ -8,6 +8,7 @@ import { SkinTone, type SkinColors, type SkinToneName } from '../../../domain/ch
 import { SPECIES, Species, type SpeciesName } from '../../../domain/character/species/Species.ts';
 import type { OutfitPalette, Sleeve } from '../../../domain/character/wardrobe/OutfitDesign.ts';
 import { OUTFITS, Wardrobe, type OutfitName } from '../../../domain/character/wardrobe/Wardrobe.ts';
+import type { Rectangle } from '../../../domain/layout/Box.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
 import { HeadReach } from '../../../domain/character/HeadReach.ts';
@@ -44,7 +45,7 @@ export const gizzyDefinition: RigDefinition = {
   stance: STANCE,
   stanceFor: (parameters) => ({ ...STANCE, top: topOf(lookOf(parameters)) }),
   hand: (pose) => gizzyHand(pose, 'right'),
-  bodyFor: () => GIZZY_BODY,
+  bodyFor: (parameters) => ({ ...GIZZY_BODY, headBox: headBoxOf(lookOf(parameters)) }),
   bodyMotion: (state, parameters) => {
     const { y, rotation, scale } = state.bodyOffset();
     const lift = Species.lift(lookOf(parameters).species, state.videoSeconds());
@@ -81,6 +82,13 @@ const defaults = Object.fromEntries(Object.entries(gizzyDefinition.parameters).m
 /** Fills in the defaults: the sheet and the tests may pass only some of the parameters. */
 export function lookOf(parameters: ValidatedParameters, id = 'gizzy'): Look {
   return { ...defaults, ...parameters, id } as Look;
+}
+
+// The box the head draws in with its hair (a ponytail), headwear and species features, with the chalk line.
+function headBoxOf(look: Look): Rectangle {
+  const { left, right, top, bottom } = HeadReach.extent(look);
+  const [x, y] = [HEAD.x - left * UNIT - CHALK_WIDTH, HEAD.y - top * UNIT - CHALK_WIDTH];
+  return { x, y, width: (left + right) * UNIT + 2 * CHALK_WIDTH, height: (top + bottom) * UNIT + 2 * CHALK_WIDTH };
 }
 
 // The head's highest point (hair, headwear, species features) in drawing units, lifted by the highest float, plus the chalk.

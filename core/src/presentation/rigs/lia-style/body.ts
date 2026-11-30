@@ -2,7 +2,9 @@ import type { Pose } from '../../../domain/cast/PoseAndExpression.ts';
 import { sided, turned, type ArmSide, type BodyAnchor, type RigBody } from '../../../domain/character/BodyAnchors.ts';
 import { HandReach, type ArmChain, type JointAngles } from '../../../domain/character/HandReach.ts';
 import { LiaStyleGeometry } from '../../../domain/character/LiaStyleGeometry.ts';
+import type { Rectangle } from '../../../domain/layout/Box.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
+import type { Hair } from './parameters.ts';
 import { ARM, EYES, FEET, HEAD, MOUTH, NECK, SHOULDERS } from './measures.ts';
 
 /** Both arms are drawn with `rotate(+angle)` on top of the shoulder's rest angle; the hand is a circle at the end. */
@@ -54,6 +56,15 @@ function anchors(pose: Pose): Partial<Record<BodyAnchor, Point>> {
  * The lia-style body: the face tilts with the head, and the face and the trunk lean with the body around the feet, as
  * drawn; the shoulders and the hands are the arm chains', unleaned (`hand` ignores the lean too: 1.5° at most, `point`).
  */
+// The box each hair draws in (`Hair.tsx`'s paths: the fringe's lock out to x 30, the long back panel down to the
+// shoulders, the bun on top), around the head's own ellipse.
+export const LIA_HEAD_BOXES: Readonly<Record<Hair, Rectangle>> = {
+  long: { x: 26, y: 44, width: 316, height: 310 },
+  short: { x: 58, y: 10, width: 288, height: 290 },
+  shaved: { x: 82, y: 60, width: 236, height: 240 },
+  bun: { x: 26, y: 6, width: 315, height: 294 },
+};
+
 export const LIA_STYLE_BODY: RigBody = {
   anchors, arms: LIA_ARMS, armAngles, width: TORSO.right - TORSO.left,
   // From the outer edge of the eyes and their top down to under the mouth.

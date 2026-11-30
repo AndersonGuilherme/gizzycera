@@ -9,6 +9,7 @@ import type { StageState } from './StageState.ts';
 import { stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { drawnPoint, momentOf, type Moment } from './stageLayout.ts';
 import type { Ramps } from './stageRamps.ts';
+import { riseOf } from './contactRise.ts';
 
 /** The run replayed up to an event's contacts: its frame, the state and every flight so far. */
 type Planned = Readonly<{ frame: number; state: StageState; flights: readonly Flight[] }>;
@@ -76,10 +77,17 @@ export function contactPlan<Link extends Planned>(link: Link, touch: TouchJson |
   if (start === undefined) return { link };
   const move = approachMove({ by: touch.by, target: start.point, arm: ARM, face: start.face }, start.toucher.moment);
   const walked = move === undefined ? link : ways.walk(link, move);
-  return { link: walked, contact: contactOf(start, arrivalOf(walked.flights, touch.by, link.frame)) };
+  const rise = riseOf(start.toucher.moment, { actor: touch.by, arm: ARM, side: start.toucher.side, stand: standOf(start, move), target: start.point });
+  return { link: walked, contact: contactOf(start, { arrival: arrivalOf(walked.flights, touch.by, link.frame), rise }) };
 }
 
-function contactOf({ toucher: { touch, side, moment }, anchor }: Start, arrival: number): ContactPlan {
+/** Where the actor stands for the touch (px): where its walk ends, or where it is. */
+function standOf({ toucher }: Start, move: MoveJson | undefined): Point {
+  const end = move?.points?.[0];
+  return end === undefined ? toucher.feet : { x: end.x * toucher.moment.where.context.aspect.width(), y: toucher.feet.y };
+}
+
+function contactOf({ toucher: { touch, side, moment }, anchor }: Start, timing: Readonly<{ arrival: number; rise: number }>): ContactPlan {
   const extras = { ...(touch.with !== undefined && { with: touch.with }), ...(touch.reaction !== undefined && { reaction: touch.reaction }) };
-  return { kind: touch.kind, actor: touch.by, target: touch.target, anchor, arm: ARM, side, frame: moment.frame, arrival, ...extras };
+  return { kind: touch.kind, actor: touch.by, target: touch.target, anchor, arm: ARM, side, frame: moment.frame, ...timing, ...extras };
 }

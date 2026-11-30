@@ -7,7 +7,8 @@ export type ContactKind = TouchKind | 'high-five' | 'hold-hands' | 'hug';
 /**
  * One contact over a run, in run frames: `start` is its event, `reached` the arrival plus `REACH_SECONDS` (the hand on the
  * target), `end` the line's end (or the run's last one), never so late that the ease back off would pass the run's end.
- * `side` is the way the actor faces for the window (1: toward the right), toward its target.
+ * `side` is the way the actor faces for the window (1: toward the right), toward its target; `rise` the frames the hand
+ * eases on and off over (absent: `REACH_SECONDS`; longer when its way is too long for the W5 travel cap).
  */
 export type ContactWindow = Readonly<{
   kind: ContactKind;
@@ -19,6 +20,7 @@ export type ContactWindow = Readonly<{
   reached: number;
   end: number;
   side?: -1 | 1;
+  rise?: number;
   with?: string;
   reaction?: ContactReaction;
 }>;
@@ -34,9 +36,10 @@ function lineEnd(frame: number, ends: readonly number[]): number {
 /** The window of a planned contact: it lasts to its line's end, and eases off before the run ends (W5: nothing snaps). */
 export function windowOf(plan: ContactPlan, ends: readonly number[] = []): ContactWindow {
   const { frame, arrival, ...contact } = plan;
-  const last = (ends.at(-1) ?? Number.POSITIVE_INFINITY) - REACH_FRAMES;
+  const rise = contact.rise ?? REACH_FRAMES;
+  const last = (ends.at(-1) ?? Number.POSITIVE_INFINITY) - rise;
   const end = Math.max(frame, Math.min(lineEnd(frame, ends), last));
-  const reached = Math.min(end, Math.max(frame, arrival + REACH_FRAMES));
+  const reached = Math.min(end, Math.max(frame, arrival + rise));
   return { ...contact, start: frame, reached, end };
 }
 

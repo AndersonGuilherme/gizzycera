@@ -74,7 +74,7 @@ test('a tickle from across the stage walks Nina into reach, within the speed cap
   assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 200 }), []);
   const [window] = frames.contacts();
   const move = frames.moves()[0]!;
-  assert.deepEqual(window, { kind: 'tickle', actor: 'nina', target: 'fofo', anchor: 'belly', arm: 'right', start: 0, reached: move.start + move.frames + 12, end: 150, side: 1 });
+  assert.deepEqual(window, { kind: 'tickle', actor: 'nina', target: 'fofo', anchor: 'belly', arm: 'right', start: 0, reached: move.start + move.frames + 12, end: 150, side: 1, rise: 12 });
 });
 
 test('at the reached frame the facing arm is on Fofo\'s tummy (a bare-hand tickle), open, fully blended', () => {

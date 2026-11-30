@@ -62,7 +62,7 @@ export class Postures {
 
   /** The contacts shown at `frame`: from their event until their arm has eased back. */
   contactsAt(frame: number): ContactWindow[] {
-    return this.#contacts.filter(({ start, end }) => start <= frame && frame < end + REACH_FRAMES);
+    return this.#contacts.filter(({ start, end, rise = REACH_FRAMES }) => start <= frame && frame < end + rise);
   }
 
   /** The latest pointing of each character shown at `frame`. */
@@ -76,7 +76,7 @@ export class Postures {
     const candidates = [
       ...this.#poses.map(({ frame, character }) => ({ frame, character })),
       ...this.#pointing.flatMap(({ start, end, character }) => [{ frame: start, character }, { frame: end, character }]),
-      ...this.#contacts.flatMap(({ start, end, actor }) => [{ frame: start, character: actor }, { frame: end + REACH_FRAMES, character: actor }]),
+      ...this.#contacts.flatMap(({ start, end, actor, rise = REACH_FRAMES }) => [{ frame: start, character: actor }, { frame: end + rise, character: actor }]),
     ];
     const keys = new Set<string>();
     return candidates

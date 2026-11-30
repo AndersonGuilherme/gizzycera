@@ -1,13 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { BodyAnchor } from '../../../src/domain/character/BodyAnchors.ts';
+import { HairStyle } from '../../../src/domain/character/hair/HairStyle.ts';
 import { Placement } from '../../../src/domain/scenario/Placement.ts';
+import { Stance } from '../../../src/domain/scenario/Stance.ts';
 import type { Point } from '../../../src/domain/script/SceneElements.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import type { TouchJson } from '../../../src/domain/script/StageElements.ts';
 import { StageFrames } from '../../../src/domain/stage/StageFrames.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { Frame } from '../../../src/domain/values/Time.ts';
+import { HEAD as GIZZY_HEAD, UNIT as GIZZY_UNIT } from '../../../src/presentation/rigs/gizzy/measures.ts';
+import { gizzyDefinition } from '../../../src/presentation/rigs/gizzy/parameters.ts';
 import { previewState } from '../../../src/presentation/remotion/previewState.ts';
 import { anchorsFor } from '../../../src/presentation/scenes/scenario/stage/stageAnchors.ts';
 import { animalBodyOf, bodiesFor } from '../../../src/presentation/scenes/scenario/stage/stageBodies.ts';
@@ -92,4 +96,32 @@ test('a floating ghost is reached where it floats, its bob followed', () => {
 test('the one touching is drawn over the other for the whole run: no flip when the touch ends', () => {
   const { at } = runOf([GIZZY('nina'), GIZZY('teo')]);
   for (const frame of [0, 100, 150 + 11, 150 + 12, 280]) assert.deepEqual(at(frame, 'belly').order, ['teo', 'nina'], `frame ${frame}`);
+});
+
+// Fix round 2: the hair counts. Nina's long ponytail hangs out past her head; at the stand point no strand of it may lie
+// on Fofo's face (the drawn ponytail is measured here straight from its outline).
+const NINA = GIZZY('nina', { hair: 'ponytail', headShape: 'oval' });
+const FOFO = GIZZY('teo', { species: 'werewolf', hair: 'curly', headShape: 'round' });
+
+for (const [label, target] of [['Fofo', FOFO], ['a lia-style', LIA('teo')]] as const) {
+  test(`Nina's ponytail stays off ${label}'s face where her walk ends`, () => {
+    const { frames, spots, cast } = runOf([NINA, target]);
+    const move = frames.moves()[0]!;
+    const shift = frames.feet(move.start + move.frames).get('nina')!.x - spots[0]!.x;
+    const nina = { ...spots[0]!, x: spots[0]!.x + shift, side: 1 as const };
+    const strands = HairStyle.parts('ponytail', 'oval').flatMap((part) => part.outline.points(4))
+      .map((point) => Stance.of(gizzyDefinition.stance).pointFor(nina, { x: GIZZY_HEAD.x + point.x * GIZZY_UNIT, y: GIZZY_HEAD.y + point.y * GIZZY_UNIT }));
+    const face = bodiesFor(spots, cast)('teo', { pose: 'neutral' })!.face!;
+    const rightmost = Math.max(...strands.map(({ x }) => x));
+    assert.ok(rightmost <= face.x, `the ponytail reaches ${rightmost}, the face starts at ${face.x}`);
+  });
+}
+
+test('a long way in (a ponytailed Nina standing clear of a floating ghost) eases in over more frames, under the W5 cap', () => {
+  const { frames, at } = runOf([NINA, GIZZY('teo', { species: 'ghost' })], { kind: 'touch', at: 'belly' });
+  const { reached, rise } = frames.contacts()[0]!;
+  assert.ok(rise !== undefined && rise > 12, `rise ${rise}`);
+  const path = Array.from({ length: rise + 3 }, (_empty, index) => at(reached - rise - 2 + index, 'belly').hand);
+  const steps = path.slice(1).map((hand, index) => distance(hand, path[index]!));
+  assert.ok(Math.max(...steps) <= CAP, `fastest step ${Math.max(...steps)} px > ${CAP}`);
 });

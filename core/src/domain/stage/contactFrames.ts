@@ -2,6 +2,7 @@ import type { Hand } from '../character/ArmGeometry.ts';
 import type { ArmOverride } from '../character/ArmOverride.ts';
 import { overlayAt, reachBlend } from './contactMotion.ts';
 import { targetBody } from './contactReach.ts';
+import { within } from './contactRise.ts';
 import type { ContactKind, ContactWindow } from './contactWindows.ts';
 import type { Posture, Postures } from './Postures.ts';
 import { FPS } from './stageFlight.ts';
@@ -21,12 +22,15 @@ function aimOf(window: ContactWindow, moment: Moment, postures: Postures): Reado
 
 const shifted = (point: Point | undefined, shift: Point): Point | undefined => point && { x: point.x + shift.x, y: point.y + shift.y };
 
+const lengthOf = (span: Readonly<{ length: number }> | undefined): number => span?.length ?? Number.POSITIVE_INFINITY;
+
 /** The actor's facing hand in its pose (no reach), and its shoulder, as drawn now (px). */
-function actorPoints(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ hand?: Point; shoulder?: Point }> {
+function actorPoints(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ hand?: Point; shoulder?: Point; length: number }> {
   const posture = postures.at(window.actor, moment.frame);
   const shift = moment.where.shiftOf(window.actor);
-  const shoulder = moment.where.context.bodyOf?.(window.actor, posture)?.arms?.[window.arm].shoulder;
-  return { hand: shifted(moment.where.context.anchorOf(window.actor, 'hand', posture), shift), shoulder: shifted(shoulder, shift) };
+  const span = moment.where.context.bodyOf?.(window.actor, posture)?.arms?.[window.arm];
+  const hand = shifted(moment.where.context.anchorOf(window.actor, 'hand', posture), shift);
+  return { hand, shoulder: shifted(span?.shoulder, shift), length: lengthOf(span) };
 }
 
 /** The point turned `degrees` around `pivot` (none: the point itself). */
@@ -36,6 +40,9 @@ function swung(point: Point, pivot: Point | undefined, degrees: number): Point {
   const [dx, dy] = [point.x - pivot.x, point.y - pivot.y];
   return { x: pivot.x + dx * cos - dy * sin, y: pivot.y + dx * sin + dy * cos };
 }
+
+/** The point, brought back along its line to the shoulder to where the arm reaches (an anchor out of reach: the arm clamps). */
+const withinReach = (point: Point, shoulder: Point | undefined, length: number): Point => (shoulder === undefined ? point : within(point, shoulder, length));
 
 const between = (from: Point, to: Point, share: number): Point => ({ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share });
 
@@ -48,8 +55,8 @@ function aimNow(window: ContactWindow, moment: Moment, postures: Postures): Read
   const target = aimOf(window, moment, postures);
   if (target === undefined) return undefined;
   const { swing, extend, lift } = overlayAt(window.kind, (moment.frame - window.reached) / FPS);
-  const { hand, shoulder } = actorPoints(window, moment, postures);
-  const aim = swung({ x: target.anchor.x, y: target.anchor.y - lift * target.head }, shoulder, swing);
+  const { hand, shoulder, length } = actorPoints(window, moment, postures);
+  const aim = withinReach(swung({ x: target.anchor.x, y: target.anchor.y - lift * target.head }, shoulder, swing), shoulder, length);
   const blend = reachBlend(window, moment.frame);
   return { point: between(hand ?? aim, aim, blend), blend, extend };
 }

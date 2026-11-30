@@ -1,7 +1,7 @@
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
 import { LiaStyleGeometry } from '../../../domain/character/LiaStyleGeometry.ts';
 import { FEET, HEAD, SOLES, VIEW_BOX } from './measures.ts';
-import { LIA_STYLE_BODY, liaStyleHand } from './body.ts';
+import { LIA_HEAD_BOXES, LIA_STYLE_BODY, liaStyleHand } from './body.ts';
 
 export const HAIRS = ['long', 'short', 'shaved', 'bun'] as const;
 export const EMBLEMS = ['star', 'code', 'none'] as const;
@@ -28,7 +28,7 @@ export const liaStyleDefinition: RigDefinition = {
   },
   stance: { viewBox: VIEW_BOX, feet: SOLES, head: { x: HEAD.x - HEAD.radiusX, y: HEAD.y - HEAD.radiusY, width: 2 * HEAD.radiusX, height: 2 * HEAD.radiusY } },
   hand: (pose) => liaStyleHand(pose, 'right'),
-  bodyFor: () => LIA_STYLE_BODY,
+  bodyFor: (parameters) => ({ ...LIA_STYLE_BODY, headBox: LIA_HEAD_BOXES[lookOf(parameters).hair] }),
   bodyMotion: (state) => ({ pivot: FEET, ...state.bodyOffset(), lean: LiaStyleGeometry.pose(state.pose()).lean }),
 };
 
