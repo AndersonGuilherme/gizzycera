@@ -1,4 +1,5 @@
 import type { MotionMode } from '../../src/domain/camera/MotionMode.ts';
+import { Episode, type EpisodeJson } from '../../src/domain/episode/Episode.ts';
 import { Cast } from '../../src/domain/cast/Cast.ts';
 import { Character } from '../../src/domain/cast/Character.ts';
 import { Project } from '../../src/domain/project/Project.ts';
@@ -41,10 +42,10 @@ const castOf = (members: readonly TestMember[] | undefined): Cast =>
   (members === undefined ? CAST : Cast.of(members.map((each) => castMember(each, each.id))));
 
 /** A story whose lines carry the given scenes and stage changes (lines are numbered from "1"); `cast` replaces the default one. */
-export function stageProject(lines: readonly StageTestLine[], options: Readonly<{ aspect?: string; motion?: MotionMode; cast?: readonly TestMember[]; series?: Series }> = {}): Project {
+export function stageProject(lines: readonly StageTestLine[], options: Readonly<{ aspect?: string; motion?: MotionMode; cast?: readonly TestMember[]; series?: Series; episode?: EpisodeJson }> = {}): Project {
   const { aspect = '16:9', motion } = options;
   return Project.of(
     { title: 'Palco', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.of(aspect), voice: { provider: 'qwen' }, ...(motion ? { motion } : {}) },
-    { cast: castOf(options.cast), script: Script.of(['Abertura'], Lines.of(lines.map(lineOf))), warnings: [], ...(options.series ? { series: options.series } : {}) },
+    { cast: castOf(options.cast), script: Script.of(['Abertura'], Lines.of(lines.map(lineOf))), warnings: [], ...(options.series ? { series: options.series } : {}), ...(options.episode ? { episode: Episode.of(options.episode, lines.map((_, index) => String(index + 1))) } : {}) },
   );
 }
