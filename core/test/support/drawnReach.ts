@@ -3,7 +3,7 @@ import { overriddenAngles } from '../../src/domain/character/ArmOverride.ts';
 import { HandReach } from '../../src/domain/character/HandReach.ts';
 import { LiaStyleGeometry } from '../../src/domain/character/LiaStyleGeometry.ts';
 import { Species } from '../../src/domain/character/species/Species.ts';
-import type { BodyAnchor } from '../../src/domain/character/BodyAnchors.ts';
+import type { ArmSide, BodyAnchor } from '../../src/domain/character/BodyAnchors.ts';
 import { Stance } from '../../src/domain/scenario/Stance.ts';
 import type { Point } from '../../src/domain/script/SceneElements.ts';
 import { GIZZY_ARMS } from '../../src/presentation/rigs/gizzy/body.ts';
@@ -32,15 +32,16 @@ export function motionOf(figure: DrawnFigure): Motion {
   return { pivot: { x: 200, y: 590 }, y: y + lift, degrees: rotation, scale };
 }
 
-/** Where a figure's right hand is drawn: the overridden angles' hand in rig units, through its body's transform. */
-export function drawnHand(figure: DrawnFigure): Point {
+/** Where a figure's hand (`arm`: the right by default) is drawn: the overridden angles' hand in rig units, through its body's transform. */
+export function drawnHand(figure: DrawnFigure, arm: ArmSide = 'right'): Point {
   const stance = Stance.of(figure.rig!.stance);
   const frame = stance.frameFor(figure.spot);
   const lia = figure.rig!.id === 'lia-style';
-  const pose = lia ? LiaStyleGeometry.pose(figure.state.pose()).right : ArmGeometry.for(figure.state.pose()).right;
-  const base = lia ? { shoulder: pose.shoulder + SHOULDERS.right.rest, elbow: pose.elbow } : pose;
-  const chain = lia ? LIA_ARMS.right : GIZZY_ARMS.right;
-  const angles = figure.state.armOverrides().reduce((now, override) => overriddenAngles(now, override, { chain, frame }), base);
+  const pose = lia ? LiaStyleGeometry.pose(figure.state.pose())[arm] : ArmGeometry.for(figure.state.pose())[arm];
+  const base = lia ? { shoulder: pose.shoulder + SHOULDERS[arm].rest, elbow: pose.elbow } : pose;
+  const chain = lia ? LIA_ARMS[arm] : GIZZY_ARMS[arm];
+  const overrides = figure.state.armOverrides().filter((override) => override.arm === arm);
+  const angles = overrides.reduce((now, override) => overriddenAngles(now, override, { chain, frame }), base);
   return drawn(figure, HandReach.of(angles, chain), motionOf(figure));
 }
 
