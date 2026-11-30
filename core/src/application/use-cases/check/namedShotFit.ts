@@ -2,7 +2,7 @@ import type { Project } from '../../../domain/project/Project.ts';
 import { Placement } from '../../../domain/scenario/Placement.ts';
 import type { Line } from '../../../domain/script/Line.ts';
 import { frameShot, type ShotFit, type ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
-import { fastestWalk, insertMoment, motionCap, samplesOf, withElementAt } from '../../../domain/shot/shotSamples.ts';
+import { fastestMotion, insertMoment, motionCap, motionSpots, samplesOf, withElementAt } from '../../../domain/shot/shotSamples.ts';
 import type { ShotRequest, ShotType } from '../../../domain/shot/ShotType.ts';
 import { isVisible } from '../../../domain/shot/shotVisibility.ts';
 import { placedOf, standing, turnsOf } from '../shots/shotFigures.ts';
@@ -34,13 +34,14 @@ function geometryAt(project: Project, { at, frames }: Readonly<{ at: Placed; fra
 
 /**
  * How a named shot frames, as the build frames it: sampled over its span to the line's end (an insert's element at its
- * moment), clear of the line's text, capped by the fastest walk (W5).
+ * moment), clear of the line's text, capped by the fastest motion (W5).
  */
 export function namedShotFit(place: NamedPlace, shot: Shot): ShotFit {
   const { project, line, at, facts } = place;
   const span = { from: shot.frame, to: Math.max(at.end, shot.frame + 1) };
   const frames = samplesOf(span);
-  const asked = { type: shot.request.type, who: whoOf(shot.request), cap: motionCap(fastestWalk((frame) => at.frames.feet(frame), frames)) };
+  const spotsAt = (frame: number) => motionSpots(at.frames.feet(frame), elementsAt(facts, at.frames, frame));
+  const asked = { type: shot.request.type, who: whoOf(shot.request), cap: motionCap(fastestMotion(spotsAt, frames)) };
   const scene = { aspect: project.aspect(), keepOut: keepOutOf(project, facts)([line], at.run.lines[0]!), raster: at.run.base.background.image !== undefined };
   const along = geometryAt(project, { at, frames }, facts);
   if (asked.type !== 'insert') return frameShot(asked, along, scene);

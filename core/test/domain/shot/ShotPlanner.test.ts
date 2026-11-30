@@ -214,3 +214,13 @@ test('a contact already framed by the shot in effect (a wide, or the two of its 
   const shots = planShots(inputOf({ lines: lines as ShotLine[], focuses, points: cutPointsOf(segments) }));
   assert.deepEqual(shots.filter((s) => s.from > 194 && s.from < 330), [], brief(shots).join(' '));
 });
+
+test('a contact whose next cut comes within min of the earliest cut into it gets no cut into it: that cut is soon enough', () => {
+  // Named close on a at 180 and a named medium on b at 240; a contact 200–330. The earliest cut into it (216) is 24 frames before 240.
+  const segments = segmentsOf(5, 180, 14);
+  const named = [{ frame: 180, request: { type: 'close' as const, who: 'a' } }, { frame: 240, request: { type: 'medium' as const, who: 'b' } }];
+  const lines = linesOf(segments).map((l, i) => (i === 1 ? { ...l, named } : l));
+  const focuses = [{ from: 200, to: 330, kind: 'contact' as const, who: ['a', 'b'] }];
+  const shots = planShots(inputOf({ lines, focuses, points: cutPointsOf(segments) }));
+  assert.deepEqual(brief(shots.filter((s) => s.from > 180 && s.from < 330)), ['medium b@240'], brief(shots).join(' '));
+});

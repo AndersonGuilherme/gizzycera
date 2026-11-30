@@ -3,7 +3,7 @@ import type { Project } from '../../../domain/project/Project.ts';
 import { cutPointsOf } from '../../../domain/shot/CutPoints.ts';
 import { presetOf } from '../../../domain/shot/Pacing.ts';
 import { frameShot, type ShotFit, type ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
-import { fastestWalk, insertMoment, motionCap, samplesOf, withElementAt, type ElementMove } from '../../../domain/shot/shotSamples.ts';
+import { fastestMotion, insertMoment, motionCap, motionSpots, samplesOf, withElementAt, type ElementMove } from '../../../domain/shot/shotSamples.ts';
 import { inTightnessOrder, type FramedShot } from '../../../domain/shot/shotTightness.ts';
 import { visibleShots } from '../../../domain/shot/shotVisibility.ts';
 import type { PlannedShot, ShotInput } from '../../../domain/shot/ShotInput.ts';
@@ -59,7 +59,7 @@ type ShotSpan = Pick<FramedShot, 'shot' | 'to'>;
 const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
 
 /**
- * How a shot spanning `[shot.from, to)` frames (zoomed at most `cap`, and at most `motionCap` of the fastest walk in it,
+ * How a shot spanning `[shot.from, to)` frames (zoomed at most `cap`, and at most `motionCap` of the fastest motion in it,
  * W5): from the geometry at its samples (`samplesOf`), kept clear of the text of every line it spans. A wide shot is the neutral framing (it reads nothing).
  */
 function fitOf(framer: Framer, { shot, to }: ShotSpan, cap?: number): ShotFit {
@@ -68,7 +68,8 @@ function fitOf(framer: Framer, { shot, to }: ShotSpan, cap?: number): ShotFit {
   const spanned = stage.run.segments.filter((segment) => segment.start < to && shot.from < segmentEnd(segment));
   const keepOut = framer.keepOut(spanned.map(({ lineId }) => framer.lines.get(lineId)!), framer.lines.get(stage.run.segments[0]!.lineId)!);
   const samples = samplesOf({ from: shot.from, to });
-  const capped = { ...shot, cap: Math.min(cap ?? Infinity, motionCap(fastestWalk(stage.feet, samples))) };
+  const spotsAt = (frame: number) => motionSpots(stage.feet(frame), geometryOf(framer.facts, stage, [frame]).elements);
+  const capped = { ...shot, cap: Math.min(cap ?? Infinity, motionCap(fastestMotion(spotsAt, samples))) };
   return frameShot(capped, seenBy(framer, stage, { shot, to }), { aspect: framer.project.aspect(), keepOut, raster: isRaster(stage) });
 }
 

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SHOT_ZOOM_CAPS, frameShot, type ShotGeometry } from '../../../src/domain/shot/ShotFraming.ts';
+import { withElementAt } from '../../../src/domain/shot/shotSamples.ts';
 import { SHOT_TYPES, type ShotType } from '../../../src/domain/shot/ShotType.ts';
 import { Framing } from '../../../src/domain/camera/Framing.ts';
 import { Box } from '../../../src/domain/layout/Box.ts';
@@ -230,4 +231,17 @@ test('a face sampled at two places is kept off the text over the whole way betwe
   const right = framedBox(back.head, fit.framing, H16);
   const way = Box.of('caminho', { x: left.x, y: left.y, width: right.x + right.width - left.x, height: left.height });
   assert.deepEqual(between.overlapping(way), [], `zoom ${fit.framing.zoom}`);
+});
+
+test('W2: an insert on a cat walking across the caption line keeps its face off the caption all along, not only at its moment', () => {
+  // The cat's moment is high (y 300); on the way it walks with its head at y 480, which a 4× insert would put on the caption.
+  const at = (y: number) => ({ id: 'cat', box: Box.of('gato', { x: 900, y, width: 200, height: 160 }), head: Box.of('cabeça do gato', { x: 950, y, width: 100, height: 80 }) });
+  const geometry = withElementAt({ figures: [], elements: [at(300), at(480), at(300)] }, { figures: [], elements: [at(300)] }, 'cat');
+  const fit = frameShot({ type: 'insert', who: ['cat'] }, geometry, { aspect: H16, keepOut: caption16 });
+  const screen = Box.of('quadro', { x: 0, y: 0, width: 1920, height: 1080 });
+  for (const y of [300, 480]) {
+    const head = framedBox(at(y).head, fit.framing, H16);
+    assert.ok(!head.overlaps(screen) || caption16.overlapping(head).length === 0, `head from y ${y} at ${head.y} (zoom ${fit.framing.zoom})`);
+  }
+  assert.ok(fit.framing.zoom > 1, 'still an insert');
 });

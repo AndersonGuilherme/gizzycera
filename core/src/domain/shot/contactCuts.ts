@@ -40,8 +40,8 @@ function cutFor(planned: PlannedRun, focus: ShotFocus): Cut | undefined {
 }
 
 /**
- * A contact the shot in effect does not frame (it starts too soon after a cut on a shot without its pair, and the next
- * cut is more than `min` away) gets one cut into it, cut on the action; the rules then choose the two of its pair there.
+ * A contact the shot in effect does not frame gets one cut into it, cut on the action, whenever the next cut is more
+ * than `min` after the earliest point it could take; the rules then choose the two of its pair there.
  * `undefined` when none is starved.
  */
 export function intoContact(planned: PlannedRun): Cut | undefined {

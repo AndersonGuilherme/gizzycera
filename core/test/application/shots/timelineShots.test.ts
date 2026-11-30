@@ -19,6 +19,7 @@ import type { VideoProps } from '../../../src/domain/timeline/VideoProps.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { SceneRuns } from '../../../src/domain/video/SceneRuns.ts';
 import { VideoClock } from '../../../src/domain/video/VideoClock.ts';
+import { elementsAt } from '../../../src/application/use-cases/shots/shotStage.ts';
 import { built, dialogue, PAIR, shotFacts, shotProject } from './shotFixture.ts';
 
 const shotsFor = async (project: Project): Promise<{ props: VideoProps; shots: ShotJson[] }> => {
@@ -98,7 +99,7 @@ test('a medium frames at most 0.75 × a close on the same subject in its run (th
   });
 });
 
-test('W5: a shot over a walk zooms at most so the walk crosses 65 screen px a frame', async () => {
+test('W5: a shot over a walk zooms at most so the walk crosses 55 screen px a frame', async () => {
   const lines = (walk: boolean) => dialogue(4, PAIR, { 2: { shot: { type: 'close', who: 'a' }, ...(walk ? { moves: [{ who: 'b', path: 'enter-left' as const }] } : {}) } });
   const [still, walking] = [await shotsFor(shotProject(lines(false))), await shotsFor(shotProject(lines(true)))];
   const closeOf = (shots: readonly ShotJson[]) => shots.find(({ type }) => type === 'close')!;
@@ -114,5 +115,32 @@ test('W5: a shot over a walk zooms at most so the walk crosses 65 screen px a fr
   }));
   assert.ok(speed > 0, 'b walks during the close');
   assert.ok(close.framing.zoom < closeOf(still.shots).framing.zoom, `${close.framing.zoom} vs ${closeOf(still.shots).framing.zoom}`);
-  assert.ok(close.framing.zoom * speed <= 65 * 1.05, `zoom ${close.framing.zoom} × ${speed.toFixed(1)} px/frame`);
+  assert.ok(close.framing.zoom * speed <= 55 * 1.05, `zoom ${close.framing.zoom} × ${speed.toFixed(1)} px/frame`);
+});
+
+test('W5: an insert on a thrown ball is capped by how fast the ball flies (here under the floor: it stays wide)', async () => {
+  const scene: ScenarioScene = { ...PAIR, props: [{ prop: 'ball', id: 'ball', position: 'center' }] };
+  const lines = (thrown: boolean) => dialogue(4, scene, {
+    1: { hold: { character: 'a', prop: 'ball' } },
+    2: { shot: { type: 'insert', who: 'ball' }, ...(thrown ? { throw: { character: 'a', prop: 'ball', to: 'b' } } : {}) },
+  });
+  const [still, flying] = [await shotsFor(shotProject(lines(false))), await shotsFor(shotProject(lines(true)))];
+  const line = { from: flying.props.segments[2]!.start, to: flying.props.segments[3]!.start };
+  const covering = (shots: readonly ShotJson[]) => shots.filter(({ from }) => from <= line.from).at(-1)!;
+  const project = shotProject(lines(true));
+  const clock = VideoClock.of(flying.props.totalFrames);
+  const run = SceneRuns.of(flying.props, clock).each()[0]!;
+  const frames = StageFrames.of(run.track!, stageContextOf(project, run.track!.base, shotFacts()));
+  const centre = (frame: number) => {
+    const box = elementsAt(shotFacts(), frames, clock.toVideo(frame) - run.from).find(({ id }) => id === 'ball')!.box;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+  const speed = Math.max(...Array.from({ length: line.to - line.from - 1 }, (_unused, step) => {
+    const [before, after] = [centre(line.from + step), centre(line.from + step + 1)];
+    return Math.hypot(after.x - before.x, after.y - before.y);
+  }));
+  const [asked, shot] = [covering(still.shots), covering(flying.shots)];
+  assert.equal(asked.type, 'insert', 'without the throw the insert stands');
+  assert.ok(speed > 55 / asked.framing.zoom, `the ball flies (peak ${speed.toFixed(1)} px/frame) faster than the uncapped insert allows`);
+  assert.ok(shot.framing.zoom === 1 || shot.framing.zoom * speed <= 55 * 1.5, `${shot.type} zoom ${shot.framing.zoom} × peak ${speed.toFixed(1)}`);
 });
