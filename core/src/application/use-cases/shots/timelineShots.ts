@@ -2,7 +2,8 @@ import { Framing } from '../../../domain/camera/Framing.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { cutPointsOf } from '../../../domain/shot/CutPoints.ts';
 import { presetOf } from '../../../domain/shot/Pacing.ts';
-import { frameShot } from '../../../domain/shot/ShotFraming.ts';
+import { frameShot, type ShotFit } from '../../../domain/shot/ShotFraming.ts';
+import { inTightnessOrder, type FramedShot } from '../../../domain/shot/shotTightness.ts';
 import type { PlannedShot, ShotInput } from '../../../domain/shot/ShotInput.ts';
 import { planShots } from '../../../domain/shot/ShotPlanner.ts';
 import type { ShotJson } from '../../../domain/shot/ShotType.ts';
@@ -42,21 +43,25 @@ function inputOf(project: Project, timed: TimedLines, framer: Framer): ShotInput
   };
 }
 
+/** A planned shot and where it ends. */
+type ShotSpan = Pick<FramedShot, 'shot' | 'to'>;
+const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
+
 /**
- * How a shot spanning `[shot.from, to)` frames: from the geometry at its first, middle and last frame, kept clear of the
- * text of every line it spans. A wide shot is the neutral framing (it reads nothing).
+ * How a shot spanning `[shot.from, to)` frames (zoomed at most `cap`): from the geometry at its first, middle and last
+ * frame, kept clear of the text of every line it spans. A wide shot is the neutral framing (it reads nothing).
  */
-function framingOf(framer: Framer, shot: PlannedShot, to: number): Framing {
-  if (shot.type === 'wide') return Framing.neutral();
+function fitOf(framer: Framer, { shot, to }: ShotSpan, cap?: number): ShotFit {
+  if (shot.type === 'wide') return WIDE;
   const stage = framer.stages.find(({ from, to: end }) => from <= shot.from && shot.from < end)!;
   const spanned = stage.run.segments.filter((segment) => segment.start < to && shot.from < segmentEnd(segment));
   const keepOut = framer.keepOut(spanned.map(({ lineId }) => framer.lines.get(lineId)!), framer.lines.get(stage.run.segments[0]!.lineId)!);
-  const samples = { frames: [shot.from, Math.floor((shot.from + to - 1) / 2), to - 1], elements: shot.type === 'insert' };
-  return frameShot(shot, geometryOf(framer.facts, stage, samples), { aspect: framer.project.aspect(), keepOut }).framing;
+  const samples = [shot.from, Math.floor((shot.from + to - 1) / 2), to - 1];
+  const capped = cap === undefined ? shot : { ...shot, cap };
+  return frameShot(capped, geometryOf(framer.facts, stage, samples), { aspect: framer.project.aspect(), keepOut });
 }
 
-function framed(framer: Framer, shot: PlannedShot, to: number): ShotJson {
-  const framing = framingOf(framer, shot, to);
+function jsonOf({ shot, fit: { framing } }: FramedShot): ShotJson {
   const who = shot.who.length === 0 ? {} : { who: [...shot.who] };
   return { from: shot.from, sceneKey: shot.sceneKey, type: shot.type, ...who, framing: { zoom: rounded(framing.zoom), x: rounded(framing.x), y: rounded(framing.y) } };
 }
@@ -86,7 +91,8 @@ export function timelineShots(project: Project, timed: TimedLines, facts: ShotFa
   const stages = runs.map((run) => runStageOf({ project, facts, clock }, run));
   const framer: Framer = { project, facts, stages, lines: lineIndexOf(script), keepOut: keepOutOf(project, facts) };
   const planned = planShots(inputOf(project, timed, framer));
-  return merged(planned.map((shot, index) => framed(framer, shot, endOf(framer, planned, index))));
+  const fits = planned.map((shot, index) => ({ shot, to: endOf(framer, planned, index) })).map((span) => ({ ...span, fit: fitOf(framer, span) }));
+  return merged(inTightnessOrder(fits, (span, cap) => fitOf(framer, span, cap)).map(jsonOf));
 }
 
 /** The `shots` of the video props: only with the shot facts and when the video has shots (older props stay as they were). */

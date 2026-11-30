@@ -14,6 +14,9 @@ export type ShotFit = Readonly<{ framing: Framing; fell: boolean }>;
 /** The frame a shot is cut in: its aspect and the boxes no face may touch (captions, HUDs, big texts, frames). */
 export type ShotScene = Readonly<{ aspect: AspectRatio; keepOut: Boxes }>;
 
+/** A shot to frame: its type and subject, and (`cap`) a closest zoom tighter than its type's, when given. */
+export type CappedShot = Pick<PlannedShot, 'type' | 'who'> & Readonly<{ cap?: number }>;
+
 /** The closest each shot type may zoom. */
 export const SHOT_ZOOM_CAPS: Readonly<Record<ShotType, number>> = { wide: 1, close: 2.2, medium: 1.7, two: 1.6, insert: 2.4, reaction: 2.2 };
 
@@ -89,23 +92,27 @@ function zoomedOut(zoom: number, plan: Plan): ShotFit {
   return framing ? { framing, fell: true } : FELL;
 }
 
+/** Every face the shot sees: each figure's head and each animal extra's (cast animals are figures). */
+const facesOf = (geometry: ShotGeometry): Box[] =>
+  [...geometry.figures.map((figure) => figure.head), ...geometry.elements.flatMap(({ head }) => (head ? [head] : []))];
+
 function subjectOf(who: readonly string[], geometry: ShotGeometry): Box[] {
   const heads = geometry.figures.filter((figure) => who.includes(figure.id)).map((figure) => figure.head);
   return [...heads, ...geometry.elements.filter((element) => who.includes(element.id)).map((element) => element.box)];
 }
 
 /**
- * The framing of a planned shot (W2): its region filled as its type asks, capped by `SHOT_ZOOM_CAPS`, and centred.
- * When a face would touch a keep-out box or a frame edge: shift y, else zoom out, else wide (`fell`). A subject with no
- * box gives wide (`fell`).
+ * The framing of a planned shot (W2): its region filled as its type asks, capped by `SHOT_ZOOM_CAPS` (and `cap`), and centred.
+ * When a face (a character's or an animal's) would touch a keep-out box or a frame edge: shift y, else zoom out, else
+ * wide (`fell`). A subject with no box gives wide (`fell`).
  */
-export function frameShot(shot: Pick<PlannedShot, 'type' | 'who'>, geometry: ShotGeometry, scene: ShotScene): ShotFit {
+export function frameShot(shot: CappedShot, geometry: ShotGeometry, scene: ShotScene): ShotFit {
   const rule = SHOT_REGIONS[shot.type];
   if (!rule) return WIDE;
   const region = rule.region(shot.who, geometry);
   if (!region) return FELL;
-  const plan: Plan = { region, heads: geometry.figures.map((figure) => figure.head), subject: subjectOf(shot.who, geometry), scene };
-  const zoom = Math.max(1, Math.min(SHOT_ZOOM_CAPS[shot.type], zoomFor(region, rule.fill, scene.aspect)));
+  const plan: Plan = { region, heads: facesOf(geometry), subject: subjectOf(shot.who, geometry), scene };
+  const zoom = Math.max(1, Math.min(SHOT_ZOOM_CAPS[shot.type], shot.cap ?? Infinity, zoomFor(region, rule.fill, scene.aspect)));
   const asked = fitAt(zoom, plan);
   return asked ? { framing: asked, fell: false } : zoomedOut(zoom, plan);
 }

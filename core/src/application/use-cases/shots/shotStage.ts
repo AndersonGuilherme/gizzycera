@@ -71,18 +71,19 @@ export function presenceOf(stages: readonly RunStage[], width: number): (who: st
   };
 }
 
-/** The timeline frames a shot is seen at (its first, middle and last), and whether it frames an element (an insert). */
-export type ShotSamples = Readonly<{ frames: readonly number[]; elements: boolean }>;
-/** Where the stage draws its props and extras at a run frame (only an insert frames them). */
+/**
+ * Where the stage draws its props and extras at a run frame: an insert frames them, and an animal's head is a face that
+ * no shot may put under a text.
+ */
 const elementsAt = (facts: StageFacts, stage: RunStage, at: number): ShotGeometry['elements'] =>
-  ElementBoxes.of(stage.frames.at(at), facts.library, animalStances(facts.rigs)).map(({ id, box }) => ({ id, box }));
+  ElementBoxes.of(stage.frames.at(at), facts.library, animalStances(facts.rigs)).map(({ id, box, head }) => ({ id, box, ...(head ? { head } : {}) }));
 
-/** The figures (on the feet the stage moved them to) and the elements a shot sees at each sampled frame. */
-export function geometryOf(facts: StageFacts, stage: RunStage, samples: ShotSamples): ShotGeometry {
-  const sampled = samples.frames.map((frame) => {
+/** The figures (on the feet the stage moved them to) and the elements a shot sees at each sampled timeline frame. */
+export function geometryOf(facts: StageFacts, stage: RunStage, frames: readonly number[]): ShotGeometry {
+  const sampled = frames.map((frame) => {
     const [feet, sides] = [stage.feet(frame), stage.sides(frame)];
     const figures = stage.placed.map((placed) => standing(placed, { feet: feet.get(placed.spot.character), side: sides.get(placed.spot.character) }));
-    return { figures, elements: samples.elements ? elementsAt(facts, stage, stage.toRun(frame)) : [] };
+    return { figures, elements: elementsAt(facts, stage, stage.toRun(frame)) };
   });
   return { figures: sampled.flatMap(({ figures }) => figures), elements: sampled.flatMap(({ elements }) => elements) };
 }

@@ -86,3 +86,14 @@ test('a touch: one two-shot on the pair covers the whole contact window', async 
   assert.equal(covering.length, 1, JSON.stringify({ from, to, shots: shots.map((shot) => `${shot.type}@${shot.from}`) }));
   assert.deepEqual({ type: covering[0]!.type, who: [...(covering[0]!.who ?? [])].sort() }, { type: 'two', who: ['a', 'b'] });
 });
+
+test('a medium never frames tighter than a close on the same subject in its run (the closes zoom out to clear the text)', async () => {
+  const { shots } = await shotsFor(shotProject(dialogue(8), { audience: 'general' }));
+  const closes = shots.filter(({ type }) => type === 'close');
+  const mediums = shots.filter(({ type }) => type === 'medium');
+  assert.ok(closes.length > 0 && mediums.length > 0, shots.map(({ type, from }) => `${type}@${from}`).join(' '));
+  mediums.forEach((medium) => {
+    const same = closes.filter((close) => close.sceneKey === medium.sceneKey && close.who?.[0] === medium.who?.[0]);
+    same.forEach((close) => assert.ok(medium.framing.zoom <= close.framing.zoom, `medium@${medium.from} ${medium.framing.zoom} vs close@${close.from} ${close.framing.zoom}`));
+  });
+});

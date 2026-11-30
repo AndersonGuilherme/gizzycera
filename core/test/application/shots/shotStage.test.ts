@@ -34,7 +34,7 @@ test('a character turned by a pointing is framed facing the side it points to, i
   assert.ok(side !== undefined && side !== spot.side, `b turns (spot side ${spot.side}, now ${side})`);
   const feet = stage.feet(frame).get('b')!;
   const [expected] = figuresOf(project, [{ ...spot, x: feet.x, y: feet.y, side }], facts.rigs);
-  const framed = geometryOf(facts, stage, { frames: [frame], elements: false }).figures.find(({ id }) => id === 'b')!;
+  const framed = geometryOf(facts, stage, [frame]).figures.find(({ id }) => id === 'b')!;
   assert.deepEqual(rectangle(framed.head), rectangle(expected!.head));
   assert.deepEqual(rectangle(framed.body), rectangle(expected!.body));
 });

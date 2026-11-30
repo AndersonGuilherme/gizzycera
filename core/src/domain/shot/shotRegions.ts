@@ -4,9 +4,9 @@ import type { ShotType } from './ShotType.ts';
 
 /**
  * What a shot sees, in video px: a figure or an element may appear several times, one entry per sampled frame of the
- * shot (first, middle, last).
+ * shot (first, middle, last). An element with a `head` (an animal extra) has a face, which W2 keeps clear like a figure's.
  */
-export type ShotGeometry = Readonly<{ figures: readonly Figure[]; elements: readonly Readonly<{ id: string; box: Box }>[] }>;
+export type ShotGeometry = Readonly<{ figures: readonly Figure[]; elements: readonly Readonly<{ id: string; box: Box; head?: Box }>[] }>;
 
 /** How much of the frame a region fills: a share of the height and, when given, at most a share of the width. */
 export type RegionFill = Readonly<{ height: number; width?: number }>;
