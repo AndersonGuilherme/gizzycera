@@ -1,4 +1,5 @@
 import type { Pose } from '../cast/PoseAndExpression.ts';
+import type { Rectangle } from '../layout/Box.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { ArmChain, JointAngles } from './HandReach.ts';
 
@@ -17,13 +18,15 @@ export type ArmSide = 'left' | 'right';
 /**
  * A rig's body, in rig units, facing right: where each anchor is in a pose, the arm chains (absent: armless) with the
  * pose's angles in each chain's own convention, so `HandReach.of(armAngles(pose, side), arms[side])` lands on the
- * `hand-<side>` anchor, and how wide the body is.
+ * `hand-<side>` anchor, how wide the body is and where its face is (eyes to mouth, which nothing may cover; absent: no
+ * face to keep clear).
  */
 export type RigBody = Readonly<{
   anchors: (pose: Pose) => Partial<Record<BodyAnchor, Point>>;
   arms?: Readonly<Record<ArmSide, ArmChain>>;
   armAngles?: (pose: Pose, arm: ArmSide) => JointAngles;
   width: number;
+  face?: Rectangle;
 }>;
 
 /** The anchor of a paired part on one side: `sided('hand', 'left')` is `hand-left`. */

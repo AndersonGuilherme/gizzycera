@@ -15,7 +15,8 @@ type Drawn = Readonly<{ rig: RigDefinition; parameters: ValidatedParameters }>;
 function bodyOn(drawn: Drawn, spot: Spot, posture: Posture): FigureBody | undefined {
   const body = drawn.rig.bodyFor?.(drawn.parameters);
   if (body === undefined) return undefined;
-  return figureBodyOf({ rig: drawn.rig.id, body, stance: Stance.of(stanceOf(drawn.rig, drawn.parameters)) }, spot, posture);
+  const lift = drawn.rig.floatFor?.(drawn.parameters) ?? 0;
+  return figureBodyOf({ rig: drawn.rig.id, body, stance: Stance.of(stanceOf(drawn.rig, drawn.parameters)), lift }, spot, posture);
 }
 
 /** Each character's body on its base spot (the track's), in the posture asked: what another character's hand reaches. */

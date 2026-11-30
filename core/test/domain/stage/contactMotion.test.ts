@@ -21,15 +21,15 @@ test('the reach is 0 at the event, 1 from its arrival to the line\'s end, and 0 
   assert.ok(blends.every((blend) => blend >= 0 && blend <= 1));
 });
 
-test('a tickle turns the wrist ±4° at 2 Hz (a 15-frame period)', () => {
-  const wrists = samples(2).map((seconds) => overlayAt('tickle', seconds).wrist);
-  assert.ok(Math.abs(Math.max(...wrists) - 4) <= 0.01, `peak ${Math.max(...wrists)}`);
-  assert.ok(Math.abs(Math.min(...wrists) + 4) <= 0.01, `trough ${Math.min(...wrists)}`);
+test('a tickle swings the hand\'s target ±4° at 2 Hz (a 15-frame period)', () => {
+  const swings = samples(2).map((seconds) => overlayAt('tickle', seconds).swing);
+  assert.ok(Math.abs(Math.max(...swings) - 4) <= 0.01, `peak ${Math.max(...swings)}`);
+  assert.ok(Math.abs(Math.min(...swings) + 4) <= 0.01, `trough ${Math.min(...swings)}`);
   for (const frame of [0, 3, 7, 11, 20]) {
-    const [now, later] = [overlayAt('tickle', frame / 30).wrist, overlayAt('tickle', (frame + 15) / 30).wrist];
+    const [now, later] = [overlayAt('tickle', frame / 30).swing, overlayAt('tickle', (frame + 15) / 30).swing];
     assert.ok(Math.abs(now - later) < 1e-9, `frame ${frame}: ${now} vs ${later}`);
   }
-  assert.equal(overlayAt('tickle', 0).wrist, 0);
+  assert.equal(overlayAt('tickle', 0).swing, 0);
   assert.deepEqual([overlayAt('tickle', 0.3).extend, overlayAt('tickle', 0.3).lift], [0, 0]);
 });
 
@@ -38,7 +38,7 @@ test('a poke extends the arm 6% once, inside 0.25 s, and then rests', () => {
   const inside = samples(0.25).map((seconds) => overlayAt('poke', seconds).extend);
   assert.ok(Math.abs(Math.max(...inside) - 0.06) <= 1e-4, `peak ${Math.max(...inside)}`);
   for (const seconds of [0.26, 0.4, 1, 3]) assert.equal(overlayAt('poke', seconds).extend, 0, `${seconds} s`);
-  assert.equal(overlayAt('poke', 0.1).wrist, 0);
+  assert.equal(overlayAt('poke', 0.1).swing, 0);
 });
 
 test('a pat taps 3 times over 2 s at 1.5 Hz, 4% of the head size high, then rests', () => {
@@ -52,6 +52,6 @@ test('a pat taps 3 times over 2 s at 1.5 Hz, 4% of the head size high, then rest
 });
 
 test('before the hand arrives nothing moves on top of the reach', () => {
-  for (const kind of ['tickle', 'poke', 'pat', 'touch'] as const) assert.deepEqual(overlayAt(kind, -0.2), { wrist: 0, extend: 0, lift: 0 });
-  assert.deepEqual(overlayAt('touch', 0.7), { wrist: 0, extend: 0, lift: 0 });
+  for (const kind of ['tickle', 'poke', 'pat', 'touch'] as const) assert.deepEqual(overlayAt(kind, -0.2), { swing: 0, extend: 0, lift: 0 });
+  assert.deepEqual(overlayAt('touch', 0.7), { swing: 0, extend: 0, lift: 0 });
 });

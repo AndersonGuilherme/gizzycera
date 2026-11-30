@@ -6,8 +6,11 @@ export const REACH_SECONDS = 0.4;
 /** `REACH_SECONDS` in run frames. */
 export const REACH_FRAMES = REACH_SECONDS * Fps.DEFAULT.value();
 
-/** What moves on top of a reached pose: the wrist (degrees), the arm's extension (share) and the hand's lift (share of the head). */
-export type Overlay = Readonly<{ wrist: number; extend: number; lift: number }>;
+/**
+ * What moves on top of a reached pose, as a move of the hand's target (so every rig shows it): a `swing` of the target
+ * around the shoulder (degrees), the arm's extension (share) and the hand's lift (share of the head).
+ */
+export type Overlay = Readonly<{ swing: number; extend: number; lift: number }>;
 
 // A short speed-up and slow-down around a steady glide: no step of the 12-frame ease goes past a tenth of the way.
 const RAMP = 0.15;
@@ -34,13 +37,13 @@ export function reachBlend(window: ContactWindow, frame: number): number {
   return Math.min(rising(window, frame), 1 - eased((frame - window.end) / REACH_FRAMES));
 }
 
-const STILL: Overlay = { wrist: 0, extend: 0, lift: 0 };
+const STILL: Overlay = { swing: 0, extend: 0, lift: 0 };
 const TICKLE = { degrees: 4, hertz: 2 } as const;
 const POKE = { extend: 0.06, seconds: 0.25 } as const;
 const PAT = { lift: 0.04, hertz: 1.5, taps: 3 } as const;
 
 const OVERLAYS: Readonly<Record<ContactKind, (seconds: number) => Overlay>> = {
-  tickle: (seconds) => ({ ...STILL, wrist: TICKLE.degrees * Math.sin(2 * Math.PI * TICKLE.hertz * seconds) }),
+  tickle: (seconds) => ({ ...STILL, swing: TICKLE.degrees * Math.sin(2 * Math.PI * TICKLE.hertz * seconds) }),
   poke: (seconds) => (seconds > POKE.seconds ? STILL : { ...STILL, extend: POKE.extend * Math.sin((Math.PI * seconds) / POKE.seconds) }),
   pat: (seconds) => (seconds > PAT.taps / PAT.hertz ? STILL : { ...STILL, lift: (PAT.lift * (1 - Math.cos(2 * Math.PI * PAT.hertz * seconds))) / 2 }),
   touch: () => STILL,
@@ -50,7 +53,7 @@ const OVERLAYS: Readonly<Record<ContactKind, (seconds: number) => Overlay>> = {
 };
 
 /**
- * The motion on top of the reached pose `seconds` after the hand arrived (nothing before): a tickle's ±4° wrist at 2 Hz,
+ * The motion on top of the reached pose `seconds` after the hand arrived (nothing before): a tickle's ±4° swing at 2 Hz,
  * a poke's one 6% jab over 0.25 s, a pat's three taps of 4% of the head at 1.5 Hz; each starts and ends at rest.
  */
 export function overlayAt(kind: ContactKind, seconds: number): Overlay {

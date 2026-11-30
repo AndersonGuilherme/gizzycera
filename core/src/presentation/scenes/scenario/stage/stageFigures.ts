@@ -4,7 +4,7 @@ import type { Spot } from '../../../../domain/scenario/Placement.ts';
 import { Stance } from '../../../../domain/scenario/Stance.ts';
 import type { Point } from '../../../../domain/script/SceneElements.ts';
 import type { StageView } from '../../../../domain/stage/StageView.ts';
-import type { RigDefinition } from '../../../rigs/RigModel.ts';
+import type { BodyMotion, RigDefinition, ValidatedParameters } from '../../../rigs/RigModel.ts';
 import { stanceOf } from '../../../rigs/rigStance.ts';
 import type { CastMember } from '../../SceneRegistry.ts';
 import { pointed, rigOf } from './stageAnchors.ts';
@@ -31,7 +31,13 @@ export function drawnFigures(spots: readonly Spot[], view: StageView, { stateOf,
     const member = cast.find(({ id }) => id === base.character);
     return { spot: { ...spot, ...feet }, state, moving: shift?.moving ?? false, member, rig: rigOf(member) };
   });
-  return reached(figures, view.reaches);
+  return fronted(reached(figures, view.reaches), view.fronts);
+}
+
+/** The figures with the run's touching characters last (drawn over the others for the whole run: their hand lies on the other's body). */
+function fronted(figures: readonly DrawnFigure[], fronts: readonly string[]): DrawnFigure[] {
+  const front = (figure: DrawnFigure) => fronts.includes(figure.spot.character);
+  return [...figures.filter((figure) => !front(figure)), ...figures.filter(front)];
 }
 
 /**
@@ -63,16 +69,30 @@ export function followedToward(toward: Point, own: DrawnMotion, target: DrawnMot
   return { x: back.x - own.feet.x, y: back.y - own.feet.y };
 }
 
-/** A drawn character's body motion; `leaning` adds the lean its arms are drawn inside. None without a rig. */
-export function drawnMotion(figure: DrawnFigure, leaning: boolean): DrawnMotion | undefined {
+type Moving = Readonly<{ state: CharacterState; parameters: ValidatedParameters; feet: Point }>;
+
+/** The rig's body motion (absent: the state's offset around the feet) and how high it floats at rest (rig units). */
+function rigMotion(rig: RigDefinition, { state, parameters, feet }: Moving): BodyMotion & Readonly<{ float: number }> {
+  const motion = rig.bodyMotion?.(state, parameters) ?? { pivot: feet, ...state.bodyOffset(), lean: 0 };
+  return { ...motion, float: rig.floatFor?.(parameters) ?? 0 };
+}
+
+/**
+ * A drawn character's body motion. As the `actor` its arms are drawn inside it all (the lean too); as a target its
+ * anchors already lean and already float at rest, so only the bob around that rest moves them. None without a rig.
+ */
+export function drawnMotion(figure: DrawnFigure, actor: boolean): DrawnMotion | undefined {
   const { rig, spot, state } = figure;
   if (rig === undefined) return undefined;
   const parameters = figure.member?.parameters ?? {};
   const stance = Stance.of(stanceOf(rig, parameters));
   const { feet, unit } = stance.frameFor(spot);
-  const motion = rig.bodyMotion?.(state, parameters) ?? { pivot: feet, ...state.bodyOffset(), lean: 0 };
-  const degrees = (motion.rotation + Number(leaning) * motion.lean) * spot.side;
-  return { feet: { x: spot.x, y: spot.y }, pivot: stance.pointFor(spot, motion.pivot), y: motion.y * unit, degrees, scale: motion.scale };
+  const motion = rigMotion(rig, { state, parameters, feet });
+  const degrees = (motion.rotation + Number(actor) * motion.lean) * spot.side;
+  // A target's anchors already float at rest: it turns around its pivot lifted as much, and only bobs around that rest.
+  const rest = Number(!actor) * motion.float;
+  const pivot = stance.pointFor(spot, { x: motion.pivot.x, y: motion.pivot.y + rest });
+  return { feet: { x: spot.x, y: spot.y }, pivot, y: (motion.y - rest) * unit, degrees, scale: motion.scale };
 }
 
 function followed(arm: ArmOverride, own: DrawnFigure, figures: readonly DrawnFigure[]): ArmOverride {
@@ -84,7 +104,7 @@ function followed(arm: ArmOverride, own: DrawnFigure, figures: readonly DrawnFig
 
 /**
  * The figures with the stage's reaches over them: turned toward what they touch, the arms reaching (aimed at the target
- * as drawn), and drawn over the others (the hand lies on the other's face); without reaches, the figures themselves.
+ * as drawn); without reaches, the figures themselves.
  */
 function reached(figures: readonly DrawnFigure[], reaches: StageView['reaches']): DrawnFigure[] {
   if (reaches.length === 0) return [...figures];
@@ -96,7 +116,7 @@ function reached(figures: readonly DrawnFigure[], reaches: StageView['reaches'])
     const arms = reach.arms.map((arm) => followed(arm, figure, turned));
     return { ...figure, state: figure.state.withOverlay({ arms, ...(reach.headTilt !== undefined && { headTilt: reach.headTilt }) }) };
   });
-  return [...drawn.filter((figure) => reachOf(figure) === undefined), ...drawn.filter((figure) => reachOf(figure) !== undefined)];
+  return drawn;
 }
 
 /**

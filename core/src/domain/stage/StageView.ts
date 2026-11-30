@@ -69,6 +69,8 @@ export type StageView = Readonly<{
   shifts: readonly CharacterShift[];
   pointing: readonly Pointing[];
   reaches: readonly CharacterReach[];
+  /** The characters drawn over the others for the whole run (each touches someone in it): no layer flips mid-run. */
+  fronts: readonly string[];
   wind: WindNow;
   blowing: Blowing;
   darkness: number;

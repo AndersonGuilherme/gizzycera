@@ -39,7 +39,12 @@ function contextOf(scene: ScenarioScene): StageContext {
     if (!spots.some((spot) => spot.character === character)) return undefined;
     const shoulder = (name: 'left' | 'right') => ({ shoulder: placed(character, posture, PARTS[`shoulder-${name}`]!), length: 200 });
     const anchor = (name: BodyAnchor) => (PARTS[name] === undefined ? undefined : placed(character, posture, PARTS[name]!));
-    return { rig: 'fake', anchor, arms: { left: shoulder('left'), right: shoulder('right') }, width: 160, height: 600, head: 200 };
+    const box = ({ x: left, y: top, width, height }: { x: number; y: number; width: number; height: number }) => {
+      const [one, other] = [placed(character, posture, { x: left, y: top }), placed(character, posture, { x: left + width, y: top })];
+      return { x: Math.min(one.x, other.x), y: one.y, width, height };
+    };
+    const arms = { left: shoulder('left'), right: shoulder('right') };
+    return { rig: 'fake', anchor, arms, width: 160, height: 600, head: 200, headBox: box({ x: -100, y: -600, width: 200, height: 200 }), face: box({ x: -30, y: -500, width: 100, height: 120 }) };
   };
   const anchorOf: AnchorResolver = (character, _anchor, posture) => {
     const spot = spots.find((item) => item.character === character);
@@ -69,10 +74,10 @@ test('a tickle from across the stage walks Nina into reach, within the speed cap
   assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 200 }), []);
   const [window] = frames.contacts();
   const move = frames.moves()[0]!;
-  assert.deepEqual(window, { kind: 'tickle', actor: 'nina', target: 'fofo', anchor: 'nose', arm: 'right', start: 0, reached: move.start + move.frames + 12, end: 150, side: 1 });
+  assert.deepEqual(window, { kind: 'tickle', actor: 'nina', target: 'fofo', anchor: 'belly', arm: 'right', start: 0, reached: move.start + move.frames + 12, end: 150, side: 1 });
 });
 
-test('at the reached frame the facing arm is on Fofo\'s nose, open, fully blended', () => {
+test('at the reached frame the facing arm is on Fofo\'s tummy (a bare-hand tickle), open, fully blended', () => {
   const { scene, frames } = framesOf(touchOf());
   const { reached } = frames.contacts()[0]!;
   const reach = frames.at(reached).reaches;
@@ -83,7 +88,7 @@ test('at the reached frame the facing arm is on Fofo\'s nose, open, fully blende
   assert.ok(arm !== undefined && 'toward' in arm);
   assert.deepEqual([arm.arm, arm.blend, arm.hand, arm.follow], ['right', 1, 'open', 'fofo']);
   const feet = frames.feet(reached).get('nina')!;
-  near({ x: feet.x + arm.toward.x, y: feet.y + arm.toward.y }, fofoAnchor(scene, 'nose'), 'hand on the nose');
+  near({ x: feet.x + arm.toward.x, y: feet.y + arm.toward.y }, fofoAnchor(scene, 'belly'), 'hand on the tummy');
 });
 
 test('0.4 s after the line ends nothing reaches, and Nina stays where she arrived', () => {
@@ -95,8 +100,8 @@ test('0.4 s after the line ends nothing reaches, and Nina stays where she arrive
   nearWithin(frames.feet(400).get('nina')!, arrived, { label: 'stays', within: 1e-6 });
 });
 
-test('an actor already in reach plans no walk', () => {
-  const { frames } = framesOf(touchOf(), { scene: sceneOf([at('nina', { x: 0.66, y: 0.76 }), at('fofo', 'right')]) });
+test('an actor already in reach (and clear of the face) plans no walk', () => {
+  const { frames } = framesOf(touchOf({ kind: 'touch' }), { scene: sceneOf([at('nina', { x: 0.62, y: 0.76 }), at('fofo', 'right')]) });
   assert.deepEqual(frames.moves(), []);
   assert.equal(frames.contacts()[0]!.reached, 12);
 });
@@ -127,6 +132,7 @@ test('a prop in Nina\'s facing hand goes with the reaching hand', () => {
   const prop = frames.at(reached).props.find(({ id }) => id === 'flower')!;
   near({ x: prop.ground.x, y: prop.ground.y - prop.height / 2 }, fofoAnchor(scene, 'nose'), 'grip on the reaching hand');
   assert.equal(frames.at(reached).reaches[0]!.arms[0]!.hand, 'fist');
+  assert.equal(frames.contacts()[0]!.anchor, 'nose', 'a tickle with a prop goes for the nose');
 });
 
 test('a touch on the run\'s last line ends early enough for its ease-out', () => {
@@ -135,4 +141,24 @@ test('a touch on the run\'s last line ends early enough for its ease-out', () =>
   const [window] = frames.contacts();
   assert.equal(window!.end, 48);
   assert.deepEqual(frames.at(60).reaches, []);
+});
+
+test('the walk stops before Nina\'s head would cover Fofo\'s face, from far or from too near', () => {
+  for (const x of [0.28, 0.66]) {
+    const scene = sceneOf([at('nina', { x, y: 0.76 }), at('fofo', 'right')]);
+    const { frames } = framesOf(touchOf(), { scene });
+    const [move] = frames.moves();
+    assert.ok(move !== undefined, `from ${x}`);
+    const feet = frames.feet(move.start + move.frames).get('nina')!;
+    const head = feet.x + 100;
+    const face = contextOf(scene).bodyOf!('fofo', { pose: 'neutral' })!.face!;
+    assert.ok(head <= face.x + 1e-6, `from ${x}: head ends at ${head}, the face starts at ${face.x}`);
+  }
+});
+
+test('a character that touches someone is drawn in front for the whole run, and nobody else', () => {
+  const { frames } = framesOf(touchOf());
+  for (const frame of [0, 100, 400]) assert.deepEqual(frames.at(frame).fronts, ['nina']);
+  const still = StageFrames.of({ base: sceneOf(APART), events: [] }, contextOf(sceneOf(APART)));
+  assert.deepEqual(still.at(0).fronts, []);
 });

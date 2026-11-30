@@ -19,7 +19,7 @@ const TORSO = { left: 126, right: 274, top: 300, bottom: 452 } as const;
 const MIDDLE = (TORSO.top + TORSO.bottom) / 2;
 
 // The face points before the head tilts around the neck.
-const FACE: Readonly<Partial<Record<BodyAnchor, Point>>> = {
+const FACE_POINTS: Readonly<Partial<Record<BodyAnchor, Point>>> = {
   'nose': { x: HEAD.x, y: NOSE.y },
   'head-top': { x: HEAD.x, y: HEAD.y - HEAD.radius },
   'cheek-left': { x: HEAD.x - CHEEKS.x, y: CHEEKS.y },
@@ -43,10 +43,13 @@ export const gizzyHand = (pose: Pose, side: ArmSide): Point => HandReach.of(armA
 
 function anchors(pose: Pose): Partial<Record<BodyAnchor, Point>> {
   const tilt = ArmGeometry.for(pose).headTilt;
-  const face = Object.fromEntries(Object.entries(FACE).map(([name, point]) => [name, turned(point, NECK, tilt)]));
+  const face = Object.fromEntries(Object.entries(FACE_POINTS).map(([name, point]) => [name, turned(point, NECK, tilt)]));
   const hands = Object.fromEntries((['left', 'right'] as const).map((side) => [sided('hand', side), gizzyHand(pose, side)]));
   return { ...face, ...TRUNK, ...hands };
 }
 
 /** The Gizzy body: the face tilts with the head, the hands are the palms at the end of each arm. */
-export const GIZZY_BODY: RigBody = { anchors, arms: GIZZY_ARMS, armAngles, width: TORSO.right - TORSO.left };
+// From the outer edge of the largest eyes (scale 1.4) and their top down to under the mouth.
+const FACE = { x: 112, y: 119, width: 176, height: 151 } as const;
+
+export const GIZZY_BODY: RigBody = { anchors, arms: GIZZY_ARMS, armAngles, width: TORSO.right - TORSO.left, face: FACE };

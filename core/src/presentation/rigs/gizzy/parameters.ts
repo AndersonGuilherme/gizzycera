@@ -50,6 +50,8 @@ export const gizzyDefinition: RigDefinition = {
     const lift = Species.lift(lookOf(parameters).species, state.videoSeconds());
     return { pivot: { x: 200, y: FEET.y }, y: y + lift.y, rotation, scale, lean: 0 };
   },
+  // A floating creature's lift with its bob at its middle.
+  floatFor: (parameters) => Species.lift(lookOf(parameters).species, 0).y,
 };
 
 /** The Gizzy parameters, typed for drawing, plus the character's `id` (the seed of its chalk line). */

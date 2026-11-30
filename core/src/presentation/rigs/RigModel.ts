@@ -48,6 +48,8 @@ export type RigDefinition = Readonly<{
   bodyFor?: (parameters: ValidatedParameters) => RigBody;
   /** How the rig moves its body in this state (breathing, a float, a lean): a reaching hand makes up for it; absent: as the state's offset. */
   bodyMotion?: (state: CharacterState, parameters: ValidatedParameters) => BodyMotion;
+  /** How high a character with these parameters floats at rest (rig units, negative: up); absent: it stands. */
+  floatFor?: (parameters: ValidatedParameters) => number;
 }>;
 
 /** The full rig, with the component that draws it (only in the Remotion bundle). */

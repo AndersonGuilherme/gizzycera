@@ -206,12 +206,12 @@ test(`${CASES} random scripts in 16:9 and 9:16 never move a prop or a character 
 // Task 5: a run with no contact fields is drawn as before: giving the stage the bodies changes nothing, and nobody reaches.
 test(`${CASES} random scripts without contacts give the same views with bodies, and no reaches`, () => {
   const random = generator(17);
-  const body = (): FigureBody => ({ rig: 'fake', anchor: () => ({ x: 900, y: 400 }), arms: { left: { shoulder: { x: 0, y: 0 }, length: 1 }, right: { shoulder: { x: 0, y: 0 }, length: 1 } }, width: 1, height: 1, head: 1 });
+  const body = (): FigureBody => ({ rig: 'fake', anchor: () => ({ x: 900, y: 400 }), arms: { left: { shoulder: { x: 0, y: 0 }, length: 1 }, right: { shoulder: { x: 0, y: 0 }, length: 1 } }, width: 1, height: 1, head: 1, headBox: { x: 0, y: 0, width: 1, height: 1 } });
   const failures = Array.from({ length: CASES / 3 }, () => scriptOf(random)).flatMap((script) => {
     const context: StageContext = { aspect: WIDE, motion: script.motion, facts: new FakeSceneLibrary(), anchorOf: HANDS };
     const [plain, bodied] = [StageFrames.of({ base: script.base, events: script.events }, context), StageFrames.of({ base: script.base, events: script.events }, { ...context, bodyOf: body })];
     const frames = Array.from({ length: 40 }, (_empty, index) => index * 5);
-    const differs = frames.some((frame) => JSON.stringify(plain.at(frame)) !== JSON.stringify(bodied.at(frame)) || plain.at(frame).reaches.length > 0);
+    const differs = frames.some((frame) => JSON.stringify(plain.at(frame)) !== JSON.stringify(bodied.at(frame)) || plain.at(frame).reaches.length > 0 || plain.at(frame).fronts.length > 0);
     return differs || plain.contacts().length > 0 ? [script] : [];
   });
   assert.deepEqual(failures.slice(0, 1), []);

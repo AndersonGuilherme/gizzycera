@@ -9,7 +9,7 @@ const placed = (id: string, extra: Partial<PlacedProp> = {}): PlacedProp => ({
   id, prop: id, ground: { x: 500, y: 800 }, height: 200, layer: 'front', colors: {}, open: 0, lit: 1, moving: false, travelSeconds: 0, ...extra,
 });
 const viewOf = (props: readonly PlacedProp[], extras: readonly PlacedExtra[] = []): StageView => ({
-  props, extras, shifts: [], pointing: [], reaches: [], wind: { strength: 0, side: 1 }, blowing: { strength: 0, seconds: 0 }, darkness: 0,
+  props, extras, shifts: [], pointing: [], reaches: [], fronts: [], wind: { strength: 0, side: 1 }, blowing: { strength: 0, seconds: 0 }, darkness: 0,
 });
 // F2: Box keeps its label and rectangle in #private fields, which deepEqual does not see; read them through the getters.
 const rectangle = (box: Box) => ({ x: box.x, y: box.y, width: box.width, height: box.height });

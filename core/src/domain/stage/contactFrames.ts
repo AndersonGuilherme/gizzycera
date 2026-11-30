@@ -19,20 +19,52 @@ function aimOf(window: ContactWindow, moment: Moment, postures: Postures): Reado
   return found && anchor && { anchor: { x: anchor.x + found.shift.x, y: anchor.y + found.shift.y }, head: found.body.head };
 }
 
+const shifted = (point: Point | undefined, shift: Point): Point | undefined => point && { x: point.x + shift.x, y: point.y + shift.y };
+
+/** The actor's facing hand in its pose (no reach), and its shoulder, as drawn now (px). */
+function actorPoints(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ hand?: Point; shoulder?: Point }> {
+  const posture = postures.at(window.actor, moment.frame);
+  const shift = moment.where.shiftOf(window.actor);
+  const shoulder = moment.where.context.bodyOf?.(window.actor, posture)?.arms?.[window.arm].shoulder;
+  return { hand: shifted(moment.where.context.anchorOf(window.actor, 'hand', posture), shift), shoulder: shifted(shoulder, shift) };
+}
+
+/** The point turned `degrees` around `pivot` (none: the point itself). */
+function swung(point: Point, pivot: Point | undefined, degrees: number): Point {
+  if (pivot === undefined || degrees === 0) return point;
+  const [cos, sin] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+  const [dx, dy] = [point.x - pivot.x, point.y - pivot.y];
+  return { x: pivot.x + dx * cos - dy * sin, y: pivot.y + dx * sin + dy * cos };
+}
+
+const between = (from: Point, to: Point, share: number): Point => ({ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share });
+
 /**
- * The actor's arm in one frame of a contact: toward the target's anchor as drawn now (its base anchor where its feet are)
- * from the actor's feet, eased by `reachBlend`, with the contact's overlay on top (a pat lifts the hand by a share of
- * the target's head). `follow` is the target: the drawing adds its body's motion (breathing, a bob) to the aim.
+ * Where the hand aims this frame (px): from the pose's own hand toward the target's anchor as drawn now, eased by
+ * `reachBlend`, with the contact's overlay moving the aim (a tickle swings it around the shoulder, a pat lifts it by a
+ * share of the target's head). The hand travels a straight eased path; it never swings past the target.
+ */
+function aimNow(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ point: Point; blend: number; extend: number }> | undefined {
+  const target = aimOf(window, moment, postures);
+  if (target === undefined) return undefined;
+  const { swing, extend, lift } = overlayAt(window.kind, (moment.frame - window.reached) / FPS);
+  const { hand, shoulder } = actorPoints(window, moment, postures);
+  const aim = swung({ x: target.anchor.x, y: target.anchor.y - lift * target.head }, shoulder, swing);
+  const blend = reachBlend(window, moment.frame);
+  return { point: between(hand ?? aim, aim, blend), blend, extend };
+}
+
+/**
+ * The actor's arm in one frame of a contact, aimed at `aimNow` from its feet (the solver aims it every frame). `follow`
+ * is the target: the drawing adds its body's motion (breathing, a bob) to the aim.
  */
 export function contactArm(window: ContactWindow, moment: Moment, postures: Postures): ArmOverride | undefined {
-  const { frame } = moment;
   const feet = moment.feet.get(window.actor)?.feet;
-  const point = feet && aimOf(window, moment, postures);
-  if (feet === undefined || point === undefined) return undefined;
-  const { wrist, extend, lift } = overlayAt(window.kind, (frame - window.reached) / FPS);
-  const toward = { x: point.anchor.x - feet.x, y: point.anchor.y - feet.y - lift * point.head };
+  const now = feet && aimNow(window, moment, postures);
+  if (feet === undefined || now === undefined) return undefined;
+  const toward = { x: now.point.x - feet.x, y: now.point.y - feet.y };
   const hand = window.with === undefined ? HANDS[window.kind] : 'fist';
-  return { arm: window.arm, blend: reachBlend(window, frame), hand, wrist, toward, extend, follow: window.target };
+  return { arm: window.arm, blend: now.blend, hand, toward, extend: now.extend, follow: window.target };
 }
 
 const armsOf = (windows: readonly ContactWindow[], moment: Moment, postures: Postures): ArmOverride[] =>

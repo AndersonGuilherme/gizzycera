@@ -54,4 +54,8 @@ function anchors(pose: Pose): Partial<Record<BodyAnchor, Point>> {
  * The lia-style body: the face tilts with the head, and the face and the trunk lean with the body around the feet, as
  * drawn; the shoulders and the hands are the arm chains', unleaned (`hand` ignores the lean too: 1.5° at most, `point`).
  */
-export const LIA_STYLE_BODY: RigBody = { anchors, arms: LIA_ARMS, armAngles, width: TORSO.right - TORSO.left };
+export const LIA_STYLE_BODY: RigBody = {
+  anchors, arms: LIA_ARMS, armAngles, width: TORSO.right - TORSO.left,
+  // From the outer edge of the eyes and their top down to under the mouth.
+  face: { x: EYES.left - EYES.radius, y: EYES.y - EYES.radius, width: EYES.right - EYES.left + 2 * EYES.radius, height: MOUTH.y + 16 - (EYES.y - EYES.radius) },
+};
