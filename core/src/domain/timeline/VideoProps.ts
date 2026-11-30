@@ -10,6 +10,7 @@ import type { StageEventJson } from '../stage/StageEvents.ts';
 import type { MusicCueJson } from '../music/MusicPlan.ts';
 import type { ShotJson } from '../shot/ShotType.ts';
 import type { GaugeJson } from '../series/GaugeTrack.ts';
+import type { CutJson } from '../episode/cutCards.ts';
 
 /** What Remotion receives: JSON only (no class instances nor Float32Array). Frames at 30 fps. */
 
@@ -83,4 +84,6 @@ export type VideoProps = {
   shots?: ShotJson[];
   /** The series gauges and where each changes, in timeline frames; absent without a series (and in props from before the option). */
   gauges?: GaugeJson;
+  /** The cards of an episode part cut (its lead-in and tail hold them); absent in any other video. */
+  cut?: CutJson;
 };

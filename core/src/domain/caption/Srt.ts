@@ -23,7 +23,7 @@ function prefixOf(speaker: string, cast: readonly CharacterJson[]): string {
 
 // The video starts with a still lead-in: the segment starts where `VideoClock` puts it, as the mp4 plays it.
 function segmentEntries(segment: SegmentJson, props: VideoProps): Entry[] {
-  const clock = VideoClock.of(props.totalFrames);
+  const clock = VideoClock.forProps(props);
   const offset = clock.toVideo(segment.start) / props.fps;
   const prefix = prefixOf(segment.speaker, props.cast);
   const caption = BLOCK_CAPTIONS.caption(captionWords(segment.words, segment.lineDuration));

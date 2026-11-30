@@ -7,6 +7,7 @@ import { OverlayLayout } from '../../domain/video/OverlayLayout.ts';
 import type { SceneRun } from '../../domain/video/SceneRuns.ts';
 import { VideoClock } from '../../domain/video/VideoClock.ts';
 import { sceneRegistry } from '../scenes/scenes.ts';
+import { CutCards } from './CutCards.tsx';
 import { GaugesView } from './GaugesView.tsx';
 import { MusicBed } from './MusicBed.tsx';
 import { Overlay } from './Overlay.tsx';
@@ -17,7 +18,7 @@ import { videoPlan, type VideoPlan } from './videoPlan.ts';
 
 /** Size, fps and length come from the props: the timeline plus the lead-in and the tail of `VideoClock`. */
 export const videoMetadata: CalculateMetadataFunction<VideoProps> = ({ props }) => {
-  const clock = VideoClock.of(props.totalFrames);
+  const clock = VideoClock.forProps(props);
   return { width: props.width, height: props.height, fps: props.fps, durationInFrames: clock.durationInFrames() };
 };
 
@@ -49,6 +50,7 @@ export const Video: FC<VideoProps> = (props) => {
       ))}
       <GaugesView plan={plan} />
       {props.segments.map((segment) => <Segment key={segment.lineId} segment={segment} plan={plan} />)}
+      <CutCards plan={plan} />
       <Sounds cues={[...plan.sounds.voices(), ...plan.sounds.effects()]} />
       <MusicBed cues={plan.sounds.music()} />
     </AbsoluteFill>

@@ -22,7 +22,7 @@ export type VideoPlan = Readonly<{
 }>;
 
 export function videoPlan(props: VideoProps): VideoPlan {
-  const clock = VideoClock.of(props.totalFrames);
+  const clock = VideoClock.forProps(props);
   return {
     props, clock, runs: SceneRuns.of(props, clock), sounds: SoundTrack.of(props, clock), shots: ShotTrack.of(props), gauges: GaugeTrack.of(props.gauges), timeline: Timeline.of(props),
     aspect: AspectRatio.ofSize(props.width, props.height), language: Language.of(props.language),

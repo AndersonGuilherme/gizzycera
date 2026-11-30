@@ -9,7 +9,7 @@ export type VideoMarks = Readonly<{ durationInFrames: number; lines: readonly Li
 
 /** The length of the whole video and where each line and chapter starts in it. */
 export function videoMarks(props: VideoProps): VideoMarks {
-  const clock = VideoClock.of(props.totalFrames);
+  const clock = VideoClock.forProps(props);
   const lines = props.segments.map(({ lineId, chapter, start }) => ({ lineId, chapter, frame: clock.toVideo(start) }));
   const chapters = props.chapters.flatMap((title, index) => {
     const first = lines.find(({ chapter }) => chapter === index + 1);

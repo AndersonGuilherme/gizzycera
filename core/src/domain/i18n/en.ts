@@ -19,4 +19,7 @@ export const ENGLISH: FixedTexts = {
   houseWall: 'change the light bulb\n= break the wall',
   houseTv: 'turned on the shower\n= TV goes off',
   day: 'DAY {n}',
+  part: 'Part {n}',
+  nextCall: 'What happens next? Tell us in the comments!',
+  endCall: 'The end! The full episode is on YouTube.',
 };

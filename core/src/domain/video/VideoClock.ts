@@ -1,3 +1,4 @@
+import type { VideoProps } from '../timeline/VideoProps.ts';
 import { Fps, Seconds } from '../values/Time.ts';
 
 // The timeline starts on the first word and ends 0.35 s after the last one: without a margin the video opens mid-breath
@@ -13,14 +14,23 @@ const toFrames = (seconds: number): number => Seconds.of(seconds).toFrames(Fps.D
 export class VideoClock {
   readonly #leadIn: number;
   readonly #timelineFrames: number;
+  readonly #tail: number;
 
-  private constructor(leadIn: number, timelineFrames: number) {
+  private constructor(leadIn: number, timelineFrames: number, tail: number) {
     this.#leadIn = leadIn;
     this.#timelineFrames = timelineFrames;
+    this.#tail = tail;
   }
 
   static of(timelineFrames: number): VideoClock {
-    return new VideoClock(toFrames(LEAD_IN_SECONDS), timelineFrames);
+    return new VideoClock(toFrames(LEAD_IN_SECONDS), timelineFrames, toFrames(TAIL_SECONDS));
+  }
+
+  /** The clock of a video: a part cut holds its intro card in the lead-in and its call card in the tail; any other is `of`. */
+  static forProps(props: Pick<VideoProps, 'totalFrames' | 'cut'>): VideoClock {
+    const { cut, totalFrames } = props;
+    if (!cut) return VideoClock.of(totalFrames);
+    return new VideoClock(toFrames(cut.intro.seconds), totalFrames, toFrames(cut.outro.seconds));
   }
 
   leadIn(): number {
@@ -28,7 +38,7 @@ export class VideoClock {
   }
 
   durationInFrames(): number {
-    return this.#leadIn + this.#timelineFrames + toFrames(TAIL_SECONDS);
+    return this.#leadIn + this.#timelineFrames + this.#tail;
   }
 
   /** Where a timeline frame (a segment start, a sound) lands in the video. */

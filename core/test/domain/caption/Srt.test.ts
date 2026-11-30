@@ -48,3 +48,10 @@ test('a long line becomes sentence blocks, each from its first word to the next 
 test('a segment without words (old props) adds no cue', () => {
   assert.equal(srtOf(props([segment('ana', 0, [])])), '');
 });
+
+test('the srt of a part cut starts after its 1.2 s intro card', () => {
+  const card = { kind: 'part' as const, text: 'Parte 2', seconds: 1.2 };
+  const cut = { intro: card, outro: { ...card, kind: 'call' as const, seconds: 3 }, look: { background: '#000000', accent: '#ffffff', text: '#ffffff' } };
+  const srt = srtOf({ ...props([segment('ana', 0, [{ text: 'Oi.', start: 0, end: 9 }])]), cut });
+  assert.equal(srt, '1\n00:00:01,200 --> 00:00:01,500\nAna: Oi.\n');
+});

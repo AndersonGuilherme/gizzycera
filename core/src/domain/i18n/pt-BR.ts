@@ -19,4 +19,7 @@ export const PORTUGUESE: FixedTexts = {
   houseWall: 'trocar a lâmpada\n= quebrar a parede',
   houseTv: 'abriu o chuveiro\n= TV desliga',
   day: 'DIA {n}',
+  part: 'Parte {n}',
+  nextCall: 'O que acontece agora? Comenta!',
+  endCall: 'Fim! O episódio completo está no YouTube.',
 };
