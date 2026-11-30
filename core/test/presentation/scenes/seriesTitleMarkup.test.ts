@@ -66,3 +66,11 @@ for (const { aspect, frame } of CASES) {
     assert.doesNotMatch(html, /background:#1d3557/, 'the backdrop is the scenario, the panel is see-through');
   });
 }
+
+test('a short #RGB look colour still gives the panel a real colour', async () => {
+  const { seriesTitleMarkup } = await markupModule();
+  const look = { background: '#fff', accent: '#f90', text: '#000' };
+  const html = seriesTitleMarkup({ ...TURMA, look }, { aspect: '16:9', frame: 20 }, MEMBERS);
+  assert.match(html, /rgba\(255, 255, 255,/);
+  assert.doesNotMatch(html, /NaN/);
+});

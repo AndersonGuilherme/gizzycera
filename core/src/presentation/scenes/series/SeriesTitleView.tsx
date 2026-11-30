@@ -5,6 +5,7 @@ import { DEFAULT_LOOK, type SeriesLook } from '../../../domain/series/Series.ts'
 import { SeriesTitleLayout } from '../../../domain/series/SeriesTitleLayout.ts';
 import type { SeriesTitleScene } from '../../../domain/series/SeriesTitleScene.ts';
 import type { AspectRatio } from '../../../domain/values/AspectRatio.ts';
+import { HexColor } from '../../../domain/values/HexColor.ts';
 import { FittedText } from '../lesson/FittedText.tsx';
 import { useSceneClock } from '../lesson/sceneClock.ts';
 import { placed } from '../lesson/theme.ts';
@@ -24,7 +25,8 @@ type CardProps = Readonly<{ scene: SeriesTitleScene; aspect: AspectRatio; frame:
 
 // A partly see-through panel in the look's colour: an rgba fill, never the `opacity` of the element, so the texts stay solid.
 function panelFill(look: SeriesLook): string {
-  const [red, green, blue] = [1, 3, 5].map((start) => Number.parseInt(look.background.slice(start, start + 2), 16));
+  const hex = HexColor.of(look.background).css();
+  const [red, green, blue] = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16));
   return `rgba(${red}, ${green}, ${blue}, ${PANEL_OPACITY})`;
 }
 
