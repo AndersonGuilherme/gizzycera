@@ -59,6 +59,8 @@ async function throwAndLights({ page, home }: Context): Promise<void> {
 }
 
 const FOFO_EXAMPLE = fileURLToPath(new URL('../../core/examples/sneeze-kite/pt-BR', import.meta.url));
+// The example's project.json names its series one folder up (`../series.pt-BR.json`): it goes next to the copy.
+const FOFO_SERIES = fileURLToPath(new URL('../../core/examples/sneeze-kite/series.pt-BR.json', import.meta.url));
 const FOFO = (home: string) => join(home, 'Gizzycera', 'projetos', 'segredo-do-fofo');
 type FofoLine = Readonly<{ scene?: { characters?: { character: string }[] }; touch?: unknown }>;
 const fofoLines = async (home: string): Promise<FofoLine[]> => (JSON.parse(await readFile(join(FOFO(home), 'script.json'), 'utf8')) as { lines: FofoLine[] }).lines;
@@ -68,6 +70,7 @@ const withBoth = (line: FofoLine) => ['nina', 'fofo'].every((id) => line.scene?.
 // Nina → Fofo, a tickle; script.json gets its `touch` and the row shows the contact's still.
 async function fofoTickle({ page, shoot, home }: Context): Promise<void> {
   await cp(FOFO_EXAMPLE, FOFO(home), { recursive: true, filter: (source) => !/[/\\](output|voice)$/.test(source) });
+  await cp(FOFO_SERIES, join(FOFO(home), '..', 'series.pt-BR.json'));
   const index = (await fofoLines(home)).findIndex(withBoth);
   assert.ok(index >= 0, 'the Fofo example has a line with Nina and Fofo on stage');
   await page.click('[data-testid="go-home"]');
