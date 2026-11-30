@@ -8,7 +8,7 @@ import type { EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary
 import type { MediaApi } from './mediaApi.ts';
 import type { AiDraft, RevisedScript, RevisionRequest } from './scriptAi.ts';
 import type { MusicCatalog, MusicChoice } from './music.ts';
-import type { Audience, Motion, VideoDocument } from './video.ts';
+import type { Audience, Motion, Pacing, VideoDocument } from './video.ts';
 
 type Reply<T> = Promise<Result<T>>;
 
@@ -67,6 +67,8 @@ export type GizzyApi = MediaApi & Readonly<{
     setMotion(folder: string, motion: Motion): Reply<true>;
     /** Writes the audience to project.json (undefined takes it out): who watches, and so the pace of the voices. */
     setAudience(folder: string, audience: Audience | undefined): Reply<true>;
+    /** Writes the cut pace to project.json (undefined takes it out: the audience's default pace). */
+    setPacing(folder: string, pacing: Pacing | undefined): Reply<true>;
     /** Writes the music bed to project.json (undefined takes it out: the audience's default track plays). */
     setMusic(folder: string, music: MusicChoice | undefined): Reply<true>;
     openFolder(folder: string): Reply<true>;

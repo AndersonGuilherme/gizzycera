@@ -14,6 +14,7 @@ export function videoHandlers(render: RenderService, video: VideoService, music:
     'video.preview': ({ folder, aspect }) => video.preview(folder, aspect),
     'video.setMotion': ({ folder, motion }) => video.setMotion(folder, motion),
     'video.setAudience': ({ folder, audience }) => video.setAudience(folder, audience),
+    'video.setPacing': ({ folder, pacing }) => video.setPacing(folder, pacing),
     'video.setMusic': ({ folder, music: choice }) => video.setMusic(folder, choice),
     'music.catalog': ({ folder }) => music.catalog(folder),
     'music.importFile': ({ folder }) => music.importFile(folder),

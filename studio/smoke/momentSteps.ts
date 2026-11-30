@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
 import { choose, openLine, type Context } from './scriptSteps.ts';
+import { tvCuts } from './shotSteps.ts';
 
 type Move = Readonly<{ who: string; path: string; to?: string; duration?: number }>;
 type Line = Readonly<{ moves?: readonly Move[]; throw?: Readonly<{ character: string; prop: string; to?: string }>; lights?: string }>;
@@ -119,6 +120,7 @@ export async function stageMoment(context: Context): Promise<void> {
   await until(async () => (await kiteMove(home))?.duration === Number(farther), `"usar ${farther} s" raises the duration`);
   await page.until('[data-testid="save-status"][data-status="saved"]');
   await fofoTickle(context);
+  await tvCuts(context);
   await page.click('[data-testid="go-home"]');
   await page.click('[data-testid="project-um-robo-aprende-a-cozinhar"] [data-testid="project-open"]');
   await page.until('[data-testid="check-report"]');

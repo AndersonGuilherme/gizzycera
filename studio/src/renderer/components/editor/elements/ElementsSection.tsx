@@ -13,6 +13,7 @@ import { InteractionFields } from './InteractionFields.tsx';
 import { MoveFields } from './MoveFields.tsx';
 import { ReactionFields } from './ReactionFields.tsx';
 import { ScenePlacer } from './ScenePlacer.tsx';
+import { ShotFields } from './ShotFields.tsx';
 import { useStageMoment } from './useStageMoment.ts';
 
 const entryOf = (item: ElementItem): LibraryEntry | undefined => LIBRARY_ENTRIES.find(({ kind, id }) => kind === item.kind && id === item.libraryId);
@@ -85,7 +86,7 @@ function ElementList(props: ListProps) {
   );
 }
 
-const MOMENT_FIELDS = ['moves', 'hold', 'give', 'throw', 'point', 'wind', 'lights', 'open', 'touch', 'highFive', 'holdHands', 'release', 'hug'];
+const MOMENT_FIELDS = ['moves', 'hold', 'give', 'throw', 'point', 'wind', 'lights', 'open', 'touch', 'highFive', 'holdHands', 'release', 'hug', 'shot'];
 
 // "Neste momento": starts open on a line that already makes something happen; then the person opens and closes it.
 function MomentFold({ index }: Readonly<{ index: number }>) {
@@ -101,6 +102,7 @@ function MomentFold({ index }: Readonly<{ index: number }>) {
         <InteractionFields moment={moment} index={index} />
         <ContactFields moment={moment} index={index} />
         <ReactionFields moment={moment} index={index} />
+        <ShotFields moment={moment} index={index} />
       </div>
     </details>
   );

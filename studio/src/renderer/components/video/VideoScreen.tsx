@@ -11,6 +11,7 @@ import type { StageProps } from '../project/ProjectScreen.tsx';
 import { MissingPanel } from './MissingPanel.tsx';
 import { MontageFailure } from './MontageFailure.tsx';
 import { MusicCard } from './MusicCard.tsx';
+import { PacingChoice } from './PacingChoice.tsx';
 import { PreviewPlayer } from './PreviewPlayer.tsx';
 import { RenderCard } from './RenderCard.tsx';
 import { VideoCheck } from './VideoCheck.tsx';
@@ -90,6 +91,7 @@ export function VideoScreen({ api, folder, onStage }: StageProps) {
         <AspectChoice document={document} load={load} />
         <MotionChoice api={api} document={document} load={load} />
         <AudienceChoice api={api} document={document} load={load} />
+        <PacingChoice api={api} document={document} load={load} />
       </ScreenHead>
       {failure && <FailurePanel failure={failure} />}
       <Stage api={api} document={document} load={load} onStage={onStage} />

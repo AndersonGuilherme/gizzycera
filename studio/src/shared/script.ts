@@ -57,4 +57,7 @@ export type Vocabulary = Readonly<{
   /** How a touch reaches (`tickle`, `poke`, `touch`, `pat`) and the body points it can reach. */
   touchKinds: readonly string[];
   bodyAnchors: readonly string[];
+  /** The named shots a line can ask (`wide`…`reaction`) and the cut paces of a project (`calm`, `lively`, `tv`). */
+  shotTypes: readonly string[];
+  pacings: readonly string[];
 }>;

@@ -38,6 +38,10 @@ export type RenderedVideo = Readonly<{ aspect: Aspect; url: string; captions: bo
 export const MOTIONS = ['standard', 'gentle'] as const;
 export type Motion = (typeof MOTIONS)[number];
 
+/** How often the camera cuts between shots (core's `PACINGS`); absent, the audience decides (general: tv, kids: lively). */
+export const PACINGS = ['calm', 'lively', 'tv'] as const;
+export type Pacing = (typeof PACINGS)[number];
+
 export type VideoDocument = Readonly<{
   folder: string;
   title: string;
@@ -47,6 +51,8 @@ export type VideoDocument = Readonly<{
   motion: Motion;
   /** The project's audience (project.json `audience`); undefined when none was chosen. */
   audience?: Audience;
+  /** The project's cut pace (project.json `pacing`); undefined when none was chosen (the audience's default). */
+  pacing?: Pacing;
   /** The project's music bed (project.json `music`); undefined when none was set (the audience's default track plays). */
   music?: MusicChoice;
   lines: readonly VideoLine[];
@@ -71,6 +77,8 @@ export type VideoChannels = Readonly<{
   'video.setMotion': Channel<Readonly<{ folder: string; motion: Motion }>, true>;
   /** Writes the project's audience to project.json (undefined takes the field out). */
   'video.setAudience': Channel<Readonly<{ folder: string; audience?: Audience }>, true>;
+  /** Writes the project's cut pace to project.json (undefined takes the field out: the audience decides). */
+  'video.setPacing': Channel<Readonly<{ folder: string; pacing?: Pacing }>, true>;
   /** Writes the project's music bed to project.json (undefined takes the field out: the audience's default plays). */
   'video.setMusic': Channel<Readonly<{ folder: string; music?: MusicChoice }>, true>;
   /** Opens the project's output folder in the system's file manager. */

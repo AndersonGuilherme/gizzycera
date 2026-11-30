@@ -1,7 +1,7 @@
 import { basename, dirname, join } from 'node:path';
 import { ASPECTS, type Aspect } from '../../../shared/contract.ts';
 import type { MusicChoice } from '../../../shared/music.ts';
-import { AUDIENCES, MOTIONS, type Audience, type Motion, type RenderedVideo, type VideoDocument, type VideoMissing, type VideoMontage } from '../../../shared/video.ts';
+import { AUDIENCES, MOTIONS, PACINGS, type Audience, type Motion, type Pacing, type RenderedVideo, type VideoDocument, type VideoMissing, type VideoMontage } from '../../../shared/video.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
 import type { FolderQueue } from '../FolderQueue.ts';
 import { projectOf } from '../media/projectJson.ts';
@@ -55,6 +55,11 @@ export class VideoService {
     return this.#setField(folder, 'audience', audience);
   }
 
+  /** How often the camera cuts: written to project.json; undefined (automatic) takes the field out (the audience decides). */
+  setPacing(folder: string, pacing: Pacing | undefined): Promise<true> {
+    return this.#setField(folder, 'pacing', pacing);
+  }
+
   /** The music bed of the whole video: written to project.json; undefined takes the field out (the audience's default plays). */
   setMusic(folder: string, music: MusicChoice | undefined): Promise<true> {
     return this.#setField(folder, 'music', music);
@@ -71,12 +76,13 @@ export class VideoService {
     });
   }
 
-  async #settingsOf(folder: string): Promise<Pick<VideoDocument, 'motion' | 'audience' | 'music'>> {
+  async #settingsOf(folder: string): Promise<Pick<VideoDocument, 'motion' | 'audience' | 'pacing' | 'music'>> {
     const project = await projectOf(this.#dependencies.disk, folder).catch(() => ({}) as Record<string, unknown>);
     const motion = MOTIONS.find((candidate) => candidate === project.motion) ?? 'standard';
     const audience = AUDIENCES.find((candidate) => candidate === project.audience);
+    const pacing = PACINGS.find((candidate) => candidate === project.pacing);
     const music = musicOf(project.music);
-    return { motion, ...(audience === undefined ? {} : { audience }), ...(music === undefined ? {} : { music }) };
+    return { motion, ...(audience === undefined ? {} : { audience }), ...(pacing === undefined ? {} : { pacing }), ...(music === undefined ? {} : { music }) };
   }
 
   /** The output folder; the project folder while there is none, or when `output` is not a folder (never a file to run). */

@@ -163,7 +163,7 @@ export class FakeScriptCore implements ScriptCore {
   }
 
   async vocabulary(): Promise<Vocabulary> {
-    return { poses: ['neutral'], expressions: [], looks: [], sounds: [], sceneTypes: ['talk'], backgrounds: [], positions: [], directions: [], cameraMoves: [], effects: [], cardVariants: [], terminalTones: [], elementPositions: [], paths: [], lights: [], propLayers: [], windSides: [], touchKinds: [], bodyAnchors: [] };
+    return { poses: ['neutral'], expressions: [], looks: [], sounds: [], sceneTypes: ['talk'], backgrounds: [], positions: [], directions: [], cameraMoves: [], effects: [], cardVariants: [], terminalTones: [], elementPositions: [], paths: [], lights: [], propLayers: [], windSides: [], touchKinds: [], bodyAnchors: [], shotTypes: [], pacings: [] };
   }
 
   async checkScene(scene: unknown): Promise<readonly SceneProblem[]> {
