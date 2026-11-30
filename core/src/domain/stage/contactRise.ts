@@ -51,8 +51,11 @@ export function riseOf(moment: Moment, rising: Rising): number {
   if (arm === undefined) return REACH_FRAMES;
   const aim = within(rising.target, arm.shoulder, arm.length);
   const way = Math.max(Math.hypot(aim.x - arm.hand.x, aim.y - arm.hand.y), tipWay(arm.hand, rising.tip));
-  return Math.max(REACH_FRAMES, Math.ceil((way * (rising.peak ?? PEAK)) / capOf(moment)));
+  return riseFor(moment, way, rising.peak);
 }
+
+/** The frames a hand takes to ease along a `way` (px) under the W5 travel cap: `REACH_SECONDS` at least. */
+export const riseFor = (moment: Moment, way: number, peak = PEAK): number => Math.max(REACH_FRAMES, Math.ceil((way * peak) / capOf(moment)));
 
 /** How far a held prop's tip goes (px): from upright over the pose's hand to the anchor; none without a tip. */
 function tipWay(hand: Point, tip: Rising['tip']): number {

@@ -7,6 +7,7 @@ import { momentAt, type Link } from './flightLinks.ts';
 import { holdsPair } from './handHolds.ts';
 import { arrivalOf, partnersOf, walkOf, type Partner } from './highFivePlans.ts';
 import { looseWalk } from './holdHandsPlans.ts';
+import { hugRiseOf } from './hugRise.ts';
 
 const accepted = (link: Link, pair: PairJson): boolean => link.state.apply({ hug: pair }).problems().length === link.state.problems().length;
 
@@ -54,7 +55,7 @@ export function hugPlan<Planned extends Link>(link: Planned, pair: PairJson | un
   if (partners === undefined || pose === undefined) return { link, contacts: [] };
   const [front, back] = partners;
   const walked = walkedIn(link, { pair, move: walkOf(moment, front, hugAdvance(front, back, pose)) }, ways);
-  const timing = { frame: link.frame, arrival: arrivalOf(walked, front.id) };
+  const timing = { frame: link.frame, arrival: arrivalOf(walked, front.id), rise: hugRiseOf(moment, partners, pose) };
   const plan = (actor: Partner, target: Partner, hug: HugArms): ContactPlan =>
     ({ kind: 'hug', actor: actor.id, target: target.id, anchor: 'back', arm: 'right', side: actor.side, hug, ...timing });
   return { link: walked, contacts: [plan(front, back, pose.front), plan(back, front, pose.back)] };

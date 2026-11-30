@@ -1,13 +1,12 @@
 import { touchingDistance } from '../character/HugPoses.ts';
+import { REACH_FRAMES } from './contactMotion.ts';
 import type { ContactWindow } from './contactWindows.ts';
 import { momentAt } from './flightLinks.ts';
 import { partnersOf, walkOf } from './highFivePlans.ts';
-import type { Replay } from './stageFlight.ts';
+import { FPS, type Replay } from './stageFlight.ts';
 import { eventPlan, type EventPlan } from './stageMoves.ts';
 import type { Replayed } from './stageTurns.ts';
 
-// The step back takes as long as the arms take to ease apart.
-const STEP_SECONDS = 0.4;
 
 /** A step of the run's replay at its own frame. */
 export type HugStep = Readonly<{ frame: number; plan: (before: Replayed) => EventPlan }>;
@@ -22,7 +21,8 @@ function steppedBack(window: ContactWindow, before: Replayed, replay: Replay): E
   const partners = partnersOf(moment, [window.actor, window.target]);
   const [front, back] = partners ?? [];
   const move = front && back && walkOf(moment, front, Math.min(0, Math.abs(back.feet.x - front.feet.x) - touchingDistance(front.body, back.body)));
-  const moves = move === undefined ? [] : [{ ...move, duration: STEP_SECONDS }];
+  // The step back takes as long as the arms take to ease apart.
+  const moves = move === undefined ? [] : [{ ...move, duration: (window.rise ?? REACH_FRAMES) / FPS }];
   return eventPlan({ frame: window.end, changes: { moves } }, before, replay);
 }
 
