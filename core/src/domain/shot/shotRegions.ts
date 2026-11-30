@@ -17,9 +17,11 @@ export type ShotRegion = Readonly<{
   region: (who: readonly string[], geometry: ShotGeometry) => Rectangle | undefined;
 }>;
 
-const HEADROOM = 0.15;
-const CHIN_ROOM = 0.6;
+const HEADROOM = 0.1;
+const SHOULDERS = 0.45;
 const CHEST = 0.55;
+/** An insert sees its element with this share of its size free on each side (a hand holding it shows). */
+const PROP_ROOM = 0.3;
 
 const rectangleOf = (box: Box): Rectangle => ({ x: box.x, y: box.y, width: box.width, height: box.height });
 
@@ -32,12 +34,12 @@ function unionOf(list: readonly Rectangle[]): Rectangle | undefined {
   return { x: left, y: top, width: right - left, height: bottom - top };
 }
 
-/** The head, from 0.15 head height above it to 0.6 head height below. */
+/** Head and shoulders: the head, from 0.1 head height above it to 0.45 head height below. */
 const face = ({ head }: Figure): Rectangle => ({
   x: head.x,
   y: head.y - HEADROOM * head.height,
   width: head.width,
-  height: head.height * (1 + HEADROOM + CHIN_ROOM),
+  height: head.height * (1 + HEADROOM + SHOULDERS),
 });
 
 /** From the head top to 55 % down the body. */
@@ -54,10 +56,18 @@ function figuresRegion(count: number, part: (figure: Figure) => Rectangle): Shot
   };
 }
 
-const elementRegion: ShotRegion['region'] = (who, geometry) =>
-  unionOf(geometry.elements.filter((element) => element.id === who[0]).map((element) => rectangleOf(element.box)));
+const padded = (box: Box): Rectangle => ({
+  x: box.x - PROP_ROOM * box.width,
+  y: box.y - PROP_ROOM * box.height,
+  width: box.width * (1 + 2 * PROP_ROOM),
+  height: box.height * (1 + 2 * PROP_ROOM),
+});
 
-const closeUp: ShotRegion = { fill: { height: 0.6 }, region: figuresRegion(1, face) };
+const elementRegion: ShotRegion['region'] = (who, geometry) =>
+  unionOf(geometry.elements.filter((element) => element.id === who[0]).map((element) => padded(element.box)));
+
+/** Head and shoulders, the head about 0.56 of the frame height (0.87 / 1.55). */
+const closeUp: ShotRegion = { fill: { height: 0.87 }, region: figuresRegion(1, face) };
 
 /** A region per shot type; `wide` has none (it is the neutral framing). */
 export const SHOT_REGIONS: Readonly<Record<ShotType, ShotRegion | undefined>> = {
@@ -66,5 +76,5 @@ export const SHOT_REGIONS: Readonly<Record<ShotType, ShotRegion | undefined>> = 
   reaction: closeUp,
   medium: { fill: { height: 0.75 }, region: figuresRegion(1, upperBody) },
   two: { fill: { height: 0.8, width: 0.85 }, region: figuresRegion(2, upperBody) },
-  insert: { fill: { height: 0.45, width: 0.6 }, region: elementRegion },
+  insert: { fill: { height: 0.6, width: 0.8 }, region: elementRegion },
 };

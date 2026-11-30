@@ -78,13 +78,30 @@ export function presenceOf(stages: readonly RunStage[], width: number): (who: st
 export const elementsAt = (facts: StageFacts, frames: StageFrames, at: number): ShotGeometry['elements'] =>
   ElementBoxes.of(frames.at(at), facts.library, animalStances(facts.rigs)).map(({ id, box, head }) => ({ id, box, ...(head ? { head } : {}) }));
 
+/** What the stage shows at one timeline frame, worked out once per stage and frame (shots and their refits share samples). */
+const views = new WeakMap<RunStage, Map<number, ShotGeometry>>();
+
+function seenAt(facts: StageFacts, stage: RunStage, frame: number): ShotGeometry {
+  const [feet, sides] = [stage.feet(frame), stage.sides(frame)];
+  const figures = stage.placed.map((placed) => standing(placed, { feet: feet.get(placed.spot.character), side: sides.get(placed.spot.character) }));
+  return { figures, elements: elementsAt(facts, stage.frames, stage.toRun(frame)) };
+}
+
+/** A run whose stage never changes: no event and no animal extra (props stand still without events). */
+const isStill = ({ run }: RunStage): boolean => run.track!.events.length === 0 && (run.track!.base.extras ?? []).length === 0;
+
+function viewAt(facts: StageFacts, stage: RunStage, frame: number): ShotGeometry {
+  const known = views.get(stage) ?? new Map<number, ShotGeometry>();
+  views.set(stage, known);
+  const key = isStill(stage) ? 0 : frame;
+  const view = known.get(key) ?? seenAt(facts, stage, frame);
+  known.set(key, view);
+  return view;
+}
+
 /** The figures (on the feet the stage moved them to) and the elements a shot sees at each sampled timeline frame. */
 export function geometryOf(facts: StageFacts, stage: RunStage, frames: readonly number[]): ShotGeometry {
-  const sampled = frames.map((frame) => {
-    const [feet, sides] = [stage.feet(frame), stage.sides(frame)];
-    const figures = stage.placed.map((placed) => standing(placed, { feet: feet.get(placed.spot.character), side: sides.get(placed.spot.character) }));
-    return { figures, elements: elementsAt(facts, stage.frames, stage.toRun(frame)) };
-  });
+  const sampled = frames.map((frame) => viewAt(facts, stage, frame));
   return { figures: sampled.flatMap(({ figures }) => figures), elements: sampled.flatMap(({ elements }) => elements) };
 }
 

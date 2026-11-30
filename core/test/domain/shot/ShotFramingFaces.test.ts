@@ -23,7 +23,8 @@ test('a medium on a character with a cat beside it never puts the cat head under
   const fit = frameShot({ type: 'medium', who: ['nina'] }, geometry, { aspect: H16, keepOut: caption });
   const head = framedBox(catHead, fit.framing, H16);
   assert.deepEqual(caption.overlapping(head), [], `cat head framed at y ${head.y} (zoom ${fit.framing.zoom})`);
-  assert.ok(head.y + head.height <= 1080, 'the cat head is not cut by the bottom edge');
+  const face = framedBox(nina.head, fit.framing, H16);
+  assert.ok(face.y >= 0 && face.y + face.height <= 1080 && face.x >= 0 && face.x + face.width <= 1920, 'nina\'s head is wholly in the frame');
 });
 
 test('an element without a head (a prop) is not a face: the medium stays as asked', () => {

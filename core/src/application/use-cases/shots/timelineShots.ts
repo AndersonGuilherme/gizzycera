@@ -3,7 +3,9 @@ import type { Project } from '../../../domain/project/Project.ts';
 import { cutPointsOf } from '../../../domain/shot/CutPoints.ts';
 import { presetOf } from '../../../domain/shot/Pacing.ts';
 import { frameShot, type ShotFit } from '../../../domain/shot/ShotFraming.ts';
+import { samplesOf, type ElementMove } from '../../../domain/shot/shotSamples.ts';
 import { inTightnessOrder, type FramedShot } from '../../../domain/shot/shotTightness.ts';
+import { visibleShots } from '../../../domain/shot/shotVisibility.ts';
 import type { PlannedShot, ShotInput } from '../../../domain/shot/ShotInput.ts';
 import { planShots } from '../../../domain/shot/ShotPlanner.ts';
 import type { ShotJson } from '../../../domain/shot/ShotType.ts';
@@ -21,8 +23,8 @@ export type ShotFacts = LayoutDependencies & StageFacts;
 /** The built timeline: its segments and its length in frames. */
 export type TimedLines = Readonly<{ segments: readonly SegmentJson[]; totalFrames: number }>;
 
-/** What framing a planned shot reads: the project in its aspect, the facts, the run stages, the lines and the keep-out. */
-type Framer = Readonly<{ project: Project; facts: ShotFacts; stages: readonly RunStage[]; lines: LineIndex; keepOut: KeepOut }>;
+/** What framing a planned shot reads: the project in its aspect, the facts, the clock, the run stages, the lines and the keep-out. */
+type Framer = Readonly<{ project: Project; facts: ShotFacts; clock: VideoClock; stages: readonly RunStage[]; lines: LineIndex; keepOut: KeepOut }>;
 
 /** Framings closer than this are the same framing. */
 const FRAMING_STEP = 1e4;
@@ -43,22 +45,31 @@ function inputOf(project: Project, timed: TimedLines, framer: Framer): ShotInput
   };
 }
 
+/** The run's moves (props and extras), on the timeline. */
+export function movesOf(stage: RunStage, clock: VideoClock): ElementMove[] {
+  const toTimeline = (at: number): number => clock.toTimeline(stage.run.from + at);
+  return stage.frames.moves().map(({ who, start, frames }) => ({ who, start: toTimeline(start), frames: toTimeline(start + frames) - toTimeline(start) }));
+}
+
+/** A run drawn over a raster image (its pixels would show in a close zoom). */
+export const isRaster = (stage: RunStage): boolean => stage.run.track?.base.background.image !== undefined;
+
 /** A planned shot and where it ends. */
 type ShotSpan = Pick<FramedShot, 'shot' | 'to'>;
 const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
 
 /**
- * How a shot spanning `[shot.from, to)` frames (zoomed at most `cap`): from the geometry at its first, middle and last
- * frame, kept clear of the text of every line it spans. A wide shot is the neutral framing (it reads nothing).
+ * How a shot spanning `[shot.from, to)` frames (zoomed at most `cap`): from the geometry at its samples (`samplesOf`),
+ * kept clear of the text of every line it spans. A wide shot is the neutral framing (it reads nothing).
  */
 function fitOf(framer: Framer, { shot, to }: ShotSpan, cap?: number): ShotFit {
   if (shot.type === 'wide') return WIDE;
   const stage = framer.stages.find(({ from, to: end }) => from <= shot.from && shot.from < end)!;
   const spanned = stage.run.segments.filter((segment) => segment.start < to && shot.from < segmentEnd(segment));
   const keepOut = framer.keepOut(spanned.map(({ lineId }) => framer.lines.get(lineId)!), framer.lines.get(stage.run.segments[0]!.lineId)!);
-  const samples = [shot.from, Math.floor((shot.from + to - 1) / 2), to - 1];
+  const samples = samplesOf(shot, { from: shot.from, to }, movesOf(stage, framer.clock));
   const capped = cap === undefined ? shot : { ...shot, cap };
-  return frameShot(capped, geometryOf(framer.facts, stage, samples), { aspect: framer.project.aspect(), keepOut });
+  return frameShot(capped, geometryOf(framer.facts, stage, samples), { aspect: framer.project.aspect(), keepOut, raster: isRaster(stage) });
 }
 
 function jsonOf({ shot, fit: { framing } }: FramedShot): ShotJson {
@@ -80,8 +91,8 @@ const sameFraming = (left: ShotJson | undefined, { sceneKey, framing }: ShotJson
 const merged = (shots: readonly ShotJson[]): ShotJson[] => shots.filter((shot, index) => !sameFraming(shots[index - 1], shot));
 
 /**
- * The video's shots, planned and framed once per build in the project's aspect: none when the project does not cut by
- * itself (`calm`) and no line or beat names a shot.
+ * The video's shots, planned and framed once per build in the project's aspect, each cut visible (`visibleShots`):
+ * none when the project does not cut by itself (`calm`) and no line or beat names a shot.
  */
 export function timelineShots(project: Project, timed: TimedLines, facts: ShotFacts): ShotJson[] {
   const script = project.script().lines().each();
@@ -89,10 +100,11 @@ export function timelineShots(project: Project, timed: TimedLines, facts: ShotFa
   const clock = VideoClock.of(timed.totalFrames);
   const runs = SceneRuns.of(timed, clock).each().filter((run) => run.track !== undefined);
   const stages = runs.map((run) => runStageOf({ project, facts, clock }, run));
-  const framer: Framer = { project, facts, stages, lines: lineIndexOf(script), keepOut: keepOutOf(project, facts) };
+  const framer: Framer = { project, facts, clock, stages, lines: lineIndexOf(script), keepOut: keepOutOf(project, facts) };
   const planned = planShots(inputOf(project, timed, framer));
   const fits = planned.map((shot, index) => ({ shot, to: endOf(framer, planned, index) })).map((span) => ({ ...span, fit: fitOf(framer, span) }));
-  return merged(inTightnessOrder(fits, (span, cap) => fitOf(framer, span, cap)).map(jsonOf));
+  const ordered = inTightnessOrder(fits, (span, cap) => fitOf(framer, span, cap));
+  return merged(visibleShots(ordered, (span) => fitOf(framer, span)).map(jsonOf));
 }
 
 /** The `shots` of the video props: only with the shot facts and when the video has shots (older props stay as they were). */

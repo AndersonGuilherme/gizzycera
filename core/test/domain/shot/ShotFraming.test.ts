@@ -27,20 +27,23 @@ const shotOf = (type: ShotType) => ({ type, who: whoOf[type] });
 const centreOf = (box: Box) => [box.x + box.width / 2, box.y + box.height / 2];
 const inFrame = (box: Box, aspect: AspectRatio) =>
   box.x >= -1e-6 && box.y >= -1e-6 && box.x + box.width <= aspect.width() + 1e-6 && box.y + box.height <= aspect.height() + 1e-6;
-// A head cut by a side edge is allowed (a close on one character crops the one beside it); never by the top or bottom.
-const withinTopAndBottom = (box: Box, aspect: AspectRatio) =>
-  box.x + box.width <= 0 || box.x >= aspect.width() || (box.y >= -1e-6 && box.y + box.height <= aspect.height() + 1e-6);
 const isWide = (framing: Framing) => framing.zoom === 1 && framing.x === 0 && framing.y === 0;
 
-test('a close frames the head across the middle, with headroom above and the chin room below, zoom at most 2.2', () => {
-  const a = figure('a', 900, 300);
-  const fit = frameShot(shotOf('close'), geometryOf([a]), { aspect: H16, keepOut: caption16 });
-  const [x, y] = centreOf(framedBox(a.head, fit.framing, H16));
-  assert.ok(fit.framing.zoom <= 2.2);
+test('a close frames head and shoulders: the head about 0.56 of the frame height, across the middle', () => {
+  const a: Figure = { id: 'a', head: Box.of('cabeça de a', { x: 900, y: 200, width: 260, height: 300 }), body: Box.of('a', { x: 880, y: 200, width: 300, height: 800 }) };
+  const fit = frameShot(shotOf('close'), geometryOf([a]), { aspect: H16, keepOut: Boxes.empty() });
+  const head = framedBox(a.head, fit.framing, H16);
+  const [x] = centreOf(head);
   assert.equal(fit.fell, false);
+  assert.ok(Math.abs(head.height / 1080 - 0.87 / 1.55) < 0.005, `head share ${head.height / 1080}`);
   assert.ok(Math.abs(x - 960) <= 2, `head centre x ${x}`);
-  // The region (0.15 head above, 0.6 head below) is centred, so the head centre sits 0.225 head heights above the middle.
-  assert.ok(Math.abs(y - (540 - 0.225 * 140 * fit.framing.zoom)) <= 2, `head centre y ${y}`);
+  // The region (0.1 head above, 0.45 head below) is centred: the head top sits half the frame's free height plus 0.1 head down.
+  assert.ok(Math.abs(head.y - ((1080 - 1.55 * head.height) / 2 + 0.1 * head.height)) <= 2, `head top ${head.y}`);
+});
+
+test('a small head is closed at most 2.2', () => {
+  const fit = frameShot(shotOf('close'), geometryOf([figure('a', 900, 300)]), { aspect: H16, keepOut: Boxes.empty() });
+  assert.equal(fit.framing.zoom, 2.2);
 });
 
 test('every type frames with zoom from 1 up to its cap', () => {
@@ -110,7 +113,7 @@ test('a two on figures 1200 px apart keeps both whole heads in the frame', () =>
   assert.ok(inFrame(framedBox(b.head, fit.framing, H16), H16));
 });
 
-const faceFree = (head: Box) => withinTopAndBottom(head, V9) && caption9.overlapping(head).length === 0;
+const faceFree = (head: Box) => caption9.overlapping(head).length === 0;
 const facesClear = (heads: Box[], type: ShotType) => (type === 'insert' || inFrame(heads[0], V9)) && heads.every(faceFree);
 const checkVertical = (y: number, type: ShotType) => {
   const figures = [figure('a', 480, y), figure('b', 200, y + 40)];
@@ -140,6 +143,51 @@ test('the subject sampled over several frames is framed whole', () => {
   for (const one of geometry.figures) assert.ok(inFrame(framedBox(one.head, fit.framing, H16), H16));
 });
 
+test('an insert frames its element with 30 % room on each side, filling 0.6 of the height (at most 4)', () => {
+  const flower = { id: 'pipa', box: Box.of('flor', { x: 1300, y: 500, width: 78, height: 121 }) };
+  const fit = frameShot(shotOf('insert'), { figures: [], elements: [flower] }, { aspect: H16, keepOut: caption16 });
+  assert.ok(Math.abs(fit.framing.zoom - (0.6 * 1080) / (1.6 * 121)) < 1e-6, `zoom ${fit.framing.zoom}`);
+  assert.ok(inFrame(framedBox(flower.box, fit.framing, H16), H16));
+  const apple = { id: 'pipa', box: Box.of('maçã', { x: 1300, y: 500, width: 43, height: 49 }) };
+  assert.equal(frameShot(shotOf('insert'), { figures: [], elements: [apple] }, { aspect: H16, keepOut: caption16 }).framing.zoom, 4);
+});
+
+test('on a raster background no shot zooms past 2.4 (the image is only about the frame size)', () => {
+  const apple = { id: 'pipa', box: Box.of('maçã', { x: 1300, y: 500, width: 43, height: 49 }) };
+  const fit = frameShot(shotOf('insert'), { figures: [], elements: [apple] }, { aspect: H16, keepOut: caption16, raster: true });
+  assert.equal(fit.framing.zoom, 2.4);
+});
+
+test('in an insert a face beside the element may be cut by any edge; it only keeps off the text', () => {
+  const flower = { id: 'pipa', box: Box.of('flor', { x: 900, y: 500, width: 78, height: 121 }) };
+  const near: Figure = { id: 'b', head: Box.of('cabeça de b', { x: 980, y: 380, width: 260, height: 300 }), body: Box.of('b', { x: 980, y: 380, width: 260, height: 600 }) };
+  const fit = frameShot(shotOf('insert'), { figures: [near], elements: [flower] }, { aspect: H16, keepOut: caption16 });
+  const head = framedBox(near.head, fit.framing, H16);
+  assert.equal(fit.fell, false);
+  assert.ok(!inFrame(head, H16), 'the face is cropped by the frame');
+  assert.deepEqual(caption16.overlapping(head), []);
+});
+
+test('a keep-out strip down the whole frame over the head: an x shift clears it, the close kept at its zoom', () => {
+  const a = figure('a', 900, 300);
+  const strip = Boxes.of([Box.of('faixa', { x: 700, y: 0, width: 300, height: 1080 })]);
+  const fit = frameShot(shotOf('close'), geometryOf([a]), { aspect: H16, keepOut: strip });
+  const head = framedBox(a.head, fit.framing, H16);
+  assert.deepEqual(strip.overlapping(head), []);
+  assert.ok(inFrame(head, H16));
+  assert.equal(fit.fell, false);
+  assert.equal(fit.framing.zoom, 2.2);
+});
+
+test('a face beside the subject may be cut by the top or bottom edge, never under the text', () => {
+  const [a, b] = [figure('a', 900, 300), figure('b', 1150, 520)];
+  const fit = frameShot(shotOf('close'), geometryOf([a, b]), { aspect: H16, keepOut: caption16 });
+  const other = framedBox(b.head, fit.framing, H16);
+  assert.equal(fit.fell, false);
+  assert.equal(fit.framing.zoom, 2.2);
+  assert.deepEqual(caption16.overlapping(other), []);
+});
+
 test('an insert frames the element', () => {
   const fit = frameShot(shotOf('insert'), geometryOf([]), { aspect: H16, keepOut: caption16 });
   const [x, y] = centreOf(framedBox(prop.box, fit.framing, H16));
@@ -161,4 +209,25 @@ test('wide is the neutral framing and does not fall', () => {
   const fit = frameShot(shotOf('wide'), geometryOf([figure('a', 900, 860)]), { aspect: H16, keepOut: caption16 });
   assert.ok(isWide(fit.framing));
   assert.equal(fit.fell, false);
+});
+
+test('zooming out stops at the closest clear zoom, not only on the 0.9 steps', () => {
+  // Text above y 400 and from y 691: a 140-px head fits the band (1 px clear each side) up to zoom 2.064; the cap 2.2 does not, the step 1.98 does.
+  const a = figure('a', 900, 450);
+  const bands = Boxes.of([Box.of('topo', { x: 0, y: 0, width: 1920, height: 400 }), Box.of('base', { x: 0, y: 691, width: 1920, height: 389 })]);
+  const fit = frameShot(shotOf('close'), geometryOf([a]), { aspect: H16, keepOut: bands });
+  assert.equal(fit.fell, true);
+  assert.deepEqual(bands.overlapping(framedBox(a.head, fit.framing, H16)), []);
+  assert.ok(fit.framing.zoom > 2.03 && fit.framing.zoom <= 2.065, `zoom ${fit.framing.zoom}`);
+});
+
+test('a face sampled at two places is kept off the text over the whole way between them', () => {
+  // b walks from x 300 to x 1500 behind a's close at 2.2: both sampled heads land off screen, the way between crosses the text box.
+  const [a, there, back] = [figure('a', 900, 300), figure('b', 300, 300), figure('b', 1500, 300)];
+  const between = Boxes.of([Box.of('placa', { x: 200, y: 400, width: 100, height: 100 })]);
+  const fit = frameShot(shotOf('close'), geometryOf([a, there, back]), { aspect: H16, keepOut: between });
+  const left = framedBox(there.head, fit.framing, H16);
+  const right = framedBox(back.head, fit.framing, H16);
+  const way = Box.of('caminho', { x: left.x, y: left.y, width: right.x + right.width - left.x, height: left.height });
+  assert.deepEqual(between.overlapping(way), [], `zoom ${fit.framing.zoom}`);
 });

@@ -1,33 +1,33 @@
 import { Framing } from '../camera/Framing.ts';
 import { Box, type Rectangle } from '../layout/Box.ts';
-import type { Boxes } from '../layout/Boxes.ts';
-import { framedBox } from '../layout/framedBox.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 import type { PlannedShot } from './ShotInput.ts';
 import type { ShotType } from './ShotType.ts';
+import { isClear, shiftedClear, type Clearance, type ShotScene } from './shotClearance.ts';
 import { SHOT_REGIONS, type RegionFill, type ShotGeometry } from './shotRegions.ts';
 
 export type { ShotGeometry } from './shotRegions.ts';
+export type { ShotScene } from './shotClearance.ts';
 
 /** `fell` is true when the shot could not be kept as asked: zoomed out or wide. */
 export type ShotFit = Readonly<{ framing: Framing; fell: boolean }>;
-/** The frame a shot is cut in: its aspect and the boxes no face may touch (captions, HUDs, big texts, frames). */
-export type ShotScene = Readonly<{ aspect: AspectRatio; keepOut: Boxes }>;
 
 /** A shot to frame: its type and subject, and (`cap`) a closest zoom tighter than its type's, when given. */
 export type CappedShot = Pick<PlannedShot, 'type' | 'who'> & Readonly<{ cap?: number }>;
 
-/** The closest each shot type may zoom. */
-export const SHOT_ZOOM_CAPS: Readonly<Record<ShotType, number>> = { wide: 1, close: 2.2, medium: 1.7, two: 1.6, insert: 2.4, reaction: 2.2 };
+/** The closest each shot type may zoom (a vector stage stays sharp at any zoom). */
+export const SHOT_ZOOM_CAPS: Readonly<Record<ShotType, number>> = { wide: 1, close: 2.2, medium: 1.7, two: 1.6, insert: 4, reaction: 2.2 };
+/** On a raster background (an image about the frame's size) no shot zooms closer than this, or its pixels would show. */
+export const RASTER_ZOOM_CAP = 2.4;
 
 const ZOOM_STEP = 0.9;
-// A shifted head stops this many px clear of what it moves away from (no float rounding into a touch).
-const MARGIN = 1;
+/** Bisections between the last blocked zoom step and the first clear one (to about 1 % of the zoom). */
+const REFINE_ROUNDS = 4;
 const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
 const FELL: ShotFit = { framing: Framing.neutral(), fell: true };
 
-/** `subject`: the boxes of who the shot frames (heads, or the element of an insert); none may leave the screen. */
-type Plan = Readonly<{ region: Rectangle; heads: readonly Box[]; subject: readonly Box[]; scene: ShotScene }>;
+/** The region a shot fills, and what W2 keeps clear in it. */
+type Plan = Clearance & Readonly<{ region: Rectangle }>;
 
 function zoomFor(region: Rectangle, fill: RegionFill, aspect: AspectRatio): number {
   const tall = (fill.height * aspect.height()) / region.height;
@@ -43,41 +43,9 @@ function aimed(zoom: number, plan: Plan): Framing {
   return Framing.of({ zoom, x: -zoom * across, y: -zoom * down, rotation: 0 });
 }
 
-/** A head that intersects the frame on both axes. */
-const onScreen = (head: Box, aspect: AspectRatio): boolean =>
-  head.overlaps(Box.of('frame', { x: 0, y: 0, width: aspect.width(), height: aspect.height() }));
-
-/** A face on screen touches no keep-out box and is not cut by the top or bottom edge; a head wholly off screen does not count. */
-function headClear(head: Box, scene: ShotScene): boolean {
-  if (!onScreen(head, scene.aspect)) return true;
-  if (scene.keepOut.overlapping(head).length > 0) return false;
-  return head.y >= 0 && head.y + head.height <= scene.aspect.height();
-}
-
-const isClear = (framing: Framing, plan: Plan): boolean =>
-  plan.subject.every((box) => onScreen(framedBox(box, framing, plan.scene.aspect), plan.scene.aspect)) &&
-  plan.heads.every((head) => headClear(framedBox(head, framing, plan.scene.aspect), plan.scene));
-
-/** Screen rows (px) where a head top could go: under a keep-out box or the frame top, or with its base over them. */
-function targetTops(head: Box, scene: ShotScene): number[] {
-  const boxes = scene.keepOut.overlapping(head);
-  const under = [...boxes.map((box) => box.y + box.height + MARGIN), 0];
-  const over = [...boxes.map((box) => box.y - MARGIN), scene.aspect.height()].map((base) => base - head.height);
-  return [...under, ...over];
-}
-
-/** The y within the slack nearest to `framing`'s that clears every face, if any. */
-function shifted(framing: Framing, plan: Plan): Framing | undefined {
-  const height = plan.scene.aspect.height();
-  const heads = plan.heads.map((head) => framedBox(head, framing, plan.scene.aspect));
-  const ys = heads.flatMap((head) => targetTops(head, plan.scene).map((top) => framing.y + (top - head.y) / height));
-  const candidates = ys.map((y) => Framing.of({ ...framing, y })).filter((candidate) => isClear(candidate, plan));
-  return candidates.sort((one, other) => Math.abs(one.y - framing.y) - Math.abs(other.y - framing.y))[0];
-}
-
 function fitAt(zoom: number, plan: Plan): Framing | undefined {
   const framing = aimed(zoom, plan);
-  return isClear(framing, plan) ? framing : shifted(framing, plan);
+  return isClear(framing, plan) ? framing : shiftedClear(framing, plan);
 }
 
 function zoomsBelow(zoom: number): number[] {
@@ -86,33 +54,70 @@ function zoomsBelow(zoom: number): number[] {
   return zooms;
 }
 
-/** Zoom × 0.9 down to 1 until a framing clears the faces; else wide. */
+/** The closest clear framing between a zoom that clears (`clear`) and a closer one that does not (`blocked`), bisected. */
+function refined(blocked: number, clear: number, plan: Plan): Framing {
+  let [high, low, best] = [blocked, clear, fitAt(clear, plan)!];
+  for (let round = 0; round < REFINE_ROUNDS; round += 1) {
+    const middle = (high + low) / 2;
+    const fit = fitAt(middle, plan);
+    [high, low, best] = fit ? [high, middle, fit] : [middle, low, best];
+  }
+  return best;
+}
+
+/** Zoom × 0.9 down to 1 until a framing clears the faces, then refined towards the step before; else wide. */
 function zoomedOut(zoom: number, plan: Plan): ShotFit {
-  const framing = zoomsBelow(zoom).map((step) => fitAt(step, plan)).find((fit) => fit !== undefined);
-  return framing ? { framing, fell: true } : FELL;
+  const steps = zoomsBelow(zoom);
+  const index = steps.findIndex((step) => fitAt(step, plan) !== undefined);
+  if (index < 0) return FELL;
+  return { framing: refined(steps[index - 1] ?? zoom, steps[index]!, plan), fell: true };
 }
 
-/** Every face the shot sees: each figure's head and each animal extra's (cast animals are figures). */
-const facesOf = (geometry: ShotGeometry): Box[] =>
-  [...geometry.figures.map((figure) => figure.head), ...geometry.elements.flatMap(({ head }) => (head ? [head] : []))];
-
-function subjectOf(who: readonly string[], geometry: ShotGeometry): Box[] {
-  const heads = geometry.figures.filter((figure) => who.includes(figure.id)).map((figure) => figure.head);
-  return [...heads, ...geometry.elements.filter((element) => who.includes(element.id)).map((element) => element.box)];
+/** The smallest box around both. */
+function around(one: Box, other: Box): Box {
+  const [left, top] = [Math.min(one.x, other.x), Math.min(one.y, other.y)];
+  const [right, bottom] = [Math.max(one.x + one.width, other.x + other.width), Math.max(one.y + one.height, other.y + other.height)];
+  return Box.of(one.label, { x: left, y: top, width: right - left, height: bottom - top });
 }
+
+/** One box per id: around all its sampled boxes (its envelope over the shot, so the way between samples counts too). */
+function joined(boxes: readonly Readonly<{ id: string; box: Box }>[]): Box[] {
+  const byId = new Map<string, Box>();
+  boxes.forEach(({ id, box }) => {
+    const known = byId.get(id);
+    byId.set(id, known ? around(known, box) : box);
+  });
+  return [...byId.values()];
+}
+
+/** Every face the shot sees: each figure's head and each animal extra's (cast animals are figures), one envelope each. */
+const facesOf = (geometry: ShotGeometry): Box[] => joined([
+  ...geometry.figures.map(({ id, head }) => ({ id, box: head })),
+  ...geometry.elements.flatMap(({ id, head }) => (head ? [{ id, box: head }] : [])),
+]);
+
+/** The boxes a shot frames, one envelope each: its characters' heads, or its element (an insert). */
+const subjectOf = (who: readonly string[], geometry: ShotGeometry): Box[] => joined([
+  ...geometry.figures.filter(({ id }) => who.includes(id)).map(({ id, head }) => ({ id, box: head })),
+  ...geometry.elements.filter(({ id }) => who.includes(id)).map(({ id, box }) => ({ id, box })),
+]);
+
+const capOf = (shot: CappedShot, scene: ShotScene): number =>
+  Math.min(SHOT_ZOOM_CAPS[shot.type], shot.cap ?? Infinity, scene.raster ? RASTER_ZOOM_CAP : Infinity);
 
 /**
- * The framing of a planned shot (W2): its region filled as its type asks, capped by `SHOT_ZOOM_CAPS` (and `cap`), and centred.
- * When a face (a character's or an animal's) would touch a keep-out box or a frame edge: shift y, else zoom out, else
- * wide (`fell`). A subject with no box gives wide (`fell`).
+ * The framing of a planned shot (W2): its region filled as its type asks, capped by `SHOT_ZOOM_CAPS` (and `cap`, and
+ * `RASTER_ZOOM_CAP` on a raster background), and centred. The subject stays wholly inside the frame and off the text;
+ * every other face (a character's or an animal's) stays off the text but may be cropped by an edge. When that fails:
+ * shift x and y within the slack, else zoom out, else wide (`fell`). A subject with no box gives wide (`fell`).
  */
 export function frameShot(shot: CappedShot, geometry: ShotGeometry, scene: ShotScene): ShotFit {
   const rule = SHOT_REGIONS[shot.type];
   if (!rule) return WIDE;
   const region = rule.region(shot.who, geometry);
   if (!region) return FELL;
-  const plan: Plan = { region, heads: facesOf(geometry), subject: subjectOf(shot.who, geometry), scene };
-  const zoom = Math.max(1, Math.min(SHOT_ZOOM_CAPS[shot.type], shot.cap ?? Infinity, zoomFor(region, rule.fill, scene.aspect)));
+  const plan: Plan = { region, faces: facesOf(geometry), subject: subjectOf(shot.who, geometry), scene };
+  const zoom = Math.max(1, Math.min(capOf(shot, scene), zoomFor(region, rule.fill, scene.aspect)));
   const asked = fitAt(zoom, plan);
   return asked ? { framing: asked, fell: false } : zoomedOut(zoom, plan);
 }
