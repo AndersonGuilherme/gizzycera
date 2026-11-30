@@ -1,5 +1,5 @@
 import { Beats } from '../timeline/Beats.ts';
-import type { ResolvedScene, SegmentJson, VideoProps } from '../timeline/VideoProps.ts';
+import type { ResolvedScene, SegmentJson } from '../timeline/VideoProps.ts';
 import type { CameraClock } from '../camera/CameraPace.ts';
 import type { StageEventJson } from '../stage/StageEvents.ts';
 import type { StageTrack } from '../stage/StageTrack.ts';
@@ -86,7 +86,7 @@ export class SceneRuns {
     this.#clock = clock;
   }
 
-  static of(props: VideoProps, clock: VideoClock): SceneRuns {
+  static of(props: Readonly<{ segments: readonly SegmentJson[] }>, clock: VideoClock): SceneRuns {
     const groups = groupByKey(props.segments);
     const runs = groups.map((segments, index) => {
       const from = index === 0 ? 0 : clock.toVideo(segments[0]!.start);

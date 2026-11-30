@@ -4,7 +4,7 @@ import type { Font } from './Font.ts';
 /** Rectangle in video pixels (origin at the top left corner). */
 export type Rectangle = Readonly<{ x: number; y: number; width: number; height: number }>;
 export type BoxText = Readonly<{ text: string; font: Font }>;
-type Content = Readonly<{ label: string; text?: BoxText; fits?: boolean }>;
+type Content = Readonly<{ label: string; text?: BoxText; fitted?: Readonly<{ fits: boolean }> }>;
 
 /** Region an element takes on screen; the label shows up in the `check` messages. */
 export class Box {
@@ -26,10 +26,10 @@ export class Box {
 
   /**
    * A text already fitted by its layout in a shape the box does not describe (turned 90°, inside padding): the box
-   * keeps only whether it fitted.
+   * keeps only whether it fitted, read when asked (a getter there fits the text only when someone asks).
    */
   static fitted(label: string, rectangle: Rectangle, fitted: Readonly<{ fits: boolean }>): Box {
-    return new Box({ ...rectangle }, { label, fits: fitted.fits });
+    return new Box({ ...rectangle }, { label, fitted });
   }
 
   get x(): number {
@@ -66,7 +66,7 @@ export class Box {
 
   /** Without text, there is nothing to fit. */
   textFits(): boolean {
-    if (this.#content.fits !== undefined) return this.#content.fits;
+    if (this.#content.fitted !== undefined) return this.#content.fitted.fits;
     const content = this.#content.text;
     if (!content) return true;
     const fit = TextFit.measure(content.text, content.font, this.width);

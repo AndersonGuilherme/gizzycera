@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, extname, join, resolve } from 'node:path';
 import type { Progress } from '../../application/use-cases/GenerateVoices.ts';
 import type { Problem } from '../../application/use-cases/CheckProject.ts';
+import type { VideoProps } from '../../domain/timeline/VideoProps.ts';
 import { buildTimeline, characterSheet, checkProject, generateVoices, produceVideo, projectRepository, renderVideo } from './composition.ts';
 import { catalogCommand } from './commands/catalogCommand.ts';
 import { convertCommand } from './commands/convertCommand.ts';
@@ -60,6 +61,13 @@ async function check([folder]: readonly string[]): Promise<void> {
   if (errors.length > 0) process.exitCode = 1;
 }
 
+// The shots and how often the video cuts (every shot after the first starts with a cut), when it cuts at all.
+function shotSummary({ shots, totalFrames, fps }: VideoProps): string {
+  if (shots === undefined) return '';
+  const perMinute = (shots.length - 1) / (totalFrames / fps / 60);
+  return `, ${shots.length} planos (${perMinute.toFixed(1)} cortes/min)`;
+}
+
 // The video props as JSON, for a still or the Studio (`--props=output/props.json --public-dir=<pasta>`).
 async function build([folder]: readonly string[]): Promise<void> {
   const path = folderOf(folder, 'build');
@@ -67,7 +75,7 @@ async function build([folder]: readonly string[]): Promise<void> {
   const file = join(path, 'output', 'props.json');
   await mkdir(join(path, 'output'), { recursive: true });
   await writeFile(file, JSON.stringify(props, null, 2), 'utf8');
-  console.log(`linha do tempo: ${props.segments.length} fala(s), ${props.totalFrames} quadros → ${file}`);
+  console.log(`linha do tempo: ${props.segments.length} fala(s), ${props.totalFrames} quadros${shotSummary(props)} → ${file}`);
 }
 
 async function render([folder]: readonly string[]): Promise<void> {

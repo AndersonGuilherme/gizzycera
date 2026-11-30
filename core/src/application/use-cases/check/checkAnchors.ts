@@ -108,9 +108,10 @@ const animalBodies = (rigs: RigCatalog): NonNullable<StageContext['animalBodyOf'
   return body && stance && figureBodyOf({ rig: animal.rig, body, stance: Stance.of(stance) }, spot, { pose: 'neutral' });
 };
 
-function contextOf(project: Project, run: EstimatedRun, facts: StageFacts): StageContext {
-  const bodies = { bodyOf: checkBodies(project, run.base, facts.rigs), animalBodyOf: animalBodies(facts.rigs) };
-  return { aspect: project.aspect(), motion: project.motion(), facts: facts.library, anchorOf: checkAnchors(project, run.base, facts.rigs), ...bodies };
+/** The stage context of a run on `base` (its first scene), with the check's anchors and bodies, held 'neutral'. */
+export function stageContextOf(project: Project, base: ScenarioScene, facts: StageFacts): StageContext {
+  const bodies = { bodyOf: checkBodies(project, base, facts.rigs), animalBodyOf: animalBodies(facts.rigs) };
+  return { aspect: project.aspect(), motion: project.motion(), facts: facts.library, anchorOf: checkAnchors(project, base, facts.rigs), ...bodies };
 }
 
 const planned = new WeakMap<SceneLibrary, WeakMap<EstimatedRun, StageFrames>>();
@@ -119,7 +120,7 @@ const planned = new WeakMap<SceneLibrary, WeakMap<EstimatedRun, StageFrames>>();
 export function plannedRun(project: Project, run: EstimatedRun, facts: StageFacts): StageFrames {
   const runs = planned.get(facts.library) ?? new WeakMap<EstimatedRun, StageFrames>();
   planned.set(facts.library, runs);
-  const known = runs.get(run) ?? StageFrames.of({ base: run.base, events: run.events, ends: run.ends }, contextOf(project, run, facts));
+  const known = runs.get(run) ?? StageFrames.of({ base: run.base, events: run.events, ends: run.ends }, stageContextOf(project, run.base, facts));
   runs.set(run, known);
   return known;
 }

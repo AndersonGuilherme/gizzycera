@@ -71,7 +71,8 @@ export function checkProject(): CheckProject {
 }
 
 export function buildTimeline(folder: string): BuildTimeline {
-  return new BuildTimeline({ store: new DiskVoiceStore(folder), music: musicLibrary() });
+  const shots = { layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new RigCatalogFromRegistry(rigRegistry), library: SCENE_LIBRARY };
+  return new BuildTimeline({ store: new DiskVoiceStore(folder), music: musicLibrary(), shots });
 }
 
 // The Remotion entry point (the compositions), the package public folder (the sound effects) and the package's Chrome

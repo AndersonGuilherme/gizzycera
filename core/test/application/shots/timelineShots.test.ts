@@ -1,0 +1,88 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { stageContextOf } from '../../../src/application/use-cases/check/checkAnchors.ts';
+import { spotsOr } from '../../../src/application/use-cases/check/characterRules.ts';
+import { figuresOf } from '../../../src/application/use-cases/check/coverRules.ts';
+import { runTextBoxesOf } from '../../../src/application/use-cases/check/layoutRule.ts';
+import { timelineShots } from '../../../src/application/use-cases/shots/timelineShots.ts';
+import { Framing } from '../../../src/domain/camera/Framing.ts';
+import { Box } from '../../../src/domain/layout/Box.ts';
+import { Boxes } from '../../../src/domain/layout/Boxes.ts';
+import { coveredFigures, type Figure } from '../../../src/domain/layout/CharacterCover.ts';
+import { framedBox } from '../../../src/domain/layout/framedBox.ts';
+import type { Project } from '../../../src/domain/project/Project.ts';
+import { Placement } from '../../../src/domain/scenario/Placement.ts';
+import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
+import type { ShotJson } from '../../../src/domain/shot/ShotType.ts';
+import { StageFrames } from '../../../src/domain/stage/StageFrames.ts';
+import type { VideoProps } from '../../../src/domain/timeline/VideoProps.ts';
+import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
+import { SceneRuns } from '../../../src/domain/video/SceneRuns.ts';
+import { VideoClock } from '../../../src/domain/video/VideoClock.ts';
+import { built, dialogue, PAIR, shotFacts, shotProject } from './shotFixture.ts';
+
+const shotsFor = async (project: Project): Promise<{ props: VideoProps; shots: ShotJson[] }> => {
+  const props = await built(project, false);
+  return { props, shots: timelineShots(project, props, shotFacts()) };
+};
+
+/** Where each shot ends: the next one's start, or the end of the video's last line. */
+const endOf = (shots: readonly ShotJson[], index: number, props: VideoProps): number => shots[index + 1]?.from ?? props.totalFrames;
+
+test('a calm project with no named shot plans nothing', async () => {
+  assert.deepEqual((await shotsFor(shotProject(dialogue(6)))).shots, []);
+  assert.deepEqual((await shotsFor(shotProject(dialogue(6), { audience: 'general', pacing: 'calm' }))).shots, []);
+});
+
+test('16:9 and 9:16 cut at the same frames to the same types, framed each for its own frame', async () => {
+  const project = shotProject(dialogue(8), { audience: 'general' });
+  const [wide, tall] = [(await shotsFor(project)).shots, (await shotsFor(project.inAspect(AspectRatio.VERTICAL))).shots];
+  assert.deepEqual(tall.map(({ from, type }) => `${type}@${from}`), wide.map(({ from, type }) => `${type}@${from}`));
+  assert.notDeepEqual(tall.map(({ framing }) => framing), wide.map(({ framing }) => framing));
+});
+
+const LOW: ScenarioScene = { ...PAIR, characters: [{ character: 'a', position: { x: 0.3, y: 0.78 } }, { character: 'b', position: { x: 0.7, y: 0.6 } }] };
+
+// A framed head only: the W2 rule is about faces, and a head out of the frame shows no face.
+const framedHeads = (figures: readonly Figure[], framing: Framing, aspect: AspectRatio): Figure[] =>
+  figures.map((figure) => framedBox(figure.head, framing, aspect))
+    .filter((head) => head.overlaps(Box.of('quadro', { x: 0, y: 0, width: aspect.width(), height: aspect.height() })))
+    .map((head) => ({ id: head.label, head, body: Box.of(head.label, { x: head.x, y: head.y, width: 0, height: 0 }) }));
+
+test('9:16 with a figure standing low: no shot puts a text over a framed face', async () => {
+  const project = shotProject(dialogue(8, LOW), { audience: 'general', aspect: '9:16' });
+  const { props, shots } = await shotsFor(project);
+  const lines = project.script().lines().each();
+  const figures = figuresOf(project, spotsOr(() => Placement.for(LOW.characters, project.aspect(), undefined)), shotFacts().rigs);
+  assert.ok(shots.some(({ type }) => type !== 'wide'), 'some shot is not wide');
+  shots.forEach((shot, index) => {
+    const spanned = props.segments.filter((segment) => segment.start < endOf(shots, index, props) && shot.from < segment.start + segment.totalDuration);
+    const texts = spanned.reduce((boxes, segment) => {
+      const line = lines.find((each) => each.id() === segment.lineId)!;
+      return boxes.plus(runTextBoxesOf(shotFacts(), { project, line, opensChapter: line === lines[0], sceneType: 'scenario' }, lines[0]!));
+    }, Boxes.empty());
+    const framing = Framing.of({ ...shot.framing, rotation: 0 });
+    assert.deepEqual(coveredFigures(texts, framedHeads(figures, framing, project.aspect())), [], `${shot.type}@${shot.from}`);
+  });
+});
+
+test('a character entering on line 3 gets no shot of its own before it walks in', async () => {
+  const lines = dialogue(8, PAIR, { 2: { moves: [{ who: 'b', path: 'enter-left' }] } });
+  const { props, shots } = await shotsFor(shotProject(lines, { audience: 'general' }));
+  const entrance = props.segments[2]!.start;
+  const early = shots.filter((shot) => shot.from < entrance && (shot.who ?? []).includes('b'));
+  assert.deepEqual(early, []);
+  assert.ok(shots.some((shot) => shot.from >= entrance && (shot.who ?? []).includes('b')), 'b is framed once it is in');
+});
+
+test('a touch: one two-shot on the pair covers the whole contact window', async () => {
+  const project = shotProject(dialogue(8, PAIR, { 3: { touch: { by: 'a', target: 'b', kind: 'touch' } } }), { audience: 'general' });
+  const { props, shots } = await shotsFor(project);
+  const clock = VideoClock.of(props.totalFrames);
+  const run = SceneRuns.of(props, clock).each()[0]!;
+  const [window] = StageFrames.of(run.track!, stageContextOf(project, run.track!.base, shotFacts())).contacts();
+  const [from, to] = [clock.toTimeline(run.from + window!.start), clock.toTimeline(run.from + window!.end)];
+  const covering = shots.filter((shot, index) => shot.from <= from && endOf(shots, index, props) >= to);
+  assert.equal(covering.length, 1, JSON.stringify({ from, to, shots: shots.map((shot) => `${shot.type}@${shot.from}`) }));
+  assert.deepEqual({ type: covering[0]!.type, who: [...(covering[0]!.who ?? [])].sort() }, { type: 'two', who: ['a', 'b'] });
+});

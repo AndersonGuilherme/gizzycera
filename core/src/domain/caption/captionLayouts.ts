@@ -30,10 +30,9 @@ const WORD_PLACES: Readonly<Record<Format, ByAspect<Rectangle>>> = {
 export const WORD_CAPTIONS = {
   rectangle: (aspect: AspectRatio, format: Format): Rectangle => pick(WORD_PLACES, aspect, format),
   caption: (words: Words, aspect: AspectRatio, format: Format): WordCaption => WordCaption.of(words, WORD_CAPTIONS.rectangle(aspect, format).width),
-  box: (text: string, aspect: AspectRatio, format: Format): Box => {
-    const fitted = WORD_CAPTIONS.caption(Words.fromText(text), aspect, format);
-    return Box.fitted(CAPTION_LABEL, WORD_CAPTIONS.rectangle(aspect, format), { fits: fitted.fits() });
-  },
+  // The place does not depend on the text: the words are fitted only when someone asks whether they fit.
+  box: (text: string, aspect: AspectRatio, format: Format): Box =>
+    Box.fitted(CAPTION_LABEL, WORD_CAPTIONS.rectangle(aspect, format), { get fits() { return WORD_CAPTIONS.caption(Words.fromText(text), aspect, format).fits(); } }),
 } as const;
 
 // Blocks, in a dark pill with padding, against the base of their place. Lesson: 16:9 under the content column
