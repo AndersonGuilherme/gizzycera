@@ -26,9 +26,10 @@ const SceneOnScreenView: FC<Readonly<{ run: SceneRun; plan: VideoPlan }>> = ({ r
   const { Component } = sceneRegistry.get(onScreen.scene.type);
   const stateOf = (characterId: string) => plan.timeline.stateOf(CharacterId.of(characterId), Frame.of(onScreen.timelineFrame));
   const { scene, progress, changedAt, camera, stage } = onScreen;
+  const shot = plan.shots.at(run.key, onScreen.timelineFrame);
   return (
     <>
-      <Component scene={scene} aspect={plan.aspect} language={plan.language} progress={progress} changedAt={changedAt} camera={camera} motion={plan.props.motion} cast={plan.props.cast} stateOf={stateOf} stage={stage} />
+      <Component scene={scene} aspect={plan.aspect} language={plan.language} progress={progress} changedAt={changedAt} camera={camera} motion={plan.props.motion} cast={plan.props.cast} stateOf={stateOf} stage={stage} shot={shot} />
       <Overlay drawing={OverlayLayout.forVideo(plan.props, onScreen)} />
     </>
   );

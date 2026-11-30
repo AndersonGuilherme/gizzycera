@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import { Framing, type FramingData } from '../../../src/domain/camera/Framing.ts';
+import { SceneCamera } from '../../../src/domain/scenario/SceneCamera.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
+import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import type { CastMember } from '../../../src/presentation/scenes/SceneRegistry.ts';
 import type { ScenarioOnScreen } from '../../support/scenarioMarkup.tsx';
 
@@ -57,4 +60,22 @@ test('a scenario without shots draws exactly as the committed baseline', async (
   assert.ok(drawn.includes('<svg'), 'the scene draws SVG');
   assert.ok(drawn.includes('transform:translate('), 'the camera moves the world');
   assert.equal(drawn, readFileSync(BASELINE, 'utf8').trimEnd(), 'the drawing without shots changed: compare with the baseline');
+});
+
+const SHOT: FramingData = { zoom: 2, x: 0.2, y: -0.1, rotation: 0 };
+const transformOf = (framing: Framing) => `transform:${framing.cssTransform()}`;
+
+test("in a shot, the world moves by the scene's camera move seen inside the shot", async () => {
+  const { scenarioMarkup } = await markupModule();
+  const drawn = scenarioMarkup({ ...onScreen(40), shot: SHOT });
+  const move = SceneCamera.of(SCENE.camera, { spots: [], aspect: AspectRatio.of('16:9') }).framingAt({ frame: 40, frames: SHAKE_AT });
+  assert.ok(drawn.includes(transformOf(move.inside(Framing.of(SHOT)))), 'the move nested in the shot');
+  assert.ok(!drawn.includes(transformOf(move)), 'not the move alone');
+});
+
+test('a move aimed at a character is left out inside a shot that already frames someone', async () => {
+  const { scenarioMarkup } = await markupModule();
+  const aimed = { ...onScreen(40), scene: { ...SCENE, camera: { type: 'zoom-in', target: 'nina' } } } as const;
+  assert.ok(scenarioMarkup({ ...aimed, shot: SHOT }).includes(transformOf(Framing.of(SHOT))), 'the shot alone');
+  assert.equal(scenarioMarkup({ ...aimed, shot: Framing.neutral() }), scenarioMarkup(aimed), 'a wide shot keeps the aimed move');
 });

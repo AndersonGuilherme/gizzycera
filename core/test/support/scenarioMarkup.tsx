@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Internals } from 'remotion';
 import type { CameraClock } from '../../src/domain/camera/CameraPace.ts';
+import type { FramingData } from '../../src/domain/camera/Framing.ts';
 import type { ScenarioScene } from '../../src/domain/script/Scene.ts';
 import { AspectRatio } from '../../src/domain/values/AspectRatio.ts';
 import { Language } from '../../src/domain/values/Language.ts';
@@ -9,18 +10,18 @@ import { previewState } from '../../src/presentation/remotion/previewState.ts';
 import type { CastMember } from '../../src/presentation/scenes/SceneRegistry.ts';
 import { ScenarioView } from '../../src/presentation/scenes/scenario/ScenarioView.tsx';
 
-/** A scenario as it is on screen in one frame: its scene (with the beats up to then), the camera's clock and the frame. */
-export type ScenarioOnScreen = Readonly<{ scene: ScenarioScene; cast: readonly CastMember[]; aspect: string; frame: number; camera: CameraClock }>;
+/** A scenario as it is on screen in one frame: its scene (with the beats up to then), the camera's clock, the frame and the shot (if any). */
+export type ScenarioOnScreen = Readonly<{ scene: ScenarioScene; cast: readonly CastMember[]; aspect: string; frame: number; camera: CameraClock; shot?: FramingData }>;
 
 // Remotion's hooks (useCurrentFrame) outside a composition: allowed, on a timeline with no composition (frame 0).
 const TIMELINE = { frame: {}, isPlaying: () => false, isInsideFreeze: false, audioAndVideoTags: { current: [] } };
 
 function Scenario({ view }: Readonly<{ view: ScenarioOnScreen }>) {
-  const { scene, cast, frame, camera } = view;
+  const { scene, cast, frame, camera, shot } = view;
   return (
     <ScenarioView
       scene={scene} aspect={AspectRatio.of(view.aspect)} language={Language.PORTUGUESE} progress={0} camera={camera} cast={cast}
-      stateOf={(id: string) => previewState(id, {}, Frame.of(frame))} stage={{ base: scene, events: [], poses: [], frame }}
+      stateOf={(id: string) => previewState(id, {}, Frame.of(frame))} stage={{ base: scene, events: [], poses: [], frame }} shot={shot}
     />
   );
 }

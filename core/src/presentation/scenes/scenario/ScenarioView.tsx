@@ -1,7 +1,9 @@
 import { useState, type ComponentProps, type FC } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { Framing, type FramingData } from '../../../domain/camera/Framing.ts';
 import { BackgroundSource } from '../../../domain/scenario/BackgroundSource.ts';
 import { SceneCamera } from '../../../domain/scenario/SceneCamera.ts';
+import type { Spot } from '../../../domain/scenario/Placement.ts';
 import type { Background, ScenarioScene } from '../../../domain/script/Scene.ts';
 import type { AspectRatio } from '../../../domain/values/AspectRatio.ts';
 import { Frame } from '../../../domain/values/Time.ts';
@@ -21,6 +23,17 @@ import { useStageWorld } from './stage/useStageWorld.ts';
 function useBackgroundChoice(background: Background) {
   const [imageFailed, setImageFailed] = useState(false);
   return { choice: BackgroundSource.for(background, { imageFailed }), onImageError: () => setImageFailed(true) };
+}
+
+// A shot other than the wide one already frames someone: a move aimed at a character is left out inside it.
+const framesSomeone = (shot: FramingData | undefined): boolean => shot !== undefined && (shot.zoom !== 1 || shot.x !== 0 || shot.y !== 0);
+
+// The scene's camera move, seen inside the planned shot when the video cuts.
+function cameraOf(props: SceneProps<ScenarioScene>, spots: readonly Spot[]): Framing {
+  const { scene, aspect, camera: clock, motion, shot } = props;
+  const json = scene.camera?.target !== undefined && framesSomeone(shot) ? undefined : scene.camera;
+  const move = SceneCamera.of(json, { spots, aspect }, motion).framingAt(clock);
+  return shot ? move.inside(Framing.of(shot)) : move;
 }
 
 // The HUD and the big text stay on the glass: the camera does not move them.
@@ -69,10 +82,10 @@ const StageLights: FC<Readonly<{ framing: ComponentProps<typeof CameraPlane>['fr
  * text, which stay still.
  */
 export const ScenarioView: FC<SceneProps<ScenarioScene>> = (props) => {
-  const { scene, aspect, camera: clock, motion } = props;
+  const { scene, aspect } = props;
   const { choice, onImageError } = useBackgroundChoice(scene.background);
   const stage = useStageWorld(props);
-  const camera = SceneCamera.of(scene.camera, { spots: stage.spots, aspect }, motion).framingAt(clock);
+  const camera = cameraOf(props, stage.spots);
   const background = { choice, camera, aspect, onImageError, sway: stage.sway };
   const effects = { effects: scene.effects ?? [], aspect, frame: Frame.of(useCurrentFrame()) };
   return (

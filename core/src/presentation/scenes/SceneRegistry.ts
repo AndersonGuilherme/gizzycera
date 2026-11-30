@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import type { CameraClock } from '../../domain/camera/CameraPace.ts';
+import type { FramingData } from '../../domain/camera/Framing.ts';
 import type { MotionMode } from '../../domain/camera/MotionMode.ts';
 import type { CharacterState } from '../../domain/character/CharacterState.ts';
 import type { SceneLayout, SceneOfType, SceneType } from '../../domain/layout/LayoutRegistry.ts';
@@ -24,6 +25,7 @@ export type SceneProps<S extends Scene = Scene> = Readonly<{
   cast: readonly CastMember[];
   stateOf: (characterId: string) => CharacterState;
   stage?: StageTrack; // a scenario's elements: its first scene, the stage events and the frame, counted from the start of the scene
+  shot?: FramingData; // the planned shot on screen, which the scene's camera move plays inside (absent: the video does not cut)
 }>;
 
 /** A scene type: the component that draws it and the boxes the `check` verifies (the same domain layout). */
