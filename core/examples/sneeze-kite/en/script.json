@@ -496,6 +496,7 @@
       "chapter": 3,
       "speaker": "narrator",
       "text": "Nina tickled his nose with a little flower.",
+      "pronunciation": "Nina [tickled his nose] with a little flower.",
       "reaction": {
         "expression": "surprised"
       },
@@ -594,7 +595,18 @@
       "hold": {
         "character": "nina",
         "prop": "flower"
-      }
+      },
+      "beats": [
+        {
+          "touch": {
+            "by": "nina",
+            "target": "fofo",
+            "kind": "tickle",
+            "at": "nose",
+            "with": "flower"
+          }
+        }
+      ]
     },
     {
       "id": "11",
@@ -606,6 +618,13 @@
       "look": "camera",
       "reaction": {
         "expression": "excited"
+      },
+      "touch": {
+        "by": "nina",
+        "target": "fofo",
+        "kind": "tickle",
+        "at": "nose",
+        "with": "flower"
       }
     },
     {
@@ -1036,6 +1055,12 @@
           "strength": 0.4,
           "from": "left"
         }
+      },
+      "holdHands": {
+        "between": [
+          "nina",
+          "fofo"
+        ]
       }
     },
     {
@@ -1043,97 +1068,21 @@
       "chapter": 4,
       "speaker": "nina",
       "text": "Will you play with us again tomorrow?",
-      "pose": "explain",
+      "pronunciation": "[Will you play with us again tomorrow?]",
       "expression": "happy",
       "look": "other",
       "reaction": {
         "expression": "happy",
         "look": "other"
       },
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "night-sky"
-        },
-        "characters": [
-          {
-            "character": "nina",
-            "position": "left"
-          },
-          {
-            "character": "fofo",
-            "position": "right"
+      "beats": [
+        {
+          "camera": {
+            "type": "follow",
+            "target": "nina"
           }
-        ],
-        "camera": {
-          "type": "follow",
-          "target": "nina"
-        },
-        "effects": [
-          {
-            "type": "fire",
-            "intensity": 0.8
-          },
-          {
-            "type": "particles",
-            "intensity": 0.6,
-            "color": "#fff1a8"
-          },
-          {
-            "type": "vignette",
-            "intensity": 0.5
-          }
-        ],
-        "props": [
-          {
-            "prop": "kite",
-            "id": "nina-kite",
-            "position": {
-              "x": 0.4,
-              "y": 0.24
-            },
-            "motion": "flutter",
-            "scale": 0.6,
-            "layer": "behind",
-            "colors": {
-              "main": "#f28c28",
-              "accent": "#fff1c1",
-              "tail": "#3d9be0"
-            }
-          },
-          {
-            "prop": "kite",
-            "id": "pino-kite",
-            "position": {
-              "x": 0.5,
-              "y": 0.34
-            },
-            "motion": "flutter",
-            "scale": 0.6,
-            "layer": "behind"
-          },
-          {
-            "prop": "kite",
-            "id": "kite-3",
-            "position": {
-              "x": 0.6,
-              "y": 0.22
-            },
-            "motion": "flutter",
-            "scale": 0.6,
-            "layer": "behind",
-            "colors": {
-              "main": "#3d9be0",
-              "accent": "#f6e7c8",
-              "tail": "#f2b134"
-            }
-          }
-        ],
-        "wind": {
-          "strength": 0.4,
-          "from": "left"
         }
-      }
+      ]
     },
     {
       "id": "18",
