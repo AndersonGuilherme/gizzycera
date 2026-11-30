@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NO_RENDER, reduceRender, renderOf, type RenderJobState } from '../../src/renderer/state/renderJob.ts';
+import { NO_RENDER, otherRender, reduceRender, renderOf, type RenderJobState } from '../../src/renderer/state/renderJob.ts';
 
 const FILES = { video: '/p/output/video.mp4', captions: '/p/output/captions.srt' };
 const run = (events: Parameters<typeof reduceRender>[1][]) => events.reduce(reduceRender, NO_RENDER);
@@ -56,4 +56,24 @@ test('a late progress step of a render that just vanished does not bring it back
   assert.equal(reduceRender(gone, { type: 'progress', folder: '/p', aspect: '16:9', fraction: 1 }), gone);
   const other = reduceRender(gone, { type: 'progress', folder: '/q', aspect: '9:16', fraction: 0.2 });
   assert.deepEqual(renderOf(other, '/q'), { status: 'running', aspect: '9:16', fraction: 0.2 });
+});
+
+test("a cut's render is the view of that cut only: the video's card and the other cuts see it as another render", () => {
+  const started = run([{ type: 'started', folder: '/p', aspect: '9:16', cut: { part: 2 } }]);
+  assert.deepEqual(renderOf(started, '/p', { part: 2 }), { status: 'running', aspect: '9:16', fraction: null });
+  assert.deepEqual(renderOf(started, '/p'), { status: 'idle' });
+  assert.deepEqual(renderOf(started, '/p', { part: 1 }), { status: 'idle' });
+  assert.deepEqual(otherRender(started, '/p'), { folder: '/p', aspect: '9:16', cut: { part: 2 } });
+  assert.equal(otherRender(started, '/p', { part: 2 }), null);
+  const halfway = reduceRender(started, { type: 'progress', folder: '/p', aspect: '9:16', cut: { part: 2 }, fraction: 0.5 });
+  assert.deepEqual(renderOf(halfway, '/p', { part: 2 }), { status: 'running', aspect: '9:16', fraction: 0.5 });
+  const done = reduceRender(halfway, { type: 'rendered', folder: '/p', aspect: '9:16', cut: { part: 2 }, files: FILES });
+  assert.deepEqual(renderOf(done, '/p', { part: 2 }), { status: 'done', aspect: '9:16', files: FILES });
+  assert.equal(otherRender(done, '/p'), null, 'an ended render blocks nothing');
+});
+
+test('a full episode render found again after a reload keeps its cut', () => {
+  const attached = run([{ type: 'attached', status: { folder: '/p', aspect: '16:9', cut: { full: true }, fraction: 0.2 } }]);
+  assert.deepEqual(renderOf(attached, '/p', { full: true }), { status: 'running', aspect: '16:9', fraction: 0.2 });
+  assert.deepEqual(otherRender(attached, '/q'), { folder: '/p', aspect: '16:9', cut: { full: true } });
 });

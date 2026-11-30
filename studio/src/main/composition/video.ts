@@ -7,6 +7,8 @@ import { DiskMediaFiles } from '../adapters/media/DiskMediaFiles.ts';
 import { RehearsalShell } from '../adapters/rehearsal/RehearsalShell.ts';
 import { GizzyMusicPack } from '../adapters/video/GizzyMusicPack.ts';
 import { GizzyVideoCore } from '../adapters/video/GizzyVideoCore.ts';
+import { GizzyEpisodeCore } from '../adapters/video/GizzyEpisodeCore.ts';
+import { EpisodeService } from '../services/EpisodeService.ts';
 import { DiskProjects } from '../adapters/DiskProjects.ts';
 import type { FolderGrants } from '../services/FolderGrants.ts';
 import type { FolderQueue } from '../services/FolderQueue.ts';
@@ -22,9 +24,9 @@ type Parts = Readonly<{ grants: FolderGrants; served: ServedFolders; slot: Windo
 // Rehearsal mode renders for real, but only the first second, and the desktop requests go to a log in the home.
 const REHEARSAL_FRAMES = 30;
 
-type VideoServices = Readonly<{ video: RenderService; videoStage: VideoService; music: MusicService }>;
+type VideoServices = Readonly<{ video: RenderService; videoStage: VideoService; music: MusicService; episode: EpisodeService }>;
 
-/** The render and the Video stage, sharing one montage service ("montar" before the preview and before the render), and the music picker. */
+/** The render and the Video stage, sharing one montage service ("montar" before the preview and before the render), the music picker and the episode panel. */
 export function videoServicesOf({ grants, served, slot, saves, rehearsal, home }: Parts): VideoServices {
   const core = new GizzyVideoCore(rehearsal ? { frames: REHEARSAL_FRAMES } : {});
   const files = new DiskMediaFiles();
@@ -37,5 +39,6 @@ export function videoServicesOf({ grants, served, slot, saves, rehearsal, home }
   };
   const disk = new DiskProjects();
   const music = new MusicService({ pack: new GizzyMusicPack(), picker: new DialogMusicPicker(() => slot.current()), files, grants, disk, saves, serve: (folder) => void served.serve(folder) });
-  return { video: new RenderService({ core, build, files, grants, progress }), videoStage: new VideoService({ core, build, files, shell, grants, disk, saves }), music };
+  const episode = new EpisodeService({ core: new GizzyEpisodeCore(), files, grants, saves });
+  return { video: new RenderService({ core, build, files, grants, progress }), videoStage: new VideoService({ core, build, files, shell, grants, disk, saves }), music, episode };
 }

@@ -12,11 +12,14 @@ import portugueseAi from './ai.pt-BR.json' with { type: 'json' };
 import englishAi from './ai.en.json' with { type: 'json' };
 import portugueseMusic from './music.pt-BR.json' with { type: 'json' };
 import englishMusic from './music.en.json' with { type: 'json' };
+import portugueseEpisode from './episode.pt-BR.json' with { type: 'json' };
+import englishEpisode from './episode.en.json' with { type: 'json' };
 
 // One file per area (the first run and Settings; the projects, the idea and the script; the cast, scenarios and voices;
-// the video; the guided tours and the folded lines; the Script tab's AI and its drafts; the music), merged per language.
-const portuguese = { ...portugueseBase, ...portugueseScript, ...portugueseMedia, ...portugueseVideo, ...portugueseTour, ...portugueseAi, ...portugueseMusic };
-const english = { ...englishBase, ...englishScript, ...englishMedia, ...englishVideo, ...englishTour, ...englishAi, ...englishMusic };
+// the video; the guided tours and the folded lines; the Script tab's AI and its drafts; the music; the episode in parts),
+// merged per language.
+const portuguese = { ...portugueseBase, ...portugueseScript, ...portugueseMedia, ...portugueseVideo, ...portugueseTour, ...portugueseAi, ...portugueseMusic, ...portugueseEpisode };
+const english = { ...englishBase, ...englishScript, ...englishMedia, ...englishVideo, ...englishTour, ...englishAi, ...englishMusic, ...englishEpisode };
 
 /** The interface languages; pt-BR is the default until Settings (S2) lets the person choose. */
 export type InterfaceLanguage = 'pt-BR' | 'en';

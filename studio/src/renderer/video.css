@@ -66,3 +66,14 @@
 .music-track-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
 .music-volume input { width: 100%; accent-color: var(--chalk-yellow); }
 .line-music .music-picker { margin-top: 8px; }
+.episode-card h2 { margin: 0 0 4px; font-size: 18px; }
+.episode-card > p { margin: 0 0 10px; }
+.part-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.part-row { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid rgba(243, 239, 226, 0.12); }
+.part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+.part-head .badge { font-size: 11px; }
+.cut-render { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.cut-render h3 { margin: 0; font-size: 14px; }
+.cut-render .status { margin: 0; font-size: 13px; }
+.episode-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 8px; }
+.episode-footer p { margin: 0; }

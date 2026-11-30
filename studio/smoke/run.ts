@@ -16,6 +16,7 @@ import { devtools, poll, type Page } from './devtools.ts';
 import { castStage, scenariosStage, storyProject, voicesStage } from './mediaSteps.ts';
 import { castRepairs } from './bugs1Steps.ts';
 import { videoStage } from './videoSteps.ts';
+import { episodeStage } from './episodeSteps.ts';
 import { firstTour, foldedLines, tourAgain, tourInEnglish } from './s6Steps.ts';
 import { brokenScript, duplicateAndTrash, editLines, failAndCancel, generateWithAi, inEnglish, projectsList, undoMoveAndScene, writeByHand } from './scriptSteps.ts';
 import { scriptAi, scriptAiInEnglish } from './w3Steps.ts';
@@ -274,6 +275,7 @@ async function smoke(): Promise<void> {
   await foldedLines(context);
   await mediaStages(page);
   await videoStage({ page, shoot, home: HOME }, FOLDER);
+  await episodeStage({ page, shoot, home: HOME }, FOLDER);
   await secondLaunch(page);
   await settings(page);
   await tourInEnglish(context);

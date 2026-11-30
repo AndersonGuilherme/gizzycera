@@ -11,6 +11,7 @@ import type { StageProps } from '../project/ProjectScreen.tsx';
 import { MissingPanel } from './MissingPanel.tsx';
 import { MontageFailure } from './MontageFailure.tsx';
 import { MusicCard } from './MusicCard.tsx';
+import { EpisodeCard } from './EpisodeCard.tsx';
 import { PacingChoice } from './PacingChoice.tsx';
 import { PreviewPlayer } from './PreviewPlayer.tsx';
 import { RenderCard } from './RenderCard.tsx';
@@ -74,6 +75,7 @@ function Stage({ api, document, load, onStage }: Loaded) {
         <MissingPanel document={document} onStage={onStage} />
         <VideoCheck document={document} onLine={(lineId) => onStage('script', lineId)} />
         <MusicCard api={api} document={document} load={load} />
+        <EpisodeCard api={api} document={document} load={load} onStage={onStage} />
         <section className="card"><RenderCard api={api} document={document} onRendered={reload} /></section>
       </aside>
     </div>

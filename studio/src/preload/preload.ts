@@ -55,7 +55,7 @@ const gizzy: GizzyApi = {
     trash: (folder) => call('drafts.trash', { folder }),
   },
   video: {
-    render: (folder, aspect) => call('video.render', { folder, aspect }),
+    render: (folder, aspect, cut) => call('video.render', cut ? { folder, aspect, cut } : { folder, aspect }),
     cancel: (folder) => call('video.cancel', { folder }),
     status: () => call('video.status', {}),
     onProgress: listen(RENDER_PROGRESS_EVENT),
@@ -67,6 +67,11 @@ const gizzy: GizzyApi = {
     openFolder: (folder) => call('video.openFolder', { folder }),
     copyCaptions: (folder, aspect) => call('video.copyCaptions', { folder, aspect }),
     exportCaptions: (folder, aspect) => call('video.exportCaptions', { folder, aspect }),
+  },
+  episode: {
+    read: (folder) => call('episode.read', { folder }),
+    publish: (folder, part) => call('episode.publish', { folder, part }),
+    save: (folder, episode) => call('episode.save', { folder, episode }),
   },
   music: {
     catalog: (folder) => call('music.catalog', { folder }),

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VIDEO_SCHEMAS } from '../../../src/main/ipc/videoSchemas.ts';
+import { EPISODE_SCHEMAS } from '../../../src/main/ipc/episodeSchemas.ts';
 
 test('the Video channels take a folder and an aspect, never a file path nor another field', () => {
   assert.equal(VIDEO_SCHEMAS['video.preview'].safeParse({ folder: '/p' }).success, true);
@@ -32,4 +33,19 @@ test('the music is false, a track or an own file with a volume of 0.5 to 1.5, or
   assert.deepEqual([ok(true), ok({ track: '' }), ok({ volume: 2 }), ok({ volume: 0.4 }), ok({ track: 'a', loop: true })], [false, false, false, false, false]);
   assert.equal(VIDEO_SCHEMAS['music.catalog'].safeParse({ folder: '/p' }).success, true);
   assert.equal(VIDEO_SCHEMAS['music.importFile'].safeParse({ folder: '/p', path: '/home/ana/song.mp3' }).success, false, 'the window never names the file: the dialog in main does');
+});
+
+test('a render may name a cut of an episode (a part from 1, or the full episode); nothing else', () => {
+  const ok = (cut: unknown) => VIDEO_SCHEMAS['video.render'].safeParse({ folder: '/p', aspect: '9:16', cut }).success;
+  assert.deepEqual([ok({ part: 2 }), ok({ full: true })], [true, true]);
+  assert.deepEqual([ok({ part: 0 }), ok({ part: 1.5 }), ok({ full: false }), ok({ part: 1, full: true }), ok('part-1')], [false, false, false, false, false]);
+});
+
+test('the episode channels take a folder, a part number and an episode for core to check (not too large)', () => {
+  assert.equal(EPISODE_SCHEMAS['episode.read'].safeParse({ folder: '/p' }).success, true);
+  assert.equal(EPISODE_SCHEMAS['episode.publish'].safeParse({ folder: '/p', part: 1 }).success, true);
+  assert.equal(EPISODE_SCHEMAS['episode.publish'].safeParse({ folder: '/p', part: '1' }).success, false);
+  assert.equal(EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p', episode: { version: 1, parts: [] } }).success, true);
+  assert.equal(EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p' }).success, false, 'an episode is required');
+  assert.equal(EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p', episode: { text: 'x'.repeat(200_001) } }).success, false);
 });

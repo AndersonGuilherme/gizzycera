@@ -1,5 +1,6 @@
 import type { KeyCheck, KeyProvider, KeysStatus, KeyStorage } from './accounts.ts';
-import type { Aspect, RenderedFiles, RenderJobStatus, RenderProgress, Result } from './contract.ts';
+import type { Aspect, RenderCut, RenderedFiles, RenderJobStatus, RenderProgress, Result } from './contract.ts';
+import type { EpisodeDocument } from './episode.ts';
 import type { FolderSource, Settings, SettingsPatch, TourId } from './settings.ts';
 import type { GpuStatus, ModelsStatus, SetupTask, TaskProgress } from './setup.ts';
 import type { GeneratedScript, IdeaFields, Portraits, Presets, ProjectListing, ScriptEstimate, ScriptProgress } from './projects.ts';
@@ -54,7 +55,8 @@ export type GizzyApi = MediaApi & Readonly<{
     trash(folder: string): Reply<true>;
   }>;
   video: Readonly<{
-    render(folder: string, aspect: Aspect): Reply<RenderedFiles>;
+    /** `cut`: an episode's part (9:16) or full episode (16:9) instead of the video as it is. */
+    render(folder: string, aspect: Aspect, cut?: RenderCut): Reply<RenderedFiles>;
     /** Cancels the render of that folder (false when that folder is not rendering). */
     cancel(folder: string): Reply<boolean>;
     /** The render running now (another screen or project may have started it), or null. */
@@ -74,6 +76,12 @@ export type GizzyApi = MediaApi & Readonly<{
     openFolder(folder: string): Reply<true>;
     copyCaptions(folder: string, aspect: Aspect): Reply<true>;
     exportCaptions(folder: string, aspect: Aspect): Reply<string | null>;
+  }>;
+  /** The parts of a long video (episode.json): read (null without one), a part marked published, the episode written. */
+  episode: Readonly<{
+    read(folder: string): Reply<EpisodeDocument | null>;
+    publish(folder: string, part: number): Reply<EpisodeDocument>;
+    save(folder: string, episode: unknown): Reply<true>;
   }>;
   /** The music pack for a project and the person's own file, copied into the project. */
   music: Readonly<{

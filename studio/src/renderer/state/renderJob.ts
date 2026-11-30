@@ -1,6 +1,7 @@
-import type { Aspect, Failure, RenderedFiles, RenderJobStatus } from '../../shared/contract.ts';
+import type { Aspect, Failure, RenderCut, RenderedFiles, RenderJobStatus } from '../../shared/contract.ts';
 
-type Named = Readonly<{ folder: string; aspect: Aspect }>;
+/** A render's name: its folder, its aspect and, for an episode, its cut (a part or the full episode). */
+export type Named = Readonly<{ folder: string; aspect: Aspect; cut?: RenderCut }>;
 
 /** The render of the window: none, running (`fraction` null while it prepares), or how it ended. */
 export type RenderJob =
@@ -34,7 +35,9 @@ export const NO_RENDER: RenderJobState = { job: { status: 'none' }, ended: { fol
 type EventOf<Type extends RenderEvent['type']> = Extract<RenderEvent, { type: Type }>;
 type Reducers = { readonly [Type in RenderEvent['type']]: (state: RenderJobState, event: EventOf<Type>) => RenderJobState };
 
-const running = (state: RenderJobState, { folder, aspect }: Named, fraction: number | null): RenderJobState => ({ ...state, job: { status: 'running', folder, aspect, fraction } });
+// Only the name of an event (not its type, files or fraction); no `cut` key when the render has none.
+const nameOf = ({ folder, aspect, cut }: Named): Named => (cut ? { folder, aspect, cut } : { folder, aspect });
+const running = (state: RenderJobState, named: Named, fraction: number | null): RenderJobState => ({ ...state, job: { status: 'running', ...nameOf(named), fraction } });
 const ended = (state: RenderJobState, job: Exclude<RenderJob, { status: 'none' | 'running' }>): RenderJobState => ({ job, ended: { folder: job.folder, count: state.ended.count + 1 } });
 // A late step of the render that ended last (it may arrive after its end, or after it vanished) changes nothing.
 const isLate = ({ job, ended }: RenderJobState, { folder }: Named) => job.status !== 'running' && ended.count > 0 && ended.folder === folder;
@@ -51,9 +54,9 @@ const REDUCERS: Reducers = {
   started: (state, event) => running(state, event, null),
   progress: progressed,
   attached: (state, { status }) => (status ? running(state, status, status.fraction) : state),
-  rendered: (state, { folder, aspect, files }) => ended(state, { status: 'done', folder, aspect, files }),
-  cancelled: (state, { folder, aspect }) => ended(state, { status: 'cancelled', folder, aspect }),
-  failed: (state, { folder, aspect, failure }) => ended(state, { status: 'failed', folder, aspect, failure }),
+  rendered: (state, event) => ended(state, { status: 'done', ...nameOf(event), files: event.files }),
+  cancelled: (state, event) => ended(state, { status: 'cancelled', ...nameOf(event) }),
+  failed: (state, event) => ended(state, { status: 'failed', ...nameOf(event), failure: event.failure }),
   vanished,
 };
 
@@ -70,8 +73,18 @@ const VIEWS: { readonly [Status in RenderJob['status']]: (job: Extract<RenderJob
   failed: ({ failure }) => ({ status: 'idle', failure }),
 };
 
-/** The render as the card of `folder` shows it: idle unless the render is that folder's. */
-export function renderOf({ job }: RenderJobState, folder: string): RenderView {
-  if (job.status === 'none' || job.folder !== folder) return { status: 'idle' };
+/** One key per render of a folder: the video as it is, a part, or the full episode. */
+const cutKey = (cut: RenderCut | undefined) => (cut === undefined ? 'video' : JSON.stringify(cut));
+const isOf = (job: Named, folder: string, cut: RenderCut | undefined) => job.folder === folder && cutKey(job.cut) === cutKey(cut);
+
+/** The render as the card of `folder` (and `cut`: a part or the full episode) shows it: idle unless the render is that one. */
+export function renderOf({ job }: RenderJobState, folder: string, cut?: RenderCut): RenderView {
+  if (job.status === 'none' || !isOf(job, folder, cut)) return { status: 'idle' };
   return (VIEWS[job.status] as (job: RenderJob) => RenderView)(job);
+}
+
+/** The running render that is not the card's own (another project, or another cut of this one), which blocks it; or null. */
+export function otherRender({ job }: RenderJobState, folder: string, cut?: RenderCut): Named | null {
+  if (job.status !== 'running' || isOf(job, folder, cut)) return null;
+  return nameOf(job);
 }

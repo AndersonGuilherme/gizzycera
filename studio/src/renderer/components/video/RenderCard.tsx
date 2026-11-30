@@ -3,7 +3,8 @@ import type { Failure, Result } from '../../../shared/contract.ts';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
 import type { VideoDocument } from '../../../shared/video.ts';
 import { useTranslate } from '../../i18n.ts';
-import { renderOf, type RenderJobState, type RenderView } from '../../state/renderJob.ts';
+import { otherRender, renderOf, type Named, type RenderView } from '../../state/renderJob.ts';
+import { BusyNote } from './EpisodeRender.tsx';
 import { useRenderJobTools } from '../../state/useRenderJob.ts';
 import { FailurePanel } from '../FailurePanel.tsx';
 import { RenderPanel } from '../RenderPanel.tsx';
@@ -72,15 +73,14 @@ function useReloadOnEnd(folder: string, onRendered: () => void): void {
   }, [state.ended, folder]);
 }
 
-// The folder of a render running for another project, which blocks this one's.
-const otherRendering = ({ job }: RenderJobState, folder: string) => (job.status === 'running' && job.folder !== folder ? job.folder : null);
-const isBlocked = (document: VideoDocument, other: string | null) => document.montage === null || document.check.errors.length > 0 || other !== null;
+// A render running for another project or for a cut of this one's episode blocks this one's.
+const isBlocked = (document: VideoDocument, other: Named | null) => document.montage === null || document.check.errors.length > 0 || other !== null;
 const failureOf = (render: RenderView) => (render.status === 'idle' ? render.failure : undefined);
 
-function BlockedNote({ document, other }: Readonly<{ document: VideoDocument; other: string | null }>) {
+function BlockedNote({ document, other }: Readonly<{ document: VideoDocument; other: Named | null }>) {
   const translate = useTranslate();
-  const reason = other === null ? (document.montage ? 'video.blockedByCheck' : 'video.blockedByMontage') : 'video.otherRendering';
-  return <p className="muted small" data-testid="render-blocked">{translate(reason, { folder: other ?? '' })}</p>;
+  if (other) return <BusyNote folder={document.folder} other={other} testId="render-blocked" />;
+  return <p className="muted small" data-testid="render-blocked">{translate(document.montage ? 'video.blockedByCheck' : 'video.blockedByMontage')}</p>;
 }
 
 /**
@@ -93,7 +93,7 @@ export function RenderCard({ api, document, onRendered }: Props) {
   const { state, start, cancel } = useRenderJobTools();
   useReloadOnEnd(document.folder, onRendered);
   const render = renderOf(state, document.folder);
-  const other = otherRendering(state, document.folder);
+  const other = otherRender(state, document.folder);
   const blocked = isBlocked(document, other);
   const failure = failureOf(render);
   return (

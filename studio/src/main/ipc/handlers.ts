@@ -13,6 +13,7 @@ import type { ScenarioService } from '../services/media/ScenarioService.ts';
 import type { VoiceService } from '../services/media/VoiceService.ts';
 import type { VideoService } from '../services/video/VideoService.ts';
 import type { MusicService } from '../services/music/MusicService.ts';
+import type { EpisodeService } from '../services/EpisodeService.ts';
 import type { FolderGrants } from '../services/FolderGrants.ts';
 import type { ServedFolders } from '../services/media/ServedFolders.ts';
 import { FolderJobs } from '../services/FolderJobs.ts';
@@ -20,6 +21,7 @@ import { folderJobsGuard } from './folderJobsGuard.ts';
 import { mediaHandlers } from './mediaHandlers.ts';
 import { projectHandlers, scriptAiHandlers, scriptHandlers } from './projectHandlers.ts';
 import { videoHandlers } from './videoHandlers.ts';
+import { episodeHandlers } from './episodeHandlers.ts';
 import type { Handlers } from './registry.ts';
 
 export type Services = Readonly<{
@@ -35,6 +37,8 @@ export type Services = Readonly<{
   videoStage: VideoService;
   /** The music picker: the pack for a project and the person's own file. */
   music: MusicService;
+  /** The episode panel: the parts of a long video, published or changed since. */
+  episode: EpisodeService;
   keys: KeyService;
   settings: SettingsService;
   setup: SetupService;
@@ -56,6 +60,7 @@ export function handlersOf(services: Services): Handlers {
     ...scriptHandlers(ideas, script),
     ...scriptAiHandlers(services.scriptAi, services.drafts),
     ...videoHandlers(video, services.videoStage, services.music),
+    ...episodeHandlers(services.episode),
     ...keyHandlers(keys),
     ...settingsHandlers(settings),
     'gpu.status': () => setup.gpu(),

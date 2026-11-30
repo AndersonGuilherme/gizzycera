@@ -12,6 +12,7 @@ import type { VoiceChannels } from './voices.ts';
 import type { VideoChannels } from './video.ts';
 import type { MusicChannels } from './music.ts';
 import type { ScriptAiChannels } from './scriptAi.ts';
+import type { EpisodeChannels } from './episode.ts';
 
 export { KEY_PROVIDERS, type KeyProvider } from './accounts.ts';
 
@@ -33,10 +34,12 @@ export type CheckProblem = Readonly<{ line: string; message: string }>;
 export type CheckReport = Readonly<{ errors: readonly CheckProblem[]; warnings: readonly CheckProblem[] }>;
 
 export type RenderedFiles = Readonly<{ video: string; captions: string }>;
-/** One progress step of the running render, naming it (its folder and aspect). */
-export type RenderProgress = Readonly<{ folder: string; aspect: Aspect; fraction: number }>;
-/** The render running in the main process: its folder, aspect and progress (null while it prepares, before a frame). */
-export type RenderJobStatus = Readonly<{ folder: string; aspect: Aspect; fraction: number | null }>;
+/** What of an episode to render: one part (a 9:16 cut of its timeline) or the full episode (16:9); none: the video as it is. */
+export type RenderCut = Readonly<{ part: number }> | Readonly<{ full: true }>;
+/** One progress step of the running render, naming it (its folder, aspect and, for an episode, its cut). */
+export type RenderProgress = Readonly<{ folder: string; aspect: Aspect; cut?: RenderCut; fraction: number }>;
+/** The render running in the main process: its folder, aspect, cut and progress (null while it prepares, before a frame). */
+export type RenderJobStatus = Readonly<{ folder: string; aspect: Aspect; cut?: RenderCut; fraction: number | null }>;
 
 type Channel<Request, Response> = Readonly<{ request: Request; response: Response }>;
 type Nothing = Readonly<Record<string, never>>;
@@ -47,12 +50,12 @@ type TaskRequest = Readonly<{ task: SetupTask }>;
 type IdeaRequest = Readonly<{ idea: IdeaFields }>;
 
 /** Every channel the window may invoke: what it sends and what it gets back (always wrapped in a `Result`). */
-export type Channels = CastChannels & ScenarioChannels & VoiceChannels & VideoChannels & MusicChannels & ScriptAiChannels & Readonly<{
+export type Channels = CastChannels & ScenarioChannels & VoiceChannels & VideoChannels & MusicChannels & ScriptAiChannels & EpisodeChannels & Readonly<{
   'projects.pick': Channel<Nothing, string | null>;
   /** The folder given on the command line (`--project=<folder>`, of this launch or of a later one), or null. */
   'projects.launched': Channel<Nothing, string | null>;
-  /** Renders in that aspect (the other one gets its own files) after "montar" and the check; progress on `video.progress`. */
-  'video.render': Channel<FolderRequest & Readonly<{ aspect: Aspect }>, RenderedFiles>;
+  /** Renders in that aspect (the other one gets its own files), or an episode's cut in its own aspect, after "montar" and the check; progress on `video.progress`. */
+  'video.render': Channel<FolderRequest & Readonly<{ aspect: Aspect; cut?: RenderCut }>, RenderedFiles>;
   /** Cancels the render of that folder (false when it is not rendering). */
   'video.cancel': Channel<FolderRequest, boolean>;
   /** The render running now, if any: a screen shown again (another tab, another project, Settings) re-attaches to it. */

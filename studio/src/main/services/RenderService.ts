@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
-import type { Aspect, RenderedFiles, RenderJobStatus, RenderProgress } from '../../shared/contract.ts';
+import type { Aspect, RenderCut, RenderedFiles, RenderJobStatus, RenderProgress } from '../../shared/contract.ts';
+import { cutAspect } from '../../shared/episode.ts';
 import type { MediaFiles } from '../ports/MediaCore.ts';
 import type { VideoCore } from '../ports/VideoCore.ts';
 import { translate } from '../text.ts';
@@ -17,7 +18,8 @@ type Dependencies = Readonly<{
   progress: (progress: RenderProgress) => void;
   now?: () => Date;
 }>;
-export type RenderRequest = Readonly<{ folder: string; aspect: Aspect }>;
+/** `cut`: a part or the full episode of an episode project, rendered in its own aspect (a part 9:16, the full one 16:9). */
+export type RenderRequest = Readonly<{ folder: string; aspect: Aspect; cut?: RenderCut }>;
 type Running = RenderRequest & Readonly<{ controller: AbortController; work: Promise<unknown> }>;
 
 /** Sends one progress event per whole percent, not one per frame. */
@@ -38,6 +40,9 @@ function failureOfRender(error: unknown, signal: AbortSignal): unknown {
 
 const waited = (milliseconds: number) => new Promise<void>((done) => setTimeout(done, milliseconds));
 
+// The render as it is named everywhere (progress, status): its folder, its aspect (the cut's own) and its cut.
+const namedOf = (folder: string, { aspect, cut }: RenderRequest): RenderRequest => (cut ? { folder, aspect: cutAspect(cut), cut } : { folder, aspect });
+
 /**
  * Renders one video at a time through core, in either aspect (the other one gets its own files), streaming progress
  * that names the render; "montar" and the check in that aspect come first. The running render can be asked for (a
@@ -56,8 +61,9 @@ export class RenderService {
     const folder = this.#dependencies.grants.require(request.folder);
     if (this.#running) throw new StudioError('busy', translate('errors.busy'));
     const controller = new AbortController();
-    const work = this.#run({ folder, aspect: request.aspect }, controller.signal);
-    this.#running = { folder, aspect: request.aspect, controller, work: work.catch(() => undefined) };
+    const named = namedOf(folder, request);
+    const work = this.#run(named, controller.signal);
+    this.#running = { ...named, controller, work: work.catch(() => undefined) };
     this.#fraction = null;
     try {
       return await work;
@@ -68,10 +74,10 @@ export class RenderService {
     }
   }
 
-  /** The render running now (its folder, aspect and progress, null while it prepares), or null. */
+  /** The render running now (its folder, aspect, cut and progress, null while it prepares), or null. */
   status(): RenderJobStatus | null {
     const running = this.#running;
-    return running ? { folder: running.folder, aspect: running.aspect, fraction: this.#fraction } : null;
+    return running ? { ...namedOf(running.folder, running), fraction: this.#fraction } : null;
   }
 
   /** Cancels the render of that folder; false when that folder is not rendering. */
@@ -89,13 +95,16 @@ export class RenderService {
     await Promise.race([running?.work, waited(milliseconds)]);
   }
 
-  async #run({ folder, aspect }: RenderRequest, signal: AbortSignal): Promise<RenderedFiles> {
+  // A cut enters no history: the episode panel lists the parts and the full episode it rendered.
+  async #run(named: RenderRequest, signal: AbortSignal): Promise<RenderedFiles> {
     const { core, build, files, progress, now = () => new Date() } = this.#dependencies;
+    const { folder, aspect, cut } = named;
     const montage = await build.ready(folder, aspect);
     signal.throwIfAborted();
-    const onProgress = percentSteps((fraction) => progress({ folder, aspect, fraction: (this.#fraction = fraction) }));
+    const onProgress = percentSteps((fraction) => progress({ ...named, fraction: (this.#fraction = fraction) }));
     const variant = variantOf(aspect, montage.inspection.projectAspect);
-    const { video, captions, frames } = await core.render(folder, aspect, { signal, onProgress, variant });
+    const { video, captions, frames } = await core.render(folder, aspect, { signal, onProgress, ...(cut ? { cut } : { variant }) });
+    if (cut) return { video, captions };
     const seconds = frames === undefined ? montage.build.seconds : Math.min(frames / montage.build.fps, montage.build.seconds);
     await recordRender(files, folder, { at: now().toISOString(), aspect, seconds, video, captions });
     return { video, captions };

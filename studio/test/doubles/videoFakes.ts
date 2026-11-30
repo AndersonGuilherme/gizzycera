@@ -1,5 +1,6 @@
 import { outputFilesOf } from 'gizzycera-core/src/application/use-cases/RenderVideo.ts';
-import type { Aspect, CheckReport, RenderedFiles } from '../../src/shared/contract.ts';
+import type { Aspect, CheckReport, RenderCut, RenderedFiles } from '../../src/shared/contract.ts';
+import { cutVariant } from '../../src/main/adapters/video/GizzyEpisodeCore.ts';
 import type { DesktopShell } from '../../src/main/ports/DesktopShell.ts';
 import type { StageItems } from '../../src/main/ports/MediaCore.ts';
 import type { VideoBuild, VideoCore, VideoInspection, VideoRenderJob } from '../../src/main/ports/VideoCore.ts';
@@ -27,7 +28,7 @@ export class FakeVideoCore implements VideoCore {
   readonly inspected: Array<Aspect | undefined> = [];
   readonly aspectsRead: string[] = [];
   readonly built: Aspect[] = [];
-  readonly renders: Array<Readonly<{ folder: string; aspect: Aspect; variant?: string }>> = [];
+  readonly renders: Array<Readonly<{ folder: string; aspect: Aspect; variant?: string; cut?: RenderCut }>> = [];
 
   async inspect(_folder: string, aspect: Aspect | undefined): Promise<VideoInspection> {
     this.inspected.push(aspect);
@@ -61,9 +62,9 @@ export class FakeVideoCore implements VideoCore {
   }
 
   async render(folder: string, aspect: Aspect, job: VideoRenderJob): Promise<RenderedFiles & Readonly<{ frames?: number }>> {
-    this.renders.push({ folder, aspect, ...(job.variant ? { variant: job.variant } : {}) });
+    this.renders.push({ folder, aspect, ...(job.variant ? { variant: job.variant } : {}), ...(job.cut ? { cut: job.cut } : {}) });
     await this.renderWith(job);
-    const { video, captions } = outputFilesOf(job.variant);
+    const { video, captions } = outputFilesOf(job.cut ? cutVariant(job.cut) : job.variant);
     const files = { video: `${folder}/${video}`, captions: `${folder}/${captions}` };
     return this.renderedFrames === undefined ? files : { ...files, frames: this.renderedFrames };
   }

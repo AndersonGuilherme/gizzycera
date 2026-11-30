@@ -5,6 +5,7 @@ import { DEVICES, IMAGE_PROVIDERS, INTERFACE_LANGUAGES, REMOTION_LICENSES, TEXT_
 import { SETUP_TASKS } from '../../shared/setup.ts';
 import { MEDIA_SCHEMAS } from './mediaSchemas.ts';
 import { VIDEO_SCHEMAS } from './videoSchemas.ts';
+import { EPISODE_SCHEMAS } from './episodeSchemas.ts';
 import { IDEA_REQUEST, REVISION_REQUEST, SCENE_REQUEST, SCRIPT_REQUEST } from './scriptSchemas.ts';
 
 // zod's own messages (wrong type, unknown key, invalid option) in the interface language, following its changes.
@@ -29,6 +30,7 @@ const patch = z.object({
 export const REQUEST_SCHEMAS: { readonly [Name in ChannelName]: z.ZodType<RequestOf<Name>> } = {
   ...MEDIA_SCHEMAS,
   ...VIDEO_SCHEMAS,
+  ...EPISODE_SCHEMAS,
   'projects.pick': nothing,
   'projects.launched': nothing,
   'keys.set': z.object({ provider, key: z.string().trim().min(1, { error: () => translate('errors.emptyKey') }).max(4096) }).strict(),

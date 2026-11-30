@@ -129,3 +129,30 @@ test('quitting stops the running render and waits for it, but never longer than 
   assert.ok(Date.now() - started < 1000, 'a render that ignores the cancel does not hold the quit');
   await service.stop(30);
 });
+
+test('a part renders as its cut (9:16) through core: the progress and the status name it; no history entry (the episode panel lists it)', async () => {
+  const progress: RenderProgress[] = [];
+  const { core, files, service } = setup((event) => progress.push(event));
+  let step: (fraction: number) => void = () => undefined;
+  let finish: () => void = () => undefined;
+  core.renderWith = (job) => new Promise<void>((resolve) => ((step = job.onProgress), (finish = resolve)));
+  const running = service.render({ folder: '/p', aspect: '9:16', cut: { part: 2 } });
+  while (core.renders.length === 0) await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(core.renders.at(-1), { folder: '/p', aspect: '9:16', cut: { part: 2 } });
+  assert.deepEqual(service.status(), { folder: '/p', aspect: '9:16', cut: { part: 2 }, fraction: null });
+  step(0.3);
+  assert.deepEqual(service.status(), { folder: '/p', aspect: '9:16', cut: { part: 2 }, fraction: 0.3 });
+  assert.deepEqual(progress, [{ folder: '/p', aspect: '9:16', cut: { part: 2 }, fraction: 0.3 }]);
+  finish();
+  assert.deepEqual(await running, { video: '/p/output/video-part-2.mp4', captions: '/p/output/captions-part-2.srt' });
+  assert.deepEqual(await historyOf(files, '/p'), []);
+});
+
+test("a cut renders in its own aspect (a part 9:16, the full episode 16:9), whatever aspect the request names", async () => {
+  const { core, service } = setup();
+  await service.render({ folder: '/p', aspect: '9:16', cut: { full: true } });
+  assert.deepEqual(core.renders.at(-1), { folder: '/p', aspect: '16:9', cut: { full: true } });
+  assert.deepEqual(core.built.at(-1), '16:9', 'montar and the check run in the aspect of the cut');
+  await service.render({ folder: '/p', aspect: '16:9', cut: { part: 1 } });
+  assert.deepEqual(core.renders.at(-1), { folder: '/p', aspect: '9:16', cut: { part: 1 } });
+});

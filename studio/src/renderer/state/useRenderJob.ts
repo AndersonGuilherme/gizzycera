@@ -1,10 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type MutableRefObject } from 'react';
-import type { Aspect, RenderedFiles, Result } from '../../shared/contract.ts';
+import type { Aspect, RenderCut, RenderedFiles, Result } from '../../shared/contract.ts';
 import type { GizzyApi } from '../../shared/GizzyApi.ts';
-import { NO_RENDER, reduceRender, type RenderEvent, type RenderJobState } from './renderJob.ts';
+import { NO_RENDER, reduceRender, type Named, type RenderEvent, type RenderJobState } from './renderJob.ts';
 
-/** The window's render, kept above every screen: it survives leaving the Video stage, another project or Settings. */
-export type RenderJobTools = Readonly<{ state: RenderJobState; start: (folder: string, aspect: Aspect) => void; cancel: (folder: string) => void }>;
+/**
+ * The window's render, kept above every screen: it survives leaving the Video stage, another project or Settings.
+ * `cut`: an episode's part or full episode (the episode panel's renders), named in every event of that render.
+ */
+export type RenderJobTools = Readonly<{ state: RenderJobState; start: (folder: string, aspect: Aspect, cut?: RenderCut) => void; cancel: (folder: string) => void }>;
 
 export const RenderJobContext = createContext<RenderJobTools | null>(null);
 
@@ -18,7 +21,7 @@ type Dispatch = (event: RenderEvent) => void;
 
 const POLL_MILLISECONDS = 1000;
 
-function outcome(dispatch: Dispatch, named: Readonly<{ folder: string; aspect: Aspect }>, rendered: Result<RenderedFiles>): void {
+function outcome(dispatch: Dispatch, named: Named, rendered: Result<RenderedFiles>): void {
   if (rendered.ok) return dispatch({ type: 'rendered', ...named, files: rendered.value });
   if (rendered.failure.code === 'cancelled') return dispatch({ type: 'cancelled', ...named });
   dispatch({ type: 'failed', ...named, failure: rendered.failure });
@@ -35,12 +38,12 @@ function useWatching(api: GizzyApi, watching: boolean, dispatch: Dispatch): void
 }
 
 function useStart(api: GizzyApi, dispatch: Dispatch, own: MutableRefObject<boolean>) {
-  return useCallback(async (folder: string, aspect: Aspect) => {
+  return useCallback(async (named: Named) => {
     own.current = true;
-    dispatch({ type: 'started', folder, aspect });
-    const rendered = await api.video.render(folder, aspect);
+    dispatch({ type: 'started', ...named });
+    const rendered = await api.video.render(named.folder, named.aspect, named.cut);
     own.current = false;
-    outcome(dispatch, { folder, aspect }, rendered);
+    outcome(dispatch, named, rendered);
   }, [api, dispatch, own]);
 }
 
@@ -53,5 +56,6 @@ export function useRenderJob(api: GizzyApi): RenderJobTools {
   useWatching(api, state.job.status === 'running' && !own.current, dispatch);
   const start = useStart(api, dispatch, own);
   const cancel = useCallback((folder: string) => void api.video.cancel(folder), [api]);
-  return useMemo(() => ({ state, start: (folder: string, aspect: Aspect) => void start(folder, aspect), cancel }), [state, start, cancel]);
+  const begin = useCallback((folder: string, aspect: Aspect, cut?: RenderCut) => void start(cut ? { folder, aspect, cut } : { folder, aspect }), [start]);
+  return useMemo(() => ({ state, start: begin, cancel }), [state, begin, cancel]);
 }

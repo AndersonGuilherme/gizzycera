@@ -1,4 +1,4 @@
-import type { Aspect, CheckReport, RenderedFiles } from '../../shared/contract.ts';
+import type { Aspect, CheckReport, RenderCut, RenderedFiles } from '../../shared/contract.ts';
 import type { StageItems } from './MediaCore.ts';
 
 /** `signal` cancels the render; `onProgress` receives the done fraction (0 to 1). */
@@ -17,8 +17,11 @@ export type VideoFile = Readonly<{ at: string; from: string }>;
 /** Core's video props (plain JSON), the files they ask for, the video length in seconds and its frames per second. */
 export type VideoBuild = Readonly<{ props: unknown; files: readonly VideoFile[]; seconds: number; fps: number }>;
 
-/** `variant`: other output files for the other aspect (`9x16` → output/video-9x16.mp4). */
-export type VideoRenderJob = RenderJob & Readonly<{ variant?: string }>;
+/**
+ * `variant`: other output files for the other aspect (`9x16` → output/video-9x16.mp4); `cut`: an episode's part or full
+ * episode instead (core's episode render, its own files: output/video-part-2.mp4, output/video-episode.mp4).
+ */
+export type VideoRenderJob = RenderJob & Readonly<{ variant?: string; cut?: RenderCut }>;
 
 /** Where core's render writes a variant's video and captions, relative to the project folder. */
 export type OutputFiles = Readonly<{ video: string; captions: string }>;
