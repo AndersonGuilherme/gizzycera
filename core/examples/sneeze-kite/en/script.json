@@ -43,7 +43,7 @@
       "id": "02",
       "chapter": 1,
       "speaker": "fofo",
-      "text": "Shhh! My sneezes are so strong, they knock everything over.",
+      "text": "Shhh! My sneezes knock everything over!",
       "pose": "hands-on-mouth",
       "expression": "worried",
       "look": "camera",
@@ -74,7 +74,8 @@
       "id": "03",
       "chapter": 1,
       "speaker": "narrator",
-      "text": "One day, at the market, he sneezed... and the apples went flying!",
+      "text": "At the market, one sneeze sent the apples flying!",
+      "pronunciation": "At the market, one sneeze [sent the apples flying!]",
       "sfx": "pop",
       "reaction": {
         "expression": "scared",
@@ -153,7 +154,6 @@
           }
         ]
       },
-      "pronunciation": "One day, at the market, he sneezed... [and the apples went flying!]",
       "beats": [
         {
           "moves": [
@@ -206,7 +206,7 @@
       "id": "04",
       "chapter": 1,
       "speaker": "fofo",
-      "text": "So now I hold in every sneeze. Every single one.",
+      "text": "So now I hold them all in. Every single one!",
       "pose": "shrug",
       "expression": "thinking",
       "look": "camera"
@@ -215,7 +215,7 @@
       "id": "05",
       "chapter": 2,
       "speaker": "narrator",
-      "text": "Today is Kite Day. But there's a tiny problem.",
+      "text": "Today is Kite Day. There's just one problem.",
       "reaction": {
         "expression": "happy"
       },
@@ -299,7 +299,7 @@
       "id": "06",
       "chapter": 2,
       "speaker": "pino",
-      "text": "Measuring the wind... Wind: zero. No kite will fly today.",
+      "text": "Wind: zero. No kite is going up.",
       "pose": "explain",
       "expression": "neutral",
       "look": "camera",
@@ -388,7 +388,7 @@
       "id": "07",
       "chapter": 2,
       "speaker": "nina",
-      "text": "Zero? But I worked on my kite all week long!",
+      "text": "Zero? I worked on my kite all week!",
       "pose": "hand-on-head",
       "expression": "worried",
       "look": "camera",
@@ -400,7 +400,7 @@
       "id": "08",
       "chapter": 2,
       "speaker": "fofo",
-      "text": "I could help... but what if I knock everything over?",
+      "text": "I could help. But what if I knock everything over?",
       "pose": "think",
       "expression": "worried",
       "look": "camera",
@@ -495,7 +495,7 @@
       "id": "10",
       "chapter": 3,
       "speaker": "narrator",
-      "text": "Nina picked a tiny flower and tickled Fofo's nose.",
+      "text": "Nina tickled his nose with a little flower.",
       "reaction": {
         "expression": "surprised"
       },
@@ -600,7 +600,7 @@
       "id": "11",
       "chapter": 3,
       "speaker": "fofo",
-      "text": "Oh no... oh no... here it comes!",
+      "text": "Oh no, oh no! Here it comes!",
       "pose": "raise",
       "expression": "surprised",
       "look": "camera",
@@ -721,7 +721,8 @@
       "id": "13",
       "chapter": 3,
       "speaker": "narrator",
-      "text": "Then came a great big gust of wind, and every kite flew up at once!",
+      "text": "Then came a huge gust! Every kite flew up at once!",
+      "pronunciation": "Then came a huge gust! [Every kite flew up at once!]",
       "sfx": "success",
       "reaction": {
         "expression": "excited",
@@ -915,15 +916,14 @@
             }
           ]
         }
-      ],
-      "pronunciation": "Then came a great big gust of wind, [and every kite flew up at once!]"
+      ]
     },
     {
       "id": "14",
       "chapter": 3,
       "speaker": "pino",
-      "text": "Wiiind! Sooo much wind! A brand new record!",
-      "pronunciation": "Wiind! Soo much wind! A brand new record!",
+      "text": "Wiiind! Sooo much wind! A new record!",
+      "pronunciation": "Wiind! Soo much wind! A new record!",
       "pose": "celebrate",
       "expression": "excited",
       "look": "camera",
@@ -936,7 +936,7 @@
       "id": "15",
       "chapter": 3,
       "speaker": "nina",
-      "text": "See, Fofo? Nobody in the world sneezes like you.",
+      "text": "See, Fofo? Nobody sneezes like you!",
       "pose": "explain",
       "expression": "happy",
       "look": "other",
@@ -949,7 +949,7 @@
       "id": "16",
       "chapter": 4,
       "speaker": "narrator",
-      "text": "That night, the kites were still dancing, way up near the stars.",
+      "text": "That night, the kites were still dancing near the stars.",
       "reaction": {
         "expression": "happy"
       },
@@ -1139,7 +1139,7 @@
       "id": "18",
       "chapter": 4,
       "speaker": "fofo",
-      "text": "Sure! But can somebody lend me a tissue?",
+      "text": "Sure! But first, can somebody lend me a tissue?",
       "pose": "shrug",
       "expression": "excited",
       "look": "camera",

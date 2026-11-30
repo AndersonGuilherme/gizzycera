@@ -32,7 +32,7 @@ const EN = {
   'video.title': 'A cartoon made with Gizzycera',
   'video.caption': 'Made with Gizzycera: <b>“Fofo’s Big Sneeze”</b>, a 96-second cartoon with three characters, voices and word-by-word captions.',
   'video.transcript': 'Read the video’s script',
-  'video.lines': '<li><b>Narrator:</b> This is Fofo. He has a secret.</li><li><b>Fofo:</b> Shhh! My sneezes are so strong, they knock everything over.</li><li><b>Narrator:</b> One day, at the market, he sneezed... and the apples went flying!</li><li><b>Fofo:</b> So now I hold in every sneeze. Every single one.</li><li><b>Narrator:</b> Today is Kite Day. But there’s a tiny problem.</li><li><b>Pino:</b> Measuring the wind... Wind: zero. No kite will fly today.</li><li><b>Nina:</b> Zero? But I worked on my kite all week long!</li><li><b>Fofo:</b> I could help... but what if I knock everything over?</li><li><b>Nina:</b> Fofo, what if your sneeze is a superpower?</li><li><b>Narrator:</b> Nina picked a tiny flower and tickled Fofo’s nose.</li><li><b>Fofo:</b> Oh no... oh no... here it comes!</li><li><b>Fofo:</b> ACHOOO!</li><li><b>Narrator:</b> Then came a great big gust of wind, and every kite flew up at once!</li><li><b>Pino:</b> Wiiind! Sooo much wind! A brand new record!</li><li><b>Nina:</b> See, Fofo? Nobody in the world sneezes like you.</li><li><b>Narrator:</b> That night, the kites were still dancing, way up near the stars.</li><li><b>Nina:</b> Will you play with us again tomorrow?</li><li><b>Fofo:</b> Sure! But can somebody lend me a tissue?</li>',
+  'video.lines': '<li><b>Narrator:</b> This is Fofo. He has a secret.</li><li><b>Fofo:</b> Shhh! My sneezes knock everything over!</li><li><b>Narrator:</b> At the market, one sneeze sent the apples flying!</li><li><b>Fofo:</b> So now I hold them all in. Every single one!</li><li><b>Narrator:</b> Today is Kite Day. There’s just one problem.</li><li><b>Pino:</b> Wind: zero. No kite is going up.</li><li><b>Nina:</b> Zero? I worked on my kite all week!</li><li><b>Fofo:</b> I could help. But what if I knock everything over?</li><li><b>Nina:</b> Fofo, what if your sneeze is a superpower?</li><li><b>Narrator:</b> Nina tickled his nose with a little flower.</li><li><b>Fofo:</b> Oh no, oh no! Here it comes!</li><li><b>Fofo:</b> ACHOOO!</li><li><b>Narrator:</b> Then came a huge gust! Every kite flew up at once!</li><li><b>Pino:</b> Wiiind! Sooo much wind! A new record!</li><li><b>Nina:</b> See, Fofo? Nobody sneezes like you!</li><li><b>Narrator:</b> That night, the kites were still dancing near the stars.</li><li><b>Nina:</b> Will you play with us again tomorrow?</li><li><b>Fofo:</b> Sure! But first, can somebody lend me a tissue?</li>',
   'flow.title': 'From script to video',
   'flow.sub': 'Six steps along the top bar. Every change is checked and saved on its own, and the animation follows the audio: nothing is timed by hand.',
   'flow.idea': 'Idea',
@@ -365,8 +365,8 @@ const CARTOON_ID = 'cartoon';
 const videos = new Map(); // id -> { el, userPaused, inView, engaged (sound turned on: the visitor drives it now), resumeAt }
 
 const cartoonFiles = (lang) => ({
-  webm: `assets/video/sneeze-kite-${lang}-v4.webm`,
-  mp4: `assets/video/sneeze-kite-${lang}-v4.mp4`,
+  webm: `assets/video/sneeze-kite-${lang}-v5.webm`,
+  mp4: `assets/video/sneeze-kite-${lang}-v5.mp4`,
   poster: `assets/img/cartoon-poster-${lang}.webp`,
 });
 
