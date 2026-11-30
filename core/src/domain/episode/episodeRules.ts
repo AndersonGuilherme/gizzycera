@@ -39,6 +39,7 @@ function blockItems(json: EpisodeJson): readonly Item[] {
 }
 
 function rejectBlockPair(first: Span, second: Span): void {
+  if (second.start < first.start) throw new DomainError(`os blocos estão fora da ordem do roteiro ("${second.id}" antes de "${first.id}")`);
   if (first.start > second.end || second.start > first.end) return;
   throw new DomainError(`bloco ${first.id}: se sobrepõe ao bloco ${second.id}`);
 }

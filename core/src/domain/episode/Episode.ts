@@ -4,17 +4,23 @@ import { BLOCKS, type Block, type EpisodeJson, type EpisodeMode, type LineRange,
 
 export * from './episodeTypes.ts';
 
-const inside = (range: LineRange, lineId: string, ids: readonly string[]) =>
-  ids.indexOf(lineId) >= ids.indexOf(range.from) && ids.indexOf(lineId) <= ids.indexOf(range.to);
+type Positions = ReadonlyMap<string, number>;
+
+const inside = (range: LineRange, lineId: string, positions: Positions) => {
+  const at = positions.get(lineId) ?? -1;
+  return at >= (positions.get(range.from) ?? 0) && at <= (positions.get(range.to) ?? -1);
+};
 
 /** How a long video is split: the parts (cut ranges of the script) and the blocks around them (hook, title, closing). */
 export class Episode {
   readonly #json: EpisodeJson;
   readonly #lineIds: readonly string[];
+  readonly #positions: Positions;
 
   private constructor(json: EpisodeJson, lineIds: readonly string[]) {
     this.#json = json;
     this.#lineIds = lineIds;
+    this.#positions = new Map(lineIds.map((id, index) => [id, index]));
   }
 
   static of(json: EpisodeJson, lineIds: readonly string[]): Episode {
@@ -38,13 +44,13 @@ export class Episode {
   }
 
   partOf(lineId: string): PartJson | undefined {
-    return this.#json.parts.find((part) => inside(part, lineId, this.#lineIds));
+    return this.#json.parts.find((part) => inside(part, lineId, this.#positions));
   }
 
   blockOf(lineId: string): Block | undefined {
     return BLOCKS.find((block) => {
       const range = this.#json.blocks?.[block];
-      return range !== undefined && inside(range, lineId, this.#lineIds);
+      return range !== undefined && inside(range, lineId, this.#positions);
     });
   }
 
@@ -71,6 +77,7 @@ export class Episode {
   }
 
   withPublished(partId: string, published: Published): Episode {
+    if (!this.#json.parts.some((part) => part.id === partId)) throw new DomainError(`a parte "${partId}" não existe`);
     const parts = this.#json.parts.map((part) => (part.id === partId ? { ...part, status: 'published' as const, published } : part));
     return this.#with({ parts });
   }

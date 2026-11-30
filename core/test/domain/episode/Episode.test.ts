@@ -76,3 +76,23 @@ test('withPart, withPublished and toJson round-trip', () => {
   const json = done.withSummary(summary).toJson();
   assert.deepEqual(episodeSchema.parse(json), json);
 });
+
+test('refuses blocks out of order', () => {
+  const blocks = { hook: { from: '02', to: '02' }, title: { from: '01', to: '01' } };
+  refuses({ version: 1, parts: [], blocks }, 'os blocos estão fora da ordem do roteiro ("title" antes de "hook")');
+  refuses({ version: 1, parts: [], blocks: { title: { from: '05', to: '05' }, closing: { from: '04', to: '04' } } }, 'os blocos estão fora da ordem do roteiro ("closing" antes de "title")');
+});
+
+test('withPublished refuses an unknown part', () => {
+  const published = { at: 'x', lines: 'a', voices: 'b' };
+  assert.throws(() => Episode.of(FULL, IDS).withPublished('nope', published), { message: 'a parte "nope" não existe' });
+});
+
+test('an episode with blocks and no parts', () => {
+  const episode = Episode.of({ version: 1, parts: [], blocks: { hook: { from: '01', to: '01' }, closing: { from: '10', to: '10' } } }, IDS);
+  assert.equal(episode.blockOf('10'), 'closing');
+  assert.equal(episode.partOf('05'), undefined);
+  assert.deepEqual(episode.missingBlocks(), ['title']);
+  assert.equal(episode.outsideLines().length, 8);
+  refuses({ version: 1, parts: [], blocks: { hook: { from: '01', to: '03' }, title: { from: '03', to: '04' } } }, 'bloco hook: se sobrepõe ao bloco title');
+});
