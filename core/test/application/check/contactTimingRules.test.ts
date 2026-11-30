@@ -5,6 +5,8 @@ import type { SceneLibrary } from '../../../src/application/ports/SceneLibrary.t
 import { CheckProject } from '../../../src/application/use-cases/CheckProject.ts';
 import { plannedRun } from '../../../src/application/use-cases/check/checkAnchors.ts';
 import { estimatedRuns } from '../../../src/application/use-cases/check/stageTracks.ts';
+import { contactRunOf } from '../../../src/application/use-cases/check/contactScene.ts';
+import { runWarnings } from '../../../src/application/use-cases/check/contactTimingRules.ts';
 import { CAPTION_LAYOUTS } from '../../../src/domain/caption/captionLayouts.ts';
 import { createLayoutRegistry } from '../../../src/domain/layout/defaultLayoutRegistry.ts';
 import type { Project } from '../../../src/domain/project/Project.ts';
@@ -95,8 +97,31 @@ test('a touch while hugging is an error', () => {
   has(listed(errors), '1: nina já está abraçando');
 });
 
-test('a pose with the held arm is a warning: the arm keeps holding', () => {
-  has(listed(run(stageProject([{ scene: PAIR, holdHands: { between: ['nina', 'pino'] } }, { pose: 'point' }])).warnings), '2: a pose "point" usa a mão dada: o braço continua segurando');
+test('a pose with the held arm is a warning: the arm keeps holding (the speaker\'s, a beat\'s, a listener\'s reaction)', () => {
+  const scene = sceneOf(['lia', 'nina']);
+  const held = { scene, holdHands: { between: ['lia', 'nina'] as const } };
+  const message = '2: a pose "point" usa a mão dada: o braço continua segurando';
+  has(listed(real([held, { speaker: 'nina', pose: 'point' }]).warnings), message);
+  has(listed(real([held, { speaker: 'nina', text: 'Olha [só] o que tem aqui no campo hoje.', beats: [{ pose: 'point' }] }]).warnings), message);
+  has(listed(real([held, { speaker: 'lia', reaction: { pose: 'point' } }]).warnings), message);
+});
+
+test('the held arm is judged on the actor\'s own rig: lia\'s think leaves her left hand hanging', () => {
+  const scene = sceneOf(['lia', 'nina']);
+  const held = { scene, holdHands: { between: ['lia', 'nina'] as const } };
+  has(listed(real([held, { speaker: 'lia', pose: 'think' }]).warnings), '2: a pose "think" usa a mão dada: o braço continua segurando');
+  // Walking away from Nina for the whole line, Lia holds with her left hand: her think does not move it.
+  const away = { speaker: 'lia', pose: 'think' as const, moves: [{ who: 'lia', path: 'points' as const, points: [{ x: 0.1, y: 0.76 }], duration: 6 }] };
+  const { warnings } = real([held, away]);
+  assert.ok(!listed(warnings).some((warning) => /usa a mão dada/.test(warning)), listed(warnings).join('\n'));
+});
+
+test('a contact with fewer than 4 frames of the run left is dropped by the stage, and warned about', () => {
+  const project = stageProject([{ scene: PAIR, touch: { by: 'nina', target: 'pino', kind: 'touch' } }]);
+  const [estimated] = estimatedRuns(project);
+  const late = contactRunOf(project, { ...estimated!, ends: [3] }, FAKE);
+  assert.deepEqual(late.frames.contacts(), []);
+  has(listed(runWarnings(late, FAKE)), '1: sobra menos de 0.8 s de toque nesta fala: comece numa fala ou batida anterior');
 });
 
 test('the approach walk is a move of the plan, so the speed check sees it', () => {

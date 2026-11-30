@@ -1,13 +1,12 @@
 import type { Rectangle } from '../../../domain/layout/Box.ts';
 import { Box } from '../../../domain/layout/Box.ts';
 import type { Project } from '../../../domain/project/Project.ts';
-import { Placement } from '../../../domain/scenario/Placement.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
 import type { FigureBody } from '../../../domain/stage/contactBodies.ts';
 import type { ElementBox } from '../../../domain/stage/ElementBoxes.ts';
 import { TIP } from '../../../domain/stage/ElementFacts.ts';
-import { spotsOr } from './characterRules.ts';
-import { checkBodies, plannedRun, type StageFacts } from './checkAnchors.ts';
+import type { StageFacts } from './checkAnchors.ts';
+import { contactRuns, type ContactRun } from './contactScene.ts';
 import type { LineView } from './elementCoverRules.ts';
 
 /** A head an element may be drawn over: whose, and its box. */
@@ -20,20 +19,22 @@ type Judged = Readonly<{ project: Project; measured: LineView; facts: StageFacts
 // The eyes take this upper share of a face (eyes to mouth): a touching prop's tip on the nose stays under them.
 const EYES = 0.4;
 
+/** The line's run as the contact rules planned it (once per project). */
+const contactOf = ({ project, measured, facts }: Judged): ContactRun | undefined => contactRuns(project, facts).find(({ run }) => run === measured.run);
+
 /** The anchor the element's holder touches `target` at with it, while it reaches (none: it is not touching with it). */
-function touchedAnchor({ project, measured, facts }: Judged, element: ElementBox, target: string): string | undefined {
-  const reaching = element.held && measured.view.reaches.some(({ character }) => character === element.holder);
-  const windows = reaching ? plannedRun(project, measured.run, facts).contacts() : [];
+function touchedAnchor(judged: Judged, element: ElementBox, target: string): string | undefined {
+  const reaching = element.held && judged.measured.view.reaches.some(({ character }) => character === element.holder);
+  const windows = reaching ? (contactOf(judged)?.frames.contacts() ?? []) : [];
   return windows.find((window) => window.actor === element.holder && window.target === target && window.with === element.id)?.anchor;
 }
 
 /** The target's body where it stands in the view (none without a body). */
-function bodyIn({ project, measured, facts }: Judged, target: string): Readonly<{ body: FigureBody; shift: Point }> | undefined {
-  const { run, view } = measured;
-  const spot = spotsOr(() => Placement.for(run.base.characters, project.aspect(), run.base.together)).find(({ character }) => character === target);
-  const body = checkBodies(project, run.base, facts.rigs)(target, { pose: 'neutral' });
+function bodyIn(judged: Judged, target: string): Readonly<{ body: FigureBody; shift: Point }> | undefined {
+  const contact = contactOf(judged);
+  const [spot, body] = contact === undefined ? [] : [contact.spots.get(target), contact.bodyOf(target)];
   if (spot === undefined || body === undefined) return undefined;
-  const feet = view.shifts.find(({ character }) => character === target)?.feet ?? spot;
+  const feet = judged.measured.view.shifts.find(({ character }) => character === target)?.feet ?? spot;
   return { body, shift: { x: feet.x - spot.x, y: feet.y - spot.y } };
 }
 

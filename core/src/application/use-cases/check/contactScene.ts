@@ -4,27 +4,38 @@ import type { Point } from '../../../domain/script/SceneElements.ts';
 import { movedBody, type FigureBody } from '../../../domain/stage/contactBodies.ts';
 import type { ContactWindow } from '../../../domain/stage/contactWindows.ts';
 import type { StageFrames } from '../../../domain/stage/StageFrames.ts';
+import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import { spotsOr } from './characterRules.ts';
 import { checkBodies, plannedRun, type StageFacts } from './checkAnchors.ts';
 import { estimatedRuns, type EstimatedRun } from './stageTracks.ts';
 
 /** A scene run as the contact rules read it: planned as the renderer plans it, its spots and its characters' bodies. */
 export type ContactRun = Readonly<{
+  project: Project;
   run: EstimatedRun;
   frames: StageFrames;
   spots: ReadonlyMap<string, Spot>;
   bodyOf: (character: string, side?: -1 | 1) => FigureBody | undefined;
 }>;
 
-function contactRunOf(project: Project, run: EstimatedRun, facts: StageFacts): ContactRun {
+/** One scene run of the project as the contact rules read it (any run of its lines: the check's estimate, or a test's). */
+export function contactRunOf(project: Project, run: EstimatedRun, facts: StageFacts): ContactRun {
   const spots = spotsOr(() => Placement.for(run.base.characters, project.aspect(), run.base.together));
   const bodies = checkBodies(project, run.base, facts.rigs);
   const bodyOf = (character: string, side?: -1 | 1) => bodies(character, { pose: 'neutral', ...(side && { side }) });
-  return { run, frames: plannedRun(project, run, facts), spots: new Map(spots.map((spot) => [spot.character, spot])), bodyOf };
+  return { project, run, frames: plannedRun(project, run, facts), spots: new Map(spots.map((spot) => [spot.character, spot])), bodyOf };
 }
 
-/** The project's scene runs, each planned with the check's anchors and bodies. */
-export const contactRuns = (project: Project, facts: StageFacts): ContactRun[] => estimatedRuns(project).map((run) => contactRunOf(project, run, facts));
+const cache = new WeakMap<SceneLibrary, WeakMap<Project, ContactRun[]>>();
+
+/** The project's scene runs, each planned with the check's anchors and bodies (once per project and library). */
+export function contactRuns(project: Project, facts: StageFacts): ContactRun[] {
+  const projects = cache.get(facts.library) ?? new WeakMap<Project, ContactRun[]>();
+  cache.set(facts.library, projects);
+  const known = projects.get(project) ?? estimatedRuns(project).map((run) => contactRunOf(project, run, facts));
+  projects.set(project, known);
+  return known;
+}
 
 /** A character's body at `frame` facing `side` (px): its body on its spot, moved to where its feet are then. */
 export function bodyAt(contact: ContactRun, character: string, at: Readonly<{ frame: number; side?: -1 | 1 }>): FigureBody | undefined {

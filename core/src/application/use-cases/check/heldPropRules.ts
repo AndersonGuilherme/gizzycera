@@ -19,7 +19,7 @@ type Holding = Readonly<{ project: Project; prop: PlacedProp; spot: Spot; facts:
  * The poses the holder takes on this line, as the renderer resets them on every line: the speaker's pose (neutral when
  * the line gives none) and its beats' poses; a listener's reaction pose (neutral when none).
  */
-function posesOf(line: Line, character: string): Pose[] {
+export function posesOf(line: Line, character: string): Pose[] {
   const speaker = line.speaker();
   const speaks = speaker.text() === character;
   const poses = speaks ? [line.pose() ?? NEUTRAL, ...line.beats().map((beat) => beat.pose)] : [line.reaction()?.pose ?? NEUTRAL];

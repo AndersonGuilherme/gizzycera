@@ -1,11 +1,10 @@
-import { ArmGeometry } from '../../../domain/character/ArmGeometry.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { TOUCH_KINDS, type StageChanges } from '../../../domain/script/StageElements.ts';
-import type { ContactWindow } from '../../../domain/stage/contactWindows.ts';
 import { FPS } from '../../../domain/stage/stageFlight.ts';
 import type { Problem, ProjectRule } from './CheckRule.ts';
 import type { StageFacts } from './checkAnchors.ts';
 import { faceProblems } from './contactFaceRules.ts';
+import { heldPoses } from './contactPoseRules.ts';
 import { apartHolds, apartMessage, shortMessage, shortTouches, unreachedMessage } from './contactReachRules.ts';
 import { contactRuns, type ContactRun } from './contactScene.ts';
 import { verticalErrors, verticalWarnings } from './contactVerticalRules.ts';
@@ -50,21 +49,11 @@ const shortTimes: RunProblems = (contact) => {
 const clampedTouches: RunProblems = (contact, facts) => shortTouches(contact, facts).warnings.map((touching) => problemAt(contact, touching.window.start, shortMessage(touching)));
 const apart: RunProblems = (contact) => apartHolds(contact).map((window) => problemAt(contact, window.start, apartMessage(window)));
 
-/** Whether a pose moves the arm on that side away from how it hangs. */
-const usesArm = (pose: Parameters<typeof ArmGeometry.for>[0], window: ContactWindow): boolean =>
-  JSON.stringify(ArmGeometry.for(pose)[window.arm]) !== JSON.stringify(ArmGeometry.for('neutral')[window.arm]);
-
-/** A speaker's pose that moves the arm holding someone's hand while the line is said: the hold keeps the arm. */
-const heldPoses: RunProblems = (contact) => contact.run.lines.flatMap((line, index) => {
-  const [pose, speaker] = [line.pose(), line.speaker().text()];
-  const [from, to] = [contact.run.ends[index - 1] ?? 0, contact.run.ends[index]!];
-  const holding = contact.frames.contacts().filter((window) => window.kind === 'hold-hands' && window.actor === speaker && window.start < to && window.end >= from);
-  if (pose === undefined || !holding.some((window) => usesArm(pose, window))) return [];
-  return [{ line: line.id(), message: `a pose "${pose}" usa a mão dada: o braço continua segurando` }];
-});
-
 const ERRORS: readonly RunProblems[] = [unreached, busyHands, hugging];
 const WARNINGS: readonly RunProblems[] = [shortTimes, clampedTouches, apart, heldPoses, faceProblems];
+
+/** The warnings of one planned run (as `contactTimingWarnings` gathers them for each run, before the 9:16 ones). */
+export const runWarnings = (contact: ContactRun, facts: StageFacts): Problem[] => WARNINGS.flatMap((rule) => rule(contact, facts));
 
 function gathered(project: Project, facts: StageFacts, rules: readonly RunProblems[]): Problem[] {
   const problems = contactRuns(project, facts).flatMap((contact) => rules.flatMap((rule) => rule(contact, facts)));

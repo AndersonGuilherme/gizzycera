@@ -71,6 +71,11 @@ test('a held hand cannot hold, give or throw', () => {
   const scene = sceneOf(['nina', 'pino'], { props: [{ prop: 'ball', position: 'center' }] });
   const errors = errorsOf(stageProject([{ scene, holdHands: { between: ['nina', 'pino'] } }, { hold: { character: 'pino', prop: 'ball' } }]));
   has(errors, '2: pino está de mãos dadas com essa mão');
+  const holding = sceneOf(['nina', 'pino', 'teo'], { props: [{ prop: 'ball', at: { of: 'teo' } }] });
+  const gave = errorsOf(stageProject([{ scene: holding, holdHands: { between: ['nina', 'pino'] } }, { give: { from: 'teo', to: 'nina', prop: 'ball' } }], { cast: TRIO }));
+  has(gave, '2: nina está de mãos dadas com essa mão');
+  const thrown = errorsOf(stageProject([{ scene: holding, holdHands: { between: ['nina', 'teo'] } }, { throw: { character: 'teo', prop: 'ball', to: 'pino' } }], { cast: TRIO }));
+  has(thrown, '2: teo está de mãos dadas com essa mão');
   const released = errorsOf(stageProject([{ scene, holdHands: { between: ['nina', 'pino'] } }, { release: ['nina', 'pino'] }, { hold: { character: 'pino', prop: 'ball' } }]));
   assert.ok(!released.some((error) => /mãos dadas/.test(error)), released.join('\n'));
 });
