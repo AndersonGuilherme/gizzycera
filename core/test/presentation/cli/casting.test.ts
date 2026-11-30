@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { castVoices, checkCharacter, rigCatalog, voiceSamplerWith } from '../../../src/presentation/cli/composition/casting.ts';
 import { Language } from '../../../src/domain/values/Language.ts';
+import { GEMINI_VOICES } from '../../../src/infrastructure/voice/external/geminiVoices.ts';
 import { fromWav } from '../../../src/infrastructure/voice/wav.ts';
 import { FakeVoice } from '../../doubles/FakeVoice.ts';
 
@@ -29,7 +30,8 @@ test('the voices a character can get, and the default style per language', () =>
   assert.equal(voices.qwen[0], 'vivian', 'a new character starts with the narrator voice the user picked');
   assert.deepEqual([...voices.qwen].sort(), ['aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian'], 'every Qwen voice, once');
   assert.deepEqual(voices.qwen.slice(-3), ['serena', 'eric', 'dylan'], 'the voices unclear in pt-BR come last');
-  assert.deepEqual([...voices.providers], ['qwen', 'kokoro', 'recording', 'elevenlabs', 'fish']);
+  assert.deepEqual([...voices.providers], ['qwen', 'kokoro', 'recording', 'elevenlabs', 'fish', 'gemini']);
+  assert.deepEqual(voices.gemini, GEMINI_VOICES);
   assert.deepEqual([...voices.kokoro], ['pf_dora', 'pm_alex', 'pm_santa']);
   assert.match(voices.styles['pt-BR'], /português do Brasil/);
 });

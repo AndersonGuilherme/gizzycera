@@ -92,3 +92,17 @@ test('Gemini: the estimate bills the style and the text as prompt, the text as s
   assert.deepEqual(voice.estimate(styled), geminiVoiceCost('gemini-3.8-flash-tts', { prompt: 'Com alegria. Oi. Tudo bem, Ana?', spoken: 'Oi. Tudo bem, Ana?' }));
   assert.equal(await voice.fingerprint(), '["gemini-3.8-flash-tts"]');
 });
+
+test('Gemini: a 403 body that echoes the key has it blanked in the message and in the error body', async () => {
+  const echoed = fakeFetch([new Response(`API key ${KEY} is not valid`, { status: 403 })]);
+  const voice = new GeminiVoice({ fetch: echoed.fetch, key: () => KEY, wait: waits().wait }, settings);
+  await assert.rejects(voice.generate(request), (error: Error & { body?: string }) => {
+    return !error.message.includes(KEY) && error.message.includes('API key *** is not valid') && !String(error.body).includes(KEY);
+  });
+});
+
+test('Gemini: an audio part with an empty base64 string is the readable "no audio" error', async () => {
+  const empty = Response.json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ inlineData: { mimeType: 'audio/L16;rate=24000', data: '' } }] } }] });
+  const voice = new GeminiVoice({ fetch: fakeFetch([empty]).fetch, key: () => KEY, wait: waits().wait }, settings);
+  await assert.rejects(voice.generate(request), /não trouxe áudio \(finishReason STOP\)/);
+});

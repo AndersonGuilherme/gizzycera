@@ -10,6 +10,9 @@ import { EspeakPhonemizer } from '../../../infrastructure/phonetics/EspeakPhonem
 import { characterProblems } from '../../../infrastructure/schema/characterCheck.ts';
 import { ElevenLabsVoice } from '../../../infrastructure/voice/external/ElevenLabsVoice.ts';
 import { externalSettings } from '../../../infrastructure/voice/external/externalSettings.ts';
+import { GeminiVoice } from '../../../infrastructure/voice/external/GeminiVoice.ts';
+import { GEMINI_VOICES } from '../../../infrastructure/voice/external/geminiVoices.ts';
+import type { ExternalService } from '../../../infrastructure/voice/external/apiKey.ts';
 import { FishVoice } from '../../../infrastructure/voice/external/FishVoice.ts';
 import { LazyVoice } from '../../../infrastructure/voice/LazyVoice.ts';
 import { KOKORO_VOICES } from '../../../infrastructure/voice/kokoro/kokoroModel.ts';
@@ -46,7 +49,7 @@ const QWEN_OFFERED = [...CLEAREST_QWEN, ...QWEN_VOICES.filter((voice) => !CLEARE
  */
 export function castVoices() {
   const styles = { 'pt-BR': defaultVoiceStyle(Language.PORTUGUESE), en: defaultVoiceStyle(Language.ENGLISH) };
-  return { providers: VOICE_PROVIDERS, models: VOICE_MODELS, qwen: QWEN_OFFERED, kokoro: KOKORO_VOICES, styles };
+  return { providers: VOICE_PROVIDERS, models: VOICE_MODELS, qwen: QWEN_OFFERED, kokoro: KOKORO_VOICES, gemini: GEMINI_VOICES, styles };
 }
 
 export type SampleVoice = Readonly<{ provider: Exclude<VoiceProviderName, 'recording'>; model?: QwenModel; keys: VoiceKeys }>;
@@ -56,13 +59,14 @@ async function qwenVoice(model: QwenModel | undefined) {
   return new QwenVoice(installConfig(), model);
 }
 
-const service = (keys: VoiceKeys, name: 'elevenlabs' | 'fish') => ({ fetch, key: () => keys(name), wait: realWait });
+const service = (keys: VoiceKeys, name: ExternalService) => ({ fetch, key: () => keys(name), wait: realWait });
 
 const SAMPLE_VOICES = {
   qwen: ({ model }: SampleVoice) => new LazyVoice(() => qwenVoice(model)),
   kokoro: () => new LazyVoice(kokoroVoice),
   elevenlabs: ({ keys }: SampleVoice) => new ElevenLabsVoice(service(keys, 'elevenlabs'), externalSettings(process.env)),
   fish: ({ keys }: SampleVoice) => new FishVoice(service(keys, 'fish'), externalSettings(process.env)),
+  gemini: ({ keys }: SampleVoice) => new GeminiVoice(service(keys, 'gemini'), externalSettings(process.env)),
 } as const;
 
 /** A sample speaker: keep it to say several samples (the local voice loads its model once). */

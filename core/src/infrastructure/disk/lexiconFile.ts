@@ -16,6 +16,7 @@ const FILES: Readonly<Record<VoiceProviderName, string | undefined>> = {
   kokoro: 'pronunciation.kokoro.json',
   elevenlabs: 'pronunciation.elevenlabs.json',
   fish: 'pronunciation.fish.json',
+  gemini: 'pronunciation.gemini.json',
   recording: undefined,
 };
 

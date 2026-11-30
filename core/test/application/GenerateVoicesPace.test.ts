@@ -10,6 +10,8 @@ import { Chapter } from '../../src/domain/script/Chapter.ts';
 import { Line } from '../../src/domain/script/Line.ts';
 import { Lines } from '../../src/domain/script/Lines.ts';
 import { Script } from '../../src/domain/script/Script.ts';
+import { currentVoice } from '../../src/application/use-cases/voiceHash.ts';
+import { deliveryStyle } from '../../src/domain/speech/LineDelivery.ts';
 import { Audio } from '../../src/domain/speech/Audio.ts';
 import { innerPauses } from '../../src/domain/speech/PunctuationPauses.ts';
 import { CharacterId } from '../../src/domain/values/CharacterId.ts';
@@ -20,7 +22,7 @@ import { InMemoryVoiceStore } from '../doubles/InMemoryVoiceStore.ts';
 import { FakePhonemizer } from '../doubles/FakePhonemizer.ts';
 import { FakeVoice } from '../doubles/FakeVoice.ts';
 
-type Options = Readonly<{ text?: string; audience?: Audience; provider?: 'qwen' | 'kokoro'; pitch?: number; pace?: number; linePause?: number; paceScale?: number }>;
+type Options = Readonly<{ text?: string; audience?: Audience; provider?: 'qwen' | 'kokoro' | 'fish' | 'gemini'; emotion?: boolean; pitch?: number; pace?: number; linePause?: number; paceScale?: number }>;
 
 const RATE = 24000;
 const tone = (seconds: number) => Array.from({ length: Math.round(seconds * RATE) }, (_value, at) => 0.5 * Math.sin(at / 4));
@@ -29,13 +31,15 @@ const silence = (seconds: number) => Array<number>(Math.round(seconds * RATE)).f
 const SLOW_TEXT = 'Oi, eu sou a Ana.';
 const slowVoice = (recorded = false) => ({ generate: async () => Audio.of(Float32Array.from(tone(4)), RATE), recorded: async () => recorded });
 
-function project({ text = SLOW_TEXT, audience, provider = 'qwen', pitch, pace, linePause, paceScale }: Options = {}): Project {
+const optional = (fields: Record<string, number | undefined>) => Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
+
+function project({ text = SLOW_TEXT, audience, provider = 'qwen', emotion = false, pitch, pace, linePause, paceScale }: Options = {}): Project {
   const ana = CharacterId.of('ana');
-  const voice = { id: 'vivian', ...(pitch === undefined ? {} : { pitch }), ...(paceScale === undefined ? {} : { paceScale }) };
+  const voice = { id: 'vivian', ...optional({ pitch, paceScale }) };
   const character = Character.of(ana, { name: 'Ana', rig: 'test', parameters: {}, voice, defaultExpression: 'neutral' });
   const lines = [Line.of(ana, { id: '1', chapter: Chapter.of(1), text })];
   return Project.of(
-    { title: 'T', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.VERTICAL, captionStyle: 'words', voice: { provider, emotion: false, pace, linePause }, audience },
+    { title: 'T', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.VERTICAL, captionStyle: 'words', voice: { provider, emotion, pace, linePause }, audience },
     { cast: Cast.of([character]), script: Script.of(['Abertura'], Lines.of(lines)), warnings: [] },
   );
 }
@@ -128,4 +132,25 @@ test('a 1 s pause between sentences is capped, yet kept at least the sentence pa
   await useCase.run(project({ text: 'Oi. Tudo bem com você?', audience: 'general' }));
   const gap = longestSilence(store.audios.get('1')!);
   assert.ok(gap >= innerPauses(0.2).sentence - 0.01 && gap <= 0.4 + 0.01, `pausa ${gap}`);
+});
+
+const lineOf = (target: Project) => target.script().lines().each()[0]!;
+const currentOf = (target: Project) => currentVoice(target, lineOf(target), new FakeVoice());
+
+test('a Gemini project with an audience gets the paced delivery style of the line; voice.emotion false keeps the raw style', async () => {
+  const gemini = project({ provider: 'gemini', emotion: true, audience: 'general' });
+  const character = gemini.cast().character(lineOf(gemini).speaker());
+  const { style, personality } = { style: character.voice().style, personality: character.personality() };
+  const expected = deliveryStyle(lineOf(gemini), { style, personality, paced: true }, gemini.language());
+  assert.equal((await currentOf(gemini)).request.style, expected);
+  assert.notEqual(expected, style);
+  const plain = project({ provider: 'gemini', emotion: false, audience: 'general' });
+  assert.equal((await currentOf(plain)).request.style, style);
+});
+
+test('the hashes of a qwen and a fish project keep what they were before Gemini existed', async () => {
+  const hashOf = async (provider: 'qwen' | 'fish') => (await currentOf(project({ provider, emotion: true, audience: 'general' }))).hash;
+  // Pinned on the code before this change.
+  assert.equal(await hashOf('qwen'), 'dcc600f8339b1be322fc6bdfbdee35d912373065');
+  assert.equal(await hashOf('fish'), '600b24fddb9393c88e1fd6cfe8726fc515c5f394');
 });

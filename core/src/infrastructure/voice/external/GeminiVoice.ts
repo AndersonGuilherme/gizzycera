@@ -4,7 +4,7 @@ import type { CostEstimate } from '../../../domain/ai/CostEstimate.ts';
 import { geminiVoiceCost } from '../../../domain/ai/geminiVoicePrice.ts';
 import type { Audio } from '../../../domain/speech/Audio.ts';
 import type { Language } from '../../../domain/values/Language.ts';
-import { sendWithRetries } from '../../http/serviceRequest.ts';
+import { sendWithRetries, ServiceHttpError } from '../../http/serviceRequest.ts';
 import { GEMINI_VOICES, isGeminiVoice } from './geminiVoices.ts';
 import type { ExternalSettings } from './externalSettings.ts';
 import { pcm16, SERVICE_RATE, type ServiceDependencies } from './serviceRequest.ts';
@@ -40,8 +40,14 @@ const reasonOf = (candidate: Candidate | undefined): string => candidate?.finish
 function audioOf(json: unknown): Audio {
   const candidate = ANSWER.parse(json).candidates?.[0];
   const inline = inlineOf(candidate);
-  if (inline) return pcm16(Buffer.from(inline.data, 'base64'), rateOf(inline.mimeType));
+  if (inline?.data) return pcm16(Buffer.from(inline.data, 'base64'), rateOf(inline.mimeType));
   throw new Error(`gemini: a resposta não trouxe áudio (finishReason ${reasonOf(candidate)})`);
+}
+
+// An error answer may echo the key: blank it before the message is built (the message holds the first 300 characters).
+function withoutKey(error: unknown, apiKey: string): unknown {
+  if (!(error instanceof ServiceHttpError)) return error;
+  return new ServiceHttpError('gemini', error.status, error.body.replaceAll(apiKey, '***'));
 }
 
 /** Google Gemini speech (paid): the cast `voice.id` is one of the prebuilt voice names; the key goes in a header. */
@@ -63,7 +69,9 @@ export class GeminiVoice implements VoiceProvider {
     const url = `${API}/${encodeURIComponent(this.#settings.geminiModel)}:generateContent`;
     const headers = { 'x-goog-api-key': apiKey, 'content-type': 'application/json' };
     const send = () => fetch(url, { method: 'POST', headers, body: JSON.stringify(body(request)) });
-    const response = await sendWithRetries('gemini', send, wait);
+    const response = await sendWithRetries('gemini', send, wait).catch((error: unknown) => {
+      throw withoutKey(error, apiKey);
+    });
     return audioOf(await response.json());
   }
 

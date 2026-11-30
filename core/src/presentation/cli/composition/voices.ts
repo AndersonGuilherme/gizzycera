@@ -5,6 +5,7 @@ import type { Project, VoiceProviderName } from '../../../domain/project/Project
 import { apiKeyOf, type ExternalService } from '../../../infrastructure/voice/external/apiKey.ts';
 import { ElevenLabsVoice } from '../../../infrastructure/voice/external/ElevenLabsVoice.ts';
 import { externalSettings } from '../../../infrastructure/voice/external/externalSettings.ts';
+import { GeminiVoice } from '../../../infrastructure/voice/external/GeminiVoice.ts';
 import { FishVoice } from '../../../infrastructure/voice/external/FishVoice.ts';
 import type { ServiceDependencies } from '../../../infrastructure/voice/external/serviceRequest.ts';
 import { realWait } from '../../../infrastructure/http/serviceRequest.ts';
@@ -54,6 +55,7 @@ const PROVIDERS: Readonly<Record<VoiceProviderName, (source: Source) => VoicePro
   recording: ({ folder }) => new RecordingVoice(folder),
   elevenlabs: ({ keys }) => new ElevenLabsVoice(service('elevenlabs', keys), externalSettings(process.env)),
   fish: ({ keys }) => new FishVoice(service('fish', keys), externalSettings(process.env)),
+  gemini: ({ keys }) => new GeminiVoice(service('gemini', keys), externalSettings(process.env)),
 };
 
 /**

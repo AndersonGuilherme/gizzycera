@@ -44,6 +44,7 @@ const VOICE_SERVICES: Readonly<Record<VoiceProviderName, (settings: ExternalSett
   recording: () => 'gravação própria, grátis',
   elevenlabs: (settings) => `elevenlabs, modelo ${settings.elevenLabsModel}`,
   fish: (settings) => `fish, modelo ${settings.fishModel}`,
+  gemini: (settings) => `gemini, modelo ${settings.geminiModel}`,
 };
 
 /** The voice service and model of a loaded project, for its cost line. */

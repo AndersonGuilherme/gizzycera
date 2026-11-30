@@ -153,7 +153,9 @@ barra do alto: **Roteiro → Elenco → Cenários → Vozes → Vídeo**. Cada m
    enquadramento**, ou **gere com IA** (com a estimativa antes de confirmar).
 5. **Vozes.** Cada fala com a sua voz: a **local** (Qwen3-TTS, na GPU ou na CPU, grátis), uma **paga** (ElevenLabs
    ou Fish Audio; **Gerar todas as pendentes** mostra o custo e pede confirmação) ou **gravar minha voz** no
-   microfone. Ouça, gere de novo só uma fala ou volte à voz do projeto. Só as falas que mudaram são refeitas.
+   microfone. Também há o Gemini (`voice.provider: "gemini"`, paga: a chave em `GEMINI_API_KEY` ou em
+   `~/.config/gizzycera/gemini.key`, o nome de uma voz pronta do Gemini em `voice.id` de cada personagem, e o custo
+   aparece em `gizzy status`). Ouça, gere de novo só uma fala ou volte à voz do projeto. Só as falas que mudaram são refeitas.
    Desde esta versão, as falas da voz local (Qwen) são refeitas uma vez com instruções de emoção (a expressão, a pose
    e a pontuação de cada fala); para manter as gravações antigas, ponha `"emotion": false` no `voice` do
    `project.json`. Com o Whisper instalado, uma fala que sai com palavras faltando é gerada de novo (até 3 vezes), e
