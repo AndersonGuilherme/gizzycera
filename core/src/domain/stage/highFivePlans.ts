@@ -24,7 +24,7 @@ const ARM = 'right';
 const SWING_PEAK = 2.5;
 
 /** One of the pair as the event starts: its feet, the way it faces (toward the other) and its body there (px). */
-type Partner = Readonly<{ id: string; feet: Point; side: -1 | 1; body: FigureBody }>;
+export type Partner = Readonly<{ id: string; feet: Point; side: -1 | 1; body: FigureBody }>;
 
 /** The way `id` faces to meet someone at `other` (straight above or below: its own way). */
 const sideOf = (moment: Moment, id: string, ways: Readonly<{ feet: Point; other: Point }>): -1 | 1 =>
@@ -39,20 +39,20 @@ function partnerOf(moment: Moment, id: string, other: Point | undefined): Partne
 }
 
 /** The pair as the event starts, both armed and drawn; none otherwise. */
-function partnersOf(moment: Moment, [first, second]: PairJson['between']): readonly [Partner, Partner] | undefined {
+export function partnersOf(moment: Moment, [first, second]: PairJson['between']): readonly [Partner, Partner] | undefined {
   const [one, other] = [partnerOf(moment, first, moment.feet.get(second)?.feet), partnerOf(moment, second, moment.feet.get(first)?.feet)];
   return one === undefined || other === undefined ? undefined : [one, other];
 }
 
 /** The walk of `between[0]` toward the other (along x at its own ground), when it has to move half a px or more. */
-function walkOf(moment: Moment, first: Partner, advance: number): MoveJson | undefined {
+export function walkOf(moment: Moment, first: Partner, advance: number): MoveJson | undefined {
   if (Math.abs(advance) < 0.5) return undefined;
   const end = ElementPlacement.placeOf({ x: first.feet.x + first.side * advance, y: first.feet.y }, moment.where.context.aspect);
   return { who: first.id, path: 'points', points: [end] };
 }
 
 /** When `who` arrives: the end of the walk the event planned for it, or the event itself. */
-function arrivalOf(link: Link, who: string): number {
+export function arrivalOf(link: Link, who: string): number {
   const walk = link.flights.find(({ move }) => move.who === who && move.start === link.frame);
   return walk === undefined ? link.frame : walk.move.start + walk.move.frames;
 }

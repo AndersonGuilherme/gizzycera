@@ -3,6 +3,7 @@ import type { Rectangle } from '../layout/Box.ts';
 import type { Point } from '../script/SceneElements.ts';
 import { movedBody, type ArmSpan, type FigureBody } from './contactBodies.ts';
 import { targetBody } from './contactReach.ts';
+import { holdPoint } from './handHolds.ts';
 import type { ContactWindow } from './contactWindows.ts';
 import type { Postures } from './Postures.ts';
 import type { Moment } from './stageLayout.ts';
@@ -68,13 +69,13 @@ const apart = (left: Rectangle | undefined, right: Rectangle | undefined): numbe
   (left === undefined || right === undefined ? Number.POSITIVE_INFINITY : right.x - (left.x + left.width));
 
 /** How far `first` may come toward `second` (px) before a whole head lies over the other's face, `side` the way it faces. */
-function clearWay(first: FigureBody, second: FigureBody, side: -1 | 1): number {
+export function clearWay(first: FigureBody, second: FigureBody, side: -1 | 1): number {
   const [left, right] = side > 0 ? [first, second] : [second, first];
   return Math.min(apart(left.fullHead, right.face), apart(left.face, right.fullHead));
 }
 
 /** How far `first` must come toward `second` (px, never back) for a meeting point at `height` to be in reach of both arms. */
-function reachingWay(first: FigureBody, second: FigureBody, height: number): number {
+export function reachingWay(first: FigureBody, second: FigureBody, height: number): number {
   const [one, other] = [facingArm(first, second), facingArm(second, first)];
   const room = 2 * Math.min(spare(one, height - one.shoulder.y), spare(other, height - other.shoulder.y));
   return Math.max(0, Math.abs(other.shoulder.x - one.shoulder.x) - room);
@@ -102,5 +103,11 @@ function armedNow(moment: Moment, postures: Postures, id: string): FigureBody | 
 export function meetingNow(window: ContactWindow, moment: Moment, postures: Postures): Point | undefined {
   const [actor, target] = [armedNow(moment, postures, window.actor), armedNow(moment, postures, window.target)];
   return actor === undefined || target === undefined ? undefined : palmAt(actor, target, meetingPoint(actor, target));
+}
+
+/** Where a pair holding hands holds them this frame (px), the two bodies as drawn now; none without both armed bodies. */
+export function holdNow(window: ContactWindow, moment: Moment, postures: Postures): Point | undefined {
+  const [actor, target] = [armedNow(moment, postures, window.actor), armedNow(moment, postures, window.target)];
+  return actor === undefined || target === undefined ? undefined : holdPoint(actor, target);
 }
 

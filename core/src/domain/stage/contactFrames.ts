@@ -1,8 +1,8 @@
 import type { Hand } from '../character/ArmGeometry.ts';
 import type { ArmOverride } from '../character/ArmOverride.ts';
-import { overlayAt, reachBlend } from './contactMotion.ts';
+import { overlayAt, reachBlend, swung } from './contactMotion.ts';
 import { flanked, targetBody } from './contactReach.ts';
-import { meetingNow } from './contactPairs.ts';
+import { holdNow, meetingNow } from './contactPairs.ts';
 import { asAnimal, respondedPoint, responseAt } from './contactResponses.ts';
 import { within } from './contactRise.ts';
 import { handFor, tiltToward, touchesByTip } from './heldTip.ts';
@@ -31,37 +31,33 @@ function anchorAim(window: ContactWindow, moment: Moment, postures: Postures): A
   return { anchor: respondedPoint(point, response, found.feet), head: found.body.head };
 }
 
-/** Where a pair's hands meet as both are drawn now (px); no head to lift by. */
-function meetingAim(window: ContactWindow, moment: Moment, postures: Postures): Aim | undefined {
-  const point = meetingNow(window, moment, postures);
+/** Where a pair's hands meet as both are drawn now (px), by `find`; no head to lift by. */
+const inTheAir = (find: typeof meetingNow): Aiming => (window, moment, postures) => {
+  const point = find(window, moment, postures);
   return point && { anchor: point, head: 0 };
-}
+};
 
-// What a contact's hand aims at: a pair's meeting point in the air, else the target's anchor.
-const AIMS: Readonly<Partial<Record<ContactKind, Aiming>>> = { 'high-five': meetingAim };
+// What a contact's hand aims at: a pair's meeting point in the air (held hands: low between them), else the target's anchor.
+const AIMS: Readonly<Partial<Record<ContactKind, Aiming>>> = { 'high-five': inTheAir(meetingNow), 'hold-hands': inTheAir(holdNow) };
 const aimOf: Aiming = (window, moment, postures) => (AIMS[window.kind] ?? anchorAim)(window, moment, postures);
 // Hands that meet in the air stay on that point in the stage: they follow neither body's motion.
-const UNFOLLOWED: ReadonlySet<ContactKind> = new Set(['high-five']);
+const UNFOLLOWED: ReadonlySet<ContactKind> = new Set(['high-five', 'hold-hands']);
 
 const shifted = (point: Point | undefined, shift: Point): Point | undefined => point && { x: point.x + shift.x, y: point.y + shift.y };
 
 const lengthOf = (span: Readonly<{ length: number }> | undefined): number => span?.length ?? Number.POSITIVE_INFINITY;
 
-/** The actor's facing hand in its pose (no reach), and its shoulder, as drawn now (px). */
+/** The reaching hand in the pose (px, on the base spot): the facing one is the `hand` anchor (a held prop's), the other the body's. */
+const poseHand = (window: ContactWindow, moment: Moment, posture: Posture): Point | undefined =>
+  (window.arm === 'right' ? moment.where.context.anchorOf(window.actor, 'hand', posture) : moment.where.context.bodyOf?.(window.actor, posture)?.anchor('hand-left'));
+
+/** The actor's reaching hand in its pose (no reach), and its shoulder, as drawn now (px). */
 function actorPoints(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ hand?: Point; shoulder?: Point; length: number }> {
   const posture = postures.at(window.actor, moment.frame);
   const shift = moment.where.shiftOf(window.actor);
   const span = moment.where.context.bodyOf?.(window.actor, posture)?.arms?.[window.arm];
-  const hand = shifted(moment.where.context.anchorOf(window.actor, 'hand', posture), shift);
+  const hand = shifted(poseHand(window, moment, posture), shift);
   return { hand, shoulder: shifted(span?.shoulder, shift), length: lengthOf(span) };
-}
-
-/** The point turned `degrees` around `pivot` (none: the point itself). */
-function swung(point: Point, pivot: Point | undefined, degrees: number): Point {
-  if (pivot === undefined || degrees === 0) return point;
-  const [cos, sin] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
-  const [dx, dy] = [point.x - pivot.x, point.y - pivot.y];
-  return { x: pivot.x + dx * cos - dy * sin, y: pivot.y + dx * sin + dy * cos };
 }
 
 /** The point, brought back along its line to the shoulder to where the arm reaches (an anchor out of reach: the arm clamps). */

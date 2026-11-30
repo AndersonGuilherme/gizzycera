@@ -1,0 +1,108 @@
+{
+  "aspect": "16:9",
+  "frames": 200,
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "field"
+    },
+    "characters": [
+      {
+        "character": "nina",
+        "position": {
+          "x": 0.15,
+          "y": 0.76
+        }
+      },
+      {
+        "character": "fofo",
+        "position": {
+          "x": 0.35,
+          "y": 0.76
+        }
+      }
+    ],
+    "props": []
+  },
+  "cast": [
+    {
+      "id": "nina",
+      "rig": "gizzy",
+      "parameters": {
+        "outfit": "casual",
+        "outfitColor": "#f2b134",
+        "accessoryColor": "#e8735a",
+        "skin": "brown",
+        "headShape": "oval",
+        "hair": "ponytail",
+        "hairColor": "#2a1a12",
+        "eyeColor": "#5a3a22",
+        "freckles": true,
+        "eyeScale": 1.15
+      }
+    },
+    {
+      "id": "fofo",
+      "rig": "gizzy",
+      "parameters": {
+        "species": "werewolf",
+        "outfit": "hoodie",
+        "outfitColor": "#5fb3c9",
+        "accessoryColor": "#f6e7c8",
+        "hair": "curly",
+        "hairColor": "#8a5a3c",
+        "headShape": "round",
+        "eyeColor": "#3a2a1c",
+        "eyeScale": 1.25,
+        "cheeks": true
+      }
+    }
+  ],
+  "states": {
+    "nina": {
+      "expression": "happy"
+    },
+    "fofo": {
+      "expression": "happy"
+    }
+  },
+  "events": [
+    {
+      "frame": 0,
+      "changes": {
+        "holdHands": {
+          "between": [
+            "nina",
+            "fofo"
+          ]
+        }
+      }
+    },
+    {
+      "frame": 40,
+      "changes": {
+        "moves": [
+          {
+            "who": "nina",
+            "path": "points",
+            "points": [
+              {
+                "x": 0.45,
+                "y": 0.76
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame": 150,
+      "changes": {
+        "release": [
+          "nina",
+          "fofo"
+        ]
+      }
+    }
+  ]
+}

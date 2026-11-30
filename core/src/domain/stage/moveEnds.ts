@@ -1,6 +1,7 @@
 import type { MoveJson, PathKind, StageChanges } from '../script/StageElements.ts';
 import { kindIn, notOnStage, withoutElement } from './elementList.ts';
 import type { StageOutcome, StageScene, StageStep } from './elementList.ts';
+import { partnerMoves } from './handHolds.ts';
 import { currentPlace, groundShare, landedAt, placed, shareOf, type OnStage } from './stagePlaces.ts';
 
 /** A move with no end of its own: a prop lets go of its holder where it is; others keep their place. */
@@ -48,5 +49,12 @@ function moveEnd(stage: StageScene, move: MoveJson): StageOutcome {
   return MOVE_ENDS[move.path](stage, move, { id: move.who, kind });
 }
 
-/** One step per move of the line, in order: each move's end becomes the state. */
-export const moveSteps = (changes: StageChanges): StageStep[] => (changes.moves ?? []).map((move) => (stage: StageScene) => moveEnd(stage, move));
+/** A move's end, then the ends of the copies it adds for the ones holding hands with its mover (side by side). */
+function partneredEnd(stage: StageScene, move: MoveJson, moves: readonly MoveJson[]): StageOutcome {
+  const all = [move, ...partnerMoves(move, { moves, bonds: stage.bonds ?? [], stage })];
+  return all.reduce<StageOutcome>((outcome, one) => ('problem' in outcome ? outcome : moveEnd({ ...stage, scene: outcome.scene }, one)), { scene: stage.scene });
+}
+
+/** One step per move of the line, in order: each move's end (and its partners' when hands are held) becomes the state. */
+export const moveSteps = (changes: StageChanges): StageStep[] =>
+  (changes.moves ?? []).map((move) => (stage: StageScene) => partneredEnd(stage, move, changes.moves ?? []));

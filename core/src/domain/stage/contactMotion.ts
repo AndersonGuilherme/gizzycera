@@ -1,3 +1,4 @@
+import type { Point } from '../script/SceneElements.ts';
 import { Fps } from '../values/Time.ts';
 import type { ContactKind, ContactWindow } from './contactWindows.ts';
 
@@ -59,4 +60,12 @@ const OVERLAYS: Readonly<Record<ContactKind, (seconds: number) => Overlay>> = {
  */
 export function overlayAt(kind: ContactKind, seconds: number): Overlay {
   return seconds < 0 ? STILL : OVERLAYS[kind](seconds);
+}
+
+/** The point turned `degrees` around `pivot` (none: the point itself). */
+export function swung(point: Point, pivot: Point | undefined, degrees: number): Point {
+  if (pivot === undefined || degrees === 0) return point;
+  const [cos, sin] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+  const [dx, dy] = [point.x - pivot.x, point.y - pivot.y];
+  return { x: pivot.x + dx * cos - dy * sin, y: pivot.y + dx * sin + dy * cos };
 }

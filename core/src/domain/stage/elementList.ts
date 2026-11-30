@@ -7,8 +7,8 @@ export type ElementKind = 'character' | 'prop' | 'extra';
 export type HandHold = readonly [string, string];
 /** A scene as it stands at some point of its lines, with the frame it is drawn on and the hands held in it (absent: none). */
 export type StageScene = Readonly<{ scene: ScenarioScene; aspect: AspectRatio; bonds?: readonly HandHold[] }>;
-/** What one event does: the scene after it, or why it was skipped. */
-export type StageOutcome = Readonly<{ scene: ScenarioScene }> | Readonly<{ problem: string }>;
+/** What one event does: the scene after it (and the hands held after it, when it changes them), or why it was skipped. */
+export type StageOutcome = Readonly<{ scene: ScenarioScene; bonds?: readonly HandHold[] }> | Readonly<{ problem: string }>;
 export type StageStep = (stage: StageScene) => StageOutcome;
 
 export const propIdOf = (prop: PropInScene): string => prop.id ?? prop.prop;

@@ -26,8 +26,10 @@ const sceneOf = (characters: CharacterInScene[]): ScenarioScene => ({ type: 'sce
 const APART = sceneOf([at('nina', 0.2), at('fofo', 0.8)]);
 
 // A same-size fake body, px from the feet when facing right (x mirrors with the side): the arms hang 330 px up, 200 long.
-const PARTS: Readonly<Partial<Record<BodyAnchor, Point>>> = { 'shoulder-left': { x: -40, y: -330 }, 'shoulder-right': { x: 40, y: -330 }, 'nose': { x: 20, y: -450 } };
 const HAND = { x: 60, y: -260 };
+const PARTS: Readonly<Partial<Record<BodyAnchor, Point>>> = {
+  'shoulder-left': { x: -40, y: -330 }, 'shoulder-right': { x: 40, y: -330 }, 'nose': { x: 20, y: -450 }, 'hand-right': HAND, 'hand-left': { x: -60, y: -260 },
+};
 
 function contextOf(scene: ScenarioScene): StageContext {
   const spots = Placement.for(scene.characters, WIDE);
@@ -47,11 +49,12 @@ function contextOf(scene: ScenarioScene): StageContext {
     const head = box({ x: -100, y: -600, width: 200, height: 200 });
     return { rig: 'fake', anchor, arms: { left: arm('left'), right: arm('right') }, width: 160, height: 600, head: 200, headBox: head, skull: head, fullHead: head, face: box({ x: -30, y: -500, width: 100, height: 120 }) };
   };
-  const anchorOf: AnchorResolver = (character, _anchor, posture) => {
+  const anchorOf: AnchorResolver = (character, anchor, posture) => {
     const spot = spotOf(character);
     if (spot === undefined) return undefined;
-    const hand = placed(character, posture, HAND);
-    const reach = (posture.arms ?? []).filter((arm) => arm.arm === 'right' && 'toward' in arm).at(-1);
+    const side = (anchor as string) === 'hand-left' ? 'left' : 'right';
+    const hand = placed(character, posture, PARTS[`hand-${side}`]!);
+    const reach = (posture.arms ?? []).filter((arm) => arm.arm === side && 'toward' in arm).at(-1);
     if (reach === undefined || !('toward' in reach)) return hand;
     const target = { x: spot.x + reach.toward.x, y: spot.y + reach.toward.y };
     return { x: hand.x + (target.x - hand.x) * reach.blend, y: hand.y + (target.y - hand.y) * reach.blend };
@@ -187,4 +190,76 @@ test('in a scenario run that starts after frame 0, the pop is at the run frame t
   assert.deepEqual(frames.at(0).pops, [window!.peak]);
   assert.equal(run.from + window!.peak!, clock.toVideo(60 + 5) + (window!.peak! - window!.start), 'pop in the video: run start + its run frame');
   assert.equal(runs.sceneAt(run, window!.peak!).stage!.frame, window!.peak, 'the scene\'s frame is the run frame its <Sequence from> counts in');
+});
+
+// Task 9: holding hands. Nina walks into reach of Fofo, both take hands (fist) at one point between them, low; at frame
+// 40 Nina walks right and Fofo walks with her, side by side; at 150 a release lets go and both arms ease back.
+const HOLD_PAIR = { between: ['nina', 'fofo'] as const };
+const NEAR = sceneOf([at('nina', 0.2), at('fofo', 0.4)]);
+const RELEASE = 150;
+function holdingFrames(scene = NEAR) {
+  const events = [
+    { frame: 0, changes: { holdHands: HOLD_PAIR } },
+    { frame: 40, changes: { moves: [{ who: 'nina', path: 'points' as const, points: [{ x: 0.5, y: 0.76 }] }] } },
+    { frame: RELEASE, changes: { release: ['nina', 'fofo'] as const } },
+  ];
+  return StageFrames.of({ base: scene, events, ends: [100, 200, 300] }, contextOf(scene));
+}
+
+/** Where each holding hand aims at `frame` (px), and how far that is from its shoulder (the fake arm is 200 long). */
+function holdingHands(frames: StageFrames, frame: number, scene = NEAR) {
+  const context = contextOf(scene);
+  const spots = Placement.for(scene.characters, WIDE);
+  return frames.at(frame).reaches.map((reach) => {
+    const arm = reach.arms.find((one) => 'toward' in one && one.hand === 'fist');
+    assert.ok(arm !== undefined && 'toward' in arm, `${reach.character} holds at ${frame}`);
+    const feet = frames.feet(frame).get(reach.character)!;
+    const hand = { x: feet.x + arm.toward.x, y: feet.y + arm.toward.y };
+    const body = context.bodyOf!(reach.character, { pose: 'neutral', side: reach.side })!;
+    const shift = feet.x - spots.find((spot) => spot.character === reach.character)!.x;
+    const shoulder = body.arms![arm.arm].shoulder;
+    return { character: reach.character, arm: arm.arm, blend: arm.blend, hand, reach: Math.hypot(hand.x - shoulder.x - shift, hand.y - shoulder.y) };
+  });
+}
+
+test('holding hands: two windows, fist, lasting until the release event', () => {
+  const windows = holdingFrames().contacts();
+  assert.deepEqual(windows.map(({ kind, actor, target }) => [kind, actor, target]), [['hold-hands', 'nina', 'fofo'], ['hold-hands', 'fofo', 'nina']]);
+  for (const window of windows) assert.equal(window.end, RELEASE);
+});
+
+test('both near hands are within 2 px of each other at every frame from reached until the release, while Nina walks too', () => {
+  const frames = holdingFrames();
+  const reached = Math.max(...frames.contacts().map(({ reached }) => reached));
+  const walk = frames.moves().filter(({ start }) => start === 40);
+  assert.deepEqual(walk.map(({ who }) => who).sort(), ['fofo', 'nina'], 'Fofo walks with Nina');
+  for (let frame = reached; frame <= RELEASE; frame += 1) {
+    const hands = holdingHands(frames, frame);
+    assert.equal(hands.length, 2, `frame ${frame}`);
+    const [one, other] = hands;
+    assert.ok(Math.hypot(one!.hand.x - other!.hand.x, one!.hand.y - other!.hand.y) <= 2, `frame ${frame}: ${JSON.stringify(hands)}`);
+    assert.ok(hands.every((hand) => hand.blend === 1 && hand.reach <= 200 + 1e-6), `frame ${frame}: ${JSON.stringify(hands)}`);
+  }
+});
+
+test('while they walk right both face the walk (Fofo holds with his left hand); still, they face each other', () => {
+  const frames = holdingFrames();
+  const walk = frames.moves().find(({ who, start }) => who === 'nina' && start === 40)!;
+  const sides = (frame: number) => Object.fromEntries(holdingHands(frames, frame).map(({ character, arm }) => [character, arm]));
+  const facing = (frame: number) => Object.fromEntries(frames.at(frame).reaches.map(({ character, side }) => [character, side]));
+  assert.deepEqual(facing(39), { nina: 1, fofo: -1 });
+  assert.deepEqual(sides(39), { nina: 'right', fofo: 'right' });
+  assert.deepEqual(facing(41), { nina: 1, fofo: 1 });
+  assert.deepEqual(sides(41), { nina: 'right', fofo: 'left' });
+  assert.deepEqual(facing(walk.start + walk.frames + 1), { nina: 1, fofo: -1 });
+});
+
+test('holding hands and walking stay within the speed caps', () => {
+  assert.deepEqual(fastSteps(holdingFrames(), { aspect: WIDE, motion: 'standard', until: 200 }), []);
+});
+
+test('0.4 s after the release no override remains', () => {
+  const frames = holdingFrames();
+  assert.ok(frames.at(RELEASE + 11).reaches.length > 0, 'still easing back');
+  assert.deepEqual(frames.at(RELEASE + 12).reaches, []);
 });

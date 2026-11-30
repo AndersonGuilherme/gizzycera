@@ -3,6 +3,7 @@ import { contactPlan, type ContactWays } from './contactPlans.ts';
 import type { ContactPlan } from './contactWindows.ts';
 import type { Link } from './flightLinks.ts';
 import { highFivePlan } from './highFivePlans.ts';
+import { holdHandsPlan } from './holdHandsPlans.ts';
 
 /**
  * The line's high-five, unless one of the pair is busy in the line's touch (its toucher or the one touched): a character
@@ -13,9 +14,10 @@ function freePair(changes: StageChanges): PairJson | undefined {
   return changes.highFive?.between.some((id) => busy.has(id)) ? undefined : changes.highFive;
 }
 
-/** A line's contacts after its moves, in the contact order: its touch, then its high-five (each may walk someone first). */
+/** A line's contacts after its moves, in the contact order: its touch, its high-five, then its holding hands (each may walk someone first). */
 export function contactsPlan<Planned extends Link>(link: Planned, changes: StageChanges, ways: ContactWays<Planned>): Readonly<{ link: Planned; contacts: ContactPlan[] }> {
   const touched = contactPlan(link, changes.touch, ways);
   const paired = highFivePlan(touched.link, freePair(changes), ways);
-  return { link: paired.link, contacts: [...(touched.contact === undefined ? [] : [touched.contact]), ...paired.contacts] };
+  const held = holdHandsPlan(paired.link, changes.holdHands, ways);
+  return { link: held.link, contacts: [...(touched.contact === undefined ? [] : [touched.contact]), ...paired.contacts, ...held.contacts] };
 }

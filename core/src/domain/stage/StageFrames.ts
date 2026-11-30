@@ -8,7 +8,8 @@ import { contactReaches } from './contactFrames.ts';
 import { frontsOf } from './contactFronts.ts';
 import { responsesAt } from './contactResponses.ts';
 import { tiltedProps } from './contactTilts.ts';
-import { contactPops, windowsOf, type ContactWindow } from './contactWindows.ts';
+import { contactPops, type ContactWindow } from './contactWindows.ts';
+import { phased, runWindows } from './holdWindows.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, shiftsOf, type Moment } from './stageLayout.ts';
 import { placedExtra, placedProp } from './stagePlaced.ts';
@@ -67,7 +68,7 @@ function plannedRun(base: StageState, track: Omit<StageTrack, 'frame'>, context:
 function withContacts(base: StageState, track: Omit<StageTrack, 'frame'>, run: Readonly<{ replay: Replay; plans: EventPlan[] }>): Readonly<{ replay: Replay; plans: EventPlan[] }> {
   const found = run.plans.flatMap((plan) => plan.contacts ?? []);
   if (found.length === 0) return run;
-  const replay = { ...run.replay, postures: run.replay.postures.withContacts(windowsOf(found, track.ends)) };
+  const replay = { ...run.replay, postures: run.replay.postures.withContacts(runWindows(run.plans, track.ends, run.plans.at(-1)?.flights ?? [])) };
   return { replay, plans: replayed(base, track.events, replay) };
 }
 
@@ -77,7 +78,7 @@ function timelineOf(track: Omit<StageTrack, 'frame'>, context: StageContext): Ti
   const stages = [replay.base, ...plans.map((plan) => stageOf(plan.after, replay))];
   const changes = plans.map((plan, index) => ({ frame: plan.frame, before: stages[index]!.scene, after: stages[index + 1]!.scene }));
   const flights = [...(plans.at(-1)?.flights ?? [])].sort((first, second) => first.move.start - second.move.start);
-  const contacts = windowsOf(plans.flatMap((plan) => plan.contacts ?? []), track.ends);
+  const contacts = runWindows(plans, track.ends, plans.at(-1)?.flights ?? []);
   return { replay, plans, stages, flights, ramps: rampsOf(replay.base.scene, changes), contacts };
 }
 
@@ -108,7 +109,7 @@ export class StageFrames {
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
     const reaches = contactReaches(moment, replay.postures);
-    const [fronts, responses] = [frontsOf(this.#timeline.contacts, stage, props), responsesAt(this.#timeline.contacts, moment, replay.postures)];
+    const [fronts, responses] = [frontsOf(this.#timeline.contacts.map((window) => phased(window, frame)), stage, props), responsesAt(this.#timeline.contacts, moment, replay.postures)];
     return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, responses, pops: contactPops(this.#timeline.contacts), ...air };
   }
 

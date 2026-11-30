@@ -141,6 +141,6 @@ export class StageState {
 
   #after(outcome: StageOutcome): StageState {
     if ('problem' in outcome) return new StageState(this.#stage, [...this.#problems, outcome.problem]);
-    return new StageState({ ...this.#stage, scene: outcome.scene }, this.#problems);
+    return new StageState({ ...this.#stage, ...outcome }, this.#problems);
   }
 }

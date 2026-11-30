@@ -8,7 +8,8 @@ import type { MoveKind } from './MoveTiming.ts';
 import type { StageEventJson } from './StageEvents.ts';
 import type { StageState } from './StageState.ts';
 import { extraIdOf, propIdOf } from './elementList.ts';
-import type { Flight, MoveSpec, Replay } from './stageFlight.ts';
+import { partnerMoves } from './handHolds.ts';
+import { stageOf, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
 import { drawnPoint, type Moment } from './stageLayout.ts';
 import { elementPoint, targetPoint, type Where } from './stagePixels.ts';
 import { spotOf } from './stagePlaces.ts';
@@ -55,13 +56,18 @@ type Moves = Readonly<{ moves: readonly MoveJson[]; shown: ReadonlySet<string> }
 // comes in from the edge.
 const fromHere = (spec: MoveSpec, shown: ReadonlySet<string>): MoveSpec => (spec.path === 'fly-across' && shown.has(spec.who) ? { ...spec, here: true } : spec);
 
-/** The line's moves, each from where its element is drawn when the line's moves begin, each ending in the state it leaves. */
+/**
+ * The line's moves, each from where its element is drawn when the line's moves begin, each ending in the state it leaves;
+ * one holding hands walks its partners along with it, side by side (each its own flight to where the state leaves it).
+ */
 function moved(link: Link, { moves, shown }: Moves, replay: Replay): Link {
   return moves.reduce<Link>((current, move) => {
     const next = current.state.apply({ moves: [move] });
     if (!accepted(current.state, next)) return { ...current, state: next };
     const start = momentAt({ ...current, state: link.state }, replay);
-    return withFlight(current, { next, spec: fromHere(moveSpec(move, start, endOf(start, next, replay)), shown), start }, replay);
+    const end = endOf(start, next, replay);
+    const partners = partnerMoves(move, { moves, bonds: current.state.bonds(), stage: stageOf(current.state, replay) });
+    return [move, ...partners].reduce<Link>((flown, one) => withFlight(flown, { next, spec: fromHere(moveSpec(one, start, end), shown), start }, replay), current);
   }, link);
 }
 

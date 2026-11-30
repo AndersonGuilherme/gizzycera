@@ -3,6 +3,7 @@ import type { ArmOverride } from '../character/ArmOverride.ts';
 import { Fps } from '../values/Time.ts';
 import { REACH_FRAMES } from './contactMotion.ts';
 import type { ContactWindow } from './contactWindows.ts';
+import { phased } from './holdWindows.ts';
 
 /** A character takes `pose` from `frame` on (run frames), as its line or a beat sets it. */
 export type PoseChange = Readonly<{ frame: number; character: string; pose: Pose }>;
@@ -60,9 +61,9 @@ export class Postures {
     return turned === undefined ? pose : { ...pose, side: turned.side };
   }
 
-  /** The contacts shown at `frame`: from their event until their arm has eased back. */
+  /** The contacts shown at `frame`, as they are then: from their event until their arm has eased back. */
   contactsAt(frame: number): ContactWindow[] {
-    return this.#contacts.filter(({ start, end, rise = REACH_FRAMES }) => start <= frame && frame < end + rise);
+    return this.#contacts.filter(({ start, end, rise = REACH_FRAMES }) => start <= frame && frame < end + rise).map((window) => phased(window, frame));
   }
 
   /** The latest pointing of each character shown at `frame`. */
@@ -77,6 +78,7 @@ export class Postures {
       ...this.#poses.map(({ frame, character }) => ({ frame, character })),
       ...this.#pointing.flatMap(({ start, end, character }) => [{ frame: start, character }, { frame: end, character }]),
       ...this.#contacts.flatMap(({ start, end, actor, rise = REACH_FRAMES }) => [{ frame: start, character: actor }, { frame: end + rise, character: actor }]),
+      ...this.#contacts.flatMap(({ actor, walks = [] }) => walks.flatMap(({ from, to }) => [{ frame: from, character: actor }, { frame: to, character: actor }])),
     ];
     const keys = new Set<string>();
     return candidates

@@ -1,6 +1,7 @@
 import type { ArmSide, BodyAnchor } from '../character/BodyAnchors.ts';
 import type { ContactReaction, TouchKind } from '../script/StageElements.ts';
 import { REACH_FRAMES } from './contactMotion.ts';
+import { omitted } from './elementList.ts';
 
 export type ContactKind = TouchKind | 'high-five' | 'hold-hands' | 'hug';
 
@@ -9,7 +10,8 @@ export type ContactKind = TouchKind | 'high-five' | 'hold-hands' | 'hug';
  * target), `end` the line's end (or the run's last one), never so late that the ease back off would pass the run's end.
  * `side` is the way the actor faces for the window (1: toward the right), toward its target; `rise` the frames the hand
  * eases on and off over (absent: `REACH_SECONDS`; longer when its way is too long for the W5 travel cap). A one-shot (a
- * high-five) has its `peak`, the frame the hands meet, and `pop` when a pop plays there.
+ * high-five) has its `peak`, the frame the hands meet, and `pop` when a pop plays there. Holding hands has the `walks` the
+ * actor takes while it lasts (run frames `from <= frame < to`, toward `side`): it faces the walk, its other hand nearer.
  */
 export type ContactWindow = Readonly<{
   kind: ContactKind;
@@ -26,13 +28,17 @@ export type ContactWindow = Readonly<{
   reaction?: ContactReaction;
   peak?: number;
   pop?: boolean;
+  walks?: readonly HoldWalk[];
 }>;
+/** A walk an actor takes while holding hands, in run frames, toward `side`. */
+export type HoldWalk = Readonly<{ from: number; to: number; side: -1 | 1 }>;
 
 /**
  * A contact as its event planned it: the frame the actor arrived in reach (the event's own when it did not walk); `hold`,
- * a one-shot's frames on the target before it eases back (absent: it lasts to its line's end).
+ * a one-shot's frames on the target before it eases back (absent: it lasts to its line's end); `until`, the frame a
+ * lasting contact lets go at, past its line (holding hands: the event that frees the hands).
  */
-export type ContactPlan = Omit<ContactWindow, 'start' | 'reached' | 'end' | 'peak'> & Readonly<{ frame: number; arrival: number; hold?: number }>;
+export type ContactPlan = Omit<ContactWindow, 'start' | 'reached' | 'end' | 'peak'> & Readonly<{ frame: number; arrival: number; hold?: number; until?: number }>;
 
 /** The end of the line the frame is in (the first end after it), or the run's last end; none known: it lasts. */
 function lineEnd(frame: number, ends: readonly number[]): number {
@@ -50,9 +56,9 @@ function riseIn(plan: ContactPlan, runEnd: number): number {
 /** The rise a window keeps when the run's end shortened its planned one. */
 const shortened = (plan: ContactPlan, rise: number): Partial<ContactWindow> => (rise !== (plan.rise ?? REACH_FRAMES) ? { rise } : {});
 
-/** Where a contact would end: a one-shot `hold` frames after the hand arrives, any other at its line's end. */
+/** Where a contact would end: at its `until`, a one-shot `hold` frames after the hand arrives, any other at its line's end. */
 const lastOf = (plan: ContactPlan, rise: number, ends: readonly number[]): number =>
-  (plan.hold === undefined ? lineEnd(plan.frame, ends) : plan.arrival + rise + plan.hold);
+  plan.until ?? (plan.hold === undefined ? lineEnd(plan.frame, ends) : plan.arrival + rise + plan.hold);
 
 /**
  * The window of a planned contact: it lasts to its line's end (a one-shot: its hold, past the line if need be), and eases
@@ -62,7 +68,8 @@ const lastOf = (plan: ContactPlan, rise: number, ends: readonly number[]): numbe
 export function windowOf(plan: ContactPlan, ends: readonly number[] = []): ContactWindow | undefined {
   const runEnd = ends.at(-1) ?? Number.POSITIVE_INFINITY;
   if (runEnd - plan.frame < ROOM) return undefined;
-  const { frame, arrival, hold, ...contact } = plan;
+  const { frame, arrival, hold, ...rest } = plan;
+  const contact = omitted(rest, 'until');
   const rise = riseIn(plan, runEnd);
   const end = Math.max(frame, Math.min(lastOf(plan, rise, ends), runEnd - rise));
   const reached = Math.min(end, Math.max(frame, arrival + rise));

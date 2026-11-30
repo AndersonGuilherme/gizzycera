@@ -1,6 +1,7 @@
 import type { PairJson, StageChanges, TouchJson } from '../script/StageElements.ts';
 import { kindIn, notOnStage, propIn } from './elementList.ts';
-import type { StageOutcome, StageScene, StageStep } from './elementList.ts';
+import type { HandHold, StageOutcome, StageScene, StageStep } from './elementList.ts';
+import { heldAfterHug, heldWith, heldWithout } from './handHolds.ts';
 import { missingOf } from './stageInteractions.ts';
 
 const unchanged = (stage: StageScene): StageOutcome => ({ scene: stage.scene });
@@ -36,11 +37,21 @@ function paired(stage: StageScene, pair: readonly [string, string]): StageOutcom
 
 const pairOf = (stage: StageScene, event: PairJson): StageOutcome => paired(stage, event.between);
 
+/** A pair's event that, accepted, leaves these hands held (`bonds` from the ones held before it). */
+const bonding = (bonds: (stage: StageScene, pair: readonly [string, string]) => readonly HandHold[]) => (stage: StageScene, pair: readonly [string, string]): StageOutcome => {
+  const outcome = paired(stage, pair);
+  return 'problem' in outcome ? outcome : { ...outcome, bonds: bonds(stage, pair) };
+};
+// Holding hands persists until a release (or a new scene); a hug with someone else lets go of the hands it held.
+const held = bonding(heldWith);
+const released = bonding(heldWithout);
+const hugged = bonding(heldAfterHug);
+
 type Contacts = Pick<Required<StageChanges>, 'touch' | 'highFive' | 'holdHands' | 'release' | 'hug'>;
 type Field = keyof Contacts;
 
 const HANDLERS: { readonly [Name in Field]: (stage: StageScene, event: Contacts[Name]) => StageOutcome } = {
-  touch: touched, highFive: pairOf, holdHands: pairOf, release: paired, hug: pairOf,
+  touch: touched, highFive: pairOf, holdHands: (stage, event) => held(stage, event.between), release: released, hug: (stage, event) => hugged(stage, event.between),
 };
 // The touch first, then the pairs: a release before a new hold or a hug.
 const ORDER: readonly Field[] = ['touch', 'highFive', 'release', 'holdHands', 'hug'];
