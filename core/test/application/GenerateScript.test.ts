@@ -154,6 +154,7 @@ test('the prompt carries the rules, the idea, the format guide, the answer schem
     assert.match(prompt, /^#### Estrutura$/m);
     assert.doesNotMatch(prompt, /^#{1,2} (Estrutura|Ritmo|Originalidade)/m);
     assert.equal(text.requests[0]!.stablePrefix, prompt.length);
+    assert.match(prompt, /audience's pacing/, 'the prompt says what the audience pacing means for the camera');
     assert.match(prompt, /1,8 palavras por segundo/);
     assert.match(prompt, /\{"type":"object","properties":\{"project":/);
     assert.match(prompt, /"defaultExpression":\{"enum":\["neutral","happy"/);

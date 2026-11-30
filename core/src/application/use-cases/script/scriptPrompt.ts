@@ -54,6 +54,7 @@ function answerSection(reference: string): string {
     '# Answer',
     'A JSON object with "project" ({ "title", optional "captionStyle", optional "motion": "gentle" for children or a sensitive audience }), "cast" and "script".',
     '"cast" lists everyone who speaks or appears: a cast preset id as a string, or a whole new character object (a narrator has no "rig").',
+    'The video cuts by itself at the audience\'s pacing: name a "shot" only where the story needs one, and avoid camera moves (zoom, pan, follow) on scenes that should cut.',
     '"script" is the script.json: "chapters" and "lines". Every "speaker" and scene "characters[].character" must be in "cast".',
     'JSON schema of the answer (parts shared by lines, scenes and beats are under "$defs"). No object takes keys beyond the ones its schema lists.',
     reference,

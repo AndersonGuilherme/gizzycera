@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FORMATS } from '../../../../src/domain/project/Project.ts';
@@ -53,7 +54,7 @@ test('the cast presets come from their folders with name, personality, voice, ri
 
 test('the scene presets carry their name, description and scene', async () => {
   const scenes = await materials.scenePresets();
-  assert.equal(scenes.length, 16);
+  assert.equal(scenes.length, readdirSync(join(CORE, 'presets', 'scenes')).filter((file) => file.endsWith('.json')).length, 'every preset file loads');
   const rain = scenes.find(({ id }) => id === 'castle-rain');
   assert.equal(rain?.name, 'castelo sob chuva');
   assert.equal((rain?.scene as { type: string }).type, 'scenario');
@@ -66,14 +67,33 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  // Measured 16 638 with the named shot (16 092 before it), with the touch and pair schemas shared under "$defs" (17 168 before sharing them).
-  assert.ok(reference.length < 16_700, `${reference.length}`);
+  // Measured 16 427 with the shot shared under "$defs" (16 638 before sharing it, 16 092 before the shot existed).
+  assert.ok(reference.length < 16_500, `${reference.length}`);
   assert.ok(reference.includes('"tickle"') && reference.includes('"between"'), 'the touch and pair fields are in the reference');
   // What a line, a scene and a beat share is written once and referred to by name.
-  assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'highFive', 'move', 'pair', 'place', 'point', 'propChange', 'target', 'touch', 'wind']);
+  assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'highFive', 'move', 'pair', 'place', 'point', 'propChange', 'shot', 'target', 'touch', 'wind']);
   assert.ok(reference.includes('"moves":{"type":"array","items":{"$ref":"#/$defs/move"}}'), 'the line and the beat refer to the move');
   assert.doesNotMatch(reference, /"additionalProperties":false|"propertyNames"|"type":"string","enum"/, 'the noise is gone');
   assert.deepEqual(materials.voices(), ['vivian', 'aiden', 'ono_anna', 'ryan', 'sohee', 'uncle_fu'], 'the clearest voices in pt-BR only (B1)');
+});
+
+test('every guide has the shots and cuts section', async () => {
+  const headings = { 'pt-BR': /^## Planos e cortes$/m, en: /^## Shots and cuts$/m } as const;
+  const pairs = FORMATS.flatMap((format) => [Language.PORTUGUESE, Language.ENGLISH].map((language) => ({ format, language })));
+  for (const { format, language } of pairs) {
+    const guide = await materials.guide(format, language);
+    assert.match(guide, headings[language.code()], `${format} ${language.code()}`);
+    assert.match(guide, /insert/, `${format} ${language.code()}`);
+    assert.match(guide, /zoom/, `${format} ${language.code()}`);
+  }
+});
+
+test('the answer reference names the shot and its six types once', () => {
+  const reference = materials.answerReference();
+  const schema = JSON.parse(reference);
+  assert.ok(schema.$defs.shot, 'shot is a shared part');
+  ['wide', 'close', 'medium', 'two', 'insert', 'reaction'].forEach((type) => assert.ok(reference.includes(`"${type}"`), type));
+  assert.equal(reference.split('"enum":["wide"').length - 1, 1, 'the types are written once');
 });
 
 test('the answer schema accepts the shape the use case reads (a preset id or a whole character)', () => {

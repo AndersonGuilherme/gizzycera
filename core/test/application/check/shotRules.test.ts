@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { CheckProject } from '../../../src/application/use-cases/CheckProject.ts';
 import type { Project } from '../../../src/domain/project/Project.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
+import type { Beat } from '../../../src/domain/script/Line.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
 import { dialogue, PAIR, shotFacts, shotProject, type ShotTestLine } from '../shots/shotFixture.ts';
 
@@ -74,10 +75,26 @@ test('a project with no shot, pacing or audience gets no shot problem', () => {
 });
 
 test('a beat shot is judged where its beat falls: whoever has walked in by then is on stage', () => {
-  const enter = { moves: [{ who: 'b', path: 'enter-right' }] };
+  const enter: Beat = { moves: [{ who: 'b', path: 'enter-right' }] };
   const text = 'Olha só [a] quem vem chegando [b] por ali agora mesmo [c] com muita pressa hoje';
   const beats = (shot: ShotTestLine['shot']) => [enter, {}, { shot }] as ShotTestLine['beats'];
   const lines = (extra: ShotTestLine): ShotTestLine[] => [{ speaker: 'a', scene: PAIR }, { speaker: 'a', text, ...extra }];
   assert.deepEqual(errorsOf(lines({ beats: beats({ type: 'close', who: 'b' }) })), []);
   has(errorsOf(lines({ shot: { type: 'close', who: 'b' }, beats: [enter] })), '2: plano "close": "b" não está em cena nesta fala');
+});
+
+test('an insert may name its object in a one-item list, never two; a two-shot may not repeat a character', () => {
+  const scene: ScenarioScene = { ...PAIR, props: [{ prop: 'ball', position: 'center' }] };
+  const insert = (who: string | [string, string]) => errorsOf(dialogue(2, scene, { 0: { shot: { type: 'insert', who } } }));
+  assert.deepEqual(errorsOf(dialogue(2, scene, { 0: { shot: { type: 'insert', who: ['ball'] as unknown as string } } })), []);
+  has(insert(['ball', 'a']), '1: plano "insert" precisa de um objeto ou animal da cena em "who"');
+  // Two names, one character: the count is right and both are on stage, so the check lets it through (the framing frames that one head).
+  assert.deepEqual(errorsOf(withShot({ type: 'two', who: ['a', 'a'] })), []);
+});
+
+test('a long project is checked from per-run memos: every line of one run shares its planned run', () => {
+  const lines = dialogue(40, PAIR, Object.fromEntries(Array.from({ length: 20 }, (_, index) => [index * 2, { shot: { type: 'close', who: 'a' } }])));
+  const started = performance.now();
+  assert.deepEqual(errorsOf(lines), []);
+  assert.ok(performance.now() - started < 5_000, 'no quadratic planning');
 });

@@ -5,14 +5,14 @@ import type { Line } from '../../../domain/script/Line.ts';
 import { presetOf } from '../../../domain/shot/Pacing.ts';
 import { frameShot, type ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
 import type { ShotRequest, ShotType } from '../../../domain/shot/ShotType.ts';
-import type { StageFrames } from '../../../domain/stage/StageFrames.ts';
 import { keepOutOf } from '../shots/shotKeepOut.ts';
 import { namesAShot } from '../shots/shotLines.ts';
 import { placedOf, standing, turnsOf } from '../shots/shotFigures.ts';
 import { elementsAt } from '../shots/shotStage.ts';
 import type { ShotFacts } from '../shots/timelineShots.ts';
 import { spotsOr } from './characterRules.ts';
-import { plannedRun, type StageFacts } from './checkAnchors.ts';
+import type { StageFacts } from './checkAnchors.ts';
+import { placedAt, runOf, type Placed } from './shotPlacement.ts';
 import type { LineRule, Problem, ProjectRule } from './CheckRule.ts';
 import { beatFractions, estimatedRuns, type EstimatedRun } from './stageTracks.ts';
 
@@ -31,15 +31,6 @@ function askedBy(line: Line): Asked[] {
 }
 
 const whoOf = (request: ShotRequest): string[] => [request.who ?? []].flat();
-
-/** The run of the line and where the line starts in it (frames at 30 fps from the run start). */
-type Placed = Readonly<{ run: EstimatedRun; frames: StageFrames; start: number; end: number }>;
-
-function placedAt(project: Project, line: Line, facts: StageFacts): Placed | undefined {
-  const run = estimatedRuns(project).find(({ lines }) => lines.includes(line));
-  if (run === undefined) return undefined;
-  return { run, frames: plannedRun(project, run, facts), start: run.ends[run.lines.indexOf(line) - 1] ?? 0, end: run.ends[run.lines.indexOf(line)]! };
-}
 
 /** A shot with the run frame it starts at: the line's start, or where its beat falls. */
 type Shot = Readonly<{ request: ShotRequest; frame: number }>;
@@ -71,7 +62,8 @@ function requestProblems(project: Project, at: Placed, shot: Shot): string[] {
   const who = whoOf(shot.request);
   if (type === 'insert') return insertProblems(at, shot);
   if (who.length !== WHO_COUNT[type]) return [`plano "${type}" precisa de ${WHO_COUNT[type]} personagem(ns) em "who"`];
-  return who.filter((one) => !onStage(project, at, shot.frame)(one)).map((one) => `plano "${type}": "${one}" não está em cena nesta fala`);
+  const present = onStage(project, at, shot.frame);
+  return who.filter((one) => !present(one)).map((one) => `plano "${type}": "${one}" não está em cena nesta fala`);
 }
 
 /** A shot whose `who` has the wrong count, or whose characters (or prop) are not on stage where the shot starts. */
@@ -92,7 +84,7 @@ function geometryAt(project: Project, { at, shot }: Readonly<{ at: Placed; shot:
 
 function fellMessages(placed: Parameters<LineRule>[0], facts: ShotFacts): string[] {
   const { project, line } = placed;
-  const at = placedAt(project, line, facts);
+  const at = askedBy(line).length === 0 ? undefined : placedAt(project, line, facts);
   if (at === undefined) return [];
   const keepOut = keepOutOf(project, facts)([line], at.run.lines[0]!);
   return shotsOf(at, line).filter((shot) => requestProblems(project, at, shot).length === 0)
@@ -100,15 +92,15 @@ function fellMessages(placed: Parameters<LineRule>[0], facts: ShotFacts): string
     .map(({ request }) => `plano "${request.type}" de ${whoOf(request).join(' e ')} deixaria o rosto sob o texto ou fora do quadro: vira plano geral`);
 }
 
-const targetMessages = ({ project, line }: Parameters<LineRule>[0]): string[] => {
-  const run = estimatedRuns(project).find(({ lines }) => lines.includes(line));
+const targetMessages = ({ project, line }: Parameters<LineRule>[0], facts: ShotFacts): string[] => {
+  const run = runOf(project, line, facts.library);
   const targeted = cameraCuesOf([line]).some(({ camera }) => isMove(camera) && camera.target !== undefined);
   return targeted && run?.lines.some(namesAShot) ? ['câmera com alvo dentro de um plano fechado é ignorada'] : [];
 };
 
 /** A named shot that falls back to wide, and a camera move with a target inside a run with named shots. */
 export function shotWarningRule(facts: ShotFacts): LineRule {
-  return (placed) => [...fellMessages(placed, facts), ...targetMessages(placed)];
+  return (placed) => [...fellMessages(placed, facts), ...targetMessages(placed, facts)];
 }
 
 function cutsOffProblem(run: EstimatedRun): Problem[] {

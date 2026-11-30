@@ -111,6 +111,15 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
 - Quando o movimento do projeto é suave (`"motion": "gentle"` no `project.json`), tudo já se move mais devagar sozinho (velocidade e balanço do vento pela
   metade): não tente compensar.
 
+## Planos e cortes
+
+- O vídeo corta sozinho no ritmo do público (`tv`, `lively` ou `calm`); você não planeja os cortes.
+- Dê um `shot` só a um momento que precisa dele: um `insert` no objeto que as palavras nomeiam, uma `reaction` depois
+  de uma pergunta ou de uma surpresa, um `two` para um toque ou abraço. No máximo um plano nomeado a cada ~3 falas.
+- Com ritmo `tv` ou `lively`, prefira não pôr `zoom`, `pan` ou `follow` nas cenas: um movimento de câmera desliga os
+  cortes automáticos naquela cena. `shake` pode.
+- Nunca peça plano sobre o ombro (nossos personagens não têm costas).
+
 ## Música
 
 - A lista de músicas do pedido já vem limitada ao que combina com o público do vídeo: escolha nela pelo tom do vídeo

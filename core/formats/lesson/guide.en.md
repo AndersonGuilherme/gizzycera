@@ -108,6 +108,15 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
 - When the project's motion is gentle (`"motion": "gentle"` in `project.json`), everything moves slower on its own (half the speed and half the wind
   sway): do not try to compensate.
 
+## Shots and cuts
+
+- The video cuts by itself at the audience's pace (`tv`, `lively` or `calm`); you do not plan the cuts.
+- Name a `shot` only for a moment that needs it: an `insert` on the object the words name, a `reaction` after a
+  question or a surprise, a `two` for a touch or a hug. At most one named shot every ~3 lines.
+- With `tv` or `lively` pacing, prefer no `zoom`, `pan` or `follow` on scenes: a camera move turns the automatic cuts
+  off in that scene. `shake` is fine.
+- Never ask for an over-the-shoulder shot (our characters have no back views).
+
 ## Music
 
 - The music list in the request is already limited to what suits the video's audience: pick from it by the tone of the

@@ -254,6 +254,34 @@ test('stage: the prompt carries the library and may add elements; the answer\'s 
   });
 });
 
+test('stage: the task offers shot, and a shot in the answer is kept', async () => {
+  await withProject(async (folder) => {
+    const staged = { ...SCRIPT.lines[1], shot: { type: 'close', who: 'bia' } };
+    const { text, revise } = reviser([{ lines: [staged] }]);
+    const result = await revise.run(revision({ kind: 'stage', lineIds: ['02'] }), { folder, script: SCRIPT });
+    assert.deepEqual(result.script.lines[1]!.shot, { type: 'close', who: 'bia' });
+    assert.match(text.requests[0]!.prompt, /a shot \(only where the moment needs it\)/);
+  });
+});
+
+test('stage: a shot the answer leaves out is removed, like any staging field', async () => {
+  await withProject(async (folder) => {
+    const script = { ...SCRIPT, lines: SCRIPT.lines.map((line: { id: string }, index: number) => (index === 1 ? { ...line, shot: { type: 'wide' } } : line)) };
+    const { revise } = reviser([{ lines: [SCRIPT.lines[1]] }]);
+    const result = await revise.run(revision({ kind: 'stage', lineIds: ['02'] }), { folder, script });
+    assert.equal(result.script.lines[1]!.shot, undefined);
+  });
+});
+
+test('rewrite: the shot the person set stays unless the answer sets one', async () => {
+  await withProject(async (folder) => {
+    const script = { ...SCRIPT, lines: SCRIPT.lines.map((line: { id: string }, index: number) => (index === 1 ? { ...line, shot: { type: 'wide' } } : line)) };
+    const { revise } = reviser([{ lines: [{ ...SCRIPT.lines[1], text: 'Outro texto aqui.' }] }]);
+    const result = await revise.run(revision({ kind: 'rewrite', lineIds: ['02'] }), { folder, script });
+    assert.deepEqual(result.script.lines[1]!.shot, { type: 'wide' });
+  });
+});
+
 test('stage: a prop the library does not have goes back to the AI', async () => {
   await withProject(async (folder) => {
     const opening = SCRIPT.lines[1];

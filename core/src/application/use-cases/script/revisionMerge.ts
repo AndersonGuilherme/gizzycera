@@ -78,10 +78,10 @@ const only = (line: Fields, fields: readonly string[]) => Object.fromEntries(Obj
 
 // Staging decides how a line is shown, its scene elements included; who says it, what is heard and when stay as the
 // person wrote them. A staging field the answer leaves out is gone: the answer is the line's whole staging.
-const STAGE_FIELDS: readonly string[] = ['scene', 'pose', 'expression', 'look', 'reaction', 'beats', 'text', ...STAGE_CHANGE_FIELDS];
+const STAGE_FIELDS: readonly string[] = ['scene', 'pose', 'expression', 'look', 'reaction', 'beats', 'text', 'shot', ...STAGE_CHANGE_FIELDS];
 // A rewrite changes what is said; the timing and the sound effect stay unless the answer sets them.
 // (The music the person set stays too, unless the answer changes it at a turn of mood.)
-const KEPT_ON_REWRITE = ['holdAfter', 'reading', 'sfx', 'music'];
+const KEPT_ON_REWRITE = ['holdAfter', 'reading', 'sfx', 'music', 'shot'];
 
 const stagedLine: LinePick = (line, answer) => ({ ...without(line, STAGE_FIELDS), ...only(answer, STAGE_FIELDS), id: line.id });
 const rewrittenLine: LinePick = (line, answer) => ({ ...only(line, KEPT_ON_REWRITE), ...answer, id: line.id });
