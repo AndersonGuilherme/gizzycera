@@ -23,7 +23,11 @@ export function within(point: Point, from: Point, length: number): Point {
   return { x: from.x + ((point.x - from.x) * length) / away, y: from.y + ((point.y - from.y) * length) / away };
 }
 
-type Rising = Readonly<{ actor: string; arm: ArmSide; side: -1 | 1; stand: Point; target: Point }>;
+/**
+ * A reach as planned: who, with which arm, facing where, standing where, and where its hand goes (px). `tip`: a held
+ * prop's tip travels too, from its upright `offset` off the pose's hand to the anchor `at`, while the prop tilts.
+ */
+type Rising = Readonly<{ actor: string; arm: ArmSide; side: -1 | 1; stand: Point; target: Point; tip?: Readonly<{ offset: Point; at: Point }> }>;
 
 const spanOf = (moment: Moment, rising: Rising, posture: Posture) => moment.where.context.bodyOf?.(rising.actor, posture)?.arms?.[rising.arm];
 
@@ -39,11 +43,18 @@ function armAt(moment: Moment, rising: Rising): Readonly<{ hand: Point; shoulder
 
 /**
  * How many frames the hand takes to ease from its pose onto the target once the actor stands there: `REACH_SECONDS`,
- * or longer when that way is too long for the W5 travel cap.
+ * or longer when that way (or the way of the tip of the prop it holds) is too long for the W5 travel cap.
  */
 export function riseOf(moment: Moment, rising: Rising): number {
   const arm = armAt(moment, rising);
   if (arm === undefined) return REACH_FRAMES;
   const aim = within(rising.target, arm.shoulder, arm.length);
-  return Math.max(REACH_FRAMES, Math.ceil((Math.hypot(aim.x - arm.hand.x, aim.y - arm.hand.y) * PEAK) / capOf(moment)));
+  const way = Math.max(Math.hypot(aim.x - arm.hand.x, aim.y - arm.hand.y), tipWay(arm.hand, rising.tip));
+  return Math.max(REACH_FRAMES, Math.ceil((way * PEAK) / capOf(moment)));
+}
+
+/** How far a held prop's tip goes (px): from upright over the pose's hand to the anchor; none without a tip. */
+function tipWay(hand: Point, tip: Rising['tip']): number {
+  if (tip === undefined) return 0;
+  return Math.hypot(tip.at.x - (hand.x + tip.offset.x), tip.at.y - (hand.y + tip.offset.y));
 }

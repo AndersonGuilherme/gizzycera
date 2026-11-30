@@ -7,6 +7,7 @@ import { Postures } from './Postures.ts';
 import { contactReaches } from './contactFrames.ts';
 import { frontsOf } from './contactFronts.ts';
 import { responsesAt } from './contactResponses.ts';
+import { tiltedProps } from './contactTilts.ts';
 import { windowsOf, type ContactWindow } from './contactWindows.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, shiftsOf, type Moment } from './stageLayout.ts';
@@ -102,7 +103,7 @@ export class StageFrames {
     const { replay, ramps } = this.#timeline;
     const { frame, stage, moment } = this.#momentAt(asked);
     const gone = leaving(moment);
-    const props = [...(stage.scene.props ?? []).flatMap((prop) => placedProp(moment, moment.where, prop)), ...gone.props];
+    const props = tiltedProps([...(stage.scene.props ?? []).flatMap((prop) => placedProp(moment, moment.where, prop)), ...gone.props], moment, replay.postures);
     const extras = [...(stage.scene.extras ?? []).flatMap((extra) => placedExtra(moment, moment.where, extra)), ...gone.extras];
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };

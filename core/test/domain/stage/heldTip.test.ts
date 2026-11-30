@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tipOffset } from '../../../src/domain/stage/heldTip.ts';
+import { tiltToward, tipOffset } from '../../../src/domain/stage/heldTip.ts';
 import { ElementPlacement } from '../../../src/domain/stage/ElementPlacement.ts';
 import type { Where } from '../../../src/domain/stage/stagePixels.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
@@ -32,4 +32,18 @@ test('a lean turns the tip around the pivot (the ground), and facing left mirror
 
 test('a prop without a tip (the ball) has no offset: the hand touches', () => {
   assert.equal(tipOffset(where, { prop: 'ball', id: 'toy' }), undefined);
+});
+
+test('a tilt turns the whole offset clockwise around the grip, after the mirror', () => {
+  const length = 68 * scale;
+  close(tipOffset(where, FLOWER, { side: 1, lean: 0, tilt: 45 })!, { x: length * Math.SQRT1_2, y: -length * Math.SQRT1_2 });
+  close(tipOffset(where, FLOWER, { side: -1, lean: 0, tilt: -45 })!, { x: -length * Math.SQRT1_2, y: -length * Math.SQRT1_2 });
+});
+
+test('the tilt toward an anchor follows the way from the shoulder, at most 45° from upright', () => {
+  const shoulder = { x: 0, y: 0 };
+  assert.equal(tiltToward(shoulder, { x: 200, y: -100 }), 45);
+  assert.equal(tiltToward(shoulder, { x: -200, y: 0 }), -45);
+  assert.ok(Math.abs(tiltToward(shoulder, { x: 100, y: -300 }) - (Math.atan2(100, 300) * 180) / Math.PI) < 1e-9);
+  assert.equal(tiltToward(shoulder, { x: 0, y: -100 }), 0);
 });

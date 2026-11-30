@@ -3,6 +3,7 @@ import { Placement } from '../../../../domain/scenario/Placement.ts';
 import type { ScenarioScene } from '../../../../domain/script/Scene.ts';
 import type { SceneProps } from '../../SceneRegistry.ts';
 import { scenerySway, type StageClock } from '../../../../domain/stage/propMoment.ts';
+import { reachedProps } from './reachedProps.ts';
 import { drawnFigures, holdersOf } from './stageFigures.ts';
 import { useStage } from './useStage.ts';
 
@@ -16,8 +17,9 @@ const clockOf = (props: SceneProps<ScenarioScene>): StageClock => ({ frame: prop
 export function useStageWorld(props: SceneProps<ScenarioScene>) {
   const characters = (props.stage?.base ?? props.scene).characters;
   const spots = useMemo(() => Placement.for(characters, props.aspect), [characters, props.aspect.text()]);
-  const view = useStage(props, spots);
-  const figures = drawnFigures(spots, view, props);
+  const staged = useStage(props, spots);
+  const figures = drawnFigures(spots, staged, props);
+  const view = reachedProps(staged, figures);
   const clock = clockOf(props);
   const stage = { view, clock, figureHeight: Placement.soloHeightOf(props.aspect), holders: holdersOf(figures, view) };
   const ground = Placement.groundOf(props.aspect);

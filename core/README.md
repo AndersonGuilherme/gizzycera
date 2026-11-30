@@ -943,7 +943,8 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   no desenho: o `PropView` traça o `ChalkLine` na hora, com semente por instância. O `.json` (estrito) traz `id`, `names`
   (pt-BR/en), `group`, `tags` (pt-BR/en), `size` (× a altura de uma pessoa desenhada), `ground`, `anchors` (`grip` é onde a
   mão segura; `tip`, a ponta com que ele toca quando seguro, como a cabeça da flor: num `touch` com `with` é a ponta que
-  pousa no ponto tocado, e a mão fica atrás dela), `colors` (o valor padrão de cada cor do desenho), `motions` (`{ "spin": { "parts": ["ball"] } }`), e
+  pousa no ponto tocado, e a mão fica atrás dela; o objeto se inclina até 45° na direção do braço enquanto toca, e pode
+  cobrir o nariz e a boca de quem é tocado, que é o gesto, mas nunca os olhos de ninguém), `colors` (o valor padrão de cada cor do desenho), `motions` (`{ "spin": { "parts": ["ball"] } }`), e
   opcionais `wind`, `travel`, `layer` (`front` por padrão), `pivot` (o ponto em torno do qual o objeto inteiro balança e
   se inclina; sem ele, o `ground`: a pipa balança pela amarração e fica de pé pela ponta da rabiola) e `cover` (`{ x, y,
   width, height }` dentro do viewBox: a parte que pode tapar um rosto, como a copa do guarda-chuva; o `check` usa só

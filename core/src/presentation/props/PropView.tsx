@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { Silhouette, type Point } from '../../domain/drawing/Silhouette.ts';
 import type { PartPose, PartPoses } from '../../domain/stage/PartPose.ts';
+import { GRIP } from '../../domain/stage/ElementFacts.ts';
 import { PropFrame } from '../../domain/stage/PropFrame.ts';
 import { CHALK, ChalkLine } from '../drawing/ChalkLine.tsx';
 import type { PropAsset, PropPart, PropShape } from './PropArt.ts';
@@ -9,11 +10,12 @@ import { colorOf, paletteOf, type Palette } from './propPaint.ts';
 /**
  * `height` in px of the whole view box; `chalk` is the chalk line width in px; `seed` keeps this instance's wobble
  * apart from another's; `colors` override the slot defaults; `poses` move the parts ('' is the whole item); `halos`
- * draws only its soft halos (`glow` shapes), posed as ever: a lamp's light over a dark room.
+ * draws only its soft halos (`glow` shapes), posed as ever: a lamp's light over a dark room. `tilt` turns it clockwise
+ * around its grip (a held prop leaning toward what it touches).
  */
 export type PropViewProps = Readonly<{
   asset: PropAsset; height: number; seed: string; chalk: number; colors?: Readonly<Record<string, string>>; poses?: PartPoses; side?: -1 | 1;
-  halos?: boolean;
+  halos?: boolean; tilt?: number;
 }>;
 
 type Drawing = Readonly<{ palette: Palette; chalk: number; seed: string; poses: PartPoses; ground: Point; halos?: boolean }>;
@@ -57,14 +59,23 @@ const PartView: FC<Readonly<{ part: PropPart; drawing: Drawing }>> = ({ part, dr
   </Posed>
 );
 
+// Facing left mirrors around the ground point; a tilt turns the whole drawing around the grip, where it lands mirrored.
+function facingTransform(asset: PropAsset, side: -1 | 1, tilt: number | undefined): string | undefined {
+  const { ground } = asset;
+  const mirror = side < 0 ? `translate(${2 * ground.x} 0) scale(-1 1)` : undefined;
+  const grip = asset.anchors[GRIP];
+  if (tilt === undefined || grip === undefined) return mirror;
+  const turn = `rotate(${tilt} ${side < 0 ? 2 * ground.x - grip.x : grip.x} ${grip.y})`;
+  return mirror === undefined ? turn : `${turn} ${mirror}`;
+}
+
 /** A library item drawn in chalk: an `<svg>` `height` px tall (sized by its view box, overflow visible); place it with `PropFrame`. */
-export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors, poses = {}, side = 1, halos }) => {
+export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors, poses = {}, side = 1, halos, tilt }) => {
   const { viewBox, ground, art } = asset;
   const drawing: Drawing = { palette: paletteOf(asset.colors, colors), chalk: (chalk * viewBox.height) / height, seed, poses, ground, halos };
-  const mirror = side < 0 ? `translate(${2 * ground.x} 0) scale(-1 1)` : undefined;
   return (
     <svg viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`} width={(height * viewBox.width) / viewBox.height} height={height} style={{ overflow: 'visible' }}>
-      <g transform={mirror}>
+      <g transform={facingTransform(asset, side, tilt)}>
         <Posed pose={poses['']} pivot={PropFrame.of(asset).pivot()}>
           <Shapes shapes={art.shapes} part="" drawing={drawing} />
           {art.parts.map((part) => <PartView key={part.id} part={part} drawing={drawing} />)}

@@ -9,7 +9,10 @@ export const PROP_GROUPS = ['home', 'school-office', 'toys', 'food', 'nature', '
 export const BODY_PLANS = ['quadruped', 'bird', 'swimmer', 'insect'] as const;
 /** The anchor where a hand holds a prop. */
 export const GRIP = 'grip';
-/** The anchor a held prop touches with (a flower's head, a feather's end): its end effector in a touch. */
+/**
+ * The anchor a held prop touches with (a flower's head, a feather's end): its end effector in a touch. The touching prop
+ * may cover the touched one's nose and mouth (it is the gesture); the eyes, and the faces otherwise, stay clear (W2).
+ */
 export const TIP = 'tip';
 /** The props a touch is made with; each one drawn has a `tip`. */
 export const TOUCH_PROPS = ['flower', 'feather', 'stick', 'brush', 'wand', 'spoon'] as const;

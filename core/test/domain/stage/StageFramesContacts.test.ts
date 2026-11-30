@@ -9,7 +9,7 @@ import type { Posture } from '../../../src/domain/stage/Postures.ts';
 import { StageFrames } from '../../../src/domain/stage/StageFrames.ts';
 import type { FigureBody } from '../../../src/domain/stage/contactReach.ts';
 import { fastSteps } from '../../../src/domain/stage/stageSpeeds.ts';
-import type { AnchorResolver, StageContext } from '../../../src/domain/stage/StageView.ts';
+import type { AnchorResolver, PlacedProp, StageContext } from '../../../src/domain/stage/StageView.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { PropFrame } from '../../../src/domain/stage/PropFrame.ts';
 import { PropMotions } from '../../../src/domain/stage/PropMotions.ts';
@@ -191,7 +191,8 @@ test('of what Nina holds, only the prop in her reaching hand goes over Fofo with
   }
 });
 
-// Task 7: with a held prop that has a tip, the tip is the end effector: the hand goes where the tip lands on the anchor.
+// Task 7: with a held prop that has a tip, the tip is the end effector: the hand goes where the tip lands on the anchor,
+// the prop tilted toward it (at most 45°, eased with the reach).
 const FLOWER = [{ prop: 'flower', id: 'rose', at: { of: 'nina' } }] as const;
 const handAt = (frames: StageFrames, frame: number): Point => {
   const arm = frames.at(frame).reaches[0]!.arms[0]!;
@@ -199,19 +200,46 @@ const handAt = (frames: StageFrames, frame: number): Point => {
   const feet = frames.feet(frame).get('nina')!;
   return { x: feet.x + arm.toward.x, y: feet.y + arm.toward.y };
 };
+const turn = (point: Point, pivot: Point, degrees: number): Point => {
+  const [cos, sin] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+  return { x: pivot.x + (point.x - pivot.x) * cos - (point.y - pivot.y) * sin, y: pivot.y + (point.x - pivot.x) * sin + (point.y - pivot.y) * cos };
+};
+const FLOWER_FACTS = propAsset('flower')!;
+// The flower's tip as the props layer draws it (facing right): leaned around its pivot, then tilted around its grip (the hand).
+function drawnTip(prop: PlacedProp, lean = 0): Point {
+  const frame = PropFrame.of(FLOWER_FACTS);
+  const at = (local: Point) => frame.pointFor(prop.ground, prop.height, local);
+  const leaned = turn(at(FLOWER_FACTS.anchors.tip!), at(frame.pivot()), lean);
+  return turn(leaned, at(FLOWER_FACTS.anchors.grip!), prop.tilt ?? 0);
+}
 
-test('a tickle with a held flower puts the flower\'s tip on Fofo\'s nose, the hand below it by the tip offset', () => {
+test('a tickle with a held flower tilts it 45° toward Fofo and puts its tip on his nose, the hand a tip length away', () => {
   const scene = sceneOf(APART, [...FLOWER]);
   const { frames } = framesOf(touchOf({ with: 'rose' }), { scene });
   const { reached, anchor } = frames.contacts()[0]!;
   assert.equal(anchor, 'nose');
   const prop = frames.at(reached).props.find(({ id }) => id === 'rose')!;
-  const facts = propAsset('flower')!;
-  const tip = PropFrame.of(facts).pointFor(prop.ground, prop.height, facts.anchors.tip!);
+  assert.ok(Math.abs(prop.tilt! - 45) < 1e-9, `tilt ${prop.tilt}`);
   const nose = fofoAnchor(scene, 'nose');
-  nearWithin(tip, nose, { label: 'tip on the nose', within: 2 });
-  const offset = ((facts.anchors.grip!.y - facts.anchors.tip!.y) * prop.height) / facts.viewBox.height;
-  nearWithin(handAt(frames, reached), { x: nose.x, y: nose.y + offset }, { label: 'hand below the nose by the tip offset', within: 2 });
+  nearWithin(drawnTip(prop), nose, { label: 'tip on the nose', within: 2 });
+  const length = ((FLOWER_FACTS.anchors.grip!.y - FLOWER_FACTS.anchors.tip!.y) * prop.height) / FLOWER_FACTS.viewBox.height;
+  const rad = Math.PI / 4;
+  nearWithin(handAt(frames, reached), { x: nose.x - length * Math.sin(rad), y: nose.y + length * Math.cos(rad) }, { label: 'hand down-left of the nose', within: 2 });
+});
+
+test('the flower tilts from upright with the reach and back after it, its tip never faster than the W5 cap', () => {
+  const scene = sceneOf(APART, [...FLOWER]);
+  const { frames } = framesOf(touchOf({ kind: 'touch', at: 'nose', with: 'rose' }), { scene });
+  const tiltAt = (frame: number) => frames.at(frame).props.find(({ id }) => id === 'rose')!.tilt;
+  const { start, reached, end } = frames.contacts()[0]!;
+  assert.equal(tiltAt(start), undefined);
+  assert.ok(tiltAt(reached - 4)! > 0 && tiltAt(reached - 4)! < 45, `${tiltAt(reached - 4)}`);
+  assert.equal(tiltAt(end + 40), undefined);
+  const cap = (0.6 * WIDE.width()) / 30;
+  for (let frame = start + 1; frame < end + 30; frame += 1) {
+    const [before, now] = [frames.at(frame - 1), frames.at(frame)].map((view) => drawnTip(view.props.find(({ id }) => id === 'rose')!));
+    assert.ok(Math.hypot(now!.x - before!.x, now!.y - before!.y) <= cap, `frame ${frame}: ${Math.hypot(now!.x - before!.x, now!.y - before!.y)} px`);
+  }
 });
 
 test('Nina stops farther from Fofo with the flower than with an empty hand on the nose', () => {
@@ -224,26 +252,23 @@ test('Nina stops farther from Fofo with the flower than with an empty hand on th
   assert.ok(endOf(held) < endOf(bare) - 10, `with the flower ${endOf(held)}, bare ${endOf(bare)}`);
 });
 
-test('a held prop without a tip (a ball) puts the hand itself on the anchor', () => {
+test('a held prop without a tip (a ball) puts the hand itself on the anchor, and does not tilt', () => {
   const scene = sceneOf(APART, [{ prop: 'ball', id: 'toy', at: { of: 'nina' } }]);
   const { frames } = framesOf(touchOf({ with: 'toy' }), { scene });
-  nearWithin(handAt(frames, frames.contacts()[0]!.reached), fofoAnchor(scene, 'nose'), { label: 'hand on the nose', within: 1 });
+  const { reached } = frames.contacts()[0]!;
+  nearWithin(handAt(frames, reached), fofoAnchor(scene, 'nose'), { label: 'hand on the nose', within: 1 });
+  assert.equal(frames.at(reached).props.find(({ id }) => id === 'toy')!.tilt, undefined);
 });
 
 test('in the wind the flower leans in Nina\'s hand, and its leaned tip stays on Fofo\'s nose (a touch: no wiggle)', () => {
   const scene = sceneOf(APART, [...FLOWER]);
   const events = [{ frame: 0, changes: { touch: touchOf({ kind: 'touch', at: 'nose', with: 'rose' }), wind: { strength: 1 } } }];
   const frames = StageFrames.of({ base: scene, events, ends: [150, 300] }, contextOf(scene));
-  const facts = propAsset('flower')!;
-  const frame = PropFrame.of(facts);
   for (const at of [frames.contacts()[0]!.reached, 100, 120]) {
     const view = frames.at(at);
     const prop = view.props.find(({ id }) => id === 'rose')!;
-    const lean = PropMotions.posesOf(facts, prop.motion, propMoment(view, prop, { frame: at, mode: 'standard' }))['']?.rotate ?? 0;
+    const lean = PropMotions.posesOf(FLOWER_FACTS, prop.motion, propMoment(view, prop, { frame: at, mode: 'standard' }))['']?.rotate ?? 0;
     assert.ok(Math.abs(lean) > 1, `frame ${at}: it leans (${lean}°)`);
-    const [pivot, tip] = [frame.pointFor(prop.ground, prop.height, frame.pivot()), frame.pointFor(prop.ground, prop.height, facts.anchors.tip!)];
-    const [cos, sin] = [Math.cos((lean * Math.PI) / 180), Math.sin((lean * Math.PI) / 180)];
-    const leaned = { x: pivot.x + (tip.x - pivot.x) * cos - (tip.y - pivot.y) * sin, y: pivot.y + (tip.x - pivot.x) * sin + (tip.y - pivot.y) * cos };
-    nearWithin(leaned, fofoAnchor(scene, 'nose'), { label: `frame ${at}`, within: 2 });
+    nearWithin(drawnTip(prop, lean), fofoAnchor(scene, 'nose'), { label: `frame ${at}`, within: 2 });
   }
 });

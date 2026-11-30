@@ -109,7 +109,7 @@ function coveredHeads(elements: readonly ElementBox[], heads: readonly Head[], o
 /**
  * W2 for the stage: no caption, HUD or big text over a prop or an animal, and no front or held prop or animal over a
  * character's or an animal's head drawn before it, where a line that opens a scene or changes the stage leaves it.
- * Behind props never cover faces.
+ * Behind props never cover faces. A prop touching by its tip may cover the touched one's nose and mouth, not its eyes.
  */
 export function elementCoverRule(dependencies: LayoutDependencies & ElementDependencies): LineRule {
   return (placed) => {

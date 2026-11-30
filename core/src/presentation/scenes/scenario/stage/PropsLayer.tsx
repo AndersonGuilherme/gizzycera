@@ -37,7 +37,7 @@ const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage; halos?: boolean }>>
   return (
     <Held follow={holder?.follow}>
       <div style={{ position: 'absolute', left: corner.x, top: corner.y }}>
-        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} halos={halos} />
+        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} halos={halos} tilt={prop.tilt} />
       </div>
     </Held>
   );

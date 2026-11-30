@@ -4,7 +4,7 @@ import { overlayAt, reachBlend } from './contactMotion.ts';
 import { flanked, targetBody } from './contactReach.ts';
 import { asAnimal, respondedPoint, responseAt } from './contactResponses.ts';
 import { within } from './contactRise.ts';
-import { handFor } from './heldTip.ts';
+import { handFor, tiltToward, touchesByTip } from './heldTip.ts';
 import type { ContactKind, ContactWindow } from './contactWindows.ts';
 import type { Posture, Postures } from './Postures.ts';
 import { FPS } from './stageFlight.ts';
@@ -55,19 +55,32 @@ const between = (from: Point, to: Point, share: number): Point => ({ x: from.x +
 
 /**
  * Where the hand aims this frame (px): from the pose's own hand toward the target's anchor as drawn now (with a held
- * prop that has a tip, where the hand puts the tip on it), eased by `reachBlend`, with the contact's overlay moving the
- * aim (a tickle swings it around the shoulder, a pat lifts it by a share of the target's head). The hand travels a
- * straight eased path; it never swings past the target.
+ * prop that has a tip, where the hand puts the tip on it, the prop tilted toward it), eased by `reachBlend`, with the
+ * contact's overlay moving the aim (a tickle swings it around the shoulder, a pat lifts it by a share of the target's
+ * head). The hand travels a straight eased path; it never swings past the target.
  */
 function aimNow(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ point: Point; blend: number; extend: number }> | undefined {
   const target = aimOf(window, moment, postures);
   if (target === undefined) return undefined;
   const { swing, extend, lift } = overlayAt(window.kind, (moment.frame - window.reached) / FPS);
   const { hand, shoulder, length } = actorPoints(window, moment, postures);
-  const goal = handFor(moment, window, target.anchor);
+  const tilt = fullTilt(window, moment, { shoulder, anchor: target.anchor });
+  const goal = handFor(moment, { with: window.with, side: window.side, tilt }, target.anchor);
   const aim = withinReach(swung({ x: goal.x, y: goal.y - lift * target.head }, shoulder, swing), shoulder, length);
   const blend = reachBlend(window, moment.frame);
   return { point: between(hand ?? aim, aim, blend), blend, extend };
+}
+
+/** How far a held prop with a tip tilts once the hand is there (degrees clockwise): toward the anchor; others: none. */
+function fullTilt(window: ContactWindow, moment: Moment, way: Readonly<{ shoulder?: Point; anchor: Point }>): number {
+  return way.shoulder === undefined || !touchesByTip(moment, window.with) ? 0 : tiltToward(way.shoulder, way.anchor);
+}
+
+/** The tilt of the contact's held prop this frame (degrees clockwise, around its grip), eased on and off with the reach. */
+export function contactTilt(window: ContactWindow, moment: Moment, postures: Postures): number {
+  const target = aimOf(window, moment, postures);
+  const { shoulder } = actorPoints(window, moment, postures);
+  return target === undefined ? 0 : fullTilt(window, moment, { shoulder, anchor: target.anchor }) * reachBlend(window, moment.frame);
 }
 
 /**

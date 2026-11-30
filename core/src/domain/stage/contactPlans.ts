@@ -11,7 +11,7 @@ import { stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { drawnPoint, momentOf, type Moment } from './stageLayout.ts';
 import type { Ramps } from './stageRamps.ts';
 import { riseOf } from './contactRise.ts';
-import { handFor } from './heldTip.ts';
+import { handFor, tiltToward } from './heldTip.ts';
 
 /** The run replayed up to an event's contacts: its frame, the state and every flight so far. */
 type Planned = Readonly<{ frame: number; state: StageState; flights: readonly Flight[] }>;
@@ -35,15 +35,15 @@ function anchorOf(toucher: Toucher, body: Target): BodyAnchor | undefined {
   if (arm === undefined) return undefined;
   const reachable = (anchor: BodyAnchor) => {
     const point = targetPoint(moment, { id: touch.target, anchor, posture: body.posture, kind: touch.kind, from: feet.x });
-    const hand = point && handFor(moment, { with: touch.with, side }, point);
+    const hand = point && handOf(toucher, point);
     const near = !SHOULDERS.has(anchor) || anchor === nearShoulder(body.body, feet);
     return hand !== undefined && near && reachesHeight(arm, feet, hand);
   };
   return touch.at ?? defaultAnchor(touch.kind, reachable, touch.with !== undefined);
 }
 
-/** A touch as it starts; `point` is where the hand goes (with a held prop that has a tip, where it puts the tip on the anchor). */
-type Start = Readonly<{ toucher: Toucher; anchor: BodyAnchor; point: Point; clear: Clearance }>;
+/** A touch as it starts; `at` is the anchor's point, `point` where the hand goes (with a held prop that has a tip, where it puts the tip on `at`). */
+type Start = Readonly<{ toucher: Toucher; anchor: BodyAnchor; point: Point; at: Point; clear: Clearance }>;
 
 /** What the actor keeps clear of, as the target is drawn now: its face, its whole head (it is drawn in front), see-through or not. */
 function clearanceOf(body: FigureBody, moved: (box: Rectangle) => Rectangle): Clearance {
@@ -67,7 +67,15 @@ function startOf(toucher: Toucher, target: Target): Start | undefined {
   const aiming = { kind: toucher.touch.kind, from: toucher.feet.x };
   const point = anchor && targetPoint(toucher.moment, { id: toucher.touch.target, anchor, posture: target.posture, ...aiming });
   if (anchor === undefined || point === undefined) return undefined;
-  return { toucher, anchor, point: handFor(toucher.moment, { with: toucher.touch.with, side: toucher.side }, point), clear: target.clear };
+  return { toucher, anchor, point: handOf(toucher, point), at: point, clear: target.clear };
+}
+
+/** Where the hand goes for a touch at `point` (px): with a held prop that has a tip, the tip there, tilted toward it. */
+function handOf(toucher: Toucher, point: Point): Point {
+  const { moment, touch, side, feet } = toucher;
+  const arm = actorArm(moment, { id: touch.by, arm: ARM, side });
+  const tilt = arm && tiltToward({ x: feet.x + arm.shoulder.x, y: feet.y + arm.shoulder.y }, point);
+  return handFor(moment, { with: touch.with, side, tilt }, point);
 }
 
 /** When the actor arrives: the end of the walk the event planned for it, or the event itself. */
@@ -89,8 +97,14 @@ export function contactPlan<Link extends Planned>(link: Link, touch: TouchJson |
   if (start === undefined) return { link };
   const move = approachMove({ by: touch.by, target: start.point, arm: ARM, clear: start.clear }, start.toucher.moment);
   const walked = move === undefined ? link : ways.walk(link, move);
-  const rise = riseOf(start.toucher.moment, { actor: touch.by, arm: ARM, side: start.toucher.side, stand: standOf(start, move), target: start.point });
+  const rise = riseOf(start.toucher.moment, { actor: touch.by, arm: ARM, side: start.toucher.side, stand: standOf(start, move), target: start.point, tip: tipOf(start) });
   return { link: walked, contact: contactOf(start, { arrival: arrivalOf(walked.flights, touch.by, link.frame), rise }) };
+}
+
+/** The way a held prop's tip goes (its upright offset off the hand, to the anchor); none with the bare hand. */
+function tipOf({ toucher: { moment, touch, side }, at }: Start): Readonly<{ offset: Point; at: Point }> | undefined {
+  const upright = handFor(moment, { with: touch.with, side }, at);
+  return upright.x === at.x && upright.y === at.y ? undefined : { offset: { x: at.x - upright.x, y: at.y - upright.y }, at };
 }
 
 /** Where the actor stands for the touch (px): where its walk ends, or where it is. */

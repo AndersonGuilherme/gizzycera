@@ -47,6 +47,8 @@ export type PlacedProp = Readonly<{
   moving: boolean;
   /** Seconds since its current move started (0 when it is still): a spin while it travels turns by this. */
   travelSeconds: number;
+  /** Degrees it turns clockwise around its grip, held in a touch toward what it touches (absent: upright). */
+  tilt?: number;
 }>;
 export type PlacedExtra = Readonly<{ id: string; animal: string; spot: Spot; motion?: AnimalMotion; colors: Readonly<Record<string, string>>; moving: boolean }>;
 /** A character whose feet are not where the base scene puts them (moving, moved or gone off screen). */
