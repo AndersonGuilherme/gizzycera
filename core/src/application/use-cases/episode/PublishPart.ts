@@ -12,7 +12,8 @@ export type PublishDependencies = Readonly<{
   now?: () => Date;
 }>;
 
-function episodeOf(episode: Episode | undefined): Episode {
+/** The project's episode, or the refusal of a project that is not one. */
+export function episodeOf(episode: Episode | undefined): Episode {
   if (episode) return episode;
   throw new DomainError('este projeto não é um episódio (falta o episode.json)');
 }

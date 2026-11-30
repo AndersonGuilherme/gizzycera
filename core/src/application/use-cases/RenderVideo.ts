@@ -7,8 +7,10 @@ import { CheckFailed } from './ProduceVideo.ts';
 
 /** Where a project's video and captions go, inside its folder (`output/` is gitignored). */
 export type VideoFiles = Readonly<{ video: string; captions: string }>;
-type Timelines = Readonly<{ run(project: Project): Promise<VideoProps> }>;
-type Checker = Readonly<{ run(project: Project): CheckReport }>;
+/** What builds the video props of a project. */
+export type Timelines = Readonly<{ run(project: Project): Promise<VideoProps> }>;
+/** What checks a project before it is rendered. */
+export type Checker = Readonly<{ run(project: Project): CheckReport }>;
 /**
  * `variant` (optional) names other files for the same project, such as `9x16` for the other aspect; `check`
  * (optional) checks the very project being rendered first (the Studio: nothing changes between its check and render).
@@ -24,7 +26,8 @@ export function outputFilesOf(variant: string | undefined): VideoFiles {
 }
 
 // Plain text paths: the application does not import node:path; `/` works on every system Node runs on.
-function filesOf(folder: string, variant: string | undefined): VideoFiles {
+/** The video and captions of a variant inside the project folder. */
+export function filesOf(folder: string, variant: string | undefined): VideoFiles {
   const project = folder.replace(/[/\\]+$/, '');
   const { video, captions } = outputFilesOf(variant);
   return { video: `${project}/${video}`, captions: `${project}/${captions}` };

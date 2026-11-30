@@ -89,6 +89,10 @@ const REMOTION = {
 /** The package public folder: the sound effects the video plays (`sounds/<name>.wav`), also for the Studio's preview. */
 export const publicFolder = (): string => REMOTION.publicFolder;
 
+/** The Remotion renderer of a project folder: `signal` cancels it, `frames` renders only the first ones. */
+export const remotionRenderer = (folder: string, signal?: AbortSignal, frames?: number): RemotionRenderer =>
+  new RemotionRenderer(REMOTION, folder, { signal, frames, music: musicLibrary() });
+
 /**
  * The Studio's render options: `variant` names other output files (the other aspect); `frames` renders only the first
  * ones; `checked` checks the project being rendered first (an error stops the render).
@@ -97,7 +101,7 @@ export type VideoOutput = Readonly<{ variant?: string; frames?: number; checked?
 
 /** `signal` (optional): aborting it cancels the render, as the Studio's cancel button does. */
 export function renderVideo(folder: string, signal?: AbortSignal, output: VideoOutput = {}): RenderVideo {
-  const renderer = new RemotionRenderer(REMOTION, folder, { signal, frames: output.frames, music: musicLibrary() });
+  const renderer = remotionRenderer(folder, signal, output.frames);
   const check = output.checked ? { check: checkProject() } : {};
   return new RenderVideo({ build: buildTimeline(folder), renderer, captions: new SrtCaptionWriter(), variant: output.variant, ...check });
 }
