@@ -34,14 +34,20 @@ const airOf = ({ stage, ground }: CharactersProps): Air => ({ ground, gentle: st
 
 const AHEAD: RigSplit = { part: 'ahead' };
 const BEHIND: RigSplit = { part: 'behind' };
-const hugsInFront = (props: CharactersProps, id: string): boolean => props.stage.view.front.some(({ front }) => front === id);
+/**
+ * Whether the figure draws what is behind its head apart: the front one of a hug, solid (a see-through body would show
+ * its own back hair through it, drawn as a layer of its own), touching no one (its arm is split off instead).
+ */
+const solid = ({ member, rig }: DrawnFigure): boolean => member !== undefined && rig?.bodyFor?.(member.parameters)?.seeThrough !== true;
+const splitsBehind = (props: CharactersProps, figure: DrawnFigure): boolean =>
+  solid(figure) && figure.overArm === undefined && props.stage.view.front.some(({ front }) => front === figure.member?.id);
 
-// A whole character with what it holds (a hug's front one without what is behind its head, drawn apart behind the one it
-// hugs); one that touches someone in the run: its body, and what its reaching hand does not hold (its arm and that
+// A whole character with what it holds (a solid hug's front one without what is behind its head, drawn apart behind the
+// one it hugs); one that touches someone in the run: its body, and what its reaching hand does not hold (its arm and that
 // hand's props are drawn over its target).
 function figureNode(props: CharactersProps, figure: DrawnFigure, member: CastMember): ReactNode {
   const { overArm, touches } = figure;
-  const whole = hugsInFront(props, member.id) ? AHEAD : undefined;
+  const whole = splitsBehind(props, figure) ? AHEAD : undefined;
   if (overArm === undefined) return <><OnSpot figure={figure} member={member} air={airOf(props)} split={whole} /><HeldProps holder={member.id} stage={props.stage} /></>;
   const body = <OnSpot figure={figure} member={member} air={airOf(props)} split={{ arm: overArm, part: 'body' }} />;
   return <>{body}<HeldProps holder={member.id} stage={props.stage} only={(id) => !touches?.hand.includes(id)} /></>;
@@ -73,7 +79,7 @@ function armsOf(props: CharactersProps): Layering[] {
 function hugsOf(props: CharactersProps): Readonly<{ standing: Standing[]; layers: Layering[] }> {
   const behind = props.stage.view.front.flatMap(({ front, back }) => {
     const figure = props.figures.find(({ spot }) => spot.character === front);
-    if (!figure?.member?.rig || figure.overArm !== undefined) return [];
+    if (!figure?.member?.rig || !splitsBehind(props, figure)) return [];
     const node = <OnSpot figure={figure} member={figure.member} air={airOf(props)} split={BEHIND} />;
     return [{ entry: { key: `behind/${front}`, id: `behind/${front}`, feet: figure.spot.y, node }, back }];
   });

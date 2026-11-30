@@ -20,10 +20,11 @@ function walkedIn<Planned extends Link>(link: Planned, step: Readonly<{ pair: Pa
 /**
  * How far `front` may come toward `back` (px) before its head (with what is drawn over it: the hair's cap, headwear)
  * lies over the back one's face (W2): the front one is drawn over the other, except what it draws behind its head (a
- * ponytail), which goes behind the other. The back one's head and hair stay behind the front one.
+ * ponytail), which goes behind the other; a see-through one draws it whole (its whole head, hair too, is kept off).
+ * The back one's head and hair stay behind the front one.
  */
 function faceWay(front: Partner, back: Partner, pose: HugPose): number {
-  const [head, face] = [front.body.headBox, back.body.face];
+  const [head, face] = [front.body.seeThrough === true ? front.body.fullHead : front.body.headBox, back.body.face];
   if (face === undefined) return Number.POSITIVE_INFINITY;
   const apart = front.side > 0 ? face.x - (head.x + head.width) : head.x - (face.x + face.width);
   return apart - tiltedIn(front.body, pose.front) - tiltedIn(back.body, pose.back);

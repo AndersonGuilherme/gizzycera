@@ -50,9 +50,11 @@ function contextOf(scene: ScenarioScene, rigs: Readonly<Record<string, string>> 
     const arm = (name: 'left' | 'right') => ({ shoulder: placed(character, posture, PARTS[`shoulder-${name}`]!), length: 200 });
     const anchor = (name: BodyAnchor) => (PARTS[name] === undefined ? undefined : placed(character, posture, PARTS[name]!));
     const head = box({ x: -100, y: -600, width: 200, height: 200 });
-    const rig = rigs[character] ?? 'fake';
+    const [rig, ghost] = (rigs[character] ?? 'fake').split(':');
     const arms = rig === 'quadruped' ? {} : { arms: { left: arm('left'), right: arm('right') } };
-    return { rig, anchor, ...arms, width: 160, height: 600, head: 200, headBox: head, skull: head, fullHead: head, face: box(face) };
+    // A see-through ('<rig>:ghost') body's hair reaches 40 px past its head on each side.
+    const hair = ghost === undefined ? { fullHead: head } : { fullHead: { ...head, x: head.x - 40, width: head.width + 80 }, seeThrough: true };
+    return { rig: rig!, anchor, ...arms, width: 160, height: 600, head: 200, headBox: head, skull: head, ...hair, face: box(face) };
   };
   const anchorOf: AnchorResolver = (character, anchor, posture) => {
     const spot = spotOf(character);
@@ -410,4 +412,23 @@ test('a face the front head would cover at hugging distance keeps them farther a
   const wanted = 100 + 70 + 2 * 100 * Math.sin((4 * Math.PI) / 180);
   assert.ok(wanted > hugDistance(fakeBody('nina', 1), fakeBody('fofo', -1)));
   assert.ok(Math.abs(apartAt(frames, reached) - wanted) <= 2, `${apartAt(frames, reached)} vs ${wanted}`);
+});
+
+test('a see-through front one keeps its whole head, hair too, off the other face (it draws its back hair whole)', () => {
+  const reachedApart = (frames: StageFrames) => apartAt(frames, Math.max(...frames.contacts().map((window) => window.reached)));
+  const solid = huggingFrames();
+  const ghost = huggingFrames({ hug: HUG_PAIR }, { nina: 'gizzy:ghost', fofo: 'gizzy' });
+  assert.ok(Math.abs(reachedApart(ghost) - (100 + 40 + 30 + 2 * 100 * Math.sin((4 * Math.PI) / 180))) <= 2, `${reachedApart(ghost)} vs solid ${reachedApart(solid)}`);
+});
+
+test('hugging the one you hold hands with: only Nina walks in (Fofo is not dragged along), and they keep holding hands', () => {
+  const events = [{ frame: 0, changes: { holdHands: HOLD_PAIR } }, { frame: 60, changes: { hug: HUG_PAIR } }];
+  const frames = StageFrames.of({ base: NEAR, events, ends: [150, 300] }, contextOf(NEAR, GIZZIES, NARROW));
+  const walks = frames.moves().filter(({ start }) => start === 60);
+  assert.deepEqual(walks.map(({ who }) => who), ['nina'], 'a walk of one holding hands would take the other along');
+  const hug = frames.contacts().find(({ kind }) => kind === 'hug')!;
+  const wanted = hugDistance(fakeBody('nina', 1), fakeBody('fofo', -1));
+  assert.ok(Math.abs(apartAt(frames, hug.reached) - wanted) <= 2, `${apartAt(frames, hug.reached)} vs ${wanted}`);
+  // A hug between the two partners keeps their hands held (Task 9): the hold lasts to the run's last end.
+  assert.ok(frames.contacts().filter(({ kind }) => kind === 'hold-hands').every(({ end }) => end > HUG_END));
 });

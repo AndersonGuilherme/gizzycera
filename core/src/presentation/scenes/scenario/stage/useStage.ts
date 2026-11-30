@@ -8,6 +8,7 @@ import type { StageView } from '../../../../domain/stage/StageView.ts';
 import { SCENE_LIBRARY } from '../../../props/SceneLibraryFromCatalog.ts';
 import type { SceneProps } from '../../SceneRegistry.ts';
 import { anchorsFor } from './stageAnchors.ts';
+import { runTrack } from './runTrack.ts';
 import { animalBodyOf, bodiesFor } from './stageBodies.ts';
 
 /** A scene with no track stays as it is set, its characters in the poses they have now. */
@@ -20,7 +21,7 @@ function useTrack({ stage, scene, stateOf }: SceneProps<ScenarioScene>, spots: r
   const posesNow = stage === undefined ? stillPoses(spots, stateOf) : '';
   const [base, events, poses, ends] = [stage?.base, stage?.events, stage?.poses, stage?.ends];
   return useMemo(
-    () => (base === undefined ? { base: scene, events: [], poses: JSON.parse(posesNow) } : { base, events: events!, poses, ...(ends !== undefined && { ends }) }),
+    () => runTrack(base === undefined ? undefined : { base, events: events!, poses, ends }, { scene, poses: posesNow }),
     [base, events, poses, ends, scene, posesNow],
   );
 }

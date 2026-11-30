@@ -1,4 +1,5 @@
 import type { ArmOverride } from '../character/ArmOverride.ts';
+import type { HugArms } from '../character/HugPoses.ts';
 import { reachBlend } from './contactMotion.ts';
 import type { ContactWindow } from './contactWindows.ts';
 import type { HugFront } from './StageView.ts';
@@ -16,10 +17,13 @@ export function hugArms(window: ContactWindow, frame: number): ArmOverride[] {
   return SIDES.map((arm) => ({ arm, blend, hand: 'open', inFront: hug.inFront, angles: hug[arm] }));
 }
 
+type Hugging = ContactWindow & Readonly<{ hug: HugArms }>;
+const hugging = (window: ContactWindow): window is Hugging => window.hug !== undefined;
+
 /** The head tilt the character's hug adds at `frame` (degrees, toward the other), eased with its arms; none: no hug. */
 export function hugTilt(windows: readonly ContactWindow[], character: string, frame: number): Readonly<{ headTilt?: number }> {
-  const window = windows.filter((one) => one.actor === character && one.hug !== undefined).at(-1);
-  return window === undefined ? {} : { headTilt: window.hug!.headTilt * reachBlend(window, frame) };
+  const window = windows.filter(hugging).filter((one) => one.actor === character).at(-1);
+  return window === undefined ? {} : { headTilt: window.hug.headTilt * reachBlend(window, frame) };
 }
 
 /** The run's hugs, front one and back one, once each (for the whole run: no layer flips while they ease apart). */
