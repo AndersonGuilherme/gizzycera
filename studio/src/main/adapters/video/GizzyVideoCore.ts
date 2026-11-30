@@ -63,7 +63,7 @@ export class GizzyVideoCore implements VideoCore {
   async build(folder: string, aspect: Aspect): Promise<VideoBuild> {
     const [video, { VideoClock }, { project }] = await Promise.all([coreVideo(), coreClock(), loaded(folder, aspect)]);
     const { props, files } = await video.videoPreview(folder, project);
-    const seconds = VideoClock.of(props.totalFrames).durationInFrames() / props.fps;
+    const seconds = VideoClock.forProps(props).durationInFrames() / props.fps;
     return { props: structuredClone(props), files, seconds, fps: props.fps };
   }
 

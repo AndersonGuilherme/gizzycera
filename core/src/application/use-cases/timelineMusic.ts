@@ -1,4 +1,5 @@
 import { musicCues, type MusicCueJson } from '../../domain/music/MusicPlan.ts';
+import { recutChanges, type PartMusic } from '../../domain/music/recutMusic.ts';
 import type { MusicChange, MusicChoice } from '../../domain/music/MusicSettings.ts';
 import type { MusicTrack } from '../../domain/music/MusicTrack.ts';
 import type { Project } from '../../domain/project/Project.ts';
@@ -72,4 +73,15 @@ export function timelineMusic(project: Project, timed: Timed, library?: MusicLib
   const speech = timed.segments.map((segment) => ({ from: segment.start, to: segment.start + segment.lineDuration }));
   const input = { changes: changesOf(project, timed.segments), speech, totalFrames: framesToVideoEnd(timed.totalFrames), fps: Fps.DEFAULT.value() };
   return musicCues({ ...input, audience: project.audience(), resolve: resolverOf(project, library) });
+}
+
+/**
+ * The bed of a part cut of the full timeline `timed`: the same changes (track, audience base level, volume) seen from the
+ * part, so the cut plays the same track from its own start, faded in and out and ducked under its own speech.
+ */
+export function partMusic(project: Project, timed: Timed, library?: MusicLibrary): PartMusic {
+  const changes = changesOf(project, timed.segments);
+  return (range, speech) => musicCues({
+    changes: recutChanges(changes, range), speech, totalFrames: range.cutEnd, fps: Fps.DEFAULT.value(), audience: project.audience(), resolve: resolverOf(project, library),
+  });
 }

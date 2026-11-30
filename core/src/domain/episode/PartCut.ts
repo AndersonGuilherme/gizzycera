@@ -1,5 +1,5 @@
 import { DomainError } from '../DomainError.ts';
-import { recutMusic } from '../music/recutMusic.ts';
+import type { PartMusic } from '../music/recutMusic.ts';
 import type { SegmentJson, VideoProps } from '../timeline/VideoProps.ts';
 import { VideoClock } from '../video/VideoClock.ts';
 import type { CutJson } from './cutCards.ts';
@@ -34,11 +34,14 @@ function sliceOf(segments: readonly SegmentJson[]): Slice {
   return { from: first.start, to: last.start + last.totalDuration, sceneKey: first.sceneKey };
 }
 
+/** A part: its lines, one after the other, and where its bed comes from (without one, the cut has no music). */
+export type PartLines = Readonly<{ lineIds: readonly string[]; music?: PartMusic }>;
+
 // The bed restarts with the part and runs to the end of its call card; it ducks under the part's own speech.
-function musicOf(full: VideoProps, slice: Slice, part: Pick<VideoProps, 'segments' | 'totalFrames' | 'cut'>): Pick<VideoProps, 'music'> {
+function musicOf(source: PartMusic | undefined, slice: Slice, part: Pick<VideoProps, 'segments' | 'totalFrames' | 'cut'>): Pick<VideoProps, 'music'> {
   const clock = VideoClock.forProps(part);
   const speech = part.segments.map(({ start, lineDuration }) => ({ from: start, to: start + lineDuration }));
-  const music = recutMusic(full.music, { from: slice.from, to: slice.to, end: clock.toTimeline(clock.durationInFrames()) }, speech);
+  const music = source?.({ from: slice.from, to: slice.to, cutEnd: clock.toTimeline(clock.durationInFrames()) }, speech);
   return music === undefined ? {} : { music };
 }
 
@@ -61,11 +64,11 @@ function withoutTracks(full: VideoProps): VideoProps {
 /**
  * A part of an episode as its own video: the same segments (voices, words, timing) of the full timeline, rebased to the
  * part's first line, with the shot and the gauges on screen there, its sound effects, its own music bed and its cards.
- * `lineIds` are the part's lines, one after the other; the first must open a scene, so the stage there is whole.
+ * The part's first line must open a scene, so the stage there is whole.
  */
-export function partCut(full: VideoProps, lineIds: readonly string[], cut: CutJson): VideoProps {
-  const own = partSegments(full.segments, lineIds);
+export function partCut(full: VideoProps, part: PartLines, cut: CutJson): VideoProps {
+  const own = partSegments(full.segments, part.lineIds);
   const slice = sliceOf(own);
-  const part = { segments: rebaseSegments(own, slice), totalFrames: slice.to - slice.from, cut };
-  return { ...withoutTracks(full), ...part, soundEffects: sliceEffects(full.soundEffects, slice), ...tracksOf(full, slice), ...musicOf(full, slice, part) };
+  const timed = { segments: rebaseSegments(own, slice), totalFrames: slice.to - slice.from, cut };
+  return { ...withoutTracks(full), ...timed, soundEffects: sliceEffects(full.soundEffects, slice), ...tracksOf(full, slice), ...musicOf(part.music, slice, timed) };
 }

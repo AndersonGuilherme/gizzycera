@@ -1,33 +1,27 @@
-import { Fps } from '../values/Time.ts';
-import { duckedKeyframes } from './Ducking.ts';
 import type { MusicCueJson } from './MusicPlan.ts';
-import type { SpeechSpan } from './MusicSettings.ts';
+import type { MusicChange, SpeechSpan } from './MusicSettings.ts';
 
-/** `from`/`to`: the part in the full timeline's frames; `end`: where the cut's bed stops, in the cut's frames (its timeline plus the outro tail). */
-export type RecutRange = Readonly<{ from: number; to: number; end: number }>;
+/** A part seen from the music: `from`/`to` in the full timeline's frames; `cutEnd` where the cut's bed stops, in the cut's own frames (its timeline plus the call card). */
+export type RecutRange = Readonly<{ from: number; to: number; cutEnd: number }>;
 
-const endOf = (cue: MusicCueJson): number => cue.from + cue.duration;
-const overlaps = (cue: MusicCueJson, { from, to }: RecutRange): boolean => cue.from < to && endOf(cue) > from;
-const loudest = (cue: MusicCueJson): number => Math.max(0, ...cue.keyframes.map(([, volume]) => volume));
+/**
+ * Where a part cut gets its bed from: the cues for that range, ducked under the cut's speech (in the cut's frames).
+ * The application builds it from the project's music settings (track, audience base level, volume), as for the full render.
+ */
+export type PartMusic = (range: RecutRange, speech: readonly SpeechSpan[]) => MusicCueJson[] | undefined;
 
-function relativeTo(speech: readonly SpeechSpan[], from: number, to: number): SpeechSpan[] {
-  return speech.filter((span) => span.to > from && span.from < to).map((span) => ({ from: span.from - from, to: span.to - from }));
-}
-
-// The cue clipped to the part and rebased; a cue still playing at the part's end goes on to the end of the cut.
-function recut(cue: MusicCueJson, range: RecutRange, speech: readonly SpeechSpan[]): MusicCueJson {
-  const from = Math.max(cue.from, range.from) - range.from;
-  const to = endOf(cue) >= range.to ? range.end : endOf(cue) - range.from;
-  const frames = to - from;
-  const keyframes = duckedKeyframes({ frames, base: loudest(cue) }, relativeTo(speech, from, to), Fps.DEFAULT.value());
-  return { file: cue.file, from, duration: frames, keyframes };
+// The last change at the frame or before (of two on one frame, the later in the list), as the full render plays it.
+function inForce(changes: readonly MusicChange[], frame: number): MusicChange[] {
+  const before = changes.map((change, index) => ({ change, index })).filter(({ change }) => change.frame <= frame);
+  const last = before.sort((one, other) => one.change.frame - other.change.frame || one.index - other.index).at(-1);
+  return last === undefined ? [] : [{ ...last.change, frame: 0 }];
 }
 
 /**
- * The bed of a part cut: each cue over the part plays its file again from its (clipped) start, with its fade in and
- * fade out and the dips under the cut's own speech (`speech` in the cut's frames). No music in, no music out.
+ * The music changes of the full timeline seen from a part: the one in force at its start, moved to the cut's frame 0,
+ * then those inside the part, rebased. A change at the part's end belongs to the next part.
  */
-export function recutMusic(cues: readonly MusicCueJson[] | undefined, range: RecutRange, speech: readonly SpeechSpan[]): MusicCueJson[] | undefined {
-  if (cues === undefined) return undefined;
-  return cues.filter((cue) => overlaps(cue, range)).map((cue) => recut(cue, range, speech));
+export function recutChanges(changes: readonly MusicChange[], range: RecutRange): MusicChange[] {
+  const inside = changes.filter(({ frame }) => frame > range.from && frame < range.to).map((change) => ({ ...change, frame: change.frame - range.from }));
+  return [...inForce(changes, range.from), ...inside];
 }
