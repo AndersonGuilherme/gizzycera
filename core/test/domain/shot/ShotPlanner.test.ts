@@ -1,0 +1,122 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { performance } from 'node:perf_hooks';
+import { planShots } from '../../../src/domain/shot/ShotPlanner.ts';
+import { cutPointsOf, isSafeCut } from '../../../src/domain/shot/CutPoints.ts';
+import { PACE_PRESETS } from '../../../src/domain/shot/Pacing.ts';
+import type { PlannedShot, ShotInput, ShotLine } from '../../../src/domain/shot/ShotInput.ts';
+import type { SegmentJson } from '../../../src/domain/timeline/VideoProps.ts';
+
+// 30 s of speech: a line every 90 frames, 7 words of 12 frames back to back (spoken 84), speakers a/b alternating.
+const segmentsOf = (count: number, every = 90, words = 7): SegmentJson[] =>
+  Array.from({ length: count }, (_, i) => ({
+    start: i * every,
+    lineDuration: words * 12,
+    totalDuration: every,
+    words: Array.from({ length: words }, (__, k) => ({ text: 'w', start: 12 * k, end: 12 * k + 12 })),
+  }) as SegmentJson);
+const linesOf = (segments: SegmentJson[]): ShotLine[] =>
+  segments.map((s, i) => ({ start: s.start, spokenEnd: s.start + s.lineDuration, end: s.start + s.totalDuration, sceneKey: 0, speaker: i % 2 ? 'b' : 'a', onStage: ['a', 'b'], question: false, named: [] }));
+const SEGMENTS = segmentsOf(10);
+const LINES = linesOf(SEGMENTS);
+const inputOf = (over: Partial<ShotInput> = {}): ShotInput => ({
+  runs: [{ sceneKey: 0, from: 0, to: 900, blocked: false }],
+  lines: LINES,
+  points: cutPointsOf(SEGMENTS),
+  focuses: [],
+  preset: PACE_PRESETS.tv.standard,
+  present: () => true,
+  ...over,
+});
+const gaps = (shots: PlannedShot[]) => shots.slice(1).map((s, i) => s.from - shots[i].from);
+const brief = (shots: PlannedShot[]) => shots.map((s) => `${s.type}${s.who.length ? ' ' + s.who.join('+') : ''}@${s.from}`);
+
+test('tv: 9 to 14 cuts, 36 to 120 frames apart, all on safe points, opening wide at 0', () => {
+  const shots = planShots(inputOf());
+  assert.ok(shots.length >= 9 && shots.length <= 14, `${shots.length} cuts`);
+  assert.ok(gaps(shots).every((gap) => gap >= 36 && gap <= 120), String(gaps(shots)));
+  assert.ok(shots.every((s) => isSafeCut(SEGMENTS, s.from)));
+  assert.deepEqual([shots[0].type, shots[0].from, shots[0].who], ['wide', 0, []]);
+});
+
+test('lively standard: 6 to 9 cuts; lively gentle: 3 to 6 cuts, at least 105 frames apart', () => {
+  const standard = planShots(inputOf({ preset: PACE_PRESETS.lively.standard }));
+  assert.ok(standard.length >= 6 && standard.length <= 9, `${standard.length} cuts`);
+  const gentle = planShots(inputOf({ preset: PACE_PRESETS.lively.gentle }));
+  assert.ok(gentle.length >= 3 && gentle.length <= 6, `${gentle.length} cuts`);
+  assert.ok(gaps(gentle).every((gap) => gap >= 105), String(gaps(gentle)));
+});
+
+test('calm without a named shot: exactly one wide per run', () => {
+  const runs = [{ sceneKey: 0, from: 0, to: 450, blocked: false }, { sceneKey: 1, from: 450, to: 900, blocked: false }];
+  assert.deepEqual(brief(planShots(inputOf({ preset: undefined, runs }))), ['wide@0', 'wide@450']);
+});
+
+test('calm with a named close on b at line 3: wide, the close, then wide again at line 4', () => {
+  const lines = LINES.map((l, i) => (i === 3 ? { ...l, named: [{ frame: l.start, request: { type: 'close' as const, who: 'b' } }] } : l));
+  const shots = planShots(inputOf({ preset: undefined, lines }));
+  assert.deepEqual(brief(shots), ['wide@0', 'close b@270', 'wide@360']);
+  assert.equal(shots[1].named, true);
+});
+
+test('a blocked run gets one wide', () => {
+  assert.deepEqual(brief(planShots(inputOf({ runs: [{ sceneKey: 0, from: 0, to: 900, blocked: true }] }))), ['wide@0']);
+});
+
+test('a contact focus gets a two-shot cut at the latest safe point before it, and no cut inside it', () => {
+  const shots = planShots(inputOf({ focuses: [{ from: 200, to: 320, kind: 'contact', who: ['a', 'b'] }] }));
+  const latest = cutPointsOf(SEGMENTS).filter((p) => p.frame <= 200).at(-1)!.frame;
+  const cut = shots.find((s) => s.from === latest);
+  assert.deepEqual([cut?.type, cut?.who], ['two', ['a', 'b']], brief(shots).join(' '));
+  assert.ok(shots.every((s) => !(s.from > 194 && s.from < 320)), brief(shots).join(' '));
+});
+
+test('a cut in the last third of a question line is a reaction on the next speaker', () => {
+  // A long question by a (180 frames, spoken 168), then b answers: the tv pace cuts inside its last third.
+  const segments = [segmentsOf(1, 180, 14)[0], segmentsOf(3)[2]];
+  const lines = linesOf(segments).map((l, i) => ({ ...l, speaker: i === 1 ? 'b' : 'a', question: i === 0 }));
+  const shots = planShots(inputOf({ runs: [{ sceneKey: 0, from: 0, to: 270, blocked: false }], lines, points: cutPointsOf(segments) }));
+  const cut = shots.find((s) => s.from >= 112 && s.from < 180);
+  assert.deepEqual([cut?.type, cut?.who], ['reaction', ['b']], brief(shots).join(' '));
+});
+
+test('a prop focus gets exactly one insert, never two inserts back to back', () => {
+  const shots = planShots(inputOf({ focuses: [{ from: 100, to: 160, kind: 'prop', who: ['kite'] }] }));
+  assert.deepEqual(shots.filter((s) => s.type === 'insert').map((s) => s.who), [['kite']]);
+  assert.ok(shots.every((s, i) => i === 0 || s.type !== 'insert' || shots[i - 1].type !== 'insert'));
+});
+
+test('a speaker missing at the cut is not framed: the next rule is used', () => {
+  const plain = planShots(inputOf());
+  const cut = plain.find((s) => s.type === 'close' && s.who[0] === 'b')!;
+  const shots = planShots(inputOf({ present: (who, frame) => !(who === 'b' && frame === cut.from) }));
+  const at = shots.find((s) => s.from === cut.from);
+  assert.ok(at === undefined || !at.who.includes('b'), brief(shots).join(' '));
+});
+
+test('no two consecutive shots are equal (type and who)', () => {
+  const focuses = [{ from: 300, to: 600, kind: 'hold-hands' as const, who: ['a', 'b'] }];
+  [inputOf(), inputOf({ focuses }), inputOf({ preset: PACE_PRESETS.lively.standard })].forEach((input) => {
+    const shots = planShots(input);
+    assert.ok(shots.every((s, i) => i === 0 || s.type !== shots[i - 1].type || s.who.join() !== shots[i - 1].who.join()), brief(shots).join(' '));
+  });
+});
+
+test('a run shorter than min keeps its opening shot; no automatic cut lands within min of a scene change', () => {
+  assert.deepEqual(brief(planShots(inputOf({ runs: [{ sceneKey: 0, from: 0, to: 30, blocked: false }] }))), ['wide@0']);
+  const runs = [{ sceneKey: 0, from: 0, to: 450, blocked: false }, { sceneKey: 1, from: 450, to: 900, blocked: false }];
+  const shots = planShots(inputOf({ runs }));
+  assert.ok(shots.some((s) => s.from === 450 && s.sceneKey === 1 && s.type === 'wide'));
+  assert.ok(shots.every((s) => s.from === 450 || Math.abs(s.from - 450) >= 36), brief(shots).join(' '));
+});
+
+test('a 10-minute input plans in under 100 ms', () => {
+  const segments = segmentsOf(150, 120, 10);
+  const input = inputOf({ runs: [{ sceneKey: 0, from: 0, to: 18000, blocked: false }], lines: linesOf(segments), points: cutPointsOf(segments) });
+  assert.equal(input.points.length, 1500);
+  planShots(input);
+  const started = performance.now();
+  const shots = planShots(input);
+  assert.ok(performance.now() - started < 100, `${performance.now() - started} ms`);
+  assert.ok(shots.length > 100);
+});

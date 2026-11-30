@@ -11,11 +11,16 @@ const lineStartOf = (segment: SegmentJson, previous: SegmentJson | undefined): C
   gap: previous ? Math.max(0, segment.start - (previous.start + lastEnd(previous))) : 0,
 });
 
+const insideAWord = (segment: SegmentJson, offset: number): boolean => segment.words.some((word) => word.start < offset && offset < word.end);
+
+/** Overlapping words (a negative gap) have no boundary between them, and no boundary may fall inside a longer word. */
 const boundariesOf = (segment: SegmentJson): CutPoint[] =>
-  segment.words.slice(0, -1).map((word, index) => {
-    const gap = segment.words[index + 1].start - word.end;
-    return { frame: segment.start + word.end + Math.floor(Math.max(0, gap) / 2), lineStart: false, gap };
-  });
+  segment.words
+    .slice(0, -1)
+    .map((word, index) => ({ end: word.end, gap: segment.words[index + 1].start - word.end }))
+    .map((pair) => ({ offset: pair.end + Math.floor(Math.max(0, pair.gap) / 2), gap: pair.gap }))
+    .filter((pair) => pair.gap >= 0 && !insideAWord(segment, pair.offset))
+    .map((pair) => ({ frame: segment.start + pair.offset, lineStart: false, gap: pair.gap }));
 
 const keepFirstLineStart = (byFrame: Map<number, CutPoint>, point: CutPoint): void => {
   if (!byFrame.get(point.frame)?.lineStart) byFrame.set(point.frame, point);
@@ -31,5 +36,5 @@ export function cutPointsOf(segments: readonly SegmentJson[]): CutPoint[] {
 
 /** True iff no word of any segment strictly contains the frame. */
 export function isSafeCut(segments: readonly SegmentJson[], frame: number): boolean {
-  return !segments.some((segment) => segment.words.some((word) => word.start < frame - segment.start && frame - segment.start < word.end));
+  return !segments.some((segment) => insideAWord(segment, frame - segment.start));
 }
