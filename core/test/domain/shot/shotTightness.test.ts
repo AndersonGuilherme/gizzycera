@@ -12,8 +12,8 @@ const framed = (planned: PlannedShot, shotFit: ShotFit): FramedShot => ({ shot: 
 /** Reframes at the cap it is given (a medium that fills its region at any zoom up to the cap). */
 const atCap = (_shot: FramedShot, cap: number): ShotFit => fit(cap, false);
 
-test('the reported cut: a close on nina zoomed out to 1.40, then a medium on nina at 1.70, is reframed at most 0.85 × 1.40', () => {
-  const shots = [framed(shot('close', ['nina'], 675), fit(1.4, true)), framed(shot('medium', ['nina'], 742), fit(1.7))];
+test('the reported cut: a close on nina at 1.40, then a medium on nina at 1.70, is reframed at most 0.85 × 1.40', () => {
+  const shots = [framed(shot('close', ['nina'], 675), fit(1.4)), framed(shot('medium', ['nina'], 742), fit(1.7))];
   const [close, medium] = inTightnessOrder(shots, atCap);
   assert.equal(close, shots[0]);
   assert.equal(medium!.shot.type, 'medium');
@@ -30,11 +30,11 @@ test('a close that fell so far that 0.85 × its zoom is under 1.1: the medium is
   assert.equal(medium!.shot.from, 600);
 });
 
-test('a close kept as asked leaves a wider medium alone; a medium is never tighter than a close on its subject', () => {
+test('a close kept as asked also bounds the medium to 0.85 × its zoom: a wider medium is left alone', () => {
   const kept = [framed(shot('close', ['nina'], 0), fit(2.2)), framed(shot('medium', ['nina'], 60), fit(1.7))];
   assert.deepEqual(inTightnessOrder(kept, atCap), kept);
-  const loose = [framed(shot('close', ['nina'], 0), fit(1.5)), framed(shot('medium', ['nina'], 60), fit(1.7))];
-  assert.equal(inTightnessOrder(loose, atCap)[1]!.fit.framing.zoom, 1.5);
+  const loose = [framed(shot('close', ['nina'], 0), fit(1.4)), framed(shot('reaction', ['nina'], 30), fit(1.6)), framed(shot('medium', ['nina'], 60), fit(1.7))];
+  assert.ok(Math.abs(inTightnessOrder(loose, atCap)[2]!.fit.framing.zoom - 0.85 * 1.4) < 1e-9);
 });
 
 test('only a close on the same subject in the same run bounds a medium', () => {

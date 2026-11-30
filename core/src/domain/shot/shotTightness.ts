@@ -9,17 +9,17 @@ export type FramedShot = Readonly<{ shot: PlannedShot; to: number; fit: ShotFit 
 export type Reframe = (framed: FramedShot, cap: number) => ShotFit;
 
 const CLOSE_UPS: ReadonlySet<ShotType> = new Set(['close', 'reaction']);
-/** A close that zoomed out to clear a face bounds the medium on its subject to this share of its zoom. */
-const FELL_SHARE = 0.85;
+/** A medium frames at most this share of a close-up's zoom on its subject, so it reads visibly wider. */
+const MEDIUM_SHARE = 0.85;
 /** A medium bounded under this zoom no longer reads as a medium: it becomes a wide. */
 const LOOSEST_MEDIUM = 1.1;
 
 const closeOn = (medium: PlannedShot) => ({ shot }: FramedShot): boolean =>
   CLOSE_UPS.has(shot.type) && shot.sceneKey === medium.sceneKey && shot.who[0] === medium.who[0];
 
-/** The closest a medium may zoom: no closer than a close-up on its subject in its run, 0.85 × it when that close fell. */
+/** The closest a medium may zoom: 0.85 × the zoom of a close-up on its subject in its run. */
 function limitOf(framed: readonly FramedShot[], medium: PlannedShot): number {
-  const zooms = framed.filter(closeOn(medium)).map(({ fit }) => fit.framing.zoom * (fit.fell ? FELL_SHARE : 1));
+  const zooms = framed.filter(closeOn(medium)).map(({ fit }) => fit.framing.zoom * MEDIUM_SHARE);
   return Math.min(Infinity, ...zooms);
 }
 
@@ -31,9 +31,8 @@ function tightened(one: FramedShot, framed: readonly FramedShot[], reframe: Refr
 }
 
 /**
- * The shots in their order of tightness: a medium never frames closer than a close-up on the same subject in the same
- * run. When that close-up fell (zoomed out to keep a face clear), the medium is reframed at most at 0.85 × its zoom, or
- * as a wide when that is under 1.1, so the medium still reads wider than the close.
+ * The shots in their order of tightness: a medium frames at most at 0.85 × the zoom of a close-up on the same subject
+ * in the same run (fallen or not), reframed there, or as a wide when that is under 1.1, so it reads wider than the close.
  */
 export function inTightnessOrder(framed: readonly FramedShot[], reframe: Reframe): FramedShot[] {
   return framed.map((one) => tightened(one, framed, reframe));
