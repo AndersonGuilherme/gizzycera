@@ -28,7 +28,7 @@ test('every format has a guide in pt-BR and in English, with the pace, the hook 
 });
 
 test('every guide teaches the contact interactions, kids-safe and the tickle rule', async () => {
-  const safe = { 'pt-BR': /seguras para crianças/, en: /kids-safe/ } as const;
+  const safe = { 'pt-BR': /seguros para crianças/, en: /kids-safe/ } as const;
   const tickle = { 'pt-BR': /Cócega no nariz ou na bochecha pede um objeto na mão \(`with`\)/, en: /tickle\s+of the nose or cheek needs a held prop \(`with`\)/ } as const;
   const pairs = FORMATS.flatMap((format) => [Language.PORTUGUESE, Language.ENGLISH].map((language) => ({ format, language })));
   for (const { format, language } of pairs) {
