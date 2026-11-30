@@ -1,6 +1,7 @@
 import type { Translate } from '../../shared/i18n/translate.ts';
 import type { RenderView } from '../state/renderJob.ts';
 import { useTranslate } from '../i18n.ts';
+import { doneKeyOf } from '../video/episodeParts.ts';
 
 type Props = Readonly<{ render: RenderView; blocked: boolean; onRender: () => void; onCancel: () => void }>;
 
@@ -8,7 +9,7 @@ type Props = Readonly<{ render: RenderView; blocked: boolean; onRender: () => vo
 const STATUS_TEXT: { readonly [Status in RenderView['status']]: (render: Extract<RenderView, { status: Status }>, translate: Translate) => string } = {
   idle: () => '',
   running: ({ fraction }, translate) => (fraction === null ? translate('render.preparing') : translate('render.running', { percent: Math.round(fraction * 100) })),
-  done: ({ files }, translate) => translate('render.done', { video: files.video }),
+  done: ({ files }, translate) => translate(doneKeyOf(files), { video: files.video }),
   cancelled: (_render, translate) => translate('render.cancelled'),
 };
 

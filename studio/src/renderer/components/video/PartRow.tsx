@@ -1,14 +1,14 @@
 import { useTranslate } from '../../i18n.ts';
 import type { PartRowView } from '../../video/episodeParts.ts';
 
-/** `blocked`: no render may start now (one is running, or the video cannot be put together). */
-type Props = Readonly<{ row: PartRowView; blocked: boolean; onPublish: () => void; onRender: () => void; onWatch: (url: string) => void }>;
+/** `blocked`: no render may start now (one is running, or the video cannot be put together); `publishing`: a publish request runs. */
+type Props = Readonly<{ row: PartRowView; blocked: boolean; publishing: boolean; onPublish: () => void; onRender: () => void; onWatch: (url: string) => void }>;
 
 // "Marcar como publicada", or "Publicar de novo" once it changed; nothing while it is published and unchanged.
-function PublishButton({ row, onPublish }: Pick<Props, 'row' | 'onPublish'>) {
+function PublishButton({ row, publishing, onPublish }: Pick<Props, 'row' | 'publishing' | 'onPublish'>) {
   const translate = useTranslate();
   if (!row.publishKey) return null;
-  return <button type="button" className="chalk-button small" data-testid={`episode-publish-${row.number}`} onClick={onPublish}>{translate(row.publishKey)}</button>;
+  return <button type="button" className="chalk-button small" data-testid={`episode-publish-${row.number}`} disabled={publishing} onClick={onPublish}>{translate(row.publishKey)}</button>;
 }
 
 function WatchButton({ row, onWatch }: Pick<Props, 'row' | 'onWatch'>) {
@@ -19,7 +19,7 @@ function WatchButton({ row, onWatch }: Pick<Props, 'row' | 'onWatch'>) {
 }
 
 /** One part of the episode: "Parte N · falas a–b · ~78 s", its status chip, the "changed since published" badge and its buttons. */
-export function PartRow({ row, blocked, onPublish, onRender, onWatch }: Props) {
+export function PartRow({ row, blocked, publishing, onPublish, onRender, onWatch }: Props) {
   const translate = useTranslate();
   const { number, from, to, seconds, statusKey, badgeKey } = row;
   return (
@@ -30,7 +30,7 @@ export function PartRow({ row, blocked, onPublish, onRender, onWatch }: Props) {
         {badgeKey && <span className="badge state-stale" data-testid={`episode-changed-${number}`}>{translate(badgeKey)}</span>}
       </div>
       <div className="output-buttons">
-        <PublishButton row={row} onPublish={onPublish} />
+        <PublishButton row={row} publishing={publishing} onPublish={onPublish} />
         <button type="button" className="chalk-button small" data-testid={`episode-render-${number}`} disabled={blocked} onClick={onRender}>{translate('episode.renderPart')}</button>
         <WatchButton row={row} onWatch={onWatch} />
       </div>

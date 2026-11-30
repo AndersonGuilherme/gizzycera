@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blocksOf, cutLabelOf, fullRenderOf, partRowOf } from '../../src/renderer/video/episodeParts.ts';
+import { blocksOf, cutLabelOf, doneKeyOf, fullRenderOf, partRowOf } from '../../src/renderer/video/episodeParts.ts';
 import type { EpisodePart } from '../../src/shared/episode.ts';
 import type { VideoLine } from '../../src/shared/video.ts';
 
@@ -41,4 +41,9 @@ test('the block status line: each block with its label and whether the episode h
 test('the label of a cut names the part or the full episode', () => {
   assert.deepEqual(cutLabelOf({ part: 3 }), { key: 'episode.cut.part', values: { number: 3 } });
   assert.deepEqual(cutLabelOf({ full: true }), { key: 'episode.cut.full', values: {} });
+});
+
+test('a render that core skipped (nothing changed) says the video is up to date; any other says it is ready', () => {
+  assert.equal(doneKeyOf({ video: '/p/output/video-part-1.mp4', captions: '/p/c.srt', skipped: true }), 'episode.upToDate');
+  assert.equal(doneKeyOf({ video: '/p/output/video.mp4', captions: '/p/c.srt' }), 'render.done');
 });

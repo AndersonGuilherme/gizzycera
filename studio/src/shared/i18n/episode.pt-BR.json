@@ -20,5 +20,9 @@
   "episode.cut.video": "O vídeo ({aspect})",
   "episode.busy": "{cut} deste projeto está renderizando. Espere terminar para renderizar outro.",
   "episode.invalid": "O episode.json não é válido.",
+  "episode.missing": "Falta o episódio.",
+  "episode.gone": "O episode.json deste projeto sumiu.",
+  "episode.upToDate": "Já está em dia (nada mudou desde o último render): {video}",
+  "episode.busy.publish": "Uma parte deste projeto está sendo marcada como publicada. Espere terminar antes de gerar vozes.",
   "episode.tooLarge": "O episódio é grande demais."
 }

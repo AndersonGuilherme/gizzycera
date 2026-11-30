@@ -33,7 +33,8 @@ export type Result<T> = Readonly<{ ok: true; value: T }> | Readonly<{ ok: false;
 export type CheckProblem = Readonly<{ line: string; message: string }>;
 export type CheckReport = Readonly<{ errors: readonly CheckProblem[]; warnings: readonly CheckProblem[] }>;
 
-export type RenderedFiles = Readonly<{ video: string; captions: string }>;
+/** `skipped`: an episode's cut core found current (its props, media and renderer unchanged), so nothing was rendered. */
+export type RenderedFiles = Readonly<{ video: string; captions: string; skipped?: true }>;
 /** What of an episode to render: one part (a 9:16 cut of its timeline) or the full episode (16:9); none: the video as it is. */
 export type RenderCut = Readonly<{ part: number }> | Readonly<{ full: true }>;
 /** One progress step of the running render, naming it (its folder, aspect and, for an episode, its cut). */

@@ -6,6 +6,8 @@ import type { MediaFiles } from '../ports/MediaCore.ts';
 import type { FolderGrants } from './FolderGrants.ts';
 import type { FolderQueue } from './FolderQueue.ts';
 import { mediaUrlOf } from './media/mediaUrls.ts';
+import { StudioError } from './StudioError.ts';
+import { translate } from '../text.ts';
 
 /** `saves`: the folder's write turn (shared with the script editor and the other stages: episode.json is written in it). */
 type Dependencies = Readonly<{ core: EpisodeCore; files: MediaFiles; grants: FolderGrants; saves: FolderQueue }>;
@@ -35,7 +37,9 @@ export class EpisodeService {
     const { core, grants, saves } = this.#dependencies;
     const path = grants.require(folder);
     await saves.run(path, () => core.publish(path, part));
-    return (await this.read(path)) as EpisodeDocument;
+    const document = await this.read(path);
+    if (!document) throw new StudioError('invalid-project', translate('episode.gone'));
+    return document;
   }
 
   async save(folder: string, episode: unknown): Promise<true> {

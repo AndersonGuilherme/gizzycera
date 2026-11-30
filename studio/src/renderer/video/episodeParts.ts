@@ -1,5 +1,5 @@
 // What the episode panel shows of each part, of the blocks and of a cut: plain views and translation keys, no React.
-import type { RenderCut } from '../../shared/contract.ts';
+import type { RenderCut, RenderedFiles } from '../../shared/contract.ts';
 import { EPISODE_BLOCKS, type EpisodeBlock, type EpisodeDocument, type EpisodePart, type EpisodeRendered } from '../../shared/episode.ts';
 import type { MessageKey } from '../../shared/i18n/translate.ts';
 import type { VideoLine } from '../../shared/video.ts';
@@ -58,3 +58,6 @@ export function blocksOf(blocks: EpisodeDocument['blocks']): readonly Readonly<{
 export function cutLabelOf(cut: RenderCut): Readonly<{ key: MessageKey; values: Readonly<Record<string, string | number>> }> {
   return 'part' in cut ? { key: 'episode.cut.part', values: { number: cut.part } } : { key: 'episode.cut.full', values: {} };
 }
+
+/** The line of a finished render: up to date when core skipped it (nothing changed), else ready. */
+export const doneKeyOf = (files: RenderedFiles): MessageKey => (files.skipped ? 'episode.upToDate' : 'render.done');

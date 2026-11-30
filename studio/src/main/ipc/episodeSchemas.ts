@@ -9,9 +9,22 @@ const part = z.number().int().min(1).max(999);
 /** The cut of an episode to render: one part (9:16) or the full episode (16:9). */
 export const RENDER_CUT = z.union([z.object({ part }).strict(), z.object({ full: z.literal(true) }).strict()]);
 
-// The episode itself is checked by core (its schema, then its parts against the saved script): here only its size.
+// The episode itself is checked by core (its schema, then its parts against the saved script): here that it is there,
+// that it is JSON at all (a cycle or a BigInt is not: never an exception out of the schema) and its size.
 const MAX_EPISODE_CHARACTERS = 200_000;
-const episode = z.unknown().refine((value) => value !== undefined && JSON.stringify(value).length <= MAX_EPISODE_CHARACTERS, { error: () => translate('episode.tooLarge') });
+
+function jsonLength(value: unknown): number | undefined {
+  try {
+    return JSON.stringify(value)?.length;
+  } catch {
+    return undefined;
+  }
+}
+
+const episode = z.unknown()
+  .refine((value) => value !== undefined, { error: () => translate('episode.missing'), abort: true })
+  .refine((value) => jsonLength(value) !== undefined, { error: () => translate('episode.invalid'), abort: true })
+  .refine((value) => (jsonLength(value) ?? 0) <= MAX_EPISODE_CHARACTERS, { error: () => translate('episode.tooLarge') });
 
 type EpisodeChannel = Extract<ChannelName, `episode.${string}`>;
 

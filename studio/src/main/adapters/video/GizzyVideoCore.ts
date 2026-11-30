@@ -46,7 +46,7 @@ async function renderCut(folder: string, cut: RenderCut, job: VideoRenderJob): P
   const rendered = await renderEpisode(folder, cut, { signal: job.signal, onProgress: job.onProgress }).catch((error: unknown) => {
     throw episodeFailure(checkFailure(error, cutAspect(cut)));
   });
-  return { video: rendered.video, captions: rendered.captions };
+  return { video: rendered.video, captions: rendered.captions, ...(rendered.skipped ? { skipped: true as const } : {}) };
 }
 
 /**

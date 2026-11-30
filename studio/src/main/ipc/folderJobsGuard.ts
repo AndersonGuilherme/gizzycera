@@ -1,7 +1,7 @@
 import type { FolderJob, FolderJobs } from '../services/FolderJobs.ts';
 import type { Handler, Handlers } from './registry.ts';
 
-type Guarded = 'video.render' | 'voices.generate' | 'voices.record' | 'voices.unrecord' | 'scenarios.generate';
+type Guarded = 'video.render' | 'voices.generate' | 'voices.record' | 'voices.unrecord' | 'scenarios.generate' | 'episode.publish';
 
 /** When the voice job in flight has really ended (a cancel answers at once; the voice worker ends the job later). */
 export type JobsEnded = Readonly<{ voices: () => Promise<void> }>;
@@ -34,7 +34,7 @@ function through<Name extends Guarded>({ jobs, job, ended = NOTHING_RUNS }: Clai
 }
 
 /**
- * The render and the channels that make voices (generate, a take recorded or removed) or scenario images go through
+ * The render, marking a part published (it reads the voices) and the channels that make voices (generate, a take recorded or removed) or scenario images go through
  * the folder jobs: a render does not start while that project's voices or images are being made, nor they while it
  * renders. A voice job keeps its folder until the voice worker has really ended it (an image cancel aborts its call).
  */
@@ -46,5 +46,6 @@ export function folderJobsGuard(handlers: Handlers, jobs: FolderJobs, ended: Job
     'voices.record': through({ jobs, job: 'voices', ended: ended.voices }, handlers['voices.record']),
     'voices.unrecord': through({ jobs, job: 'voices', ended: ended.voices }, handlers['voices.unrecord']),
     'scenarios.generate': through({ jobs, job: 'scenarios' }, handlers['scenarios.generate']),
+    'episode.publish': through({ jobs, job: 'publish' }, handlers['episode.publish']),
   };
 }

@@ -23,6 +23,8 @@ export class FakeVideoCore implements VideoCore {
   items_: StageItems = NO_ITEMS;
   buildError: Error | undefined;
   renderWith: Render = async () => undefined;
+  /** A cut core finds current (its props, media and renderer unchanged): skipped, nothing rendered. */
+  skipsCut = false;
   /** Frames the render says it made (a short rehearsal render); undefined: the whole video. */
   renderedFrames: number | undefined;
   readonly inspected: Array<Aspect | undefined> = [];
@@ -61,11 +63,15 @@ export class FakeVideoCore implements VideoCore {
     return outputFilesOf(variant);
   }
 
+  #skipped(job: VideoRenderJob): Readonly<{ skipped?: true }> {
+    return job.cut && this.skipsCut ? { skipped: true } : {};
+  }
+
   async render(folder: string, aspect: Aspect, job: VideoRenderJob): Promise<RenderedFiles & Readonly<{ frames?: number }>> {
     this.renders.push({ folder, aspect, ...(job.variant ? { variant: job.variant } : {}), ...(job.cut ? { cut: job.cut } : {}) });
     await this.renderWith(job);
     const { video, captions } = outputFilesOf(job.cut ? cutVariant(job.cut) : job.variant);
-    const files = { video: `${folder}/${video}`, captions: `${folder}/${captions}` };
+    const files = { video: `${folder}/${video}`, captions: `${folder}/${captions}`, ...this.#skipped(job) };
     return this.renderedFrames === undefined ? files : { ...files, frames: this.renderedFrames };
   }
 }

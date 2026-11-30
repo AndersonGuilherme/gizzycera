@@ -103,8 +103,8 @@ export class RenderService {
     signal.throwIfAborted();
     const onProgress = percentSteps((fraction) => progress({ ...named, fraction: (this.#fraction = fraction) }));
     const variant = variantOf(aspect, montage.inspection.projectAspect);
-    const { video, captions, frames } = await core.render(folder, aspect, { signal, onProgress, ...(cut ? { cut } : { variant }) });
-    if (cut) return { video, captions };
+    const { video, captions, frames, skipped } = await core.render(folder, aspect, { signal, onProgress, ...(cut ? { cut } : { variant }) });
+    if (cut) return { video, captions, ...(skipped ? { skipped } : {}) };
     const seconds = frames === undefined ? montage.build.seconds : Math.min(frames / montage.build.fps, montage.build.seconds);
     await recordRender(files, folder, { at: now().toISOString(), aspect, seconds, video, captions });
     return { video, captions };

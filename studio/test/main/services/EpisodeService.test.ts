@@ -103,3 +103,19 @@ test('a folder the person did not give is refused', async () => {
     await done();
   }
 });
+
+test('an episode.json gone right after the publish is a readable failure, not a null document', async () => {
+  const { folder, service, done } = await setup();
+  try {
+    const { rm: remove } = await import('node:fs/promises');
+    const core = new GizzyEpisodeCore();
+    const vanishing = new EpisodeService({
+      core: { ...core, facts: core.facts.bind(core), outputFiles: core.outputFiles.bind(core), save: core.save.bind(core), publish: async (path, part) => (await core.publish(path, part), await remove(join(path, 'episode.json'))) },
+      files: new MemoryMediaFiles(), grants: grantsFor(folder), saves: new FolderQueue(),
+    });
+    await assert.rejects(vanishing.publish(folder, 1), { code: 'invalid-project', message: 'O episode.json deste projeto sumiu.' });
+    assert.equal(await service.read(folder), null);
+  } finally {
+    await done();
+  }
+});

@@ -156,3 +156,10 @@ test("a cut renders in its own aspect (a part 9:16, the full episode 16:9), what
   await service.render({ folder: '/p', aspect: '16:9', cut: { part: 1 } });
   assert.deepEqual(core.renders.at(-1), { folder: '/p', aspect: '9:16', cut: { part: 1 } });
 });
+
+test('a cut core finds unchanged is skipped: the answer says so, so the panel can say it is up to date', async () => {
+  const { core, service } = setup();
+  core.skipsCut = true;
+  assert.deepEqual(await service.render({ folder: '/p', aspect: '9:16', cut: { part: 1 } }), { video: '/p/output/video-part-1.mp4', captions: '/p/output/captions-part-1.srt', skipped: true });
+  assert.deepEqual(await service.render({ folder: '/p', aspect: '16:9' }), { video: '/p/output/video.mp4', captions: '/p/output/captions.srt' }, 'only a cut is ever skipped');
+});

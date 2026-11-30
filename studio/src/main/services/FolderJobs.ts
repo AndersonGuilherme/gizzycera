@@ -2,13 +2,14 @@ import { folderKeyOf } from '../realPaths.ts';
 import { translate } from '../text.ts';
 import { StudioError } from './StudioError.ts';
 
-/** The long jobs of a project folder: its render, and its voice and scenario generation. */
-export type FolderJob = 'render' | 'voices' | 'scenarios';
+/** The long jobs of a project folder: its render, its voice and scenario generation, and a part marked published. */
+export type FolderJob = 'render' | 'voices' | 'scenarios' | 'publish';
 
-// A render reads the voices and the scenario images: it never runs on a folder while they are being made, nor the other way.
-const CLASHES: Readonly<Record<FolderJob, readonly FolderJob[]>> = { render: ['voices', 'scenarios'], voices: ['render'], scenarios: ['render'] };
+// A render reads the voices and the scenario images: it never runs on a folder while they are being made, nor the other
+// way. Publishing a part remembers its voices' fingerprints: never while they are being made either.
+const CLASHES: Readonly<Record<FolderJob, readonly FolderJob[]>> = { render: ['voices', 'scenarios'], voices: ['render', 'publish'], scenarios: ['render'], publish: ['voices'] };
 
-const BUSY = { render: 'video.busy.render', voices: 'video.busy.voices', scenarios: 'video.busy.scenarios' } as const;
+const BUSY = { render: 'video.busy.render', voices: 'video.busy.voices', scenarios: 'video.busy.scenarios', publish: 'episode.busy.publish' } as const;
 
 /** Which long jobs run on which project folder, so a job that clashes with one running there is refused as `busy`. */
 export class FolderJobs {

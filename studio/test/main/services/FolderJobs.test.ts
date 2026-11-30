@@ -103,3 +103,23 @@ test('a folder reached through a link is the same folder: a render there clashes
   await rm(alias);
   await rm(real, { recursive: true });
 });
+
+test('marking a part published reads the voices: it waits for no job but never runs while that folder makes voices, nor they while it publishes', async () => {
+  const voices = held();
+  const publish = held();
+  const handlers = {
+    'video.render': async () => ({ video: 'v', captions: 'c' }),
+    'voices.generate': async () => voices.done,
+    'episode.publish': async () => (await publish.done, 'published'),
+  } as unknown as Handlers;
+  const guarded = folderJobsGuard(handlers, new FolderJobs(), { voices: async () => undefined }) as unknown as Record<string, (request: unknown) => Promise<unknown>>;
+  const making = guarded['voices.generate']!({ folder: '/p' });
+  await assert.rejects(guarded['episode.publish']!({ folder: '/p', part: 1 }), { code: 'busy' });
+  voices.finish();
+  await making;
+  const publishing = guarded['episode.publish']!({ folder: '/p', part: 1 });
+  await assert.rejects(guarded['voices.generate']!({ folder: '/p' }), { code: 'busy', message: /publicada/ });
+  assert.deepEqual(await guarded['video.render']!({ folder: '/p', aspect: '9:16' }), { video: 'v', captions: 'c' }, 'a render may run meanwhile');
+  publish.finish();
+  assert.equal(await publishing, 'published');
+});

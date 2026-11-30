@@ -46,6 +46,16 @@ test('the episode channels take a folder, a part number and an episode for core 
   assert.equal(EPISODE_SCHEMAS['episode.publish'].safeParse({ folder: '/p', part: 1 }).success, true);
   assert.equal(EPISODE_SCHEMAS['episode.publish'].safeParse({ folder: '/p', part: '1' }).success, false);
   assert.equal(EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p', episode: { version: 1, parts: [] } }).success, true);
-  assert.equal(EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p' }).success, false, 'an episode is required');
+  const missing = EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p' });
+  assert.deepEqual([missing.success, missing.error?.issues[0]?.message], [false, 'Falta o episódio.'], 'an episode is required, said so');
   assert.equal(EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p', episode: { text: 'x'.repeat(200_001) } }).success, false);
+});
+
+test('an episode that is no JSON (a cycle, a BigInt) is refused as invalid, never thrown out of the schema', () => {
+  const cycle: Record<string, unknown> = { version: 1 };
+  cycle.self = cycle;
+  for (const episode of [cycle, { version: 1n }]) {
+    const parsed = EPISODE_SCHEMAS['episode.save'].safeParse({ folder: '/p', episode });
+    assert.deepEqual([parsed.success, parsed.error?.issues[0]?.message], [false, 'O episode.json não é válido.']);
+  }
 });

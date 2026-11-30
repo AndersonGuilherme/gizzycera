@@ -15,7 +15,8 @@ import { WatchDialog } from './WatchDialog.tsx';
 
 type Props = Readonly<{ api: GizzyApi; document: VideoDocument; load: (aspect?: Aspect) => Promise<void>; onStage: GoToStage }>;
 type Watch = (url: string, aspect: Aspect) => void;
-type Actions = Readonly<{ blocked: boolean; render: (cut: RenderCut) => void; publish: (part: number) => void; watch: Watch; onStage: GoToStage }>;
+type Actions = Readonly<{ blocked: boolean; publishing: boolean; render: (cut: RenderCut) => void; publish: (part: number) => void; watch: Watch; onStage: GoToStage }>;
+type Publishing = Readonly<{ publishing: boolean; publish: (part: number) => void }>;
 
 // A render running for another project or the video itself (not one of this episode's cuts, shown by CutProgress).
 const runningOther = ({ job }: RenderJobState, folder: string): Named | null => (job.status === 'running' && (job.folder !== folder || !job.cut) ? job : null);
@@ -48,7 +49,7 @@ function Parts({ episode, lines, actions }: Readonly<{ episode: EpisodeDocument;
   return (
     <ul className="part-list">
       {episode.parts.map((part) => (
-        <PartRow key={part.id} row={partRowOf(part, lines, episode.rendered)} blocked={actions.blocked}
+        <PartRow key={part.id} row={partRowOf(part, lines, episode.rendered)} blocked={actions.blocked} publishing={actions.publishing}
           onPublish={() => actions.publish(part.number)} onRender={() => actions.render({ part: part.number })} onWatch={(url) => actions.watch(url, '9:16')} />
       ))}
     </ul>
@@ -56,11 +57,11 @@ function Parts({ episode, lines, actions }: Readonly<{ episode: EpisodeDocument;
 }
 
 // What the buttons do: one render at a time (any running render blocks them), in the cut's own aspect.
-function useActions({ document, onStage }: Pick<Props, 'document' | 'onStage'>, publish: (part: number) => void, watch: Watch): Actions {
+function useActions({ document, onStage }: Pick<Props, 'document' | 'onStage'>, { publishing, publish }: Publishing, watch: Watch): Actions {
   const { state, start } = useRenderJobTools();
   const blocked = state.job.status === 'running' || document.montage === null;
   const render = (cut: RenderCut) => start(document.folder, cutAspect(cut), cut);
-  return { blocked, render, publish, watch, onStage };
+  return { blocked, publishing, render, publish, watch, onStage };
 }
 
 type BodyProps = Readonly<{ episode: EpisodeDocument; document: VideoDocument; actions: Actions }>;
@@ -86,9 +87,9 @@ function EpisodeBody({ episode, document, actions }: BodyProps) {
 export function EpisodeCard({ api, document, load, onStage }: Props) {
   const translate = useTranslate();
   const reload = useCallback(() => load(document.aspect), [load, document.aspect]);
-  const { episode, failure, publish } = useEpisodeDocument(api, document.folder, { version: document, reload });
+  const { episode, failure, publishing, publish } = useEpisodeDocument(api, document.folder, { version: document, reload });
   const [watching, setWatching] = useState<Readonly<{ url: string; aspect: Aspect }> | null>(null);
-  const actions = useActions({ document, onStage }, (part) => void publish(part), (url, aspect) => setWatching({ url, aspect }));
+  const actions = useActions({ document, onStage }, { publishing, publish: (part) => void publish(part) }, (url, aspect) => setWatching({ url, aspect }));
   if (!episode && !failure) return null;
   return (
     <section className="card episode-card" data-testid="episode-card">
