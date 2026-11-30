@@ -102,8 +102,10 @@ export class GenerateScript {
     const draft = draftOf(text, context.draft);
     if (!draft.files) return draft;
     const lines = (draft.files.script as { lines?: readonly Record<string, unknown>[] }).lines ?? [];
-    const unoffered = musicProblems({ project: draft.files.project, lines }, context.offered);
-    const problems = unoffered.length > 0 ? unoffered : await draftErrors(draft.files, this.#dependencies);
+    // The music the person kept wins over the AI's choice, so it is theirs and not checked as the AI's.
+    const project = context.draft.kept?.music === undefined ? draft.files.project : undefined;
+    const unoffered = musicProblems({ project, lines }, context.offered);
+    const problems = [...unoffered, ...(await draftErrors(draft.files, this.#dependencies))];
     return problems.length > 0 ? { problems } : draft;
   }
 

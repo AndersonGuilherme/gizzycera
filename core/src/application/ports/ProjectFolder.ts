@@ -1,5 +1,6 @@
 import type { MotionMode } from '../../domain/camera/MotionMode.ts';
 import type { IdeaJson } from '../../domain/idea/Idea.ts';
+import type { MusicChoice } from '../../domain/music/MusicSettings.ts';
 import type { Audience } from '../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../domain/project/Project.ts';
 
@@ -15,7 +16,7 @@ export type ProjectFiles = Readonly<{
 }>;
 
 /** The person's settings of a project.json kept when its script is regenerated (only the ones it has). */
-export type KeptSettings = Readonly<{ audience?: Audience; motion?: MotionMode }>;
+export type KeptSettings = Readonly<{ audience?: Audience; motion?: MotionMode; music?: MusicChoice }>;
 /** A project already on disk, as JSON: `idea.json` when there is one, `project.json` and the files of its cast. */
 export type StoredProject = Readonly<{ idea?: unknown; project: Readonly<Record<string, unknown>>; cast: readonly CastFile[] }>;
 

@@ -5,7 +5,9 @@ import type { CastFile, FailedDraft, KeptSettings, ProjectFiles, ProjectFolder, 
 import { MOTION_MODES } from '../../domain/camera/MotionMode.ts';
 import { AUDIENCES } from '../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../domain/project/Project.ts';
+import type { MusicChoice } from '../../domain/music/MusicSettings.ts';
 import { CharacterId } from '../../domain/values/CharacterId.ts';
+import { musicChoiceSchema } from '../schema/musicChoiceSchema.ts';
 import { realPathInside } from './insideProject.ts';
 
 const IDEA = 'idea.json';
@@ -98,10 +100,11 @@ export class DiskProjectFolder implements ProjectFolder {
     return ((await storedJson(folder)) as { voice?: ProjectVoice }).voice;
   }
 
-  // Only a known audience or motion is kept: anything else is left out, never guessed.
+  // Only a known audience, motion or well-formed music choice is kept: anything else is left out, never guessed.
   async storedSettings(folder: string): Promise<KeptSettings> {
-    const { audience, motion } = await storedJson(folder);
-    const kept = { audience: AUDIENCES.find((known) => known === audience), motion: MOTION_MODES.find((known) => known === motion) };
+    const { audience, motion, music } = await storedJson(folder);
+    const parsed = musicChoiceSchema.safeParse(music);
+    const kept = { audience: AUDIENCES.find((known) => known === audience), motion: MOTION_MODES.find((known) => known === motion), music: parsed.success ? (parsed.data as MusicChoice) : undefined };
     return Object.fromEntries(Object.entries(kept).filter(([, value]) => value !== undefined)) as KeptSettings;
   }
 

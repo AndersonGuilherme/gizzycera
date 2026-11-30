@@ -34,6 +34,12 @@ test('save writes idea.json, project.json, script.json and cast/<id>.json, creat
     assert.deepEqual(await folder.storedSettings(target), { audience: 'kids', motion: 'gentle' });
     await writeFile(join(target, 'project.json'), JSON.stringify({ audience: 'teens', motion: 'wild' }));
     assert.deepEqual(await folder.storedSettings(target), {}, 'an unknown audience or motion is not kept');
+    await writeFile(join(target, 'project.json'), JSON.stringify({ music: { track: 'sunny-day' } }));
+    assert.deepEqual(await folder.storedSettings(target), { music: { track: 'sunny-day' } }, 'the music choice is kept');
+    await writeFile(join(target, 'project.json'), JSON.stringify({ music: false }));
+    assert.deepEqual(await folder.storedSettings(target), { music: false }, 'no music is a choice too');
+    await writeFile(join(target, 'project.json'), JSON.stringify({ music: { track: 3, volume: 'loud' } }));
+    assert.deepEqual(await folder.storedSettings(target), {}, 'a broken music choice is not kept');
   } finally {
     await rm(parent, { recursive: true, force: true });
   }

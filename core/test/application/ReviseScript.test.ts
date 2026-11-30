@@ -263,3 +263,19 @@ test('stage: a prop the library does not have goes back to the AI', async () => 
     assert.match(text.requests[1]!.prompt, /objeto "kiet" não existe na biblioteca/);
   });
 });
+
+test('the revision prompt offers only the tracks that suit the project audience, and an unoffered track goes back for repair', async () => {
+  await withProject(async (folder) => {
+    const project = await readJson(folder, 'project.json');
+    await writeFile(join(folder, 'project.json'), JSON.stringify({ ...project, audience: 'kids' }));
+    const line = { ...SCRIPT.lines[1], text: 'Outra fala.' };
+    const { text, revise } = reviser([{ lines: [{ ...line, music: { track: 'dark-cave' } }] }, { lines: [{ ...line, music: { track: 'bunny-hop' } }] }]);
+    const result = await revise.run(revision({ kind: 'rewrite', lineIds: ['02'] }), { folder, script: SCRIPT });
+    const [first, second] = text.requests;
+    assert.match(first!.prompt, /# Music tracks \(use only these ids; they suit the "kids" audience\)\n- sunny-day/);
+    assert.doesNotMatch(first!.prompt, /- dark-cave/);
+    assert.equal(result.repairs, 1);
+    assert.match(second!.prompt, /fala 02: music: a trilha "dark-cave" não está na lista oferecida/);
+    assert.deepEqual(result.script.lines[1]!.music, { track: 'bunny-hop' });
+  });
+});

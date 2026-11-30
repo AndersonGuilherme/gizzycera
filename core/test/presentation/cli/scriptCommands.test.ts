@@ -86,6 +86,10 @@ test('gizzy new --audience: the audience goes to project.json (kids also moves t
   await printed(() => scriptCommand([folder, '--provider', 'anthropic'], overrides));
   const general = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'));
   assert.deepEqual([general.audience, 'motion' in general], ['general', false], 'a kept audience never invents a motion');
+  writeFileSync(join(folder, 'project.json'), JSON.stringify({ ...project, music: { track: 'lively-farmyard', volume: 0.5 } }));
+  await printed(() => scriptCommand([folder, '--provider', 'anthropic'], overrides));
+  const music = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8')).music;
+  assert.deepEqual(music, { track: 'lively-farmyard', volume: 0.5 }, 'gizzy script keeps the music the person set');
   const wrong = gizzy(['new', '--idea', IDEA_FILE, join(temporary('gizzy-new-'), 'p'), '--audience', 'teens']);
   assert.equal(wrong.status, 2);
   assert.match(wrong.stderr, /público "teens" inválido \(use general, kids\)/);
