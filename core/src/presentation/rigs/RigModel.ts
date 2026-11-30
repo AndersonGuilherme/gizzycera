@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import type { ParameterDefinitions } from '../../application/ports/RigCatalog.ts';
 import type { Pose } from '../../domain/cast/PoseAndExpression.ts';
 import type { ParameterValue } from '../../domain/cast/Character.ts';
+import type { RigBody } from '../../domain/character/BodyAnchors.ts';
 import type { CharacterState } from '../../domain/character/CharacterState.ts';
 import type { StanceData } from '../../domain/scenario/Stance.ts';
 import type { Point } from '../../domain/script/SceneElements.ts';
@@ -37,6 +38,8 @@ export type RigDefinition = Readonly<{
   gaits?: Readonly<Partial<Record<AnimalMotion, Readonly<{ hertz: number }>>>>;
   /** Where the hand on the facing side is in this pose (rig units, facing right), where a held prop's grip goes; absent: no hands. */
   hand?: (pose: Pose) => Point;
+  /** The body of a character with these parameters: its anchors, its arm chains and its width; absent: nothing to touch. */
+  bodyFor?: (parameters: ValidatedParameters) => RigBody;
 }>;
 
 /** The full rig, with the component that draws it (only in the Remotion bundle). */

@@ -3,6 +3,7 @@ import { SWIM_GAITS } from '../../../domain/character/gait/SwimGait.ts';
 import { AUTO } from '../../../domain/character/Palette.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
+import { animalBody } from '../animals/animalBodies.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { FISH } from './designs/fish.ts';
 import type { SwimmerDesign } from './designs/SwimmerDesign.ts';
@@ -52,6 +53,7 @@ export const swimmerDefinition: RigDefinition = {
   stance: stanceOfSwimmer(DEFAULT_SWIMMER),
   stanceFor: (parameters) => stanceOfSwimmer(String(parameters.animal ?? DEFAULT_SWIMMER)),
   gaits: SWIM_GAITS,
+  bodyFor: (parameters) => animalBody(designOf(String(parameters.animal ?? DEFAULT_SWIMMER))),
 };
 
 /** The parameters, typed for drawing, plus the id that seeds the chalk line. */

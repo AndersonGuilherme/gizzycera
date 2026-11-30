@@ -1,4 +1,5 @@
 import type { RigCatalog, ParameterDefinitions } from '../../src/application/ports/RigCatalog.ts';
+import type { RigBody } from '../../src/domain/character/BodyAnchors.ts';
 import type { StanceData } from '../../src/domain/scenario/Stance.ts';
 import type { Point } from '../../src/domain/script/SceneElements.ts';
 
@@ -14,6 +15,24 @@ const DEFINITIONS: Readonly<Record<string, ParameterDefinitions>> = { test: TEST
 const BOX: StanceData = { viewBox: { x: 0, y: 0, width: 100, height: 100 }, feet: { x: 50, y: 100 } };
 /** The test rig's facing hand: out to the side at mid height, whatever the pose. */
 const HAND: Point = { x: 80, y: 50 };
+
+/** The test rig's arms: 30 units each (15 + 15), from shoulders at (40, 40) and (60, 40), hanging in every pose. */
+const ARMS = {
+  left: { shoulder: { x: 40, y: 40 }, upper: 15, fore: 15, turn: -1 },
+  right: { shoulder: { x: 60, y: 40 }, upper: 15, fore: 15, turn: 1 },
+} as const;
+const PERSON: RigBody = {
+  anchors: () => ({
+    'nose': { x: 50, y: 15 }, 'head-top': { x: 50, y: 5 }, 'shoulder-left': ARMS.left.shoulder, 'shoulder-right': ARMS.right.shoulder,
+    'hand-left': { x: 40, y: 70 }, 'hand-right': { x: 60, y: 70 }, 'belly': { x: 50, y: 55 }, 'back': { x: 35, y: 55 },
+  }),
+  arms: ARMS,
+  armAngles: () => ({ shoulder: 0, elbow: 0 }),
+  width: 30,
+};
+/** The test animal: a nose, a head-top and a back, no arms. */
+const ANIMAL: RigBody = { anchors: () => ({ 'nose': { x: 80, y: 60 }, 'head-top': { x: 75, y: 45 }, 'back': { x: 45, y: 65 } }), width: 60 };
+const BODIES: Readonly<Record<string, RigBody>> = { test: PERSON, 'test-animal': ANIMAL };
 
 export class FakeRigCatalog implements RigCatalog {
   definition(rigId: string): ParameterDefinitions | undefined {
@@ -38,5 +57,9 @@ export class FakeRigCatalog implements RigCatalog {
   /** The pose does not matter to the test rig. */
   hand(rigId: string): Point | undefined {
     return rigId === 'test' ? HAND : undefined;
+  }
+
+  body(rigId: string): RigBody | undefined {
+    return Object.hasOwn(BODIES, rigId) ? BODIES[rigId] : undefined;
   }
 }

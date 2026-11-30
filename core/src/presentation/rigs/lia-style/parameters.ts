@@ -1,17 +1,6 @@
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
-import { HandReach } from '../../../domain/character/HandReach.ts';
-import { LiaStyleGeometry } from '../../../domain/character/LiaStyleGeometry.ts';
-import type { Pose } from '../../../domain/cast/PoseAndExpression.ts';
-import type { Point } from '../../../domain/script/SceneElements.ts';
-import { ARM, HEAD, SHOULDERS, SOLES, VIEW_BOX } from './measures.ts';
-
-// The facing (right) arm, drawn with `rotate(+angle)` on top of the shoulder's rest angle; the hand is a circle at its end.
-const RIGHT_ARM = { shoulder: SHOULDERS.right, upper: ARM.upper, fore: ARM.hand, turn: -1 } as const;
-
-function handOf(pose: Pose): Point {
-  const arm = LiaStyleGeometry.pose(pose).right;
-  return HandReach.of({ shoulder: SHOULDERS.right.rest + arm.shoulder, elbow: arm.elbow }, RIGHT_ARM);
-}
+import { HEAD, SOLES, VIEW_BOX } from './measures.ts';
+import { LIA_STYLE_BODY, liaStyleHand } from './body.ts';
 
 export const HAIRS = ['long', 'short', 'shaved', 'bun'] as const;
 export const EMBLEMS = ['star', 'code', 'none'] as const;
@@ -37,7 +26,8 @@ export const liaStyleDefinition: RigDefinition = {
     smile: { type: 'number', defaultValue: 30, min: 18, max: 34 },
   },
   stance: { viewBox: VIEW_BOX, feet: SOLES, head: { x: HEAD.x - HEAD.radiusX, y: HEAD.y - HEAD.radiusY, width: 2 * HEAD.radiusX, height: 2 * HEAD.radiusY } },
-  hand: handOf,
+  hand: (pose) => liaStyleHand(pose, 'right'),
+  bodyFor: () => LIA_STYLE_BODY,
 };
 
 /** The lia-style parameters, typed for drawing; `hairColor` → `hairColor2` is the hair gradient. */

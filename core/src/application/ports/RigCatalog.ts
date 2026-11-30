@@ -1,4 +1,5 @@
 import type { ParameterValue } from '../../domain/cast/Character.ts';
+import type { RigBody } from '../../domain/character/BodyAnchors.ts';
 import type { Pose } from '../../domain/cast/PoseAndExpression.ts';
 import type { Point } from '../../domain/script/SceneElements.ts';
 import type { StanceData } from '../../domain/scenario/Stance.ts';
@@ -23,4 +24,6 @@ export interface RigCatalog {
   stance(rigId: string, parameters: Readonly<Record<string, ParameterValue>>): StanceData | undefined;
   /** The hand on the side the character faces, in rig units, for this pose; `undefined` for a rig without hands (or unknown). */
   hand(rigId: string, pose: Pose): Point | undefined;
+  /** The body of a character of this rig with these parameters (anchors, arm chains, width); `undefined` for an unknown rig or one without a body. */
+  body(rigId: string, parameters: Readonly<Record<string, ParameterValue>>): RigBody | undefined;
 }

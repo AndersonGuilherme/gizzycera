@@ -4,6 +4,7 @@ import { AUTO } from '../../../domain/character/Palette.ts';
 import { Silhouette } from '../../../domain/drawing/Silhouette.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
+import { animalBody } from '../animals/animalBodies.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { birdPoseAt, isFlying, wingsOf } from './birdPoses.ts';
 import type { BirdDesign } from './designs/BirdDesign.ts';
@@ -64,6 +65,7 @@ export const birdDefinition: RigDefinition = {
   stance: stanceOfBird(DEFAULT_BIRD),
   stanceFor: (parameters) => stanceOfBird(String(parameters.animal ?? DEFAULT_BIRD)),
   gaits: BIRD_GAITS,
+  bodyFor: (parameters) => animalBody(designOf(String(parameters.animal ?? DEFAULT_BIRD))),
 };
 
 /** The parameters, typed for drawing, plus the id that seeds the chalk line. */

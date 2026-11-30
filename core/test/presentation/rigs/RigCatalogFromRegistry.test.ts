@@ -113,3 +113,11 @@ test('the gizzy hand is the palm of its facing arm; lia-style points its hand ou
   const lia = rigs.hand('lia-style', 'point')!;
   assert.ok(lia.x > 266 + 52, JSON.stringify(lia));
 });
+
+test('a former rig id gives the body of the rig it is now; an unknown rig has none', () => {
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  const body = rigs.body('giz', {});
+  assert.ok(body?.arms);
+  assert.deepEqual(body.anchors('wave'), rigs.body('gizzy', {})!.anchors('wave'));
+  assert.equal(rigs.body('nope', {}), undefined);
+});

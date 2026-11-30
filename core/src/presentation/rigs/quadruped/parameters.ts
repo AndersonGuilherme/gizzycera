@@ -2,6 +2,7 @@ import { QUADRUPED_GAITS } from '../../../domain/character/gait/QuadrupedGait.ts
 import { AUTO } from '../../../domain/character/Palette.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
+import { animalBody } from '../animals/animalBodies.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import type { QuadrupedDesign } from './designs/QuadrupedDesign.ts';
 import { QUADRUPED_ANIMALS, quadrupedDesign } from './designs/quadrupedDesigns.ts';
@@ -29,6 +30,7 @@ export const quadrupedDefinition: RigDefinition = {
   stance: stanceOfAnimal(DEFAULT_ANIMAL),
   stanceFor: (parameters) => stanceOfAnimal(String(parameters.animal ?? DEFAULT_ANIMAL)),
   gaits: QUADRUPED_GAITS,
+  bodyFor: (parameters) => animalBody(quadrupedDesign(String(parameters.animal ?? DEFAULT_ANIMAL))),
 };
 
 /** The parameters, typed for drawing, plus the id that seeds the chalk line. */

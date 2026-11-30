@@ -3,6 +3,7 @@ import { FLUTTER_GAITS } from '../../../domain/character/gait/FlutterGait.ts';
 import { AUTO } from '../../../domain/character/Palette.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
+import { animalBody } from '../animals/animalBodies.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { BUTTERFLY } from './designs/butterfly.ts';
 import type { InsectDesign } from './designs/InsectDesign.ts';
@@ -55,6 +56,7 @@ export const insectDefinition: RigDefinition = {
   stance: stanceOfInsect(DEFAULT_INSECT),
   stanceFor: (parameters) => stanceOfInsect(String(parameters.animal ?? DEFAULT_INSECT)),
   gaits: FLUTTER_GAITS,
+  bodyFor: (parameters) => animalBody(designOf(String(parameters.animal ?? DEFAULT_INSECT))),
 };
 
 /** The parameters, typed for drawing, plus the id that seeds the chalk line and that line's width. */
