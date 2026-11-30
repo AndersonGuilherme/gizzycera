@@ -7,7 +7,7 @@ export type Emblem = (typeof EMBLEMS)[number];
 
 /** Hex colours and a simple emblem shape: the look of the series' title card, screens and gauges. */
 export type SeriesLook = Readonly<{ background: string; accent: string; text: string; emblem?: Emblem }>;
-export const DEFAULT_LOOK: SeriesLook = { background: '#1d3557', accent: '#ffb703', text: '#ffffff', emblem: 'star' };
+export const DEFAULT_LOOK: Required<SeriesLook> = { background: '#1d3557', accent: '#ffb703', text: '#ffffff', emblem: 'star' };
 
 export const GAUGE_KINDS = ['counter', 'meter', 'day'] as const;
 export type GaugeKind = (typeof GAUGE_KINDS)[number];

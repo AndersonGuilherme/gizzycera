@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import type { CastMember } from '../../../src/presentation/scenes/SceneRegistry.ts';
 
 const SCENE = { type: 'series-title', name: 'Fofo e a Turma', question: 'Um espirro pode salvar a festa?' } as const;
 
@@ -28,7 +29,7 @@ const CASES = ASPECTS.flatMap((aspect) => FRAMES.map((frame) => ({ aspect, frame
 for (const { aspect, frame } of CASES) {
   test(`the title card at frame ${frame} in ${aspect} draws the name, the question and the emblem`, async () => {
     const { seriesTitleMarkup } = await markupModule();
-    const html = seriesTitleMarkup(SCENE, aspect, frame);
+    const html = seriesTitleMarkup(SCENE, { aspect, frame });
     assert.ok(textOf(html).includes('Fofo e a Turma'));
     assert.ok(textOf(html).includes('Um espirro pode salvar a festa?'));
     assert.ok(html.includes('<svg'));
@@ -38,9 +39,30 @@ for (const { aspect, frame } of CASES) {
 for (const aspect of ASPECTS) {
   test(`the card has no fade at frame 20 in ${aspect}: the background is opaque`, async () => {
     const { seriesTitleMarkup } = await markupModule();
-    const html = seriesTitleMarkup(SCENE, aspect, 20);
+    const html = seriesTitleMarkup(SCENE, { aspect, frame: 20 });
     const opacities = [...html.matchAll(/opacity:\s*([0-9.]+)/g)].map((match) => Number(match[1]));
     assert.deepEqual(opacities.filter(below), []);
     assert.match(html, /background:#1d3557/);
+  });
+}
+
+const TURMA = {
+  ...SCENE, background: { vector: 'field' }, cast: ['fofo', 'nina', 'pino'],
+};
+const MEMBERS: readonly CastMember[] = [
+  { id: 'fofo', rig: 'gizzy', parameters: { species: 'werewolf' } },
+  { id: 'nina', rig: 'gizzy', parameters: {} },
+  { id: 'pino', rig: 'lia-style', parameters: {} },
+];
+
+for (const { aspect, frame } of CASES) {
+  test(`with a cast, the characters render at frame ${frame} in ${aspect}, over a panel and with no fade`, async () => {
+    const { seriesTitleMarkup } = await markupModule();
+    const html = seriesTitleMarkup(TURMA, { aspect, frame }, MEMBERS);
+    const rigs = aspect === '16:9' ? 3 : 2;
+    assert.ok((html.match(/<svg/g) ?? []).length >= rigs + 1, 'the emblem and every character draw an svg');
+    assert.ok(textOf(html).includes('Fofo e a Turma'));
+    assert.deepEqual([...html.matchAll(/opacity:\s*([0-9.]+)/g)].map((match) => Number(match[1])).filter(below), []);
+    assert.doesNotMatch(html, /background:#1d3557/, 'the backdrop is the scenario, the panel is see-through');
   });
 }

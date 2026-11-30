@@ -26,13 +26,19 @@ export function checkSpeakers(script: Script, cast: Cast, collector: ProblemColl
   });
 }
 
-/** Every character placed in a scenario must be in the cast and have a body. */
+const idsOnStage = (scene: ScriptJson['lines'][number]['scene']): readonly string[] => {
+  if (scene?.type === 'scenario') return scene.characters.map(({ character }) => character);
+  return scene?.type === 'series-title' ? (scene.cast ?? []) : [];
+};
+
+const PATHS: Readonly<Record<string, string>> = { scenario: 'characters', 'series-title': 'cast' };
+
+/** Every character placed in a scenario, or on a series title card, must be in the cast and have a body. */
 export function checkCharactersOnStage(json: ScriptJson, cast: Cast, collector: ProblemCollector): void {
   json.lines.forEach((line, lineIndex) => {
-    if (line.scene?.type !== 'scenario') return;
-    line.scene.characters.forEach(({ character }, index) => {
+    idsOnStage(line.scene).forEach((character, index) => {
       const message = onStageProblem(character, cast);
-      const path = `lines[${lineIndex}].scene.characters[${index}].character`;
+      const path = `lines[${lineIndex}].scene.${PATHS[line.scene!.type]}[${index}]${line.scene!.type === 'scenario' ? '.character' : ''}`;
       if (message) collector.add({ file: FILE, path, message });
     });
   });

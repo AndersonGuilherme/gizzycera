@@ -270,3 +270,12 @@ test('a series-title scene on the second line adds no error, in both aspect rati
     assert.deepEqual(check(project([{}, { scene: card }], aspect, { format: 'story' })), { errors: [], warnings: [] });
   }
 });
+
+test('a series-title scene in a lesson project raises no cover, frame or presenter warning, with or without a cast', () => {
+  const plain: Extract<Scene, { type: 'series-title' }> = { type: 'series-title', question: 'Um espirro pode salvar a festa?', name: 'Fofo e a Turma' };
+  const crowd: Scene = { ...plain, background: { vector: 'field' }, cast: ['ana'] };
+  const cases = ['16:9', '9:16'].flatMap((aspect) => [plain, crowd].map((card) => ({ aspect, card })));
+  for (const { aspect, card } of cases) {
+    assert.deepEqual(check(project([{}, { scene: card }], aspect, { format: 'lesson' })), { errors: [], warnings: [] }, aspect);
+  }
+});

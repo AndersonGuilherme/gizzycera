@@ -6,6 +6,8 @@ import type { Project } from '../../../domain/project/Project.ts';
 import { Placement, type Spot } from '../../../domain/scenario/Placement.ts';
 import { Stance } from '../../../domain/scenario/Stance.ts';
 import type { Line } from '../../../domain/script/Line.ts';
+import { hasPresenters } from '../../../domain/script/presenterlessScenes.ts';
+import type { Scene } from '../../../domain/script/Scene.ts';
 import { CharacterId } from '../../../domain/values/CharacterId.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
 import type { LineRule, Problem, ProjectRule } from './CheckRule.ts';
@@ -73,9 +75,8 @@ export function bodyIds(project: Project): string[] {
   return cast.each().filter((character) => character.rig() !== undefined).map(idText);
 }
 
-const typeOf = (line: Line): string | undefined => line.scene()?.type;
-// The series title card draws no presenters: it is neither a lesson scene with content nor the talk stage.
-const isBeside = (line: Line): boolean => ![undefined, 'scenario', 'talk', 'series-title'].includes(typeOf(line));
+const typeOf = (line: Line): Scene['type'] | undefined => line.scene()?.type;
+const isBeside = (line: Line): boolean => hasPresenters(typeOf(line)) && typeOf(line) !== 'talk';
 const isStage = (line: Line): boolean => typeOf(line) === 'talk';
 
 type Arrangement = Readonly<{ opens: (line: Line) => boolean; place: typeof LessonPresenters.beside }>;

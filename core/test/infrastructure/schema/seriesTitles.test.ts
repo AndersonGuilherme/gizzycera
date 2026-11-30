@@ -30,3 +30,21 @@ test('other scenes are untouched and the same object comes back when nothing cha
   const done = script({ type: 'series-title', question: 'E?', name: 'N', look: DEFAULT_LOOK });
   assert.equal(withSeriesTitles(done, series, 'Projeto'), done);
 });
+
+test('with a background and no cast, the series default cast is filled; a declared cast stays', () => {
+  const withCast = Series.of({ version: 1, name: 'S', cast: ['fofo', 'nina'] });
+  const open = { type: 'series-title', question: 'E?', background: { vector: 'field' } };
+  assert.deepEqual((sceneOf(withSeriesTitles(script(open), withCast, 'P')) as { cast: string[] }).cast, ['fofo', 'nina']);
+  const own = { ...open, cast: ['pino'] };
+  assert.deepEqual((sceneOf(withSeriesTitles(script(own), withCast, 'P')) as { cast: string[] }).cast, ['pino']);
+});
+
+test('a flat card (no background) gets no cast', () => {
+  const withCast = Series.of({ version: 1, name: 'S', cast: ['fofo'] });
+  assert.equal('cast' in (sceneOf(withSeriesTitles(script({ type: 'series-title', question: 'E?' }), withCast, 'P')) as object), false);
+});
+
+test('a project title longer than 60 characters is cut for the fallback name', () => {
+  const filled = withSeriesTitles(script({ type: 'series-title', question: 'E?' }), undefined, 'x'.repeat(80));
+  assert.equal((sceneOf(filled) as { name: string }).name.length, 60);
+});

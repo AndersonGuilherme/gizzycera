@@ -3,6 +3,7 @@ import type { Character } from '../../../domain/cast/Character.ts';
 import { LessonPresenters } from '../../../domain/lesson/LessonPresenters.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import type { Line } from '../../../domain/script/Line.ts';
+import { hasPresenters } from '../../../domain/script/presenterlessScenes.ts';
 import { StoryOpening } from '../../../domain/script/StoryOpening.ts';
 import { beatCountMismatch } from '../../../domain/timeline/Beats.ts';
 import { refusalMessage, type LineRule, type Problem, type ProjectRule } from './CheckRule.ts';
@@ -45,10 +46,7 @@ function bodyIds(cast: Cast): string[] {
   return characters.filter((character) => character.rig() !== undefined).map(idText);
 }
 
-const opensLessonScene = (line: Line): boolean => {
-  const scene = line.scene();
-  return scene !== undefined && scene.type !== 'scenario' && scene.type !== 'series-title';
-};
+const opensLessonScene = (line: Line): boolean => hasPresenters(line.scene()?.type);
 
 // The presenters of a lesson scene stand beside its content: more than two with a body do not fit (a scenario has its
 // own limit). The cast is the same on every line, so the error is reported once, on the first lesson scene.
