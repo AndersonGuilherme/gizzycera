@@ -59,3 +59,15 @@ test('a broken tours field never throws the config away: it reads as no tour see
     await rm(folder, { recursive: true, force: true });
   }
 });
+
+test('a saved Gemini voice choice loads', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'gizzy-app-'));
+  try {
+    const file = join(folder, 'studio.json');
+    const config = { ...CONFIG, providers: { ...CONFIG.providers, voice: 'gemini' } };
+    await writeFile(file, JSON.stringify(config));
+    assert.deepEqual(await new JsonAppConfig(file).read(), config);
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+});

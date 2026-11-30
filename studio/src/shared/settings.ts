@@ -13,7 +13,7 @@ export type RemotionLicense = (typeof REMOTION_LICENSES)[number];
 /** The service the person picked for each task (spec 5.6): text writes scripts, image paints scenarios, voice speaks. */
 export const TEXT_PROVIDERS = ['anthropic', 'openai', 'gemini'] as const;
 export const IMAGE_PROVIDERS = ['openai', 'gemini', 'fal'] as const;
-export const VOICE_PROVIDERS = ['qwen', 'elevenlabs', 'fish'] as const;
+export const VOICE_PROVIDERS = ['qwen', 'elevenlabs', 'fish', 'gemini'] as const;
 /** The guided tours of the screens (the Script tab has one): each is shown by itself only the first time. */
 export const TOURS = ['script'] as const;
 export type TourId = (typeof TOURS)[number];

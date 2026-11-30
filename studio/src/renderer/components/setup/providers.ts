@@ -6,7 +6,7 @@ type Use = 'accounts.text' | 'accounts.image' | 'accounts.voice';
 export const SERVICES: Readonly<Record<KeyProvider, Readonly<{ name: string; uses: readonly Use[] }>>> = {
   anthropic: { name: 'Anthropic (Claude)', uses: ['accounts.text'] },
   openai: { name: 'OpenAI', uses: ['accounts.text', 'accounts.image'] },
-  gemini: { name: 'Google Gemini', uses: ['accounts.text', 'accounts.image'] },
+  gemini: { name: 'Google Gemini', uses: ['accounts.text', 'accounts.image', 'accounts.voice'] },
   fal: { name: 'fal.ai (Flux)', uses: ['accounts.image'] },
   elevenlabs: { name: 'ElevenLabs', uses: ['accounts.voice'] },
   fish: { name: 'Fish Audio', uses: ['accounts.voice'] },

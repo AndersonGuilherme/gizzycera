@@ -56,7 +56,7 @@ function CastBoard({ api, folder, document, tools, failure, apply }: Loaded) {
   return (
     <main className="board wide stage-screen" data-testid="cast-screen">
       <ScreenHead title={translate('cast.title')} hint={translate('cast.hint')} stages={document.stages}><button type="button" className="chalk-button primary" data-testid="cast-add" onClick={() => setAdding(true)}>{translate('cast.add')}</button></ScreenHead>
-      <ProjectVoicePanel voice={document.voice} onChange={(voice) => void apply(api.cast.voice(folder, voice))} />
+      <ProjectVoicePanel voice={document.voice} geminiKey={document.geminiKey} onChange={(voice) => void apply(api.cast.voice(folder, voice))} />
       {failure && <FailurePanel failure={failure} />}
       <Body api={api} document={document} tools={tools} selected={selected} select={select} set={set} remove={setRemoving} />
       {adding && <AddCharacterDialog document={document} catalog={tools.catalog} onClose={() => setAdding(false)} onAdd={(choice) => void apply(api.cast.add(folder, choice)).then((ok) => ok && [setAdding(false), select(choice.preset ?? choice.id ?? '')])} />}

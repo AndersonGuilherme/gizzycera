@@ -1,4 +1,5 @@
 import type { InterfaceLanguage, Translate } from '../../shared/i18n/translate.ts';
+import { PAID_VOICES } from '../../shared/cast.ts';
 import { formatDollars } from '../format.ts';
 
 /** The interface language, as the translation files name it. */
@@ -12,4 +13,4 @@ export function costText(dollars: number | null, translate: Translate): string {
 }
 
 /** The voice services that charge the person's account: a sample or "Gerar vozes" with them is confirmed first. */
-export const isPaidVoice = (provider: string): boolean => provider === 'elevenlabs' || provider === 'fish';
+export const isPaidVoice = (provider: string): boolean => (PAID_VOICES as readonly string[]).includes(provider);

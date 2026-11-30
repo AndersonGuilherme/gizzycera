@@ -11,7 +11,8 @@ export type RigInfo = Readonly<{ id: string; name: Readonly<{ 'pt-BR': string; e
 /** The project voice services (core's `voice.provider`) and the local voice's models. */
 export const CAST_VOICE_PROVIDERS = ['qwen', 'recording', 'elevenlabs', 'fish', 'gemini'] as const;
 /** The paid voice services: their key is read in main. */
-export type PaidVoice = 'elevenlabs' | 'fish' | 'gemini';
+export const PAID_VOICES = ['elevenlabs', 'fish', 'gemini'] as const;
+export type PaidVoice = (typeof PAID_VOICES)[number];
 export type CastVoiceProvider = (typeof CAST_VOICE_PROVIDERS)[number];
 export const QWEN_MODELS = ['0.6b', '1.7b'] as const;
 export type QwenModel = (typeof QWEN_MODELS)[number];
