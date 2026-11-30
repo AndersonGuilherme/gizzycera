@@ -1,3 +1,4 @@
+import type { RigFrame } from '../character/ArmOverride.ts';
 import { Box, type Rectangle } from '../layout/Box.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { Spot } from './Placement.ts';
@@ -44,6 +45,12 @@ export class Stance {
     const { viewBox, feet } = this.#data;
     const scale = spot.height / viewBox.height;
     return { x: spot.x + (point.x - feet.x) * scale * spot.side, y: spot.y - (feet.y - point.y) * scale };
+  }
+
+  /** How the rig's drawing sits on the spot: its feet in rig units, px per rig unit and the side it faces. */
+  frameFor(spot: Spot): RigFrame {
+    const { viewBox, feet } = this.#data;
+    return { feet, unit: spot.height / viewBox.height, side: spot.side };
   }
 
   /** From the top of the drawing down to the soles (a hovering figure: its lowest point); the shadow may spill below. */

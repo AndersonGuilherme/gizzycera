@@ -1,12 +1,13 @@
 import type { Pose } from '../cast/PoseAndExpression.ts';
+import type { ArmOverride } from '../character/ArmOverride.ts';
 import { Fps } from '../values/Time.ts';
 
 /** A character takes `pose` from `frame` on (run frames), as its line or a beat sets it. */
 export type PoseChange = Readonly<{ frame: number; character: string; pose: Pose }>;
 /** A pointing pose shown over `start <= frame < end`, turned to `side`. */
 export type PointingWindow = Readonly<{ character: string; side: -1 | 1; start: number; end: number }>;
-/** How a character holds its body in a frame: its pose, and the side it turns to (absent: its own). */
-export type Posture = Readonly<{ pose: Pose; side?: -1 | 1 }>;
+/** How a character holds its body in a frame: its pose, the side it turns to (absent: its own) and the arms the stage overrides. */
+export type Posture = Readonly<{ pose: Pose; side?: -1 | 1; arms?: readonly ArmOverride[] }>;
 /** A frame where a character's posture is not the one of the frame before. */
 export type PostureTurn = Readonly<{ frame: number; character: string }>;
 

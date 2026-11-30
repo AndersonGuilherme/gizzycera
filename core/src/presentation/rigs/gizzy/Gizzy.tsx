@@ -1,9 +1,11 @@
 import type { FC, ReactNode } from 'react';
-import { ArmGeometry } from '../../../domain/character/ArmGeometry.ts';
+import { ArmGeometry, type ArmPose } from '../../../domain/character/ArmGeometry.ts';
+import { overriddenArmPose, type RigFrame } from '../../../domain/character/ArmOverride.ts';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import { Species } from '../../../domain/character/species/Species.ts';
 import type { RigProps } from '../RigModel.ts';
 import { Arm } from './Arms.tsx';
+import { GIZZY_ARMS } from './body.ts';
 import { Face } from './Face.tsx';
 import { Head } from './Head.tsx';
 import { FacialHair, Hair } from './Hair.tsx';
@@ -32,10 +34,17 @@ const HeadAndFace: FC<BodyProps> = ({ state, look }) => (
   </g>
 );
 
+// The pose's arms with the stage's overrides (their targets are in screen px: `frame` is where the body draws), and the
+// pose's head tilt with the stage's on top.
+function drawnPose(state: CharacterState, frame: RigFrame): ArmPose {
+  const pose = overriddenArmPose(ArmGeometry.for(state.pose()), state.armOverrides(), { chains: GIZZY_ARMS, frame });
+  return { ...pose, headTilt: pose.headTilt + state.headTiltOffset() };
+}
+
 // Back to front: a cape, hair, headwear and species features behind the head (behind the body too: long hair falls
 // down the back), legs and torso with the species' body over them, arms behind the head, the head, arms in front of it.
-const Body: FC<BodyProps> = ({ state, look }) => {
-  const { left, right, headTilt } = ArmGeometry.for(state.pose());
+const Body: FC<BodyProps & Readonly<{ frame: RigFrame }>> = ({ state, look, frame }) => {
+  const { left, right, headTilt } = drawnPose(state, frame);
   return (
     <g>
       <SpeciesBehind look={look} />
@@ -71,7 +80,7 @@ export const Gizzy: FC<RigProps> = ({ state, parameters, height, side, id }) => 
       <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />
       <g transform={side < 0 ? 'translate(400 0) scale(-1 1)' : undefined}>
         <g transform={body} opacity={Species.opacity(look.species)}>
-          <Body state={state} look={look} />
+          <Body state={state} look={look} frame={{ feet: { x: 200, y: FEET.y }, unit: height / VIEW_BOX.height, side }} />
         </g>
       </g>
     </svg>

@@ -1,29 +1,53 @@
+import type { BodyAnchor, RigBody } from '../../../domain/character/BodyAnchors.ts';
+import { bodyPoint, reachedHand } from '../../../domain/character/ReachedHand.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { Placement, type Spot } from '../../../domain/scenario/Placement.ts';
 import type { Stance } from '../../../domain/scenario/Stance.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
 import type { ScenarioScene } from '../../../domain/script/Scene.ts';
-import type { CharacterAnchor } from '../../../domain/script/StageElements.ts';
+import { CHARACTER_ANCHORS, type CharacterAnchor } from '../../../domain/script/StageElements.ts';
+import type { Posture } from '../../../domain/stage/Postures.ts';
 import type { AnimalStances } from '../../../domain/stage/ElementBoxes.ts';
 import { StageFrames } from '../../../domain/stage/StageFrames.ts';
-import type { AnchorResolver, StageContext } from '../../../domain/stage/StageView.ts';
+import type { BodyAnchorResolver, StageContext } from '../../../domain/stage/StageView.ts';
 import { CharacterId } from '../../../domain/values/CharacterId.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import { spotsOr, stanceOf } from './characterRules.ts';
 import type { EstimatedRun } from './stageTracks.ts';
 
-type Figure = Readonly<{ spot: Spot; stance: Stance; hand: Point | undefined }>;
+type Figure = Readonly<{ spot: Spot; stance: Stance; hand: Point | undefined; body?: RigBody }>;
+type Placed = Figure & Readonly<{ posture: Posture }>;
+
+// The check holds every character in the 'neutral' pose; the posture's overrides still reach.
+const neutral = (posture: Posture): Posture => ({ ...posture, pose: 'neutral' });
+
+// The facing hand: the neutral pose's, or the one the posture's overrides reach.
+function facingHand({ spot, stance, hand, body, posture }: Placed): Point | undefined {
+  if (body === undefined || (posture.arms ?? []).length === 0) return hand;
+  return reachedHand(body, neutral(posture), { arm: 'right', frame: stance.frameFor(spot) });
+}
 
 // As the renderer's `stageAnchors`: the palm of the facing hand, the top of the head and the point between the soles.
-const ANCHORS: Readonly<Record<CharacterAnchor, (figure: Figure) => Point | undefined>> = {
-  hand: ({ spot, stance, hand }) => (hand === undefined ? undefined : stance.pointFor(spot, hand)),
+const ANCHORS: Readonly<Record<CharacterAnchor, (figure: Placed) => Point | undefined>> = {
+  hand: (figure) => {
+    const hand = facingHand(figure);
+    return hand === undefined ? undefined : figure.stance.pointFor(figure.spot, hand);
+  },
   head: ({ spot, stance }) => {
     const head = stance.headBoxFor(spot);
     return { x: head.x + head.width / 2, y: head.y };
   },
   feet: ({ spot }) => ({ x: spot.x, y: spot.y }),
 };
+
+// A point of the rig's body (neutral, in the posture's overrides), in video px; none for a rig without a body.
+function bodyAnchor({ spot, stance, body, posture }: Placed, anchor: BodyAnchor): Point | undefined {
+  const point = body && bodyPoint(body, neutral(posture), { anchor, frame: stance.frameFor(spot) });
+  return point && stance.pointFor(spot, point);
+}
+
+const isCharacterAnchor = (anchor: string): anchor is CharacterAnchor => (CHARACTER_ANCHORS as readonly string[]).includes(anchor);
 
 /** The rig of a cast member (`undefined`: not in the cast, or without a body). */
 export function rigOf(project: Project, character: string): string | undefined {
@@ -36,14 +60,16 @@ function figureOf(project: Project, spot: Spot, rigs: RigCatalog): Figure | unde
   const stance = stanceOf(project, spot, rigs);
   const rig = rigOf(project, spot.character);
   if (stance === undefined || rig === undefined) return undefined;
-  return { spot, stance, hand: rigs.hand(rig, 'neutral') };
+  const parameters = project.cast().character(CharacterId.of(spot.character)).parameters();
+  return { spot, stance, hand: rigs.hand(rig, 'neutral'), body: rigs.body(rig, parameters) };
 }
 
 /**
  * Where each character's anchors are on its spot in the scene, with its hands at the 'neutral' pose (the check does not
- * follow poses) and turned to the side a pointing character faces; nothing for a character without a body.
+ * follow poses), turned to the side a pointing character faces and with the arms the stage overrides; the body anchors
+ * are its rig body's. Nothing for a character without a body.
  */
-export function checkAnchors(project: Project, scene: ScenarioScene, rigs: RigCatalog): AnchorResolver {
+export function checkAnchors(project: Project, scene: ScenarioScene, rigs: RigCatalog): BodyAnchorResolver {
   const spots = spotsOr(() => Placement.for(scene.characters, project.aspect()));
   const figures = new Map(spots.flatMap((spot) => {
     const figure = figureOf(project, spot, rigs);
@@ -52,7 +78,8 @@ export function checkAnchors(project: Project, scene: ScenarioScene, rigs: RigCa
   return (character, anchor, posture) => {
     const figure = figures.get(character);
     if (figure === undefined) return undefined;
-    return ANCHORS[anchor]({ ...figure, spot: { ...figure.spot, side: posture.side ?? figure.spot.side } });
+    const placed = { ...figure, spot: { ...figure.spot, side: posture.side ?? figure.spot.side }, posture };
+    return isCharacterAnchor(anchor) ? ANCHORS[anchor](placed) : bodyAnchor(placed, anchor);
   };
 }
 

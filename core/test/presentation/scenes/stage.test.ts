@@ -55,6 +55,20 @@ test('anchors: the facing palm in the posture asked (mirrored for a side to the 
   assert.equal(anchors('nobody', 'hand', { pose: 'neutral' }), undefined);
 });
 
+test('a reaching arm moves the hand anchor onto its target, and the body anchors are the rig body\'s in px', () => {
+  const anchors = anchorsFor(SPOTS, CAST);
+  const nina = SPOTS.find((spot) => spot.character === 'nina')!;
+  const toward = { x: 0.25 * nina.height * nina.side, y: -0.45 * nina.height };
+  const posture = { pose: 'neutral' as const, arms: [{ arm: 'right' as const, blend: 1, hand: 'open' as const, toward }] };
+  const hand = anchors('nina', 'hand', posture)!;
+  assert.ok(Math.hypot(hand.x - (nina.x + toward.x), hand.y - (nina.y + toward.y)) < 1, JSON.stringify(hand));
+  const nose = anchors('nina', 'nose', posture)!;
+  const head = Stance.of(gizzyDefinition.stance).headBoxFor(nina);
+  const within = nose.x >= head.x && nose.x <= head.x + head.width && nose.y >= head.y && nose.y <= head.y + head.height;
+  assert.ok(within, `${JSON.stringify(nose)} outside the head`);
+  assert.equal(anchors('ghost', 'nose', posture), undefined);
+});
+
 test('a held prop sits in the hand of its holder\'s pose at each frame, and in the pointing hand while it points', () => {
   const stage = stageOf([{ frame: 30, changes: { point: { character: 'nina', at: 'pino' } } }], [{ frame: 0, character: 'nina', pose: 'neutral' }, { frame: 10, character: 'nina', pose: 'explain' }]);
   near(gripOf(stage.at(5), 'held'), handOf('nina', 'neutral'));

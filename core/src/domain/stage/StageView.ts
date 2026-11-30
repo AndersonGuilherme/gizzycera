@@ -1,4 +1,5 @@
 import type { MotionMode } from '../camera/MotionMode.ts';
+import type { BodyAnchor } from '../character/BodyAnchors.ts';
 import type { Spot } from '../scenario/Placement.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { AnimalMotion, CharacterAnchor, MoveEasing, PropLayer, PropMotion } from '../script/StageElements.ts';
@@ -16,6 +17,8 @@ export { POINT_SECONDS } from './Postures.ts';
  * moves with the pose, and turns with the side a pointing character faces); `undefined` when the character is not drawn.
  */
 export type AnchorResolver = (character: string, anchor: CharacterAnchor, posture: Posture) => Point | undefined;
+/** An `AnchorResolver` that also finds the body anchors (a nose, a shoulder, either hand) another character's hand reaches. */
+export type BodyAnchorResolver = (character: string, anchor: CharacterAnchor | BodyAnchor, posture: Posture) => Point | undefined;
 export type StageContext = Readonly<{ aspect: AspectRatio; motion: MotionMode; facts: ElementLookup; anchorOf: AnchorResolver }>;
 
 /** A prop on the frame: `ground` and `height` in video px, `open` from 0 (closed) to 1, `lit` from 0 (off) to 1. */

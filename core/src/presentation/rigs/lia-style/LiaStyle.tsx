@@ -1,12 +1,25 @@
 import type { FC } from 'react';
-import { LiaStyleGeometry } from '../../../domain/character/LiaStyleGeometry.ts';
+import { overriddenLiaPose, type RigFrame } from '../../../domain/character/ArmOverride.ts';
+import type { CharacterState } from '../../../domain/character/CharacterState.ts';
+import { LiaStyleGeometry, type LiaPose } from '../../../domain/character/LiaStyleGeometry.ts';
 import type { RigProps } from '../RigModel.ts';
 import { Arms } from './Arms.tsx';
+import { LIA_ARMS } from './body.ts';
 import { Head } from './Head.tsx';
-import { FEET, VIEW_BOX } from './measures.ts';
+import { FEET, SHOULDERS, SOLES, VIEW_BOX } from './measures.ts';
 import { PALETTE } from './palette.ts';
 import { lookOf } from './parameters.ts';
 import { Outfit } from './Outfit.tsx';
+
+// Each shoulder's rest angle, which the pose's arm angles sit on top of.
+const REST = { left: SHOULDERS.left.rest, right: SHOULDERS.right.rest } as const;
+
+// The pose's arms with the stage's overrides (their targets are in screen px: `frame` is where the body draws), and the
+// pose's head tilt with the stage's on top.
+function drawnPose(state: CharacterState, frame: RigFrame): LiaPose {
+  const pose = overriddenLiaPose(LiaStyleGeometry.pose(state.pose()), state.armOverrides(), { chains: LIA_ARMS, rest: REST, frame });
+  return { ...pose, headTilt: pose.headTilt + state.headTiltOffset() };
+}
 
 /**
  * The lia-style rig, ported from the old motor's Lia and Téo: a big round head with dark sparkling eyes, glasses,
@@ -15,7 +28,7 @@ import { Outfit } from './Outfit.tsx';
 export const LiaStyle: FC<RigProps> = ({ state, parameters, height, side }) => {
   const look = lookOf(parameters);
   const { y, rotation, scale } = state.bodyOffset();
-  const pose = LiaStyleGeometry.pose(state.pose());
+  const pose = drawnPose(state, { feet: SOLES, unit: height / VIEW_BOX.height, side });
   const width = (height * VIEW_BOX.width) / VIEW_BOX.height;
   const body = `translate(0 ${y}) translate(${FEET.x} ${FEET.y}) rotate(${rotation + pose.lean}) scale(${scale}) translate(${-FEET.x} ${-FEET.y})`;
   return (
