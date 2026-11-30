@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
 import { useTranslate } from '../../i18n.ts';
+import { useMusicCatalog, type CatalogState } from '../../state/useMusicCatalog.ts';
 import { useEditor, type Editor } from '../../state/useEditor.ts';
 import { useTour, type TourControl } from '../../state/useTour.ts';
 import { SCRIPT_TOUR } from '../../tour/scriptTour.ts';
@@ -34,13 +35,14 @@ function useLocal(): Local {
 
 const NO_PROBLEMS = { errors: [], warnings: [], moves: [] } as const;
 
-function useTools(api: GizzyApi, editor: Editor, selection: Local): EditorTools | null {
+function useTools(api: GizzyApi, editor: Editor, shared: Readonly<{ selection: Local; music: CatalogState }>): EditorTools | null {
   const { loaded, history, report, edit, castChanged } = editor;
+  const { selection, music } = shared;
   return useMemo(() => {
     if (!loaded || !history) return null;
     const { errors, warnings, moves = [] } = report ?? NO_PROBLEMS;
-    return { api, document: loaded.document, vocabulary: loaded.vocabulary, script: history.present, errors, warnings, moves, edit, castChanged, ...selection };
-  }, [api, loaded, history, report, edit, castChanged, selection]);
+    return { api, document: loaded.document, vocabulary: loaded.vocabulary, script: history.present, errors, warnings, moves, music, edit, castChanged, ...selection };
+  }, [api, loaded, history, report, music, edit, castChanged, selection]);
 }
 
 function Body({ editor }: Readonly<{ editor: Editor }>) {
@@ -86,7 +88,7 @@ function Board({ editor, tools, tour }: Readonly<{ editor: Editor; tools: Editor
 export function EditorScreen({ api, folder, focus }: Props) {
   const translate = useTranslate();
   const editor = useEditor(api, folder);
-  const tools = useTools(api, editor, useLocal());
+  const tools = useTools(api, editor, { selection: useLocal(), music: useMusicCatalog(api, folder) });
   const folding = useScriptFolding(folder, tools, editor.history?.by === 'edit');
   const tour = useTour(SCRIPT_TOUR, tools !== null);
   useFocusLine(tools, folding, focus);

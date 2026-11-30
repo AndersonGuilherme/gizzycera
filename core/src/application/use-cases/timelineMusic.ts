@@ -11,7 +11,13 @@ import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 export const PACK_FOLDER = 'music-pack';
 /** Where the video finds a pack track: the render stages it there (`music-pack/<id>.ogg`) from the music library. */
 export const stagedMusicPath = (track: MusicTrack): string => `${PACK_FOLDER}/${track.id}.ogg`;
-export const inPackFolder = (file: string): boolean => file.split(/[/\\]/)[0] === PACK_FOLDER;
+const resolvedParts = (parts: readonly string[], part: string): readonly string[] => {
+  if (part === '..') return parts.slice(0, -1);
+  return part === '.' || part === '' ? parts : [...parts, part];
+};
+
+/** Whether a file path lands in the pack folder once `.`/`..` segments are resolved, whatever the letter case. */
+export const inPackFolder = (file: string): boolean => file.split(/[/\\]/).reduce(resolvedParts, [] as readonly string[])[0]?.toLowerCase() === PACK_FOLDER;
 
 type Settings = Exclude<MusicChoice, false>;
 

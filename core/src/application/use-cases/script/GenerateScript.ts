@@ -63,8 +63,9 @@ export class GenerateScript {
 
   /** The valid project is saved into `target.folder`; nothing is written there while the answers are invalid. */
   async run(idea: Idea, target: ScriptTarget): Promise<ScriptResult> {
-    const { request, draft, offered } = await this.#prepared(idea, target.audience);
-    const context = { base: request, draft: { ...draft, voice: target.voice ?? DEFAULT_VOICE, audience: target.audience, kept: target.kept }, target, offered };
+    const audience = target.audience ?? target.kept?.audience;
+    const { request, draft, offered } = await this.#prepared(idea, audience);
+    const context = { base: request, draft: { ...draft, voice: target.voice ?? DEFAULT_VOICE, audience, kept: target.kept }, target, offered };
     return this.#attempt(context, { request, repairs: 0, usage: NO_USAGE });
   }
 

@@ -39,13 +39,13 @@ function answerWith(project: object, lineMusic?: unknown) {
   return answer;
 }
 
-async function run(answers: readonly unknown[], audience?: 'kids' | 'general') {
+async function run(answers: readonly unknown[], audience?: 'kids' | 'general', kept?: { audience: 'kids' | 'general' }) {
   const parent = await mkdtemp(join(tmpdir(), 'gizzy-music-ai-'));
   const text = new FakeTextProvider(answers);
   const generate = new GenerateScript({ text, materials, rigs, library: new FakeSceneLibrary(), music: new FakeMusicLibrary(), folder: new DiskProjectFolder(), repository, check });
   try {
     const folder = join(parent, 'p');
-    const result = await generate.run(IDEA, { folder, ...(audience ? { audience } : {}) });
+    const result = await generate.run(IDEA, { folder, ...(audience ? { audience } : {}), ...(kept ? { kept } : {}) });
     return { text, result, project: JSON.parse(await readFile(join(folder, 'project.json'), 'utf8')) };
   } finally {
     await rm(parent, { recursive: true, force: true });
@@ -88,6 +88,15 @@ test('a track not offered to the audience is sent back for repair, and the repai
   const { text, result, project } = await run([answerWith({ music: { track: 'dark-cave' } }), answerWith({ music: { track: 'sunny-day' } })], 'kids');
   assert.equal(result.repairs, 1);
   assert.match(text.requests[1]!.prompt, /project\.music: a trilha "dark-cave" não está na lista oferecida/);
+  assert.deepEqual(project.music, { track: 'sunny-day' });
+});
+
+test('regenerating a stored kids project offers only kids tracks and repairs a general-only one', async () => {
+  const { text, result, project } = await run([answerWith({ music: { track: 'dark-cave' } }), answerWith({ music: { track: 'sunny-day' } })], undefined, { audience: 'kids' });
+  assert.doesNotMatch(text.requests[0]!.prompt, /- dark-cave/);
+  assert.match(text.requests[0]!.prompt, /- sunny-day/);
+  assert.equal(result.repairs, 1);
+  assert.match(text.requests[1]!.prompt, /a trilha "dark-cave" não está na lista oferecida/);
   assert.deepEqual(project.music, { track: 'sunny-day' });
 });
 

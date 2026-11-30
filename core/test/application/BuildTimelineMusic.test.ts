@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { RecordedVoice } from '../../src/application/ports/VoiceStore.ts';
 import { BuildTimeline } from '../../src/application/use-cases/BuildTimeline.ts';
+import { inPackFolder } from '../../src/application/use-cases/timelineMusic.ts';
 import { Cast } from '../../src/domain/cast/Cast.ts';
 import { Character } from '../../src/domain/cast/Character.ts';
 import { BASE_VOLUME, DUCKED_VOLUME, type MusicChoice } from '../../src/domain/music/MusicSettings.ts';
@@ -106,6 +107,12 @@ test('after false, a volume-only line plays the audience default; an unknown id 
 
 test('an own file under the reserved music-pack/ folder never plays (the check names it)', async () => {
   assert.deepEqual((await build({ music: { file: 'music-pack/sunny-day.ogg' } })).music, []);
+});
+
+test('the reserved folder is found after resolving ./.. and whatever the case', async () => {
+  for (const file of ['a/../music-pack/x.ogg', 'Music-Pack/x.ogg', './music-pack/x.ogg', 'MUSIC-PACK\\x.ogg']) assert.equal(inPackFolder(file), true, file);
+  for (const file of ['music-pack/../mine.ogg', 'music/x.ogg', 'a/music-pack/x.ogg', '']) assert.equal(inPackFolder(file), false, file);
+  assert.deepEqual((await build({ music: { file: 'a/../Music-Pack/sunny-day.ogg' } })).music, []);
 });
 
 test('the first line setting music overrides the project music from frame 0', async () => {

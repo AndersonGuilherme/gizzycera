@@ -4,7 +4,7 @@ import type { Audience } from '../../../shared/projects.ts';
 import { useTranslate } from '../../i18n.ts';
 import { useTrackPreview } from '../../media/useTrackPreview.ts';
 import { trackInUse, volumeShown, withFile, withTrack, withVolume, type Choice } from '../../music/musicChoice.ts';
-import { useMusicCatalog } from '../../state/useMusicCatalog.ts';
+import { useMusicCatalog, type CatalogState } from '../../state/useMusicCatalog.ts';
 import { OwnMusicButton } from './OwnMusicButton.tsx';
 import { TrackRow } from './TrackRow.tsx';
 import { VolumeSlider } from './VolumeSlider.tsx';
@@ -55,6 +55,14 @@ function Picker(props: Loaded) {
       <VolumeSlider value={volumeShown(value)} disabled={value === false} testId={testId} onChange={(volume) => onChange(withVolume(value, volume))} />
     </div>
   );
+}
+
+/** The picker over a catalog read elsewhere (the script editor reads it once for all its lines). */
+export function MusicPickerFrom({ source, ...props }: Props & Readonly<{ source: CatalogState }>) {
+  const translate = useTranslate();
+  const { catalog, failure } = source;
+  if (!catalog) return failure ? <p className="warning-text" role="alert">{failure}</p> : <p className="muted small">{translate('music.loading')}</p>;
+  return <Picker {...props} catalog={catalog} />;
 }
 
 /** The music picker: the pack (the audience's tracks first, each to hear), no music, the person's own file, and the volume. */
