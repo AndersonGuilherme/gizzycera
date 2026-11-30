@@ -5,7 +5,7 @@ import type { Project } from '../../../domain/project/Project.ts';
 import { closeMatches } from '../../../domain/stage/closeMatches.ts';
 import { ProjectPath } from '../../../domain/values/ProjectPath.ts';
 import type { MusicLibrary } from '../../ports/MusicLibrary.ts';
-import { stagedMusicPath } from '../timelineMusic.ts';
+import { inPackFolder, PACK_FOLDER } from '../timelineMusic.ts';
 import { refusalMessage, type Problem, type ProjectRule } from './CheckRule.ts';
 
 type Settings = Exclude<MusicChoice, false>;
@@ -41,13 +41,12 @@ function pathProblem(file: string): string[] {
   }
 }
 
-function fileProblem({ library, project }: Context, file: string | undefined): string[] {
+function fileProblem({ project }: Context, file: string | undefined): string[] {
   if (file === undefined) return [];
   const refused = pathProblem(file);
   if (refused.length > 0) return refused;
   if (project.absentFiles().includes(file)) return [`music.file: ${file} não foi encontrado na pasta do projeto`];
-  const named = library.tracks().some((track) => stagedMusicPath(track) === file);
-  return named ? [`music.file: "${file}" tem o mesmo caminho de uma trilha do pacote; renomeie o arquivo`] : [];
+  return inPackFolder(file) ? [`music.file: a pasta ${PACK_FOLDER}/ é reservada às trilhas do pacote; mova "${file}" para outra pasta`] : [];
 }
 
 function volumeProblem(volume: number | undefined): string[] {

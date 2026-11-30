@@ -6,8 +6,13 @@ import type { SegmentJson } from '../../domain/timeline/VideoProps.ts';
 import { Fps } from '../../domain/values/Time.ts';
 import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 
-/** Where the video finds a pack track: the render stages it there (`music/<id>.ogg`) from the music library. */
-export const stagedMusicPath = (track: MusicTrack): string => `music/${track.id}.ogg`;
+/** The folder of the video reserved for the pack: an own file is never staged there, so the two never swap. */
+export const PACK_FOLDER = 'music-pack';
+/** Where the video finds a pack track: the render stages it there (`music-pack/<id>.ogg`) from the music library. */
+export const stagedMusicPath = (track: MusicTrack): string => `${PACK_FOLDER}/${track.id}.ogg`;
+export const inPackFolder = (file: string): boolean => file.split(/[/\\]/)[0] === PACK_FOLDER;
+
+type Settings = Exclude<MusicChoice, false>;
 
 type Timed = Readonly<{ segments: readonly SegmentJson[]; totalFrames: number }>;
 
@@ -19,7 +24,19 @@ function changesOf(project: Project, segments: readonly SegmentJson[]): MusicCha
     const choice = line.music();
     return choice === undefined ? [] : [{ frame: segments[index]!.start, choice }];
   });
-  return [...(own === undefined ? [] : [{ frame: 0, choice: own }]), ...fromLines];
+  return inheriting([...(own === undefined ? [] : [{ frame: 0, choice: own }]), ...fromLines]);
+}
+
+const volumeOnly = (choice: MusicChoice): choice is Settings => choice !== false && choice.track === undefined && choice.file === undefined;
+
+// A choice with only a volume keeps the bed playing (the track or file of the change before it), louder or quieter;
+// after `false` or with nothing before, it is the audience default at that volume.
+function inheriting(changes: readonly MusicChange[]): MusicChange[] {
+  return changes.reduce<MusicChange[]>((done, change) => {
+    const previous = done.at(-1)?.choice;
+    const choice = volumeOnly(change.choice) && previous ? { ...previous, volume: change.choice.volume } : change.choice;
+    return [...done, { ...change, choice }];
+  }, []);
 }
 
 // A pack track by id, or, without one, the audience default (general without an audience).
@@ -27,10 +44,10 @@ function trackOf(project: Project, library: MusicLibrary, id: string | undefined
   return id === undefined ? library.defaultFor(project.audience() ?? 'general') : library.track(id);
 }
 
-// An own file plays from its project path; a pack track from its staged path; without the pack, only an own file plays.
+// An own file plays from its project path (never from the pack folder: the check names it); a pack track from its staged path; without the pack, only an own file plays.
 function resolverOf(project: Project, library: MusicLibrary | undefined) {
-  return (choice: Exclude<MusicChoice, false>): string | undefined => {
-    if (choice.file !== undefined) return choice.file;
+  return (choice: Settings): string | undefined => {
+    if (choice.file !== undefined) return inPackFolder(choice.file) ? undefined : choice.file;
     const track = library && trackOf(project, library, choice.track);
     return track ? stagedMusicPath(track) : undefined;
   };

@@ -2,7 +2,7 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { realPathInside } from '../disk/insideProject.ts';
 import type { MusicLibrary } from '../../application/ports/MusicLibrary.ts';
-import { stagedMusicPath } from '../../application/use-cases/timelineMusic.ts';
+import { inPackFolder, stagedMusicPath } from '../../application/use-cases/timelineMusic.ts';
 import type { SegmentJson, VideoProps } from '../../domain/timeline/VideoProps.ts';
 import { ProjectPath } from '../../domain/values/ProjectPath.ts';
 import type { StagedFile } from './stagedBundle.ts';
@@ -31,11 +31,17 @@ function usable(folder: string, image: Image): boolean {
   return found !== undefined;
 }
 
-// A pack track comes from the music library; an own file from the project, refused when it is missing or outside it
-// (the check says so first): the video would play a silence where the person expects their music.
-function musicFile(folder: string, file: string, library: MusicLibrary | undefined): StagedFile {
+// A cue in the pack folder is always a pack track (an own file is never played from there).
+function packFile(file: string, library: MusicLibrary | undefined): StagedFile {
   const track = library?.tracks().find((candidate) => stagedMusicPath(candidate) === file);
-  if (track) return { from: library!.pathOf(track), at: file };
+  if (!library || !track) throw new Error(`${file} não é uma trilha do pacote de músicas`);
+  return { from: library.pathOf(track), at: file };
+}
+
+// An own file comes from the project, refused when it is missing or outside it (the check says so first): the video
+// would play a silence where the person expects their music.
+function musicFile(folder: string, file: string, library: MusicLibrary | undefined): StagedFile {
+  if (inPackFolder(file)) return packFile(file, library);
   const found = statSync(realPathInside(folder, ProjectPath.of(file).text()), { throwIfNoEntry: false });
   if (!found?.isFile()) throw new Error(`${file} não foi encontrado na pasta do projeto (music.file)`);
   return { from: join(folder, file), at: file, project: folder };

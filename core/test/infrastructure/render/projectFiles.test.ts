@@ -85,12 +85,13 @@ test('a folder named by a beat image is an error naming the line and the beat fi
 const cue = (file: string) => ({ file, from: 0, duration: 30, keyframes: [[0, 0.16]] as [number, number][] });
 const withMusic = (files: string[]): VideoProps => ({ ...props([]), music: files.map(cue) });
 
-test('a pack track is staged from the music library at music/<id>.ogg, an own file from the project, each once', async () => {
-  const folder = await projectWith(['audio/mine.ogg']);
-  const files = projectFiles(withMusic(['music/sunny-day.ogg', 'audio/mine.ogg', 'music/sunny-day.ogg']), folder, new FakeMusicLibrary());
+test('a pack track is staged from the music library at music-pack/<id>.ogg, an own file from the project, each once', async () => {
+  const folder = await projectWith(['audio/mine.ogg', 'music/sunny-day.ogg']);
+  const files = projectFiles(withMusic(['music-pack/sunny-day.ogg', 'audio/mine.ogg', 'music-pack/sunny-day.ogg', 'music/sunny-day.ogg']), folder, new FakeMusicLibrary());
   assert.deepEqual(files, [
-    { from: '/pack/sunny-day.ogg', at: 'music/sunny-day.ogg' },
+    { from: '/pack/sunny-day.ogg', at: 'music-pack/sunny-day.ogg' },
     { from: join(folder, 'audio/mine.ogg'), at: 'audio/mine.ogg', project: folder },
+    { from: join(folder, 'music/sunny-day.ogg'), at: 'music/sunny-day.ogg', project: folder },
   ]);
   await rm(folder, { recursive: true, force: true });
 });
@@ -99,6 +100,7 @@ test('an own music file outside the project or missing is refused', async () => 
   const folder = await projectWith([]);
   assert.throws(() => projectFiles(withMusic(['../x.ogg']), folder, new FakeMusicLibrary()), /sai da pasta do projeto/);
   assert.throws(() => projectFiles(withMusic(['audio/none.ogg']), folder), /audio\/none\.ogg não foi encontrado na pasta do projeto/);
+  assert.throws(() => projectFiles(withMusic(['music-pack/nope.ogg']), folder, new FakeMusicLibrary()), /music-pack\/nope\.ogg não é uma trilha do pacote/);
   await rm(folder, { recursive: true, force: true });
 });
 

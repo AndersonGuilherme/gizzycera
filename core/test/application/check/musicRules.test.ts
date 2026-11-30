@@ -61,8 +61,9 @@ test('an own file outside the project, absolute or missing is an error', () => {
   assert.match(missing!.message, /music\.file: music\/mine\.ogg não foi encontrado na pasta do projeto/);
 });
 
-test('an own file named like a staged pack track, or both track and file, is an error', () => {
-  assert.match(errors({ music: { file: 'music/sunny-day.ogg' } })[0]!.message, /mesmo caminho de uma trilha do pacote/);
+test('an own file in the reserved pack folder, or both track and file, is an error', () => {
+  assert.match(errors({ music: { file: 'music-pack/mine.ogg' } })[0]!.message, /music-pack\/ é reservada às trilhas do pacote/);
+  assert.deepEqual(errors({ music: { file: 'music/sunny-day.ogg' } }), []);
   assert.match(errors({ music: { track: 'sunny-day', file: 'mine.ogg' } })[0]!.message, /use "track" ou "file", não os dois/);
 });
 
