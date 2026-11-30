@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BLOCKS, EPISODE_MODES, PART_STATUSES } from '../../domain/episode/episodeTypes.ts';
+import { BLOCKS, EPISODE_MODES, PART_STATUSES, SUMMARY_LIMIT } from '../../domain/episode/episodeTypes.ts';
 import { nonEmptyText } from './refinements.ts';
 
 export const lineRangeSchema = z.object({ from: nonEmptyText, to: nonEmptyText }).strict();
@@ -23,6 +23,6 @@ export const episodeSchema = z
     mode: z.enum(EPISODE_MODES).optional(),
     blocks: blocks.optional(),
     parts: z.array(part),
-    summary: z.object({ text: z.string().max(1200), through: nonEmptyText }).strict().optional(),
+    summary: z.object({ text: z.string().max(SUMMARY_LIMIT), through: nonEmptyText }).strict().optional(),
   })
   .strict();

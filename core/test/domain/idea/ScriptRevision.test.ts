@@ -19,7 +19,7 @@ test('each kind of revision is read with what it needs, and the instruction is t
 test('a revision without what it needs is refused in pt-BR, naming the field', () => {
   const refused = (json: unknown, message: RegExp) => assert.throws(() => ScriptRevision.fromJson(json), (error: Error) => error instanceof DomainError && message.test(error.message));
   refused(null, /revisão inválida: esperava um objeto/);
-  refused({ kind: 'translate' }, /kind: "translate" inválido \(use whole, continue, rewrite, stage\)/);
+  refused({ kind: 'translate' }, /kind: "translate" inválido \(use whole, continue, rewrite, stage, part, blocks\)/);
   refused({ kind: 'continue' }, /count: um número inteiro de 1 a 20/);
   refused({ kind: 'continue', count: 21 }, /count: um número inteiro de 1 a 20/);
   refused({ kind: 'continue', count: 2.5 }, /count/);
@@ -36,4 +36,20 @@ test('a revision of lines refuses a line the script does not have', () => {
   assert.throws(() => revision.requireLines(['01', '02']), /a fala "09" não existe no roteiro/);
   assert.doesNotThrow(() => revision.requireLines(['01', '09']));
   assert.doesNotThrow(() => ScriptRevision.fromJson({ kind: 'whole' }).requireLines([]));
+});
+
+test('part takes the pasted suggestions (trimmed, at most 2000 characters); the other kinds ignore them', () => {
+  const part = ScriptRevision.fromJson({ kind: 'part', suggestions: '  o Fofo devia voar \n' });
+  assert.equal(part.kind(), 'part');
+  assert.equal(part.suggestions(), 'o Fofo devia voar');
+  assert.deepEqual(part.toJson(), { kind: 'part', lineIds: [], count: 0, instruction: '', suggestions: 'o Fofo devia voar' });
+  assert.equal(ScriptRevision.fromJson({ kind: 'part' }).suggestions(), '');
+  assert.equal(REVISION_LIMITS.suggestions, 2000);
+  assert.equal(ScriptRevision.fromJson({ kind: 'part', suggestions: 'x'.repeat(2000) }).suggestions().length, 2000);
+  assert.throws(() => ScriptRevision.fromJson({ kind: 'part', suggestions: 'x'.repeat(2001) }), (error: Error) => error instanceof DomainError && error.message === 'revisão inválida: suggestions: no máximo 2000 caracteres');
+  assert.throws(() => ScriptRevision.fromJson({ kind: 'part', suggestions: 7 }), /revisão inválida: suggestions: um texto/);
+  const rewrite = ScriptRevision.fromJson({ kind: 'rewrite', lineIds: ['01'], suggestions: 'ignorada' });
+  assert.equal(rewrite.suggestions(), '');
+  assert.equal('suggestions' in rewrite.toJson(), false, 'no new key for the other kinds');
+  assert.deepEqual(ScriptRevision.fromJson({ kind: 'blocks' }).toJson(), { kind: 'blocks', lineIds: [], count: 0, instruction: '' });
 });

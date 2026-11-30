@@ -1,20 +1,11 @@
 import { DomainError } from '../../../domain/DomainError.ts';
 import type { RevisionKind, ScriptRevision } from '../../../domain/idea/ScriptRevision.ts';
 import { STAGE_CHANGE_FIELDS } from '../../../domain/script/StageElements.ts';
+import { EPISODE_MERGES, LINELESS_KINDS } from './episodeMerges.ts';
+import { freshIds, isObject, type Answer, type Fields, type Merge, type RevisionContext, type ScriptLine, type ScriptShape, type Revised } from './revisionShapes.ts';
 import { jsonText } from './scriptDraft.ts';
 
-type Fields = Readonly<Record<string, unknown>>;
-/** A line of script.json as JSON: its id, and every other field as it is. */
-export type ScriptLine = Fields & Readonly<{ id: string }>;
-/** A script.json as JSON, with the fields a revision needs. */
-export type ScriptShape = Readonly<{ chapters: readonly unknown[]; lines: readonly ScriptLine[] }>;
-/** The script after the AI's answer, or the problems that kept it from being one (sent back to the AI). */
-export type Revised = Readonly<{ script?: ScriptShape; problems: readonly string[] }>;
-
-type Answer = Readonly<{ fields: Fields; lines: readonly Fields[] }>;
-type Merge = (answer: Answer, revision: ScriptRevision, current: ScriptShape) => Revised;
-
-const isObject = (value: unknown): value is Fields => typeof value === 'object' && value !== null && !Array.isArray(value);
+export type { Revised, RevisionContext, ScriptLine, ScriptShape } from './revisionShapes.ts';
 
 /** The script the person is editing, refused when it is not a script.json with lines that have ids. */
 export function scriptShapeOf(json: unknown): ScriptShape {
@@ -32,19 +23,16 @@ function parsed(text: string): unknown {
   }
 }
 
-function answerOf(text: string): Answer | string {
+const linesOf = (json: unknown): readonly unknown[] | undefined => (isObject(json) && Array.isArray(json.lines) ? json.lines : undefined);
+const asFields = (line: unknown): Fields => (isObject(line) ? line : {});
+
+// Every kind answers with "lines" but the blocks, whose answer names its own fields.
+function answerOf(text: string, kind: RevisionKind): Answer | string {
   const json = parsed(text);
   if (json instanceof Error) return json.message;
-  if (!isObject(json) || !Array.isArray(json.lines)) return 'a resposta precisa de "lines" (uma lista de falas)';
-  return { fields: json, lines: json.lines.map((line) => (isObject(line) ? line : {})) };
-}
-
-// Numbered ids ("01", "02"...) go on counting with the same width, as the editor's "+ Fala" does.
-function freshIds(current: ScriptShape, count: number): string[] {
-  const numbers = current.lines.map(({ id }) => id).filter((id) => /^\d+$/.test(id));
-  const width = Math.max(2, ...numbers.map((id) => id.length));
-  const last = Math.max(0, ...numbers.map(Number));
-  return Array.from({ length: count }, (_value, index) => String(last + index + 1).padStart(width, '0'));
+  const lines = linesOf(json);
+  if (!lines && !LINELESS_KINDS.includes(kind)) return 'a resposta precisa de "lines" (uma lista de falas)';
+  return { fields: asFields(json), lines: (lines ?? []).map(asFields) };
 }
 
 const whole: Merge = ({ fields, lines }) => {
@@ -54,7 +42,7 @@ const whole: Merge = ({ fields, lines }) => {
   return { script: { chapters, lines: lines as ScriptLine[] }, problems: [] };
 };
 
-const continued: Merge = ({ lines }, revision, current) => {
+const continued: Merge = ({ lines }, revision, { script: current }) => {
   const count = revision.count();
   if (lines.length !== count) return { problems: [`a resposta precisa de exatamente ${count} fala(s) nova(s) em "lines" (vieram ${lines.length})`] };
   const ids = freshIds(current, count);
@@ -91,7 +79,7 @@ function replaced(lines: readonly Fields[], current: ScriptShape, pick: LinePick
   return { ...current, lines: current.lines.map((line) => (byId.has(line.id) ? pick(line, byId.get(line.id)!) : line)) };
 }
 
-const rewritten: Merge = ({ lines }, revision, current) => {
+const rewritten: Merge = ({ lines }, revision, { script: current }) => {
   const problems = choiceProblems(lines, revision);
   return problems.length > 0 ? { problems } : { script: replaced(lines, current, rewrittenLine), problems: [] };
 };
@@ -115,16 +103,19 @@ function unknownFieldProblems(lines: readonly Fields[]): string[] {
   return unknown.map(({ line, key }) => `fala ${line}: campo desconhecido "${key}" (aqui só valem ${STAGE_FIELDS.join(', ')})`);
 }
 
-const staged: Merge = (answer, revision, current) => {
+const staged: Merge = (answer, revision, { script: current }) => {
   const problems = [...choiceProblems(answer.lines, revision), ...wordProblems(answer.lines, current), ...unknownFieldProblems(answer.lines)];
   return problems.length > 0 ? { problems } : { script: replaced(answer.lines, current, stagedLine), problems: [] };
 };
 
-const MERGES: Readonly<Record<RevisionKind, Merge>> = { whole, continue: continued, rewrite: rewritten, stage: staged };
+const MERGES: Readonly<Record<RevisionKind, Merge>> = { whole, continue: continued, rewrite: rewritten, stage: staged, ...EPISODE_MERGES };
 
-/** The answer of the AI put into the script as the revision says; nothing is checked here but the answer's shape. */
-export function revisedScript(text: string, revision: ScriptRevision, current: ScriptShape): Revised {
-  const answer = answerOf(text);
+/**
+ * The answer of the AI put into the script (and the episode, for a part or the blocks) as the revision says; nothing
+ * is checked here but the answer's shape.
+ */
+export function revisedScript(text: string, revision: ScriptRevision, context: RevisionContext): Revised {
+  const answer = answerOf(text, revision.kind());
   if (typeof answer === 'string') return { problems: [answer] };
-  return MERGES[revision.kind()](answer, revision, current);
+  return MERGES[revision.kind()](answer, revision, context);
 }

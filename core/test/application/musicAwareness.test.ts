@@ -107,7 +107,7 @@ const CURRENT = scriptShapeOf({
     { id: '02', chapter: 1, speaker: 'caio', text: 'Olha só.', music: { file: 'minha.mp3' } },
   ],
 });
-const revise = (kind: string, lines: object[]) => revisedScript(JSON.stringify({ lines }), ScriptRevision.fromJson({ kind, lineIds: ['02'] }), CURRENT);
+const revise = (kind: string, lines: object[]) => revisedScript(JSON.stringify({ lines }), ScriptRevision.fromJson({ kind, lineIds: ['02'] }), { script: CURRENT });
 
 test('a rewrite keeps the music the person set on the line; the answer may change it', () => {
   const kept = revise('rewrite', [{ id: '02', chapter: 1, speaker: 'caio', text: 'Outra fala.' }]);

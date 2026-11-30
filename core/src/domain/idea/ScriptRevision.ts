@@ -2,15 +2,17 @@ import { DomainError } from '../DomainError.ts';
 
 /**
  * What the text AI is asked to do to a script that already exists: write it all again from the idea (`whole`), add
- * lines at the end (`continue`), rewrite some lines (`rewrite`) or give some lines their scene, pose, expression and
- * beats (`stage`).
+ * lines at the end (`continue`), rewrite some lines (`rewrite`), give some lines their scene, pose, expression and
+ * beats (`stage`), write the next part of a long episode from the audience's suggestions (`part`) or write the
+ * episode's hook, title card and closing (`blocks`).
  */
-export const REVISION_KINDS = ['whole', 'continue', 'rewrite', 'stage'] as const;
+export const REVISION_KINDS = ['whole', 'continue', 'rewrite', 'stage', 'part', 'blocks'] as const;
 export type RevisionKind = (typeof REVISION_KINDS)[number];
-export const REVISION_LIMITS = { count: { min: 1, max: 20 }, lines: 40, instruction: 600 } as const;
+export const REVISION_LIMITS = { count: { min: 1, max: 20 }, lines: 40, instruction: 600, suggestions: 2000 } as const;
 
-export type ScriptRevisionJson = Readonly<{ kind: RevisionKind; lineIds: readonly string[]; count: number; instruction: string }>;
-type Details = Omit<ScriptRevisionJson, 'kind'>;
+/** `suggestions`: only on a `part` that has them. */
+export type ScriptRevisionJson = Readonly<{ kind: RevisionKind; lineIds: readonly string[]; count: number; instruction: string; suggestions?: string }>;
+type Details = Required<Omit<ScriptRevisionJson, 'kind'>>;
 type Fields = Readonly<Record<string, unknown>>;
 
 const isObject = (json: unknown): json is Fields => typeof json === 'object' && json !== null && !Array.isArray(json);
@@ -57,6 +59,15 @@ function instructionOf(json: Fields): string {
   return instruction.trim();
 }
 
+// The audience's comments, pasted as they came: data for the prompt, capped (only a part takes them).
+function suggestionsOf(json: Fields, kind: RevisionKind): string {
+  if (kind !== 'part') return '';
+  const suggestions = json.suggestions ?? '';
+  if (typeof suggestions !== 'string') throw new DomainError('revisão inválida: suggestions: um texto');
+  if (suggestions.length > REVISION_LIMITS.suggestions) throw new DomainError(`revisão inválida: suggestions: no máximo ${REVISION_LIMITS.suggestions} caracteres`);
+  return suggestions.trim();
+}
+
 /** A request to change a script with the text AI, validated. */
 export class ScriptRevision {
   readonly #kind: RevisionKind;
@@ -71,7 +82,8 @@ export class ScriptRevision {
   static fromJson(json: unknown): ScriptRevision {
     if (!isObject(json)) throw new DomainError('revisão inválida: esperava um objeto JSON com kind (e count, lineIds ou instruction)');
     const kind = kindOf(json);
-    return new ScriptRevision(kind, { lineIds: [...lineIdsOf(json, kind)], count: countOf(json, kind), instruction: instructionOf(json) });
+    const suggestions = suggestionsOf(json, kind);
+    return new ScriptRevision(kind, { lineIds: [...lineIdsOf(json, kind)], count: countOf(json, kind), instruction: instructionOf(json), suggestions });
   }
 
   kind(): RevisionKind {
@@ -93,6 +105,11 @@ export class ScriptRevision {
     return this.#details.instruction;
   }
 
+  /** The audience's suggestions for a part, as pasted (trimmed); empty for the other kinds. */
+  suggestions(): string {
+    return this.#details.suggestions;
+  }
+
   touchesLine(id: string): boolean {
     return this.#details.lineIds.includes(id);
   }
@@ -104,6 +121,7 @@ export class ScriptRevision {
   }
 
   toJson(): ScriptRevisionJson {
-    return { kind: this.#kind, ...this.#details };
+    const { suggestions, ...details } = this.#details;
+    return { kind: this.#kind, ...details, ...(suggestions ? { suggestions } : {}) };
   }
 }

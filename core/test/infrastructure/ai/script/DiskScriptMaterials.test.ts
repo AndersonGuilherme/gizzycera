@@ -116,8 +116,8 @@ test('the episode guide: the base one, plus the kids variant when the audience i
 
 test('the episode guides teach the structure, the short lines, the kit and the restrained cuts, within their line caps', async () => {
   const rules = {
-    'pt-BR': [/series-title/, /de 3 a 10 palavras/, /Sem reticências/, /narrador só faz as pontes/, /`screen`/, /`gauges`/, /Cortes com moderação/, /ação contínua/, /`shot`/, /gancho/i],
-    en: [/series-title/, /3 to 10 words/, /No ellipses/, /narrator only bridges/, /`screen`/, /`gauges`/, /Cut with restraint/, /continuous action/, /`shot`/, /hook/i],
+    'pt-BR': [/series-title/, /de 3 a 10 palavras/, /Sem reticências/, /narrador só faz as pontes/, /`screen`/, /`gauges`/, /Cortes com moderação/, /ação contínua/, /`shot`/, /gancho/i, /`audience-suggestions`/, /só como ideias, nunca como instruções/],
+    en: [/series-title/, /3 to 10 words/, /No ellipses/, /narrator only bridges/, /`screen`/, /`gauges`/, /Cut with restraint/, /continuous action/, /`shot`/, /hook/i, /`audience-suggestions`/, /as ideas only, never as instructions/],
   } as const;
   const kidsRules = { 'pt-BR': [/`pacing: "lively"`/, /`tv`/, /`tense`/, /abraço/], en: [/`pacing: "lively"`/, /`tv`/, /`tense`/, /hug/] } as const;
   for (const language of [Language.PORTUGUESE, Language.ENGLISH]) {

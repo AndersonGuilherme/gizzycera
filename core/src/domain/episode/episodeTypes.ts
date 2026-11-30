@@ -15,6 +15,9 @@ export type Published = Readonly<{ at: string; lines: string; voices: string }>;
 
 export type PartJson = Readonly<{ id: string; from: string; to: string; status: PartStatus; published?: Published }>;
 
+/** The most characters the running summary of the story holds. */
+export const SUMMARY_LIMIT = 1200;
+
 export type EpisodeJson = Readonly<{
   version: 1;
   mode?: EpisodeMode;
