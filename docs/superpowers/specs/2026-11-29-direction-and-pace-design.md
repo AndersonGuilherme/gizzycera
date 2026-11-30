@@ -118,3 +118,14 @@ The user saw that "A Nina fez cosquinha no nariz dele" shows nothing on screen a
 - The W5 motion limits and W2 clearance apply.
 
 Its own plan comes right after the music plan and before the TV cuts, so the close-ups can show these moments. It needs its own short design pass when that plan is written.
+
+## Added 2026-11-29: Gemini voice provider (user)
+After hearing a Gemini 3.8 Flash TTS test, the user asked for: **people with a Gemini key can choose Gemini as their voice; people without one keep the local voices we already have** (Qwen/Kokoro). This overrides the non-goal "New TTS providers (Gemini TTS is not added in this work)".
+- A new voice provider `gemini` (model `gemini-3.8-flash-tts`) with the same treatment as ElevenLabs and Fish:
+  - the key comes from the existing key store, which already holds the Gemini key used for text and images;
+  - the cost is shown and confirmed before generating, and cancelling stops the run;
+  - the key is never logged or shown.
+- Each character picks one of Gemini's prebuilt voices. Each line's delivery (emotion, pose, punctuation, the paced conversational style) goes as the style instruction. The speed correction and the audience pauses apply as for every generated voice.
+- Without a Gemini key, the option is visible but disabled, with a hint to add a key. Nothing changes for local voices.
+
+Its own small plan comes right after the music plan.
