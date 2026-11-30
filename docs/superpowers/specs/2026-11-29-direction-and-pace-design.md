@@ -129,3 +129,6 @@ After hearing a Gemini 3.8 Flash TTS test, the user asked for: **people with a G
 - Without a Gemini key, the option is visible but disabled, with a hint to add a key. Nothing changes for local voices.
 
 Its own small plan comes right after the music plan.
+
+## Order update (user, 2026-11-29)
+Order: music (closing) → character interactions → TV cuts → series kit → library → **Gemini voice provider last**. When everything else is done, the final "O Atchim do Fofo" is voiced with Gemini **once**: it is a paid voice, so it is not used for intermediate versions. Until then the local Qwen voice is used.
