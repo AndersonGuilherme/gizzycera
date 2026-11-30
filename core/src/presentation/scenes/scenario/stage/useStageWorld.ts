@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Placement } from '../../../../domain/scenario/Placement.ts';
 import type { ScenarioScene } from '../../../../domain/script/Scene.ts';
 import type { SceneProps } from '../../SceneRegistry.ts';
-import { scenerySway, type StageClock } from './propMoment.ts';
+import { scenerySway, type StageClock } from '../../../../domain/stage/propMoment.ts';
 import { drawnFigures, holdersOf } from './stageFigures.ts';
 import { useStage } from './useStage.ts';
 

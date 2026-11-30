@@ -11,6 +11,7 @@ import { stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { drawnPoint, momentOf, type Moment } from './stageLayout.ts';
 import type { Ramps } from './stageRamps.ts';
 import { riseOf } from './contactRise.ts';
+import { handFor } from './heldTip.ts';
 
 /** The run replayed up to an event's contacts: its frame, the state and every flight so far. */
 type Planned = Readonly<{ frame: number; state: StageState; flights: readonly Flight[] }>;
@@ -34,12 +35,14 @@ function anchorOf(toucher: Toucher, body: Target): BodyAnchor | undefined {
   if (arm === undefined) return undefined;
   const reachable = (anchor: BodyAnchor) => {
     const point = targetPoint(moment, { id: touch.target, anchor, posture: body.posture, kind: touch.kind, from: feet.x });
+    const hand = point && handFor(moment, { with: touch.with, side }, point);
     const near = !SHOULDERS.has(anchor) || anchor === nearShoulder(body.body, feet);
-    return point !== undefined && near && reachesHeight(arm, feet, point);
+    return hand !== undefined && near && reachesHeight(arm, feet, hand);
   };
   return touch.at ?? defaultAnchor(touch.kind, reachable, touch.with !== undefined);
 }
 
+/** A touch as it starts; `point` is where the hand goes (with a held prop that has a tip, where it puts the tip on the anchor). */
 type Start = Readonly<{ toucher: Toucher; anchor: BodyAnchor; point: Point; clear: Clearance }>;
 
 /** What the actor keeps clear of, as the target is drawn now: its face, its whole head (it is drawn in front), see-through or not. */
@@ -63,7 +66,8 @@ function startOf(toucher: Toucher, target: Target): Start | undefined {
   const anchor = anchorOf(toucher, target);
   const aiming = { kind: toucher.touch.kind, from: toucher.feet.x };
   const point = anchor && targetPoint(toucher.moment, { id: toucher.touch.target, anchor, posture: target.posture, ...aiming });
-  return anchor === undefined || point === undefined ? undefined : { toucher, anchor, point, clear: target.clear };
+  if (anchor === undefined || point === undefined) return undefined;
+  return { toucher, anchor, point: handFor(toucher.moment, { with: toucher.touch.with, side: toucher.side }, point), clear: target.clear };
 }
 
 /** When the actor arrives: the end of the walk the event planned for it, or the event itself. */

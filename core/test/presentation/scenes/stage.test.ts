@@ -12,7 +12,7 @@ import type { StageEventJson } from '../../../src/domain/stage/StageEvents.ts';
 import type { PlacedProp, StageView } from '../../../src/domain/stage/StageView.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { gizzyDefinition } from '../../../src/presentation/rigs/gizzy/parameters.ts';
-import { propMoment, scenerySway } from '../../../src/presentation/scenes/scenario/stage/propMoment.ts';
+import { propMoment, scenerySway } from '../../../src/domain/stage/propMoment.ts';
 import { propPlacing } from '../../../src/presentation/scenes/scenario/stage/propPlacing.ts';
 import { anchorsFor } from '../../../src/presentation/scenes/scenario/stage/stageAnchors.ts';
 import { bodyFollow, drawnFigures, holdersOf } from '../../../src/presentation/scenes/scenario/stage/stageFigures.ts';

@@ -4,6 +4,7 @@ import { overlayAt, reachBlend } from './contactMotion.ts';
 import { flanked, targetBody } from './contactReach.ts';
 import { asAnimal, respondedPoint, responseAt } from './contactResponses.ts';
 import { within } from './contactRise.ts';
+import { handFor } from './heldTip.ts';
 import type { ContactKind, ContactWindow } from './contactWindows.ts';
 import type { Posture, Postures } from './Postures.ts';
 import { FPS } from './stageFlight.ts';
@@ -53,16 +54,18 @@ const withinReach = (point: Point, shoulder: Point | undefined, length: number):
 const between = (from: Point, to: Point, share: number): Point => ({ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share });
 
 /**
- * Where the hand aims this frame (px): from the pose's own hand toward the target's anchor as drawn now, eased by
- * `reachBlend`, with the contact's overlay moving the aim (a tickle swings it around the shoulder, a pat lifts it by a
- * share of the target's head). The hand travels a straight eased path; it never swings past the target.
+ * Where the hand aims this frame (px): from the pose's own hand toward the target's anchor as drawn now (with a held
+ * prop that has a tip, where the hand puts the tip on it), eased by `reachBlend`, with the contact's overlay moving the
+ * aim (a tickle swings it around the shoulder, a pat lifts it by a share of the target's head). The hand travels a
+ * straight eased path; it never swings past the target.
  */
 function aimNow(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ point: Point; blend: number; extend: number }> | undefined {
   const target = aimOf(window, moment, postures);
   if (target === undefined) return undefined;
   const { swing, extend, lift } = overlayAt(window.kind, (moment.frame - window.reached) / FPS);
   const { hand, shoulder, length } = actorPoints(window, moment, postures);
-  const aim = withinReach(swung({ x: target.anchor.x, y: target.anchor.y - lift * target.head }, shoulder, swing), shoulder, length);
+  const goal = handFor(moment, window, target.anchor);
+  const aim = withinReach(swung({ x: goal.x, y: goal.y - lift * target.head }, shoulder, swing), shoulder, length);
   const blend = reachBlend(window, moment.frame);
   return { point: between(hand ?? aim, aim, blend), blend, extend };
 }

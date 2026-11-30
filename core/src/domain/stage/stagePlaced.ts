@@ -15,7 +15,7 @@ const propPoint = (moment: Moment, where: Where, prop: PropInScene): Point | und
 const travelOf = (moment: Moment, flight: Flight | undefined): number => (flight === undefined ? 0 : (moment.frame - flight.move.start) / FPS);
 
 /** Everything about a drawn prop but where it is. */
-function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<PlacedProp, 'ground' | 'height'> {
+export function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<PlacedProp, 'ground' | 'height'> {
   const id = propIdOf(prop);
   const flight = moment.active.get(id);
   const moving = flight !== undefined;

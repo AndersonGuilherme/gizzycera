@@ -16,7 +16,15 @@
         "position": "right"
       }
     ],
-    "props": []
+    "props": [
+      {
+        "prop": "flower",
+        "id": "flower",
+        "at": {
+          "of": "nina"
+        }
+      }
+    ]
   },
   "cast": [
     {
@@ -67,7 +75,8 @@
         "touch": {
           "by": "nina",
           "target": "fofo",
-          "kind": "tickle"
+          "kind": "tickle",
+          "with": "flower"
         }
       }
     }

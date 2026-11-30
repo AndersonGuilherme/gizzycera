@@ -19,6 +19,7 @@ export const sidecarSchema = z.object({
   ground: point,
   pivot: point.optional(),
   cover: box.optional(),
+  // Named points of the drawing: `grip` where a hand holds it, `tip` what it touches with when held (a flower's head).
   anchors: z.record(text, point),
   colors: z.record(text, z.string().regex(/^#[0-9a-fA-F]{6}$/, 'use #rrggbb')),
   motions: z.partialRecord(motionName, motion),

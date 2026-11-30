@@ -11,6 +11,11 @@ import type { FigureBody } from '../../../src/domain/stage/contactReach.ts';
 import { fastSteps } from '../../../src/domain/stage/stageSpeeds.ts';
 import type { AnchorResolver, StageContext } from '../../../src/domain/stage/StageView.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
+import { PropFrame } from '../../../src/domain/stage/PropFrame.ts';
+import { PropMotions } from '../../../src/domain/stage/PropMotions.ts';
+import { propMoment } from '../../../src/domain/stage/propMoment.ts';
+import type { ElementLookup } from '../../../src/domain/stage/ElementFacts.ts';
+import { propAsset } from '../../../src/presentation/props/propLibrary.ts';
 import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
 
 // Task 5: a touch walks the actor into reach (a normal move, so W5 applies), eases the facing arm onto the target's anchor
@@ -27,6 +32,9 @@ const PARTS: Readonly<Partial<Record<BodyAnchor, Point>>> = {
 };
 const HAND = { x: 60, y: -260 };
 const spotsOf = (scene: ScenarioScene) => Placement.for(scene.characters, WIDE);
+// The fake props, and the library's real flower (it touches by its tip).
+const FAKE = new FakeSceneLibrary();
+const FACTS: ElementLookup = { prop: (id) => (id === 'flower' ? propAsset('flower') : FAKE.prop(id)), animal: (id) => FAKE.animal(id) };
 
 function contextOf(scene: ScenarioScene): StageContext {
   const spots = spotsOf(scene);
@@ -55,7 +63,7 @@ function contextOf(scene: ScenarioScene): StageContext {
     const target = { x: spot.x + reach.toward.x, y: spot.y + reach.toward.y };
     return { x: hand.x + (target.x - hand.x) * reach.blend, y: hand.y + (target.y - hand.y) * reach.blend };
   };
-  return { aspect: WIDE, motion: 'standard', facts: new FakeSceneLibrary(), anchorOf, bodyOf };
+  return { aspect: WIDE, motion: 'standard', facts: FACTS, anchorOf, bodyOf };
 }
 
 const touchOf = (touch: Partial<TouchJson> = {}): TouchJson => ({ by: 'nina', target: 'fofo', kind: 'tickle', ...touch });
@@ -180,5 +188,62 @@ test('of what Nina holds, only the prop in her reaching hand goes over Fofo with
   const { frames } = framesOf(touchOf({ with: 'flower' }), { scene });
   for (const frame of [0, frames.contacts()[0]!.reached, 200]) {
     assert.deepEqual(frames.at(frame).fronts, [{ character: 'nina', arm: 'right', target: 'fofo', hand: ['flower'] }], `frame ${frame}`);
+  }
+});
+
+// Task 7: with a held prop that has a tip, the tip is the end effector: the hand goes where the tip lands on the anchor.
+const FLOWER = [{ prop: 'flower', id: 'rose', at: { of: 'nina' } }] as const;
+const handAt = (frames: StageFrames, frame: number): Point => {
+  const arm = frames.at(frame).reaches[0]!.arms[0]!;
+  assert.ok('toward' in arm);
+  const feet = frames.feet(frame).get('nina')!;
+  return { x: feet.x + arm.toward.x, y: feet.y + arm.toward.y };
+};
+
+test('a tickle with a held flower puts the flower\'s tip on Fofo\'s nose, the hand below it by the tip offset', () => {
+  const scene = sceneOf(APART, [...FLOWER]);
+  const { frames } = framesOf(touchOf({ with: 'rose' }), { scene });
+  const { reached, anchor } = frames.contacts()[0]!;
+  assert.equal(anchor, 'nose');
+  const prop = frames.at(reached).props.find(({ id }) => id === 'rose')!;
+  const facts = propAsset('flower')!;
+  const tip = PropFrame.of(facts).pointFor(prop.ground, prop.height, facts.anchors.tip!);
+  const nose = fofoAnchor(scene, 'nose');
+  nearWithin(tip, nose, { label: 'tip on the nose', within: 2 });
+  const offset = ((facts.anchors.grip!.y - facts.anchors.tip!.y) * prop.height) / facts.viewBox.height;
+  nearWithin(handAt(frames, reached), { x: nose.x, y: nose.y + offset }, { label: 'hand below the nose by the tip offset', within: 2 });
+});
+
+test('Nina stops farther from Fofo with the flower than with an empty hand on the nose', () => {
+  const endOf = (frames: StageFrames) => {
+    const move = frames.moves()[0]!;
+    return frames.feet(move.start + move.frames).get('nina')!.x;
+  };
+  const bare = framesOf(touchOf({ at: 'nose' })).frames;
+  const held = framesOf(touchOf({ with: 'rose' }), { scene: sceneOf(APART, [...FLOWER]) }).frames;
+  assert.ok(endOf(held) < endOf(bare) - 10, `with the flower ${endOf(held)}, bare ${endOf(bare)}`);
+});
+
+test('a held prop without a tip (a ball) puts the hand itself on the anchor', () => {
+  const scene = sceneOf(APART, [{ prop: 'ball', id: 'toy', at: { of: 'nina' } }]);
+  const { frames } = framesOf(touchOf({ with: 'toy' }), { scene });
+  nearWithin(handAt(frames, frames.contacts()[0]!.reached), fofoAnchor(scene, 'nose'), { label: 'hand on the nose', within: 1 });
+});
+
+test('in the wind the flower leans in Nina\'s hand, and its leaned tip stays on Fofo\'s nose (a touch: no wiggle)', () => {
+  const scene = sceneOf(APART, [...FLOWER]);
+  const events = [{ frame: 0, changes: { touch: touchOf({ kind: 'touch', at: 'nose', with: 'rose' }), wind: { strength: 1 } } }];
+  const frames = StageFrames.of({ base: scene, events, ends: [150, 300] }, contextOf(scene));
+  const facts = propAsset('flower')!;
+  const frame = PropFrame.of(facts);
+  for (const at of [frames.contacts()[0]!.reached, 100, 120]) {
+    const view = frames.at(at);
+    const prop = view.props.find(({ id }) => id === 'rose')!;
+    const lean = PropMotions.posesOf(facts, prop.motion, propMoment(view, prop, { frame: at, mode: 'standard' }))['']?.rotate ?? 0;
+    assert.ok(Math.abs(lean) > 1, `frame ${at}: it leans (${lean}°)`);
+    const [pivot, tip] = [frame.pointFor(prop.ground, prop.height, frame.pivot()), frame.pointFor(prop.ground, prop.height, facts.anchors.tip!)];
+    const [cos, sin] = [Math.cos((lean * Math.PI) / 180), Math.sin((lean * Math.PI) / 180)];
+    const leaned = { x: pivot.x + (tip.x - pivot.x) * cos - (tip.y - pivot.y) * sin, y: pivot.y + (tip.x - pivot.x) * sin + (tip.y - pivot.y) * cos };
+    nearWithin(leaned, fofoAnchor(scene, 'nose'), { label: `frame ${at}`, within: 2 });
   }
 });

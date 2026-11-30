@@ -6,7 +6,7 @@ import type { PropLayer } from '../../../../domain/script/StageElements.ts';
 import { propAsset } from '../../../props/propLibrary.ts';
 import { PropView } from '../../../props/PropView.tsx';
 import { glowingProps } from './glowPass.ts';
-import { propMoment, type StageClock } from './propMoment.ts';
+import { propMoment, type StageClock } from '../../../../domain/stage/propMoment.ts';
 import { propPlacing } from './propPlacing.ts';
 import type { BodyFollow, Holder } from './stageFigures.ts';
 

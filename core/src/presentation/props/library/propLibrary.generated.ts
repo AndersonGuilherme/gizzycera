@@ -2025,6 +2025,10 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
       "grip": {
         "x": 32,
         "y": 90
+      },
+      "tip": {
+        "x": 32,
+        "y": 22
       }
     },
     "colors": {

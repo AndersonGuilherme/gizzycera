@@ -9,6 +9,10 @@ export const PROP_GROUPS = ['home', 'school-office', 'toys', 'food', 'nature', '
 export const BODY_PLANS = ['quadruped', 'bird', 'swimmer', 'insect'] as const;
 /** The anchor where a hand holds a prop. */
 export const GRIP = 'grip';
+/** The anchor a held prop touches with (a flower's head, a feather's end): its end effector in a touch. */
+export const TIP = 'tip';
+/** The props a touch is made with; each one drawn has a `tip`. */
+export const TOUCH_PROPS = ['flower', 'feather', 'stick', 'brush', 'wand', 'spoon'] as const;
 
 export type PropGroup = (typeof PROP_GROUPS)[number];
 export type BodyPlan = (typeof BODY_PLANS)[number];
