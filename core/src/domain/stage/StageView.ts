@@ -1,5 +1,5 @@
 import type { MotionMode } from '../camera/MotionMode.ts';
-import type { BodyAnchor } from '../character/BodyAnchors.ts';
+import type { ArmSide, BodyAnchor } from '../character/BodyAnchors.ts';
 import type { Spot } from '../scenario/Placement.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { AnimalMotion, CharacterAnchor, MoveEasing, PropLayer, PropMotion } from '../script/StageElements.ts';
@@ -56,6 +56,8 @@ export type Pointing = Readonly<{ character: string; side: -1 | 1 }>;
  * A character whose arms the stage takes off its pose this frame (a touch): the overrides (targets in px from its feet,
  * `follow` the character whose body motion the target moves with), the side it turns to, and a head tilt to add.
  */
+/** A character whose `arm` is drawn over the other bodies, its own body behind them. */
+export type FrontArm = Readonly<{ character: string; arm: ArmSide }>;
 export type CharacterReach = Readonly<{ character: string; arms: readonly ArmOverride[]; side?: -1 | 1; headTilt?: number }>;
 /**
  * The wind for the props' motions: its ramped `strength` now (0..1, free of the motion mode) and the `seconds` of full
@@ -69,8 +71,11 @@ export type StageView = Readonly<{
   shifts: readonly CharacterShift[];
   pointing: readonly Pointing[];
   reaches: readonly CharacterReach[];
-  /** The characters drawn over the others for the whole run (each touches someone in it): no layer flips mid-run. */
-  fronts: readonly string[];
+  /**
+   * The characters that touch someone in the run, for the whole run (no layer flips mid-run): each body is drawn behind
+   * the others (its hair never lies on another's face), and its reaching `arm`, with what it holds, over them all.
+   */
+  fronts: readonly FrontArm[];
   wind: WindNow;
   blowing: Blowing;
   darkness: number;

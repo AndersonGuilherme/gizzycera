@@ -44,7 +44,7 @@ function contextOf(scene: ScenarioScene): StageContext {
       return { x: Math.min(one.x, other.x), y: one.y, width, height };
     };
     const arms = { left: shoulder('left'), right: shoulder('right') };
-    return { rig: 'fake', anchor, arms, width: 160, height: 600, head: 200, headBox: box({ x: -100, y: -600, width: 200, height: 200 }), face: box({ x: -30, y: -500, width: 100, height: 120 }) };
+    return { rig: 'fake', anchor, arms, width: 160, height: 600, head: 200, headBox: box({ x: -100, y: -600, width: 200, height: 200 }), skull: box({ x: -100, y: -600, width: 200, height: 200 }), face: box({ x: -30, y: -500, width: 100, height: 120 }) };
   };
   const anchorOf: AnchorResolver = (character, _anchor, posture) => {
     const spot = spots.find((item) => item.character === character);
@@ -156,9 +156,9 @@ test('the walk stops before Nina\'s head would cover Fofo\'s face, from far or f
   }
 });
 
-test('a character that touches someone is drawn in front for the whole run, and nobody else', () => {
+test('a character that touches someone has its reaching arm drawn over the others for the whole run, and nobody else', () => {
   const { frames } = framesOf(touchOf());
-  for (const frame of [0, 100, 400]) assert.deepEqual(frames.at(frame).fronts, ['nina']);
+  for (const frame of [0, 100, 400]) assert.deepEqual(frames.at(frame).fronts, [{ character: 'nina', arm: 'right' }]);
   const still = StageFrames.of({ base: sceneOf(APART), events: [] }, contextOf(sceneOf(APART)));
   assert.deepEqual(still.at(0).fronts, []);
 });

@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import type { ParameterDefinitions } from '../../application/ports/RigCatalog.ts';
 import type { Pose } from '../../domain/cast/PoseAndExpression.ts';
 import type { ParameterValue } from '../../domain/cast/Character.ts';
-import type { RigBody } from '../../domain/character/BodyAnchors.ts';
+import type { ArmSide, RigBody } from '../../domain/character/BodyAnchors.ts';
 import type { CharacterState } from '../../domain/character/CharacterState.ts';
 import type { StanceData } from '../../domain/scenario/Stance.ts';
 import type { Point } from '../../domain/script/SceneElements.ts';
@@ -16,12 +16,19 @@ export type ValidatedParameters = Readonly<Record<string, ParameterValue>>;
  * `id` (the character's) keeps hand-drawn details, like the chalk line, different from one character to another.
  * `moving` is true while the stage moves it along a path, and `gait` is how an animal goes; `aloft` is true while its
  * feet are up in the sky and `gentle` in the project's gentle motion (the animal rigs read these; the human rigs ignore
- * them).
+ * them). `split` draws only part of the figure (`RigSplit`).
  */
 export type RigProps = Readonly<{
   state: CharacterState; parameters: ValidatedParameters; height: number; side: -1 | 1; id?: string; moving?: boolean; gait?: AnimalMotion;
-  aloft?: boolean; gentle?: boolean;
+  aloft?: boolean; gentle?: boolean; split?: RigSplit;
 }>;
+
+/**
+ * One part of a character drawn as its own layer, so another body can come between them (an arm reaching over someone
+ * the rest of the body stands behind): the `body` without that `arm`, or the `arm` alone, both where the whole figure
+ * would draw them. Absent: the whole figure. The people rigs honour it; others draw whole.
+ */
+export type RigSplit = Readonly<{ arm: ArmSide; part: 'body' | 'arm' }>;
 
 /**
  * How a rig moves its whole drawn body in a frame, in rig units facing right: lifted by `y`, turned `rotation` degrees and

@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import type { BodyAnchor } from '../../../src/domain/character/BodyAnchors.ts';
 import { HairStyle } from '../../../src/domain/character/hair/HairStyle.ts';
 import { Placement } from '../../../src/domain/scenario/Placement.ts';
-import { Stance } from '../../../src/domain/scenario/Stance.ts';
 import type { Point } from '../../../src/domain/script/SceneElements.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import type { TouchJson } from '../../../src/domain/script/StageElements.ts';
@@ -11,7 +10,6 @@ import { StageFrames } from '../../../src/domain/stage/StageFrames.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { Frame } from '../../../src/domain/values/Time.ts';
 import { HEAD as GIZZY_HEAD, UNIT as GIZZY_UNIT } from '../../../src/presentation/rigs/gizzy/measures.ts';
-import { gizzyDefinition } from '../../../src/presentation/rigs/gizzy/parameters.ts';
 import { previewState } from '../../../src/presentation/remotion/previewState.ts';
 import { anchorsFor } from '../../../src/presentation/scenes/scenario/stage/stageAnchors.ts';
 import { animalBodyOf, bodiesFor } from '../../../src/presentation/scenes/scenario/stage/stageBodies.ts';
@@ -93,34 +91,42 @@ test('a floating ghost is reached where it floats, its bob followed', () => {
   }
 });
 
-test('the one touching is drawn over the other for the whole run: no flip when the touch ends', () => {
+test('the one touching stands behind the other for the whole run, its reaching arm over it: no flip when the touch ends', () => {
   const { at } = runOf([GIZZY('nina'), GIZZY('teo')]);
-  for (const frame of [0, 100, 150 + 11, 150 + 12, 280]) assert.deepEqual(at(frame, 'belly').order, ['teo', 'nina'], `frame ${frame}`);
+  for (const frame of [0, 100, 150 + 11, 150 + 12, 280]) assert.deepEqual(at(frame, 'belly').order, ['nina', 'teo'], `frame ${frame}`);
+  const { frames, spots, cast } = runOf([GIZZY('nina'), GIZZY('teo')]);
+  const figures = drawnFigures(spots, frames.at(280), { stateOf: (id) => previewState(id, {}, Frame.of(280)), cast });
+  assert.deepEqual(figures.map(({ spot, overArm }) => [spot.character, overArm]), [['nina', 'right'], ['teo', undefined]]);
 });
 
-// Fix round 2: the hair counts. Nina's long ponytail hangs out past her head; at the stand point no strand of it may lie
-// on Fofo's face (the drawn ponytail is measured here straight from its outline).
+// Fix rounds 2 and 3: Nina's long ponytail hangs out past her head toward the one she faces; it is drawn behind the
+// target with the rest of her body, so only her head (what is drawn over it) keeps off the target's face, and her hand
+// reaches the target.
 const NINA = GIZZY('nina', { hair: 'ponytail', headShape: 'oval' });
 const FOFO = GIZZY('teo', { species: 'werewolf', hair: 'curly', headShape: 'round' });
 
-for (const [label, target] of [['Fofo', FOFO], ['a lia-style', LIA('teo')]] as const) {
-  test(`Nina's ponytail stays off ${label}'s face where her walk ends`, () => {
-    const { frames, spots, cast } = runOf([NINA, target]);
-    const move = frames.moves()[0]!;
-    const shift = frames.feet(move.start + move.frames).get('nina')!.x - spots[0]!.x;
-    const nina = { ...spots[0]!, x: spots[0]!.x + shift, side: 1 as const };
-    const strands = HairStyle.parts('ponytail', 'oval').flatMap((part) => part.outline.points(4))
-      .map((point) => Stance.of(gizzyDefinition.stance).pointFor(nina, { x: GIZZY_HEAD.x + point.x * GIZZY_UNIT, y: GIZZY_HEAD.y + point.y * GIZZY_UNIT }));
+for (const [label, target] of [['Fofo', FOFO], ['a lia-style', LIA('teo')], ['a floating ghost', GIZZY('teo', { species: 'ghost' })]] as const) {
+  test(`a ponytailed Nina reaches ${label}'s belly, her head off its face`, () => {
+    const { frames, spots, cast, at } = runOf([NINA, target]);
+    const { reached } = frames.contacts()[0]!;
+    const { hand, target: belly } = at(reached, 'belly');
+    assert.ok(distance(hand, belly) < 1, `hand ${JSON.stringify(hand)} vs belly ${JSON.stringify(belly)}`);
+    const shift = frames.feet(reached).get('nina')!.x - spots[0]!.x;
+    const head = bodiesFor(spots, cast)('nina', { pose: 'neutral', side: 1 })!.headBox;
     const face = bodiesFor(spots, cast)('teo', { pose: 'neutral' })!.face!;
-    const rightmost = Math.max(...strands.map(({ x }) => x));
-    assert.ok(rightmost <= face.x, `the ponytail reaches ${rightmost}, the face starts at ${face.x}`);
+    assert.ok(head.x + head.width + shift <= face.x + 1e-6, `head ends at ${head.x + head.width + shift}, face starts at ${face.x}`);
+    const [ownFace, skull] = [bodiesFor(spots, cast)('nina', { pose: 'neutral', side: 1 })!.face!, bodiesFor(spots, cast)('teo', { pose: 'neutral' })!.skull];
+    assert.ok(ownFace.x + ownFace.width + shift <= skull.x + 1e-6, `Nina's face ends at ${ownFace.x + ownFace.width + shift}, the head in front of it starts at ${skull.x}`);
+    // The ponytail itself does reach past that edge: it is the layering (her body behind the target) that keeps it off.
+    const strands = HairStyle.parts('ponytail', 'oval').filter((part) => part.layer === 'back').flatMap((part) => part.outline.points(4));
+    const tip = spots[0]!.x + shift + (GIZZY_HEAD.x + Math.max(...strands.map(({ x }) => x)) * GIZZY_UNIT - 200) * (spots[0]!.height / 630);
+    assert.ok(tip > face.x, `the ponytail's tip ${tip} stays short of the face at ${face.x}: nothing to show`);
   });
 }
 
-test('a long way in (a ponytailed Nina standing clear of a floating ghost) eases in over more frames, under the W5 cap', () => {
-  const { frames, at } = runOf([NINA, GIZZY('teo', { species: 'ghost' })], { kind: 'touch', at: 'belly' });
-  const { reached, rise } = frames.contacts()[0]!;
-  assert.ok(rise !== undefined && rise > 12, `rise ${rise}`);
+test('a long way in (a lia-style reaching for a Gizzy\'s belly) eases in under the W5 cap', () => {
+  const { frames, at } = runOf([LIA('nina'), GIZZY('teo')]);
+  const { reached, rise = 12 } = frames.contacts()[0]!;
   const path = Array.from({ length: rise + 3 }, (_empty, index) => at(reached - rise - 2 + index, 'belly').hand);
   const steps = path.slice(1).map((hand, index) => distance(hand, path[index]!));
   assert.ok(Math.max(...steps) <= CAP, `fastest step ${Math.max(...steps)} px > ${CAP}`);

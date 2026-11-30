@@ -23,10 +23,10 @@ const Arm: FC<Readonly<{ arm: LiaArm; side: 'left' | 'right'; look: Look }>> = (
   );
 };
 
-/** The arms of the pose that go behind the head, or the ones that go in front of it. */
-export const Arms: FC<Readonly<{ pose: LiaPose; look: Look; inFront: boolean }>> = ({ pose, look, inFront }) => (
+/** The arms of the pose that go behind the head, or the ones that go in front of it (of `sides` only: absent, both). */
+export const Arms: FC<Readonly<{ pose: LiaPose; look: Look; inFront: boolean; sides?: readonly ('left' | 'right')[] }>> = ({ pose, look, inFront, sides = ['left', 'right'] }) => (
   <g>
-    {(['left', 'right'] as const)
+    {sides
       .filter((side) => pose[side].inFront === inFront)
       .map((side) => <Arm key={side} arm={pose[side]} side={side} look={look} />)}
   </g>

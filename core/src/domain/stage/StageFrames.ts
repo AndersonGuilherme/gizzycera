@@ -104,7 +104,7 @@ export class StageFrames {
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
     const reaches = contactReaches(moment, replay.postures);
-    const fronts = [...new Set(this.#timeline.contacts.map(({ actor }) => actor))];
+    const fronts = [...new Map(this.#timeline.contacts.map(({ actor, arm }) => [actor, { character: actor, arm }])).values()];
     return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, ...air };
   }
 

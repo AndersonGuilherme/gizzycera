@@ -84,9 +84,10 @@ export function lookOf(parameters: ValidatedParameters, id = 'gizzy'): Look {
   return { ...defaults, ...parameters, id } as Look;
 }
 
-// The box the head draws in with its hair (a ponytail), headwear and species features, with the chalk line.
+// The box the head draws in with what is drawn over it (headwear, species features, the hair's cap), with the chalk
+// line; hair hanging behind the head (a ponytail) is left out: a character that touches someone is drawn behind it.
 function headBoxOf(look: Look): Rectangle {
-  const { left, right, top, bottom } = HeadReach.extent(look);
+  const { left, right, top, bottom } = HeadReach.extent(look, 'front');
   const [x, y] = [HEAD.x - left * UNIT - CHALK_WIDTH, HEAD.y - top * UNIT - CHALK_WIDTH];
   return { x, y, width: (left + right) * UNIT + 2 * CHALK_WIDTH, height: (top + bottom) * UNIT + 2 * CHALK_WIDTH };
 }

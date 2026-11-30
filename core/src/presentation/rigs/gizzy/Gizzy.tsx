@@ -3,7 +3,8 @@ import { ArmGeometry, type ArmPose } from '../../../domain/character/ArmGeometry
 import { overriddenArmPose, type RigFrame } from '../../../domain/character/ArmOverride.ts';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import { Species } from '../../../domain/character/species/Species.ts';
-import type { RigProps } from '../RigModel.ts';
+import type { RigProps, RigSplit } from '../RigModel.ts';
+import type { ArmSide } from '../../../domain/character/BodyAnchors.ts';
 import { Arm } from './Arms.tsx';
 import { GIZZY_ARMS } from './body.ts';
 import { Face } from './Face.tsx';
@@ -41,10 +42,28 @@ function drawnPose(state: CharacterState, frame: RigFrame): ArmPose {
   return { ...pose, headTilt: pose.headTilt + state.headTiltOffset() };
 }
 
+type Split = Readonly<{ split?: RigSplit }>;
+const SIDES: Readonly<Record<ArmSide, -1 | 1>> = { left: -1, right: 1 };
+
+// One arm alone (a split's arm layer), as the whole figure would draw it.
+const ArmAlone: FC<BodyProps & Readonly<{ frame: RigFrame; arm: ArmSide }>> = ({ state, look, frame, arm }) => (
+  <Arm arm={drawnPose(state, frame)[arm]} side={SIDES[arm]} look={look} />
+);
+
+// The arms of one layer (behind or in front of the head), without a split's own arm.
+const ArmsOf: FC<Readonly<{ pose: ArmPose; look: Look; inFront: boolean; without?: ArmSide }>> = ({ pose, look, inFront, without }) => (
+  <>
+    {(['left', 'right'] as const).filter((side) => pose[side].inFront === inFront && side !== without)
+      .map((side) => <Arm key={side} arm={pose[side]} side={SIDES[side]} look={look} />)}
+  </>
+);
+
 // Back to front: a cape, hair, headwear and species features behind the head (behind the body too: long hair falls
 // down the back), legs and torso with the species' body over them, arms behind the head, the head, arms in front of it.
-const Body: FC<BodyProps & Readonly<{ frame: RigFrame }>> = ({ state, look, frame }) => {
-  const { left, right, headTilt } = drawnPose(state, frame);
+const Body: FC<BodyProps & Readonly<{ frame: RigFrame }> & Split> = ({ state, look, frame, split }) => {
+  if (split?.part === 'arm') return <ArmAlone state={state} look={look} frame={frame} arm={split.arm} />;
+  const pose = drawnPose(state, frame);
+  const { headTilt } = pose;
   return (
     <g>
       <SpeciesBehind look={look} />
@@ -55,11 +74,9 @@ const Body: FC<BodyProps & Readonly<{ frame: RigFrame }>> = ({ state, look, fram
       </Tilted>
       <Outfit look={look} />
       <SpeciesBody look={look} />
-      {!left.inFront && <Arm arm={left} side={-1} look={look} />}
-      {!right.inFront && <Arm arm={right} side={1} look={look} />}
+      <ArmsOf pose={pose} look={look} inFront={false} without={split?.arm} />
       <Tilted tilt={headTilt}><HeadAndFace state={state} look={look} /></Tilted>
-      {left.inFront && <Arm arm={left} side={-1} look={look} />}
-      {right.inFront && <Arm arm={right} side={1} look={look} />}
+      <ArmsOf pose={pose} look={look} inFront without={split?.arm} />
     </g>
   );
 };
@@ -69,7 +86,7 @@ const Body: FC<BodyProps & Readonly<{ frame: RigFrame }>> = ({ state, look, fram
  * turns it into a creature on the same body; a floating one is lifted off the ground and its shadow shrinks, bobbing on
  * the video time (so the bob runs on across segments instead of restarting at each `Sequence`).
  */
-export const Gizzy: FC<RigProps> = ({ state, parameters, height, side, id }) => {
+export const Gizzy: FC<RigProps> = ({ state, parameters, height, side, id, split }) => {
   const look = lookOf(parameters, id);
   const lift = Species.lift(look.species, state.videoSeconds());
   const { y, rotation, scale } = state.bodyOffset();
@@ -77,10 +94,10 @@ export const Gizzy: FC<RigProps> = ({ state, parameters, height, side, id }) => 
   const body = `translate(0 ${y + lift.y}) translate(200 ${FEET.y}) rotate(${rotation}) scale(${scale}) translate(-200 -${FEET.y})`;
   return (
     <svg viewBox={`${VIEW_BOX.x} ${VIEW_BOX.y} ${VIEW_BOX.width} ${VIEW_BOX.height}`} width={width} height={height} style={{ overflow: 'visible' }}>
-      <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />
+      {split?.part !== 'arm' && <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />}
       <g transform={side < 0 ? 'translate(400 0) scale(-1 1)' : undefined}>
         <g transform={body} opacity={Species.opacity(look.species)}>
-          <Body state={state} look={look} frame={{ feet: { x: 200, y: FEET.y }, unit: height / VIEW_BOX.height, side }} />
+          <Body state={state} look={look} frame={{ feet: { x: 200, y: FEET.y }, unit: height / VIEW_BOX.height, side }} split={split} />
         </g>
       </g>
     </svg>

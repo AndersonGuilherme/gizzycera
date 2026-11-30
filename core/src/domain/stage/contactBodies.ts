@@ -12,11 +12,12 @@ export type ArmSpan = Readonly<{ shoulder: Point; length: number }>;
 /**
  * A drawn body as another character's hand reaches it, in px at its base spot (an animal: at the spot it is given), in
  * the posture's side, lifted as it floats: its anchors, its arms (absent: armless), its width and height, its head's
- * width, the box of its head (with hair or a hat) and of its face (eyes to mouth; absent: none to keep clear).
+ * width, the box of its head (with what is drawn over it: headwear, the hair's cap), of its skull alone and of its face
+ * (eyes to mouth; absent: none to keep clear).
  */
 export type FigureBody = Readonly<{
   rig: string; anchor: (name: BodyAnchor) => Point | undefined; arms?: Readonly<Record<ArmSide, ArmSpan>>; width: number; height: number; head: number;
-  headBox: Rectangle; face?: Rectangle;
+  headBox: Rectangle; skull: Rectangle; face?: Rectangle;
 }>;
 
 /** A rig's body and where it draws; `lift` (rig units, negative: up) is how high it floats at rest. */
@@ -52,5 +53,5 @@ export function figureBodyOf(drawing: Drawing, spot: Spot, posture: Posture): Fi
   const own = { x: box.x, y: box.y + lift * frame.unit, width: box.width, height: box.height };
   const headBox = body.headBox === undefined ? own : union(boxOn(drawing, placed, body.headBox), own);
   const face = body.face && { face: boxOn(drawing, placed, body.face) };
-  return { rig: drawing.rig, anchor, ...arms, width: body.width * frame.unit, height: placed.height, head: box.width, headBox, ...face };
+  return { rig: drawing.rig, anchor, ...arms, width: body.width * frame.unit, height: placed.height, head: box.width, headBox, skull: own, ...face };
 }

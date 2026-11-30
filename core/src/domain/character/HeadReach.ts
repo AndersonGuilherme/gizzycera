@@ -16,18 +16,21 @@ const EXTENTS = new Map<string, HeadExtent>();
 
 const highest = (outline: Silhouette): number => Math.min(...outline.points(SAMPLE_SPACING).map((point) => point.y));
 
-/** The head's outline and every part drawn on it (species features, headwear, hair). */
-function outlinesOf(look: HeadLook): Silhouette[] {
+/** Which parts count: all of them, or only those drawn over the head (not the hair hanging behind it). */
+export type HeadLayers = 'all' | 'front';
+
+/** The head's outline and every part drawn on it (species features, headwear, hair) of those layers. */
+function outlinesOf(look: HeadLook, layers: HeadLayers = 'all'): Silhouette[] {
   const parts = [
     ...Species.parts(look.species, look.headShape), ...Headwear.parts(look.headwear, look.headShape), ...HairStyle.parts(look.hair, look.headShape),
-  ];
+  ].filter((part) => layers === 'all' || part.layer !== 'back');
   return [HeadShape.outline(look.headShape), ...parts.map((part) => part.outline)];
 }
 
 const measured = (look: HeadLook): number => -Math.min(...outlinesOf(look).map(highest));
 
-function extentOf(look: HeadLook): HeadExtent {
-  const points = outlinesOf(look).flatMap((outline) => outline.points(SAMPLE_SPACING));
+function extentOf(look: HeadLook, layers: HeadLayers): HeadExtent {
+  const points = outlinesOf(look, layers).flatMap((outline) => outline.points(SAMPLE_SPACING));
   const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)];
   return { left: -Math.min(...xs), right: Math.max(...xs), top: -Math.min(...ys), bottom: Math.max(...ys) };
 }
@@ -46,11 +49,12 @@ export class HeadReach {
 
   /**
    * How far the head's drawing reaches on every side (a ponytail, a hat's brim, ears), in face units from the head
-   * center, facing right: what must keep off another character's face. Measured once per look.
+   * center, facing right: what must keep off another character's face. `front`: only what is drawn over the head (a
+   * ponytail hanging behind it does not count). Measured once per look and layers.
    */
-  static extent(look: HeadLook): HeadExtent {
-    const key = keyOf(look);
-    const known = EXTENTS.get(key) ?? extentOf(look);
+  static extent(look: HeadLook, layers: HeadLayers = 'all'): HeadExtent {
+    const key = `${keyOf(look)}|${layers}`;
+    const known = EXTENTS.get(key) ?? extentOf(look, layers);
     EXTENTS.set(key, known);
     return known;
   }

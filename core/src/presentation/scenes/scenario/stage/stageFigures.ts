@@ -1,4 +1,5 @@
 import type { ArmOverride } from '../../../../domain/character/ArmOverride.ts';
+import type { ArmSide } from '../../../../domain/character/BodyAnchors.ts';
 import type { CharacterState } from '../../../../domain/character/CharacterState.ts';
 import type { Spot } from '../../../../domain/scenario/Placement.ts';
 import { Stance } from '../../../../domain/scenario/Stance.ts';
@@ -11,9 +12,10 @@ import { pointed, rigOf } from './stageAnchors.ts';
 
 /**
  * A character as this frame draws it: on its base spot or where the stage moved it, pointing or not, walking or not,
- * with its cast member and rig (looked up once; none when it has no rig to draw).
+ * with its cast member and rig (looked up once; none when it has no rig to draw). `overArm`: the arm drawn over the
+ * other bodies, its own body behind them (it touches someone in this run).
  */
-export type DrawnFigure = Readonly<{ spot: Spot; state: CharacterState; moving: boolean; member?: CastMember; rig?: RigDefinition }>;
+export type DrawnFigure = Readonly<{ spot: Spot; state: CharacterState; moving: boolean; member?: CastMember; rig?: RigDefinition; overArm?: ArmSide }>;
 /** A CSS transform (and its origin, in px) that moves what a character holds with its body. */
 export type BodyFollow = Readonly<{ transform: string; transformOrigin: string }>;
 /** What a held prop takes from its holder: the body's motion, the side it faces and its height (px; absent: an animal). */
@@ -34,10 +36,15 @@ export function drawnFigures(spots: readonly Spot[], view: StageView, { stateOf,
   return fronted(reached(figures, view.reaches), view.fronts);
 }
 
-/** The figures with the run's touching characters last (drawn over the others for the whole run: their hand lies on the other's body). */
-function fronted(figures: readonly DrawnFigure[], fronts: readonly string[]): DrawnFigure[] {
-  const front = (figure: DrawnFigure) => fronts.includes(figure.spot.character);
-  return [...figures.filter((figure) => !front(figure)), ...figures.filter(front)];
+/**
+ * The figures with the run's touching characters first, each with its reaching arm marked: for the whole run its body
+ * is drawn behind the others (its hair never lies on another's face) and that arm over them (the hand on the other).
+ */
+function fronted(figures: readonly DrawnFigure[], fronts: StageView['fronts']): DrawnFigure[] {
+  if (fronts.length === 0) return [...figures];
+  const armOf = (figure: DrawnFigure) => fronts.find(({ character }) => character === figure.spot.character)?.arm;
+  const marked = figures.map((figure) => (armOf(figure) === undefined ? figure : { ...figure, overArm: armOf(figure) }));
+  return [...marked.filter((figure) => figure.overArm !== undefined), ...marked.filter((figure) => figure.overArm === undefined)];
 }
 
 /**

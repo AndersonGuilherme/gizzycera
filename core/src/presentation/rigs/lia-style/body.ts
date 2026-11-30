@@ -56,10 +56,11 @@ function anchors(pose: Pose): Partial<Record<BodyAnchor, Point>> {
  * The lia-style body: the face tilts with the head, and the face and the trunk lean with the body around the feet, as
  * drawn; the shoulders and the hands are the arm chains', unleaned (`hand` ignores the lean too: 1.5° at most, `point`).
  */
-// The box each hair draws in (`Hair.tsx`'s paths: the fringe's lock out to x 30, the long back panel down to the
-// shoulders, the bun on top), around the head's own ellipse.
+// The box each hair's front layer draws in (`Hair.tsx`'s paths: the fringe's lock out to x 30, the bun on top), around
+// the head's own ellipse; the long hair's back panel hangs behind the head and is left out, as a character that touches
+// someone is drawn behind it.
 export const LIA_HEAD_BOXES: Readonly<Record<Hair, Rectangle>> = {
-  long: { x: 26, y: 44, width: 316, height: 310 },
+  long: { x: 26, y: 44, width: 300, height: 256 },
   short: { x: 58, y: 10, width: 288, height: 290 },
   shaved: { x: 82, y: 60, width: 236, height: 240 },
   bun: { x: 26, y: 6, width: 315, height: 294 },
