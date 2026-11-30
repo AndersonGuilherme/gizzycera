@@ -74,6 +74,20 @@ test('what an actor holds when the line plays: held, given to it, not yet thrown
   assert.deepEqual(heldBy(lines, 3, undefined), []);
 });
 
+// Final review: as stage and check accept it, a prop the scene attaches to the actor's hand is in its hand ("com" lists it).
+test('a prop the scene attaches to the actor\'s hand (no anchor, or the hand) is held; another anchor is not', () => {
+  const props = [
+    { prop: 'flower', id: 'flower', at: { of: 'nina' } }, { prop: 'ball', id: 'ball', at: { of: 'nina', anchor: 'hand' } },
+    { prop: 'hat', id: 'hat', at: { of: 'nina', anchor: 'head-top' } }, { prop: 'cup', id: 'cup', at: { of: 'fofo' } },
+  ];
+  const lines: LineJson[] = [{ ...OPENING, scene: { ...SCENE, props } }, { ...INHERITING, give: { from: 'nina', to: 'fofo', prop: 'ball' } }];
+  assert.deepEqual(heldBy(lines, 0, 'nina'), ['flower', 'ball']);
+  assert.deepEqual(heldBy(lines, 1, 'nina'), ['flower']);
+  assert.deepEqual(heldBy(lines, 1, 'fofo'), ['ball', 'cup']);
+  const added: LineJson[] = [{ ...OPENING, scene: SCENE }, { ...INHERITING, props: [{ prop: 'flower', id: 'flower', at: { of: 'nina' } }] }];
+  assert.deepEqual(heldBy(added, 1, 'nina'), ['flower'], 'a prop a line adds in the hand');
+});
+
 test('every contact label is in both languages: the contacts, the touch kinds, every body anchor and the hint', () => {
   const kinds = ['touch', 'highFive', 'holdHands', 'release', 'hug'].map((kind) => `interaction.${kind}`);
   const touches = ['tickle', 'poke', 'touch', 'pat'].map((kind) => `touchKind.${kind}`);

@@ -84,13 +84,18 @@ const HANDLING: Readonly<Record<'hold' | 'give' | 'throw', (holding: Map<string,
   throw: (holding, { prop }) => holding.delete(String(prop)),
 };
 
+// As core: a prop attached to a character with no anchor, or the hand's, hangs in its hand.
+const inHand = (at: unknown): at is Json => typeof at === 'object' && at !== null && typeof (at as Json).of === 'string' && ((at as Json).anchor ?? 'hand') === 'hand';
+
+// The props the line's scene (or the line itself) attaches to a hand, then what it holds, gives and throws.
 const heldAfter = (holding: Holding, line: LineJson): Holding => {
   const next = new Map(holding);
+  listOf(isScenario(line.scene) ? line.scene : line, 'prop').forEach((prop) => inHand(prop.at) && next.set(idOf('prop', prop), String(prop.at.of)));
   Object.entries(HANDLING).forEach(([field, handle]) => typeof line[field] === 'object' && line[field] !== null && handle(next, line[field] as Json));
   return next;
 };
 
-/** The props `who` holds while the line plays: what the scene's lines down to this one put in its hand and left there. */
+/** The props `who` holds while the line plays: what the scene and its lines down to this one put in its hand and left there. */
 export function heldBy(lines: readonly LineJson[], index: number, who: string | undefined): readonly string[] {
   const holding = lines.slice(sceneAt(lines, index)?.index ?? index, index + 1).reduce(heldAfter, new Map<string, string>());
   return [...holding].flatMap(([prop, holder]) => (holder === who ? [prop] : []));
