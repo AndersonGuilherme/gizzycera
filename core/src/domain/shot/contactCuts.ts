@@ -16,27 +16,33 @@ const cutInto = (focus: ShotFocus, frame: number): boolean => focus.from - CONTA
 /** A wide frames everyone; any other shot frames the pair only when it has both. */
 const framesPair = (shot: PlannedShot, focus: ShotFocus): boolean => shot.type === 'wide' || focus.who.every((who) => shot.who.includes(who));
 
-/** The shot in effect when the contact starts, when no cut (planned or added) lands in the contact and it does not frame the pair. */
+/** The shot in effect when the contact starts, when it does not frame the pair and no cut was added into the contact yet. */
 function starvingShot(planned: PlannedRun, focus: ShotFocus): PlannedShot | undefined {
   if (!(planned.run.from <= focus.from && focus.from < planned.run.to)) return undefined;
-  const frames = [...planned.shots.map(({ from }) => from), ...planned.extra.map(({ frame }) => frame)];
-  if (frames.some((frame) => cutInto(focus, frame))) return undefined;
+  if (planned.extra.some(({ frame }) => cutInto(focus, frame))) return undefined;
   const shot = planned.shots.filter(({ from }) => from <= focus.from).at(-1);
   return shot && !framesPair(shot, focus) ? shot : undefined;
 }
 
-/** The cut into a starved contact: the first safe point at or after its start and `min` after the shot in effect, inside it and `min` before the run end. */
+/** Where the shot after `shot` starts (the run end after the last). */
+const nextCut = (planned: PlannedRun, shot: PlannedShot): number => planned.shots.find(({ from }) => from > shot.from)?.from ?? planned.run.to;
+
+/**
+ * The cut into a starved contact: the first safe point at or after its start and `min` after the shot in effect, inside
+ * the contact, `min` before the run end and `min` before the next cut (else that cut already comes soon enough).
+ */
 function cutFor(planned: PlannedRun, focus: ShotFocus): Cut | undefined {
   const shot = starvingShot(planned, focus);
   if (shot === undefined) return undefined;
   const point = planned.points[firstAt(planned.points, Math.max(focus.from, shot.from + planned.min))];
-  const fits = point !== undefined && point.frame < focus.to && point.frame <= planned.run.to - planned.min;
-  return fits ? { frame: point.frame, named: false } : undefined;
+  const before = Math.min(focus.to - 1, planned.run.to - planned.min, nextCut(planned, shot) - planned.min);
+  return point !== undefined && point.frame <= before ? { frame: point.frame, named: false } : undefined;
 }
 
 /**
- * A contact that no shot frames (it starts too soon after a cut on a shot without its pair, and outlasts every later
- * cut) gets one cut into it, cut on the action; the rules then choose the two of its pair there. `undefined` when none is starved.
+ * A contact the shot in effect does not frame (it starts too soon after a cut on a shot without its pair, and the next
+ * cut is more than `min` away) gets one cut into it, cut on the action; the rules then choose the two of its pair there.
+ * `undefined` when none is starved.
  */
 export function intoContact(planned: PlannedRun): Cut | undefined {
   return planned.contacts.map((focus) => cutFor(planned, focus)).find((cut) => cut !== undefined);

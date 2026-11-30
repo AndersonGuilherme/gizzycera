@@ -174,11 +174,19 @@ test('a cut that merges into an equal shot passes its name on', () => {
 });
 
 // I2: the reported hole. A named insert opens line 3, a contact starts 14 frames later and outlasts the run.
-test('with a pace, a named shot lasts to its line end: the next line start cuts, and the rules choose there (a two for the contact)', () => {
+test('with a pace, a named shot lasts to its line end: the next line start cuts, the rules choosing there', () => {
+  const lines = LINES.map((l, i) => (i === 3 ? { ...l, named: [{ frame: l.start, request: { type: 'insert' as const, who: 'flower' } }] } : l));
+  const shots = planShots(inputOf({ lines }));
+  const at = shots.find((s) => s.from === 360);
+  assert.ok(at && !at.named && at.type !== 'insert', brief(shots).join(' '));
+  assert.ok(minApart(shots, 36), brief(shots).join(' '));
+});
+
+test('a contact starting just after a named insert is cut into at the first safe point min after it: the two, not 3 s later', () => {
   const lines = LINES.map((l, i) => (i === 3 ? { ...l, named: [{ frame: l.start, request: { type: 'insert' as const, who: 'flower' } }] } : l));
   const focuses = [{ from: 284, to: 890, kind: 'contact' as const, who: ['a', 'b'] }];
   const shots = planShots(inputOf({ lines, focuses }));
-  assert.deepEqual(brief(shots).filter((one) => /@(270|360)$/.test(one)), ['insert flower@270', 'two a+b@360'], brief(shots).join(' '));
+  assert.deepEqual(brief(shots).filter((one) => /@(270|306)$/.test(one)), ['insert flower@270', 'two a+b@306'], brief(shots).join(' '));
   assert.ok(minApart(shots, 36), brief(shots).join(' '));
 });
 
