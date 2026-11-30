@@ -27,6 +27,8 @@ import { SCENE_LIBRARY } from '../props/SceneLibraryFromCatalog.ts';
 import { voiceOf, type VoiceKeys } from './composition/voices.ts';
 import type { VoiceProvider } from '../../application/ports/VoiceProvider.ts';
 import { OwnRecordingFirst } from '../../infrastructure/voice/OwnRecordingFirst.ts';
+import type { MusicLibrary } from '../../application/ports/MusicLibrary.ts';
+import { DiskMusicLibrary } from '../../infrastructure/music/DiskMusicLibrary.ts';
 
 export function projectRepository(): ProjectRepository {
   return new DiskProjectRepository({ catalog: new RigCatalogFromRegistry(rigRegistry) });
@@ -56,12 +58,18 @@ export function generateVoicesWith(folder: string, project: Project, options: St
   return new GenerateVoices({ voice, phonemizer: new EspeakPhonemizer(), store: new DiskVoiceStore(folder), aligner });
 }
 
+// The bundled music pack (core/library/music), read once: its manifest does not change while gizzy runs.
+const MUSIC_FOLDER = fileURLToPath(new URL('../../../library/music', import.meta.url));
+let music: MusicLibrary | undefined;
+export const musicLibrary = (): MusicLibrary => (music ??= new DiskMusicLibrary(MUSIC_FOLDER));
+
 export function checkProject(): CheckProject {
-  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new RigCatalogFromRegistry(rigRegistry), library: SCENE_LIBRARY });
+  const rigs = new RigCatalogFromRegistry(rigRegistry);
+  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: SCENE_LIBRARY, music: musicLibrary() });
 }
 
 export function buildTimeline(folder: string): BuildTimeline {
-  return new BuildTimeline({ store: new DiskVoiceStore(folder) });
+  return new BuildTimeline({ store: new DiskVoiceStore(folder), music: musicLibrary() });
 }
 
 // The Remotion entry point (the compositions), the package public folder (the sound effects) and the package's Chrome
@@ -86,7 +94,7 @@ export type VideoOutput = Readonly<{ variant?: string; frames?: number; checked?
 
 /** `signal` (optional): aborting it cancels the render, as the Studio's cancel button does. */
 export function renderVideo(folder: string, signal?: AbortSignal, output: VideoOutput = {}): RenderVideo {
-  const renderer = new RemotionRenderer(REMOTION, folder, { signal, frames: output.frames });
+  const renderer = new RemotionRenderer(REMOTION, folder, { signal, frames: output.frames, music: musicLibrary() });
   const check = output.checked ? { check: checkProject() } : {};
   return new RenderVideo({ build: buildTimeline(folder), renderer, captions: new SrtCaptionWriter(), variant: output.variant, ...check });
 }

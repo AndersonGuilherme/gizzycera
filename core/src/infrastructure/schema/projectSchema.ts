@@ -8,6 +8,7 @@ import { IMAGE_STYLES } from '../../domain/scenario/ImageStyle.ts';
 import { Language } from '../../domain/values/Language.ts';
 import { AspectRatio } from '../../domain/values/AspectRatio.ts';
 import { characterIdSchema, nonEmptyText, validatedByDomain } from './refinements.ts';
+import { musicChoiceSchema } from './musicChoiceSchema.ts';
 
 export const projectSchema = z
   .object({
@@ -22,6 +23,7 @@ export const projectSchema = z
     lessonFrame: z.boolean().optional(),
     motion: z.enum(MOTION_MODES).optional(),
     audience: z.enum(AUDIENCES).optional(),
+    music: musicChoiceSchema.optional(),
     cast: z.array(characterIdSchema).min(1),
     voice: z.object({
       provider: z.enum(VOICE_PROVIDERS), model: z.enum(VOICE_MODELS).optional(),

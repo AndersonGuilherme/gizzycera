@@ -1,6 +1,8 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { realPathInside } from '../disk/insideProject.ts';
+import type { MusicLibrary } from '../../application/ports/MusicLibrary.ts';
+import { stagedMusicPath } from '../../application/use-cases/timelineMusic.ts';
 import type { SegmentJson, VideoProps } from '../../domain/timeline/VideoProps.ts';
 import { ProjectPath } from '../../domain/values/ProjectPath.ts';
 import type { StagedFile } from './stagedBundle.ts';
@@ -29,12 +31,29 @@ function usable(folder: string, image: Image): boolean {
   return found !== undefined;
 }
 
+// A pack track comes from the music library; an own file from the project, refused when it is missing or outside it
+// (the check says so first): the video would play a silence where the person expects their music.
+function musicFile(folder: string, file: string, library: MusicLibrary | undefined): StagedFile {
+  const track = library?.tracks().find((candidate) => stagedMusicPath(candidate) === file);
+  if (track) return { from: library!.pathOf(track), at: file };
+  const found = statSync(realPathInside(folder, ProjectPath.of(file).text()), { throwIfNoEntry: false });
+  if (!found?.isFile()) throw new Error(`${file} não foi encontrado na pasta do projeto (music.file)`);
+  return { from: join(folder, file), at: file, project: folder };
+}
+
+function musicFiles(props: VideoProps, folder: string, library: MusicLibrary | undefined): StagedFile[] {
+  const files = [...new Set((props.music ?? []).map((cue) => cue.file))];
+  return files.map((file) => musicFile(folder, file, library));
+}
+
 /**
  * The project files the video asks for, served at the same path relative to the project (as `staticFile` asks for
- * them): the voice of each segment (`voice/<id>.wav`) and each scenario image, once. Every file must stay in `folder`.
+ * them): the voice of each segment (`voice/<id>.wav`), each scenario image, once, and each music file (a pack track
+ * from `library`). Every project file must stay in `folder`.
  */
-export function projectFiles(props: VideoProps, folder: string): StagedFile[] {
+export function projectFiles(props: VideoProps, folder: string, library?: MusicLibrary): StagedFile[] {
   const audios = props.segments.flatMap((segment) => (segment.audio ? [segment.audio] : []));
   const images = props.segments.flatMap(imagesOf).filter(firstOfEachPath).filter((image) => usable(folder, image));
-  return [...audios, ...images.map((image) => image.path)].map((path) => ({ from: join(folder, path), at: path, project: folder }));
+  const staged = [...audios, ...images.map((image) => image.path)].map((path) => ({ from: join(folder, path), at: path, project: folder }));
+  return [...staged, ...musicFiles(props, folder, library)];
 }

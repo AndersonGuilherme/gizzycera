@@ -6,6 +6,7 @@ import { cameraSchema } from './sceneElementSchemas.ts';
 import { LineId } from '../../domain/values/LineId.ts';
 import { stageChangeShape } from './stageSchemas.ts';
 import { characterIdSchema, nonEmptyText, validatedByDomain } from './refinements.ts';
+import { musicChoiceSchema } from './musicChoiceSchema.ts';
 
 const pose = z.enum(POSES);
 const expression = z.enum(EXPRESSIONS);
@@ -42,6 +43,8 @@ export const lineSchema = z
     // The reading hold when the line opens a scene: seconds, or false for none (absent: automatic, for code).
     reading: z.union([z.number().min(0), z.literal(false)]).optional(),
     sfx: sfx.optional(),
+    // Changes the music bed from the start of the line (false: stops it).
+    music: musicChoiceSchema.optional(),
     ...stageChangeShape,
   })
   .strict();

@@ -16,15 +16,17 @@ import { pathFrameRule, pathPeakRule } from './check/pathFrameRules.ts';
 import { elementCoverRule, elementFrameRule } from './check/elementCoverRules.ts';
 import { heldPropRule } from './check/heldPropRules.ts';
 import { stageSpeedRule } from './check/stageSpeedRules.ts';
+import { musicAudienceRule, musicErrorRule } from './check/musicRules.ts';
+import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
 
 /**
  * `rigs`: where each character draws, how high it reaches and whether it has hands; `library`: the props and animals a
- * scene may place.
+ * scene may place; `music`: the music pack (without it, the music settings are not checked).
  */
-type Dependencies = LayoutDependencies & Readonly<{ rigs: RigCatalog; library: SceneLibrary }>;
+type Dependencies = LayoutDependencies & Readonly<{ rigs: RigCatalog; library: SceneLibrary; music?: MusicLibrary }>;
 type Rules = Readonly<Record<'projectErrors' | 'projectWarnings', readonly ProjectRule[]> & Record<'lineErrors' | 'lineWarnings', readonly LineRule[]>>;
 
 function chapterNumber(line: Line): number {
@@ -52,14 +54,15 @@ export class CheckProject {
   readonly #rules: Rules;
 
   constructor(dependencies: Dependencies) {
-    const { rigs, library } = dependencies;
+    const { rigs, library, music } = dependencies;
     const stage = { library, rigs };
+    const musicRules = music ? { errors: [musicErrorRule(music)], warnings: [musicAudienceRule(music)] } : { errors: [], warnings: [] };
     this.#rules = {
-      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule, stageSpeedRule(stage)],
+      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule, stageSpeedRule(stage), ...musicRules.errors],
       lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule],
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
-        handlingBeforeEntranceRule,
+        handlingBeforeEntranceRule, ...musicRules.warnings,
       ],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage)],
     };

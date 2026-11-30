@@ -7,7 +7,7 @@ import { AspectRatio, type AspectRatioText } from '../../../domain/values/Aspect
 import { soundFile } from '../../../domain/video/SoundTrack.ts';
 import { projectFiles } from '../../../infrastructure/render/projectFiles.ts';
 import { BUNDLED_FONTS } from '../../scenes/fonts.ts';
-import { buildTimeline, projectRepository, publicFolder } from '../composition.ts';
+import { buildTimeline, musicLibrary, projectRepository, publicFolder } from '../composition.ts';
 
 export { outputFilesOf } from '../../../application/use-cases/RenderVideo.ts';
 
@@ -30,6 +30,6 @@ function publicFilesOf(props: VideoProps): PreviewFile[] {
 /** "Montar": the video props (core's BuildTimeline, every voice already made) and every file they ask for. */
 export async function videoPreview(folder: string, project: Project): Promise<VideoPreviewParts> {
   const props = await buildTimeline(folder).run(project);
-  const files = projectFiles(props, folder).map(({ at, from }) => ({ at, from }));
+  const files = projectFiles(props, folder, musicLibrary()).map(({ at, from }) => ({ at, from }));
   return { props, files: [...files, ...publicFilesOf(props)] };
 }

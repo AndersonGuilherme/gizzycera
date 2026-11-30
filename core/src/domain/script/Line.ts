@@ -1,6 +1,7 @@
 import type { Expression, Pose } from '../cast/PoseAndExpression.ts';
 import type { CharacterId } from '../values/CharacterId.ts';
 import { BeatText } from '../timeline/BeatText.ts';
+import type { MusicChoice } from '../music/MusicSettings.ts';
 import type { Chapter } from './Chapter.ts';
 import type { Scene } from './Scene.ts';
 import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
@@ -36,6 +37,7 @@ export type LineData = Readonly<{
   holdAfter?: HoldAfter;
   reading?: number | false;
   sfx?: SoundEffect;
+  music?: MusicChoice;
 }> &
   StageChanges;
 
@@ -116,6 +118,11 @@ export class Line {
 
   sfx(): SoundEffect | undefined {
     return this.#data.sfx;
+  }
+
+  /** A change of the music bed from the start of the line (`false`: it stops); absent: the music goes on. */
+  music(): MusicChoice | undefined {
+    return this.#data.music;
   }
 
   /** The stage fields of the line (they fire at its start); `{}` when it has none. */

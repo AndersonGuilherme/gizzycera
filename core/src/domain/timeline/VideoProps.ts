@@ -7,6 +7,7 @@ import type { MotionMode } from '../camera/MotionMode.ts';
 import type { Scene } from '../script/Scene.ts';
 import type { SoundEffect, Gaze, HoldAfter } from '../script/Line.ts';
 import type { StageEventJson } from '../stage/StageEvents.ts';
+import type { MusicCueJson } from '../music/MusicPlan.ts';
 
 /** What Remotion receives: JSON only (no class instances nor Float32Array). Frames at 30 fps. */
 
@@ -74,4 +75,6 @@ export type VideoProps = {
   segments: SegmentJson[];
   cast: CharacterJson[];
   soundEffects: SoundEffectJson[];
+  /** The music bed, one cue per stretch between changes; absent in props from before the option: none. */
+  music?: MusicCueJson[];
 };

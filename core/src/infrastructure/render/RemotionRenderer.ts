@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readdir, rename, rm } from 'node:fs/promises';
 import { basename, dirname, extname, join } from 'node:path';
 import { makeCancelSignal, renderMedia, selectComposition } from '@remotion/renderer';
+import type { MusicLibrary } from '../../application/ports/MusicLibrary.ts';
 import type { Renderer } from '../../application/ports/Renderer.ts';
 import type { VideoProps } from '../../domain/timeline/VideoProps.ts';
 import { projectFiles } from './projectFiles.ts';
@@ -17,7 +18,7 @@ const REMOTION_CALLS: RemotionCalls = { withBundle, selectComposition, renderMed
  * `signal`: aborting it cancels the render (the Studio's cancel button); the render then rejects. `frames`: only the
  * first frames are rendered (a short real render, as the Studio's rehearsal mode makes).
  */
-export type RenderOptions = Readonly<{ signal?: AbortSignal; calls?: RemotionCalls; frames?: number }>;
+export type RenderOptions = Readonly<{ signal?: AbortSignal; calls?: RemotionCalls; frames?: number; music?: MusicLibrary }>;
 
 // The first `frames` frames of the composition (at least one, never past its end); none: the whole video.
 const frameRangeOf = (frames: number | undefined, duration: number) => (frames === undefined ? {} : { frameRange: [0, Math.max(1, Math.min(frames, duration)) - 1] as [number, number] });
@@ -68,6 +69,7 @@ export class RemotionRenderer implements Renderer {
   readonly #signal: AbortSignal | undefined;
   readonly #calls: RemotionCalls;
   readonly #frames: number | undefined;
+  readonly #music: MusicLibrary | undefined;
 
   constructor(sources: RemotionSources, folder: string, options: RenderOptions = {}) {
     this.#sources = sources;
@@ -75,6 +77,7 @@ export class RemotionRenderer implements Renderer {
     this.#signal = options.signal;
     this.#calls = options.calls ?? REMOTION_CALLS;
     this.#frames = options.frames;
+    this.#music = options.music;
   }
 
   async render(props: VideoProps, output: string, onProgress: (fraction: number) => void): Promise<void> {
@@ -82,7 +85,7 @@ export class RemotionRenderer implements Renderer {
     await mkdir(dirname(output), { recursive: true });
     await removeStaleParts(output);
     const { withBundle: bundled, selectComposition: select, renderMedia: renderWith } = this.#calls;
-    await bundled(this.#sources, projectFiles(props, this.#folder), async (serveUrl) => {
+    await bundled(this.#sources, projectFiles(props, this.#folder, this.#music), async (serveUrl) => {
       this.#signal?.throwIfAborted();
       const browserExecutable = this.#sources.browserExecutable ?? null;
       const composition = await select({ serveUrl, id: COMPOSITION, inputProps: props, browserExecutable });

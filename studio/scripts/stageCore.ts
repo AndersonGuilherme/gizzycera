@@ -15,7 +15,8 @@ const CORE = fileURLToPath(new URL('../../core', import.meta.url));
 const LICENSE = fileURLToPath(new URL('../../LICENSE', import.meta.url));
 /** Where the staged core is (the packaging's extraResource). */
 export const STAGED_CORE = fileURLToPath(new URL('../out/core-stage/core', import.meta.url));
-const DATA = ['package.json', 'src', 'public', 'casts', 'presets', 'formats'];
+// library/music: the bundled music pack the check, the timeline and the render read (core/library/music).
+const DATA = ['package.json', 'src', 'public', 'casts', 'presets', 'formats', 'library/music'];
 const ARCHIVES = fileURLToPath(new URL('../out/headless-shell', import.meta.url));
 
 const posix = (path: string) => path.split(sep).join('/');

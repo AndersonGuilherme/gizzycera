@@ -319,3 +319,27 @@ test('the lesson frame is on by default for a lesson, can be turned off, and nev
   assert.equal((await loadWithProject({ format: 'story', lessonFrame: true })).lessonFrame(), false);
   await assert.rejects(loadWithProject({ lessonFrame: 'sim' }), /project\.json › lessonFrame/);
 });
+
+test('music is absent by default, takes a track, a file, a volume or false, and refuses other fields', async () => {
+  assert.equal((await loadWithProject({})).music(), undefined);
+  assert.deepEqual((await loadWithProject({ music: { track: 'sunny-day', volume: 1.2 } })).music(), { track: 'sunny-day', volume: 1.2 });
+  assert.equal((await loadWithProject({ music: false })).music(), false);
+  await assert.rejects(loadWithProject({ music: { tune: 'x' } }), /project\.json › music/);
+});
+
+test('a line may change the music (or stop it with false)', async () => {
+  const loaded = await loadWith('script.json', (json) => {
+    const [first, ...rest] = json.lines as Json[];
+    return { ...json, lines: [{ ...first, music: { track: 'bunny-hop' } }, ...rest] };
+  });
+  assert.deepEqual(loaded.script().lines().each()[0]!.music(), { track: 'bunny-hop' });
+  await assert.rejects(loadWith('script.json', (json) => ({ ...json, lines: (json.lines as Json[]).map((line) => ({ ...line, music: 'x' })) })), /music/);
+});
+
+test('an own music file the project does not have is named among the absent files', async () => {
+  const folder = await changedCopy('project.json', (json) => ({ ...json, music: { file: 'audio/mine.ogg' } }));
+  assert.deepEqual((await repository().load(folder)).absentFiles(), ['audio/mine.ogg']);
+  await mkdir(join(folder, 'audio'));
+  await writeFile(join(folder, 'audio/mine.ogg'), 'x');
+  assert.deepEqual((await repository().load(folder)).absentFiles(), []);
+});

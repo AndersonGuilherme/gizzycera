@@ -8,9 +8,12 @@ import { linePauseOf, pauseAfter } from '../../domain/timeline/LinePause.ts';
 import type { Project } from '../../domain/project/Project.ts';
 import type { Line } from '../../domain/script/Line.ts';
 import { Fps } from '../../domain/values/Time.ts';
+import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 import type { VoiceStore } from '../ports/VoiceStore.ts';
+import { timelineMusic } from './timelineMusic.ts';
 
-type Dependencies = Readonly<{ store: VoiceStore }>;
+/** `music`: the pack the tracks come from (without it, only an own music file plays). */
+type Dependencies = Readonly<{ store: VoiceStore; music?: MusicLibrary }>;
 type Assembly = { segments: SegmentJson[]; soundEffects: SoundEffectJson[]; totalFrames: number };
 
 function linesOf(project: Project): readonly Line[] {
@@ -38,7 +41,7 @@ function profileToJson(project: Project) {
   };
 }
 
-/** Builds the video props: each line becomes a segment, one after the other, with the voice already saved. */
+/** Builds the video props: each line becomes a segment, one after the other, with the voice already saved; the music bed under them. */
 export class BuildTimeline {
   readonly #dependencies: Dependencies;
 
@@ -52,7 +55,8 @@ export class BuildTimeline {
     const voices = await Promise.all(lines.map((line) => this.#dependencies.store.read(line.id())));
     const cast = project.cast();
     const assembly = buildSegments(lines, voices, project);
-    return { ...profileToJson(project), ...assembly, cast: cast.each().map(characterToJson) };
+    const music = timelineMusic(project, assembly, this.#dependencies.music);
+    return { ...profileToJson(project), ...assembly, cast: cast.each().map(characterToJson), music };
   }
 
   #rejectLinesWithoutAudio(lines: readonly Line[]): void {

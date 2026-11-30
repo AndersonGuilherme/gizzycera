@@ -7,53 +7,20 @@ import type { ImageProviderName } from '../ai/ImageProviderName.ts';
 import { DEFAULT_IMAGE_STYLE, type ImageStyle } from '../scenario/ImageStyle.ts';
 import { captionCaseOf, type CaptionCase } from '../caption/CaptionCase.ts';
 import { motionModeOf, type MotionMode } from '../camera/MotionMode.ts';
+import type { MusicChoice } from '../music/MusicSettings.ts';
 import type { Audience } from './Audience.ts';
-
-export const FORMATS = ['story', 'lesson'] as const;
-export type Format = (typeof FORMATS)[number];
-
-export const CAPTION_STYLES = ['words', 'blocks'] as const;
-export type CaptionStyle = (typeof CAPTION_STYLES)[number];
-
-// Without a declared style: a story speaks word by word (as short story videos do), a lesson in blocks (as the motor).
-const DEFAULT_CAPTION_STYLE: Readonly<Record<Format, CaptionStyle>> = { story: 'words', lesson: 'blocks' };
-
-/** The caption style of a video: the declared one, or the default of its format. The `check` and the renderer both use it. */
-export function captionStyleOf(format: Format, declared?: CaptionStyle): CaptionStyle {
-  return declared ?? DEFAULT_CAPTION_STYLE[format];
-}
-
-export { VOICE_PROVIDERS, VOICE_MODELS, type VoiceProviderName, type ProjectVoice } from './ProjectVoice.ts';
+import { captionStyleOf, type CaptionStyle, type Format, type ProjectProfile } from './ProjectProfile.ts';
 import type { ProjectVoice } from './ProjectVoice.ts';
 
-export type ProjectProfile = Readonly<{
-  title: string;
-  format: Format;
-  language: Language;
-  aspect: AspectRatio;
-  brand?: string;
-  /** Optional: without it, `captionStyleOf` picks the default of the format. */
-  captionStyle?: CaptionStyle;
-  /** Optional: without it, word captions are in capitals. */
-  captionCase?: CaptionCase;
-  /** Optional: the lesson frame (title, chapter progress, name tags); a lesson shows it unless this is `false`. */
-  lessonFrame?: boolean;
-  /** Optional: how much the camera may move (without it, `standard`, already safe; `gentle` is calmer). */
-  motion?: MotionMode;
-  /** Optional: who watches (general or kids); it sets the speech pace target, and later the cut pace and music level. Without it, today's behaviour. */
-  audience?: Audience;
-  voice: ProjectVoice;
-  /** Optional: the style of the AI-generated scenarios (without it, `DEFAULT_IMAGE_STYLE`). */
-  style?: ImageStyle;
-  /** Optional: the image AI of the project (without it, the CLI picks one). */
-  imageProvider?: ImageProviderName;
-}>;
+export { FORMATS, CAPTION_STYLES, captionStyleOf, type Format, type CaptionStyle, type ProjectProfile } from './ProjectProfile.ts';
+export { VOICE_PROVIDERS, VOICE_MODELS, type VoiceProviderName, type ProjectVoice } from './ProjectVoice.ts';
 
 /**
  * `warnings` are problems that do not prevent loading (for example, a missing scenario image); `lexicon` is the
- * pronunciation dictionary of the project voice service (none: the voice reads the text as it is).
+ * pronunciation dictionary of the project voice service (none: the voice reads the text as it is); `absentFiles`: the
+ * project files the script names that must be there and are not (an own music file).
  */
-export type ProjectContent = Readonly<{ cast: Cast; script: Script; warnings: readonly string[]; lexicon?: Lexicon }>;
+export type ProjectContent = Readonly<{ cast: Cast; script: Script; warnings: readonly string[]; lexicon?: Lexicon; absentFiles?: readonly string[] }>;
 
 export class Project {
   readonly #profile: ProjectProfile;
@@ -119,6 +86,11 @@ export class Project {
     return this.#profile.audience;
   }
 
+  /** The music bed set for the whole video, when declared (`false`: none). */
+  music(): MusicChoice | undefined {
+    return this.#profile.music;
+  }
+
   voice(): ProjectVoice {
     return this.#profile.voice;
   }
@@ -142,6 +114,11 @@ export class Project {
 
   warnings(): readonly string[] {
     return this.#content.warnings;
+  }
+
+  /** The files the script names that the project folder does not have (the load looked); `[]` when none. */
+  absentFiles(): readonly string[] {
+    return this.#content.absentFiles ?? [];
   }
 
   lexicon(): Lexicon {

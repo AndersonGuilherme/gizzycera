@@ -38,6 +38,7 @@ export function projectToDomain(json: ProjectJson, content: ProjectContent): Pro
     lessonFrame: json.lessonFrame,
     motion: json.motion,
     audience: json.audience,
+    music: json.music,
     voice: json.voice,
     style: json.style,
     imageProvider: json.imageProvider,

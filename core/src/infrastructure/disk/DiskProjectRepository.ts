@@ -16,6 +16,7 @@ import { Language } from '../../domain/values/Language.ts';
 import { checkKokoroVoices, checkQwenVoices, recordingWarnings } from './voiceChecks.ts';
 import { readValidated } from './fileReading.ts';
 import { readLexicon } from './lexiconFile.ts';
+import { absentMusicFiles } from './musicFiles.ts';
 
 type Loaded = Readonly<{ project: ProjectJson; script: ScriptJson; characters: readonly Character[] }>;
 
@@ -64,6 +65,7 @@ export class DiskProjectRepository implements ProjectRepository {
     collector.failIfAny();
     const images = await imageWarnings(folder, loaded.script, AspectRatio.of(loaded.project.aspect));
     const recordings = provider === 'recording' ? await recordingWarnings(folder, script) : [];
-    return projectToDomain(loaded.project, { cast, script, warnings: [...images, ...recordings], lexicon });
+    const absentFiles = await absentMusicFiles(folder, loaded);
+    return projectToDomain(loaded.project, { cast, script, warnings: [...images, ...recordings], lexicon, absentFiles });
   }
 }

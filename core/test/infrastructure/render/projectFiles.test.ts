@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { projectFiles } from '../../../src/infrastructure/render/projectFiles.ts';
 import type { SegmentJson, VideoProps } from '../../../src/domain/timeline/VideoProps.ts';
+import { FakeMusicLibrary } from '../../doubles/FakeMusicLibrary.ts';
 
 type Partial = Readonly<{ scene: SegmentJson['scene']; audio?: string; beats?: SegmentJson['beats'] }>;
 
@@ -78,5 +79,31 @@ test('a folder named by a beat image is an error naming the line and the beat fi
   const beats = [{ frame: 5, changes: { pose: 'wave' } }, { frame: 10, changes: { background: { image: 'scenarios' } } }];
   assert.throws(() => projectFiles(props([segment({ scene: scenario('scenarios/room.png'), beats })]), folder),
     /scenarios não é um arquivo \(fala 1, beats\[1\]\.background\.image\)/);
+  await rm(folder, { recursive: true, force: true });
+});
+
+const cue = (file: string) => ({ file, from: 0, duration: 30, keyframes: [[0, 0.16]] as [number, number][] });
+const withMusic = (files: string[]): VideoProps => ({ ...props([]), music: files.map(cue) });
+
+test('a pack track is staged from the music library at music/<id>.ogg, an own file from the project, each once', async () => {
+  const folder = await projectWith(['audio/mine.ogg']);
+  const files = projectFiles(withMusic(['music/sunny-day.ogg', 'audio/mine.ogg', 'music/sunny-day.ogg']), folder, new FakeMusicLibrary());
+  assert.deepEqual(files, [
+    { from: '/pack/sunny-day.ogg', at: 'music/sunny-day.ogg' },
+    { from: join(folder, 'audio/mine.ogg'), at: 'audio/mine.ogg', project: folder },
+  ]);
+  await rm(folder, { recursive: true, force: true });
+});
+
+test('an own music file outside the project or missing is refused', async () => {
+  const folder = await projectWith([]);
+  assert.throws(() => projectFiles(withMusic(['../x.ogg']), folder, new FakeMusicLibrary()), /sai da pasta do projeto/);
+  assert.throws(() => projectFiles(withMusic(['audio/none.ogg']), folder), /audio\/none\.ogg não foi encontrado na pasta do projeto/);
+  await rm(folder, { recursive: true, force: true });
+});
+
+test('props without music (from before the option) stage no music', async () => {
+  const folder = await projectWith([]);
+  assert.deepEqual(projectFiles(props([]), folder), []);
   await rm(folder, { recursive: true, force: true });
 });
