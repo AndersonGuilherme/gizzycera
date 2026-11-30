@@ -1,3 +1,5 @@
+import { Fps } from '../values/Time.ts';
+import { CONTACT_LEAD, intoContact } from './contactCuts.ts';
 import type { CutPoint } from './CutPoints.ts';
 import type { PacePreset } from './Pacing.ts';
 import type { CutContext, PlannedShot, ShotFocus, ShotInput, ShotRun } from './ShotInput.ts';
@@ -5,9 +7,7 @@ import { cutContextOf, type Cut, type PlanState } from './shotContext.ts';
 import { firstAt, fixedCutsOf, latestAt } from './fixedCuts.ts';
 import { chooseShot, sameShot } from './shotRules.ts';
 
-const FPS = 30;
-/** No cut lands this many frames before a contact, nor inside it. */
-const CONTACT_LEAD = 6;
+const FPS = Fps.DEFAULT.value();
 const LINE_START_BONUS = 12;
 const GAP_BONUS_CAP = 6;
 /** Without a pace, fixed cuts still keep the shortest shot of any pace apart (1.2 s). */
@@ -67,13 +67,15 @@ const autoCuts = (span: Span, from: number, end: number): Cut[] => {
   return cuts;
 };
 
-/** Every cut of a run, in frame order. */
-const cutsOf = (run: ShotRun, input: ShotInput): Cut[] => {
+const contactsOf = (input: ShotInput): ShotFocus[] => input.focuses.filter((focus) => focus.kind === 'contact');
+
+/** Every cut of a run, in frame order, with the `extra` cuts asked into contacts. */
+const cutsOf = (run: ShotRun, input: ShotInput, extra: readonly Cut[]): Cut[] => {
   if (run.blocked) return [{ frame: run.from, named: false }];
   const pace = input.preset && paceOf(input.preset);
-  const fixed = fixedCutsOf({ run, points: input.points, min: pace?.min ?? CALM_MIN }, input, pace !== undefined);
+  const fixed = fixedCutsOf({ run, points: input.points, min: pace?.min ?? CALM_MIN, extra }, input, pace !== undefined);
   if (!pace) return fixed;
-  const span: Span = { run, points: input.points, contacts: input.focuses.filter((focus) => focus.kind === 'contact'), pace };
+  const span: Span = { run, points: input.points, contacts: contactsOf(input), pace };
   return fixed.flatMap((cut, index) => [cut, ...autoCuts(span, cut.frame, fixed[index + 1]?.frame ?? run.to)]);
 };
 
@@ -89,19 +91,30 @@ const keep = (plan: PlanState, shot: PlannedShot | undefined, context: CutContex
   if (shot.type === 'insert') context.focuses.filter((focus) => focus.kind === 'prop' && focus.who[0] === shot.who[0]).forEach((focus) => plan.inserted.add(focus));
 };
 
-const planRun = (plan: PlanState, run: ShotRun): void => {
-  const cuts = cutsOf(run, plan.input);
-  const first = plan.shots.length;
+/** The plan with the run's shots added after its shots so far (`plan` itself is left as it was). */
+const withRun = (plan: PlanState, run: ShotRun, extra: readonly Cut[]): PlanState => {
+  const trial: PlanState = { input: plan.input, shots: [...plan.shots], inserted: new Set(plan.inserted) };
+  const cuts = cutsOf(run, plan.input, extra);
   cuts.forEach((cut, index) => {
-    const previous = plan.shots.length > first ? plan.shots.at(-1) : undefined;
-    const context = cutContextOf(plan, { run, cut, to: cuts[index + 1]?.frame ?? run.to, previous });
-    keep(plan, chooseShot(context, plan.input.present), context);
+    const previous = trial.shots.length > plan.shots.length ? trial.shots.at(-1) : undefined;
+    const context = cutContextOf(trial, { run, cut, to: cuts[index + 1]?.frame ?? run.to, previous });
+    keep(trial, chooseShot(context, plan.input.present), context);
   });
+  return trial;
+};
+
+/** The run planned, then planned again with a cut into each contact its shots starve (paced only), one at a time. */
+const plannedRun = (plan: PlanState, run: ShotRun, extra: readonly Cut[]): PlanState => {
+  const trial = withRun(plan, run, extra);
+  const preset = plan.input.preset;
+  if (preset === undefined || run.blocked) return trial;
+  const shots = trial.shots.slice(plan.shots.length);
+  const into = intoContact({ run, shots, contacts: contactsOf(plan.input), points: plan.input.points, min: paceOf(preset).min, extra });
+  return into === undefined ? trial : plannedRun(plan, run, [...extra, into]);
 };
 
 /** The shots of a timeline: hard cuts on safe points at the preset's pace, each shot chosen by `SHOT_RULES`. */
 export function planShots(input: ShotInput): PlannedShot[] {
-  const plan: PlanState = { input, shots: [], inserted: new Set() };
-  input.runs.forEach((run) => planRun(plan, run));
-  return plan.shots;
+  const empty: PlanState = { input, shots: [], inserted: new Set() };
+  return input.runs.reduce((plan, run) => plannedRun(plan, run, []), empty).shots;
 }

@@ -172,3 +172,37 @@ test('a cut that merges into an equal shot passes its name on', () => {
   const shots = planShots(inputOf({ preset: undefined, lines }));
   assert.deepEqual(shots.map((s) => [s.type, s.from, s.named]), [['wide', 0, true]]);
 });
+
+// I2: the reported hole. A named insert opens line 3, a contact starts 14 frames later and outlasts the run.
+test('with a pace, a named shot lasts to its line end: the next line start cuts, and the rules choose there (a two for the contact)', () => {
+  const lines = LINES.map((l, i) => (i === 3 ? { ...l, named: [{ frame: l.start, request: { type: 'insert' as const, who: 'flower' } }] } : l));
+  const focuses = [{ from: 284, to: 890, kind: 'contact' as const, who: ['a', 'b'] }];
+  const shots = planShots(inputOf({ lines, focuses }));
+  assert.deepEqual(brief(shots).filter((one) => /@(270|360)$/.test(one)), ['insert flower@270', 'two a+b@360'], brief(shots).join(' '));
+  assert.ok(minApart(shots, 36), brief(shots).join(' '));
+});
+
+test('without a pace the named shot still gives way to a wide at the next line start', () => {
+  const lines = LINES.map((l, i) => (i === 3 ? { ...l, named: [{ frame: l.start, request: { type: 'insert' as const, who: 'flower' } }] } : l));
+  assert.deepEqual(brief(planShots(inputOf({ preset: undefined, lines }))), ['wide@0', 'insert flower@270', 'wide@360']);
+});
+
+test('a contact starting under min after a cut, on a shot that does not frame its pair, gets one cut into it: the two', () => {
+  // Lines of 180 frames: a named close on a at 180, a contact 200–330 inside the same line (the next line starts at 360).
+  const segments = segmentsOf(5, 180, 14);
+  const lines = linesOf(segments).map((l, i) => (i === 1 ? { ...l, named: [{ frame: 180, request: { type: 'close' as const, who: 'a' } }] } : l));
+  const focuses = [{ from: 200, to: 330, kind: 'contact' as const, who: ['a', 'b'] }];
+  const shots = planShots(inputOf({ lines, focuses, points: cutPointsOf(segments) }));
+  const inside = shots.filter((s) => s.from > 194 && s.from < 330);
+  assert.deepEqual(brief(inside), ['two a+b@216'], brief(shots).join(' '));
+  assert.ok(minApart(shots, 36), brief(shots).join(' '));
+  assert.ok(shots.every((s) => isSafeCut(segments, s.from)));
+});
+
+test('a contact already framed by the shot in effect (a wide, or the two of its pair) gets no cut into it', () => {
+  const segments = segmentsOf(5, 180, 14);
+  const lines = linesOf(segments).map((l, i) => (i === 1 ? { ...l, named: [{ frame: 180, request: { type: 'two' as const, who: ['a', 'b'] } }] } : l));
+  const focuses = [{ from: 200, to: 330, kind: 'contact' as const, who: ['a', 'b'] }];
+  const shots = planShots(inputOf({ lines: lines as ShotLine[], focuses, points: cutPointsOf(segments) }));
+  assert.deepEqual(shots.filter((s) => s.from > 194 && s.from < 330), [], brief(shots).join(' '));
+});

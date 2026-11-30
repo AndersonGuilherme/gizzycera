@@ -2,8 +2,8 @@ import type { CutPoint } from './CutPoints.ts';
 import type { ShotInput, ShotRun } from './ShotInput.ts';
 import type { Cut } from './shotContext.ts';
 
-/** The run, its safe points and the shortest shot allowed (frames). */
-export type Spacing = Readonly<{ run: ShotRun; points: readonly CutPoint[]; min: number }>;
+/** The run, its safe points, the shortest shot allowed (frames) and `extra` cuts asked besides the script's (cuts into contacts). */
+export type Spacing = Readonly<{ run: ShotRun; points: readonly CutPoint[]; min: number; extra?: readonly Cut[] }>;
 
 /** The index of the first point at or after the frame. */
 export const firstAt = (points: readonly CutPoint[], frame: number): number => {
@@ -58,21 +58,24 @@ const namedCuts = (spacing: Spacing, input: ShotInput): Cut[] =>
     .filter((named) => named.point !== undefined)
     .map((named) => ({ frame: Math.min(named.point.frame, spacing.run.to), request: named.request, named: true }));
 
-/** Without a pace, a named shot lasts to its line's end: a wide shot comes back at the next line start. */
-const backToWide = (spacing: Spacing, input: ShotInput): Cut[] =>
+/**
+ * A named shot lasts to its line's end: a cut comes back at the next line start (a line start is a safe point). Without
+ * a pace it is a wide; with one it asks nothing, so the choice rules pick its shot and the automatic plan resumes.
+ */
+const releases = (spacing: Spacing, input: ShotInput, paced: boolean): Cut[] =>
   input.lines
     .filter((line) => line.named.length > 0 && inRun(spacing.run, line.start))
     .map((line) => input.lines.find((next) => next.start >= line.end)?.start ?? spacing.run.to)
     .filter((frame) => inRun(spacing.run, frame))
-    .map((frame) => ({ frame, request: { type: 'wide' }, named: false }));
+    .map((frame): Cut => (paced ? { frame, named: false } : { frame, request: { type: 'wide' }, named: false }));
 
 /**
- * The fixed cuts of a run: the opening, the named shots (each on the first safe point at or after its frame) and,
- * without a pace, the wide shots that come back after them. Never two closer than `min`, nor a cut within `min` of the run end.
+ * The fixed cuts of a run: the opening, the named shots (each on the first safe point at or after its frame), the cuts
+ * at the next line start that end them, and the `extra` cuts. Never two closer than `min`, nor a cut within `min` of the run end.
  */
 export function fixedCutsOf(spacing: Spacing, input: ShotInput, paced: boolean): Cut[] {
   const opening: Cut = { frame: spacing.run.from, named: false };
-  const later = [...(paced ? [] : backToWide(spacing, input)), ...namedCuts(spacing, input)];
+  const later = [...releases(spacing, input, paced), ...(spacing.extra ?? []), ...namedCuts(spacing, input)];
   const [first, ...rest] = byFrame([opening, ...later]);
   const clamped = byFrame(rest.flatMap((cut) => withinRun(spacing, cut)));
   return clamped.reduce<Cut[]>((kept, cut) => spaced(spacing, kept, cut), [first]);
