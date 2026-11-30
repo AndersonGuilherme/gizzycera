@@ -81,7 +81,7 @@ export function flanked(point: Point, body: FigureBody, aim: Readonly<{ anchor: 
 export type ActorArm = Readonly<{ shoulder: Point; reach: number }>;
 
 const spanOf = (moment: Moment, actor: Readonly<{ id: string; arm: ArmSide; side: -1 | 1 }>): ArmSpan | undefined =>
-  moment.where.context.bodyOf?.(actor.id, { pose: moment.where.postureOf(actor.id).pose, side: actor.side })?.arms?.[actor.arm];
+  moment.where.context.bodyOf?.(actor.id, { pose: moment.where.poseOf(actor.id), side: actor.side })?.arms?.[actor.arm];
 
 /** The actor's arm as drawn now, facing `side`: its shoulder from the feet (px) and how far it reaches (px, inside 85 %). */
 export function actorArm(moment: Moment, actor: Readonly<{ id: string; arm: ArmSide; side: -1 | 1 }>): ActorArm | undefined {

@@ -1,6 +1,7 @@
 import type { PlacedExtra, PlacedProp } from './StageView.ts';
 import { extraIdOf, propIdOf } from './elementList.ts';
-import { placedExtra, placedProp, type Moment } from './stageLayout.ts';
+import type { Moment } from './stageLayout.ts';
+import { placedExtra, placedProp } from './stagePlaced.ts';
 
 /**
  * What a running move draws although the state no longer has it: an exiting element and the props it carries off (only

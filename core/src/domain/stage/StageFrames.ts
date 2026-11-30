@@ -5,9 +5,11 @@ import type { PlannedMove, Pointing, StageContext, StageView } from './StageView
 import type { StageScene } from './elementList.ts';
 import { Postures } from './Postures.ts';
 import { contactReaches } from './contactFrames.ts';
+import { frontsOf } from './contactFronts.ts';
 import { windowsOf, type ContactWindow } from './contactWindows.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
-import { momentOf, placedExtra, placedProp, shiftsOf, type Moment } from './stageLayout.ts';
+import { momentOf, shiftsOf, type Moment } from './stageLayout.ts';
+import { placedExtra, placedProp } from './stagePlaced.ts';
 import type { Point } from '../script/SceneElements.ts';
 import { leaving } from './stageLeaving.ts';
 import { eventPlan, type EventPlan } from './stageMoves.ts';
@@ -104,7 +106,7 @@ export class StageFrames {
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
     const reaches = contactReaches(moment, replay.postures);
-    const fronts = [...new Map(this.#timeline.contacts.map(({ actor, arm }) => [actor, { character: actor, arm }])).values()];
+    const fronts = frontsOf(this.#timeline.contacts, stage, props);
     return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, ...air };
   }
 

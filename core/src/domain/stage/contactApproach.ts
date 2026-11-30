@@ -46,7 +46,7 @@ const spanOfBox = (box: Rectangle, base: number): Span => ({ left: box.x - base,
  * hanging behind is behind the target too), or (`whole`: the target is see-through) with all its hair.
  */
 function boxesOf(moment: Moment, actor: Readonly<{ id: string; side: -1 | 1; whole: boolean }>): Readonly<{ head: Span; face?: Span }> | undefined {
-  const body = moment.where.context.bodyOf?.(actor.id, { pose: moment.where.postureOf(actor.id).pose, side: actor.side });
+  const body = moment.where.context.bodyOf?.(actor.id, { pose: moment.where.poseOf(actor.id), side: actor.side });
   if (body === undefined) return undefined;
   const base = moment.feet.get(actor.id)!.feet.x - moment.where.shiftOf(actor.id).x;
   return { head: spanOfBox(actor.whole ? body.fullHead : body.headBox, base), ...(body.face && { face: spanOfBox(body.face, base) }) };

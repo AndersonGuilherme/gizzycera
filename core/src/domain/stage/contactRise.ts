@@ -30,7 +30,7 @@ const spanOf = (moment: Moment, rising: Rising, posture: Posture) => moment.wher
 /** The actor's pose hand and shoulder (px) and its arm's length, as they will be where it stands. */
 function armAt(moment: Moment, rising: Rising): Readonly<{ hand: Point; shoulder: Point; length: number }> | undefined {
   const { context, shiftOf } = moment.where;
-  const posture = { pose: moment.where.postureOf(rising.actor).pose, side: rising.side };
+  const posture = { pose: moment.where.poseOf(rising.actor), side: rising.side };
   const [feet, hand, span] = [moment.feet.get(rising.actor)?.feet, context.anchorOf(rising.actor, 'hand', posture), spanOf(moment, rising, posture)];
   if (feet === undefined || hand === undefined || span === undefined) return undefined;
   const [dx, dy] = [rising.stand.x - feet.x + shiftOf(rising.actor).x, rising.stand.y - feet.y + shiftOf(rising.actor).y];

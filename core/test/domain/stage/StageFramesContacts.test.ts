@@ -157,9 +157,9 @@ test('the walk stops before Nina\'s head would cover Fofo\'s face, from far or f
   }
 });
 
-test('a character that touches someone has its reaching arm drawn over the others for the whole run, and nobody else', () => {
+test('a character that touches someone has its reaching arm drawn over its target for the whole run, and nobody else', () => {
   const { frames } = framesOf(touchOf());
-  for (const frame of [0, 100, 400]) assert.deepEqual(frames.at(frame).fronts, [{ character: 'nina', arm: 'right' }]);
+  for (const frame of [0, 100, 400]) assert.deepEqual(frames.at(frame).fronts, [{ character: 'nina', arm: 'right', target: 'fofo', hand: [] }]);
   const still = StageFrames.of({ base: sceneOf(APART), events: [] }, contextOf(sceneOf(APART)));
   assert.deepEqual(still.at(0).fronts, []);
 });
@@ -172,5 +172,13 @@ test('a touch or a pat at the belly stays in the middle; a poke there goes to th
     assert.ok('toward' in arm);
     const [feet, belly] = [frames.feet(reached).get('nina')!, fofoAnchor(scene, 'belly')];
     near({ x: feet.x + arm.toward.x, y: feet.y + arm.toward.y }, { x: belly.x + over, y: belly.y }, kind);
+  }
+});
+
+test('of what Nina holds, only the prop in her reaching hand goes over Fofo with her arm (a hat stays on her head)', () => {
+  const scene = sceneOf(APART, [{ prop: 'ball', id: 'flower', at: { of: 'nina' } }, { prop: 'ball', id: 'hat', at: { of: 'nina', anchor: 'head' } }]);
+  const { frames } = framesOf(touchOf({ with: 'flower' }), { scene });
+  for (const frame of [0, frames.contacts()[0]!.reached, 200]) {
+    assert.deepEqual(frames.at(frame).fronts, [{ character: 'nina', arm: 'right', target: 'fofo', hand: ['flower'] }], `frame ${frame}`);
   }
 });

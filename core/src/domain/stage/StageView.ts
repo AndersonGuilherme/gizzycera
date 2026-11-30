@@ -53,11 +53,14 @@ export type CharacterShift = Readonly<{ character: string; feet: Point; moving: 
 /** `side` 1 points toward the right of the screen. */
 export type Pointing = Readonly<{ character: string; side: -1 | 1 }>;
 /**
+ * A character that touches `target` in the run: its body is drawn right behind the target's, and its reaching `arm`, with
+ * what it holds in that hand now (`hand`, prop ids), right over it.
+ */
+export type FrontArm = Readonly<{ character: string; arm: ArmSide; target: string; hand: readonly string[] }>;
+/**
  * A character whose arms the stage takes off its pose this frame (a touch): the overrides (targets in px from its feet,
  * `follow` the character whose body motion the target moves with), the side it turns to, and a head tilt to add.
  */
-/** A character whose `arm` is drawn over the other bodies, its own body behind them. */
-export type FrontArm = Readonly<{ character: string; arm: ArmSide }>;
 export type CharacterReach = Readonly<{ character: string; arms: readonly ArmOverride[]; side?: -1 | 1; headTilt?: number }>;
 /**
  * The wind for the props' motions: its ramped `strength` now (0..1, free of the motion mode) and the `seconds` of full
@@ -72,8 +75,9 @@ export type StageView = Readonly<{
   pointing: readonly Pointing[];
   reaches: readonly CharacterReach[];
   /**
-   * The characters that touch someone in the run, for the whole run (no layer flips mid-run): each body is drawn behind
-   * the others (its hair never lies on another's face), and its reaching `arm`, with what it holds, over them all.
+   * The characters that touch someone in the run, for the whole run (no layer flips mid-run): each body is drawn right
+   * behind its target's, whatever their feet (its hair never lies on the target's face), and its reaching `arm`, with
+   * what that hand holds, right over the target (not over anyone else).
    */
   fronts: readonly FrontArm[];
   wind: WindNow;

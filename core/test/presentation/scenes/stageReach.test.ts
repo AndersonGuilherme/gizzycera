@@ -41,9 +41,10 @@ for (const { label, cast, states, x, anchor } of CASES) {
     const nose = body.anchor(anchor)!;
     const feet = SPOTS[0]!;
     const reach = { character: 'nina', side: 1 as const, arms: [{ arm: 'right' as const, blend: 1, hand: 'open' as const, follow: 'teo', toward: { x: nose.x - feet.x, y: nose.y - feet.y } }] };
-    const figures = drawnFigures(SPOTS, { ...VIEW, reaches: [reach], fronts: [{ character: 'nina', arm: 'right' }] }, { stateOf: (id) => states[id as 'nina' | 'teo'], cast });
+    const figures = drawnFigures(SPOTS, { ...VIEW, reaches: [reach], fronts: [{ character: 'nina', arm: 'right', target: 'teo', hand: [] }] }, { stateOf: (id) => states[id as 'nina' | 'teo'], cast });
     const [nina, teo] = figures;
     assert.deepEqual(figures.map(({ spot, overArm }) => [spot.character, overArm]), [['nina', 'right'], ['teo', undefined]], 'the one touching stands behind, its arm over');
+    assert.deepEqual(nina!.touches, { target: 'teo', hand: [] }, 'drawn right behind Teo, its arm right over him');
     const target = drawnAnchor(teo!, anchor);
     const hand = drawnHand(nina!);
     assert.ok(Math.hypot(hand.x - target.x, hand.y - target.y) < 1, `hand ${JSON.stringify(hand)} vs nose ${JSON.stringify(target)}`);

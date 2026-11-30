@@ -33,15 +33,27 @@ function lineEnd(frame: number, ends: readonly number[]): number {
   return ends.find((end) => end > frame) ?? ends.at(-1) ?? Number.POSITIVE_INFINITY;
 }
 
-/** The window of a planned contact: it lasts to its line's end, and eases off before the run ends (W5: nothing snaps). */
-export function windowOf(plan: ContactPlan, ends: readonly number[] = []): ContactWindow {
-  const { frame, arrival, ...contact } = plan;
-  const rise = contact.rise ?? REACH_FRAMES;
-  const last = (ends.at(-1) ?? Number.POSITIVE_INFINITY) - rise;
-  const end = Math.max(frame, Math.min(lineEnd(frame, ends), last));
-  const reached = Math.min(end, Math.max(frame, arrival + rise));
-  return { ...contact, start: frame, reached, end };
+// A contact with fewer run frames left than this after its event is dropped (the check warns): no room to ease on and off.
+const ROOM = 4;
+
+/** The frames the hand eases on (and off) over: its planned rise, or half the run left after the event when that is less. */
+function riseIn(plan: ContactPlan, runEnd: number): number {
+  return Math.min(plan.rise ?? REACH_FRAMES, Math.max(1, Math.floor((runEnd - plan.frame) / 2)));
 }
 
-/** The windows of a run's contacts, in the order their events come. */
-export const windowsOf = (plans: readonly ContactPlan[], ends?: readonly number[]): ContactWindow[] => plans.map((plan) => windowOf(plan, ends));
+/**
+ * The window of a planned contact: it lasts to its line's end, and eases off before the run ends (W5: nothing snaps).
+ * Near the run's end the ease on and the ease off each get half of what is left; with fewer than 4 frames left, none.
+ */
+export function windowOf(plan: ContactPlan, ends: readonly number[] = []): ContactWindow | undefined {
+  const runEnd = ends.at(-1) ?? Number.POSITIVE_INFINITY;
+  if (runEnd - plan.frame < ROOM) return undefined;
+  const { frame, arrival, ...contact } = plan;
+  const rise = riseIn(plan, runEnd);
+  const end = Math.max(frame, Math.min(lineEnd(frame, ends), runEnd - rise));
+  const reached = Math.min(end, Math.max(frame, arrival + rise));
+  return { ...contact, ...(rise !== (plan.rise ?? REACH_FRAMES) && { rise }), start: frame, reached, end };
+}
+
+/** The windows of a run's contacts, in the order their events come (one with no room left before the run ends: none). */
+export const windowsOf = (plans: readonly ContactPlan[], ends?: readonly number[]): ContactWindow[] => plans.flatMap((plan) => windowOf(plan, ends) ?? []);

@@ -79,14 +79,16 @@ export function contactArm(window: ContactWindow, moment: Moment, postures: Post
 const armsOf = (windows: readonly ContactWindow[], moment: Moment, postures: Postures): ArmOverride[] =>
   windows.flatMap((window) => contactArm(window, moment, postures) ?? []);
 
-/** Every character a contact takes the arms of at the moment's frame: its arms and the side it faces toward its target. */
+/**
+ * Every character a contact takes the arms of at the moment's frame: its arms (the moment's own posture, worked out once
+ * a frame) and the side it faces toward its target.
+ */
 export function contactReaches(moment: Moment, postures: Postures): CharacterReach[] {
   const windows = postures.contactsAt(moment.frame);
   const actors = [...new Set(windows.map(({ actor }) => actor))];
   return actors.flatMap((character) => {
-    const own = windows.filter(({ actor }) => actor === character);
-    const arms = armsOf(own, moment, postures);
-    const side = own.filter((window) => window.side !== undefined).at(-1)?.side;
+    const arms = moment.where.postureOf(character).arms ?? [];
+    const side = windows.filter((window) => window.actor === character && window.side !== undefined).at(-1)?.side;
     return arms.length === 0 ? [] : [{ character, arms, ...(side && { side }) }];
   });
 }

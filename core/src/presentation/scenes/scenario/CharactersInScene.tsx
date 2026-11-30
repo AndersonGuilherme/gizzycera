@@ -7,6 +7,7 @@ import type { CastMember } from '../SceneRegistry.ts';
 import { ExtraFigure } from './stage/ExtrasInScene.tsx';
 import { HeldProps, type PropsLayerProps } from './stage/PropsLayer.tsx';
 import type { DrawnFigure } from './stage/stageFigures.ts';
+import { layered, type Layering, type Standing } from './stage/standingOrder.ts';
 
 // A faint warm halo ties the flat rig colors to the lit scene around them.
 const AMBIENT_LIGHT = 'drop-shadow(0 0 14px rgba(255, 150, 70, 0.28))';
@@ -29,31 +30,33 @@ const OnSpot: FC<Readonly<{ figure: DrawnFigure; member: CastMember; air: Air; s
   );
 };
 
-type Standing = Readonly<{ key: string; feet: number; node: ReactNode }>;
-
 const airOf = ({ stage, ground }: CharactersProps): Air => ({ ground, gentle: stage.clock.mode === 'gentle' });
 
-// A whole character with what it holds; one that touches someone in the run: its body only (the arm comes over all).
+// A whole character with what it holds; one that touches someone in the run: its body, and what its reaching hand does
+// not hold (its arm and that hand's props are drawn over its target).
 function figureNode(props: CharactersProps, figure: DrawnFigure, member: CastMember): ReactNode {
-  if (figure.overArm !== undefined) return <OnSpot figure={figure} member={member} air={airOf(props)} split={{ arm: figure.overArm, part: 'body' }} />;
-  return <><OnSpot figure={figure} member={member} air={airOf(props)} /><HeldProps holder={member.id} stage={props.stage} /></>;
+  const { overArm, touches } = figure;
+  if (overArm === undefined) return <><OnSpot figure={figure} member={member} air={airOf(props)} /><HeldProps holder={member.id} stage={props.stage} /></>;
+  const body = <OnSpot figure={figure} member={member} air={airOf(props)} split={{ arm: overArm, part: 'body' }} />;
+  return <>{body}<HeldProps holder={member.id} stage={props.stage} only={(id) => !touches?.hand.includes(id)} /></>;
 }
 
 function charactersOf(props: CharactersProps): Standing[] {
   return props.figures.flatMap((figure) => {
     const { member } = figure;
     if (!member?.rig) return [];
-    return [{ key: `character/${member.id}`, feet: figure.spot.y, node: figureNode(props, figure, member) }];
+    return [{ key: `character/${member.id}`, id: member.id, feet: figure.spot.y, node: figureNode(props, figure, member) }];
   });
 }
 
-/** The reaching arms of the characters that touch someone in the run, with what they hold, over every body. */
-function armsOver(props: CharactersProps): Standing[] {
+/** The reaching arm of each character that touches someone in the run, with the props in that hand. */
+function armsOf(props: CharactersProps): Layering[] {
   return props.figures.flatMap((figure) => {
-    const { member, overArm } = figure;
-    if (!member?.rig || overArm === undefined) return [];
-    const node = <><OnSpot figure={figure} member={member} air={airOf(props)} split={{ arm: overArm, part: 'arm' }} /><HeldProps holder={member.id} stage={props.stage} /></>;
-    return [{ key: `arm/${member.id}`, feet: figure.spot.y, node }];
+    const { member, overArm, touches } = figure;
+    if (!member?.rig || overArm === undefined || touches === undefined) return [];
+    const arm = <OnSpot figure={figure} member={member} air={airOf(props)} split={{ arm: overArm, part: 'arm' }} />;
+    const node = <>{arm}<HeldProps holder={member.id} stage={props.stage} only={(id) => touches.hand.includes(id)} /></>;
+    return [{ actor: member.id, target: touches.target, arm: { key: `arm/${member.id}`, id: member.id, feet: figure.spot.y, node } }];
   });
 }
 
@@ -61,16 +64,17 @@ function animalsOf(props: CharactersProps): Standing[] {
   const { stage } = props;
   return stage.view.extras.map((extra) => {
     const node = <><ExtraFigure extra={extra} frame={stage.clock.frame} {...airOf(props)} /><HeldProps holder={extra.id} stage={stage} /></>;
-    return { key: `extra/${extra.id}`, feet: extra.spot.y, node };
+    return { key: `extra/${extra.id}`, id: extra.id, feet: extra.spot.y, node };
   });
 }
 
 /**
  * The characters and the stage's animals together, each with what it holds, from back to front by where their feet are
  * (higher on the frame is farther); at equal feet, the characters keep their order from the back and the animals come
- * after them. A character that touches someone in the run is drawn behind, its reaching arm (and what it holds) over all.
+ * after them. A character that touches someone in the run is drawn right behind its target, its reaching arm (and what
+ * that hand holds) right over it (`layered`).
  */
 export const CharactersInScene: FC<CharactersProps> = (props) => {
-  const standing = [...charactersOf(props), ...animalsOf(props)].sort((first, second) => first.feet - second.feet);
-  return <>{[...standing, ...armsOver(props)].map(({ key, node }) => <Fragment key={key}>{node}</Fragment>)}</>;
+  const standing = layered([...charactersOf(props), ...animalsOf(props)], armsOf(props));
+  return <>{standing.map(({ key, node }) => <Fragment key={key}>{node}</Fragment>)}</>;
 };

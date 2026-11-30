@@ -1,4 +1,5 @@
 import { isPosition, type HoldJson, type MoveJson, type PointJson, type StageChanges, type Target } from '../script/StageElements.ts';
+import { accepted, endOf, momentAt, withFlight, type Link, type PointingPlan } from './flightLinks.ts';
 import { moveSpec } from './moveSpecs.ts';
 import { contactPlan } from './contactPlans.ts';
 import type { ContactPlan } from './contactWindows.ts';
@@ -6,58 +7,16 @@ import type { Point } from '../script/SceneElements.ts';
 import type { MoveKind } from './MoveTiming.ts';
 import type { StageEventJson } from './StageEvents.ts';
 import type { StageState } from './StageState.ts';
-import { extraIdOf, extraIn, kindIn, propIdOf, propIn, type StageScene } from './elementList.ts';
-import { fitted, planned, reaimed } from './flightPlans.ts';
-import { cutAt, placeKey, stageOf, type Aim, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
-import { drawnPoint, momentOf, type Moment } from './stageLayout.ts';
-import { anchorName, castOf, elementPoint, targetPoint, type Where } from './stagePixels.ts';
+import { extraIdOf, propIdOf } from './elementList.ts';
+import type { Flight, MoveSpec, Replay } from './stageFlight.ts';
+import { drawnPoint, type Moment } from './stageLayout.ts';
+import { elementPoint, targetPoint, type Where } from './stagePixels.ts';
 import { spotOf } from './stagePlaces.ts';
-import type { Ramps } from './stageRamps.ts';
 
-export type PointingPlan = Readonly<{ character: string; side: -1 | 1; start: number }>;
 /** The run replayed up to an event: the state after it, every flight so far (earlier ones cut where later ones took over). */
 export type EventPlan = Readonly<{ frame: number; after: StageState; flights: readonly Flight[]; pointing?: PointingPlan; contacts?: readonly ContactPlan[] }>;
 
-type Link = Readonly<{ frame: number; state: StageState; flights: readonly Flight[]; pointing?: PointingPlan }>;
 type HandOff = Readonly<{ prop: string; kind: MoveKind; changes: StageChanges }>;
-/** A part of an event that `StageState` accepted: the state it leaves, the move it plans and the moment that starts at. */
-type Accepted = Readonly<{ next: StageState; spec: MoveSpec; start: Moment }>;
-
-const NO_RAMPS: Ramps = { wind: [], lights: [], open: [], lit: [] };
-const accepted = (before: StageState, after: StageState): boolean => after.problems().length === before.problems().length;
-const momentAt = (link: Link, replay: Replay): Moment =>
-  momentOf({ flights: link.flights, stage: stageOf(link.state, replay), frame: link.frame, replay, ramps: NO_RAMPS });
-function endOf(start: Moment, next: StageState, replay: Replay): Where {
-  const stage = stageOf(next, replay);
-  return { ...start.where, stage, cast: castOf(stage, replay.base) };
-}
-
-function restOf(end: StageScene, who: string): Readonly<{ rest?: string }> {
-  const element = propIn(end.scene, who) ?? extraIn(end.scene, who);
-  const held = element !== undefined && 'at' in element && element.at !== undefined;
-  return element === undefined || held ? {} : { rest: placeKey(element) };
-}
-
-/** A prop that lands in a character's hand aims at that hand as it is when the flight starts. */
-function aimOf(end: StageScene, who: string, start: Moment): Readonly<{ aim?: Aim }> {
-  const holder = propIn(end.scene, who)?.at?.of;
-  if (holder === undefined || kindIn(end.scene, holder) !== 'character') return {};
-  const anchor = anchorName(propIn(end.scene, who)!.at!.anchor);
-  return { aim: { holder, anchor, shift: start.where.shiftOf(holder) } };
-}
-
-/** The flight takes over from any move of the same element still running; a character's walk re-aims what flies to its hand. */
-function withFlight(link: Link, { next, spec, start }: Accepted, replay: Replay): Link {
-  const move = planned(spec, link.frame, replay);
-  if (move === undefined) return { ...link, state: next };
-  const end = stageOf(next, replay);
-  const flights = cutAt(link.flights, spec.who, link.frame);
-  const scope = { flights, stage: end, replay, ramps: NO_RAMPS };
-  const flight: Flight = { move, spec, from: start.where.stage, ...restOf(end, spec.who), ...aimOf(end, spec.who, start) };
-  const all = [...flights, flight.aim === undefined ? flight : fitted(flight, scope)];
-  const walking = kindIn(start.where.stage.scene, spec.who) === 'character';
-  return { ...link, state: next, flights: walking ? reaimed({ ...scope, flights: all, frame: link.frame }, spec.who) : all };
-}
 
 /** From where a moving (or resting) prop is drawn to the hand that takes it; none for a still prop. */
 function reachOf(start: Moment, end: Where, id: string): Readonly<{ from: Point; to: Point }> | undefined {

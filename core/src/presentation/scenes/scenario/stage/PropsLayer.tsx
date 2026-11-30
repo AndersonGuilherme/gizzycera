@@ -48,9 +48,12 @@ export const PropsLayer: FC<PropsLayerProps> = (props) => (
   <>{props.view.props.filter((prop) => IN_LAYER[props.layer](prop, props)).map((prop) => <OnStage key={prop.id} prop={prop} props={props} />)}</>
 );
 
-/** What a character or an animal holds, drawn right over it (in its hand, and behind whoever stands in front of it). */
-export const HeldProps: FC<Readonly<{ holder: string; stage: Stage }>> = ({ holder, stage }) => (
-  <>{stage.view.props.filter((prop) => prop.heldBy === holder).map((prop) => <OnStage key={prop.id} prop={prop} props={stage} />)}</>
+/**
+ * What a character or an animal holds, drawn right over it (in its hand, and behind whoever stands in front of it);
+ * `only`: just the props it keeps (by id).
+ */
+export const HeldProps: FC<Readonly<{ holder: string; stage: Stage; only?: (id: string) => boolean }>> = ({ holder, stage, only = () => true }) => (
+  <>{stage.view.props.filter((prop) => prop.heldBy === holder && only(prop.id)).map((prop) => <OnStage key={prop.id} prop={prop} props={stage} />)}</>
 );
 
 /**

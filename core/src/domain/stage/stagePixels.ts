@@ -1,3 +1,4 @@
+import type { Pose } from '../cast/PoseAndExpression.ts';
 import type { Point } from '../script/SceneElements.ts';
 import { CHARACTER_ANCHORS, isPosition, type Attachment, type CharacterAnchor, type PropInScene, type Target } from '../script/StageElements.ts';
 import { GRIP, type PropFacts } from './ElementFacts.ts';
@@ -12,10 +13,12 @@ import type { StageContext } from './StageView.ts';
  * A stage state with what it is drawn with. `cast` is the state with every character of the base scene still in it (those
  * gone keep their base place), so the ones who stay keep their spots when another walks off. `shiftOf` is how far a
  * character's feet are from its spot in the base scene, where `anchorOf` finds its anchors: a held prop follows its
- * holder's walk.
+ * holder's walk. `postureOf` is a character's posture with the arms its contacts reach with (worked out once a frame);
+ * `poseOf` only its pose, for what needs no reach.
  */
 export type Where = Readonly<{
-  stage: StageScene; cast: StageScene; context: StageContext; shiftOf: (character: string) => Point; postureOf: (character: string) => Posture;
+  stage: StageScene; cast: StageScene; context: StageContext; shiftOf: (character: string) => Point;
+  postureOf: (character: string) => Posture; poseOf: (character: string) => Pose;
 }>;
 
 /** `stage` with the characters of `base` that have left put back in their base place, for laying out the others. */
