@@ -7,6 +7,7 @@ import { OverlayLayout } from '../../domain/video/OverlayLayout.ts';
 import type { SceneRun } from '../../domain/video/SceneRuns.ts';
 import { VideoClock } from '../../domain/video/VideoClock.ts';
 import { sceneRegistry } from '../scenes/scenes.ts';
+import { GaugesView } from './GaugesView.tsx';
 import { MusicBed } from './MusicBed.tsx';
 import { Overlay } from './Overlay.tsx';
 import { Segment } from './Segment.tsx';
@@ -46,6 +47,7 @@ export const Video: FC<VideoProps> = (props) => {
           <SceneOnScreenView run={run} plan={plan} />
         </Sequence>
       ))}
+      <GaugesView plan={plan} />
       {props.segments.map((segment) => <Segment key={segment.lineId} segment={segment} plan={plan} />)}
       <Sounds cues={[...plan.sounds.voices(), ...plan.sounds.effects()]} />
       <MusicBed cues={plan.sounds.music()} />

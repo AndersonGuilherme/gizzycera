@@ -11,6 +11,7 @@ import { Fps } from '../../domain/values/Time.ts';
 import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 import type { VoiceStore } from '../ports/VoiceStore.ts';
 import { timelineMusic } from './timelineMusic.ts';
+import { gaugesOf } from './timelineGauges.ts';
 import { shotsOf, type ShotFacts } from './shots/timelineShots.ts';
 
 /** `music`: the pack the tracks come from (without it, only an own music file plays); `shots`: what plans and frames the cuts (without it, none). */
@@ -57,7 +58,7 @@ export class BuildTimeline {
     const cast = project.cast();
     const assembly = buildSegments(lines, voices, project);
     const music = timelineMusic(project, assembly, this.#dependencies.music);
-    return { ...profileToJson(project), ...assembly, cast: cast.each().map(characterToJson), music, ...shotsOf(project, assembly, this.#dependencies.shots) };
+    return { ...profileToJson(project), ...assembly, cast: cast.each().map(characterToJson), music, ...shotsOf(project, assembly, this.#dependencies.shots), ...gaugesOf(project, assembly) };
   }
 
   #rejectLinesWithoutAudio(lines: readonly Line[]): void {

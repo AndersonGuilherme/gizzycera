@@ -48,6 +48,7 @@ export const lineSchema = z
     // Changes the music bed from the start of the line (false: stops it).
     music: musicChoiceSchema.optional(),
     shot: shotSchema.optional(),
+    gauges: z.record(z.string(), z.number().min(0).nullable()).optional(),
     ...stageChangeShape,
   })
   .strict();

@@ -21,6 +21,7 @@ export type FixedTexts = Readonly<{
   inboxSender: string;
   houseWall: string;
   houseTv: string;
+  day: string;
 }>;
 
 const TEXTS: Readonly<Record<ReturnType<Language['code']>, FixedTexts>> = { 'pt-BR': PORTUGUESE, en: ENGLISH };

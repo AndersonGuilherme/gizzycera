@@ -18,4 +18,5 @@ export const ENGLISH: FixedTexts = {
   inboxSender: 'store@example.com · now',
   houseWall: 'change the light bulb\n= break the wall',
   houseTv: 'turned on the shower\n= TV goes off',
+  day: 'DAY {n}',
 };

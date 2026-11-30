@@ -9,15 +9,12 @@ function canonical(value: unknown): unknown {
   return Object.fromEntries(entries.sort(([left], [right]) => (left < right ? -1 : 1)).map(([key, item]) => [key, canonical(item)]));
 }
 
-// `gauges` arrives with the gauges task: until then a line has none.
-const gaugesOf = (line: Line) => (line as unknown as { gauges?: () => unknown }).gauges?.();
-
 function lineFacts(line: Line) {
   return {
     id: line.id(), speaker: line.speaker().text(), chapter: line.chapter().number(), text: line.text(),
     pronunciation: line.markedPronunciation(), pose: line.pose(), expression: line.expression(), look: line.look(),
     reaction: line.reaction(), scene: line.scene(), beats: line.beats(), holdAfter: line.holdAfter(), reading: line.reading(),
-    sfx: line.sfx(), music: line.music(), shot: line.shot(), gauges: gaugesOf(line), stage: line.stageChanges(),
+    sfx: line.sfx(), music: line.music(), shot: line.shot(), gauges: line.gauges(), stage: line.stageChanges(),
   };
 }
 

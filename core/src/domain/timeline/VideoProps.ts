@@ -9,6 +9,7 @@ import type { SoundEffect, Gaze, HoldAfter } from '../script/Line.ts';
 import type { StageEventJson } from '../stage/StageEvents.ts';
 import type { MusicCueJson } from '../music/MusicPlan.ts';
 import type { ShotJson } from '../shot/ShotType.ts';
+import type { GaugeJson } from '../series/GaugeTrack.ts';
 
 /** What Remotion receives: JSON only (no class instances nor Float32Array). Frames at 30 fps. */
 
@@ -80,4 +81,6 @@ export type VideoProps = {
   music?: MusicCueJson[];
   /** The shots the video cuts between, in timeline frames; absent when it does not cut (and in props from before the option). */
   shots?: ShotJson[];
+  /** The series gauges and where each changes, in timeline frames; absent without a series (and in props from before the option). */
+  gauges?: GaugeJson;
 };

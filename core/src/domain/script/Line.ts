@@ -6,6 +6,7 @@ import type { Chapter } from './Chapter.ts';
 import type { ShotRequest } from '../shot/ShotType.ts';
 import type { Scene } from './Scene.ts';
 import { withTogether } from './scenePairs.ts';
+import type { GaugeValues } from '../series/GaugeTrack.ts';
 import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
 
 export const GAZES = ['camera', 'other', 'content'] as const;
@@ -41,6 +42,7 @@ export type LineData = Readonly<{
   sfx?: SoundEffect;
   music?: MusicChoice;
   shot?: ShotRequest;
+  gauges?: GaugeValues;
 }> &
   StageChanges;
 
@@ -133,6 +135,11 @@ export class Line {
   /** The named shot the line asks for from its start; absent: the planner chooses. */
   shot(): ShotRequest | undefined {
     return this.#data.shot;
+  }
+
+  /** The series gauges the line sets (`null` hides one); absent: none. */
+  gauges(): GaugeValues | undefined {
+    return this.#data.gauges;
   }
 
   /** The stage fields of the line (they fire at its start); `{}` when it has none. */

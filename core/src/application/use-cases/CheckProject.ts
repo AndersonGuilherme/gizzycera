@@ -21,6 +21,7 @@ import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 import { contactRule, contactWarningRule } from './check/contactRules.ts';
 import { contactTimingErrors, contactTimingWarnings } from './check/contactTimingRules.ts';
 import { contactTextCoverRule } from './check/contactFaceRules.ts';
+import { gaugeRule } from './check/gaugeRules.ts';
 import { cutsOffWarningRule, shotErrorRule, shotWarningRule } from './check/shotRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
@@ -63,7 +64,7 @@ export class CheckProject {
     const musicRules = music ? { errors: [musicErrorRule(music)], warnings: [musicAudienceRule(music)] } : { errors: [], warnings: [] };
     this.#rules = {
       projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule, stageSpeedRule(stage), ...musicRules.errors,
-        contactRule(rigs), contactTimingErrors(stage)],
+        contactRule(rigs), contactTimingErrors(stage), gaugeRule],
       lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule, shotErrorRule(stage)],
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,

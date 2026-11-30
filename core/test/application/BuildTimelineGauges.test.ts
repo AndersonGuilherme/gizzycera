@@ -1,0 +1,39 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import type { RecordedVoice } from '../../src/application/ports/VoiceStore.ts';
+import { BuildTimeline } from '../../src/application/use-cases/BuildTimeline.ts';
+import type { Project } from '../../src/domain/project/Project.ts';
+import type { ScenarioScene } from '../../src/domain/script/Scene.ts';
+import { Series } from '../../src/domain/series/Series.ts';
+import { InMemoryVoiceStore } from '../doubles/InMemoryVoiceStore.ts';
+import { stageProject, type StageTestLine } from '../doubles/stageProject.ts';
+
+const FRAMES = 60;
+const voice = (lineId: string): RecordedVoice =>
+  ({ file: `voice/${lineId}.wav`, hash: 'h', durationSeconds: FRAMES / 30 + 0.01, envelope: Array(FRAMES).fill(0.5), visemes: 'A'.repeat(FRAMES) });
+
+async function build(project: Project) {
+  const store = new InMemoryVoiceStore();
+  project.script().lines().each().forEach((line) => store.records.set(line.id(), voice(line.id())));
+  return new BuildTimeline({ store }).run(project);
+}
+
+const SERIES = Series.of({ version: 1, name: 'Turma', gauges: [{ id: 'vento', kind: 'meter', label: 'Vento' }] });
+const SCENE: ScenarioScene = { type: 'scenario', background: { vector: 'field' }, characters: [{ character: 'nina', position: 'center' }] };
+const lines = (third: StageTestLine): StageTestLine[] => [{ scene: SCENE }, {}, third, {}];
+
+test('a project without a series has no gauges key and builds what it built before', async () => {
+  const props = await build(stageProject(lines({})));
+  assert.equal('gauges' in props, false);
+  assert.deepEqual(props, await build(stageProject(lines({}), { series: Series.of({ version: 1, name: 'Turma' }) })));
+});
+
+test('a series whose lines set no gauge has no gauges key either', async () => {
+  assert.equal('gauges' in (await build(stageProject(lines({}), { series: SERIES }))), false);
+});
+
+test('a gauge set on line 3 changes at the start of segment 3, with the series definitions (max filled in)', async () => {
+  const props = await build(stageProject(lines({ gauges: { vento: 30 } }), { series: SERIES }));
+  assert.deepEqual(props.gauges?.changes, [{ frame: props.segments[2]!.start, values: { vento: 30 } }]);
+  assert.deepEqual(props.gauges?.definitions, [{ id: 'vento', kind: 'meter', label: 'Vento', max: 100 }]);
+});

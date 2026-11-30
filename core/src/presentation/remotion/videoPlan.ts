@@ -1,3 +1,4 @@
+import { GaugeTrack } from '../../domain/series/GaugeTrack.ts';
 import { Timeline } from '../../domain/timeline/Timeline.ts';
 import type { VideoProps } from '../../domain/timeline/VideoProps.ts';
 import { AspectRatio } from '../../domain/values/AspectRatio.ts';
@@ -14,6 +15,7 @@ export type VideoPlan = Readonly<{
   runs: SceneRuns;
   sounds: SoundTrack;
   shots: ShotTrack;
+  gauges: GaugeTrack;
   timeline: Timeline;
   aspect: AspectRatio;
   language: Language;
@@ -22,7 +24,7 @@ export type VideoPlan = Readonly<{
 export function videoPlan(props: VideoProps): VideoPlan {
   const clock = VideoClock.of(props.totalFrames);
   return {
-    props, clock, runs: SceneRuns.of(props, clock), sounds: SoundTrack.of(props, clock), shots: ShotTrack.of(props), timeline: Timeline.of(props),
+    props, clock, runs: SceneRuns.of(props, clock), sounds: SoundTrack.of(props, clock), shots: ShotTrack.of(props), gauges: GaugeTrack.of(props.gauges), timeline: Timeline.of(props),
     aspect: AspectRatio.ofSize(props.width, props.height), language: Language.of(props.language),
   };
 }

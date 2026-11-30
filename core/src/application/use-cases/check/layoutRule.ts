@@ -9,6 +9,7 @@ import { lineHold } from '../../../domain/timeline/ReadingHold.ts';
 import { HoldLabel } from '../../../domain/video/HoldLabel.ts';
 import type { Presenter } from '../../../domain/video/NameTags.ts';
 import { OverlayLayout, type LessonFrameContent } from '../../../domain/video/OverlayLayout.ts';
+import { gaugeBoxesOf } from './gaugeBoxes.ts';
 import { refusalMessage, type LineRule, type PlacedLine } from './CheckRule.ts';
 
 /** `captions`: the caption layout of each style, the same one the renderer draws with. */
@@ -63,7 +64,7 @@ function captionBox(dependencies: LayoutDependencies, { project, line, sceneType
 
 /** What a line shows of text when it opens: the scene's text boxes, the frame and the caption. */
 export function textBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine): Boxes {
-  return sceneBoxes(dependencies.layouts, placed).plus(overlayBoxes(placed)).with(captionBox(dependencies, placed));
+  return sceneBoxes(dependencies.layouts, placed).plus(overlayBoxes(placed)).plus(gaugeBoxesOf(placed)).with(captionBox(dependencies, placed));
 }
 
 /**
@@ -72,7 +73,7 @@ export function textBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine
  */
 export function runTextBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine, opening: Line): Boxes {
   const opened = { ...placed, line: opening };
-  return sceneBoxes(dependencies.layouts, opened).plus(overlayBoxes(opened)).with(captionBox(dependencies, placed));
+  return sceneBoxes(dependencies.layouts, opened).plus(overlayBoxes(opened)).plus(gaugeBoxesOf(placed)).with(captionBox(dependencies, placed));
 }
 
 // During the hold the label takes the caption place, so it is checked against the scene and the frame, not the caption.
@@ -93,7 +94,7 @@ export function layoutRule(dependencies: LayoutDependencies): LineRule {
     // A scene the layout refuses (too many characters, camera target out of the scene) is an error of that line, not a crash.
     try {
       const scene = sceneBoxes(dependencies.layouts, placed);
-      const others = scene.plus(overlayBoxes(placed));
+      const others = scene.plus(overlayBoxes(placed)).plus(gaugeBoxesOf(placed));
       return [...layoutMessages(others.with(captionBox(dependencies, placed)), safeArea), ...holdMessages(placed, others, safeArea)];
     } catch (error) {
       return [refusalMessage(error)];

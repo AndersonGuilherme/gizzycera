@@ -18,4 +18,5 @@ export const PORTUGUESE: FixedTexts = {
   inboxSender: 'loja@exemplo.com · agora',
   houseWall: 'trocar a lâmpada\n= quebrar a parede',
   houseTv: 'abriu o chuveiro\n= TV desliga',
+  day: 'DIA {n}',
 };

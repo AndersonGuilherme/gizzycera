@@ -9,11 +9,13 @@ import { Lines } from '../../src/domain/script/Lines.ts';
 import type { Scene } from '../../src/domain/script/Scene.ts';
 import { Script } from '../../src/domain/script/Script.ts';
 import type { StageChanges } from '../../src/domain/script/StageElements.ts';
+import type { GaugeValues } from '../../src/domain/series/GaugeTrack.ts';
+import type { Series } from '../../src/domain/series/Series.ts';
 import { AspectRatio } from '../../src/domain/values/AspectRatio.ts';
 import { CharacterId } from '../../src/domain/values/CharacterId.ts';
 import { Language } from '../../src/domain/values/Language.ts';
 
-export type StageTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[]; pose?: Pose; reaction?: Reaction } & StageChanges>;
+export type StageTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[]; pose?: Pose; reaction?: Reaction; gauges?: GaugeValues } & StageChanges>;
 
 const TEXT = 'Olha só o que tem aqui no campo hoje.';
 
@@ -39,10 +41,10 @@ const castOf = (members: readonly TestMember[] | undefined): Cast =>
   (members === undefined ? CAST : Cast.of(members.map((each) => castMember(each, each.id))));
 
 /** A story whose lines carry the given scenes and stage changes (lines are numbered from "1"); `cast` replaces the default one. */
-export function stageProject(lines: readonly StageTestLine[], options: Readonly<{ aspect?: string; motion?: MotionMode; cast?: readonly TestMember[] }> = {}): Project {
+export function stageProject(lines: readonly StageTestLine[], options: Readonly<{ aspect?: string; motion?: MotionMode; cast?: readonly TestMember[]; series?: Series }> = {}): Project {
   const { aspect = '16:9', motion } = options;
   return Project.of(
     { title: 'Palco', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.of(aspect), voice: { provider: 'qwen' }, ...(motion ? { motion } : {}) },
-    { cast: castOf(options.cast), script: Script.of(['Abertura'], Lines.of(lines.map(lineOf))), warnings: [] },
+    { cast: castOf(options.cast), script: Script.of(['Abertura'], Lines.of(lines.map(lineOf))), warnings: [], ...(options.series ? { series: options.series } : {}) },
   );
 }

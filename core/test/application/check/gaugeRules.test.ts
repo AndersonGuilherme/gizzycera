@@ -1,0 +1,49 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { CheckProject } from '../../../src/application/use-cases/CheckProject.ts';
+import { CAPTION_LAYOUTS } from '../../../src/domain/caption/captionLayouts.ts';
+import { createLayoutRegistry } from '../../../src/domain/layout/defaultLayoutRegistry.ts';
+import type { Project } from '../../../src/domain/project/Project.ts';
+import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
+import { Series } from '../../../src/domain/series/Series.ts';
+import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
+import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
+import { stageProject, type StageTestLine } from '../../doubles/stageProject.ts';
+
+const check = (project: Project) =>
+  new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new FakeRigCatalog(), library: new FakeSceneLibrary() }).run(project);
+const messages = (list: readonly { line: string; message: string }[]) => list.map(({ line, message }) => `${line}: ${message}`);
+
+const SERIES = Series.of({ version: 1, name: 'Turma', gauges: [{ id: 'vento', kind: 'meter', label: 'Vento', max: 50 }, { id: 'dia', kind: 'day', label: 'Dia' }] });
+const solo = (position: 'left' | 'center' | 'right'): ScenarioScene => ({ type: 'scenario', background: { vector: 'field' }, characters: [{ character: 'nina', position }] });
+const run = (lines: StageTestLine[], options: Parameters<typeof stageProject>[1] = { series: SERIES }) => check(stageProject(lines, options));
+
+test('a gauge the series does not have is an error that lists the ones it has', () => {
+  const errors = messages(run([{ scene: solo('left'), gauges: { fantasma: 1 } }]).errors);
+  assert.ok(errors.includes('1: medidor "fantasma" não existe na série (há: vento, dia)'), errors.join('\n'));
+});
+
+test('a meter above its max is an error', () => {
+  const errors = messages(run([{ scene: solo('left'), gauges: { vento: 60 } }]).errors);
+  assert.ok(errors.includes('1: medidor "vento" passa do máximo (60 > 50)'), errors.join('\n'));
+});
+
+test('gauges without a series with gauges is an error', () => {
+  const expected = '1: "gauges" precisa de uma série com medidores (project.json "series")';
+  assert.ok(messages(run([{ scene: solo('left'), gauges: { vento: 1 } }], {}).errors).includes(expected));
+  const empty = Series.of({ version: 1, name: 'Turma' });
+  assert.ok(messages(run([{ scene: solo('left'), gauges: { vento: 1 } }], { series: empty }).errors).includes(expected));
+});
+
+test('valid gauges say nothing, and a hidden one (null) is fine', () => {
+  const report = run([{ scene: solo('left'), gauges: { vento: 10 } }, { gauges: { vento: null } }]);
+  assert.deepEqual(messages(report.errors), []);
+});
+
+test('9:16: a head under a gauge tag warns about that character', () => {
+  const counters = ['a', 'b', 'c', 'd'].map((id) => ({ id, kind: 'counter' as const, label: id.toUpperCase() }));
+  const series = Series.of({ version: 1, name: 'Turma', gauges: counters });
+  const gauges = { a: 1, b: 2, c: 3, d: 4 };
+  const warnings = messages(run([{ scene: solo('right'), gauges }], { series, aspect: '9:16' }).warnings);
+  assert.ok(warnings.some((warning) => /^1: medidor .* cobre a cabeça de nina$/.test(warning)), warnings.join('\n'));
+});
