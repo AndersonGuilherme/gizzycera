@@ -19,6 +19,7 @@ import { readLexicon } from './lexiconFile.ts';
 import { absentMusicFiles } from './musicFiles.ts';
 import { readEpisode } from './episodeFiles.ts';
 import { readSeries } from './seriesFile.ts';
+import { withSeriesTitles } from '../schema/seriesTitles.ts';
 
 type Loaded = Readonly<{ project: ProjectJson; script: ScriptJson; characters: readonly Character[] }>;
 
@@ -57,7 +58,8 @@ export class DiskProjectRepository implements ProjectRepository {
 
   async #build(folder: string, loaded: Loaded, collector: ProblemCollector): Promise<Project> {
     const cast = Cast.of(loaded.characters);
-    const script = scriptToDomain(loaded.script);
+    const series = await readSeries(folder, loaded.project.series, collector);
+    const script = scriptToDomain(withSeriesTitles(loaded.script, series, loaded.project.title));
     checkSpeakers(script, cast, collector);
     checkCharactersOnStage(loaded.script, cast, collector);
     const { provider } = loaded.project.voice;
@@ -65,7 +67,6 @@ export class DiskProjectRepository implements ProjectRepository {
     if (provider === 'kokoro') checkKokoroVoices(cast, Language.of(loaded.project.language), collector);
     const lexicon = await readLexicon(folder, provider, collector);
     const episode = await readEpisode(folder, loaded.script, collector);
-    const series = await readSeries(folder, loaded.project.series, collector);
     collector.failIfAny();
     const images = await imageWarnings(folder, loaded.script, AspectRatio.of(loaded.project.aspect));
     const recordings = provider === 'recording' ? await recordingWarnings(folder, script) : [];

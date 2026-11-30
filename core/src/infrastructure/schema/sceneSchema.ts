@@ -6,6 +6,7 @@ import { ImageCrop } from '../../domain/scenario/ImageCrop.ts';
 import { ProjectPath } from '../../domain/values/ProjectPath.ts';
 import { DIRECTIONS, NAMED_POSITIONS, type Scene } from '../../domain/script/Scene.ts';
 import { lessonSceneSchemas } from './lessonSceneSchemas.ts';
+import { seriesSceneSchemas } from './seriesSceneSchemas.ts';
 import {
   cameraSchema,
   effectSchema,
@@ -85,4 +86,5 @@ const scenarioSchema = z
 export const sceneSchema: z.ZodType<Scene, unknown> = z.discriminatedUnion('type', [
   scenarioSchema,
   ...lessonSceneSchemas,
+  ...seriesSceneSchemas,
 ]);

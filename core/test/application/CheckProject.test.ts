@@ -263,3 +263,10 @@ test('a camera that zooms in until a head reaches the HUD is a warning: heads ar
   const zoomed: Scene = { ...still, camera: { type: 'zoom-in', to: { zoom: 1.6, x: 0, y: 0 } } };
   assert.deepEqual(coverWarnings(storyWith(zoomed, '16:9', { cast })).map((w) => w.message), ['HUD (campos) cobre a cabeça de ana']);
 });
+
+test('a series-title scene on the second line adds no error, in both aspect ratios', () => {
+  const card: Scene = { type: 'series-title', question: 'Um espirro pode salvar a festa?', name: 'Fofo e a Turma' };
+  for (const aspect of ['16:9', '9:16']) {
+    assert.deepEqual(check(project([{}, { scene: card }], aspect, { format: 'story' })), { errors: [], warnings: [] });
+  }
+});

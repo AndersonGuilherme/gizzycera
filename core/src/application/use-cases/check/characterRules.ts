@@ -74,7 +74,8 @@ export function bodyIds(project: Project): string[] {
 }
 
 const typeOf = (line: Line): string | undefined => line.scene()?.type;
-const isBeside = (line: Line): boolean => ![undefined, 'scenario', 'talk'].includes(typeOf(line));
+// The series title card draws no presenters: it is neither a lesson scene with content nor the talk stage.
+const isBeside = (line: Line): boolean => ![undefined, 'scenario', 'talk', 'series-title'].includes(typeOf(line));
 const isStage = (line: Line): boolean => typeOf(line) === 'talk';
 
 type Arrangement = Readonly<{ opens: (line: Line) => boolean; place: typeof LessonPresenters.beside }>;

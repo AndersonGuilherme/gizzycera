@@ -1,4 +1,5 @@
 import type { LessonScene } from './LessonScenes.ts';
+import type { SeriesTitleScene } from '../series/SeriesTitleScene.ts';
 import type { ImageStyle } from '../scenario/ImageStyle.ts';
 import type { ImageCropJson } from '../scenario/ImageCrop.ts';
 import type { ExtraInScene, PropInScene, StageLight, WindJson } from './StageElements.ts';
@@ -46,4 +47,4 @@ export type ScenarioScene = Readonly<{
   together?: readonly Pair[];
 }>;
 
-export type Scene = ScenarioScene | LessonScene;
+export type Scene = ScenarioScene | LessonScene | SeriesTitleScene;

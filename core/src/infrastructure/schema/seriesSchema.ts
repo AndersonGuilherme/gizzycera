@@ -15,7 +15,7 @@ const isSeriesPath = (path: string): boolean => {
 /** The `series` of project.json: a `.json` next to the project folder or one level up. */
 export const seriesPathSchema = z.string().refine(isSeriesPath, { message: PATH_MESSAGE });
 
-const look = z
+export const seriesLookSchema = z
   .object({ background: colorSchema, accent: colorSchema, text: colorSchema, emblem: z.enum(EMBLEMS).optional() })
   .strict();
 
@@ -36,7 +36,7 @@ export const seriesSchema = z
   .object({
     version: z.literal(1),
     name: nonEmptyText.max(60),
-    look: look.optional(),
+    look: seriesLookSchema.optional(),
     audience: z.enum(AUDIENCES).optional(),
     pacing: z.enum(PACINGS).optional(),
     music: musicChoiceSchema.optional(),

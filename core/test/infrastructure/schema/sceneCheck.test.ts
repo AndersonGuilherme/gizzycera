@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { SCENE_TYPES, sceneProblems } from '../../../src/infrastructure/schema/sceneCheck.ts';
 
 test('the scene types are read from the schemas', () => {
-  assert.deepEqual(SCENE_TYPES, ['scenario', 'title', 'card', 'quote', 'chart', 'symptoms', 'code', 'terminal', 'graph', 'versus', 'table', 'talk', 'house', 'inbox']);
+  assert.deepEqual(SCENE_TYPES, ['scenario', 'title', 'card', 'quote', 'chart', 'symptoms', 'code', 'terminal', 'graph', 'versus', 'table', 'talk', 'house', 'inbox', 'series-title']);
 });
 
 test('a valid scene has no problems', () => {

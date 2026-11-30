@@ -47,7 +47,7 @@ function bodyIds(cast: Cast): string[] {
 
 const opensLessonScene = (line: Line): boolean => {
   const scene = line.scene();
-  return scene !== undefined && scene.type !== 'scenario';
+  return scene !== undefined && scene.type !== 'scenario' && scene.type !== 'series-title';
 };
 
 // The presenters of a lesson scene stand beside its content: more than two with a body do not fit (a scenario has its
