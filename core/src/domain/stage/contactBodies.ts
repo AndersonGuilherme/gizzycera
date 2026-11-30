@@ -63,3 +63,18 @@ export function figureBodyOf(drawing: Drawing, spot: Spot, posture: Posture): Fi
   const seeThrough = body.seeThrough && { seeThrough: true };
   return { rig: drawing.rig, anchor, ...arms, width: body.width * frame.unit, height: placed.height, head: heads.skull.width, ...heads, ...face, ...seeThrough };
 }
+
+const movedPoint = (point: Point, by: Point): Point => ({ x: point.x + by.x, y: point.y + by.y });
+const movedBox = (box: Rectangle, by: Point): Rectangle => ({ ...box, x: box.x + by.x, y: box.y + by.y });
+const movedSpan = (span: ArmSpan, by: Point): ArmSpan => ({ ...span, shoulder: movedPoint(span.shoulder, by) });
+
+/** The body drawn `by` px away (its anchors, arms and boxes moved). */
+export function movedBody(body: FigureBody, by: Point): FigureBody {
+  const anchor = (name: BodyAnchor) => {
+    const point = body.anchor(name);
+    return point && movedPoint(point, by);
+  };
+  const arms = body.arms && { arms: { left: movedSpan(body.arms.left, by), right: movedSpan(body.arms.right, by) } };
+  const face = body.face && { face: movedBox(body.face, by) };
+  return { ...body, anchor, ...arms, headBox: movedBox(body.headBox, by), fullHead: movedBox(body.fullHead, by), skull: movedBox(body.skull, by), ...face };
+}

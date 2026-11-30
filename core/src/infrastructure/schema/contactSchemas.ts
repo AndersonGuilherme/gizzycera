@@ -22,3 +22,5 @@ export const touchSchema = z
 const twoCharacters = z.tuple([characterIdSchema, characterIdSchema]);
 export const releaseSchema = twoCharacters;
 export const pairSchema = z.object({ between: twoCharacters }).strict();
+/** A high-five: the pair, and whether a pop plays where their hands meet. */
+export const highFiveSchema = z.object({ between: twoCharacters, pop: z.boolean().optional() }).strict();

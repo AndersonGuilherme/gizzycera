@@ -15,6 +15,8 @@ const EFFECT_VOLUMES: Readonly<Record<SoundEffect, number>> = {
   pop: 0.35, whoosh: 0.18, ding: 0.3, dings: 0.28, error: 0.32, success: 0.3, tick: 0.25,
   boing: 0.3, coin: 0.26, notify: 0.28, gong: 0.28, rimshot: 0.32, drumroll: 0.3,
 };
+/** How loud a sound effect plays (0..1). */
+export const effectVolume = (sound: SoundEffect): number => EFFECT_VOLUMES[sound];
 const EFFECT_SECONDS = 3;
 const VOICE_VOLUME = 1;
 

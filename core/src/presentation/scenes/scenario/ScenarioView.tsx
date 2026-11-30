@@ -12,6 +12,7 @@ import { CameraPlane } from './CameraPlane.tsx';
 import { CharactersInScene } from './CharactersInScene.tsx';
 import { EffectsView } from './EffectsView.tsx';
 import { HudView } from './HudView.tsx';
+import { ContactSounds } from './stage/ContactSounds.tsx';
 import { LightsView } from './stage/LightsView.tsx';
 import { GlowLayer, PropsLayer, type PropsLayerProps } from './stage/PropsLayer.tsx';
 import { useStageWorld } from './stage/useStageWorld.ts';
@@ -38,7 +39,8 @@ type WorldProps = Readonly<{
 }>;
 
 // What the camera moves, back to front: the effects behind the characters, the props behind them, the characters and
-// the animals by their feet (each with what it holds), the props in front, and the effects in front of them all.
+// the animals by their feet (each with what it holds), the props in front, and the effects in front of them all; the
+// pops of the run's high-fives play with them.
 const World: FC<WorldProps> = ({ effects, characters, props }) => (
   <>
     <EffectsView {...effects} layer="behindCharacters" />
@@ -46,6 +48,7 @@ const World: FC<WorldProps> = ({ effects, characters, props }) => (
     <CharactersInScene {...characters} />
     <PropsLayer {...props} layer="front" />
     <EffectsView {...effects} layer="world" />
+    <ContactSounds pops={props.view.pops} />
   </>
 );
 

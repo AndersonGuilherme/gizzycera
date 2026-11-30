@@ -31,9 +31,11 @@ test('a chain (Nina touches Teo, Teo touches Fofo) stacks behind the last target
   assert.deepEqual(order, ['character/nina', 'character/teo', 'arm/nina', 'character/fofo', 'arm/teo']);
 });
 
-test('two who touch each other keep their feet order, and a target not drawn leaves the arm over its own body', () => {
+test('two who reach each other (a high-five) keep their feet order, both arms over both bodies; a target not drawn leaves the arm over its own body', () => {
   const mutual = layered([body('nina', 820), body('fofo', 800)], [touching('nina', 'fofo', 820), touching('fofo', 'nina', 800)]);
-  assert.deepEqual(keys(mutual), ['character/fofo', 'arm/nina', 'character/nina', 'arm/fofo']);
+  assert.deepEqual(keys(mutual), ['character/fofo', 'character/nina', 'arm/nina', 'arm/fofo']);
+  const between = layered([body('nina', 820), body('fofo', 800), body('teo', 900)], [touching('nina', 'fofo', 820), touching('fofo', 'nina', 800)]);
+  assert.deepEqual(keys(between), ['character/fofo', 'character/nina', 'arm/nina', 'arm/fofo', 'character/teo']);
   const missing = layered([body('nina', 820), body('teo', 900)], [touching('nina', 'ghost', 820)]);
   assert.deepEqual(keys(missing), ['character/nina', 'arm/nina', 'character/teo']);
 });

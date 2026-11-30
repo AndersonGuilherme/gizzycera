@@ -102,3 +102,10 @@ test('a line with none of the interaction fields loads exactly as before', () =>
   const data = { id: '01', chapter: 1, speaker: 'nina', text: 'Oi [já].', hold: { character: 'nina', prop: 'ball' }, beats: [{ lights: 'off' }] };
   assert.deepEqual(lineSchema.parse(data), data);
 });
+
+test('only a high-five takes a pop', () => {
+  const pair = { between: ['nina', 'pino'], pop: true };
+  assert.equal(line({ highFive: pair }).success, true);
+  assert.equal(line({ highFive: { ...pair, pop: 'yes' } }).success, false);
+  assert.equal(line({ hug: pair }).success, false);
+});

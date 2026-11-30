@@ -123,8 +123,8 @@ function responseIn(window: ContactWindow, moment: StageMoment, postures: Postur
   return { id: window.target, ...(expression !== undefined && { expression }), offset };
 }
 
-/** How each touched one reacts at the moment's frame: the latest touch on it that it still reacts to (none: no entry). */
+/** How each touched one reacts at the moment's frame: the latest touch on it that it still reacts to (none: no entry; a pair: none). */
 export function responsesAt(windows: readonly ContactWindow[], moment: StageMoment, postures: Postures): BodyResponse[] {
-  const latest = new Map(windows.filter((window) => responding(window, moment.frame)).map((window) => [window.target, window]));
+  const latest = new Map(windows.filter((window) => isTouch(window.kind) && responding(window, moment.frame)).map((window) => [window.target, window]));
   return [...latest.values()].map((window) => responseIn(window, moment, postures));
 }

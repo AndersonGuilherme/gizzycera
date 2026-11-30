@@ -8,7 +8,7 @@ import { contactReaches } from './contactFrames.ts';
 import { frontsOf } from './contactFronts.ts';
 import { responsesAt } from './contactResponses.ts';
 import { tiltedProps } from './contactTilts.ts';
-import { windowsOf, type ContactWindow } from './contactWindows.ts';
+import { contactPops, windowsOf, type ContactWindow } from './contactWindows.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, shiftsOf, type Moment } from './stageLayout.ts';
 import { placedExtra, placedProp } from './stagePlaced.ts';
@@ -109,7 +109,7 @@ export class StageFrames {
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
     const reaches = contactReaches(moment, replay.postures);
     const [fronts, responses] = [frontsOf(this.#timeline.contacts, stage, props), responsesAt(this.#timeline.contacts, moment, replay.postures)];
-    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, responses, ...air };
+    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, responses, pops: contactPops(this.#timeline.contacts), ...air };
   }
 
   /** Where each character's feet are at `frame`: on its spot, off screen waiting to walk in, along its move, or where its exit left it. */
@@ -123,7 +123,7 @@ export class StageFrames {
     return this.#timeline.flights.map((flight) => flight.move);
   }
 
-  /** Every touch of the run, in the order their events come. */
+  /** Every contact of the run (a touch, each side of a high-five), in the order their events come. */
   contacts(): readonly ContactWindow[] {
     return this.#timeline.contacts;
   }

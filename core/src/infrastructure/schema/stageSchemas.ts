@@ -2,7 +2,7 @@ import { z } from 'zod';
 import {
   ANIMAL_MOTIONS, ELEMENT_POSITIONS, LIGHTS, MOVE_EASINGS, PATH_KINDS, PROP_LAYERS, PROP_MOTIONS, WIND_SIDES,
 } from '../../domain/script/StageElements.ts';
-import { pairSchema, releaseSchema, touchSchema } from './contactSchemas.ts';
+import { highFiveSchema, pairSchema, releaseSchema, touchSchema } from './contactSchemas.ts';
 import { pointSchema } from './sceneElementSchemas.ts';
 import { characterIdSchema, nonEmptyText } from './refinements.ts';
 
@@ -102,7 +102,7 @@ export const stageChangeShape = {
   lights: lightsSchema.optional(),
   open: z.object({ prop: characterIdSchema, closed: z.boolean().optional() }).strict().optional(),
   touch: touchSchema.optional(),
-  highFive: pairSchema.optional(),
+  highFive: highFiveSchema.optional(),
   holdHands: pairSchema.optional(),
   release: releaseSchema.optional(),
   hug: pairSchema.optional(),

@@ -2,6 +2,7 @@ import type { Hand } from '../character/ArmGeometry.ts';
 import type { ArmOverride } from '../character/ArmOverride.ts';
 import { overlayAt, reachBlend } from './contactMotion.ts';
 import { flanked, targetBody } from './contactReach.ts';
+import { meetingNow } from './contactPairs.ts';
 import { asAnimal, respondedPoint, responseAt } from './contactResponses.ts';
 import { within } from './contactRise.ts';
 import { handFor, tiltToward, touchesByTip } from './heldTip.ts';
@@ -15,8 +16,11 @@ import type { Point } from '../script/SceneElements.ts';
 // The hand shape of each contact; one holding a prop grips it.
 const HANDS: Readonly<Record<ContactKind, Hand>> = { tickle: 'open', poke: 'index', touch: 'open', pat: 'open', 'high-five': 'open', 'hold-hands': 'fist', hug: 'open' };
 
+type Aim = Readonly<{ anchor: Point; head: number }>;
+type Aiming = (window: ContactWindow, moment: Moment, postures: Postures) => Aim | undefined;
+
 /** The target's anchor as drawn now (px), and its head's width; an animal extra's moves with its bob or lean away. */
-function aimOf(window: ContactWindow, moment: Moment, postures: Postures): Readonly<{ anchor: Point; head: number }> | undefined {
+function anchorAim(window: ContactWindow, moment: Moment, postures: Postures): Aim | undefined {
   const found = targetBody(moment, window.target, postures.at(window.target, moment.frame));
   const anchor = found?.body.anchor(window.anchor);
   if (found === undefined || anchor === undefined) return undefined;
@@ -26,6 +30,18 @@ function aimOf(window: ContactWindow, moment: Moment, postures: Postures): Reado
   const response = responseAt(asAnimal(window), moment.frame / FPS, found.body.height);
   return { anchor: respondedPoint(point, response, found.feet), head: found.body.head };
 }
+
+/** Where a pair's hands meet as both are drawn now (px); no head to lift by. */
+function meetingAim(window: ContactWindow, moment: Moment, postures: Postures): Aim | undefined {
+  const point = meetingNow(window, moment, postures);
+  return point && { anchor: point, head: 0 };
+}
+
+// What a contact's hand aims at: a pair's meeting point in the air, else the target's anchor.
+const AIMS: Readonly<Partial<Record<ContactKind, Aiming>>> = { 'high-five': meetingAim };
+const aimOf: Aiming = (window, moment, postures) => (AIMS[window.kind] ?? anchorAim)(window, moment, postures);
+// Hands that meet in the air stay on that point in the stage: they follow neither body's motion.
+const UNFOLLOWED: ReadonlySet<ContactKind> = new Set(['high-five']);
 
 const shifted = (point: Point | undefined, shift: Point): Point | undefined => point && { x: point.x + shift.x, y: point.y + shift.y };
 
@@ -92,8 +108,13 @@ export function contactArm(window: ContactWindow, moment: Moment, postures: Post
   const now = feet && aimNow(window, moment, postures);
   if (feet === undefined || now === undefined) return undefined;
   const toward = { x: now.point.x - feet.x, y: now.point.y - feet.y };
+  return { arm: window.arm, blend: now.blend, toward, extend: now.extend, ...handOf(window) };
+}
+
+/** How the contact's hand is drawn: its shape (gripping what it holds), and whose body motion its aim follows. */
+function handOf(window: ContactWindow): Pick<ArmOverride, 'hand' | 'follow'> {
   const hand = window.with === undefined ? HANDS[window.kind] : 'fist';
-  return { arm: window.arm, blend: now.blend, hand, toward, extend: now.extend, follow: window.target };
+  return UNFOLLOWED.has(window.kind) ? { hand } : { hand, follow: window.target };
 }
 
 const armsOf = (windows: readonly ContactWindow[], moment: Moment, postures: Postures): ArmOverride[] =>

@@ -1,7 +1,7 @@
 import { isPosition, type HoldJson, type MoveJson, type PointJson, type StageChanges, type Target } from '../script/StageElements.ts';
 import { accepted, endOf, momentAt, withFlight, type Link, type PointingPlan } from './flightLinks.ts';
 import { moveSpec } from './moveSpecs.ts';
-import { contactPlan } from './contactPlans.ts';
+import { contactsPlan } from './contactEvents.ts';
 import type { ContactPlan } from './contactWindows.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { MoveKind } from './MoveTiming.ts';
@@ -101,6 +101,6 @@ export function eventPlan(event: StageEventJson, before: Readonly<{ state: Stage
   const reacted = pointed({ ...tossed, state: tossed.state.apply(reactions) }, point, replay);
   const shown = shownBefore(before.state, event.frame);
   const last = moved(reacted, { moves: moves ?? [], shown }, replay);
-  const { link, contact } = contactPlan(last, event.changes.touch, { replay, walk: (current, move) => moved(current, { moves: [move], shown }, replay) });
-  return { frame: event.frame, after: link.state, flights: link.flights, ...(link.pointing && { pointing: link.pointing }), ...(contact && { contacts: [contact] }) };
+  const { link, contacts } = contactsPlan(last, event.changes, { replay, walk: (current, move) => moved(current, { moves: [move], shown }, replay) });
+  return { frame: event.frame, after: link.state, flights: link.flights, ...(link.pointing && { pointing: link.pointing }), ...(contacts.length > 0 && { contacts }) };
 }

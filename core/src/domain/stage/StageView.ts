@@ -85,6 +85,8 @@ export type StageView = Readonly<{
   fronts: readonly FrontArm[];
   /** How each touched one reacts now (its face, its giggle or lean away), while the touch lasts and as it eases off. */
   responses: readonly BodyResponse[];
+  /** The run frames a pop plays at, for the whole run: each high-five's hands meeting, when it asks for one. */
+  pops: readonly number[];
   wind: WindNow;
   blowing: Blowing;
   darkness: number;

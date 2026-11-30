@@ -25,9 +25,10 @@ export function within(point: Point, from: Point, length: number): Point {
 
 /**
  * A reach as planned: who, with which arm, facing where, standing where, and where its hand goes (px). `tip`: a held
- * prop's tip travels too, from its upright `offset` off the pose's hand to the anchor `at`, while the prop tilts.
+ * prop's tip travels too, from its upright `offset` off the pose's hand to the anchor `at`, while the prop tilts. `peak`:
+ * the drawn hand's fastest step over its average one, when the way is known to swing more than `PEAK` allows for.
  */
-type Rising = Readonly<{ actor: string; arm: ArmSide; side: -1 | 1; stand: Point; target: Point; tip?: Readonly<{ offset: Point; at: Point }> }>;
+type Rising = Readonly<{ actor: string; arm: ArmSide; side: -1 | 1; stand: Point; target: Point; tip?: Readonly<{ offset: Point; at: Point }>; peak?: number }>;
 
 const spanOf = (moment: Moment, rising: Rising, posture: Posture) => moment.where.context.bodyOf?.(rising.actor, posture)?.arms?.[rising.arm];
 
@@ -50,7 +51,7 @@ export function riseOf(moment: Moment, rising: Rising): number {
   if (arm === undefined) return REACH_FRAMES;
   const aim = within(rising.target, arm.shoulder, arm.length);
   const way = Math.max(Math.hypot(aim.x - arm.hand.x, aim.y - arm.hand.y), tipWay(arm.hand, rising.tip));
-  return Math.max(REACH_FRAMES, Math.ceil((way * PEAK) / capOf(moment)));
+  return Math.max(REACH_FRAMES, Math.ceil((way * (rising.peak ?? PEAK)) / capOf(moment)));
 }
 
 /** How far a held prop's tip goes (px): from upright over the pose's hand to the anchor; none without a tip. */

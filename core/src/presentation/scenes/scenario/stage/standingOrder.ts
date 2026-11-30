@@ -14,19 +14,33 @@ function circular(actor: string, targets: ReadonlyMap<string, string>): boolean 
   return targets.get(path.at(-1)!) === actor;
 }
 
-type Plan = Readonly<{ byId: ReadonlyMap<string, Standing>; behind: readonly Layering[]; layers: readonly Layering[] }>;
+/** `host`: the entry an arm is drawn right over. */
+type Plan = Readonly<{ byId: ReadonlyMap<string, Standing>; behind: readonly Layering[]; layers: readonly Layering[]; host: (layer: Layering) => string }>;
 
-/** An entry with the bodies tucked behind it first, then the arms that reach it (or, its target not drawn, its own arm). */
+/** An entry with the bodies tucked behind it first, then the arms drawn over it. */
 function placed(entry: Standing, plan: Plan): Standing[] {
   const backs = plan.behind.filter(({ target }) => target === entry.id).flatMap(({ actor }) => plan.byId.get(actor) ?? []);
-  const arms = plan.layers.filter(({ actor, target }) => target === entry.id || (actor === entry.id && !plan.byId.has(target)));
+  const arms = plan.layers.filter((layer) => plan.host(layer) === entry.id);
   return [...backs.flatMap((back) => placed(back, plan)), entry, ...arms.map(({ arm }) => arm)];
+}
+
+type Hosting = Readonly<{ drawn: ReadonlySet<string>; targets: ReadonlyMap<string, string>; order: readonly string[] }>;
+
+/**
+ * Whom an arm is drawn over: its target; two who reach each other, the one drawn later (both arms over both bodies, so
+ * each hand shows where they meet); a target not drawn, its own body.
+ */
+function hostOf(layer: Layering, { drawn, targets, order }: Hosting): string {
+  if (!drawn.has(layer.target)) return layer.actor;
+  if (!circular(layer.actor, targets)) return layer.target;
+  return order.indexOf(layer.actor) > order.indexOf(layer.target) ? layer.actor : layer.target;
 }
 
 /**
  * What stands on the ground from back to front by its feet (higher on the frame is farther; at equal feet, in the order
  * given), except that a touching character's body is drawn right behind its target's whatever their feet, and its
- * reaching arm right over the target, under anyone standing in front. Two who touch each other keep their feet order.
+ * reaching arm right over the target, under anyone standing in front. Two who reach each other keep their feet order,
+ * both arms drawn over both of them.
  */
 export function layered(standing: readonly Standing[], layers: readonly Layering[]): Standing[] {
   const byId = new Map(standing.map((entry) => [entry.id, entry]));
@@ -34,5 +48,6 @@ export function layered(standing: readonly Standing[], layers: readonly Layering
   const behind = layers.filter(({ actor }) => targets.has(actor) && !circular(actor, targets));
   const tucked = new Set(behind.map(({ actor }) => actor));
   const roots = standing.filter(({ id }) => !tucked.has(id)).sort((first, second) => first.feet - second.feet);
-  return roots.flatMap((entry) => placed(entry, { byId, behind, layers }));
+  const hosting = { drawn: new Set(byId.keys()), targets, order: roots.map(({ id }) => id) };
+  return roots.flatMap((entry) => placed(entry, { byId, behind, layers, host: (layer) => hostOf(layer, hosting) }));
 }

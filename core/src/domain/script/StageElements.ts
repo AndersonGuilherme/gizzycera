@@ -73,7 +73,8 @@ export type OpenJson = Readonly<{ prop: string; closed?: boolean }>;
 export type ContactReaction = Readonly<{ expression?: Expression; body?: ContactResponse }>;
 /** `by` reaches `target` (a character or an extra) at `at`, with the prop `with` held in its hand, if any. */
 export type TouchJson = Readonly<{ by: string; target: string; kind: TouchKind; at?: BodyAnchor; with?: string; reaction?: ContactReaction }>;
-export type PairJson = Readonly<{ between: readonly [string, string] }>;
+/** Two characters in a contact; `pop` plays a pop where a high-five's hands meet (only a high-five has one). */
+export type PairJson = Readonly<{ between: readonly [string, string]; pop?: boolean }>;
 
 export type StageChanges = Readonly<{
   props?: readonly ElementChange<PropInScene>[];
