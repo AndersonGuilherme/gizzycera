@@ -136,3 +136,8 @@ Order: music (closing) → character interactions → TV cuts → series kit →
 
 ## Run to the end (user, 2026-11-30)
 After the interactions plan, the remaining plans run back to back without stopping for approval: TV cuts → series kit → library → Gemini voice. The Fofo story is then **rewritten as a full episode of at least 5 minutes**. It uses the series kit (hook, title card, chapters, closing), the new interactions, the cuts and the music, and stays in the same original world (Fofo, Nina, Pino, the kite festival). It is voiced with Gemini **once, at the very end**. The user still gets shown the interaction sheet and short clips along the way, without the run stopping for them.
+
+## Next, after the Fofo episode is published (user, 2026-11-30)
+Two requests, to be brainstormed and planned after the Fofo episode ships:
+1. **Write the script by chatting inside the app.** A conversation in the Studio, like the user's chat with the coding assistant: the person describes the idea, the AI asks and proposes, and the script or the next part comes out of the conversation. It uses the person's own AI key.
+2. **Key setup that explains itself.** Each AI key field links straight to that provider's page for creating a key. A short explainer says how to create it and what the app uses it for (script writing, Gemini voice, images…).
