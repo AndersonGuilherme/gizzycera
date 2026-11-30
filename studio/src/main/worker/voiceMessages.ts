@@ -8,7 +8,7 @@ const language = z.enum(['pt-BR', 'en']);
 const text = (most: number) => z.string().max(most);
 
 const voices = z.object({ type: z.literal('voices'), id, folder: text(4096).min(1), only: text(64).optional(), key: text(400).optional(), language }).strict();
-const sampleVoice = z.object({ provider: z.enum(['qwen', 'elevenlabs', 'fish']), model: z.enum(QWEN_MODELS).optional(), key: text(400).optional() }).strict();
+const sampleVoice = z.object({ provider: z.enum(['qwen', 'elevenlabs', 'fish', 'gemini']), model: z.enum(QWEN_MODELS).optional(), key: text(400).optional() }).strict();
 const request = z.object({ id: text(200), style: text(600).optional(), text: text(300), language }).strict();
 const sample = z.object({ type: z.literal('sample'), id, voice: sampleVoice, request, language }).strict();
 const cancel = z.object({ type: z.literal('cancel'), id }).strict();

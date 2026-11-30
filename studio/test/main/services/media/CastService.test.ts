@@ -9,7 +9,8 @@ import { MemoryDisk } from '../../../doubles/scriptFakes.ts';
 const FOLDER = '/projects/cats';
 const ANA = { id: 'ana', name: 'Ana', rig: 'gizzy', parameters: { skin: 'light' }, voice: { id: 'vivian' }, defaultExpression: 'happy' };
 
-function build(voicesBusy = () => false, ready = true) {
+function build(voicesBusy = () => false, ready = true, keys_: { key?: string; needsKey?: boolean } = { key: 'secret', needsKey: true }) {
+  const { key, needsKey = true } = keys_;
   const disk = new MemoryDisk();
   disk.put(FOLDER, 'project.json', { version: 2, title: 'Gatos', language: 'pt-BR', aspect: '9:16', cast: ['ana', 'narrator'], voice: { provider: 'qwen', model: '0.6b' } });
   disk.put(FOLDER, 'script.json', { chapters: ['Começo'], lines: [{ id: '1', chapter: 1, speaker: 'ana', text: 'Oi.' }, { id: '2', chapter: 1, speaker: 'ana', text: 'Tchau.' }] });
@@ -21,7 +22,7 @@ function build(voicesBusy = () => false, ready = true) {
   const files = new MemoryMediaFiles();
   const keys: string[] = [];
   const saves = new FolderQueue();
-  const service = new CastService({ core, disk, files, grants, saves, keyOf: async (name) => (keys.push(name), 'secret'), samples: '/user/samples', voicesBusy, localVoiceReady: async () => ready });
+  const service = new CastService({ core, disk, files, grants, saves, keyOf: async (name) => (keys.push(name), key), needsKey, samples: '/user/samples', voicesBusy, localVoiceReady: async () => ready });
   return { disk, core, files, service, keys, saves };
 }
 
@@ -156,6 +157,7 @@ test('a sample: said with the project voice, kept and served from the samples fo
 test('a paid voice sample reads its key in main; a recording project has no sample', async () => {
   const { service, core, keys, disk } = build();
   await service.voice(FOLDER, { provider: 'fish' });
+  keys.length = 0; // read() asks only whether a Gemini key exists
   await service.sample(FOLDER, { id: 'abc123' }, 'Olá!');
   assert.deepEqual(keys, ['fish']);
   assert.deepEqual(core.samples[0]!.voice, { provider: 'fish', key: 'secret' });
@@ -191,4 +193,23 @@ test('a local voice sample without its model is refused with a way to Settings (
   const { service, core } = build(() => false, false);
   await assert.rejects(service.sample(FOLDER, { id: 'vivian' }, 'Olá!'), { code: 'needs-setup', message: /Baixe o modelo de voz em Configurações/ });
   assert.equal(core.samples.length, 0);
+});
+
+test('read tells whether a Gemini key is saved (never the key), and a rehearsal needs none', async () => {
+  const none = (await build(() => false, true, {}).service.read(FOLDER));
+  assert.equal(none.geminiKey, false);
+  const saved = await build().service.read(FOLDER);
+  assert.equal(saved.geminiKey, true);
+  assert.ok(!JSON.stringify(saved).includes('secret'));
+  assert.equal((await build(() => false, true, { needsKey: false }).service.read(FOLDER)).geminiKey, true);
+});
+
+test('Gemini as the project voice: no model written; its sample reads the key in main', async () => {
+  const { service, disk, core, keys } = build();
+  await service.voice(FOLDER, { provider: 'gemini', model: '1.7b' });
+  assert.deepEqual(((await disk.readJson(FOLDER, 'project.json')) as { voice: unknown }).voice, { provider: 'gemini' });
+  keys.length = 0;
+  await service.sample(FOLDER, { id: 'Kore' }, 'Olá!');
+  assert.deepEqual(keys, ['gemini']);
+  assert.deepEqual(core.samples[0]!.voice, { provider: 'gemini', key: 'secret' });
 });

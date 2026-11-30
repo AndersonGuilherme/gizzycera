@@ -1,4 +1,4 @@
-import type { CastCatalog, CharacterProblem, CharacterVoice, QwenModel } from '../../shared/cast.ts';
+import type { CastCatalog, CharacterProblem, CharacterVoice, PaidVoice, QwenModel } from '../../shared/cast.ts';
 import type { StageBrief } from '../../shared/projects.ts';
 import type { SceneImageProvider } from '../../shared/scenarios.ts';
 
@@ -12,7 +12,7 @@ export type StageItems = Readonly<{
 }>;
 
 /** A voice for a sample: the project's service (never `recording`), its model and the service key, read by main. */
-export type SampleVoice = Readonly<{ provider: 'qwen' | 'elevenlabs' | 'fish'; model?: QwenModel; key?: string }>;
+export type SampleVoice = Readonly<{ provider: 'qwen' | PaidVoice; model?: QwenModel; key?: string }>;
 export type SpokenSample = Readonly<{ wav: Uint8Array; seconds: number; envelope: readonly number[]; visemes: string }>;
 
 /**

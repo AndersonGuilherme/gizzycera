@@ -9,13 +9,15 @@ export type ParameterInfo = Readonly<{ type: ParameterType; defaultValue: Parame
 export type RigInfo = Readonly<{ id: string; name: Readonly<{ 'pt-BR': string; en: string }>; parameters: Readonly<Record<string, ParameterInfo>>; hands?: boolean }>;
 
 /** The project voice services (core's `voice.provider`) and the local voice's models. */
-export const CAST_VOICE_PROVIDERS = ['qwen', 'recording', 'elevenlabs', 'fish'] as const;
+export const CAST_VOICE_PROVIDERS = ['qwen', 'recording', 'elevenlabs', 'fish', 'gemini'] as const;
+/** The paid voice services: their key is read in main. */
+export type PaidVoice = 'elevenlabs' | 'fish' | 'gemini';
 export type CastVoiceProvider = (typeof CAST_VOICE_PROVIDERS)[number];
 export const QWEN_MODELS = ['0.6b', '1.7b'] as const;
 export type QwenModel = (typeof QWEN_MODELS)[number];
 
 /** What the cast editor offers: the rigs, the local voice ids and the default voice style per video language. */
-export type CastCatalog = Readonly<{ rigs: readonly RigInfo[]; qwenVoices: readonly string[]; styles: Readonly<Record<'pt-BR' | 'en', string>> }>;
+export type CastCatalog = Readonly<{ rigs: readonly RigInfo[]; qwenVoices: readonly string[]; geminiVoices: readonly string[]; styles: Readonly<Record<'pt-BR' | 'en', string>> }>;
 
 /** `pitch`: semitones the voice is shifted (core's `voice.pitch`, kept as the file has it). */
 export type CharacterVoice = Readonly<{ id: string; style?: string; pitch?: number }>;
@@ -48,6 +50,8 @@ export type CastDocument = Readonly<{
   stages: readonly StageBrief[];
   /** The voices are being made now: a sample asked meanwhile waits for that job (one voice job at a time). */
   voicesGenerating: boolean;
+  /** A Gemini key is saved, so the Gemini voice can be chosen; never the key itself. */
+  geminiKey: boolean;
 }>;
 
 /** One problem of a character file: the field (`parameters.skin`) and the message. */

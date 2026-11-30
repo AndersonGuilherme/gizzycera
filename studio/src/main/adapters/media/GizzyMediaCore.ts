@@ -22,7 +22,7 @@ export class GizzyMediaCore implements MediaCore {
   async catalog(): Promise<CastCatalog> {
     const casting = await coreCasting();
     const voices = casting.castVoices();
-    return structuredClone({ rigs: casting.rigCatalog(), qwenVoices: [...voices.qwen], styles: voices.styles });
+    return structuredClone({ rigs: casting.rigCatalog(), qwenVoices: [...voices.qwen], geminiVoices: [...voices.gemini], styles: voices.styles });
   }
 
   async checkCharacter(json: unknown): Promise<readonly CharacterProblem[]> {

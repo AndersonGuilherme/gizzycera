@@ -63,6 +63,15 @@ test('a paid voice needs its key, read in main before anything is made', async (
   assert.equal(withKey.core.voiceJobs[0]!.key, 'k');
 });
 
+test('a Gemini project without a key is refused before anything is made; with one the job gets it', async () => {
+  const without = build('gemini');
+  await assert.rejects(without.service.generate(FOLDER), /Falta a chave de gemini/);
+  assert.equal(without.core.voiceJobs.length, 0);
+  const withKey = build('gemini', 'k');
+  await withKey.service.generate(FOLDER);
+  assert.equal(withKey.core.voiceJobs[0]!.key, 'k');
+});
+
 test('cancel: the job answers cancelled; a second job while one runs is busy', async () => {
   const { service, core } = build();
   core.during = () => new Promise(() => undefined);

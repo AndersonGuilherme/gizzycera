@@ -1,4 +1,4 @@
-import type { CastCatalog, CastChoice, CastDocument, CharacterFile, CharacterProblem, CharacterSaved, CharacterVoice, ProjectVoice, VoiceSample } from '../../../shared/cast.ts';
+import type { PaidVoice, CastCatalog, CastChoice, CastDocument, CharacterFile, CharacterProblem, CharacterSaved, CharacterVoice, ProjectVoice, VoiceSample } from '../../../shared/cast.ts';
 import type { MediaCore, MediaFiles, SampleVoice } from '../../ports/MediaCore.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
 import { translate } from '../../text.ts';
@@ -17,7 +17,9 @@ import { SampleShelf } from './samples.ts';
  */
 type Dependencies = Readonly<{
   core: MediaCore; disk: ProjectDisk; files: MediaFiles; grants: FolderGrants; saves: FolderQueue;
-  keyOf: (service: 'elevenlabs' | 'fish') => Promise<string | undefined>;
+  keyOf: (service: PaidVoice) => Promise<string | undefined>;
+  /** False in rehearsal: no key is needed, so the Gemini voice is always choosable. */
+  needsKey: boolean;
   samples: string;
   /** Whether the voices are being made now: the voice worker runs one job at a time, so a sample waits for it. */
   voicesBusy: () => boolean;
@@ -43,7 +45,8 @@ export class CastService {
     const members = await Promise.all(castIdsOf(project).map((id) => memberOf({ disk, folder: path }, id, script.lines)));
     const [presets, items] = await Promise.all([presetsOf(core, languageOf(project)), core.items(path)]);
     const voicesGenerating = this.#dependencies.voicesBusy();
-    return { folder: path, language: languageOf(project), voice: projectVoiceOf(project), members, presets, stages: items.stages, voicesGenerating };
+    const geminiKey = !this.#dependencies.needsKey || (await this.#dependencies.keyOf('gemini')) !== undefined;
+    return { folder: path, language: languageOf(project), voice: projectVoiceOf(project), members, presets, stages: items.stages, voicesGenerating, geminiKey };
   }
 
   check(character: CharacterFile): Promise<readonly CharacterProblem[]> {

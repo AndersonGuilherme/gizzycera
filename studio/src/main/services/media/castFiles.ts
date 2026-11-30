@@ -8,7 +8,7 @@ import { isObject, textOf, type Json, type ScriptLine } from './projectJson.ts';
 
 const LANGUAGES = ['pt-BR', 'en'] as const;
 const QWEN = ['0.6b', '1.7b'] as const;
-const PROVIDERS = ['qwen', 'recording', 'elevenlabs', 'fish'] as const;
+const PROVIDERS = ['qwen', 'recording', 'elevenlabs', 'fish', 'gemini'] as const;
 
 const oneOf = <Value extends string>(options: readonly Value[], value: unknown, fallback: Value): Value =>
   (options as readonly unknown[]).includes(value) ? (value as Value) : fallback;

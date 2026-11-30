@@ -9,6 +9,8 @@ test('what the main process asks the voice worker: a project\'s lines, a sample,
   assert.deepEqual(toVoiceWorker.parse(sample), sample);
   assert.deepEqual(toVoiceWorker.parse({ type: 'cancel', id: 1 }), { type: 'cancel', id: 1 });
   assert.equal(toVoiceWorker.safeParse({ ...lines, extra: true }).success, false);
+  const gemini = { ...sample, voice: { provider: 'gemini', key: 'k' } };
+  assert.deepEqual(toVoiceWorker.parse(gemini), gemini);
   assert.equal(toVoiceWorker.safeParse({ ...sample, voice: { provider: 'recording' } }).success, false);
   assert.equal(toVoiceWorker.safeParse({ type: 'render', id: 3 }).success, false);
 });

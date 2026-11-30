@@ -6,6 +6,7 @@ import { STAGES } from './scriptFakes.ts';
 export const CATALOG: CastCatalog = {
   rigs: [{ id: 'gizzy', name: { 'pt-BR': 'Gizzy', en: 'Gizzy' }, parameters: { skin: { type: 'option', defaultValue: 'light', options: ['light', 'deep'] }, glasses: { type: 'boolean', defaultValue: false } } }],
   qwenVoices: ['vivian', 'ryan'],
+  geminiVoices: [],
   styles: { 'pt-BR': 'Fale em português do Brasil', en: 'Speak in English' },
 };
 

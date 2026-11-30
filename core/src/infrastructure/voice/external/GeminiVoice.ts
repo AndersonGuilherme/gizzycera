@@ -47,7 +47,7 @@ function audioOf(json: unknown): Audio {
 // An error answer may echo the key: blank it before the message is built (the message holds the first 300 characters).
 function withoutKey(error: unknown, apiKey: string): unknown {
   if (!(error instanceof ServiceHttpError)) return error;
-  return new ServiceHttpError('gemini', error.status, error.body.replaceAll(apiKey, '***'));
+  return new ServiceHttpError('gemini', error.status, apiKey ? error.body.replaceAll(apiKey, '***') : error.body);
 }
 
 /** Google Gemini speech (paid): the cast `voice.id` is one of the prebuilt voice names; the key goes in a header. */

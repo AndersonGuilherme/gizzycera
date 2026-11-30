@@ -101,6 +101,12 @@ test('Gemini: a 403 body that echoes the key has it blanked in the message and i
   });
 });
 
+test('Gemini: an empty key does not mangle an error body (replacing "" would put *** between every character)', async () => {
+  const denied = fakeFetch([new Response('API key not valid', { status: 403 })]);
+  const voice = new GeminiVoice({ fetch: denied.fetch, key: () => '', wait: waits().wait }, settings);
+  await assert.rejects(voice.generate(request), (error: Error & { body?: string }) => error.body === 'API key not valid');
+});
+
 test('Gemini: an audio part with an empty base64 string is the readable "no audio" error', async () => {
   const empty = Response.json({ candidates: [{ finishReason: 'STOP', content: { parts: [{ inlineData: { mimeType: 'audio/L16;rate=24000', data: '' } }] } }] });
   const voice = new GeminiVoice({ fetch: fakeFetch([empty]).fetch, key: () => KEY, wait: waits().wait }, settings);

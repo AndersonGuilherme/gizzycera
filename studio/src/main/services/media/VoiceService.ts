@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import type { PaidVoice } from '../../../shared/cast.ts';
 import { MAXIMUM_RECORDING_BYTES, type VoiceLine, type VoiceProgress, type VoicesDocument, type VoiceState } from '../../../shared/voices.ts';
 import type { MediaCore, MediaFiles, StageItems } from '../../ports/MediaCore.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
@@ -16,15 +17,14 @@ import { castIdsOf, lineIn, projectOf, scriptOf, type ScriptLine } from './proje
 /** `saves`: each folder's writes in turn (shared with the script editor); `keyOf` reads a paid voice's key in main. */
 type Dependencies = Readonly<{
   core: MediaCore; disk: ProjectDisk; files: MediaFiles; grants: FolderGrants; saves: FolderQueue;
-  keyOf: (service: 'elevenlabs' | 'fish') => Promise<string | undefined>;
+  keyOf: (service: PaidVoice) => Promise<string | undefined>;
   needsKey: boolean;
   localVoiceReady: LocalVoiceReady;
   progress: (progress: VoiceProgress) => void;
 }>;
 
-const PAID = ['elevenlabs', 'fish'] as const;
-type Paid = (typeof PAID)[number];
-const isPaid = (provider: string): provider is Paid => (PAID as readonly string[]).includes(provider);
+const PAID: readonly string[] = ['elevenlabs', 'fish', 'gemini'];
+const isPaid = (provider: string): provider is PaidVoice => PAID.includes(provider);
 const takeOf = (lineId: string) => `recordings/${lineId}.wav`;
 
 function stateOf(lineId: string, items: StageItems['voices']): VoiceState {
