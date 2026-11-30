@@ -13,7 +13,7 @@ import { partMusic } from '../timelineMusic.ts';
 export type EpisodeTarget = Readonly<{ part: number }> | Readonly<{ full: true }>;
 
 /** The project in the target's aspect, its episode and the music pack the build was given. */
-export type Shaping = Readonly<{ project: Project; episode: Episode; library?: MusicLibrary }>;
+export type Shaping = Readonly<{ project: Project; episode: Episode; library: MusicLibrary }>;
 
 /** How a target is rendered: its output variant, the aspect its timeline is built in and what it makes of that timeline. */
 export type TargetPlan = Readonly<{ variant: string; aspect: AspectRatio; shape(full: VideoProps, input: Shaping): VideoProps }>;

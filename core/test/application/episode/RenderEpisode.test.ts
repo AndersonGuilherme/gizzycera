@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import type { AssetFingerprint } from '../../../src/application/ports/AssetFingerprint.ts';
 import type { RenderLedger } from '../../../src/application/ports/RenderLedger.ts';
 import type { RecordedVoice } from '../../../src/application/ports/VoiceStore.ts';
 import { BuildTimeline } from '../../../src/application/use-cases/BuildTimeline.ts';
@@ -43,29 +44,49 @@ const voice = (id: string): RecordedVoice => ({ file: `voice/${id}.wav`, hash: `
 
 class InMemoryLedger implements RenderLedger {
   readonly hashes = new Map<string, string>();
+  readonly log: string[];
+
+  constructor(log: string[] = []) {
+    this.log = log;
+  }
 
   async current(folder: string, entry: Readonly<{ variant: string; hash: string }>): Promise<boolean> {
     return this.hashes.get(`${folder}:${entry.variant}`) === entry.hash;
   }
 
   async record(folder: string, entry: Readonly<{ variant: string; hash: string }>): Promise<void> {
+    this.log.push('record');
     this.hashes.set(`${folder}:${entry.variant}`, entry.hash);
   }
 }
 
-type Check = Checker;
+/** The media files' fingerprint: `value` stands for their content (editing one in place changes it). */
+class FakeFingerprint implements AssetFingerprint {
+  value = 'media-1';
+  readonly asked: Readonly<{ folder: string; props: VideoProps }>[] = [];
 
-function rig(check?: Check) {
+  async of(folder: string, props: VideoProps): Promise<string> {
+    this.asked.push({ folder, props });
+    return this.value;
+  }
+}
+
+type Options = Readonly<{ check?: Checker; version?: string; log?: string[] }>;
+
+function rig(options: Options = {}) {
   const store = new InMemoryVoiceStore();
   IDS.forEach((id) => store.records.set(id, voice(id)));
   const music = new FakeMusicLibrary();
-  const renderer = new FakeRenderer();
+  const log = options.log ?? [];
+  const renderer = new FakeRenderer(log);
   const written: string[] = [];
-  const captions = { write: async (_props: VideoProps, file: string) => void written.push(file) };
-  const ledger = new InMemoryLedger();
-  const useCase = new RenderEpisode({ build: new BuildTimeline({ store, music }), renderer, captions, ledger, music, ...(check ? { check } : {}) });
-  const run = (target: EpisodeTarget, chosen: Project = project()) => useCase.run(FOLDER, chosen, { target });
-  return { renderer, written, ledger, run };
+  const captions = { write: async (_props: VideoProps, file: string) => void (written.push(file), log.push('captions')) };
+  const [ledger, fingerprint] = [new InMemoryLedger(log), new FakeFingerprint()];
+  const dependencies = { build: new BuildTimeline({ store, music }), renderer, captions, ledger, music, fingerprint };
+  const useCase = (version = options.version ?? 'v1') => new RenderEpisode({ ...dependencies, version, ...(options.check ? { check: options.check } : {}) });
+  const run = (target: EpisodeTarget, chosen: Project = project(), job: Readonly<{ force?: boolean; version?: string }> = {}) =>
+    useCase(job.version).run(FOLDER, chosen, { target, ...(job.force ? { force: true } : {}) });
+  return { renderer, written, ledger, fingerprint, run, useCase };
 }
 
 test('part 2 renders once as a 9:16 cut with its own files, then is skipped while nothing changes', async () => {
@@ -119,8 +140,8 @@ test('a project without an episode is refused', async () => {
 
 test('the check runs on the project in the target aspect first: an error throws CheckFailed and nothing renders', async () => {
   const aspects: string[] = [];
-  const failing: Check = { run: (seen) => (aspects.push(`${seen.aspect().width()}x${seen.aspect().height()}`), { errors: [{ line: '', message: 'falha' }], warnings: [] }) };
-  const { renderer, written, ledger, run } = rig(failing);
+  const failing: Checker = { run: (seen) => (aspects.push(`${seen.aspect().width()}x${seen.aspect().height()}`), { errors: [{ line: '', message: 'falha' }], warnings: [] }) };
+  const { renderer, written, ledger, run } = rig({ check: failing });
   await assert.rejects(run({ part: 1 }), CheckFailed);
   await assert.rejects(run({ full: true }), CheckFailed);
   assert.deepEqual(aspects, ['1080x1920', '1920x1080']);
@@ -128,11 +149,41 @@ test('the check runs on the project in the target aspect first: an error throws 
 });
 
 test('the progress reaches the caller', async () => {
-  const { renderer } = rig();
-  const store = new InMemoryVoiceStore();
-  IDS.forEach((id) => store.records.set(id, voice(id)));
+  const { useCase } = rig();
   const fractions: number[] = [];
-  const useCase = new RenderEpisode({ build: new BuildTimeline({ store }), renderer, captions: { write: async () => undefined }, ledger: new InMemoryLedger() });
-  await useCase.run(FOLDER, project(), { target: { part: 1 }, onProgress: (fraction) => fractions.push(fraction) });
+  await useCase().run(FOLDER, project(), { target: { part: 1 }, onProgress: (fraction) => fractions.push(fraction) });
   assert.deepEqual(fractions, [0.5, 1]);
+});
+
+test('a media file edited in place (same path, new content) re-renders the output', async () => {
+  const { renderer, fingerprint, run } = rig();
+  await run({ part: 2 });
+  assert.equal((await run({ part: 2 })).skipped, true);
+  fingerprint.value = 'media-2';
+  assert.equal((await run({ part: 2 })).skipped, false);
+  assert.equal(renderer.calls, 2);
+  assert.deepEqual(fingerprint.asked.map(({ folder }) => folder), [FOLDER, FOLDER, FOLDER]);
+  assert.deepEqual(fingerprint.asked[0]!.props, renderer.rendered[0], 'the fingerprint covers the files of the very props rendered');
+});
+
+test('a new renderer version re-renders the output', async () => {
+  const { renderer, run } = rig();
+  await run({ full: true }, project(), { version: 'v1' });
+  assert.equal((await run({ full: true }, project(), { version: 'v1' })).skipped, true);
+  assert.equal((await run({ full: true }, project(), { version: 'v2' })).skipped, false);
+  assert.equal(renderer.calls, 2);
+});
+
+test('force renders even when the output is current', async () => {
+  const { renderer, run } = rig();
+  await run({ part: 1 });
+  assert.equal((await run({ part: 1 }, project(), { force: true })).skipped, false);
+  assert.equal(renderer.calls, 2);
+});
+
+test('the ledger records the output as soon as its video is written, before the captions', async () => {
+  const log: string[] = [];
+  const { run } = rig({ log });
+  await run({ part: 1 });
+  assert.deepEqual(log, ['render', 'record', 'captions']);
 });

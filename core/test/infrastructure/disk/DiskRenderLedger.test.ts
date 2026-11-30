@@ -14,7 +14,10 @@ async function project(name: string): Promise<string> {
   return folder;
 }
 
-const video = (folder: string, variant: string) => writeFile(join(folder, 'output', `video-${variant}.mp4`), 'mp4');
+const video = async (folder: string, variant: string) => {
+  await writeFile(join(folder, 'output', `video-${variant}.mp4`), 'mp4');
+  await writeFile(join(folder, 'output', `captions-${variant}.srt`), 'srt');
+};
 
 test('nothing recorded: not current', async () => {
   assert.equal(await new DiskRenderLedger().current(await project('empty'), { variant: 'part-1', hash: 'a' }), false);
@@ -50,4 +53,12 @@ test('a broken ledger file counts as nothing recorded', async () => {
   assert.equal(await ledger.current(folder, { variant: 'part-1', hash: 'a' }), false);
   await ledger.record(folder, { variant: 'part-1', hash: 'a' });
   assert.equal(await ledger.current(folder, { variant: 'part-1', hash: 'a' }), true);
+});
+
+test('without its captions file the output is not current (the captions are written after the record)', async () => {
+  const folder = await project('no-captions');
+  const ledger = new DiskRenderLedger();
+  await ledger.record(folder, { variant: 'part-1', hash: 'a' });
+  await writeFile(join(folder, 'output', 'video-part-1.mp4'), 'mp4');
+  assert.equal(await ledger.current(folder, { variant: 'part-1', hash: 'a' }), false);
 });

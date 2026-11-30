@@ -23,7 +23,8 @@ const exists = (path: string): Promise<boolean> => access(path).then(() => true,
 export class DiskRenderLedger implements RenderLedger {
   async current(folder: string, entry: RenderEntry): Promise<boolean> {
     const hashes = await hashesIn(folder);
-    return hashes[entry.variant] === entry.hash && exists(join(folder, outputFilesOf(entry.variant).video));
+    const { video, captions } = outputFilesOf(entry.variant);
+    return hashes[entry.variant] === entry.hash && (await exists(join(folder, video))) && exists(join(folder, captions));
   }
 
   async record(folder: string, entry: RenderEntry): Promise<void> {
