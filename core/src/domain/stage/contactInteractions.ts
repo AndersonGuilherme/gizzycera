@@ -1,5 +1,6 @@
 import type { PairJson, StageChanges, TouchJson } from '../script/StageElements.ts';
-import { kindIn, notOnStage, propIn } from './elementList.ts';
+import { closeMatches } from './closeMatches.ts';
+import { extraIdOf, kindIn, notOnStage, propIn } from './elementList.ts';
 import type { HandHold, StageOutcome, StageScene, StageStep } from './elementList.ts';
 import { heldAfterHug, heldWith, heldWithout } from './handHolds.ts';
 import { freeHoldHands, freeHug } from './linePairs.ts';
@@ -11,6 +12,15 @@ const unchanged = (stage: StageScene): StageOutcome => ({ scene: stage.scene });
 function inHandOf(stage: StageScene, prop: string, character: string): boolean {
   const at = propIn(stage.scene, prop)?.at;
   return at?.of === character && (at.anchor ?? 'hand') === 'hand';
+}
+
+/** Who is on stage: its characters and its extras. */
+const onStage = (stage: StageScene): string[] => [...stage.scene.characters.map(({ character }) => character), ...(stage.scene.extras ?? []).map(extraIdOf)];
+
+/** An id not on stage, with the ones on stage that look like it (a mistyped name). */
+function missingHere(stage: StageScene, id: string): StageOutcome {
+  const close = closeMatches(id, onStage(stage));
+  return close.length === 0 ? notOnStage(id) : { problem: `"${id}" não está em cena nesta fala (talvez: ${close.join(', ')})` };
 }
 
 const TOUCHABLE: ReadonlySet<string | undefined> = new Set(['character', 'extra']);
@@ -25,7 +35,7 @@ function touchMissing(stage: StageScene, event: TouchJson): string | undefined {
 /** A touch changes no state; its prop must be in the toucher's hand. */
 function touched(stage: StageScene, event: TouchJson): StageOutcome {
   const missing = touchMissing(stage, event);
-  if (missing !== undefined) return notOnStage(missing);
+  if (missing !== undefined) return missing === event.with ? notOnStage(missing) : missingHere(stage, missing);
   if (event.with !== undefined && !inHandOf(stage, event.with, event.by)) return { problem: `"${event.with}" não está na mão de ${event.by}` };
   return unchanged(stage);
 }
@@ -33,7 +43,7 @@ function touched(stage: StageScene, event: TouchJson): StageOutcome {
 /** Both characters of a pair must be on stage. */
 function paired(stage: StageScene, pair: readonly [string, string]): StageOutcome {
   const missing = missingOf(stage, pair.map((id) => [id, 'character'] as const));
-  return missing === undefined ? unchanged(stage) : notOnStage(missing);
+  return missing === undefined ? unchanged(stage) : missingHere(stage, missing);
 }
 
 const pairOf = (stage: StageScene, event: PairJson): StageOutcome => paired(stage, event.between);

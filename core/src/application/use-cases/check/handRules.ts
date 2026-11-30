@@ -5,7 +5,7 @@ import type { StageState } from '../../../domain/stage/StageState.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import type { Problem, ProjectRule } from './CheckRule.ts';
-import { stageWalk, type StagedLine } from './stageWalk.ts';
+import { stagedChanges, stageWalk, type StagedChange, type StagedLine } from './stageWalk.ts';
 
 /** A character who must hold a prop (by its id on stage). */
 type Grasp = Readonly<{ character: string; prop: string }>;
@@ -66,14 +66,26 @@ function graspMessages(hands: Hands, stages: readonly StageState[], grasp: Grasp
   ];
 }
 
+/** Who holds, gives, throws or catches with a hand already held (holding hands takes the facing one): it is not free. */
+function heldHands({ changes, stage }: StagedChange): string[] {
+  const free = changes.release === undefined ? stage : stage.apply({ release: changes.release });
+  const held = new Set(free.bonds().flat());
+  const busy = [changes.hold?.character, changes.give?.from, changes.give?.to, changes.throw?.character, ...catchers(changes, [stage]).map(({ character }) => character)];
+  return busy.filter((id) => id !== undefined && held.has(id)).map((id) => `${id} está de mãos dadas com essa mão`);
+}
+
 function lineProblems(hands: Hands, staged: StagedLine): Problem[] {
   const stages = [staged.before, staged.after];
   const grasps = [...sceneGrasps(staged), ...staged.changes.flatMap((changes) => changeGrasps(changes, stages))];
-  const messages = new Set(grasps.flatMap((grasp) => graspMessages(hands, stages, grasp)));
+  const held = stagedChanges(staged).flatMap(heldHands);
+  const messages = new Set([...grasps.flatMap((grasp) => graspMessages(hands, stages, grasp)), ...held]);
   return [...messages].map((message) => ({ line: staged.line.id(), message }));
 }
 
-/** Holding, giving, catching a throw and a prop placed at a hand need a character with hands and a prop with a grip. */
+/**
+ * Holding, giving, catching a throw and a prop placed at a hand need a character with hands, free (not holding someone's
+ * hand), and a prop with a grip.
+ */
 export function handRule(library: SceneLibrary, rigs: RigCatalog): ProjectRule {
   return (project) => stageWalk(project).flatMap((staged) => lineProblems({ project, library, rigs }, staged));
 }

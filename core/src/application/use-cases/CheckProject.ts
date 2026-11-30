@@ -18,6 +18,9 @@ import { heldPropRule } from './check/heldPropRules.ts';
 import { stageSpeedRule } from './check/stageSpeedRules.ts';
 import { musicAudienceRule, musicErrorRule } from './check/musicRules.ts';
 import type { MusicLibrary } from '../ports/MusicLibrary.ts';
+import { contactRule, contactWarningRule } from './check/contactRules.ts';
+import { contactTimingErrors, contactTimingWarnings } from './check/contactTimingRules.ts';
+import { contactTextCoverRule } from './check/contactFaceRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
@@ -58,13 +61,14 @@ export class CheckProject {
     const stage = { library, rigs };
     const musicRules = music ? { errors: [musicErrorRule(music)], warnings: [musicAudienceRule(music)] } : { errors: [], warnings: [] };
     this.#rules = {
-      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule, stageSpeedRule(stage), ...musicRules.errors],
+      projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule, stageSpeedRule(stage), ...musicRules.errors,
+        contactRule(rigs), contactTimingErrors(stage)],
       lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule],
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
-        handlingBeforeEntranceRule, ...musicRules.warnings,
+        handlingBeforeEntranceRule, ...musicRules.warnings, contactWarningRule, contactTimingWarnings(stage),
       ],
-      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage)],
+      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies)],
     };
   }
 

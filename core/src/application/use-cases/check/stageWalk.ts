@@ -69,3 +69,15 @@ export function addedProblems(staged: StagedLine): readonly string[] {
   const before = staged.before.problems();
   return staged.after.problems().slice(opening ? 0 : before.length);
 }
+
+/** One of a line's stage changes and the stage just before it (`StagedLine.before` with the earlier changes applied). */
+export type StagedChange = Readonly<{ changes: StageChanges; stage: StageState }>;
+
+/** The line's stage changes, each with the stage it applies to. */
+export function stagedChanges(staged: StagedLine): StagedChange[] {
+  const { list } = staged.changes.reduce<Readonly<{ stage: StageState; list: StagedChange[] }>>(
+    (walk, changes) => ({ stage: walk.stage.apply(changes), list: [...walk.list, { changes, stage: walk.stage }] }),
+    { stage: staged.before, list: [] },
+  );
+  return list;
+}

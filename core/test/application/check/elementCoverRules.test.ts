@@ -7,6 +7,10 @@ import { createLayoutRegistry } from '../../../src/domain/layout/defaultLayoutRe
 import type { Project } from '../../../src/domain/project/Project.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import type { Point } from '../../../src/domain/script/SceneElements.ts';
+import type { RigBody } from '../../../src/domain/character/BodyAnchors.ts';
+import { SceneLibraryFromCatalog } from '../../../src/presentation/props/SceneLibraryFromCatalog.ts';
+import { RigCatalogFromRegistry } from '../../../src/presentation/rigs/RigCatalogFromRegistry.ts';
+import { rigRegistry } from '../../../src/presentation/rigs/rigRegistry.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
 import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
 import { stageProject } from '../../doubles/stageProject.ts';
@@ -168,4 +172,30 @@ test('a held prop over another character’s head warns when that character is d
   // 9:16: pino stands behind (higher on the frame), drawn first
   assert.ok(holding('nina', '9:16').includes('1: objeto ball cobre a cabeça de pino'), holding('nina', '9:16').join('\n'));
   assert.ok(!holding('pino', '9:16').some((warning) => /cabeça de nina$/.test(warning)), holding('pino', '9:16').join('\n'));
+});
+
+// Task 12 (T7 ruling): the prop a touch is made with may lie on the touched one's nose and mouth, never on its eyes.
+const BEHIND = (target: string): ScenarioScene => ({
+  ...FIELD, characters: [{ character: 'nina', position: 'left' }, { character: target, position: { x: 0.7, y: 0.7 } }], props: [{ prop: 'flower', id: 'flower', at: { of: 'nina' } }],
+});
+const coverChecked = (project: Project, rigs: FakeRigCatalog | RigCatalogFromRegistry) =>
+  new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: new SceneLibraryFromCatalog() }).run(project).warnings.map(({ line, message }) => `${line}: ${message}`);
+
+test('a flower touching the nose of a character drawn behind its holder does not cover its head (the touch\'s own gesture)', () => {
+  const cast = [{ id: 'nina', rig: 'gizzy' }, { id: 'fofo', rig: 'gizzy', parameters: { species: 'werewolf' } }];
+  const project = stageProject([{ scene: BEHIND('fofo'), touch: { by: 'nina', target: 'fofo', kind: 'tickle', with: 'flower' } }, {}, {}], { cast });
+  assert.ok(!coverChecked(project, new RigCatalogFromRegistry(rigRegistry)).some((warning) => /cobre a cabeça de fofo/.test(warning)));
+});
+
+/** The test rig with a face whose eyes reach down to its nose (y 15). */
+class EyedRigCatalog extends FakeRigCatalog {
+  override body(rigId: string): RigBody | undefined {
+    const body = super.body(rigId);
+    return rigId === 'test' && body ? { ...body, face: { x: 35, y: 8, width: 30, height: 25 } } : body;
+  }
+}
+
+test('a touching flower over the eyes still covers the head', () => {
+  const project = stageProject([{ scene: BEHIND('pino'), touch: { by: 'nina', target: 'pino', kind: 'tickle', with: 'flower' } }, {}, {}]);
+  assert.ok(coverChecked(project, new EyedRigCatalog()).includes('1: objeto flower cobre a cabeça de pino'), coverChecked(project, new EyedRigCatalog()).join('\n'));
 });

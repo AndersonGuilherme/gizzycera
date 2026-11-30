@@ -1,4 +1,3 @@
-import type { Box } from '../../../domain/layout/Box.ts';
 import { CAPTION_LABEL } from '../../../domain/caption/captionLayouts.ts';
 import { Boxes } from '../../../domain/layout/Boxes.ts';
 import { framedBox } from '../../../domain/layout/framedBox.ts';
@@ -16,6 +15,7 @@ import type { LineRule, PlacedLine } from './CheckRule.ts';
 import { endFraming, figuresOf } from './coverRules.ts';
 import { runTextBoxesOf, type LayoutDependencies } from './layoutRule.ts';
 import { estimatedRuns, type EstimatedRun } from './stageTracks.ts';
+import { touchCovers, type Covers, type Head } from './touchingPropCover.ts';
 import { changesOf } from './stageWalk.ts';
 
 type ElementDependencies = Readonly<{ rigs: RigCatalog; library: SceneLibrary }>;
@@ -77,7 +77,6 @@ function framedCovers({ project, line }: PlacedLine, elements: readonly ElementB
   return elements.flatMap(({ box }) => upper.overlapping(framedBox(box, framing, project.aspect())).map((text) => `${text.label} cobre o ${box.label}`));
 }
 
-type Head = Readonly<{ id: string; head: Box }>;
 
 // The animal extras' heads, judged as the characters' are (a cast animal is already a figure).
 const animalHeads = (elements: readonly ElementBox[]): Head[] => elements.flatMap(({ id, head }) => (head ? [{ id, head }] : []));
@@ -102,8 +101,8 @@ function headsUnder(element: ElementBox, heads: readonly Head[], order: readonly
   return heads.filter(({ id }) => id !== element.holder && before(id));
 }
 
-function coveredHeads(elements: readonly ElementBox[], heads: readonly Head[], order: readonly string[]): string[] {
-  return elements.flatMap((element) => headsUnder(element, heads, order).filter(({ head }) => head.overlaps(element.box)).map(({ id }) => `${element.box.label} cobre a cabeça de ${id}`));
+function coveredHeads(elements: readonly ElementBox[], heads: readonly Head[], drawn: Readonly<{ order: readonly string[]; covers: Covers }>): string[] {
+  return elements.flatMap((element) => headsUnder(element, heads, drawn.order).filter((head) => drawn.covers(element, head)).map(({ id }) => `${element.box.label} cobre a cabeça de ${id}`));
 }
 
 /**
@@ -121,8 +120,8 @@ export function elementCoverRule(dependencies: LayoutDependencies & ElementDepen
     const covered = elements.flatMap(({ box }) => texts.overlapping(box).map((text) => `${text.label} cobre o ${box.label}`));
     const spots = standingSpots(project, measured);
     const heads: Head[] = [...figuresOf(project, spots, dependencies.rigs), ...animalHeads(elements)];
-    const order = drawOrder(spots, measured.view);
-    return [...new Set([...covered, ...framedCovers(placed, elements, texts), ...coveredHeads(elements, heads, order)])];
+    const drawn = { order: drawOrder(spots, measured.view), covers: touchCovers({ project, measured, facts: dependencies }) };
+    return [...new Set([...covered, ...framedCovers(placed, elements, texts), ...coveredHeads(elements, heads, drawn)])];
   };
 }
 

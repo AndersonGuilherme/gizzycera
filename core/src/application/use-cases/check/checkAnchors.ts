@@ -94,7 +94,7 @@ export type StageFacts = Readonly<{ library: SceneLibrary; rigs: RigCatalog }>;
 export const animalStances = (rigs: RigCatalog): AnimalStances => (animal) => rigs.stance(animal.rig, animal.parameters);
 
 /** Each character's body on its spot in the scene, held 'neutral' like its hands (what another character's hand reaches). */
-function checkBodies(project: Project, scene: ScenarioScene, rigs: RigCatalog): NonNullable<StageContext['bodyOf']> {
+export function checkBodies(project: Project, scene: ScenarioScene, rigs: RigCatalog): NonNullable<StageContext['bodyOf']> {
   const figures = figuresOf(project, scene, rigs);
   return (character, posture) => {
     const figure = figures.get(character);
