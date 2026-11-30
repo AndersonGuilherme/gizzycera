@@ -12,6 +12,7 @@
     "pino"
   ],
   "audience": "kids",
+  "pacing": "calm",
   "voice": {
     "provider": "qwen",
     "model": "1.7b"

@@ -20,7 +20,7 @@ export type EstimatedRun = Readonly<{ lines: readonly Line[]; base: ScenarioScen
 type Open = Readonly<{ lines: Line[]; base: ScenarioScene }>;
 
 // The beats fall at the fractions of their [span]s (in the pronunciation when it has them, as `Beats` reads them).
-function beatFractions(line: Line): number[] {
+export function beatFractions(line: Line): number[] {
   const pronunciation = line.markedPronunciation() ?? '';
   return BeatText.of(BeatText.hasBeats(pronunciation) ? pronunciation : line.text()).fractions();
 }

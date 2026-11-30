@@ -72,3 +72,12 @@ test('a project with no shot, pacing or audience gets no shot problem', () => {
   none(listed([...all.errors, ...all.warnings]), 'plano');
   none(listed(all.warnings), 'cortes automáticos');
 });
+
+test('a beat shot is judged where its beat falls: whoever has walked in by then is on stage', () => {
+  const enter = { moves: [{ who: 'b', path: 'enter-right' }] };
+  const text = 'Olha só [a] quem vem chegando [b] por ali agora mesmo [c] com muita pressa hoje';
+  const beats = (shot: ShotTestLine['shot']) => [enter, {}, { shot }] as ShotTestLine['beats'];
+  const lines = (extra: ShotTestLine): ShotTestLine[] => [{ speaker: 'a', scene: PAIR }, { speaker: 'a', text, ...extra }];
+  assert.deepEqual(errorsOf(lines({ beats: beats({ type: 'close', who: 'b' }) })), []);
+  has(errorsOf(lines({ shot: { type: 'close', who: 'b' }, beats: [enter] })), '2: plano "close": "b" não está em cena nesta fala');
+});
