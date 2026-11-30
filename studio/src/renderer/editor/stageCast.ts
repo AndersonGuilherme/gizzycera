@@ -70,6 +70,32 @@ export const charactersOn = (line: LineJson, scene: unknown, cast: readonly Memb
 /** The characters on stage with hands: only they hold, give and throw. */
 export const handsOn = (line: LineJson, scene: unknown, cast: readonly Member[]): readonly string[] => castOn(stageOf(line, scene), cast, (member) => member.hands === true);
 
+/** The characters on stage with arms (the rigs with hands): only they touch, high-five, hold hands and hug. */
+export const armedOn = handsOn;
+/** What a touch can reach during the line: the characters with a body, then the extras (animals) on stage. */
+export const touchableOn = (line: LineJson, scene: unknown, cast: readonly Member[]): readonly string[] =>
+  [...charactersOn(line, scene, cast), ...stageElementsOf(line, scene).filter(({ kind }) => kind === 'animal').map(({ id }) => id)];
+
+type Holding = ReadonlyMap<string, string>;
+// Who holds each prop after a line: a hold puts it in a hand, a give in the receiver's, a throw sends it off.
+const HANDLING: Readonly<Record<'hold' | 'give' | 'throw', (holding: Map<string, string>, change: Json) => unknown>> = {
+  hold: (holding, { character, prop }) => holding.set(String(prop), String(character)),
+  give: (holding, { to, prop }) => holding.set(String(prop), String(to)),
+  throw: (holding, { prop }) => holding.delete(String(prop)),
+};
+
+const heldAfter = (holding: Holding, line: LineJson): Holding => {
+  const next = new Map(holding);
+  Object.entries(HANDLING).forEach(([field, handle]) => typeof line[field] === 'object' && line[field] !== null && handle(next, line[field] as Json));
+  return next;
+};
+
+/** The props `who` holds while the line plays: what the scene's lines down to this one put in its hand and left there. */
+export function heldBy(lines: readonly LineJson[], index: number, who: string | undefined): readonly string[] {
+  const holding = lines.slice(sceneAt(lines, index)?.index ?? index, index + 1).reduce(heldAfter, new Map<string, string>());
+  return [...holding].flatMap(([prop, holder]) => (holder === who ? [prop] : []));
+}
+
 /** What can move during the line: the elements on stage for it, then the characters with a body. */
 export const movableIds = (line: LineJson, scene: unknown, cast: readonly Member[]): readonly string[] =>
   [...stageElementsOf(line, scene).map(({ id }) => id), ...charactersOn(line, scene, cast)];

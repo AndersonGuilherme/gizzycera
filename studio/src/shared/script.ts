@@ -54,4 +54,7 @@ export type Vocabulary = Readonly<{
   lights: readonly string[];
   propLayers: readonly string[];
   windSides: readonly string[];
+  /** How a touch reaches (`tickle`, `poke`, `touch`, `pat`) and the body points it can reach. */
+  touchKinds: readonly string[];
+  bodyAnchors: readonly string[];
 }>;

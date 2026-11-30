@@ -1,8 +1,10 @@
 // The T29 part of the smoke test: "Neste momento" in the Script tab. On the W3 story's line 01 (the scenario with the
 // rehearsal ball and the T28 kite), the kite arcs to the sky with its safe minimum shown before any duration is typed,
-// a character throws a prop, the lights go dim, and a duration typed under the minimum is raised to it.
-import { readFile } from 'node:fs/promises';
+// a character throws a prop, the lights go dim, and a duration typed under the minimum is raised to it. Then, on a copy
+// of the Fofo example, Nina tickles Fofo ("toca", a contact with its preview).
+import { cp, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
 import { choose, openLine, type Context } from './scriptSteps.ts';
@@ -55,7 +57,39 @@ async function throwAndLights({ page, home }: Context): Promise<void> {
   await until(async () => (await firstLine(home)).lights === 'dim', 'the lights go dim on line 01');
 }
 
-/** A move with its safe minimum, a throw and dim lights on line 01; a duration under the minimum becomes the minimum. */
+const FOFO_EXAMPLE = fileURLToPath(new URL('../../core/examples/sneeze-kite/pt-BR', import.meta.url));
+const FOFO = (home: string) => join(home, 'Gizzycera', 'projetos', 'segredo-do-fofo');
+type FofoLine = Readonly<{ scene?: { characters?: { character: string }[] }; touch?: unknown }>;
+const fofoLines = async (home: string): Promise<FofoLine[]> => (JSON.parse(await readFile(join(FOFO(home), 'script.json'), 'utf8')) as { lines: FofoLine[] }).lines;
+const withBoth = (line: FofoLine) => ['nina', 'fofo'].every((id) => line.scene?.characters?.some(({ character }) => character === id));
+
+// A copy of the Fofo example (without its renders and voices): on the first line with Nina and Fofo on stage, "toca"
+// Nina → Fofo, a tickle; script.json gets its `touch` and the row shows the contact's still.
+async function fofoTickle({ page, shoot, home }: Context): Promise<void> {
+  await cp(FOFO_EXAMPLE, FOFO(home), { recursive: true, filter: (source) => !/[/\\](output|voice)$/.test(source) });
+  const index = (await fofoLines(home)).findIndex(withBoth);
+  assert.ok(index >= 0, 'the Fofo example has a line with Nina and Fofo on stage');
+  await page.click('[data-testid="go-home"]');
+  await page.click('[data-testid="project-segredo-do-fofo"] [data-testid="project-open"]');
+  await page.until('[data-testid="check-report"]');
+  await openLine(page, index);
+  await page.evaluate(`document.querySelector('[data-testid="moment-${index}"]').open = true`);
+  await choose(page, `[data-testid="touch-by-${index}"]`, 'nina');
+  await choose(page, `[data-testid="touch-target-${index}"]`, 'fofo');
+  await choose(page, `[data-testid="touch-kind-${index}"]`, 'tickle');
+  const touch = async () => JSON.stringify((await fofoLines(home))[index]?.touch);
+  await until(async () => (await touch()) === JSON.stringify({ by: 'nina', target: 'fofo', kind: 'tickle' }), 'Nina tickles Fofo in script.json');
+  assert.match(await readFile(join(FOFO(home), 'script.json'), 'utf8'), /"touch"/);
+  await page.until(`[data-testid="contact-preview-touch-${index}"]`);
+  await page.until('[data-testid="save-status"][data-status="saved"]');
+  await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 860, deviceScaleFactor: 1, mobile: false });
+  await page.evaluate(`document.querySelector('[data-testid="elements-${index}"]').open = false; document.body.style.paddingBottom = '900px'; document.querySelector('[data-testid="touch-${index}"]').scrollIntoView({ block: 'start' }); window.scrollBy(0, -90)`);
+  await new Promise((done) => setTimeout(done, 1500));
+  await shoot(page, 'vivos-05b-cosquinha');
+  await page.evaluate(`document.body.style.paddingBottom = ''`);
+}
+
+/** A move with its safe minimum, a throw and dim lights on line 01; a duration under the minimum becomes the minimum; a tickle. */
 export async function stageMoment(context: Context): Promise<void> {
   const { page, shoot, home } = context;
   await page.click('[data-testid="go-home"]');
@@ -84,6 +118,7 @@ export async function stageMoment(context: Context): Promise<void> {
   await page.click('[data-testid="move-use-minimum-0-kite"]');
   await until(async () => (await kiteMove(home))?.duration === Number(farther), `"usar ${farther} s" raises the duration`);
   await page.until('[data-testid="save-status"][data-status="saved"]');
+  await fofoTickle(context);
   await page.click('[data-testid="go-home"]');
   await page.click('[data-testid="project-um-robo-aprende-a-cozinhar"] [data-testid="project-open"]');
   await page.until('[data-testid="check-report"]');

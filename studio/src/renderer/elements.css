@@ -46,3 +46,7 @@
 /* The hint keeps its room (up to two lines), so the row does not jump as it changes. */
 .move-hint { min-height: 2.7em; line-height: 1.35; }
 .move-duration .chalk-input.seconds { width: 100%; }
+/* A contact's still beside its row, 1.2 s into the reach. */
+.contact-preview { margin: 0; flex: none; border-radius: 8px; overflow: hidden; border: 2px solid var(--line-strong); background: var(--slate-deep); }
+.contact-preview.wide { width: 160px; aspect-ratio: 16 / 9; }
+.contact-preview.tall { width: 90px; aspect-ratio: 9 / 16; }

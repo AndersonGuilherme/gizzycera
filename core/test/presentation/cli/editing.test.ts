@@ -12,6 +12,8 @@ test('the editor vocabulary comes from the domain lists', () => {
   assert.ok(vocabulary.elementPositions.includes('sky-left'));
   assert.ok(vocabulary.paths.includes('fly-across'));
   assert.deepEqual([vocabulary.lights, vocabulary.propLayers, vocabulary.windSides], [['on', 'dim', 'off'], ['behind', 'front'], ['left', 'right']]);
+  assert.deepEqual(vocabulary.touchKinds, ['tickle', 'poke', 'touch', 'pat']);
+  assert.ok(vocabulary.bodyAnchors.includes('head-top'));
 });
 
 test('the rigs whose characters have hands (to hold, give and throw): the people, not the animal body plans', () => {

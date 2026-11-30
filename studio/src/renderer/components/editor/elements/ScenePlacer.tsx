@@ -14,11 +14,11 @@ type Aspect = '9:16' | '16:9';
 /** `name`/`point`: the chosen element and where it stands now (a point of the frame); `place` moves it. */
 type Props = Readonly<{ index: number; name?: string; point?: Point; place: (point: Point) => void }>;
 
-const SIZES: Readonly<Record<Aspect, Readonly<{ width: number; height: number }>>> = { '9:16': { width: 1080, height: 1920 }, '16:9': { width: 1920, height: 1080 } };
-const SHAPES: Readonly<Record<Aspect, string>> = { '9:16': 'tall', '16:9': 'wide' };
+export const SIZES: Readonly<Record<Aspect, Readonly<{ width: number; height: number }>>> = { '9:16': { width: 1080, height: 1920 }, '16:9': { width: 1920, height: 1080 } };
+export const SHAPES: Readonly<Record<Aspect, string>> = { '9:16': 'tall', '16:9': 'wide' };
 
 // The lines the preview depends on, the same array while none of them changed (an edit elsewhere draws nothing again).
-function useSceneRun(lines: readonly LineJson[], index: number): readonly LineJson[] {
+export function useSceneRun(lines: readonly LineJson[], index: number): readonly LineJson[] {
   const kept = useRef<readonly LineJson[]>([]);
   const run = sceneRunOf(lines, index);
   const same = run.length === kept.current.length && run.every((line, at) => line === kept.current[at]);

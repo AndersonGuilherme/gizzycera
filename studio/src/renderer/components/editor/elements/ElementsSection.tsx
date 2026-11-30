@@ -6,6 +6,7 @@ import { elementsOf, namesLanguageOf, sceneAt, withElementPatch, withoutElement,
 import { isScene } from '../../../editor/sceneTemplates.ts';
 import { useEditorTools } from '../EditorContext.ts';
 import { useLine } from '../lineAccess.ts';
+import { ContactFields } from './ContactFields.tsx';
 import { ElementGallery } from './ElementGallery.tsx';
 import { ElementRow } from './ElementRow.tsx';
 import { InteractionFields } from './InteractionFields.tsx';
@@ -84,7 +85,7 @@ function ElementList(props: ListProps) {
   );
 }
 
-const MOMENT_FIELDS = ['moves', 'hold', 'give', 'throw', 'point', 'wind', 'lights', 'open'];
+const MOMENT_FIELDS = ['moves', 'hold', 'give', 'throw', 'point', 'wind', 'lights', 'open', 'touch', 'highFive', 'holdHands', 'release', 'hug'];
 
 // "Neste momento": starts open on a line that already makes something happen; then the person opens and closes it.
 function MomentFold({ index }: Readonly<{ index: number }>) {
@@ -98,6 +99,7 @@ function MomentFold({ index }: Readonly<{ index: number }>) {
       <div className="moment-groups">
         <MoveFields moment={moment} index={index} />
         <InteractionFields moment={moment} index={index} />
+        <ContactFields moment={moment} index={index} />
         <ReactionFields moment={moment} index={index} />
       </div>
     </details>

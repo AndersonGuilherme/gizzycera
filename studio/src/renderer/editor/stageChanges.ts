@@ -5,7 +5,7 @@ import { idOf, isScenario, listOf, withElementPatch, withKey, type Json } from '
 
 export { awayIdsAt, charactersOn, handsOn, holdableIds, lightableIds, movableIds, openableIds, stageElementsOf, stageSceneAt } from './stageCast.ts';
 
-export type StageField = 'moves' | 'hold' | 'give' | 'throw' | 'point' | 'wind' | 'lights' | 'open';
+export type StageField = 'moves' | 'hold' | 'give' | 'throw' | 'point' | 'wind' | 'lights' | 'open' | 'touch' | 'highFive' | 'holdHands' | 'release' | 'hug';
 /** A move as the script writes it (`duration` in seconds; none: the engine's safe, comfortable pace). */
 export type MoveJson = Readonly<{ who: string; path: string; to?: unknown; duration?: number }>;
 
