@@ -67,7 +67,7 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  // Measured 18 210 with the in-story screens (phone, message, news: about 1 200 characters, shared under "$defs" as "screen"); 16 984 with the series title card (its background shares the "background" def) (16 427 with the shot shared under "$defs"; 16 638 before sharing it, 16 092 before the shot existed).
+  // Measured 18 210 with the in-story screens (about 1 200 for the "screen" def); 16 984 with the series title card (its background shares the "background" def) (16 427 with the shot shared under "$defs"; 16 638 before sharing it, 16 092 before the shot existed).
   assert.ok(reference.length < 18_500, `${reference.length}`);
   assert.ok(reference.includes('"tickle"') && reference.includes('"between"'), 'the touch and pair fields are in the reference');
   // What a line, a scene and a beat share is written once and referred to by name.

@@ -43,3 +43,11 @@ test('9:16: a screen without room above the caption is an overlap error', () => 
   const report = check(stageProject([{ scene: { ...scene, hud } }], { aspect: '9:16' }));
   assert.ok(messages(report.errors).some((error) => /tela \(.+\)/.test(error)), messages(report.errors).join('\n'));
 });
+
+test('9:16: a full phone over one character shrinks to clear the head: no error and no warning about a face', () => {
+  const bubbles = (['them', 'me', 'them', 'me'] as const).map((from) => ({ from, text: 'x'.repeat(60) }));
+  const scene = sceneWith({ kind: 'phone', video: { title: 'T' }, bubbles }, 'right');
+  const report = check(stageProject([{ scene: { ...scene, characters: [{ character: 'nina', position: 'center' }] } }], { aspect: '9:16' }));
+  assert.deepEqual(messages(report.errors), []);
+  assert.deepEqual(messages(report.warnings).filter((warning) => /cobre a cabeça/.test(warning)), []);
+});

@@ -2,6 +2,7 @@ import { useState, type ComponentProps, type FC } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { Framing, type FramingData } from '../../../domain/camera/Framing.ts';
 import { BackgroundSource } from '../../../domain/scenario/BackgroundSource.ts';
+import { screenOptionsOf } from '../../../domain/scenario/ScreenLayout.ts';
 import { SceneCamera } from '../../../domain/scenario/SceneCamera.ts';
 import type { Spot } from '../../../domain/scenario/Placement.ts';
 import type { Background, ScenarioScene } from '../../../domain/script/Scene.ts';
@@ -43,7 +44,7 @@ const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: 
   return (
     <>
       {scene.hud && <HudView hud={scene.hud} aspect={aspect} />}
-      {scene.screen && <ScreenView screen={scene.screen} aspect={aspect} frame={frame.value()} hud={scene.hud !== undefined} />}
+      {scene.screen && <ScreenView screen={scene.screen} aspect={aspect} frame={frame.value()} options={screenOptionsOf(scene, aspect)} />}
       {highlight && <BigTextView scene={{ ...scene, highlight }} aspect={aspect} frame={frame} />}
     </>
   );
