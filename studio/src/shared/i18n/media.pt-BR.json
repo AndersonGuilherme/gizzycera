@@ -28,6 +28,7 @@
   "voices.noKey": "Falta a chave de {provider}: adicione em Configurações › Contas de IA.",
   "cast.paidSampleTitle": "Ouvir uma amostra paga?",
   "cast.paidSampleBody": "{provider} cobra cada amostra nova na sua conta (pelo número de caracteres da frase). Uma amostra já ouvida toca de novo sem custo.",
+  "cast.paidSampleBodyGemini": "Gerar esta amostra usa a sua chave do Gemini e é cobrado pelo áudio gerado.",
   "cast.paidSampleConfirm": "Ouvir e pagar",
   "voices.paidTitle": "Gerar as vozes com {provider}?",
   "voices.paidBody": "{provider} é um serviço pago: as falas pendentes custam {cost}, cobrados na sua conta.",

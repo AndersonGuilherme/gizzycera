@@ -54,6 +54,11 @@ test('the settings come from the environment, with the motor defaults and the mo
   assert.equal(externalSettings({ GIZZY_GEMINI_VOICE_MODEL: 'gemini-x-tts' }).geminiModel, 'gemini-x-tts');
 });
 
+test('a blank model variable counts as unset: the motor name, then the default', () => {
+  const blank = externalSettings({ GIZZY_GEMINI_VOICE_MODEL: '  ', GIZZY_FISH_MODEL: '', FISH_MODEL: 's2', GIZZY_ELEVENLABS_MODEL: '\t' });
+  assert.deepEqual([blank.geminiModel, blank.fishModel, blank.elevenLabsModel], ['gemini-3.8-flash-tts', 's2', 'eleven_multilingual_v2']);
+});
+
 test('the key comes from the environment first, then from ~/.config/gizzycera/<service>.key (trimmed)', () => {
   const home = mkdtempSync(join(tmpdir(), 'gizzy-home-'));
   mkdirSync(join(home, '.config', 'gizzycera'), { recursive: true });

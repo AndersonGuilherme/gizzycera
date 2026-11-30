@@ -28,6 +28,7 @@
   "voices.noKey": "No {provider} key: add it in Settings › AI accounts.",
   "cast.paidSampleTitle": "Play a paid sample?",
   "cast.paidSampleBody": "{provider} charges your account for each new sample (by the sentence's characters). A sample already heard plays again at no cost.",
+  "cast.paidSampleBodyGemini": "This sample uses your Gemini key and is charged by the audio made.",
   "cast.paidSampleConfirm": "Play and pay",
   "voices.paidTitle": "Make the voices with {provider}?",
   "voices.paidBody": "{provider} is a paid service: the pending lines cost {cost}, charged to your account.",
