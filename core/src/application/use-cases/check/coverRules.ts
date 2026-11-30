@@ -63,7 +63,7 @@ export function scenarioCoverRule(dependencies: CoverDependencies): LineRule {
     const { project, line } = placed;
     const scene = line.scene();
     if (scene?.type !== 'scenario') return [];
-    const spots = spotsOr(() => Placement.for(scene.characters, project.aspect()));
+    const spots = spotsOr(() => Placement.for(scene.characters, project.aspect(), scene.together));
     const figures = figuresOf(project, spots, dependencies.rigs);
     const texts = textsOr(dependencies, placed);
     const framing = endFraming(scene);

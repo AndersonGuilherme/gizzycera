@@ -13,7 +13,7 @@ import type { LayoutRegistry } from './LayoutRegistry.ts';
  * characters or a camera target out of the scene become `check` errors.
  */
 export function scenarioBoxes(scene: ScenarioScene, aspect: AspectRatio): Boxes {
-  const spots = Placement.for(scene.characters, aspect);
+  const spots = Placement.for(scene.characters, aspect, scene.together);
   SceneCamera.of(scene.camera, { spots, aspect });
   const hud = scene.hud ? HudLayout.for(scene.hud, aspect).boxes() : Boxes.empty();
   const { highlight } = scene;

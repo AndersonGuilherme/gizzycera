@@ -109,3 +109,7 @@ test('only a high-five takes a pop', () => {
   assert.equal(line({ highFive: { ...pair, pop: 'yes' } }).success, false);
   assert.equal(line({ hug: pair }).success, false);
 });
+
+test('a scenario written with "together" is rejected: the scene line sets it', () => {
+  assert.equal(scenario({ together: [['nina', 'fofo']] }).success, false);
+});

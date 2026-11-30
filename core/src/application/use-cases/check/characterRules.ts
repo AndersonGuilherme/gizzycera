@@ -59,7 +59,7 @@ export function scenarioFrameRule(rigs: RigCatalog): LineRule {
   return ({ project, line }) => {
     const scene = line.scene();
     if (scene?.type !== 'scenario') return [];
-    return outOfFrame(project, spotsOr(() => Placement.for(scene.characters, project.aspect())), rigs);
+    return outOfFrame(project, spotsOr(() => Placement.for(scene.characters, project.aspect(), scene.together)), rigs);
   };
 }
 

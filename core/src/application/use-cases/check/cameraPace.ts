@@ -28,7 +28,7 @@ function skipped(error: unknown): number {
 function minimumSeconds(project: Project, scene: ScenarioScene): number {
   try {
     const aspect = project.aspect();
-    return SceneCamera.of(scene.camera, { spots: Placement.for(scene.characters, aspect), aspect }, project.motion()).minimumSeconds();
+    return SceneCamera.of(scene.camera, { spots: Placement.for(scene.characters, aspect, scene.together), aspect }, project.motion()).minimumSeconds();
   } catch (error) {
     return skipped(error);
   }

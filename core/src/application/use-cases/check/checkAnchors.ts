@@ -71,7 +71,7 @@ function figureOf(project: Project, spot: Spot, rigs: RigCatalog): Figure | unde
  * are its rig body's. Nothing for a character without a body.
  */
 function figuresOf(project: Project, scene: ScenarioScene, rigs: RigCatalog): ReadonlyMap<string, Figure> {
-  const spots = spotsOr(() => Placement.for(scene.characters, project.aspect()));
+  const spots = spotsOr(() => Placement.for(scene.characters, project.aspect(), scene.together));
   return new Map(spots.flatMap((spot) => {
     const figure = figureOf(project, spot, rigs);
     return figure === undefined ? [] : [[spot.character, figure] as const];

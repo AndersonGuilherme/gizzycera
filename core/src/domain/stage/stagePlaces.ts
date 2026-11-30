@@ -24,7 +24,7 @@ function unlessDomainError(error: unknown): undefined {
 
 function placedTogether(stage: StageScene): Spot[] | undefined {
   try {
-    return Placement.for(stage.scene.characters, stage.aspect);
+    return Placement.for(stage.scene.characters, stage.aspect, stage.scene.together);
   } catch (error) {
     return unlessDomainError(error);
   }

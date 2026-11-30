@@ -63,7 +63,7 @@ export class BigTextLayout {
 
   /** The big text of a scenario, clear of its HUD and of the heads of its characters on their spots (the shared rig frame). */
   static inScene(scene: ScenarioScene & Readonly<{ highlight: BigText }>, aspect: AspectRatio): BigTextDrawing {
-    const heads = Placement.for(scene.characters, aspect).map((spot) => Stance.standard().headBoxFor(spot));
+    const heads = Placement.for(scene.characters, aspect, scene.together).map((spot) => Stance.standard().headBoxFor(spot));
     const hud = scene.hud ? HudLayout.for(scene.hud, aspect).boxes() : Boxes.empty();
     return BigTextLayout.for(scene.highlight, aspect, { texts: hud, heads: Boxes.of(heads) });
   }

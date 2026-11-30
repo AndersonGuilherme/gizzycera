@@ -14,6 +14,9 @@ export type CharacterInScene = Readonly<{
   direction?: (typeof DIRECTIONS)[number];
 }>;
 
+/** Two characters in an interaction (a touch, a high-five, holding hands or a hug). */
+export type Pair = readonly [string, string];
+
 /** A scenario image to make with an image AI: what to show and, optionally, a style other than the project's. */
 export type BackgroundRequest = Readonly<{ prompt: string; style?: ImageStyle }>;
 
@@ -39,6 +42,8 @@ export type ScenarioScene = Readonly<{
   extras?: readonly ExtraInScene[];
   lights?: StageLight;
   wind?: WindJson;
+  /** The interacting pairs of the scene's line (9:16 stands them side by side): set from the line, never written by hand. */
+  together?: readonly Pair[];
 }>;
 
 export type Scene = ScenarioScene | LessonScene;

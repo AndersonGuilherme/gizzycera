@@ -49,7 +49,7 @@ function changedView(project: Project, line: Line, facts: StageFacts): LineView 
 
 /** Each character of the run's scene where it stands in the view: moved by the stage, turned to where it points. */
 export function standingSpots(project: Project, { run, view }: LineView): Spot[] {
-  const spots = spotsOr(() => Placement.for(run.base.characters, project.aspect()));
+  const spots = spotsOr(() => Placement.for(run.base.characters, project.aspect(), run.base.together));
   return spots.map((spot) => {
     const shift = view.shifts.find(({ character }) => character === spot.character);
     const pointing = view.pointing.find(({ character }) => character === spot.character);

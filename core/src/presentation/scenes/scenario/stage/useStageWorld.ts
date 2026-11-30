@@ -15,8 +15,8 @@ const clockOf = (props: SceneProps<ScenarioScene>): StageClock => ({ frame: prop
  * the run's base spots, which the camera aims at (the figures stand on them, even after someone walks off).
  */
 export function useStageWorld(props: SceneProps<ScenarioScene>) {
-  const characters = (props.stage?.base ?? props.scene).characters;
-  const spots = useMemo(() => Placement.for(characters, props.aspect), [characters, props.aspect.text()]);
+  const { characters, together } = props.stage?.base ?? props.scene;
+  const spots = useMemo(() => Placement.for(characters, props.aspect, together), [characters, together, props.aspect.text()]);
   const staged = useStage(props, spots);
   const figures = drawnFigures(spots, staged, props);
   const view = reachedProps(staged, figures);

@@ -4,6 +4,7 @@ import { BeatText } from '../timeline/BeatText.ts';
 import type { MusicChoice } from '../music/MusicSettings.ts';
 import type { Chapter } from './Chapter.ts';
 import type { Scene } from './Scene.ts';
+import { withTogether } from './scenePairs.ts';
 import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
 
 export const GAZES = ['camera', 'other', 'content'] as const;
@@ -98,9 +99,11 @@ export class Line {
     return this.#data.reaction;
   }
 
-  /** Absent: the line inherits the previous scene. */
+  /** Absent: the line inherits the previous scene. A scenario carries the line's interacting pairs as `together`. */
   scene(): Scene | undefined {
-    return this.#data.scene;
+    const { scene } = this.#data;
+    if (scene?.type !== 'scenario') return scene;
+    return withTogether(scene, [this.stageChanges(), ...this.beats()]);
   }
 
   beats(): readonly Beat[] {
