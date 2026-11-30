@@ -11,6 +11,7 @@ import {
   bigTextSchema,
   hudSchema,
 } from './sceneElementSchemas.ts';
+import { screenSchema } from './screenSchema.ts';
 import { extraInSceneSchema, lightsSchema, propInSceneSchema, windSchema } from './stageSchemas.ts';
 import { characterIdSchema, nonEmptyText } from './refinements.ts';
 
@@ -46,6 +47,7 @@ const scenarioSchema = z
     extras: z.array(extraInSceneSchema).optional(),
     lights: lightsSchema.optional(),
     wind: windSchema.optional(),
+    screen: screenSchema.optional(),
   })
   .strict();
 

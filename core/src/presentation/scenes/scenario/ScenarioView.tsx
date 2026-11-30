@@ -14,6 +14,7 @@ import { CameraPlane } from './CameraPlane.tsx';
 import { CharactersInScene } from './CharactersInScene.tsx';
 import { EffectsView } from './EffectsView.tsx';
 import { HudView } from './HudView.tsx';
+import { ScreenView } from './ScreenView.tsx';
 import { ContactSounds } from './stage/ContactSounds.tsx';
 import { LightsView } from './stage/LightsView.tsx';
 import { GlowLayer, PropsLayer, type PropsLayerProps } from './stage/PropsLayer.tsx';
@@ -42,6 +43,7 @@ const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: 
   return (
     <>
       {scene.hud && <HudView hud={scene.hud} aspect={aspect} />}
+      {scene.screen && <ScreenView screen={scene.screen} aspect={aspect} frame={frame.value()} hud={scene.hud !== undefined} />}
       {highlight && <BigTextView scene={{ ...scene, highlight }} aspect={aspect} frame={frame} />}
     </>
   );

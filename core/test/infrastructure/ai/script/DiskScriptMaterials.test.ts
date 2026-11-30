@@ -67,11 +67,11 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  // Measured 16 984 with the series title card (its background shares the "background" def) (16 427 with the shot shared under "$defs"; 16 638 before sharing it, 16 092 before the shot existed).
-  assert.ok(reference.length < 17_000, `${reference.length}`);
+  // Measured 18 210 with the in-story screens (phone, message, news: about 1 200 characters, shared under "$defs" as "screen"); 16 984 with the series title card (its background shares the "background" def) (16 427 with the shot shared under "$defs"; 16 638 before sharing it, 16 092 before the shot existed).
+  assert.ok(reference.length < 18_500, `${reference.length}`);
   assert.ok(reference.includes('"tickle"') && reference.includes('"between"'), 'the touch and pair fields are in the reference');
   // What a line, a scene and a beat share is written once and referred to by name.
-  assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'highFive', 'move', 'pair', 'place', 'point', 'propChange', 'shot', 'target', 'touch', 'wind']);
+  assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'highFive', 'move', 'pair', 'place', 'point', 'propChange', 'screen', 'shot', 'target', 'touch', 'wind']);
   assert.ok(reference.includes('"moves":{"type":"array","items":{"$ref":"#/$defs/move"}}'), 'the line and the beat refer to the move');
   assert.doesNotMatch(reference, /"additionalProperties":false|"propertyNames"|"type":"string","enum"/, 'the noise is gone');
   assert.deepEqual(materials.voices(), ['vivian', 'aiden', 'ono_anna', 'ryan', 'sohee', 'uncle_fu'], 'the clearest voices in pt-BR only (B1)');

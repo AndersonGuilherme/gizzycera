@@ -1,4 +1,5 @@
 import type { LessonScene } from './LessonScenes.ts';
+import type { StoryScreen } from './StoryScreens.ts';
 import type { SeriesTitleScene } from '../series/SeriesTitleScene.ts';
 import type { ImageStyle } from '../scenario/ImageStyle.ts';
 import type { ImageCropJson } from '../scenario/ImageCrop.ts';
@@ -45,6 +46,8 @@ export type ScenarioScene = Readonly<{
   wind?: WindJson;
   /** The interacting pairs of the scene's line (9:16 stands them side by side): set from the line, never written by hand. */
   together?: readonly Pair[];
+  /** A phone, a message or a news card over the scene, clear of the faces, the HUD and the caption. */
+  screen?: StoryScreen;
 }>;
 
 export type Scene = ScenarioScene | LessonScene | SeriesTitleScene;
