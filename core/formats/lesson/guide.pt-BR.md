@@ -91,6 +91,13 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
 - Interações: `hold`, `give`, `throw`, `point`. Só personagens com mãos seguram, e um animal nunca segura. Segure um
   guarda-chuva na pose `explain`: nas poses de braço erguido ele sai do quadro em 16:9, e em `neutral` a copa cobre o
   rosto.
+- Contato: `touch` (`{ "by", "target", "kind": "tickle" | "poke" | "touch" | "pat", "at"?, "with"? }`), `highFive`,
+  `holdHands` / `release` e `hug` (`{ "between": [a, b] }`) mostram o contato que a narração descreve (uma cócega, um
+  afago, um abraço, mãos dadas). Mantenha-os amigáveis e seguras para crianças, no máximo um por fala, e só entre
+  personagens em cena. Animais podem ser tocados, nunca tocam. Para tocar com um objeto (uma flor), segure-o numa fala
+  ou beat anterior. Cócega no nariz ou na bochecha pede um objeto na mão (`with`); cócega de mão vazia vai na barriga
+  ou na lateral. Um personagem não toca e faz uma interação de par na mesma fala, e três personagens nunca dão as mãos
+  em corrente. Em 9:16, ponha a interação na fala que abre a cena, para o par ficar lado a lado.
 - Reações: `wind` (folhas, pipas e árvores balançam), `lights` (`on`, `dim`, `off`, no máximo uma mudança por segundo:
   deixe ao menos 1 s entre duas mudanças) e `open` (portas, caixas, livros).
 - Mantenha os elementos longe dos rostos, da legenda, do HUD e do texto grande. Em 9:16, use as posições do céu

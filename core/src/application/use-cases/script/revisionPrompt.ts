@@ -75,7 +75,7 @@ const TASKS: Readonly<Record<RevisionKind, (revision: ScriptRevision) => string>
   rewrite: (revision) => `Rewrite the lines ${CHOSEN(revision)}. Keep each id; anything of the line may change. Answer {"lines": [...]} with only those lines, whole.`,
   stage: (revision) => [
     `Stage the lines ${CHOSEN(revision)}: choose their scene, pose, expression, look and beats (put [brackets] around the words a beat starts on).`,
-    'You may add elements from the scene elements library: props and extras in a scene, and moves, hold, give, throw, point, wind, lights and open on a line or a beat (by element id).',
+    'You may add elements from the scene elements library: props and extras in a scene, and moves, hold, give, throw, point, wind, lights and open on a line or a beat (by element id), and the contact the words describe: touch, highFive, holdHands, release and hug (friendly, kids-safe, at most one per line).',
     'Never change the words, and never add cast members (an animal that is not in the cast is an extra and does not talk).',
     'Answer {"lines": [...]} with only those lines, whole, same ids (a staging field a line leaves out is removed from it).',
   ].join(' '),

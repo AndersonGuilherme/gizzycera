@@ -27,6 +27,19 @@ test('every format has a guide in pt-BR and in English, with the pace, the hook 
   }
 });
 
+test('every guide teaches the contact interactions, kids-safe and the tickle rule', async () => {
+  const safe = { 'pt-BR': /seguras para crianças/, en: /kids-safe/ } as const;
+  const tickle = { 'pt-BR': /Cócega no nariz ou na bochecha pede um objeto na mão \(`with`\)/, en: /tickle\s+of the nose or cheek needs a held prop \(`with`\)/ } as const;
+  const pairs = FORMATS.flatMap((format) => [Language.PORTUGUESE, Language.ENGLISH].map((language) => ({ format, language })));
+  for (const { format, language } of pairs) {
+    const guide = await materials.guide(format, language);
+    const code = language.code();
+    ['touch', 'highFive', 'holdHands', 'hug'].forEach((name) => assert.match(guide, new RegExp(name), `${format} ${code}`));
+    assert.match(guide, safe[code], `${format} ${code}`);
+    assert.match(guide, tickle[code], `${format} ${code}`);
+  }
+});
+
 test('the cast presets come from their folders with name, personality, voice, rig and the whole file', async () => {
   const presets = await materials.castPresets();
   const bia = presets.find(({ id }) => id === 'bia');
@@ -53,11 +66,11 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  // 17 200: the touch and pair fields (Task 4) and the two touch expressions (Task 6, in every expression list); sharing
-  // them under "$defs" (Task 13) brings it to about 15 700.
-  assert.ok(reference.length < 17_200, `${reference.length}`);
+  // Measured 16 092 with the touch and pair schemas shared under "$defs" (17 168 before sharing them).
+  assert.ok(reference.length < 16_100, `${reference.length}`);
+  assert.ok(reference.includes('"tickle"') && reference.includes('"between"'), 'the touch and pair fields are in the reference');
   // What a line, a scene and a beat share is written once and referred to by name.
-  assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'move', 'place', 'point', 'propChange', 'target', 'wind']);
+  assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'extraChange', 'highFive', 'move', 'pair', 'place', 'point', 'propChange', 'target', 'touch', 'wind']);
   assert.ok(reference.includes('"moves":{"type":"array","items":{"$ref":"#/$defs/move"}}'), 'the line and the beat refer to the move');
   assert.doesNotMatch(reference, /"additionalProperties":false|"propertyNames"|"type":"string","enum"/, 'the noise is gone');
   assert.deepEqual(materials.voices(), ['vivian', 'aiden', 'ono_anna', 'ryan', 'sohee', 'uncle_fu'], 'the clearest voices in pt-BR only (B1)');

@@ -248,6 +248,8 @@ test('stage: the prompt carries the library and may add elements; the answer\'s 
     assert.match(request!.prompt, /- kite \(pipa; toys; motions: flutter; can be held\)/);
     assert.match(request!.prompt, /may add elements from the scene elements library/);
     assert.match(request!.prompt, /never add cast members/);
+    ['touch', 'highFive', 'holdHands', 'release', 'hug'].forEach((name) => assert.match(request!.prompt, new RegExp(name)));
+    assert.match(request!.prompt, /kids-safe, at most one per line/);
     assert.match(request!.prompt, /no object takes keys beyond the ones its schema lists/);
   });
 });

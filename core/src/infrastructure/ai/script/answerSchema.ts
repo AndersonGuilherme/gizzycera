@@ -6,6 +6,7 @@ import { characterIdSchema, nonEmptyText } from '../../schema/refinements.ts';
 import { cameraSchema, pointSchema } from '../../schema/sceneElementSchemas.ts';
 import { backgroundSchema } from '../../schema/sceneSchema.ts';
 import { lineSchema, scriptSchema } from '../../schema/scriptSchema.ts';
+import { highFiveSchema, pairSchema, touchSchema } from '../../schema/contactSchemas.ts';
 import { extraChangeSchema, moveSchema, placeSchema, propChangeSchema, targetSchema, windSchema } from '../../schema/stageSchemas.ts';
 
 /** What the AI may choose for the music bed: one of the offered tracks (never an own file or a volume), or none. */
@@ -36,6 +37,7 @@ const SHARED = z.registry<{ id: string }>();
 const SHARED_PARTS: ReadonlyArray<[z.ZodType, string]> = [
   [pointSchema, 'point'], [placeSchema, 'place'], [targetSchema, 'target'], [cameraSchema, 'camera'], [backgroundSchema, 'background'],
   [propChangeSchema, 'propChange'], [extraChangeSchema, 'extraChange'], [moveSchema, 'move'], [windSchema, 'wind'],
+  [touchSchema, 'touch'], [pairSchema, 'pair'], [highFiveSchema, 'highFive'],
 ];
 SHARED_PARTS.forEach(([schema, id]) => SHARED.add(schema, { id }));
 

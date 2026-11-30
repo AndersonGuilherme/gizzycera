@@ -146,6 +146,7 @@ test('the prompt carries the rules, the idea, the format guide, the answer schem
     assert.match(prompt, /- theme: E se os gatos acordassem falando\?/);
     assert.match(prompt, /- cast: use these cast presets: bia, caio/);
     assert.match(prompt, /- scenes: choose the backgrounds and scene presets that fit/);
+    ['touch', 'highFive', 'holdHands', 'release', 'hug', 'tickle'].forEach((name) => assert.match(prompt, new RegExp(name)), 'the guide and the schema name the contact');
     const guide = (await readFile(join(CORE, 'formats/story/guide.pt-BR.md'), 'utf8')).trim();
     // The guide goes between tags, its headings two levels down: they never read as the prompt's own sections.
     assert.ok(prompt.includes(`# Format guide\n<format-guide>\n${guide.replace(/^#/gm, '###')}\n</format-guide>`));

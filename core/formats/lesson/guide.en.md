@@ -89,6 +89,13 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
 - Interactions: `hold`, `give`, `throw`, `point`. Only characters with hands hold, and an animal never holds. Hold an
   umbrella in the `explain` pose: in the raised-arm poses it leaves the 16:9 frame, and in `neutral` the canopy covers
   the face.
+- Contact: `touch` (`{ "by", "target", "kind": "tickle" | "poke" | "touch" | "pat", "at"?, "with"? }`), `highFive`,
+  `holdHands` / `release` and `hug` (`{ "between": [a, b] }`) show contact the narration describes (a tickle, a pat,
+  a hug, held hands). Keep them friendly and kids-safe, at most one per line, and only between characters on stage.
+  Animals can be touched, never touch. To touch with a prop (a flower), hold it on an earlier line or beat. A tickle
+  of the nose or cheek needs a held prop (`with`); a bare-hand tickle goes to the tummy or the flank. A character
+  cannot touch and do a pair interaction in the same line, and three characters never hold hands in a chain. In 9:16,
+  put the interaction on the line that opens the scene, so the pair stands side by side.
 - Reactions: `wind` (leaves, kites and trees sway), `lights` (`on`, `dim`, `off`, at most one change a second: leave at
   least 1 s between two changes) and `open` (doors, boxes, books).
 - Keep elements away from faces, the caption, the HUD and the big text. In 9:16, use the sky positions (`sky-left`,
