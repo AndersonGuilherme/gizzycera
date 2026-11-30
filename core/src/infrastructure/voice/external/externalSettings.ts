@@ -1,6 +1,6 @@
 import type { Pauses } from './sentencePauses.ts';
 
-export type ExternalSettings = Readonly<{ elevenLabsModel: string; fishModel: string; pauses: Pauses }>;
+export type ExternalSettings = Readonly<{ elevenLabsModel: string; fishModel: string; geminiModel: string; pauses: Pauses }>;
 type Environment = Readonly<Record<string, string | undefined>>;
 type Warn = (message: string) => void;
 
@@ -28,6 +28,7 @@ export function externalSettings(env: Environment, warn: Warn = (message) => con
   return {
     elevenLabsModel: textOf(env, ['GIZZY_ELEVENLABS_MODEL', 'ELEVEN_MODEL'], 'eleven_multilingual_v2'),
     fishModel: textOf(env, ['GIZZY_FISH_MODEL', 'FISH_MODEL'], 's1'),
+    geminiModel: env.GIZZY_GEMINI_VOICE_MODEL ?? 'gemini-3.8-flash-tts',
     pauses: {
       sentence: pauseOf(env, ['GIZZY_SENTENCE_PAUSE', 'PAUSA_PONTO'], { fallback: DEFAULT_SENTENCE_PAUSE, warn }),
       comma: pauseOf(env, ['GIZZY_COMMA_PAUSE', 'PAUSA_VIRGULA'], { fallback: DEFAULT_COMMA_PAUSE, warn }),

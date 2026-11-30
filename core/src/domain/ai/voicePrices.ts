@@ -3,6 +3,8 @@ import { CostEstimate } from './CostEstimate.ts';
 
 /** What one text costs with one voice model. */
 type VoicePrice = (text: string) => CostEstimate;
+/** The voices priced by their text; Gemini is priced by tokens in geminiVoicePrice.ts. */
+export type CharacterPricedVoice = Exclude<VoiceProviderName, 'gemini'>;
 type PriceList = Readonly<Record<string, VoicePrice>>;
 
 const MILLION = 1_000_000;
@@ -19,7 +21,7 @@ const perMillionBytes = (dollars: number): VoicePrice => (text) => CostEstimate.
 
 // Prices in US$, checked on 2026-11-27: elevenlabs.io/pricing/api (per 1K characters, "the same on every plan") and
 // docs.fish.audio pricing-and-rate-limits (per million UTF-8 bytes). A model missing here has an unknown cost.
-const VOICE_PRICES: Readonly<Record<VoiceProviderName, PriceList | VoicePrice>> = {
+const VOICE_PRICES: Readonly<Record<CharacterPricedVoice, PriceList | VoicePrice>> = {
   qwen: FREE,
   kokoro: FREE,
   recording: FREE,
@@ -44,14 +46,14 @@ const VOICE_PRICES: Readonly<Record<VoiceProviderName, PriceList | VoicePrice>> 
   },
 };
 
-function priceOf(provider: VoiceProviderName, model: string | undefined): VoicePrice | undefined {
+function priceOf(provider: CharacterPricedVoice, model: string | undefined): VoicePrice | undefined {
   const prices = VOICE_PRICES[provider];
   if (typeof prices === 'function') return prices;
   return model !== undefined && Object.hasOwn(prices, model) ? prices[model] : undefined;
 }
 
 /** What saying the text costs with the voice (the local voice and own recordings are free); unknown off the table. */
-export function voiceCostEstimate(provider: VoiceProviderName, model: string | undefined, text: string): CostEstimate {
+export function voiceCostEstimate(provider: CharacterPricedVoice, model: string | undefined, text: string): CostEstimate {
   const price = priceOf(provider, model);
   return price ? price(text) : CostEstimate.UNKNOWN;
 }

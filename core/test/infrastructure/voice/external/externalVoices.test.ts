@@ -45,12 +45,13 @@ test('sentence ends and colons get an explicit <break>; commas only when a comma
 });
 
 test('the settings come from the environment, with the motor defaults and the motor variable names as fallback', () => {
-  assert.deepEqual(settings, { elevenLabsModel: 'eleven_multilingual_v2', fishModel: 's1', pauses: { sentence: 0.15, comma: 0 } });
+  assert.deepEqual(settings, { elevenLabsModel: 'eleven_multilingual_v2', fishModel: 's1', geminiModel: 'gemini-3.8-flash-tts', pauses: { sentence: 0.15, comma: 0 } });
   const legacy = externalSettings({ ELEVEN_MODEL: 'eleven_v3', FISH_MODEL: 's2', PAUSA_PONTO: '0.3', PAUSA_VIRGULA: '0.05' });
-  assert.deepEqual(legacy, { elevenLabsModel: 'eleven_v3', fishModel: 's2', pauses: { sentence: 0.3, comma: 0.05 } });
+  assert.deepEqual(legacy, { elevenLabsModel: 'eleven_v3', fishModel: 's2', geminiModel: 'gemini-3.8-flash-tts', pauses: { sentence: 0.3, comma: 0.05 } });
   const english = externalSettings({ GIZZY_ELEVENLABS_MODEL: 'a', ELEVEN_MODEL: 'b', GIZZY_SENTENCE_PAUSE: '0.2', PAUSA_PONTO: '0.3' });
   assert.equal(english.elevenLabsModel, 'a');
   assert.equal(english.pauses.sentence, 0.2);
+  assert.equal(externalSettings({ GIZZY_GEMINI_VOICE_MODEL: 'gemini-x-tts' }).geminiModel, 'gemini-x-tts');
 });
 
 test('the key comes from the environment first, then from ~/.config/gizzycera/<service>.key (trimmed)', () => {
