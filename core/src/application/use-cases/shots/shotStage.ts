@@ -1,8 +1,6 @@
 import type { Project } from '../../../domain/project/Project.ts';
-import { Placement, type Spot } from '../../../domain/scenario/Placement.ts';
+import { Placement } from '../../../domain/scenario/Placement.ts';
 import type { ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
-import { Box } from '../../../domain/layout/Box.ts';
-import type { Figure } from '../../../domain/layout/CharacterCover.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
 import type { ShotFocus } from '../../../domain/shot/ShotInput.ts';
 import { ElementBoxes } from '../../../domain/stage/ElementBoxes.ts';
@@ -14,19 +12,19 @@ import type { SceneRun } from '../../../domain/video/SceneRuns.ts';
 import type { VideoClock } from '../../../domain/video/VideoClock.ts';
 import { spotsOr } from '../check/characterRules.ts';
 import { animalStances, stageContextOf, type StageFacts } from '../check/checkAnchors.ts';
-import { figuresOf } from '../check/coverRules.ts';
+import { placedOf, standing, turnsOf, type Placed, type Side } from './shotFigures.ts';
 import { segmentEnd } from './shotLines.ts';
 
 /**
  * A scenario run's stage, planned once (`StageFrames`, as the renderer plans it, with the check's anchors): `from` and `to`
  * are its timeline span, `toRun` turns a timeline frame into a run frame, `placed` is each character as its rig draws it
- * on the spot its first scene gives it, and `feet` where the stage has the feet at a timeline frame (each frame worked
- * out once: the planner and the framing ask the same cut frames again).
+ * on the spot its first scene gives it, `feet` where the stage has the feet at a timeline frame and `sides` the side each
+ * turned character faces then (each frame worked out once: the planner and the framing ask the same cut frames again).
  */
 export type RunStage = Readonly<{
-  run: SceneRun; from: number; to: number; frames: StageFrames; placed: readonly Placed[]; toRun: (frame: number) => number; feet: (frame: number) => ReadonlyMap<string, Point>;
+  run: SceneRun; from: number; to: number; frames: StageFrames; placed: readonly Placed[]; toRun: (frame: number) => number;
+  feet: (frame: number) => ReadonlyMap<string, Point>; sides: (frame: number) => ReadonlyMap<string, Side>;
 }>;
-type Placed = Readonly<{ spot: Spot; figure: Figure }>;
 
 function memo<Value>(work: (frame: number) => Value): (frame: number) => Value {
   const known = new Map<number, Value>();
@@ -44,19 +42,6 @@ function feetOf(frames: StageFrames, track: NonNullable<SceneRun['track']>, toRu
   return () => still;
 }
 
-function placedOf(project: Project, spots: readonly Spot[], rigs: StageFacts['rigs']): Placed[] {
-  return spots.flatMap((spot) => figuresOf(project, [spot], rigs).map((figure) => ({ spot, figure })));
-}
-
-const moved = (box: Box, by: Point): Box => Box.of(box.label, { x: box.x + by.x, y: box.y + by.y, width: box.width, height: box.height });
-
-/** The figure on the feet the stage moved it to: a rig draws the same at any spot of the same size, moved with its feet. */
-function standing({ spot, figure }: Placed, feet: Point | undefined): Figure {
-  if (feet === undefined) return figure;
-  const by = { x: feet.x - spot.x, y: feet.y - spot.y };
-  return { ...figure, head: moved(figure.head, by), body: moved(figure.body, by) };
-}
-
 /** What a run's stage is planned with: the project in its aspect, the stage facts and the video's clock. */
 export type StageScope = Readonly<{ project: Project; facts: StageFacts; clock: VideoClock }>;
 
@@ -67,7 +52,9 @@ export function runStageOf({ project, facts, clock }: StageScope, run: SceneRun)
   const spots = spotsOr(() => Placement.for(track.base.characters, project.aspect(), track.base.together));
   const [from, to] = [run.segments[0]!.start, segmentEnd(run.segments.at(-1)!)];
   const toRun = (frame: number): number => clock.toVideo(frame) - run.from;
-  return { run, from, to, frames, placed: placedOf(project, spots, facts.rigs), toRun, feet: feetOf(frames, track, toRun) };
+  const turns = turnsOf(frames, track);
+  const sides = memo((frame) => turns(toRun(frame)));
+  return { run, from, to, frames, placed: placedOf(project, spots, facts.rigs), toRun, feet: feetOf(frames, track, toRun), sides };
 }
 
 const stageAt = (stages: readonly RunStage[], frame: number): RunStage | undefined => stages.find((stage) => stage.from <= frame && frame < stage.to);
@@ -93,8 +80,9 @@ const elementsAt = (facts: StageFacts, stage: RunStage, at: number): ShotGeometr
 /** The figures (on the feet the stage moved them to) and the elements a shot sees at each sampled frame. */
 export function geometryOf(facts: StageFacts, stage: RunStage, samples: ShotSamples): ShotGeometry {
   const sampled = samples.frames.map((frame) => {
-    const feet = stage.feet(frame);
-    return { figures: stage.placed.map((placed) => standing(placed, feet.get(placed.spot.character))), elements: samples.elements ? elementsAt(facts, stage, stage.toRun(frame)) : [] };
+    const [feet, sides] = [stage.feet(frame), stage.sides(frame)];
+    const figures = stage.placed.map((placed) => standing(placed, { feet: feet.get(placed.spot.character), side: sides.get(placed.spot.character) }));
+    return { figures, elements: samples.elements ? elementsAt(facts, stage, stage.toRun(frame)) : [] };
   });
   return { figures: sampled.flatMap(({ figures }) => figures), elements: sampled.flatMap(({ elements }) => elements) };
 }
