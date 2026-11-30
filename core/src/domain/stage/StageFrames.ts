@@ -10,6 +10,8 @@ import { responsesAt } from './contactResponses.ts';
 import { tiltedProps } from './contactTilts.ts';
 import { contactPops, type ContactWindow } from './contactWindows.ts';
 import { phased, runWindows } from './holdWindows.ts';
+import { hugFronts } from './hugFrames.ts';
+import { hugSteps } from './hugSteps.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, shiftsOf, type Moment } from './stageLayout.ts';
 import { placedExtra, placedProp } from './stagePlaced.ts';
@@ -29,11 +31,15 @@ type Timeline = Readonly<{
 
 type Step = Readonly<{ frame: number; turn: boolean; plan: (before: Replayed) => EventPlan }>;
 
-/** The events and the posture turns in frame order; at one frame, the turns first (an event there sees the new hands). */
+/**
+ * The events, the posture turns and the hugs' steps back in frame order; at one frame, the turns first (an event there sees
+ * the new hands), then a step back (a move of the next line there takes over from it).
+ */
 function replayed(base: StageState, events: readonly StageEventJson[], replay: Replay): EventPlan[] {
   const turns = replay.postures.turns().map((turn): Step => ({ frame: turn.frame, turn: true, plan: (before) => turnPlan(turn, before, replay) }));
   const changes = events.map((event): Step => ({ frame: event.frame, turn: false, plan: (before) => eventPlan(event, before, replay) }));
-  const steps = [...turns, ...changes].sort((first, second) => first.frame - second.frame || Number(second.turn) - Number(first.turn));
+  const backs = hugSteps(replay.postures.contacts(), replay).map((step): Step => ({ ...step, turn: false }));
+  const steps = [...turns, ...backs, ...changes].sort((first, second) => first.frame - second.frame || Number(second.turn) - Number(first.turn));
   return steps.reduce<EventPlan[]>((plans, step) => {
     const last = plans.at(-1);
     plans.push(step.plan({ state: last?.after ?? base, flights: last?.flights ?? [] }));
@@ -110,7 +116,8 @@ export class StageFrames {
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
     const reaches = contactReaches(moment, replay.postures);
     const [fronts, responses] = [frontsOf(this.#timeline.contacts.map((window) => phased(window, frame)), stage, props), responsesAt(this.#timeline.contacts, moment, replay.postures)];
-    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, responses, pops: contactPops(this.#timeline.contacts), ...air };
+    const front = hugFronts(this.#timeline.contacts);
+    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, fronts, front, responses, pops: contactPops(this.#timeline.contacts), ...air };
   }
 
   /** Where each character's feet are at `frame`: on its spot, off screen waiting to walk in, along its move, or where its exit left it. */

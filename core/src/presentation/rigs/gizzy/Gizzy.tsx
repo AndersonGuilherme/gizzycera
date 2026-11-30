@@ -3,7 +3,7 @@ import { ArmGeometry, type ArmPose } from '../../../domain/character/ArmGeometry
 import { overriddenArmPose, type RigFrame } from '../../../domain/character/ArmOverride.ts';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import { Species } from '../../../domain/character/species/Species.ts';
-import type { RigProps, RigSplit } from '../RigModel.ts';
+import { drawsShadow, splitArm, type RigProps, type RigSplit } from '../RigModel.ts';
 import type { ArmSide } from '../../../domain/character/BodyAnchors.ts';
 import { Arm } from './Arms.tsx';
 import { GIZZY_ARMS } from './body.ts';
@@ -58,27 +58,37 @@ const ArmsOf: FC<Readonly<{ pose: ArmPose; look: Look; inFront: boolean; without
   </>
 );
 
-// Back to front: a cape, hair, headwear and species features behind the head (behind the body too: long hair falls
-// down the back), legs and torso with the species' body over them, arms behind the head, the head, arms in front of it.
+// What is drawn behind the head and the body: a cape, then hair, headwear and species features (long hair falls down the back).
+const Behind: FC<Readonly<{ look: Look; tilt: number }>> = ({ look, tilt }) => (
+  <>
+    <SpeciesBehind look={look} />
+    <Tilted tilt={tilt}>
+      <Hair look={look} layer="back" />
+      <Headwear look={look} layer="back" />
+      <SpeciesHead look={look} layer="back" />
+    </Tilted>
+  </>
+);
+
+// Back to front: what is behind the head and body (unless a split draws it apart), legs and torso with the species'
+// body over them, arms behind the head, the head, arms in front of it (without a split's own arm).
+const Whole: FC<BodyProps & Readonly<{ pose: ArmPose; split?: RigSplit }>> = ({ state, look, pose, split }) => (
+  <g>
+    {split?.part !== 'ahead' && <Behind look={look} tilt={pose.headTilt} />}
+    <Outfit look={look} />
+    <SpeciesBody look={look} />
+    <ArmsOf pose={pose} look={look} inFront={false} without={splitArm(split)} />
+    <Tilted tilt={pose.headTilt}><HeadAndFace state={state} look={look} /></Tilted>
+    <ArmsOf pose={pose} look={look} inFront without={splitArm(split)} />
+  </g>
+);
+
+// What a split draws: one arm alone, what is behind the head alone, or the rest (no split: the whole body).
 const Body: FC<BodyProps & Readonly<{ frame: RigFrame }> & Split> = ({ state, look, frame, split }) => {
   if (split?.part === 'arm') return <ArmAlone state={state} look={look} frame={frame} arm={split.arm} />;
   const pose = drawnPose(state, frame);
-  const { headTilt } = pose;
-  return (
-    <g>
-      <SpeciesBehind look={look} />
-      <Tilted tilt={headTilt}>
-        <Hair look={look} layer="back" />
-        <Headwear look={look} layer="back" />
-        <SpeciesHead look={look} layer="back" />
-      </Tilted>
-      <Outfit look={look} />
-      <SpeciesBody look={look} />
-      <ArmsOf pose={pose} look={look} inFront={false} without={split?.arm} />
-      <Tilted tilt={headTilt}><HeadAndFace state={state} look={look} /></Tilted>
-      <ArmsOf pose={pose} look={look} inFront without={split?.arm} />
-    </g>
-  );
+  if (split?.part === 'behind') return <g><Behind look={look} tilt={pose.headTilt} /></g>;
+  return <Whole state={state} look={look} pose={pose} split={split} />;
 };
 
 /**
@@ -94,7 +104,7 @@ export const Gizzy: FC<RigProps> = ({ state, parameters, height, side, id, split
   const body = `translate(0 ${y + lift.y}) translate(200 ${FEET.y}) rotate(${rotation}) scale(${scale}) translate(-200 -${FEET.y})`;
   return (
     <svg viewBox={`${VIEW_BOX.x} ${VIEW_BOX.y} ${VIEW_BOX.width} ${VIEW_BOX.height}`} width={width} height={height} style={{ overflow: 'visible' }}>
-      {split?.part !== 'arm' && <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />}
+      {drawsShadow(split) && <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />}
       <g transform={side < 0 ? 'translate(400 0) scale(-1 1)' : undefined}>
         <g transform={body} opacity={Species.opacity(look.species)}>
           <Body state={state} look={look} frame={{ feet: { x: 200, y: FEET.y }, unit: height / VIEW_BOX.height, side }} split={split} />

@@ -1,0 +1,71 @@
+{
+  "aspect": "16:9",
+  "frames": 120,
+  "ends": [
+    120
+  ],
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "field"
+    },
+    "characters": [
+      {
+        "character": "lia",
+        "position": {
+          "x": 0.3,
+          "y": 0.76
+        }
+      },
+      {
+        "character": "bia",
+        "position": {
+          "x": 0.62,
+          "y": 0.76
+        }
+      }
+    ],
+    "props": []
+  },
+  "cast": [
+    {
+      "id": "lia",
+      "rig": "lia-style",
+      "parameters": {}
+    },
+    {
+      "id": "bia",
+      "rig": "lia-style",
+      "parameters": {
+        "hair": "short",
+        "hairColor": "#3a2a1c",
+        "hairColor2": "#5a3a22",
+        "hoodieColor": "#2f8f6f",
+        "hoodieShade": "#22705a",
+        "glasses": false,
+        "skin": "#C68A5C"
+      }
+    }
+  ],
+  "states": {
+    "lia": {
+      "expression": "happy"
+    },
+    "bia": {
+      "expression": "happy"
+    }
+  },
+  "events": [
+    {
+      "frame": 0,
+      "changes": {
+        "hug": {
+          "between": [
+            "lia",
+            "bia"
+          ]
+        }
+      }
+    }
+  ]
+}

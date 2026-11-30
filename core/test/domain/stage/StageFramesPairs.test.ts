@@ -4,7 +4,8 @@ import type { BodyAnchor } from '../../../src/domain/character/BodyAnchors.ts';
 import { Placement } from '../../../src/domain/scenario/Placement.ts';
 import type { Point } from '../../../src/domain/script/SceneElements.ts';
 import type { CharacterInScene, ScenarioScene } from '../../../src/domain/script/Scene.ts';
-import type { PairJson } from '../../../src/domain/script/StageElements.ts';
+import type { PairJson, StageChanges } from '../../../src/domain/script/StageElements.ts';
+import { hugDistance, touchingDistance } from '../../../src/domain/character/HugPoses.ts';
 import type { Posture } from '../../../src/domain/stage/Postures.ts';
 import { StageFrames } from '../../../src/domain/stage/StageFrames.ts';
 import { meetingPoint, palmAt } from '../../../src/domain/stage/contactPairs.ts';
@@ -31,7 +32,9 @@ const PARTS: Readonly<Partial<Record<BodyAnchor, Point>>> = {
   'shoulder-left': { x: -40, y: -330 }, 'shoulder-right': { x: 40, y: -330 }, 'nose': { x: 20, y: -450 }, 'hand-right': HAND, 'hand-left': { x: -60, y: -260 },
 };
 
-function contextOf(scene: ScenarioScene): StageContext {
+// `rigs`: a rig per character (default 'fake'); a quadruped has no arms. `face`: the face box, px from the feet facing right.
+const FACE = { x: -30, y: -500, width: 100, height: 120 };
+function contextOf(scene: ScenarioScene, rigs: Readonly<Record<string, string>> = {}, face = FACE): StageContext {
   const spots = Placement.for(scene.characters, WIDE);
   const spotOf = (character: string) => spots.find((item) => item.character === character);
   const placed = (character: string, posture: Posture, point: Point) => {
@@ -47,7 +50,9 @@ function contextOf(scene: ScenarioScene): StageContext {
     const arm = (name: 'left' | 'right') => ({ shoulder: placed(character, posture, PARTS[`shoulder-${name}`]!), length: 200 });
     const anchor = (name: BodyAnchor) => (PARTS[name] === undefined ? undefined : placed(character, posture, PARTS[name]!));
     const head = box({ x: -100, y: -600, width: 200, height: 200 });
-    return { rig: 'fake', anchor, arms: { left: arm('left'), right: arm('right') }, width: 160, height: 600, head: 200, headBox: head, skull: head, fullHead: head, face: box({ x: -30, y: -500, width: 100, height: 120 }) };
+    const rig = rigs[character] ?? 'fake';
+    const arms = rig === 'quadruped' ? {} : { arms: { left: arm('left'), right: arm('right') } };
+    return { rig, anchor, ...arms, width: 160, height: 600, head: 200, headBox: head, skull: head, fullHead: head, face: box(face) };
   };
   const anchorOf: AnchorResolver = (character, anchor, posture) => {
     const spot = spotOf(character);
@@ -326,4 +331,83 @@ test('a line that moves only one of the pair (a bounce is not copied) still walk
     const [one, other] = holdingHands(frames, frame, scene);
     assert.ok(Math.hypot(one!.hand.x - other!.hand.x, one!.hand.y - other!.hand.y) <= 2, `frame ${frame}: ${JSON.stringify([one, other])}`);
   }
+});
+
+// Task 10: a hug. Nina (between[0], the front one) walks in to hugging distance, both take the authored paired pose
+// (both arms, fixed angles) to the line's end, then ease apart in 0.4 s while Nina steps back to where the heads touch.
+const GIZZIES = { nina: 'gizzy', fofo: 'gizzy' };
+const HUG_PAIR = { between: ['nina', 'fofo'] as const };
+const HUG_END = 150;
+// A face narrower than the fake's own: at hugging distance the front head stays clear of it, the heads tilted in.
+const NARROW = { x: -10, y: -500, width: 40, height: 120 };
+function huggingFrames(changes: StageChanges = { hug: HUG_PAIR }, rigs: Readonly<Record<string, string>> = GIZZIES, face = NARROW) {
+  return StageFrames.of({ base: APART, events: [{ frame: 0, changes }], ends: [HUG_END, 300] }, contextOf(APART, rigs, face));
+}
+const apartAt = (frames: StageFrames, frame: number): number => Math.abs(frames.feet(frame).get('fofo')!.x - frames.feet(frame).get('nina')!.x);
+const fakeBody = (character: string, side: -1 | 1) => contextOf(APART, GIZZIES).bodyOf!(character, { pose: 'neutral', side })!;
+
+test('a hug: two windows to the line\'s end, Nina walks in alone within the speed caps', () => {
+  const frames = huggingFrames();
+  assert.deepEqual(frames.contacts().map(({ kind, actor, target, side }) => [kind, actor, target, side]), [['hug', 'nina', 'fofo', 1], ['hug', 'fofo', 'nina', -1]]);
+  for (const window of frames.contacts()) assert.equal(window.end, HUG_END);
+  assert.deepEqual(frames.moves().filter(({ start }) => start === 0).map(({ who }) => who), ['nina']);
+  assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 300 }), []);
+});
+
+test('at reached both hold two angle overrides at blend 1, Nina in front of Fofo, the centres hugDistance apart', () => {
+  const frames = huggingFrames();
+  const reached = Math.max(...frames.contacts().map((window) => window.reached));
+  const view = frames.at(reached);
+  assert.deepEqual(view.reaches.map(({ character }) => character).sort(), ['fofo', 'nina']);
+  for (const reach of view.reaches) {
+    assert.deepEqual(reach.arms.map(({ arm }) => arm).sort(), ['left', 'right'], reach.character);
+    assert.ok(reach.arms.every((arm) => 'angles' in arm && arm.blend === 1), `${reach.character}: ${JSON.stringify(reach.arms)}`);
+    assert.ok(reach.headTilt !== undefined && reach.headTilt !== 0, `${reach.character} tilts its head toward the other`);
+  }
+  assert.deepEqual(view.front, [{ front: 'nina', back: 'fofo' }]);
+  const wanted = hugDistance(fakeBody('nina', 1), fakeBody('fofo', -1));
+  assert.ok(Math.abs(apartAt(frames, reached) - wanted) <= 2, `${apartAt(frames, reached)} vs ${wanted}`);
+});
+
+test('0.4 s after the line\'s end no override remains and Nina stands back where the heads just touch', () => {
+  const frames = huggingFrames();
+  assert.ok(frames.at(HUG_END + 11).reaches.length > 0, 'still easing apart');
+  assert.deepEqual(frames.at(HUG_END + 12).reaches, []);
+  const wanted = touchingDistance(fakeBody('nina', 1), fakeBody('fofo', -1));
+  assert.ok(Math.abs(apartAt(frames, HUG_END + 12) - wanted) <= 2, `${apartAt(frames, HUG_END + 12)} vs ${wanted}`);
+  assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 300 }), []);
+});
+
+test('a run without a hug draws nobody in front', () => {
+  assert.deepEqual(framesOf(pairOf()).at(40).front, []);
+});
+
+test('a hug with a quadruped (armless) plans nothing: no window, no walk', () => {
+  const frames = huggingFrames({ hug: HUG_PAIR }, { nina: 'gizzy', fofo: 'quadruped' });
+  assert.deepEqual(frames.contacts(), []);
+  assert.deepEqual(frames.moves(), []);
+  assert.deepEqual(frames.at(40).front, []);
+});
+
+test('a character busy in the line\'s touch, high-five or holding hands skips that line\'s hug', () => {
+  const pino = sceneOf([at('nina', 0.2), at('fofo', 0.6), at('pino', 0.9)]);
+  const rigs = { ...GIZZIES, pino: 'gizzy' };
+  const busy: StageChanges[] = [
+    { touch: { by: 'nina', target: 'pino', kind: 'touch' }, hug: HUG_PAIR },
+    { highFive: { between: ['fofo', 'pino'] }, hug: HUG_PAIR },
+    { holdHands: { between: ['pino', 'fofo'] }, hug: HUG_PAIR },
+  ];
+  for (const changes of busy) {
+    const frames = StageFrames.of({ base: pino, events: [{ frame: 0, changes }], ends: [HUG_END, 300] }, contextOf(pino, rigs));
+    assert.ok(frames.contacts().every(({ kind }) => kind !== 'hug'), JSON.stringify(changes));
+  }
+});
+
+test('a face the front head would cover at hugging distance keeps them farther apart: the head box off it, tilted in', () => {
+  const frames = huggingFrames({ hug: HUG_PAIR }, GIZZIES, FACE);
+  const reached = Math.max(...frames.contacts().map((window) => window.reached));
+  // The fake head reaches 100 px to the side, the face 70 px to the other; each head tilts 4° in at 100 px above the neck.
+  const wanted = 100 + 70 + 2 * 100 * Math.sin((4 * Math.PI) / 180);
+  assert.ok(wanted > hugDistance(fakeBody('nina', 1), fakeBody('fofo', -1)));
+  assert.ok(Math.abs(apartAt(frames, reached) - wanted) <= 2, `${apartAt(frames, reached)} vs ${wanted}`);
 });

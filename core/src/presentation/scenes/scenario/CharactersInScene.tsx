@@ -32,11 +32,17 @@ const OnSpot: FC<Readonly<{ figure: DrawnFigure; member: CastMember; air: Air; s
 
 const airOf = ({ stage, ground }: CharactersProps): Air => ({ ground, gentle: stage.clock.mode === 'gentle' });
 
-// A whole character with what it holds; one that touches someone in the run: its body, and what its reaching hand does
-// not hold (its arm and that hand's props are drawn over its target).
+const AHEAD: RigSplit = { part: 'ahead' };
+const BEHIND: RigSplit = { part: 'behind' };
+const hugsInFront = (props: CharactersProps, id: string): boolean => props.stage.view.front.some(({ front }) => front === id);
+
+// A whole character with what it holds (a hug's front one without what is behind its head, drawn apart behind the one it
+// hugs); one that touches someone in the run: its body, and what its reaching hand does not hold (its arm and that
+// hand's props are drawn over its target).
 function figureNode(props: CharactersProps, figure: DrawnFigure, member: CastMember): ReactNode {
   const { overArm, touches } = figure;
-  if (overArm === undefined) return <><OnSpot figure={figure} member={member} air={airOf(props)} /><HeldProps holder={member.id} stage={props.stage} /></>;
+  const whole = hugsInFront(props, member.id) ? AHEAD : undefined;
+  if (overArm === undefined) return <><OnSpot figure={figure} member={member} air={airOf(props)} split={whole} /><HeldProps holder={member.id} stage={props.stage} /></>;
   const body = <OnSpot figure={figure} member={member} air={airOf(props)} split={{ arm: overArm, part: 'body' }} />;
   return <>{body}<HeldProps holder={member.id} stage={props.stage} only={(id) => !touches?.hand.includes(id)} /></>;
 }
@@ -60,6 +66,21 @@ function armsOf(props: CharactersProps): Layering[] {
   });
 }
 
+/**
+ * Each hug of the run: the back one drawn right behind the front one (whose arms go over it), and what the front one
+ * draws behind its head (its ponytail) as its own entry, right behind the back one: it never lies on that face.
+ */
+function hugsOf(props: CharactersProps): Readonly<{ standing: Standing[]; layers: Layering[] }> {
+  const behind = props.stage.view.front.flatMap(({ front, back }) => {
+    const figure = props.figures.find(({ spot }) => spot.character === front);
+    if (!figure?.member?.rig || figure.overArm !== undefined) return [];
+    const node = <OnSpot figure={figure} member={figure.member} air={airOf(props)} split={BEHIND} />;
+    return [{ entry: { key: `behind/${front}`, id: `behind/${front}`, feet: figure.spot.y, node }, back }];
+  });
+  const backs = props.stage.view.front.map(({ front, back }) => ({ actor: back, target: front }));
+  return { standing: behind.map(({ entry }) => entry), layers: [...backs, ...behind.map(({ entry, back }) => ({ actor: entry.id, target: back }))] };
+}
+
 function animalsOf(props: CharactersProps): Standing[] {
   const { stage } = props;
   return stage.view.extras.map((extra) => {
@@ -73,9 +94,11 @@ function animalsOf(props: CharactersProps): Standing[] {
  * The characters and the stage's animals together, each with what it holds, from back to front by where their feet are
  * (higher on the frame is farther); at equal feet, the characters keep their order from the back and the animals come
  * after them. A character that touches someone in the run is drawn right behind its target, its reaching arm (and what
- * that hand holds) right over it (`layered`).
+ * that hand holds) right over it; the back one of a hug right behind the front one, behind what the front one draws
+ * behind its head (`layered`).
  */
 export const CharactersInScene: FC<CharactersProps> = (props) => {
-  const standing = layered([...charactersOf(props), ...animalsOf(props)], armsOf(props));
+  const hugs = hugsOf(props);
+  const standing = layered([...charactersOf(props), ...animalsOf(props), ...hugs.standing], [...armsOf(props), ...hugs.layers]);
   return <>{standing.map(({ key, node }) => <Fragment key={key}>{node}</Fragment>)}</>;
 };

@@ -7,7 +7,7 @@ const placed = (prop: string, extra: Partial<PlacedProp> = {}): PlacedProp => ({
   id: prop, prop, ground: { x: 500, y: 800 }, height: 200, layer: 'behind', colors: {}, open: 0, lit: 1, moving: false, travelSeconds: 0, ...extra,
 });
 const view = (darkness: number, props: PlacedProp[]): StageView => ({
-  props, extras: [], shifts: [], pointing: [], reaches: [], fronts: [], responses: [], pops: [], wind: { strength: 0, side: 1 } as unknown as StageView['wind'], blowing: { strength: 0, seconds: 0 }, darkness,
+  props, extras: [], shifts: [], pointing: [], reaches: [], fronts: [], front: [], responses: [], pops: [], wind: { strength: 0, side: 1 } as unknown as StageView['wind'], blowing: { strength: 0, seconds: 0 }, darkness,
 });
 const strengths = (glowing: ReturnType<typeof glowingProps>) => glowing.map(({ prop, strength }) => [prop.id, strength]);
 

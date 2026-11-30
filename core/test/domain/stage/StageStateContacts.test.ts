@@ -47,13 +47,14 @@ test('a touch changes no scene field', () => {
   assert.deepEqual(touched.toScene(), stage().toScene());
 });
 
-// In the fixed order: high-five, then release, then holding hands, then hug.
+// In the fixed order: high-five, then release, then holding hands, then hug (one of a pair busy in an earlier contact
+// of the line skips the later one, so the missing ids sit in pairs of free characters).
 test('high-five, holding hands, release and hug need both ids on stage and change no scene field', () => {
   const pair = { between: ['nina', 'pino'] as const };
   const paired = stage().apply({ highFive: pair, holdHands: pair, release: ['nina', 'pino'], hug: pair });
   assert.deepEqual(paired.problems(), []);
   assert.deepEqual(paired.toScene(), stage().toScene());
-  const missing = stage().apply({ highFive: { between: ['nina', 'x'] }, holdHands: { between: ['y', 'pino'] }, release: ['nina', 'w'], hug: { between: ['v', 'nina'] } });
+  const missing = stage().apply({ highFive: { between: ['nina', 'x'] }, holdHands: { between: ['y', 'pino'] }, release: ['nina', 'w'], hug: { between: ['v', 'fofo'] } });
   assert.deepEqual(missing.problems(), ['"x" não está em cena nesta fala', '"w" não está em cena nesta fala', '"y" não está em cena nesta fala', '"v" não está em cena nesta fala']);
 });
 

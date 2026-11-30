@@ -60,6 +60,8 @@ export type Pointing = Readonly<{ character: string; side: -1 | 1 }>;
  * what it holds in that hand now (`hand`, prop ids), right over it.
  */
 export type FrontArm = Readonly<{ character: string; arm: ArmSide; target: string; hand: readonly string[] }>;
+/** Two who hug in the run: `back` is drawn right behind `front`, whatever their feet (only its hands come around). */
+export type HugFront = Readonly<{ front: string; back: string }>;
 /**
  * A character whose arms the stage takes off its pose this frame (a touch): the overrides (targets in px from its feet,
  * `follow` the character whose body motion the target moves with), the side it turns to, and a head tilt to add.
@@ -83,6 +85,8 @@ export type StageView = Readonly<{
    * what that hand holds, right over the target (not over anyone else).
    */
   fronts: readonly FrontArm[];
+  /** The run's hugs, for the whole run: each back one drawn right behind its front one, the front one's arms over it. */
+  front: readonly HugFront[];
   /** How each touched one reacts now (its face, its giggle or lean away), while the touch lasts and as it eases off. */
   responses: readonly BodyResponse[];
   /** The run frames a pop plays at, for the whole run: each high-five's hands meeting, when it asks for one. */

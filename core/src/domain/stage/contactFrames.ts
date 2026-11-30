@@ -6,6 +6,7 @@ import { holdNow, meetingNow } from './contactPairs.ts';
 import { asAnimal, respondedPoint, responseAt } from './contactResponses.ts';
 import { within } from './contactRise.ts';
 import { handFor, tiltToward, touchesByTip } from './heldTip.ts';
+import { hugArms, hugTilt } from './hugFrames.ts';
 import type { ContactKind, ContactWindow } from './contactWindows.ts';
 import type { Posture, Postures } from './Postures.ts';
 import { FPS } from './stageFlight.ts';
@@ -113,12 +114,13 @@ function handOf(window: ContactWindow): Pick<ArmOverride, 'hand' | 'follow'> {
   return UNFOLLOWED.has(window.kind) ? { hand } : { hand, follow: window.target };
 }
 
+// A hug takes both arms to its fixed pose; any other contact aims one arm.
 const armsOf = (windows: readonly ContactWindow[], moment: Moment, postures: Postures): ArmOverride[] =>
-  windows.flatMap((window) => contactArm(window, moment, postures) ?? []);
+  windows.flatMap((window) => (window.hug === undefined ? (contactArm(window, moment, postures) ?? []) : hugArms(window, moment.frame)));
 
 /**
  * Every character a contact takes the arms of at the moment's frame: its arms (the moment's own posture, worked out once
- * a frame) and the side it faces toward its target.
+ * a frame), the side it faces toward its target and, hugging, its head's tilt.
  */
 export function contactReaches(moment: Moment, postures: Postures): CharacterReach[] {
   const windows = postures.contactsAt(moment.frame);
@@ -126,7 +128,7 @@ export function contactReaches(moment: Moment, postures: Postures): CharacterRea
   return actors.flatMap((character) => {
     const arms = moment.where.postureOf(character).arms ?? [];
     const side = windows.filter((window) => window.actor === character && window.side !== undefined).at(-1)?.side;
-    return arms.length === 0 ? [] : [{ character, arms, ...(side && { side }) }];
+    return arms.length === 0 ? [] : [{ character, arms, ...(side && { side }), ...hugTilt(windows, character, moment.frame) }];
   });
 }
 

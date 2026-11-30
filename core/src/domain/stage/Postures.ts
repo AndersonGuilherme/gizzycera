@@ -61,6 +61,11 @@ export class Postures {
     return turned === undefined ? pose : { ...pose, side: turned.side };
   }
 
+  /** Every contact of the run, as planned. */
+  contacts(): readonly ContactWindow[] {
+    return this.#contacts;
+  }
+
   /** The contacts shown at `frame`, as they are then: from their event until their arm has eased back. */
   contactsAt(frame: number): ContactWindow[] {
     return this.#contacts.filter(({ start, end, rise = REACH_FRAMES }) => start <= frame && frame < end + rise).map((window) => phased(window, frame));

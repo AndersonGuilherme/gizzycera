@@ -1,4 +1,5 @@
 import type { ArmSide, BodyAnchor } from '../character/BodyAnchors.ts';
+import type { HugArms } from '../character/HugPoses.ts';
 import type { ContactReaction, TouchKind } from '../script/StageElements.ts';
 import { REACH_FRAMES } from './contactMotion.ts';
 import { omitted } from './elementList.ts';
@@ -12,6 +13,7 @@ export type ContactKind = TouchKind | 'high-five' | 'hold-hands' | 'hug';
  * eases on and off over (absent: `REACH_SECONDS`; longer when its way is too long for the W5 travel cap). A one-shot (a
  * high-five) has its `peak`, the frame the hands meet, and `pop` when a pop plays there. Holding hands has the `walks` the
  * actor takes while it lasts (run frames `from <= frame < to`, toward `side`): it faces the walk, its other hand nearer.
+ * A hug has the actor's side of the paired pose (`hug`): both its arms and its head tilt, eased on and off like a reach.
  */
 export type ContactWindow = Readonly<{
   kind: ContactKind;
@@ -29,6 +31,7 @@ export type ContactWindow = Readonly<{
   peak?: number;
   pop?: boolean;
   walks?: readonly HoldWalk[];
+  hug?: HugArms;
 }>;
 /** A walk an actor takes while holding hands, in run frames, toward `side`. */
 export type HoldWalk = Readonly<{ from: number; to: number; side: -1 | 1 }>;

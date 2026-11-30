@@ -9,7 +9,8 @@ import { Mouth } from './Mouth.tsx';
 import { PALETTE, warmShade } from './palette.ts';
 import type { Look } from './parameters.ts';
 
-type HeadProps = Readonly<{ state: CharacterState; look: Look; tilt: number }>;
+/** `back`: false leaves out the hair behind the head (a split draws it apart, `HeadBehind`). */
+type HeadProps = Readonly<{ state: CharacterState; look: Look; tilt: number; back?: boolean }>;
 
 // The ears, moved against the face turn by the domain's `earShift`.
 const Ears: FC<Readonly<{ look: Look; shift: number }>> = ({ look, shift }) => (
@@ -42,20 +43,31 @@ const Face: FC<Readonly<{ state: CharacterState; look: Look; eyes: LiaEyes }>> =
 );
 
 /** The head, tilted around the neck: ears, face (blush, eyes, glasses, mouth), hair over the face and the brows on top. */
-export const Head: FC<HeadProps> = ({ state, look, tilt }) => {
+export const Head: FC<HeadProps> = ({ state, look, tilt, back = true }) => {
   const gradient = useSvgId('hair');
   const fill = `url(#${gradient})`;
   const eyes = LiaStyleGeometry.eyes(state.expression(), state.gaze(), state.eyeClosure());
   return (
     <g transform={`rotate(${tilt} ${NECK.x} ${NECK.y})`}>
       <defs><HairGradient id={gradient} look={look} /></defs>
-      <Hair hair={look.hair} layer="back" fill={fill} />
+      {back && <Hair hair={look.hair} layer="back" fill={fill} />}
       <Ears look={look} shift={eyes.earShift} />
       <ellipse cx={HEAD.x} cy={HEAD.y} rx={HEAD.radiusX} ry={HEAD.radiusY} fill={look.skin} />
       <path fill={warmShade(look.skin)} d="M92,200 C100,260 140,292 200,296 C150,280 112,250 92,200 Z" />
       <Face state={state} look={look} eyes={eyes} />
       <Hair hair={look.hair} layer="front" fill={fill} />
       <g transform={`translate(${eyes.faceTurn} 0)`}><Brows face={LiaStyleGeometry.face(state.expression())} look={look} /></g>
+    </g>
+  );
+};
+
+/** The hair behind the head alone, tilted with it (a split's layer behind the head). */
+export const HeadBehind: FC<Readonly<{ look: Look; tilt: number }>> = ({ look, tilt }) => {
+  const gradient = useSvgId('hair');
+  return (
+    <g transform={`rotate(${tilt} ${NECK.x} ${NECK.y})`}>
+      <defs><HairGradient id={gradient} look={look} /></defs>
+      <Hair hair={look.hair} layer="back" fill={`url(#${gradient})`} />
     </g>
   );
 };

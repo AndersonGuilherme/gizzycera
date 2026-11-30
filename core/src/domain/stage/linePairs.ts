@@ -15,3 +15,7 @@ export const freeHighFive = (changes: StageChanges): PairJson | undefined => fre
 /** The line's holding hands, unless one of the pair is busy in the line's touch or (kept) high-five: then it is skipped. */
 export const freeHoldHands = (changes: StageChanges): PairJson | undefined =>
   freeOf(changes.holdHands, [...touching(changes), ...(freeHighFive(changes)?.between ?? [])]);
+
+/** The line's hug, unless one of the pair is busy in the line's touch, (kept) high-five or (kept) holding hands: then it is skipped. */
+export const freeHug = (changes: StageChanges): PairJson | undefined =>
+  freeOf(changes.hug, [...touching(changes), ...(freeHighFive(changes)?.between ?? []), ...(freeHoldHands(changes)?.between ?? [])]);

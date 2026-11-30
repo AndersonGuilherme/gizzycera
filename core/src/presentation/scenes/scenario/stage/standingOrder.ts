@@ -2,8 +2,11 @@ import type { ReactNode } from 'react';
 
 /** One thing drawn on the ground (a character, an animal, a reaching arm): `id` its own, `feet` its feet's y (px). */
 export type Standing = Readonly<{ key: string; id: string; feet: number; node: ReactNode }>;
-/** A character that touches `target` in the run, and its reaching arm (with what that hand holds), drawn apart. */
-export type Layering = Readonly<{ actor: string; target: string; arm: Standing }>;
+/**
+ * A character drawn right behind `target` for the run: one that touches it, with its reaching arm (and what that hand
+ * holds) drawn apart over it; or the back one of a hug, with no arm apart (its arms stay behind the front body).
+ */
+export type Layering = Readonly<{ actor: string; target: string; arm?: Standing }>;
 
 /** Whether following the targets on from `actor` comes back to it (two who touch each other). */
 function circular(actor: string, targets: ReadonlyMap<string, string>): boolean {
@@ -20,8 +23,8 @@ type Plan = Readonly<{ byId: ReadonlyMap<string, Standing>; behind: readonly Lay
 /** An entry with the bodies tucked behind it first, then the arms drawn over it. */
 function placed(entry: Standing, plan: Plan): Standing[] {
   const backs = plan.behind.filter(({ target }) => target === entry.id).flatMap(({ actor }) => plan.byId.get(actor) ?? []);
-  const arms = plan.layers.filter((layer) => plan.host(layer) === entry.id);
-  return [...backs.flatMap((back) => placed(back, plan)), entry, ...arms.map(({ arm }) => arm)];
+  const arms = plan.layers.filter((layer) => plan.host(layer) === entry.id).flatMap(({ arm }) => arm ?? []);
+  return [...backs.flatMap((back) => placed(back, plan)), entry, ...arms];
 }
 
 type Hosting = Readonly<{ drawn: ReadonlySet<string>; targets: ReadonlyMap<string, string>; order: readonly string[] }>;

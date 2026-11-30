@@ -21,7 +21,7 @@ const holdAdvance = (first: FigureBody, second: FigureBody, side: -1 | 1): numbe
  * The walk into reach, the pair's hands still free: a walk of one holding hands takes the other along, so the walk to
  * take them is planned before the hands are held, and they are held again after it.
  */
-function looseWalk<Planned extends Link>(link: Planned, step: Readonly<{ pair: PairJson; move: MoveJson }>, ways: ContactWays<Planned>): Planned {
+export function looseWalk<Planned extends Link>(link: Planned, step: Readonly<{ pair: PairJson; move: MoveJson }>, ways: ContactWays<Planned>): Planned {
   const walked = ways.walk({ ...link, state: link.state.apply({ release: step.pair.between }) }, step.move);
   return { ...walked, state: walked.state.apply({ holdHands: step.pair }) };
 }

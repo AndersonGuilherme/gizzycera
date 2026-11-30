@@ -15,11 +15,14 @@ function stillPoses(spots: readonly Spot[], stateOf: (id: string) => CharacterSt
   return JSON.stringify(spots.map(({ character }) => ({ frame: 0, character, pose: stateOf(character).pose() })));
 }
 
-/** The run's track, the same object for the whole run (its base scene, events and poses); a still one without a track. */
+/** The run's track, the same object for the whole run (its base scene, events, poses and line ends); a still one without a track. */
 function useTrack({ stage, scene, stateOf }: SceneProps<ScenarioScene>, spots: readonly Spot[]): Omit<StageTrack, 'frame'> {
   const posesNow = stage === undefined ? stillPoses(spots, stateOf) : '';
-  const [base, events, poses] = [stage?.base, stage?.events, stage?.poses];
-  return useMemo(() => (base === undefined ? { base: scene, events: [], poses: JSON.parse(posesNow) } : { base, events: events!, poses }), [base, events, poses, scene, posesNow]);
+  const [base, events, poses, ends] = [stage?.base, stage?.events, stage?.poses, stage?.ends];
+  return useMemo(
+    () => (base === undefined ? { base: scene, events: [], poses: JSON.parse(posesNow) } : { base, events: events!, poses, ...(ends !== undefined && { ends }) }),
+    [base, events, poses, ends, scene, posesNow],
+  );
 }
 
 /**

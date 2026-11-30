@@ -24,11 +24,19 @@ export type RigProps = Readonly<{
 }>;
 
 /**
- * One part of a character drawn as its own layer, so another body can come between them (an arm reaching over someone
- * the rest of the body stands behind): the `body` without that `arm`, or the `arm` alone, both where the whole figure
- * would draw them. Absent: the whole figure. The people rigs honour it; others draw whole.
+ * One part of a character drawn as its own layer, so another body can come between them, each where the whole figure
+ * would draw it: the `body` without that `arm`, or the `arm` alone (an arm reaching over someone the rest of the body
+ * stands behind); or what the rig draws `behind` its head (hair falling at the back, a ponytail), or all the rest
+ * (`ahead`: a hug's front one, whose ponytail goes behind the one it hugs). Absent: the whole figure. The people rigs
+ * honour it; others draw whole.
  */
-export type RigSplit = Readonly<{ arm: ArmSide; part: 'body' | 'arm' }>;
+export type RigSplit = Readonly<{ arm: ArmSide; part: 'body' | 'arm' }> | Readonly<{ part: 'behind' | 'ahead' }>;
+
+/** The arm a split draws apart (none: a split by depth, or no split). */
+export const splitArm = (split: RigSplit | undefined): ArmSide | undefined => (split !== undefined && 'arm' in split ? split.arm : undefined);
+
+/** Whether a split draws the figure's shadow: the whole figure and its body do, an arm alone or what is behind the head do not. */
+export const drawsShadow = (split: RigSplit | undefined): boolean => split?.part !== 'arm' && split?.part !== 'behind';
 
 /**
  * How a rig moves its whole drawn body in a frame, in rig units facing right: lifted by `y`, turned `rotation` degrees and

@@ -1,0 +1,74 @@
+{
+  "aspect": "16:9",
+  "frames": 120,
+  "ends": [
+    120
+  ],
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "field"
+    },
+    "characters": [
+      {
+        "character": "nina",
+        "position": {
+          "x": 0.3,
+          "y": 0.76
+        }
+      },
+      {
+        "character": "lia",
+        "position": {
+          "x": 0.62,
+          "y": 0.76
+        }
+      }
+    ],
+    "props": []
+  },
+  "cast": [
+    {
+      "id": "nina",
+      "rig": "gizzy",
+      "parameters": {
+        "outfit": "casual",
+        "outfitColor": "#f2b134",
+        "accessoryColor": "#e8735a",
+        "skin": "brown",
+        "headShape": "oval",
+        "hair": "ponytail",
+        "hairColor": "#2a1a12",
+        "eyeColor": "#5a3a22",
+        "freckles": true,
+        "eyeScale": 1.15
+      }
+    },
+    {
+      "id": "lia",
+      "rig": "lia-style",
+      "parameters": {}
+    }
+  ],
+  "states": {
+    "nina": {
+      "expression": "happy"
+    },
+    "lia": {
+      "expression": "happy"
+    }
+  },
+  "events": [
+    {
+      "frame": 0,
+      "changes": {
+        "hug": {
+          "between": [
+            "nina",
+            "lia"
+          ]
+        }
+      }
+    }
+  ]
+}

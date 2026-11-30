@@ -11,9 +11,9 @@ function inHand(stage: StageScene, props: readonly PlacedProp[], character: stri
 
 /**
  * The run's touching characters, one each (its last contact's arm and target), with what their reaching hand holds at
- * this frame (`stage` and `props` as drawn now).
+ * this frame (`stage` and `props` as drawn now). A hug is layered apart (`StageView.front`): both its arms go with the body.
  */
 export function frontsOf(contacts: readonly ContactWindow[], stage: StageScene, props: readonly PlacedProp[]): FrontArm[] {
-  const last = new Map(contacts.map((window) => [window.actor, window]));
+  const last = new Map(contacts.filter(({ hug }) => hug === undefined).map((window) => [window.actor, window]));
   return [...last.values()].map(({ actor, arm, target }) => ({ character: actor, arm, target, hand: inHand(stage, props, actor) }));
 }

@@ -44,3 +44,8 @@ test('without touches the order is by feet, and at equal feet the order given', 
   const standing = [body('nina', 800), body('fofo', 800), entry('extra/cat', 'cat', 800), body('teo', 700)];
   assert.deepEqual(keys(layered(standing, [])), ['character/teo', 'character/nina', 'character/fofo', 'extra/cat']);
 });
+
+test('a hug draws the back one right behind the front one whatever their feet, with no arm apart', () => {
+  const standing = [body('fofo', 810), body('nina', 800), body('teo', 900)];
+  assert.deepEqual(keys(layered(standing, [{ actor: 'fofo', target: 'nina' }])), ['character/fofo', 'character/nina', 'character/teo']);
+});

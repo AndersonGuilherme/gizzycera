@@ -6,7 +6,6 @@ import { Words } from '../../domain/speech/Words.ts';
 import { Frame } from '../../domain/values/Time.ts';
 import { CaptionView } from '../captions/captionRegistry.tsx';
 import { sceneRegistry } from '../scenes/scenes.ts';
-import type { Scene } from '../../domain/script/Scene.ts';
 import { stillTrack, type StageTrack } from '../../domain/stage/StageTrack.ts';
 import type { StageEventJson } from '../../domain/stage/StageEvents.ts';
 import type { ScenePreviewProps } from './previewScene.ts';
@@ -29,23 +28,24 @@ const NO_EVENTS: readonly StageEventJson[] = [];
 
 // A scenario's stage in the preview: the scene as it is, with the preview's events (none: it stays still) and the poses
 // the preview gives its characters; built once, so the stage is planned once.
-function usePreviewTrack(scene: Scene, events: readonly StageEventJson[] | undefined, states: ScenePreviewProps['states']): Omit<StageTrack, 'frame'> | undefined {
+function usePreviewTrack({ scene, events, states, ends }: ScenePreviewProps): Omit<StageTrack, 'frame'> | undefined {
   return useMemo(() => {
     if (scene.type !== 'scenario') return undefined;
     const poses = Object.entries(states).map(([character, state]) => ({ frame: 0, character, pose: state.pose ?? 'neutral' }));
-    return { ...stillTrack(scene, 0), events: events ?? NO_EVENTS, poses };
-  }, [scene, events, states]);
+    return { ...stillTrack(scene, 0), events: events ?? NO_EVENTS, poses, ...(ends !== undefined && { ends }) };
+  }, [scene, events, states, ends]);
 }
 
 /** One scene JSON alone, for N frames, with fixed character states (no audio): for checking a scene by eye. */
-export const ScenePreview: FC<ScenePreviewProps> = ({ scene, aspect, language = 'pt-BR', frames, cast, states, caption, events }) => {
+export const ScenePreview: FC<ScenePreviewProps> = (props) => {
+  const { scene, aspect, language = 'pt-BR', frames, cast, states, caption } = props;
   useBundledFonts();
   const frame = useCurrentFrame();
   const { Component } = sceneRegistry.get(scene.type);
   const stateOf = (characterId: string) => previewState(characterId, states[characterId] ?? {}, Frame.of(frame));
   const progress = frames > 1 ? frame / (frames - 1) : 0;
   const ratio = AspectRatio.of(aspect);
-  const track = usePreviewTrack(scene, events, states);
+  const track = usePreviewTrack(props);
   return (
     <>
       <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} camera={{ frame, frames }} cast={cast} stateOf={stateOf} stage={track && { ...track, frame }} />

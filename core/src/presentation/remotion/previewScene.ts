@@ -16,6 +16,8 @@ export type ScenePreviewProps = Readonly<{
   caption?: Readonly<{ text: string; format: Format; style?: CaptionStyle }>;
   /** Stage changes of a scenario, in frames from the preview start; absent: the stage stays as the scene sets it. */
   events?: StageEventJson[];
+  /** Where the preview's lines end, in frames (a hug lasts to its line's end); absent: unknown, contacts last. */
+  ends?: number[];
 }>;
 
 // The test scene: two friends in the village on the third day without internet, one explaining, one unconvinced.

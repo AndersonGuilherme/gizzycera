@@ -2,7 +2,7 @@ import type { PairJson, StageChanges, TouchJson } from '../script/StageElements.
 import { kindIn, notOnStage, propIn } from './elementList.ts';
 import type { HandHold, StageOutcome, StageScene, StageStep } from './elementList.ts';
 import { heldAfterHug, heldWith, heldWithout } from './handHolds.ts';
-import { freeHoldHands } from './linePairs.ts';
+import { freeHoldHands, freeHug } from './linePairs.ts';
 import { missingOf } from './stageInteractions.ts';
 
 const unchanged = (stage: StageScene): StageOutcome => ({ scene: stage.scene });
@@ -57,9 +57,11 @@ const HANDLERS: { readonly [Name in Field]: (stage: StageScene, event: Contacts[
 // The touch first, then the pairs: a release before a new hold or a hug.
 const ORDER: readonly Field[] = ['touch', 'highFive', 'release', 'holdHands', 'hug'];
 
-// A character busy in the line's touch or high-five does not take hands in that line (the frames skip it too).
+// A character busy in the line's touch or high-five does not take hands in that line, nor hug in it while busy in
+// those or holding hands (the frames skip them too).
+const FREE: Readonly<Partial<Record<Field, (changes: StageChanges) => PairJson | undefined>>> = { holdHands: freeHoldHands, hug: freeHug };
 const eventOf = <Name extends Field>(name: Name, changes: StageChanges): Contacts[Name] | undefined =>
-  (name === 'holdHands' ? freeHoldHands(changes) : changes[name]) as Contacts[Name] | undefined;
+  (FREE[name] ?? ((all: StageChanges) => all[name]))(changes) as Contacts[Name] | undefined;
 
 function stepOf<Name extends Field>(name: Name, changes: StageChanges): StageStep[] {
   const event = eventOf(name, changes);
