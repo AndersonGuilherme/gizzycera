@@ -132,3 +132,6 @@ Its own small plan comes right after the music plan.
 
 ## Order update (user, 2026-11-29)
 Order: music (closing) → character interactions → TV cuts → series kit → library → **Gemini voice provider last**. When everything else is done, the final "O Atchim do Fofo" is voiced with Gemini **once**: it is a paid voice, so it is not used for intermediate versions. Until then the local Qwen voice is used.
+
+## Run to the end (user, 2026-11-30)
+After the interactions plan, the remaining plans run back to back without stopping for approval: TV cuts → series kit → library → Gemini voice. The Fofo story is then **rewritten as a full episode of at least 5 minutes**. It uses the series kit (hook, title card, chapters, closing), the new interactions, the cuts and the music, and stays in the same original world (Fofo, Nina, Pino, the kite festival). It is voiced with Gemini **once, at the very end**. The user still gets shown the interaction sheet and short clips along the way, without the run stopping for them.
