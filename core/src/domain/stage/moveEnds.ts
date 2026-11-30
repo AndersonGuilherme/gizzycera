@@ -1,7 +1,7 @@
 import type { MoveJson, PathKind, StageChanges } from '../script/StageElements.ts';
 import { kindIn, notOnStage, withoutElement } from './elementList.ts';
 import type { StageOutcome, StageScene, StageStep } from './elementList.ts';
-import { partnerMoves } from './handHolds.ts';
+import { heldOnStage, partnerMoves } from './handHolds.ts';
 import { currentPlace, groundShare, landedAt, placed, shareOf, type OnStage } from './stagePlaces.ts';
 
 /** A move with no end of its own: a prop lets go of its holder where it is; others keep their place. */
@@ -49,10 +49,11 @@ function moveEnd(stage: StageScene, move: MoveJson): StageOutcome {
   return MOVE_ENDS[move.path](stage, move, { id: move.who, kind });
 }
 
-/** A move's end, then the ends of the copies it adds for the ones holding hands with its mover (side by side). */
+/** A move's end, then the ends of the copies it adds for the ones holding hands with its mover (side by side); one who left lets go. */
 function partneredEnd(stage: StageScene, move: MoveJson, moves: readonly MoveJson[]): StageOutcome {
   const all = [move, ...partnerMoves(move, { moves, bonds: stage.bonds ?? [], stage })];
-  return all.reduce<StageOutcome>((outcome, one) => ('problem' in outcome ? outcome : moveEnd({ ...stage, scene: outcome.scene }, one)), { scene: stage.scene });
+  const outcome = all.reduce<StageOutcome>((now, one) => ('problem' in now ? now : moveEnd({ ...stage, scene: now.scene }, one)), { scene: stage.scene });
+  return 'problem' in outcome || stage.bonds === undefined ? outcome : { ...outcome, bonds: heldOnStage(stage, outcome.scene) };
 }
 
 /** One step per move of the line, in order: each move's end (and its partners' when hands are held) becomes the state. */

@@ -263,3 +263,33 @@ test('0.4 s after the release no override remains', () => {
   assert.ok(frames.at(RELEASE + 11).reaches.length > 0, 'still easing back');
   assert.deepEqual(frames.at(RELEASE + 12).reaches, []);
 });
+
+test('an exit while holding hands: both leave in step, the hands within 2 px until both are off screen', () => {
+  const events = [
+    { frame: 0, changes: { holdHands: HOLD_PAIR } },
+    { frame: 40, changes: { moves: [{ who: 'nina', path: 'exit-right' as const }] } },
+  ];
+  const frames = StageFrames.of({ base: NEAR, events, ends: [100, 200, 300] }, contextOf(NEAR));
+  const exits = frames.moves().filter(({ start }) => start === 40);
+  assert.deepEqual(exits.map(({ who }) => who).sort(), ['fofo', 'nina']);
+  assert.equal(exits[0]!.frames, exits[1]!.frames, 'same timing');
+  const off = 40 + exits[0]!.frames;
+  for (const window of frames.contacts()) assert.equal(window.end, off, 'they let go once both are off');
+  const reached = Math.max(...frames.contacts().map(({ reached }) => reached));
+  for (let frame = reached; frame <= off; frame += 1) {
+    const [one, other] = holdingHands(frames, frame);
+    assert.ok(Math.hypot(one!.hand.x - other!.hand.x, one!.hand.y - other!.hand.y) <= 2, `frame ${frame}`);
+  }
+  const feet = frames.feet(off);
+  assert.ok([...feet.values()].every(({ x }) => x > WIDE.width() + 100), `both off: ${JSON.stringify([...feet])}`);
+  assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 200 }), []);
+});
+
+test('a holdHands of one busy in the line\'s high-five plans no hold; a chain plans no second hold', () => {
+  const pino = sceneOf([at('nina', 0.2), at('fofo', 0.4), at('pino', 0.7)]);
+  const busy = StageFrames.of({ base: pino, events: [{ frame: 0, changes: { highFive: { between: ['fofo', 'pino'] as const }, holdHands: HOLD_PAIR } }], ends: [100, 200] }, contextOf(pino));
+  assert.deepEqual(busy.contacts().map(({ kind }) => kind), ['high-five', 'high-five']);
+  const chain = StageFrames.of({ base: pino, events: [{ frame: 0, changes: { holdHands: HOLD_PAIR } }, { frame: 50, changes: { holdHands: { between: ['fofo', 'pino'] as const } } }], ends: [100, 200] }, contextOf(pino));
+  assert.deepEqual(chain.contacts().map(({ actor, target }) => [actor, target]), [['nina', 'fofo'], ['fofo', 'nina']]);
+  assert.deepEqual(chain.moves().filter(({ start }) => start === 50), [], 'no walk toward a hold the stage did not keep');
+});

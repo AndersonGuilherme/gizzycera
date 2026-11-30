@@ -40,9 +40,15 @@ test('calling it twice adds nothing more: a partner that already moves gets no c
   assert.deepEqual(withPartnerMoves(once, HELD.bonds, HELD), once);
 });
 
-test('an exit-right on Nina adds an exit-right for Fofo; an enter copies as it is', () => {
+test('an exit-right on Nina adds an exit-right for Fofo; an enter goes beside its mover\'s spot, the pair offset apart', () => {
   assert.deepEqual(withPartnerMoves([{ who: 'nina', path: 'exit-right' }], HELD.bonds, HELD), [{ who: 'nina', path: 'exit-right' }, { who: 'fofo', path: 'exit-right' }]);
-  assert.deepEqual(withPartnerMoves([{ who: 'fofo', path: 'enter-left', to: 'center' }], HELD.bonds, HELD).map(({ who, path, to }) => [who, path, to]), [['fofo', 'enter-left', 'center'], ['nina', 'enter-left', 'center']]);
+  const [own, copy] = withPartnerMoves([{ who: 'fofo', path: 'enter-left', to: { x: 0.6, y: 0.76 } }], HELD.bonds, HELD);
+  assert.deepEqual(own, { who: 'fofo', path: 'enter-left', to: { x: 0.6, y: 0.76 } });
+  assert.deepEqual([copy!.who, copy!.path, copy!.to && typeof copy!.to === 'object' && copy!.to.y], ['nina', 'enter-left', 0.76]);
+  near((copy!.to as { x: number }).x, 0.4);
+  const [, named] = withPartnerMoves([{ who: 'fofo', path: 'enter-left', to: 'center' }], HELD.bonds, HELD);
+  assert.equal(typeof named!.to, 'object', 'a named spot becomes a point beside it');
+  near((named!.to as { x: number }).x, 0.3);
 });
 
 test('an arc, a fall, a bounce or a fly-across on a partner is not copied (the check reports it)', () => {
@@ -95,4 +101,25 @@ test('the same line\'s own move of the partner wins over a copy', () => {
   const own: MoveJson = { who: 'fofo', path: 'points', points: [{ x: 0.1, y: 0.76 }] };
   const walked = holding().apply({ moves: [walk, own] }).toScene();
   assert.deepEqual(walked.characters.find(({ character }) => character === 'fofo')!.position, { x: 0.1, y: 0.76 });
+});
+
+test('an exit lets go: the pair leaves holding hands, and is not holding them when it comes back', () => {
+  const gone = holding().apply({ moves: [{ who: 'nina', path: 'exit-right' }] });
+  assert.deepEqual(gone.bonds(), []);
+  const back = gone.apply({ moves: [{ who: 'nina', path: 'enter-left', to: 'left' }] });
+  assert.deepEqual(back.bonds(), []);
+});
+
+test('a chain is not held: one already holding a hand keeps that bond only (the check reports it)', () => {
+  assert.deepEqual(holding().apply({ holdHands: { between: ['fofo', 'pino'] } }).bonds(), [['nina', 'fofo']]);
+  assert.deepEqual(holding().apply({ holdHands: { between: ['pino', 'nina'] } }).bonds(), [['nina', 'fofo']]);
+  assert.deepEqual(holding().apply({ release: ['nina', 'fofo'], holdHands: { between: ['fofo', 'pino'] } }).bonds(), [['fofo', 'pino']]);
+});
+
+test('one busy in the line\'s touch or high-five does not take hands in that line', () => {
+  const pair = { between: ['nina', 'fofo'] as const };
+  assert.deepEqual(state().apply({ touch: { by: 'nina', target: 'pino', kind: 'touch' }, holdHands: pair }).bonds(), []);
+  assert.deepEqual(state().apply({ highFive: { between: ['fofo', 'pino'] }, holdHands: pair }).bonds(), []);
+  assert.deepEqual(state().apply({ highFive: { between: ['fofo', 'pino'] }, touch: { by: 'pino', target: 'nina', kind: 'touch' }, holdHands: pair }).bonds(), [], 'the touch keeps pino and nina');
+  assert.deepEqual(state().apply({ touch: { by: 'pino', target: 'pino', kind: 'touch' }, holdHands: pair }).bonds(), [['nina', 'fofo']]);
 });

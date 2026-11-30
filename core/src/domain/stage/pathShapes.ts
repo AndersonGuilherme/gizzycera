@@ -32,10 +32,11 @@ const enter = (side: -1 | 1): PathShape => (request) => {
   return straight({ x: side < 0 ? -MARGIN * width : (1 + MARGIN) * width, y: to.y }, to);
 };
 
-const leave = (side: -1 | 1): PathShape => ({ from, aspect }) => {
-  const width = aspect.width();
-  return straight(from, { x: side < 0 ? -MARGIN * width : (1 + MARGIN) * width, y: from.y });
-};
+/** Where an exit toward `side` ends, off the frame (px along x). */
+export const exitX = (side: -1 | 1, width: number): number => (side < 0 ? -MARGIN * width : (1 + MARGIN) * width);
+
+// Off the frame along x: to the edge past it, or to `to` (a pair leaving together goes as far as the one behind needs).
+const leave = (side: -1 | 1): PathShape => ({ from, to, aspect }) => straight(from, to ?? { x: exitX(side, aspect.width()), y: from.y });
 
 function arc(request: PathRequest): Point[] {
   const [from, to] = [request.from, target(request)];

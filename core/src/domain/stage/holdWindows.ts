@@ -11,19 +11,32 @@ type Replayed = Readonly<{ frame: number; after: StageState; contacts?: readonly
 const bonded = (state: StageState | undefined, plan: ContactPlan): boolean =>
   state?.bonds().some((bond) => holdsPair(bond, [plan.actor, plan.target])) ?? false;
 
-/**
- * A hold of hands lasts until the first event after it that leaves the pair's hands free (a release, a hug with someone
- * else), or the run's last end; a pair already holding hands before the event plans no second hold.
- */
-function heldPlan(plan: ContactPlan, plans: readonly Replayed[], index: number): ContactPlan[] {
-  if (plan.kind !== 'hold-hands') return [plan];
-  if (bonded(plans[index - 1]?.after, plan)) return [];
-  const freed = plans.slice(index + 1).find((later) => !bonded(later.after, plan));
-  return [{ ...plan, until: freed?.frame ?? Number.POSITIVE_INFINITY }];
+// The moves a character walks while holding hands (it turns to face the way it goes), and those that take it off.
+const WALKS: ReadonlySet<PathKind> = new Set(['points', 'enter-left', 'enter-right', 'exit-left', 'exit-right']);
+const EXITS: ReadonlySet<PathKind> = new Set(['exit-left', 'exit-right']);
+
+/** When the pair lets go at an event: then, or (they leave) once the last of the pair's exits from it is done; no event: never. */
+function letGoAt(plan: ContactPlan, frame: number, flights: readonly Flight[]): number {
+  const leaving = flights.filter(({ move, spec }) => move.start === frame && [plan.actor, plan.target].includes(move.who) && EXITS.has(spec.path));
+  return Math.max(frame, ...leaving.map(({ move }) => move.start + move.frames));
 }
 
-// The moves a character walks while holding hands (it turns to face the way it goes).
-const WALKS: ReadonlySet<PathKind> = new Set(['points', 'enter-left', 'enter-right', 'exit-left', 'exit-right']);
+type Run = Readonly<{ plans: readonly Replayed[]; flights: readonly Flight[] }>;
+
+/** Whether the hold's event left the pair holding hands, and they were not before it. */
+const newlyHeld = (plan: ContactPlan, run: Run, index: number): boolean => !bonded(run.plans[index - 1]?.after, plan) && bonded(run.plans[index]?.after, plan);
+
+/**
+ * A hold of hands lasts until the first event after it that leaves the pair's hands free (a release, a hug with someone
+ * else, an exit: once they are off), or the run's last end. A hold the stage did not keep (a chain), or of a pair
+ * already holding hands before the event, plans nothing.
+ */
+function heldPlan(plan: ContactPlan, run: Run, index: number): ContactPlan[] {
+  if (plan.kind !== 'hold-hands') return [plan];
+  if (!newlyHeld(plan, run, index)) return [];
+  const freed = run.plans.slice(index + 1).find((later) => !bonded(later.after, plan));
+  return [{ ...plan, until: letGoAt(plan, freed?.frame ?? Number.POSITIVE_INFINITY, run.flights) }];
+}
 
 /** The walk of a flight, as run frames and the way it goes (straight up or down: toward the partner). */
 function walkOf({ move, until }: Flight, toward: -1 | 1): HoldWalk {
@@ -42,7 +55,7 @@ function withWalks(window: ContactWindow, flights: readonly Flight[]): ContactWi
 
 /** The windows of a run's contacts (its holds of hands lasting until they let go, with their walks), from its replay. */
 export function runWindows(plans: readonly Replayed[], ends: readonly number[] | undefined, flights: readonly Flight[]): ContactWindow[] {
-  const planned = plans.flatMap((plan, index) => (plan.contacts ?? []).flatMap((contact) => heldPlan(contact, plans, index)));
+  const planned = plans.flatMap((plan, index) => (plan.contacts ?? []).flatMap((contact) => heldPlan(contact, { plans, flights }, index)));
   return windowsOf(planned, ends).map((window) => withWalks(window, flights));
 }
 

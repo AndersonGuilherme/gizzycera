@@ -1,8 +1,10 @@
 import { sided, type ArmSide } from '../character/BodyAnchors.ts';
 import type { Point } from '../script/SceneElements.ts';
-import type { MoveJson, PathKind } from '../script/StageElements.ts';
+import { isPosition, type MoveJson, type PathKind } from '../script/StageElements.ts';
 import type { FigureBody } from './contactBodies.ts';
 import type { HandHold, StageScene } from './elementList.ts';
+import { exitX } from './pathShapes.ts';
+import type { MoveSpec } from './stageFlight.ts';
 import { currentPlace, shareOf } from './stagePlaces.ts';
 
 type Pair = readonly [string, string];
@@ -12,11 +14,18 @@ export const holdsPair = (bond: HandHold, pair: Pair): boolean => bond.includes(
 
 const heldNow = (stage: StageScene): readonly HandHold[] => stage.bonds ?? [];
 
-/** The hands held once `pair` takes hands (a pair already holding them: the same). */
+/**
+ * The hands held once `pair` takes hands: a pair already holding them, or one of whom holds someone else's (a chain,
+ * which the check reports), leaves them as they are; the first bond is kept.
+ */
 export function heldWith(stage: StageScene, pair: Pair): HandHold[] {
   const bonds = [...heldNow(stage)];
-  return bonds.some((bond) => holdsPair(bond, pair)) ? bonds : [...bonds, pair];
+  return bonds.some((bond) => bond.some((id) => pair.includes(id))) ? bonds : [...bonds, pair];
 }
+
+/** The hands still held once the scene is `scene`: one who left lets go. */
+export const heldOnStage = (stage: StageScene, scene: StageScene['scene']): HandHold[] =>
+  heldNow(stage).filter((bond) => bond.every((id) => scene.characters.some(({ character }) => character === id)));
 
 /** The hands held once `pair` lets go. */
 export const heldWithout = (stage: StageScene, pair: Pair): HandHold[] => heldNow(stage).filter((bond) => !holdsPair(bond, pair));
@@ -31,13 +40,21 @@ function partnerIn(bond: HandHold, who: string): string | undefined {
   return bond[1] === who ? bond[0] : undefined;
 }
 
-type Copy = (move: MoveJson, offset: number) => MoveJson;
+type Copy = (move: MoveJson, way: Readonly<{ offset: number; stage: StageScene }>) => MoveJson;
 const asItIs: Copy = (move) => move;
-const shifted: Copy = (move, offset) => ({ ...move, points: move.points?.map((point) => ({ x: point.x + offset, y: point.y })) });
-// How a partner's move is copied: a walk along points keeps the partner's offset, an entrance or an exit takes the same
-// path; an arc, a fall, a bounce or a fly-across is not copied (the check reports it).
+const shifted: Copy = (move, { offset }) => ({ ...move, points: move.points?.map((point) => ({ x: point.x + offset, y: point.y })) });
+
+/** An entrance to where its mover goes, moved by the partner's offset (frame widths): side by side, not on one spot. */
+const besideTo: Copy = (move, { offset, stage }) => {
+  const place = move.to === undefined || typeof move.to === 'object' || isPosition(move.to) ? move.to : currentPlace(stage, move.to);
+  if (place === undefined) return move;
+  const at = shareOf(stage, place);
+  return { ...move, to: { x: at.x + offset, y: at.y } };
+};
+// How a partner's move is copied: a walk along points or an entrance keeps the partner's offset, an exit takes the same
+// way (planned to leave together); an arc, a fall, a bounce or a fly-across is not copied (the check reports it).
 const COPIES: Readonly<Partial<Record<PathKind, Copy>>> = {
-  points: shifted, 'enter-left': asItIs, 'enter-right': asItIs, 'exit-left': asItIs, 'exit-right': asItIs,
+  points: shifted, 'enter-left': besideTo, 'enter-right': besideTo, 'exit-left': asItIs, 'exit-right': asItIs,
 };
 
 /** How far (frame widths) `partner` stands right of `who` now; none when either has no place. */
@@ -56,7 +73,7 @@ export function partnerMoves(move: MoveJson, { moves, bonds, stage }: Moving): M
   const partners = bonds.flatMap((bond) => partnerIn(bond, move.who) ?? []).filter((partner) => !moving.has(partner));
   return partners.flatMap((partner) => {
     const offset = offsetOf(stage, move.who, partner);
-    return offset === undefined ? [] : [{ ...copy(move, offset), who: partner }];
+    return offset === undefined ? [] : [{ ...copy(move, { offset, stage }), who: partner }];
   });
 }
 
@@ -93,4 +110,18 @@ export function holdPoint(first: FigureBody, second: FigureBody): Point {
   const lower = [...arms].sort((one, other) => other.shoulder.y - one.shoulder.y || one.length - other.length)[0]!;
   const [mine, theirs] = [naturalHand(first, second), naturalHand(second, first)];
   return { x: (mine.x + theirs.x) / 2, y: lower.shoulder.y + HOLD_DROP * lower.length };
+}
+
+const EXITS: Readonly<Partial<Record<PathKind, -1 | 1>>> = { 'exit-left': -1, 'exit-right': 1 };
+
+/**
+ * A pair's exits (a mover's and its partners' copies, px), all as long as the one farthest from the edge needs: they
+ * keep their offsets and leave together, in step. Any other moves, as they are.
+ */
+export function leavingTogether(specs: readonly MoveSpec[], width: number): MoveSpec[] {
+  const side = EXITS[specs[0]?.path ?? 'points'];
+  const starts = specs.flatMap(({ from }) => from ?? []);
+  if (side === undefined || specs.length < 2 || starts.length < specs.length) return [...specs];
+  const way = Math.max(...starts.map(({ x }) => side * (exitX(side, width) - x)));
+  return specs.map((spec) => ({ ...spec, to: { x: spec.from!.x + side * way, y: spec.from!.y } }));
 }

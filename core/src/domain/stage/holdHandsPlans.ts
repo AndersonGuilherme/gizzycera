@@ -5,7 +5,7 @@ import { clearWay, reachingWay } from './contactPairs.ts';
 import type { ContactWays } from './contactPlans.ts';
 import type { ContactPlan } from './contactWindows.ts';
 import type { Link } from './flightLinks.ts';
-import { holdPoint, nearArm } from './handHolds.ts';
+import { holdPoint, holdsPair, nearArm } from './handHolds.ts';
 import { arrivalOf, partnersOf, walkOf, type Partner } from './highFivePlans.ts';
 import { momentAt } from './flightLinks.ts';
 
@@ -25,7 +25,8 @@ function looseWalk<Planned extends Link>(link: Planned, step: Readonly<{ pair: P
   return { ...walked, state: walked.state.apply({ holdHands: step.pair }) };
 }
 
-const accepted = (link: Link, pair: PairJson): boolean => link.state.apply({ holdHands: pair }).problems().length === link.state.problems().length;
+/** Whether the stage holds the pair's hands after the line's own `holdHands` (not when it was rejected, or forms a chain). */
+const accepted = (link: Link, pair: PairJson): boolean => link.state.bonds().some((bond) => holdsPair(bond, pair.between));
 
 /**
  * A line's holding hands, after its moves, touch and high-five: `between[0]` walks until both reach where they hold
