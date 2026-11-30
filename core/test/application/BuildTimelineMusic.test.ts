@@ -119,3 +119,9 @@ test('the first line setting music overrides the project music from frame 0', as
   const props = await build({ music: { track: 'dark-cave' }, lines: [{ track: 'sunny-day' }, undefined, undefined] });
   assert.deepEqual(props.music!.map(({ file, from }) => ({ file, from })), [{ file: 'music-pack/sunny-day.ogg', from: 0 }]);
 });
+
+test('a project with an audience cuts between scenes without the automatic whoosh; an old project keeps it', async () => {
+  const whooshes = (props: Awaited<ReturnType<typeof build>>) => props.soundEffects.filter(({ sound }) => sound === 'whoosh').length;
+  assert.equal(whooshes(await build({ audience: 'kids' })), 0);
+  assert.equal(whooshes(await build({})), 2);
+});

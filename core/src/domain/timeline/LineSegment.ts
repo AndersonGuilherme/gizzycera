@@ -14,8 +14,8 @@ import type { ResolvedScene, SoundEffectJson, SegmentJson } from './VideoProps.t
 import type { LineScene } from './SceneSequence.ts';
 import { LineTimings, type LineVoice } from './LineTimings.ts';
 
-/** `pause`: the seconds of silence after the line (see LinePause). */
-export type SegmentContext = Readonly<{ start: number; scene: LineScene; cast: Cast; language: Language; pause: number }>;
+/** `pause`: the seconds of silence after the line (see LinePause); `sceneSound`: the automatic whoosh at a scene change. */
+export type SegmentContext = Readonly<{ start: number; scene: LineScene; cast: Cast; language: Language; pause: number; sceneSound?: boolean }>;
 
 const toFrames = (seconds: number): number => Seconds.of(seconds).toFrames(Fps.DEFAULT).value();
 
@@ -59,7 +59,7 @@ export class LineSegment {
       scene, sceneKey: key, words, beats: beatList, events: stageEventsOf(line, beatList), states: lineStates(line, context.cast, scene),
       audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}),
     };
-    return new LineSegment(json, segmentSoundEffects(line, json, context.scene));
+    return new LineSegment(json, segmentSoundEffects(line, json, context.scene, context.sceneSound));
   }
 
   /** The (absolute) frame where the next segment starts. */

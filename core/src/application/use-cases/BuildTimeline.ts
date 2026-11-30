@@ -69,7 +69,8 @@ export class BuildTimeline {
 
 // The lines in sequence: the scene carries from one to the next and each segment starts where the previous one ends.
 function buildSegments(lines: readonly Line[], voices: readonly LineVoice[], project: Project): Assembly {
-  const context = { cast: project.cast(), language: project.language() };
+  // A project with an audience cuts between scenes without the automatic whoosh (it has a music bed instead).
+  const context = { cast: project.cast(), language: project.language(), sceneSound: project.audience() === undefined };
   const linePause = linePauseOf(project.voice().linePause, project.audience());
   const scenes = new SceneSequence();
   const assembly: Assembly = { segments: [], soundEffects: [], totalFrames: 0 };
