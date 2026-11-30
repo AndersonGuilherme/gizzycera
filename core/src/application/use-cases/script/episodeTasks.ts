@@ -44,6 +44,6 @@ export function partContextSection(context: PartContext, script: ScriptShape): s
   return [
     `# Earlier parts (compact dialogue: [part id], then "speaker: text" per line)\n${context.earlier || '(none yet: this is the first part)'}`,
     `# The last part's lines (script.json; the new part goes after them)\n${dataJson(context.lastPart)}`,
-    `# Chapters (a line's "chapter" is the number of one of these, from 1)\n${JSON.stringify(script.chapters)}`,
+    `# Chapters (a line's "chapter" is the number of one of these, from 1)\n${dataJson(script.chapters)}`,
   ].join('\n\n');
 }

@@ -8,6 +8,7 @@ import type { TextRequest } from '../../ports/TextProvider.ts';
 import type { PartContext } from './episodeContext.ts';
 import { EPISODE_ANSWER_LINES, EPISODE_TASKS, partContextSection } from './episodeTasks.ts';
 import type { ScriptShape } from './revisionMerge.ts';
+import { dataJson } from './revisionShapes.ts';
 
 /** What a revision's prompt is built from: the project as it is, its idea when it has one, and the materials. */
 export type RevisionSources = Readonly<{
@@ -100,7 +101,7 @@ function outputTokens(revision: ScriptRevision, idea: Idea | undefined): number 
 
 /** The request for a revision: the rules, the project and its cast, the guide and schema, the current script, the task. */
 export function revisionRequest(revision: ScriptRevision, sources: RevisionSources): TextRequest {
-  const current = sources.part ? partContextSection(sources.part, sources.script) : `# Current script.json\n${JSON.stringify(sources.script)}`;
+  const current = sources.part ? partContextSection(sources.part, sources.script) : `# Current script.json\n${dataJson(sources.script)}`;
   const prompt = [projectSection(sources), referenceSection(sources), current, taskSection(revision, sources)].join('\n\n');
   return { system: system(sources.project), prompt, maxTokens: outputTokens(revision, sources.idea), json: true, stablePrefix: prompt.length };
 }
