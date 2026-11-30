@@ -5,20 +5,31 @@ import { characterSchema } from '../../schema/characterSchema.ts';
 import { characterIdSchema, nonEmptyText } from '../../schema/refinements.ts';
 import { cameraSchema, pointSchema } from '../../schema/sceneElementSchemas.ts';
 import { backgroundSchema } from '../../schema/sceneSchema.ts';
-import { scriptSchema } from '../../schema/scriptSchema.ts';
+import { lineSchema, scriptSchema } from '../../schema/scriptSchema.ts';
 import { extraChangeSchema, moveSchema, placeSchema, propChangeSchema, targetSchema, windSchema } from '../../schema/stageSchemas.ts';
+
+/** What the AI may choose for the music bed: one of the offered tracks (never an own file or a volume), or none. */
+const offeredMusic = (tracks: readonly [string, ...string[]]) => z.union([z.literal(false), z.object({ track: z.enum(tracks) }).strict()]);
+
+const projectOf = (music?: ReturnType<typeof offeredMusic>) =>
+  z.object({ title: nonEmptyText, captionStyle: z.enum(CAPTION_STYLES).optional(), motion: z.enum(MOTION_MODES).optional(), ...(music ? { music: music.optional() } : {}) }).strict();
+
+// The script with each line's music limited to the offered tracks (the same chapters and line rules).
+const scriptOf = (music: ReturnType<typeof offeredMusic>) => z.object({ chapters: scriptSchema.shape.chapters, lines: z.array(lineSchema.extend({ music: music.optional() })).min(1) }).strict();
 
 /**
  * The answer the text AI gives, built from the real schemas: the project fields the AI chooses, the cast (a preset id
  * or a whole character) and the script. Only its JSON schema is sent; the answer itself is validated by loading it.
+ * `tracks`: the music ids the AI is offered (those that suit the audience); the answer accepts no other, and none when
+ * no track is offered.
  */
-export const answerSchema = z
-  .object({
-    project: z.object({ title: nonEmptyText, captionStyle: z.enum(CAPTION_STYLES).optional(), motion: z.enum(MOTION_MODES).optional() }).strict(),
-    cast: z.array(z.union([characterIdSchema, characterSchema])).min(1),
-    script: scriptSchema,
-  })
-  .strict();
+export function answerSchemaFor(tracks: readonly string[] = []) {
+  const [first, ...rest] = tracks;
+  const music = first === undefined ? undefined : offeredMusic([first, ...rest]);
+  return z.object({ project: projectOf(music), cast: z.array(z.union([characterIdSchema, characterSchema])).min(1), script: music ? scriptOf(music) : scriptSchema }).strict();
+}
+
+export const answerSchema = answerSchemaFor();
 
 // The parts a line, a scene and a beat share are written once, under "$defs", and referred to by name.
 const SHARED = z.registry<{ id: string }>();
@@ -46,6 +57,6 @@ function compact(node: unknown): unknown {
 }
 
 /** The JSON schema of the answer, compact (one line): the reference the prompt carries. */
-export function answerReference(): string {
-  return JSON.stringify(compact(z.toJSONSchema(answerSchema, { unrepresentable: 'any', io: 'input', metadata: SHARED })));
+export function answerReference(tracks: readonly string[] = []): string {
+  return JSON.stringify(compact(z.toJSONSchema(answerSchemaFor(tracks), { unrepresentable: 'any', io: 'input', metadata: SHARED })));
 }

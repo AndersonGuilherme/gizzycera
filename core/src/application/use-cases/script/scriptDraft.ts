@@ -95,9 +95,9 @@ function audienceFields(audience: Audience | undefined, motion: unknown): Readon
 
 function projectJson(answer: Answer, context: DraftContext, cast: readonly CastFile[]): Readonly<Record<string, unknown>> {
   const { idea, voice, audience, kept } = context;
-  const { title, captionStyle, motion } = answer.project;
+  const { title, captionStyle, motion, music } = answer.project;
   const profile = { format: idea.format(), language: idea.language().code(), aspect: idea.aspect().text() };
-  const style = captionStyle === undefined ? {} : { captionStyle };
+  const style = { ...(captionStyle === undefined ? {} : { captionStyle }), ...(music === undefined ? {} : { music }) };
   return { version: 2, title, ...profile, ...style, ...audienceFields(audience, motion), ...kept, cast: cast.map(({ id }) => id), voice };
 }
 

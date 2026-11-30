@@ -20,8 +20,8 @@ export interface ScriptMaterials {
   guide(format: Format, language: Language): Promise<string>;
   castPresets(): Promise<readonly CastPreset[]>;
   scenePresets(): Promise<readonly ScenePreset[]>;
-  /** The JSON schema of the answer, generated from the real project schemas (never copied by hand). */
-  answerReference(): string;
+  /** The JSON schema of the answer, generated from the real project schemas (never copied by hand); `tracks`: the music ids the answer may use. */
+  answerReference(tracks?: readonly string[]): string;
   /** The voice ids of the local voice (Qwen). */
   voices(): readonly string[];
 }

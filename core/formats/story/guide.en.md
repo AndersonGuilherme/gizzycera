@@ -101,6 +101,15 @@ Split the target duration into these parts (the times are proportional):
 - When the project's motion is gentle (`"motion": "gentle"` in `project.json`), everything moves slower on its own (half the speed and half the wind
   sway): do not try to compensate.
 
+## Music
+
+- The music list in the request is already limited to what suits the video's audience: pick from it by the tone of the
+  video (a calm lesson, a funny story, a tense turn), never by taste alone.
+- One bed under the whole video is usually enough: set `project.music` to `{"track": id}` in the answer. Change it
+  only at a real turn of mood, with `music` on that line (`{"track": id}`, or `false` to stop it), at most once every
+  60 seconds and never on two lines in a row.
+- Never set `file` (the person's own music is theirs to choose) or `volume`.
+
 ## Accessibility and safety
 
 Viewers with photosensitive epilepsy, vestibular disorders or motion sickness watch these videos too.

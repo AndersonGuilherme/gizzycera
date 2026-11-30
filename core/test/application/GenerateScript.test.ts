@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CheckProject } from '../../src/application/use-cases/CheckProject.ts';
 import { FakeSceneLibrary } from '../doubles/FakeSceneLibrary.ts';
+import { FakeMusicLibrary } from '../doubles/FakeMusicLibrary.ts';
 import { GenerateScript } from '../../src/application/use-cases/script/GenerateScript.ts';
 import { CAPTION_LAYOUTS } from '../../src/domain/caption/captionLayouts.ts';
 import { Idea } from '../../src/domain/idea/Idea.ts';
@@ -38,7 +39,7 @@ INVALID.script.lines[2]!.speaker = 'zeca';
 
 function generator(answers: readonly unknown[], cut: readonly number[] = []) {
   const text = new FakeTextProvider(answers, cut);
-  const generate = new GenerateScript({ text, materials, rigs, library: new FakeSceneLibrary(), folder: new DiskProjectFolder(), repository, check });
+  const generate = new GenerateScript({ text, materials, rigs, library: new FakeSceneLibrary(), music: new FakeMusicLibrary(), folder: new DiskProjectFolder(), repository, check });
   return { text, generate };
 }
 
@@ -291,7 +292,7 @@ test('an answer that arrives after the abort is not saved', async () => {
     const controller = new AbortController();
     const text = new FakeTextProvider([VALID]);
     const late = { generate: async (request: Parameters<typeof text.generate>[0]) => { const answer = await text.generate(request); controller.abort(); return answer; }, estimate: text.estimate.bind(text) };
-    const generate = new GenerateScript({ text: late, materials, rigs, library: new FakeSceneLibrary(), folder: new DiskProjectFolder(), repository, check });
+    const generate = new GenerateScript({ text: late, materials, rigs, library: new FakeSceneLibrary(), music: new FakeMusicLibrary(), folder: new DiskProjectFolder(), repository, check });
     await assert.rejects(generate.run(Idea.fromJson(IDEA), { folder, signal: controller.signal }), { name: 'AbortError' });
     assert.equal(await exists(folder), false);
   });

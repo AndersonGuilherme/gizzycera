@@ -4,12 +4,14 @@ import type { ScriptRevision } from '../../../domain/idea/ScriptRevision.ts';
 import type { Format } from '../../../domain/project/Project.ts';
 import { Language } from '../../../domain/values/Language.ts';
 import type { StoredProject } from '../../ports/ProjectFolder.ts';
+import type { MusicLibrary } from '../../ports/MusicLibrary.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 import type { TextAnswer, TextProvider, TextRequest, TokenUsage } from '../../ports/TextProvider.ts';
 import { draftReview, type DraftReview, type Reviewers } from './draftReview.ts';
 import type { ScriptEstimate, ScriptUsage } from './GenerateScript.ts';
 import { libraryReference } from './libraryReference.ts';
+import { audienceOf, musicProblems, musicReference, offeredTracks } from './musicReference.ts';
 import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { revisedScript, scriptShapeOf, type ScriptShape } from './revisionMerge.ts';
 import { readableProblems, requireLoadable } from './revisionProblems.ts';
@@ -18,7 +20,7 @@ import { jsonText } from './scriptDraft.ts';
 import { ScriptGenerationError, shownProblems } from './ScriptGenerationError.ts';
 import { repairRequest } from './scriptPrompt.ts';
 
-type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; library: SceneLibrary }>;
+type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; library: SceneLibrary; music: MusicLibrary }>;
 /**
  * `script`: the script as the person is editing it (maybe not saved yet); `draftNear`: where a failed run's last answer
  * goes (`<draftNear>.draft`; the project folder when absent); `onCall` and `signal` as in GenerateScript.
@@ -27,7 +29,7 @@ export type RevisionTarget = Readonly<{ folder: string; script: unknown; draftNe
 export type RevisionResult = Readonly<{ script: ScriptShape; repairs: number; usage: ScriptUsage }>;
 
 /** `before`: the check errors the script already had (a partial revision does not answer for them). */
-type Prepared = Readonly<{ request: TextRequest; stored: StoredProject; current: ScriptShape; before: readonly string[] }>;
+type Prepared = Readonly<{ request: TextRequest; stored: StoredProject; current: ScriptShape; before: readonly string[]; offered: readonly string[] }>;
 type Context = Prepared & Readonly<{ revision: ScriptRevision; target: RevisionTarget }>;
 type Attempt = Readonly<{ request: TextRequest; repairs: number; usage: ScriptUsage }>;
 type Review = Readonly<{ script?: ScriptShape; problems: readonly string[] }>;
@@ -65,7 +67,7 @@ export class ReviseScript {
   }
 
   async #prepared(revision: ScriptRevision, target: RevisionTarget): Promise<Prepared> {
-    const { folder, materials, library } = this.#dependencies;
+    const { folder, materials, library, music } = this.#dependencies;
     const current = scriptShapeOf(target.script);
     revision.requireLines(current.lines.map(({ id }) => id));
     const stored = await folder.storedProject(target.folder);
@@ -74,10 +76,13 @@ export class ReviseScript {
     requireLoadable(review, revision.kind(), current);
     const language = Language.of(String(stored.project.language));
     const [guide, scenePresets] = await Promise.all([materials.guide(stored.project.format as Format, language), materials.scenePresets()]);
-    const references = { guide, reference: materials.answerReference(), scenePresets, library: libraryReference(library, language) };
+    const audience = audienceOf(stored.project.audience);
+    const tracks = offeredTracks(music, audience);
+    const offered = tracks.map(({ id }) => id);
+    const references = { guide, reference: materials.answerReference(offered), scenePresets, library: libraryReference(library, language), music: musicReference(tracks, audience, language) };
     const sources = { project: stored.project, cast: stored.cast, script: current, ...references };
     const before = revision.kind() === 'whole' ? [] : review.check;
-    return { request: revisionRequest(revision, idea ? { ...sources, idea } : sources), stored, current, before };
+    return { request: revisionRequest(revision, idea ? { ...sources, idea } : sources), stored, current, before, offered };
   }
 
   async #attempt(context: Context, attempt: Attempt): Promise<RevisionResult> {
@@ -103,6 +108,8 @@ export class ReviseScript {
   async #reviewed(text: string, context: Context): Promise<Review> {
     const revised = revisedScript(text, context.revision, context.current);
     if (!revised.script) return revised;
+    const unoffered = musicProblems({ lines: revised.script.lines, kept: context.current.lines }, context.offered);
+    if (unoffered.length > 0) return { problems: unoffered };
     const review = await this.#review(context.stored, revised.script);
     // A load problem is always new (the script loaded before); a check error counts unless the script already had it.
     const problems = review.load.length > 0 ? review.load : review.check.filter((problem) => !context.before.includes(problem));

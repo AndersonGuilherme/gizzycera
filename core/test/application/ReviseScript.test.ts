@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CheckProject } from '../../src/application/use-cases/CheckProject.ts';
 import { FakeSceneLibrary } from '../doubles/FakeSceneLibrary.ts';
+import { FakeMusicLibrary } from '../doubles/FakeMusicLibrary.ts';
 import { GenerateScript } from '../../src/application/use-cases/script/GenerateScript.ts';
 import { ReviseScript } from '../../src/application/use-cases/script/ReviseScript.ts';
 import { CAPTION_LAYOUTS } from '../../src/domain/caption/captionLayouts.ts';
@@ -42,7 +43,7 @@ async function withProject(use: (folder: string) => Promise<void>): Promise<void
   const parent = await mkdtemp(join(tmpdir(), 'gizzy-revise-'));
   try {
     const folder = join(parent, 'gatos');
-    const generate = new GenerateScript({ text: new FakeTextProvider([VALID]), materials, rigs, library: new FakeSceneLibrary(), folder: folders, repository, check });
+    const generate = new GenerateScript({ text: new FakeTextProvider([VALID]), materials, rigs, library: new FakeSceneLibrary(), music: new FakeMusicLibrary(), folder: folders, repository, check });
     await generate.run(Idea.fromJson(IDEA), { folder });
     await use(folder);
   } finally {
@@ -52,7 +53,7 @@ async function withProject(use: (folder: string) => Promise<void>): Promise<void
 
 function reviser(answers: readonly unknown[]) {
   const text = new FakeTextProvider(answers);
-  return { text, revise: new ReviseScript({ text, materials, library: new FakeSceneLibrary(), folder: folders, repository, check }) };
+  return { text, revise: new ReviseScript({ text, materials, library: new FakeSceneLibrary(), music: new FakeMusicLibrary(), folder: folders, repository, check }) };
 }
 
 const NEW_LINE = { id: 'qualquer', chapter: 2, speaker: 'bia', text: 'E o meu pediu férias!' };

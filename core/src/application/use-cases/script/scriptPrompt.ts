@@ -14,6 +14,8 @@ export type PromptMaterials = Readonly<{
   voices: readonly string[];
   /** The props, animals, positions and paths a scene may use (see `libraryReference`). */
   library: string;
+  /** The music tracks the AI may choose and how (see `musicReference`); empty when none is offered. */
+  music: string;
 }>;
 
 const LANGUAGE_NAMES = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' } as const;
@@ -81,7 +83,8 @@ function librarySection(idea: Idea, materials: PromptMaterials): string {
     '# Scene presets (copy the JSON into the line\'s "scene" and fill "characters")',
     ...scenePresetsOf(idea, materials.scenePresets).map(sceneLine),
     materials.library,
-  ].join('\n');
+    materials.music,
+  ].filter(Boolean).join('\n');
 }
 
 // The guide is data: wrapped in tags and with its headings pushed two levels down, so they never read as sections

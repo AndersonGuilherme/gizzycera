@@ -80,7 +80,8 @@ const only = (line: Fields, fields: readonly string[]) => Object.fromEntries(Obj
 // person wrote them. A staging field the answer leaves out is gone: the answer is the line's whole staging.
 const STAGE_FIELDS: readonly string[] = ['scene', 'pose', 'expression', 'look', 'reaction', 'beats', 'text', ...STAGE_CHANGE_FIELDS];
 // A rewrite changes what is said; the timing and the sound effect stay unless the answer sets them.
-const KEPT_ON_REWRITE = ['holdAfter', 'reading', 'sfx'];
+// (The music the person set stays too, unless the answer changes it at a turn of mood.)
+const KEPT_ON_REWRITE = ['holdAfter', 'reading', 'sfx', 'music'];
 
 const stagedLine: LinePick = (line, answer) => ({ ...without(line, STAGE_FIELDS), ...only(answer, STAGE_FIELDS), id: line.id });
 const rewrittenLine: LinePick = (line, answer) => ({ ...only(line, KEPT_ON_REWRITE), ...answer, id: line.id });
@@ -106,7 +107,7 @@ function wordProblems(lines: readonly Fields[], current: ScriptShape): string[] 
 
 // The fields of the line the person wrote come back with a whole line and are ignored; any other key is a mistake
 // ("move" for "moves") that would otherwise vanish without a word.
-const ECHOED_ON_STAGE: readonly string[] = ['id', 'chapter', 'speaker', 'pronunciation', 'holdAfter', 'reading', 'sfx'];
+const ECHOED_ON_STAGE: readonly string[] = ['id', 'chapter', 'speaker', 'pronunciation', 'holdAfter', 'reading', 'sfx', 'music'];
 
 function unknownFieldProblems(lines: readonly Fields[]): string[] {
   const known = (key: string) => STAGE_FIELDS.includes(key) || ECHOED_ON_STAGE.includes(key);

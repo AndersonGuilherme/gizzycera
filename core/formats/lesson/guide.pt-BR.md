@@ -104,6 +104,15 @@ Os tempos abaixo valem para ~5 min; numa aula mais curta, use menos pistas (no m
 - Quando o movimento do projeto é suave (`"motion": "gentle"` no `project.json`), tudo já se move mais devagar sozinho (velocidade e balanço do vento pela
   metade): não tente compensar.
 
+## Música
+
+- A lista de músicas do pedido já vem limitada ao que combina com o público do vídeo: escolha nela pelo tom do vídeo
+  (calma para explicar, mais leve num exemplo, uma pausa num ponto sério), nunca só por gosto.
+- Uma trilha sob o vídeo todo costuma bastar: ponha `project.music` como `{"track": id}` na resposta. Só troque numa
+  virada real de clima, com `music` naquela fala (`{"track": id}`, ou `false` para parar), no máximo uma vez a cada
+  60 segundos e nunca em duas falas seguidas.
+- Nunca ponha `file` (a música própria é escolha da pessoa) nem `volume`.
+
 ## Acessibilidade e segurança
 
 - A aula mantém a câmera calma: nada de `shake` nos cenários da aula, a não ser que o momento peça mesmo (`intensity`

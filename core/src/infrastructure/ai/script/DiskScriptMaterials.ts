@@ -49,8 +49,8 @@ export class DiskScriptMaterials implements ScriptMaterials {
     return (await jsonFiles(this.#folders.scenes)).map(scenePreset);
   }
 
-  answerReference(): string {
-    return answerReference();
+  answerReference(tracks: readonly string[] = []): string {
+    return answerReference(tracks);
   }
 
   /** The voices a generated character may get: the clearest in pt-BR (B1). */

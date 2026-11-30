@@ -3,6 +3,7 @@ import type { Idea } from '../../../domain/idea/Idea.ts';
 import type { Audience } from '../../../domain/project/Audience.ts';
 import type { ProjectVoice } from '../../../domain/project/Project.ts';
 import type { KeptSettings, ProjectFiles } from '../../ports/ProjectFolder.ts';
+import type { MusicLibrary } from '../../ports/MusicLibrary.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
@@ -11,6 +12,7 @@ import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { draftErrors, type Reviewers } from './draftReview.ts';
 import { checkIdeaChoices } from './ideaChoices.ts';
 import { libraryReference } from './libraryReference.ts';
+import { musicProblems, musicReference, offeredTracks } from './musicReference.ts';
 import { rigReference } from './rigReference.ts';
 import { draftOf, jsonText, type DraftContext } from './scriptDraft.ts';
 import { ScriptGenerationError, shownProblems } from './ScriptGenerationError.ts';
@@ -20,7 +22,7 @@ export { MAX_REPAIRS } from './repairRounds.ts';
 // A new project speaks with the local voice; `gizzy script` keeps the voice the project already has.
 const DEFAULT_VOICE: ProjectVoice = { provider: 'qwen' };
 
-type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; rigs: RigCatalog; library: SceneLibrary }>;
+type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; rigs: RigCatalog; library: SceneLibrary; music: MusicLibrary }>;
 /**
  * `onCall(call, most)` is told before each call to the AI (1 of 4, then 2 of 4 for a repair...); an aborted `signal`
  * stops before the next call and before anything is saved (the answer of a call already made is then thrown away).
@@ -33,8 +35,8 @@ export type ScriptResult = Readonly<{ files: ProjectFiles; repairs: number; usag
 /** Before calling: the first call, and the most it can cost with every repair round (each resends the answer). */
 export type ScriptEstimate = Readonly<{ firstCall: CostEstimate; maximum: CostEstimate }>;
 
-type Prepared = Readonly<{ request: TextRequest; draft: Omit<DraftContext, 'voice' | 'audience' | 'kept'> }>;
-type Context = Readonly<{ base: TextRequest; draft: DraftContext; target: ScriptTarget }>;
+type Prepared = Readonly<{ request: TextRequest; draft: Omit<DraftContext, 'voice' | 'audience' | 'kept'>; offered: readonly string[] }>;
+type Context = Readonly<{ base: TextRequest; draft: DraftContext; target: ScriptTarget; offered: readonly string[] }>;
 type Attempt = Readonly<{ request: TextRequest; repairs: number; usage: ScriptUsage }>;
 type Review = Readonly<{ files?: ProjectFiles; problems: readonly string[] }>;
 
@@ -61,24 +63,26 @@ export class GenerateScript {
 
   /** The valid project is saved into `target.folder`; nothing is written there while the answers are invalid. */
   async run(idea: Idea, target: ScriptTarget): Promise<ScriptResult> {
-    const { request, draft } = await this.#prepared(idea);
-    const context = { base: request, draft: { ...draft, voice: target.voice ?? DEFAULT_VOICE, audience: target.audience, kept: target.kept }, target };
+    const { request, draft, offered } = await this.#prepared(idea, target.audience);
+    const context = { base: request, draft: { ...draft, voice: target.voice ?? DEFAULT_VOICE, audience: target.audience, kept: target.kept }, target, offered };
     return this.#attempt(context, { request, repairs: 0, usage: NO_USAGE });
   }
 
-  async #prepared(idea: Idea): Promise<Prepared> {
-    const { materials, rigs, library } = this.#dependencies;
+  async #prepared(idea: Idea, audience?: Audience): Promise<Prepared> {
+    const { materials, rigs, library, music } = this.#dependencies;
     const [guide, castPresets, scenePresets] = await Promise.all([materials.guide(idea.format(), idea.language()), materials.castPresets(), materials.scenePresets()]);
     checkIdeaChoices(idea, { cast: castPresets, scenes: scenePresets });
-    const references = { reference: materials.answerReference(), rigs: rigReference(rigs), library: libraryReference(library, idea.language()) };
+    const tracks = offeredTracks(music, audience);
+    const offered = tracks.map(({ id }) => id);
+    const references = { reference: materials.answerReference(offered), rigs: rigReference(rigs), library: libraryReference(library, idea.language()), music: musicReference(tracks, audience, idea.language()) };
     const sources = { guide, ...references, castPresets, scenePresets, voices: materials.voices() };
-    return { request: scriptRequest(idea, sources), draft: { idea, presets: castPresets } };
+    return { request: scriptRequest(idea, sources), draft: { idea, presets: castPresets }, offered };
   }
 
   async #attempt(context: Context, attempt: Attempt): Promise<ScriptResult> {
     const answer = await this.#called(context.target, attempt);
     const usage = added(attempt.usage, answer.usage);
-    const review = await this.#reviewed(answer.text, context.draft);
+    const review = await this.#reviewed(answer.text, context);
     if (review.files) return this.#saved(context.target, { files: review.files, repairs: attempt.repairs, usage });
     const { problems, maxTokens } = afterCut(answer, attempt.request.maxTokens ?? 0, review.problems);
     if (attempt.repairs >= MAX_REPAIRS) return this.#failed(context.target.folder, { answer: answer.text, problems, repairs: attempt.repairs });
@@ -94,10 +98,12 @@ export class GenerateScript {
     return answer;
   }
 
-  async #reviewed(text: string, context: DraftContext): Promise<Review> {
-    const draft = draftOf(text, context);
+  async #reviewed(text: string, context: Context): Promise<Review> {
+    const draft = draftOf(text, context.draft);
     if (!draft.files) return draft;
-    const problems = await draftErrors(draft.files, this.#dependencies);
+    const lines = (draft.files.script as { lines?: readonly Record<string, unknown>[] }).lines ?? [];
+    const unoffered = musicProblems({ project: draft.files.project, lines }, context.offered);
+    const problems = unoffered.length > 0 ? unoffered : await draftErrors(draft.files, this.#dependencies);
     return problems.length > 0 ? { problems } : draft;
   }
 

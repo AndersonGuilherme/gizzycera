@@ -18,6 +18,8 @@ export type RevisionSources = Readonly<{
   scenePresets: readonly ScenePreset[];
   /** The props, animals, positions and paths a scene may use (see `libraryReference`). */
   library: string;
+  /** The music tracks the AI may choose and how (see `musicReference`); empty when none is offered. */
+  music: string;
 }>;
 
 const LANGUAGE_NAMES: Readonly<Record<string, string>> = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' };
@@ -60,7 +62,8 @@ function referenceSection(sources: RevisionSources): string {
     `# Vector backgrounds: ${VECTOR_BACKGROUNDS.join(', ')}`,
     ['# Scene presets (a line\'s "scene" may copy one and fill "characters")', ...sources.scenePresets.map(sceneLine)].join('\n'),
     sources.library,
-  ].join('\n\n');
+    sources.music,
+  ].filter(Boolean).join('\n\n');
 }
 
 const CHOSEN = (revision: ScriptRevision) => revision.lineIds().join(', ');
