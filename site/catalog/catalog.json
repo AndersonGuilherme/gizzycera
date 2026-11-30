@@ -3837,6 +3837,162 @@
   },
   {
     "kind": "background",
+    "id": "bathroom",
+    "names": {
+      "pt-BR": "banheiro",
+      "en": "bathroom"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "tile",
+      "grout",
+      "mirror",
+      "mirrorShine",
+      "frame",
+      "light",
+      "sink",
+      "steel",
+      "cup",
+      "towel",
+      "towelStripe",
+      "curtain",
+      "curtainShade",
+      "floorFar",
+      "floor",
+      "seam",
+      "mat",
+      "matStripe",
+      "leaves",
+      "leavesDark",
+      "pot",
+      "basket",
+      "basketShade"
+    ],
+    "palette": {
+      "wallTop": "#8dbcbf",
+      "wall": "#b5dbd8",
+      "tile": "#e9f3f0",
+      "grout": "#a9cfcc",
+      "mirror": "#bfdde8",
+      "mirrorShine": "#f3fbff",
+      "frame": "#d29a62",
+      "light": "#fff1c4",
+      "sink": "#f3efe2",
+      "steel": "#a9b4bd",
+      "cup": "#f2b134",
+      "towel": "#e8735a",
+      "towelStripe": "#f3efe2",
+      "curtain": "#f0b85c",
+      "curtainShade": "#d69a40",
+      "floorFar": "#d6d0c4",
+      "floor": "#c4bcae",
+      "seam": "#a39a8a",
+      "mat": "#7fa8c9",
+      "matStripe": "#e9f3f0",
+      "leaves": "#4f8a5b",
+      "leavesDark": "#3c6e48",
+      "pot": "#c98a52",
+      "basket": "#c9a36a",
+      "basketShade": "#a07a48"
+    },
+    "thumb": "thumbs/background/bathroom.webp?v=a82582a75f"
+  },
+  {
+    "kind": "background",
+    "id": "kitchen",
+    "names": {
+      "pt-BR": "cozinha",
+      "en": "kitchen"
+    },
+    "group": "routine",
+    "groupNames": {
+      "pt-BR": "cotidiano",
+      "en": "daily life"
+    },
+    "tags": {
+      "pt-BR": [
+        "cotidiano"
+      ],
+      "en": [
+        "daily life"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "tile",
+      "grout",
+      "skyTop",
+      "skyBottom",
+      "sun",
+      "windowFrame",
+      "curtain",
+      "cabinet",
+      "cabinetShade",
+      "knob",
+      "counter",
+      "steel",
+      "stove",
+      "burner",
+      "fridge",
+      "fridgeShade",
+      "floorFar",
+      "floor",
+      "seam",
+      "table",
+      "tableShade",
+      "cloth",
+      "coffeePot",
+      "mug",
+      "chair"
+    ],
+    "palette": {
+      "wallTop": "#e6c595",
+      "wall": "#f3dcb4",
+      "tile": "#d7ead8",
+      "grout": "#a9c8b0",
+      "skyTop": "#8fc8e6",
+      "skyBottom": "#d9f0f4",
+      "sun": "#fff1c4",
+      "windowFrame": "#f3efe2",
+      "curtain": "#e8735a",
+      "cabinet": "#e9a86b",
+      "cabinetShade": "#c98a52",
+      "knob": "#5a4636",
+      "counter": "#e2d7c3",
+      "steel": "#a9b4bd",
+      "stove": "#ece6da",
+      "burner": "#3d3a40",
+      "fridge": "#e3e8e4",
+      "fridgeShade": "#bcc6c2",
+      "floorFar": "#c98f6b",
+      "floor": "#b87a58",
+      "seam": "#9a6248",
+      "table": "#d29a62",
+      "tableShade": "#a87648",
+      "cloth": "#3d6fb0",
+      "coffeePot": "#4f8a5b",
+      "mug": "#f2b134",
+      "chair": "#8a5a3a"
+    },
+    "thumb": "thumbs/background/kitchen.webp?v=5a2676f56c"
+  },
+  {
+    "kind": "background",
     "id": "graveyard",
     "names": {
       "pt-BR": "cemitério",
@@ -4030,6 +4186,34 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/forum-noon.webp?v=e289c6bc11"
+  },
+  {
+    "kind": "scene",
+    "id": "bathroom-morning",
+    "names": {
+      "pt-BR": "banheiro de manhã",
+      "en": "bathroom in the morning"
+    },
+    "group": "bathroom",
+    "groupNames": {
+      "pt-BR": "banheiro",
+      "en": "bathroom"
+    },
+    "tags": {
+      "pt-BR": [
+        "Banheiro de casa bem cedo: espelho sobre a pia, toalha no varão e cortina listrada.",
+        "banheiro",
+        "glow",
+        "zoom-in"
+      ],
+      "en": [
+        "bathroom",
+        "glow",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/bathroom-morning.webp?v=0380778227"
   },
   {
     "kind": "scene",
@@ -4248,6 +4432,66 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/haunted-candlelight.webp?v=8c425922df"
+  },
+  {
+    "kind": "scene",
+    "id": "kitchen-morning",
+    "names": {
+      "pt-BR": "cozinha de manhã",
+      "en": "kitchen in the morning"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha",
+      "en": "kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "Cozinha de casa com o sol entrando pela janela da pia e o café na mesa.",
+        "cozinha",
+        "glow",
+        "zoom-in"
+      ],
+      "en": [
+        "kitchen",
+        "glow",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/kitchen-morning.webp?v=df1af39cf3"
+  },
+  {
+    "kind": "scene",
+    "id": "kitchen-night",
+    "names": {
+      "pt-BR": "lanche da noite",
+      "en": "late-night snack"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha",
+      "en": "kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "A cozinha de noite, só com a luz quente da lâmpada, na hora do lanche escondido.",
+        "cozinha",
+        "tint",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ],
+      "en": [
+        "kitchen",
+        "tint",
+        "glow",
+        "vignette",
+        "zoom-in"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/kitchen-night.webp?v=519891a263"
   },
   {
     "kind": "scene",

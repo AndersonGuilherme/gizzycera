@@ -1,0 +1,27 @@
+{
+  "name": "cozinha de manhã",
+  "description": "Cozinha de casa com o sol entrando pela janela da pia e o café na mesa.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "kitchen"
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.06
+      },
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "glow",
+        "color": "#fff1c4",
+        "intensity": 0.4
+      }
+    ]
+  }
+}

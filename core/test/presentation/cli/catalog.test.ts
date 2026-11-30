@@ -8,6 +8,7 @@ import { VECTOR_BACKGROUNDS } from '../../../src/domain/scenario/BackgroundSourc
 import { SOUND_EFFECTS } from '../../../src/domain/script/Line.ts';
 import { EFFECT_TYPES } from '../../../src/domain/script/SceneElements.ts';
 import { CATALOG_KINDS } from '../../../src/application/ports/Catalog.ts';
+import { backgroundItem } from '../../../src/presentation/catalog/registryItems.ts';
 import { PROP_ASSETS } from '../../../src/presentation/props/propLibrary.ts';
 import { ANIMAL_LIBRARY } from '../../../src/presentation/rigs/animals/animalLibrary.ts';
 
@@ -55,6 +56,13 @@ test('every catalog item has both names, a group with both names and tags, and t
   assert.ok(castle.palette && castle.colors.every((slot) => castle.palette![slot]?.startsWith('#')));
   const ball = items.find((item) => item.kind === 'prop' && item.id === 'ball');
   assert.ok(ball === undefined || ball.size !== undefined);
+});
+
+test('the daily-life backgrounds are their own catalog group, named in both languages', () => {
+  const kitchen = backgroundItem('kitchen');
+  assert.equal(kitchen.group, 'routine');
+  assert.deepEqual(kitchen.groupNames, { 'pt-BR': 'cotidiano', en: 'daily life' });
+  assert.deepEqual(backgroundItem('bathroom').names, { 'pt-BR': 'banheiro', en: 'bathroom' });
 });
 
 // The site's committed catalog (site/catalog/catalog.json, written by `gizzy catalog`) lists what the registries have:

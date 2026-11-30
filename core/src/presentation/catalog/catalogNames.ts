@@ -29,6 +29,8 @@ export const BACKGROUND_NAMES: Readonly<Record<VectorBackground, CatalogNames>> 
   'cyber-city': names('cidade cyber', 'cyber city'),
   graveyard: names('cemitério', 'graveyard'),
   'haunted-house': names('casarão assombrado', 'haunted house'),
+  kitchen: names('cozinha', 'kitchen'),
+  bathroom: names('banheiro', 'bathroom'),
 };
 
 export const EFFECT_NAMES: Readonly<Record<(typeof EFFECT_TYPES)[number], CatalogNames>> = {
@@ -76,6 +78,7 @@ export const BACKGROUND_GROUP_NAMES: Readonly<Record<string, CatalogNames>> = {
   past: names('passado', 'past'),
   'present-future': names('presente e futuro', 'present and future'),
   spooky: names('assustador', 'spooky'),
+  routine: names('cotidiano', 'daily life'),
 };
 
 export const SPECIES_NAMES: Readonly<Record<string, CatalogNames>> = {
@@ -103,6 +106,9 @@ export const SCENE_NAMES_EN: Readonly<Record<string, string>> = {
   'forum-noon': 'forum at noon',
   'graveyard-fog': 'graveyard in the fog',
   'haunted-candlelight': 'haunted house by candlelight',
+  'bathroom-morning': 'bathroom in the morning',
+  'kitchen-morning': 'kitchen in the morning',
+  'kitchen-night': 'late-night snack',
   'office-late': 'office in the late afternoon',
   'starry-camp': 'camping under the stars',
   'station-alert': 'space station on alert',

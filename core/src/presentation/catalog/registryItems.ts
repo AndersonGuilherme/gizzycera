@@ -5,6 +5,7 @@ import { EFFECT_LAYERS } from '../../domain/scenario/EffectLayers.ts';
 import { EVERYDAY_PALETTES } from '../../domain/scenario/palettes/everydayPalettes.ts';
 import { PAST_PALETTES } from '../../domain/scenario/palettes/pastPalettes.ts';
 import { PRESENT_AND_FUTURE_PALETTES } from '../../domain/scenario/palettes/presentAndFuturePalettes.ts';
+import { ROUTINE_PALETTES } from '../../domain/scenario/palettes/routinePalettes.ts';
 import { SPOOKY_PALETTES } from '../../domain/scenario/palettes/spookyPalettes.ts';
 import { EFFECT_TYPES } from '../../domain/script/SceneElements.ts';
 import type { AnimalFacts } from '../../domain/stage/ElementFacts.ts';
@@ -25,6 +26,7 @@ export const animalItem = (facts: AnimalFacts): CatalogItem => ({
 
 const FAMILIES: readonly (readonly [string, Readonly<Record<string, unknown>>])[] = [
   ['everyday', EVERYDAY_PALETTES], ['past', PAST_PALETTES], ['present-future', PRESENT_AND_FUTURE_PALETTES], ['spooky', SPOOKY_PALETTES],
+  ['routine', ROUTINE_PALETTES],
 ];
 const familyOf = (background: VectorBackground) => FAMILIES.find(([, palettes]) => background in palettes)?.[0] ?? 'everyday';
 

@@ -1,6 +1,7 @@
 import type { VectorBackground } from '../../../../domain/scenario/BackgroundSource.ts';
 import { ancientEgypt } from './ancient-egypt.tsx';
 import { ancientRome } from './ancient-rome.tsx';
+import { bathroom } from './bathroom.tsx';
 import { cave } from './cave.tsx';
 import { cityNight } from './city-night.tsx';
 import { classroom } from './classroom.tsx';
@@ -9,6 +10,7 @@ import { field } from './field.tsx';
 import { fiftiesDiner } from './fifties-diner.tsx';
 import { graveyard } from './graveyard.tsx';
 import { hauntedHouse } from './haunted-house.tsx';
+import { kitchen } from './kitchen.tsx';
 import { lab } from './lab.tsx';
 import { medievalCastle } from './medieval-castle.tsx';
 import { nightSky } from './night-sky.tsx';
@@ -46,4 +48,6 @@ export const backgroundRegistry: { readonly [B in VectorBackground]: VectorBackg
   'cyber-city': cyberCity,
   graveyard,
   'haunted-house': hauntedHouse,
+  kitchen,
+  bathroom,
 };

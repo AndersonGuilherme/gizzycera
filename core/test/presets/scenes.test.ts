@@ -19,6 +19,8 @@ const ERA_BACKGROUNDS = [
   'cave', 'ancient-egypt', 'ancient-rome', 'medieval-castle', 'pirate-ship', 'victorian-street', 'fifties-diner',
   'classroom', 'office', 'city-night', 'space-station', 'cyber-city', 'graveyard', 'haunted-house',
 ];
+// The daily-life ("cotidiano") backgrounds of the library's phase 2: each one has at least one ready scene too.
+const ROUTINE_BACKGROUNDS = ['kitchen', 'bathroom'];
 
 type Preset = Readonly<{ file: string; name: string; description: string; scene: ScenarioScene }>;
 
@@ -54,9 +56,9 @@ test('every scene preset names a known vector background (an unknown name would 
   }
 });
 
-test('every era background has at least one ready scene', async () => {
+test('every era and daily-life background has at least one ready scene', async () => {
   const used = new Set((await presets()).map(({ scene }) => scene.background.vector));
-  for (const background of ERA_BACKGROUNDS) assert.ok(used.has(background), background);
+  for (const background of [...ERA_BACKGROUNDS, ...ROUTINE_BACKGROUNDS]) assert.ok(used.has(background), background);
 });
 
 // A full HUD (two fields and the bar) and the README's big text: the check must still find every box inside the safe area.

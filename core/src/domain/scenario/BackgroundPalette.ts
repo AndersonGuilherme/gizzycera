@@ -2,6 +2,7 @@ import type { VectorBackground } from './BackgroundSource.ts';
 import { EVERYDAY_PALETTES } from './palettes/everydayPalettes.ts';
 import { PAST_PALETTES } from './palettes/pastPalettes.ts';
 import { PRESENT_AND_FUTURE_PALETTES } from './palettes/presentAndFuturePalettes.ts';
+import { ROUTINE_PALETTES } from './palettes/routinePalettes.ts';
 import { SPOOKY_PALETTES } from './palettes/spookyPalettes.ts';
 
 /** Named colors of a vector background. */
@@ -9,7 +10,7 @@ export type Palette = Readonly<Record<string, string>>;
 
 // Every vector background has its palette (`satisfies`), and each palette keeps its own literal keys.
 const PALETTES = {
-  ...EVERYDAY_PALETTES, ...PAST_PALETTES, ...PRESENT_AND_FUTURE_PALETTES, ...SPOOKY_PALETTES,
+  ...EVERYDAY_PALETTES, ...PAST_PALETTES, ...PRESENT_AND_FUTURE_PALETTES, ...SPOOKY_PALETTES, ...ROUTINE_PALETTES,
 } as const satisfies Readonly<Record<VectorBackground, Palette>>;
 
 /** The color names of one background: a view that reads another name does not compile. */

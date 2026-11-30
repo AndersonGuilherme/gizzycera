@@ -1,0 +1,41 @@
+{
+  "name": "lanche da noite",
+  "description": "A cozinha de noite, só com a luz quente da lâmpada, na hora do lanche escondido.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "kitchen",
+      "colors": {
+        "skyTop": "#141c33",
+        "skyBottom": "#2f3f66",
+        "sun": "#f3efe2"
+      }
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.08
+      },
+      "easing": "smooth"
+    },
+    "effects": [
+      {
+        "type": "tint",
+        "color": "#ff9a4a",
+        "intensity": 0.4
+      },
+      {
+        "type": "glow",
+        "color": "#ffd98a",
+        "intensity": 0.5
+      },
+      {
+        "type": "vignette",
+        "intensity": 0.7
+      }
+    ]
+  }
+}

@@ -1,11 +1,13 @@
 import type { Background } from '../script/Scene.ts';
 import type { ImageCropJson } from './ImageCrop.ts';
 
-// The first six are the everyday settings; the others, a setting per era or mood (past, present, future, spooky).
+// The first six are the everyday settings; then a setting per era or mood (past, present, future, spooky); then the
+// daily-life places (kitchen, bathroom…).
 export const VECTOR_BACKGROUNDS = [
   'room', 'street', 'field', 'night-sky', 'lab', 'village',
   'cave', 'ancient-egypt', 'ancient-rome', 'medieval-castle', 'pirate-ship', 'victorian-street', 'fifties-diner',
   'classroom', 'office', 'city-night', 'space-station', 'cyber-city', 'graveyard', 'haunted-house',
+  'kitchen', 'bathroom',
 ] as const;
 export type VectorBackground = (typeof VECTOR_BACKGROUNDS)[number];
 
