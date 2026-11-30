@@ -1,0 +1,70 @@
+import type { Box, Rectangle } from '../layout/Box.ts';
+import type { Figure } from '../layout/CharacterCover.ts';
+import type { ShotType } from './ShotType.ts';
+
+/**
+ * What a shot sees, in video px: a figure or an element may appear several times, one entry per sampled frame of the
+ * shot (first, middle, last).
+ */
+export type ShotGeometry = Readonly<{ figures: readonly Figure[]; elements: readonly Readonly<{ id: string; box: Box }>[] }>;
+
+/** How much of the frame a region fills: a share of the height and, when given, at most a share of the width. */
+export type RegionFill = Readonly<{ height: number; width?: number }>;
+
+/** The region a shot frames (the union of every sampled box of its subject), `undefined` when a subject has no box. */
+export type ShotRegion = Readonly<{
+  fill: RegionFill;
+  region: (who: readonly string[], geometry: ShotGeometry) => Rectangle | undefined;
+}>;
+
+const HEADROOM = 0.15;
+const CHIN_ROOM = 0.6;
+const CHEST = 0.55;
+
+const rectangleOf = (box: Box): Rectangle => ({ x: box.x, y: box.y, width: box.width, height: box.height });
+
+function unionOf(list: readonly Rectangle[]): Rectangle | undefined {
+  if (list.length === 0) return undefined;
+  const left = Math.min(...list.map((one) => one.x));
+  const top = Math.min(...list.map((one) => one.y));
+  const right = Math.max(...list.map((one) => one.x + one.width));
+  const bottom = Math.max(...list.map((one) => one.y + one.height));
+  return { x: left, y: top, width: right - left, height: bottom - top };
+}
+
+/** The head, from 0.15 head height above it to 0.6 head height below. */
+const face = ({ head }: Figure): Rectangle => ({
+  x: head.x,
+  y: head.y - HEADROOM * head.height,
+  width: head.width,
+  height: head.height * (1 + HEADROOM + CHIN_ROOM),
+});
+
+/** From the head top to 55 % down the body. */
+const upperBody = ({ head, body }: Figure): Rectangle =>
+  unionOf([rectangleOf(head), { x: body.x, y: body.y, width: body.width, height: body.height * CHEST }]) ?? rectangleOf(head);
+
+/** The union of `part` over every sampled figure of the first `count` characters of `who` (each must have a box). */
+function figuresRegion(count: number, part: (figure: Figure) => Rectangle): ShotRegion['region'] {
+  return (who, geometry) => {
+    const ids = who.slice(0, count);
+    const parts = ids.map((id) => geometry.figures.filter((figure) => figure.id === id).map(part));
+    if (ids.length < count || parts.some((list) => list.length === 0)) return undefined;
+    return unionOf(parts.flat());
+  };
+}
+
+const elementRegion: ShotRegion['region'] = (who, geometry) =>
+  unionOf(geometry.elements.filter((element) => element.id === who[0]).map((element) => rectangleOf(element.box)));
+
+const closeUp: ShotRegion = { fill: { height: 0.6 }, region: figuresRegion(1, face) };
+
+/** A region per shot type; `wide` has none (it is the neutral framing). */
+export const SHOT_REGIONS: Readonly<Record<ShotType, ShotRegion | undefined>> = {
+  wide: undefined,
+  close: closeUp,
+  reaction: closeUp,
+  medium: { fill: { height: 0.75 }, region: figuresRegion(1, upperBody) },
+  two: { fill: { height: 0.8, width: 0.85 }, region: figuresRegion(2, upperBody) },
+  insert: { fill: { height: 0.45, width: 0.6 }, region: elementRegion },
+};

@@ -46,6 +46,16 @@ export class Framing {
     });
   }
 
+  /** This framing seen inside `shot` (a camera move nested in a shot): the zooms multiply, the offset scales by the shot zoom. */
+  inside(shot: Framing): Framing {
+    return new Framing({
+      zoom: shot.zoom * this.zoom,
+      x: shot.x + shot.zoom * this.x,
+      y: shot.y + shot.zoom * this.y,
+      rotation: shot.rotation + this.rotation,
+    });
+  }
+
   cssTransform(): string {
     const offset = `translate(${this.x * HUNDRED}%, ${this.y * HUNDRED}%)`;
     return `${offset} scale(${this.zoom}) rotate(${this.rotation}deg)`;
