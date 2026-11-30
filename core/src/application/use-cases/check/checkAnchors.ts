@@ -2,13 +2,14 @@ import type { BodyAnchor, RigBody } from '../../../domain/character/BodyAnchors.
 import { bodyPoint, reachedHand } from '../../../domain/character/ReachedHand.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { Placement, type Spot } from '../../../domain/scenario/Placement.ts';
-import type { Stance } from '../../../domain/scenario/Stance.ts';
+import { Stance } from '../../../domain/scenario/Stance.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
 import type { ScenarioScene } from '../../../domain/script/Scene.ts';
 import { CHARACTER_ANCHORS, type CharacterAnchor } from '../../../domain/script/StageElements.ts';
 import type { Posture } from '../../../domain/stage/Postures.ts';
 import type { AnimalStances } from '../../../domain/stage/ElementBoxes.ts';
 import { StageFrames } from '../../../domain/stage/StageFrames.ts';
+import { figureBodyOf } from '../../../domain/stage/contactReach.ts';
 import type { BodyAnchorResolver, StageContext } from '../../../domain/stage/StageView.ts';
 import { CharacterId } from '../../../domain/values/CharacterId.ts';
 import type { RigCatalog } from '../../ports/RigCatalog.ts';
@@ -16,7 +17,7 @@ import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import { spotsOr, stanceOf } from './characterRules.ts';
 import type { EstimatedRun } from './stageTracks.ts';
 
-type Figure = Readonly<{ spot: Spot; stance: Stance; hand: Point | undefined; body?: RigBody }>;
+type Figure = Readonly<{ rig: string; spot: Spot; stance: Stance; hand: Point | undefined; body?: RigBody }>;
 type Placed = Figure & Readonly<{ posture: Posture }>;
 
 // The check holds every character in the 'neutral' pose; the posture's overrides still reach.
@@ -61,7 +62,7 @@ function figureOf(project: Project, spot: Spot, rigs: RigCatalog): Figure | unde
   const rig = rigOf(project, spot.character);
   if (stance === undefined || rig === undefined) return undefined;
   const parameters = project.cast().character(CharacterId.of(spot.character)).parameters();
-  return { spot, stance, hand: rigs.hand(rig, 'neutral'), body: rigs.body(rig, parameters) };
+  return { rig, spot, stance, hand: rigs.hand(rig, 'neutral'), body: rigs.body(rig, parameters) };
 }
 
 /**
@@ -69,12 +70,16 @@ function figureOf(project: Project, spot: Spot, rigs: RigCatalog): Figure | unde
  * follow poses), turned to the side a pointing character faces and with the arms the stage overrides; the body anchors
  * are its rig body's. Nothing for a character without a body.
  */
-export function checkAnchors(project: Project, scene: ScenarioScene, rigs: RigCatalog): BodyAnchorResolver {
+function figuresOf(project: Project, scene: ScenarioScene, rigs: RigCatalog): ReadonlyMap<string, Figure> {
   const spots = spotsOr(() => Placement.for(scene.characters, project.aspect()));
-  const figures = new Map(spots.flatMap((spot) => {
+  return new Map(spots.flatMap((spot) => {
     const figure = figureOf(project, spot, rigs);
     return figure === undefined ? [] : [[spot.character, figure] as const];
   }));
+}
+
+export function checkAnchors(project: Project, scene: ScenarioScene, rigs: RigCatalog): BodyAnchorResolver {
+  const figures = figuresOf(project, scene, rigs);
   return (character, anchor, posture) => {
     const figure = figures.get(character);
     if (figure === undefined) return undefined;
@@ -88,8 +93,24 @@ export type StageFacts = Readonly<{ library: SceneLibrary; rigs: RigCatalog }>;
 /** Where each animal's rig draws it, for `ElementBoxes`. */
 export const animalStances = (rigs: RigCatalog): AnimalStances => (animal) => rigs.stance(animal.rig, animal.parameters);
 
+/** Each character's body on its spot in the scene, held 'neutral' like its hands (what another character's hand reaches). */
+function checkBodies(project: Project, scene: ScenarioScene, rigs: RigCatalog): NonNullable<StageContext['bodyOf']> {
+  const figures = figuresOf(project, scene, rigs);
+  return (character, posture) => {
+    const figure = figures.get(character);
+    return figure?.body && figureBodyOf({ rig: figure.rig, body: figure.body, stance: figure.stance }, figure.spot, neutral(posture));
+  };
+}
+
+/** An animal's body on the spot it is drawn on, from its rig. */
+const animalBodies = (rigs: RigCatalog): NonNullable<StageContext['animalBodyOf']> => (animal, spot) => {
+  const [body, stance] = [rigs.body(animal.rig, animal.parameters), rigs.stance(animal.rig, animal.parameters)];
+  return body && stance && figureBodyOf({ rig: animal.rig, body, stance: Stance.of(stance) }, spot, { pose: 'neutral' });
+};
+
 function contextOf(project: Project, run: EstimatedRun, facts: StageFacts): StageContext {
-  return { aspect: project.aspect(), motion: project.motion(), facts: facts.library, anchorOf: checkAnchors(project, run.base, facts.rigs) };
+  const bodies = { bodyOf: checkBodies(project, run.base, facts.rigs), animalBodyOf: animalBodies(facts.rigs) };
+  return { aspect: project.aspect(), motion: project.motion(), facts: facts.library, anchorOf: checkAnchors(project, run.base, facts.rigs), ...bodies };
 }
 
 const planned = new WeakMap<SceneLibrary, WeakMap<EstimatedRun, StageFrames>>();

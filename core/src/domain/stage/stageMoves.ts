@@ -1,5 +1,7 @@
 import { isPosition, type HoldJson, type MoveJson, type PointJson, type StageChanges, type Target } from '../script/StageElements.ts';
 import { moveSpec } from './moveSpecs.ts';
+import { contactPlan } from './contactPlans.ts';
+import type { ContactPlan } from './contactWindows.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { MoveKind } from './MoveTiming.ts';
 import type { StageEventJson } from './StageEvents.ts';
@@ -14,7 +16,7 @@ import type { Ramps } from './stageRamps.ts';
 
 export type PointingPlan = Readonly<{ character: string; side: -1 | 1; start: number }>;
 /** The run replayed up to an event: the state after it, every flight so far (earlier ones cut where later ones took over). */
-export type EventPlan = Readonly<{ frame: number; after: StageState; flights: readonly Flight[]; pointing?: PointingPlan }>;
+export type EventPlan = Readonly<{ frame: number; after: StageState; flights: readonly Flight[]; pointing?: PointingPlan; contacts?: readonly ContactPlan[] }>;
 
 type Link = Readonly<{ frame: number; state: StageState; flights: readonly Flight[]; pointing?: PointingPlan }>;
 type HandOff = Readonly<{ prop: string; kind: MoveKind; changes: StageChanges }>;
@@ -128,13 +130,18 @@ function pointed(link: Link, point: PointJson | undefined, replay: Replay): Link
   return { ...link, state: next, pointing: pointingOf(momentAt({ ...link, state: next }, replay), point) };
 }
 
-/** Replays one event in `StageState`'s order; a part it rejects plans nothing (F27: each move starts from the state before it). */
+/**
+ * Replays one event in `StageState`'s order, then its touch (a walk into reach after the line's moves); a part it rejects
+ * plans nothing (F27: each move starts from the state before it).
+ */
 export function eventPlan(event: StageEventJson, before: Readonly<{ state: StageState; flights: readonly Flight[] }>, replay: Replay): EventPlan {
   const { props, extras, hold, give, throw: thrown, point, moves, ...reactions } = event.changes;
   const staged = held({ frame: event.frame, state: before.state.apply({ props, extras }), flights: before.flights }, hold, replay);
   const given = handedOff(staged, give && { prop: give.prop, kind: 'travel', changes: { give } }, replay);
   const tossed = handedOff(given, thrown && { prop: thrown.prop, kind: 'throw', changes: { throw: thrown } }, replay);
   const reacted = pointed({ ...tossed, state: tossed.state.apply(reactions) }, point, replay);
-  const last = moved(reacted, { moves: moves ?? [], shown: shownBefore(before.state, event.frame) }, replay);
-  return { frame: event.frame, after: last.state, flights: last.flights, ...(last.pointing && { pointing: last.pointing }) };
+  const shown = shownBefore(before.state, event.frame);
+  const last = moved(reacted, { moves: moves ?? [], shown }, replay);
+  const { link, contact } = contactPlan(last, event.changes.touch, { replay, walk: (current, move) => moved(current, { moves: [move], shown }, replay) });
+  return { frame: event.frame, after: link.state, flights: link.flights, ...(link.pointing && { pointing: link.pointing }), ...(contact && { contacts: [contact] }) };
 }

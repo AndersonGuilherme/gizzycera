@@ -45,6 +45,11 @@ export const gizzyDefinition: RigDefinition = {
   stanceFor: (parameters) => ({ ...STANCE, top: topOf(lookOf(parameters)) }),
   hand: (pose) => gizzyHand(pose, 'right'),
   bodyFor: () => GIZZY_BODY,
+  bodyMotion: (state, parameters) => {
+    const { y, rotation, scale } = state.bodyOffset();
+    const lift = Species.lift(lookOf(parameters).species, state.videoSeconds());
+    return { pivot: { x: 200, y: FEET.y }, y: y + lift.y, rotation, scale, lean: 0 };
+  },
 };
 
 /** The Gizzy parameters, typed for drawing, plus the character's `id` (the seed of its chalk line). */

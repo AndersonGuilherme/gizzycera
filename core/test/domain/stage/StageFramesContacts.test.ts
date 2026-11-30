@@ -1,0 +1,138 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import type { BodyAnchor } from '../../../src/domain/character/BodyAnchors.ts';
+import { Placement } from '../../../src/domain/scenario/Placement.ts';
+import type { Point } from '../../../src/domain/script/SceneElements.ts';
+import type { CharacterInScene, ScenarioScene } from '../../../src/domain/script/Scene.ts';
+import type { TouchJson } from '../../../src/domain/script/StageElements.ts';
+import type { Posture } from '../../../src/domain/stage/Postures.ts';
+import { StageFrames } from '../../../src/domain/stage/StageFrames.ts';
+import type { FigureBody } from '../../../src/domain/stage/contactReach.ts';
+import { fastSteps } from '../../../src/domain/stage/stageSpeeds.ts';
+import type { AnchorResolver, StageContext } from '../../../src/domain/stage/StageView.ts';
+import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
+import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
+
+// Task 5: a touch walks the actor into reach (a normal move, so W5 applies), eases the facing arm onto the target's anchor
+// in 0.4 s, holds it there to the line's end and eases it back; the actor stays where it arrived.
+const WIDE = AspectRatio.of('16:9');
+const at = (character: string, position: CharacterInScene['position']): CharacterInScene => ({ character, position });
+const sceneOf = (characters: CharacterInScene[], props: ScenarioScene['props'] = []): ScenarioScene =>
+  ({ type: 'scenario', background: { vector: 'field' }, characters, props });
+const APART = [at('nina', 'left'), at('fofo', 'right')];
+
+// A same-size fake body, px from the feet when facing right (x mirrors with the side): the arms hang 330 px up, 200 long.
+const PARTS: Readonly<Partial<Record<BodyAnchor, Point>>> = {
+  'nose': { x: 20, y: -450 }, 'head-top': { x: 0, y: -560 }, 'shoulder-left': { x: -40, y: -330 }, 'shoulder-right': { x: 40, y: -330 }, 'belly': { x: 0, y: -200 },
+};
+const HAND = { x: 60, y: -260 };
+const spotsOf = (scene: ScenarioScene) => Placement.for(scene.characters, WIDE);
+
+function contextOf(scene: ScenarioScene): StageContext {
+  const spots = spotsOf(scene);
+  const placed = (character: string, posture: Posture, point: Point) => {
+    const spot = spots.find((item) => item.character === character)!;
+    const side = posture.side ?? spot.side;
+    return { x: spot.x + point.x * side, y: spot.y + point.y };
+  };
+  const bodyOf = (character: string, posture: Posture): FigureBody | undefined => {
+    if (!spots.some((spot) => spot.character === character)) return undefined;
+    const shoulder = (name: 'left' | 'right') => ({ shoulder: placed(character, posture, PARTS[`shoulder-${name}`]!), length: 200 });
+    const anchor = (name: BodyAnchor) => (PARTS[name] === undefined ? undefined : placed(character, posture, PARTS[name]!));
+    return { rig: 'fake', anchor, arms: { left: shoulder('left'), right: shoulder('right') }, width: 160, height: 600, head: 200 };
+  };
+  const anchorOf: AnchorResolver = (character, _anchor, posture) => {
+    const spot = spots.find((item) => item.character === character);
+    if (spot === undefined) return undefined;
+    const hand = placed(character, posture, HAND);
+    const reach = (posture.arms ?? []).filter((arm) => arm.arm === 'right' && 'toward' in arm).at(-1);
+    if (reach === undefined || !('toward' in reach)) return hand;
+    const target = { x: spot.x + reach.toward.x, y: spot.y + reach.toward.y };
+    return { x: hand.x + (target.x - hand.x) * reach.blend, y: hand.y + (target.y - hand.y) * reach.blend };
+  };
+  return { aspect: WIDE, motion: 'standard', facts: new FakeSceneLibrary(), anchorOf, bodyOf };
+}
+
+const touchOf = (touch: Partial<TouchJson> = {}): TouchJson => ({ by: 'nina', target: 'fofo', kind: 'tickle', ...touch });
+function framesOf(touch: TouchJson, options: { scene?: ScenarioScene; ends?: number[] } = {}) {
+  const scene = options.scene ?? sceneOf(APART);
+  return { scene, frames: StageFrames.of({ base: scene, events: [{ frame: 0, changes: { touch } }], ends: options.ends ?? [150, 300] }, contextOf(scene)) };
+}
+const near = (actual: Point, expected: Point, label: string) => nearWithin(actual, expected, { label, within: 1 });
+const nearWithin = (actual: Point, expected: Point, { label, within }: { label: string; within: number }) =>
+  assert.ok(Math.hypot(actual.x - expected.x, actual.y - expected.y) <= within, `${label}: ${JSON.stringify(actual)} ≠ ${JSON.stringify(expected)}`);
+const fofoAnchor = (scene: ScenarioScene, anchor: BodyAnchor) => contextOf(scene).bodyOf!('fofo', { pose: 'neutral' })!.anchor(anchor)!;
+
+test('a tickle from across the stage walks Nina into reach, within the speed caps', () => {
+  const { frames } = framesOf(touchOf());
+  assert.deepEqual(frames.moves().map(({ who }) => who), ['nina']);
+  assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 200 }), []);
+  const [window] = frames.contacts();
+  const move = frames.moves()[0]!;
+  assert.deepEqual(window, { kind: 'tickle', actor: 'nina', target: 'fofo', anchor: 'nose', arm: 'right', start: 0, reached: move.start + move.frames + 12, end: 150, side: 1 });
+});
+
+test('at the reached frame the facing arm is on Fofo\'s nose, open, fully blended', () => {
+  const { scene, frames } = framesOf(touchOf());
+  const { reached } = frames.contacts()[0]!;
+  const reach = frames.at(reached).reaches;
+  assert.equal(reach.length, 1);
+  const [arm] = reach[0]!.arms;
+  assert.equal(reach[0]!.character, 'nina');
+  assert.equal(reach[0]!.side, 1);
+  assert.ok(arm !== undefined && 'toward' in arm);
+  assert.deepEqual([arm.arm, arm.blend, arm.hand, arm.follow], ['right', 1, 'open', 'fofo']);
+  const feet = frames.feet(reached).get('nina')!;
+  near({ x: feet.x + arm.toward.x, y: feet.y + arm.toward.y }, fofoAnchor(scene, 'nose'), 'hand on the nose');
+});
+
+test('0.4 s after the line ends nothing reaches, and Nina stays where she arrived', () => {
+  const { frames } = framesOf(touchOf());
+  const move = frames.moves()[0]!;
+  const arrived = frames.feet(move.start + move.frames).get('nina')!;
+  assert.ok(frames.at(150 + 6).reaches.length === 1);
+  assert.deepEqual(frames.at(150 + 12).reaches, []);
+  nearWithin(frames.feet(400).get('nina')!, arrived, { label: 'stays', within: 1e-6 });
+});
+
+test('an actor already in reach plans no walk', () => {
+  const { frames } = framesOf(touchOf(), { scene: sceneOf([at('nina', { x: 0.66, y: 0.76 }), at('fofo', 'right')]) });
+  assert.deepEqual(frames.moves(), []);
+  assert.equal(frames.contacts()[0]!.reached, 12);
+});
+
+test('a target behind the actor turns it around for the touch, the facing arm reaching', () => {
+  const scene = sceneOf([at('fofo', { x: 0.3, y: 0.76 }), at('nina', { x: 0.36, y: 0.76 })]);
+  assert.equal(spotsOf(scene).find(({ character }) => character === 'nina')!.side, 1);
+  const { frames } = framesOf(touchOf({ kind: 'poke' }), { scene });
+  const [window] = frames.contacts();
+  assert.deepEqual([window!.side, window!.anchor], [-1, 'belly']);
+  const reach = frames.at(window!.reached).reaches[0]!;
+  assert.deepEqual([reach.side, reach.arms[0]!.arm, reach.arms[0]!.hand], [-1, 'right', 'index']);
+});
+
+test('a pat on a same-size character falls back to its shoulder nearer Nina (its head is out of reach)', () => {
+  const { scene, frames } = framesOf(touchOf({ kind: 'pat' }));
+  const anchor = frames.contacts()[0]!.anchor;
+  const nina = spotsOf(scene)[0]!;
+  const nearer = (['shoulder-left', 'shoulder-right'] as const).reduce((best, name) =>
+    (Math.abs(fofoAnchor(scene, name).x - nina.x) < Math.abs(fofoAnchor(scene, best).x - nina.x) ? name : best));
+  assert.equal(anchor, nearer);
+});
+
+test('a prop in Nina\'s facing hand goes with the reaching hand', () => {
+  const scene = sceneOf(APART, [{ prop: 'ball', id: 'flower', at: { of: 'nina' } }]);
+  const { frames } = framesOf(touchOf({ with: 'flower' }), { scene });
+  const { reached } = frames.contacts()[0]!;
+  const prop = frames.at(reached).props.find(({ id }) => id === 'flower')!;
+  near({ x: prop.ground.x, y: prop.ground.y - prop.height / 2 }, fofoAnchor(scene, 'nose'), 'grip on the reaching hand');
+  assert.equal(frames.at(reached).reaches[0]!.arms[0]!.hand, 'fist');
+});
+
+test('a touch on the run\'s last line ends early enough for its ease-out', () => {
+  const scene = sceneOf([at('nina', { x: 0.66, y: 0.76 }), at('fofo', 'right')]);
+  const { frames } = framesOf(touchOf(), { scene, ends: [60] });
+  const [window] = frames.contacts();
+  assert.equal(window!.end, 48);
+  assert.deepEqual(frames.at(60).reaches, []);
+});

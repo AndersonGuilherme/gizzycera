@@ -1,6 +1,8 @@
 import type { Pose } from '../cast/PoseAndExpression.ts';
 import type { ArmOverride } from '../character/ArmOverride.ts';
 import { Fps } from '../values/Time.ts';
+import { REACH_FRAMES } from './contactMotion.ts';
+import type { ContactWindow } from './contactWindows.ts';
 
 /** A character takes `pose` from `frame` on (run frames), as its line or a beat sets it. */
 export type PoseChange = Readonly<{ frame: number; character: string; pose: Pose }>;
@@ -20,16 +22,18 @@ const samePosture = (first: Posture, second: Posture): boolean => first.pose ===
 
 /**
  * Each character's posture over a scene run: the poses its lines and beats give it, and the stage's pointing over them
- * (the latest pointing wins). Before its first pose a character holds that pose; one with none stands neutral. A hand
+ * (the latest pointing wins), turned toward what they touch. Before its first pose a character holds that pose; one with none stands neutral. A hand
  * (where a held prop sits) depends on it, so the stage asks for the posture at the frame it plans or draws.
  */
 export class Postures {
   readonly #poses: readonly PoseChange[];
   readonly #pointing: readonly PointingWindow[];
+  readonly #contacts: readonly ContactWindow[];
 
-  private constructor(poses: readonly PoseChange[], pointing: readonly PointingWindow[]) {
+  private constructor(poses: readonly PoseChange[], pointing: readonly PointingWindow[], contacts: readonly ContactWindow[] = []) {
     this.#poses = poses;
     this.#pointing = pointing;
+    this.#contacts = contacts;
   }
 
   static of(poses: readonly PoseChange[] = []): Postures {
@@ -38,7 +42,12 @@ export class Postures {
 
   /** The same poses with these pointings over them (each lasting `POINT_SECONDS` from its start). */
   withPointing(pointing: readonly Readonly<{ character: string; side: -1 | 1; start: number }>[]): Postures {
-    return new Postures(this.#poses, pointing.map((plan) => ({ ...plan, end: plan.start + POINT_FRAMES })));
+    return new Postures(this.#poses, pointing.map((plan) => ({ ...plan, end: plan.start + POINT_FRAMES })), this.#contacts);
+  }
+
+  /** The same postures with the run's contacts: an actor turns toward its target from the event to the end of the ease back. */
+  withContacts(contacts: readonly ContactWindow[]): Postures {
+    return new Postures(this.#poses, this.#pointing, contacts);
   }
 
   at(character: string, frame: number): Posture {
@@ -46,7 +55,14 @@ export class Postures {
     if (pointing !== undefined) return { pose: 'point', side: pointing.side };
     const own = this.#poses.filter((change) => change.character === character);
     const now = own.filter((change) => change.frame <= frame).at(-1) ?? own[0];
-    return now === undefined ? NEUTRAL : { pose: now.pose };
+    const turned = this.contactsAt(frame).filter((window) => window.actor === character && window.side !== undefined).at(-1);
+    const pose = now === undefined ? NEUTRAL : { pose: now.pose };
+    return turned === undefined ? pose : { ...pose, side: turned.side };
+  }
+
+  /** The contacts shown at `frame`: from their event until their arm has eased back. */
+  contactsAt(frame: number): ContactWindow[] {
+    return this.#contacts.filter(({ start, end }) => start <= frame && frame < end + REACH_FRAMES);
   }
 
   /** The latest pointing of each character shown at `frame`. */
@@ -60,9 +76,11 @@ export class Postures {
     const candidates = [
       ...this.#poses.map(({ frame, character }) => ({ frame, character })),
       ...this.#pointing.flatMap(({ start, end, character }) => [{ frame: start, character }, { frame: end, character }]),
+      ...this.#contacts.flatMap(({ start, end, actor }) => [{ frame: start, character: actor }, { frame: end + REACH_FRAMES, character: actor }]),
     ];
     const keys = new Set<string>();
     return candidates
+      .filter(({ frame }) => Number.isFinite(frame))
       .filter(({ frame, character }) => !samePosture(this.at(character, frame), this.at(character, frame - 1)))
       .filter(({ frame, character }) => !keys.has(`${frame}/${character}`) && Boolean(keys.add(`${frame}/${character}`)))
       .sort((first, second) => first.frame - second.frame);

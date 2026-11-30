@@ -1,6 +1,7 @@
 import type { Point } from '../script/SceneElements.ts';
 import type { ExtraInScene, PropInScene } from '../script/StageElements.ts';
 import type { PropFacts } from './ElementFacts.ts';
+import { contactPosture } from './contactFrames.ts';
 import { ElementPlacement } from './ElementPlacement.ts';
 import type { CharacterShift, PlacedExtra, PlacedProp } from './StageView.ts';
 import { extraIdOf, extraIn, kindIn, propIdOf, propIn, type StageScene } from './elementList.ts';
@@ -65,8 +66,9 @@ export function momentOf(scope: Scope): Moment {
     return now === undefined ? [] : [[character, now] as const];
   }));
   const shiftOf = (character: string): Point => shiftFrom(spotPoint(scope.replay.base, character), feet.get(character)?.feet);
-  const postureOf = (character: string) => scope.replay.postures.at(character, scope.frame);
-  return { ...timing, feet, ramps: scope.ramps, where: { ...placing, context: scope.replay.context, shiftOf, postureOf } };
+  const postureOf = (character: string) => contactPosture(moment, scope.replay.postures, character);
+  const moment: Moment = { ...timing, feet, ramps: scope.ramps, where: { ...placing, context: scope.replay.context, shiftOf, postureOf } };
+  return moment;
 }
 
 /** The characters whose feet are off their base spot, or moving. */

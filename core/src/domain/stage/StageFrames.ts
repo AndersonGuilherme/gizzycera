@@ -4,6 +4,8 @@ import type { StageTrack } from './StageTrack.ts';
 import type { PlannedMove, Pointing, StageContext, StageView } from './StageView.ts';
 import type { StageScene } from './elementList.ts';
 import { Postures } from './Postures.ts';
+import { contactReaches } from './contactFrames.ts';
+import { windowsOf, type ContactWindow } from './contactWindows.ts';
 import { entrancesOf, stageOf, type Flight, type Replay } from './stageFlight.ts';
 import { momentOf, placedExtra, placedProp, shiftsOf, type Moment } from './stageLayout.ts';
 import type { Point } from '../script/SceneElements.ts';
@@ -16,7 +18,9 @@ import { turnPlan, type Replayed } from './stageTurns.ts';
 const pointingAt = (postures: Postures, frame: number): Pointing[] => postures.pointingAt(frame).map(({ character, side }) => ({ character, side }));
 
 /** The replayed run: each event's plan and the stage after it (built once), every flight, and the ramps. */
-type Timeline = Readonly<{ replay: Replay; plans: readonly EventPlan[]; stages: readonly StageScene[]; flights: readonly Flight[]; ramps: Ramps }>;
+type Timeline = Readonly<{
+  replay: Replay; plans: readonly EventPlan[]; stages: readonly StageScene[]; flights: readonly Flight[]; ramps: Ramps; contacts: readonly ContactWindow[];
+}>;
 
 type Step = Readonly<{ frame: number; turn: boolean; plan: (before: Replayed) => EventPlan }>;
 
@@ -43,14 +47,23 @@ function withEntrances(base: StageState, track: Omit<StageTrack, 'frame'>, posed
 
 /**
  * Planned with the posed hands and the run's entrances (a character waiting for its entrance is off screen), then again
- * with the pointing that run found over them (a pointing hand is another hand); a run where nobody points is planned once.
+ * with the pointing that run found over them (a pointing hand is another hand), then with its contacts; a run where nobody
+ * points or touches is planned once.
  */
 function plannedRun(base: StageState, track: Omit<StageTrack, 'frame'>, context: StageContext): Readonly<{ replay: Replay; plans: EventPlan[] }> {
   const scene = { scene: base.toScene(), aspect: context.aspect };
   const { replay: entered, plans: first } = withEntrances(base, track, { context, base: scene, postures: Postures.of(track.poses) });
   const pointing = first.flatMap((plan) => plan.pointing ?? []);
-  if (pointing.length === 0) return { replay: entered, plans: first };
+  if (pointing.length === 0) return withContacts(base, track, { replay: entered, plans: first });
   const replay = { ...entered, postures: entered.postures.withPointing(pointing) };
+  return withContacts(base, track, { replay, plans: replayed(base, track.events, replay) });
+}
+
+/** The run planned again with the contacts it found (an actor turned toward its target, its arm reaching), when it has any. */
+function withContacts(base: StageState, track: Omit<StageTrack, 'frame'>, run: Readonly<{ replay: Replay; plans: EventPlan[] }>): Readonly<{ replay: Replay; plans: EventPlan[] }> {
+  const found = run.plans.flatMap((plan) => plan.contacts ?? []);
+  if (found.length === 0) return run;
+  const replay = { ...run.replay, postures: run.replay.postures.withContacts(windowsOf(found, track.ends)) };
   return { replay, plans: replayed(base, track.events, replay) };
 }
 
@@ -60,7 +73,8 @@ function timelineOf(track: Omit<StageTrack, 'frame'>, context: StageContext): Ti
   const stages = [replay.base, ...plans.map((plan) => stageOf(plan.after, replay))];
   const changes = plans.map((plan, index) => ({ frame: plan.frame, before: stages[index]!.scene, after: stages[index + 1]!.scene }));
   const flights = [...(plans.at(-1)?.flights ?? [])].sort((first, second) => first.move.start - second.move.start);
-  return { replay, plans, stages, flights, ramps: rampsOf(replay.base.scene, changes) };
+  const contacts = windowsOf(plans.flatMap((plan) => plan.contacts ?? []), track.ends);
+  return { replay, plans, stages, flights, ramps: rampsOf(replay.base.scene, changes), contacts };
 }
 
 /**
@@ -89,7 +103,8 @@ export class StageFrames {
     const extras = [...(stage.scene.extras ?? []).flatMap((extra) => placedExtra(moment, moment.where, extra)), ...gone.extras];
     const wind = windAt(ramps, frame, replay.context.motion);
     const air = { wind, blowing: blowingAt(ramps, frame), darkness: darknessAt(ramps, frame) };
-    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), ...air };
+    const reaches = contactReaches(moment, replay.postures);
+    return { props, extras, shifts: shiftsOf(replay.base, moment), pointing: pointingAt(replay.postures, frame), reaches, ...air };
   }
 
   /** Where each character's feet are at `frame`: on its spot, off screen waiting to walk in, along its move, or where its exit left it. */
@@ -101,6 +116,11 @@ export class StageFrames {
   /** Every move of the run, in the order they start (one a later move of the same line superseded is left out). */
   moves(): readonly PlannedMove[] {
     return this.#timeline.flights.map((flight) => flight.move);
+  }
+
+  /** Every touch of the run, in the order their events come. */
+  contacts(): readonly ContactWindow[] {
+    return this.#timeline.contacts;
   }
 
   #momentAt(asked: number): Readonly<{ frame: number; stage: StageScene; moment: Moment }> {

@@ -4,7 +4,9 @@ import type { Spot } from '../scenario/Placement.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { AnimalMotion, CharacterAnchor, MoveEasing, PropLayer, PropMotion } from '../script/StageElements.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
-import type { ElementLookup } from './ElementFacts.ts';
+import type { ArmOverride } from '../character/ArmOverride.ts';
+import type { FigureBody } from './contactReach.ts';
+import type { AnimalFacts, ElementLookup } from './ElementFacts.ts';
 import type { MovePath } from './MovePath.ts';
 import type { MoveKind } from './MoveTiming.ts';
 import type { Posture } from './Postures.ts';
@@ -19,7 +21,15 @@ export { POINT_SECONDS } from './Postures.ts';
 export type AnchorResolver = (character: string, anchor: CharacterAnchor, posture: Posture) => Point | undefined;
 /** An `AnchorResolver` that also finds the body anchors (a nose, a shoulder, either hand) another character's hand reaches. */
 export type BodyAnchorResolver = (character: string, anchor: CharacterAnchor | BodyAnchor, posture: Posture) => Point | undefined;
-export type StageContext = Readonly<{ aspect: AspectRatio; motion: MotionMode; facts: ElementLookup; anchorOf: AnchorResolver }>;
+/**
+ * `bodyOf`: a character's body in a posture, on its base spot (none: not drawn, or no body); `animalBodyOf`: an animal's
+ * body on the spot it is drawn on. Without them nothing on stage reaches anybody.
+ */
+export type StageContext = Readonly<{
+  aspect: AspectRatio; motion: MotionMode; facts: ElementLookup; anchorOf: AnchorResolver;
+  bodyOf?: (character: string, posture: Posture) => FigureBody | undefined;
+  animalBodyOf?: (animal: AnimalFacts, spot: Spot) => FigureBody | undefined;
+}>;
 
 /** A prop on the frame: `ground` and `height` in video px, `open` from 0 (closed) to 1, `lit` from 0 (off) to 1. */
 export type PlacedProp = Readonly<{
@@ -43,6 +53,11 @@ export type CharacterShift = Readonly<{ character: string; feet: Point; moving: 
 /** `side` 1 points toward the right of the screen. */
 export type Pointing = Readonly<{ character: string; side: -1 | 1 }>;
 /**
+ * A character whose arms the stage takes off its pose this frame (a touch): the overrides (targets in px from its feet,
+ * `follow` the character whose body motion the target moves with), the side it turns to, and a head tilt to add.
+ */
+export type CharacterReach = Readonly<{ character: string; arms: readonly ArmOverride[]; side?: -1 | 1; headTilt?: number }>;
+/**
  * The wind for the props' motions: its ramped `strength` now (0..1, free of the motion mode) and the `seconds` of full
  * wind blown since the run started (`WindSway.blownSeconds` summed over the wind's changes).
  */
@@ -53,6 +68,7 @@ export type StageView = Readonly<{
   extras: readonly PlacedExtra[];
   shifts: readonly CharacterShift[];
   pointing: readonly Pointing[];
+  reaches: readonly CharacterReach[];
   wind: WindNow;
   blowing: Blowing;
   darkness: number;

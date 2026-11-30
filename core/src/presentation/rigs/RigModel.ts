@@ -23,6 +23,12 @@ export type RigProps = Readonly<{
   aloft?: boolean; gentle?: boolean;
 }>;
 
+/**
+ * How a rig moves its whole drawn body in a frame, in rig units facing right: lifted by `y`, turned `rotation` degrees and
+ * scaled around `pivot`. `lean` turns the body on top, as its anchors already do; the arms (drawn inside it) turn with it.
+ */
+export type BodyMotion = Readonly<{ pivot: Point; y: number; rotation: number; scale: number; lean: number }>;
+
 /** What Node (CLI, cast validation) needs to know about a rig, without React; `stance` puts its soles on the scene floor. */
 export type RigDefinition = Readonly<{
   id: string;
@@ -40,6 +46,8 @@ export type RigDefinition = Readonly<{
   hand?: (pose: Pose) => Point;
   /** The body of a character with these parameters: its anchors, its arm chains and its width; absent: nothing to touch. */
   bodyFor?: (parameters: ValidatedParameters) => RigBody;
+  /** How the rig moves its body in this state (breathing, a float, a lean): a reaching hand makes up for it; absent: as the state's offset. */
+  bodyMotion?: (state: CharacterState, parameters: ValidatedParameters) => BodyMotion;
 }>;
 
 /** The full rig, with the component that draws it (only in the Remotion bundle). */

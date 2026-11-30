@@ -9,6 +9,7 @@ import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import type { StageChanges } from '../../../src/domain/script/StageElements.ts';
 import { Placement } from '../../../src/domain/scenario/Placement.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
+import type { FigureBody } from '../../../src/domain/stage/contactReach.ts';
 import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
 
 // Property: whatever a script does to a prop (throws, gives, holds of moving and still props, moves, falls, walks and
@@ -200,4 +201,18 @@ test(`${CASES} random scripts in 16:9 and 9:16 never move a prop or a character 
     return worst > 1 + SLACK ? [{ worst, ...script, aspect: script.aspect === WIDE ? '16:9' : '9:16' }] : [];
   });
   assert.deepEqual(failures.slice(0, 1), [], `${failures.length} of ${CASES} scripts step faster than their cap`);
+});
+
+// Task 5: a run with no contact fields is drawn as before: giving the stage the bodies changes nothing, and nobody reaches.
+test(`${CASES} random scripts without contacts give the same views with bodies, and no reaches`, () => {
+  const random = generator(17);
+  const body = (): FigureBody => ({ rig: 'fake', anchor: () => ({ x: 900, y: 400 }), arms: { left: { shoulder: { x: 0, y: 0 }, length: 1 }, right: { shoulder: { x: 0, y: 0 }, length: 1 } }, width: 1, height: 1, head: 1 });
+  const failures = Array.from({ length: CASES / 3 }, () => scriptOf(random)).flatMap((script) => {
+    const context: StageContext = { aspect: WIDE, motion: script.motion, facts: new FakeSceneLibrary(), anchorOf: HANDS };
+    const [plain, bodied] = [StageFrames.of({ base: script.base, events: script.events }, context), StageFrames.of({ base: script.base, events: script.events }, { ...context, bodyOf: body })];
+    const frames = Array.from({ length: 40 }, (_empty, index) => index * 5);
+    const differs = frames.some((frame) => JSON.stringify(plain.at(frame)) !== JSON.stringify(bodied.at(frame)) || plain.at(frame).reaches.length > 0);
+    return differs || plain.contacts().length > 0 ? [script] : [];
+  });
+  assert.deepEqual(failures.slice(0, 1), []);
 });

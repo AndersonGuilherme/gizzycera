@@ -1,5 +1,6 @@
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
-import { HEAD, SOLES, VIEW_BOX } from './measures.ts';
+import { LiaStyleGeometry } from '../../../domain/character/LiaStyleGeometry.ts';
+import { FEET, HEAD, SOLES, VIEW_BOX } from './measures.ts';
 import { LIA_STYLE_BODY, liaStyleHand } from './body.ts';
 
 export const HAIRS = ['long', 'short', 'shaved', 'bun'] as const;
@@ -28,6 +29,7 @@ export const liaStyleDefinition: RigDefinition = {
   stance: { viewBox: VIEW_BOX, feet: SOLES, head: { x: HEAD.x - HEAD.radiusX, y: HEAD.y - HEAD.radiusY, width: 2 * HEAD.radiusX, height: 2 * HEAD.radiusY } },
   hand: (pose) => liaStyleHand(pose, 'right'),
   bodyFor: () => LIA_STYLE_BODY,
+  bodyMotion: (state) => ({ pivot: FEET, ...state.bodyOffset(), lean: LiaStyleGeometry.pose(state.pose()).lean }),
 };
 
 /** The lia-style parameters, typed for drawing; `hairColor` → `hairColor2` is the hair gradient. */

@@ -8,6 +8,7 @@ import type { StageView } from '../../../../domain/stage/StageView.ts';
 import { SCENE_LIBRARY } from '../../../props/SceneLibraryFromCatalog.ts';
 import type { SceneProps } from '../../SceneRegistry.ts';
 import { anchorsFor } from './stageAnchors.ts';
+import { animalBodyOf, bodiesFor } from './stageBodies.ts';
 
 /** A scene with no track stays as it is set, its characters in the poses they have now. */
 function stillPoses(spots: readonly Spot[], stateOf: (id: string) => CharacterState): string {
@@ -32,7 +33,7 @@ export function useStage(props: SceneProps<ScenarioScene>, spots: readonly Spot[
   const track = useTrack(props, spots);
   const spotsKey = JSON.stringify(spots);
   const frames = useMemo(
-    () => StageFrames.of(track, { aspect, motion, facts: SCENE_LIBRARY, anchorOf: anchorsFor(spots, cast) }),
+    () => StageFrames.of(track, { aspect, motion, facts: SCENE_LIBRARY, anchorOf: anchorsFor(spots, cast), bodyOf: bodiesFor(spots, cast), animalBodyOf }),
     // The aspect and the spots arrive as new objects each frame: their text stands for them.
     [track, aspect.text(), motion, cast, spotsKey],
   );
