@@ -8,10 +8,10 @@ import { groundShare, landedAt, landingOf, placed, spotOf } from './stagePlaces.
 // How far ahead of the thrower a throw with no target lands, in frame widths.
 const THROW_REACH = 0.25;
 
-type Wanted = readonly [id: string, kind?: ElementKind];
+export type Wanted = readonly [id: string, kind?: ElementKind];
 
 /** The first id that is not on stage (as the kind it must be), if any. */
-function missingOf(stage: StageScene, wanted: readonly Wanted[]): string | undefined {
+export function missingOf(stage: StageScene, wanted: readonly Wanted[]): string | undefined {
   const found = ([id, kind]: Wanted): boolean => {
     const actual = kindIn(stage.scene, id);
     return actual !== undefined && (kind === undefined || actual === kind);

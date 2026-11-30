@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sceneSchema } from '../../../src/infrastructure/schema/sceneSchema.ts';
 import { lineSchema } from '../../../src/infrastructure/schema/scriptSchema.ts';
+import { ProblemCollector } from '../../../src/infrastructure/schema/errorMessages.ts';
+import type { ProjectError } from '../../../src/application/ports/ProjectError.ts';
 
 const line = (extra: object) => lineSchema.safeParse({ id: '01', chapter: 1, speaker: 'nina', text: 'Oi.', ...extra });
 const scenario = (extra: object) => sceneSchema.safeParse({ type: 'scenario', background: { vector: 'field' }, characters: [], ...extra });
@@ -62,4 +64,41 @@ test('a prop or extra colour is #rrggbb: a short #rgb, a name or a slot referenc
     assert.equal(scenario({ extras: [{ animal: 'cat', position: 'left', colors: { fur: color } }] }).success, false, color);
   }
   assert.match(messages(scenario({ props: [{ prop: 'ball', position: 'left', colors: { main: '#e85' } }] })), /#rrggbb/);
+});
+
+// Task 4 (character interactions): touch and the pair interactions on a line or a beat.
+function readable(result: ReturnType<typeof line>): string {
+  const collector = new ProblemCollector();
+  collector.addFromZod('script.json', result.error?.issues ?? []);
+  try {
+    collector.fail();
+  } catch (error) {
+    return (error as ProjectError).problems.map(({ path, message }) => `${path}: ${message}`).join(' | ');
+  }
+  return '';
+}
+const lineWith = (extra: object) => lineSchema.safeParse({ id: '01', chapter: 1, speaker: 'nina', text: 'Oi.', ...extra }, { reportInput: true });
+
+test('a touch names who, whom, the kind and optionally the anchor, the prop and the reaction', () => {
+  const touch = { by: 'nina', target: 'fofo', kind: 'tickle', at: 'nose', with: 'flower', reaction: { expression: 'happy', body: 'giggle' } };
+  assert.equal(line({ touch }).success, true, messages(line({ touch })));
+  assert.equal(line({ text: 'Oi [já].', beats: [{ touch: { by: 'nina', target: 'fofo', kind: 'pat' } }] }).success, true);
+});
+
+test('a touch kind and anchor outside their lists read as enum errors that list them', () => {
+  const touch = { by: 'nina', target: 'fofo', kind: 'tickle' };
+  assert.match(readable(lineWith({ touch: { ...touch, kind: 'punch' } })), /touch\.kind: "punch" inválido \(use tickle, poke, touch, pat\)/);
+  assert.match(readable(lineWith({ touch: { ...touch, at: 'elbow' } })), /touch\.at: "elbow" inválido \(use nose, head-top, cheek-left, cheek-right, shoulder-left, shoulder-right, hand-left, hand-right, belly, back\)/);
+});
+
+test('a high-five, holding hands, a release and a hug take exactly two ids', () => {
+  const pair = { between: ['nina', 'pino'] };
+  assert.equal(line({ highFive: pair, holdHands: pair, hug: pair, release: ['nina', 'pino'] }).success, true);
+  assert.equal(line({ highFive: { between: ['nina'] } }).success, false);
+  assert.equal(line({ release: ['nina', 'pino', 'fofo'] }).success, false);
+});
+
+test('a line with none of the interaction fields loads exactly as before', () => {
+  const data = { id: '01', chapter: 1, speaker: 'nina', text: 'Oi [já].', hold: { character: 'nina', prop: 'ball' }, beats: [{ lights: 'off' }] };
+  assert.deepEqual(lineSchema.parse(data), data);
 });

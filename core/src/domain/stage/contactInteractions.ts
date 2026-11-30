@@ -1,0 +1,55 @@
+import type { PairJson, StageChanges, TouchJson } from '../script/StageElements.ts';
+import { kindIn, notOnStage, propIn } from './elementList.ts';
+import type { StageOutcome, StageScene, StageStep } from './elementList.ts';
+import { missingOf } from './stageInteractions.ts';
+
+const unchanged = (stage: StageScene): StageOutcome => ({ scene: stage.scene });
+
+/** Whether the prop hangs on `character`'s hand (an attachment with no anchor is the hand). */
+function inHandOf(stage: StageScene, prop: string, character: string): boolean {
+  const at = propIn(stage.scene, prop)?.at;
+  return at?.of === character && (at.anchor ?? 'hand') === 'hand';
+}
+
+const TOUCHABLE: ReadonlySet<string | undefined> = new Set(['character', 'extra']);
+
+/** The first of the toucher (a character), the target (a character or an extra) and the prop that is not on stage. */
+function touchMissing(stage: StageScene, event: TouchJson): string | undefined {
+  if (missingOf(stage, [[event.by, 'character']]) !== undefined) return event.by;
+  if (!TOUCHABLE.has(kindIn(stage.scene, event.target))) return event.target;
+  return event.with === undefined ? undefined : missingOf(stage, [[event.with, 'prop']]);
+}
+
+/** A touch changes no state; its prop must be in the toucher's hand. */
+function touched(stage: StageScene, event: TouchJson): StageOutcome {
+  const missing = touchMissing(stage, event);
+  if (missing !== undefined) return notOnStage(missing);
+  if (event.with !== undefined && !inHandOf(stage, event.with, event.by)) return { problem: `"${event.with}" não está na mão de ${event.by}` };
+  return unchanged(stage);
+}
+
+/** Both characters of a pair must be on stage. */
+function paired(stage: StageScene, pair: readonly [string, string]): StageOutcome {
+  const missing = missingOf(stage, pair.map((id) => [id, 'character'] as const));
+  return missing === undefined ? unchanged(stage) : notOnStage(missing);
+}
+
+const pairOf = (stage: StageScene, event: PairJson): StageOutcome => paired(stage, event.between);
+
+type Contacts = Pick<Required<StageChanges>, 'touch' | 'highFive' | 'holdHands' | 'release' | 'hug'>;
+type Field = keyof Contacts;
+
+const HANDLERS: { readonly [Name in Field]: (stage: StageScene, event: Contacts[Name]) => StageOutcome } = {
+  touch: touched, highFive: pairOf, holdHands: pairOf, release: paired, hug: pairOf,
+};
+// The touch first, then the pairs: a release before a new hold or a hug.
+const ORDER: readonly Field[] = ['touch', 'highFive', 'release', 'holdHands', 'hug'];
+
+function stepOf<Name extends Field>(name: Name, changes: StageChanges): StageStep[] {
+  const event = changes[name] as Contacts[Name] | undefined;
+  if (event === undefined) return [];
+  return [(stage) => HANDLERS[name](stage, event)];
+}
+
+/** One step per contact of the line (touch, high-five, holding hands, release, hug), in the fixed order. */
+export const contactSteps = (changes: StageChanges): StageStep[] => ORDER.flatMap((name) => stepOf(name, changes));

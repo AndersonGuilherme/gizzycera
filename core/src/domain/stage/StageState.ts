@@ -2,11 +2,12 @@ import type { ScenarioScene } from '../script/Scene.ts';
 import { isPosition, type ElementChange, type ExtraInScene, type PropInScene, type StageChanges } from '../script/StageElements.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 import { extraIdOf, extraIn, kindIn, mergedById, notOnStage, omitted, propIdOf, propIn } from './elementList.ts';
-import type { ElementKind, StageOutcome, StageScene, StageStep } from './elementList.ts';
+import type { ElementKind, HandHold, StageOutcome, StageScene, StageStep } from './elementList.ts';
+import { contactSteps } from './contactInteractions.ts';
 import { moveSteps } from './moveEnds.ts';
 import { interactionSteps } from './stageInteractions.ts';
 
-export type { ElementKind } from './elementList.ts';
+export type { ElementKind, HandHold } from './elementList.ts';
 
 type ElementList<T> = Readonly<{
   key: 'props' | 'extras';
@@ -101,9 +102,9 @@ export class StageState {
     return new StageState({ scene, aspect }, sceneIdProblems(scene));
   }
 
-  /** Element changes, then hold, give, throw and open, then lights and wind, then the moves' end states. */
+  /** Element changes, then hold, give, throw and open, then lights and wind, then the contacts, then the moves' end states. */
   apply(changes: StageChanges): StageState {
-    const steps = [...elementSteps(changes), ...interactionSteps(changes), ...moveSteps(changes)];
+    const steps = [...elementSteps(changes), ...interactionSteps(changes), ...contactSteps(changes), ...moveSteps(changes)];
     return steps.reduce<StageState>((state, step) => state.#after(step(state.#stage)), this);
   }
 
@@ -121,6 +122,11 @@ export class StageState {
 
   extra(id: string): ExtraInScene | undefined {
     return extraIn(this.#stage.scene, id);
+  }
+
+  /** The hands held now (none until a line holds them). */
+  bonds(): readonly HandHold[] {
+    return this.#stage.bonds ?? [];
   }
 
   /** Every problem met so far, in order. */

@@ -57,10 +57,15 @@ function runEvents(run: SceneRun, clock: VideoClock): StageEventJson[] {
     (segment.events ?? []).map(({ frame, changes }) => ({ frame: clock.toVideo(segment.start + frame) - run.from, changes })));
 }
 
+// Where each segment's line ends in run frames: `clock.toVideo(segment.start + segment.totalDuration) − run.from`.
+const runEnds = (run: SceneRun, clock: VideoClock): number[] =>
+  run.segments.map((segment) => clock.toVideo(segment.start + segment.totalDuration) - run.from);
+
 function trackOf(run: SceneRun, clock: VideoClock): Readonly<{ track?: Omit<StageTrack, 'frame'> }> {
   const base = run.segments[0]!.scene;
   if (base.type !== 'scenario') return {};
-  return { track: { base, events: runEvents(run, clock), poses: runPoses(run.segments, (frame) => clock.toVideo(frame) - run.from) } };
+  const poses = runPoses(run.segments, (frame) => clock.toVideo(frame) - run.from);
+  return { track: { base, events: runEvents(run, clock), poses, ends: runEnds(run, clock) } };
 }
 
 const stageOf = (run: SceneRun, frame: number): Readonly<{ stage?: StageTrack }> => (run.track === undefined ? {} : { stage: { ...run.track, frame } });

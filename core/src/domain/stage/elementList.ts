@@ -3,8 +3,10 @@ import type { ElementChange, ExtraInScene, PropInScene } from '../script/StageEl
 import type { AspectRatio } from '../values/AspectRatio.ts';
 
 export type ElementKind = 'character' | 'prop' | 'extra';
-/** A scene as it stands at some point of its lines, with the frame it is drawn on. */
-export type StageScene = Readonly<{ scene: ScenarioScene; aspect: AspectRatio }>;
+/** Two characters holding hands. */
+export type HandHold = readonly [string, string];
+/** A scene as it stands at some point of its lines, with the frame it is drawn on and the hands held in it (absent: none). */
+export type StageScene = Readonly<{ scene: ScenarioScene; aspect: AspectRatio; bonds?: readonly HandHold[] }>;
 /** What one event does: the scene after it, or why it was skipped. */
 export type StageOutcome = Readonly<{ scene: ScenarioScene }> | Readonly<{ problem: string }>;
 export type StageStep = (stage: StageScene) => StageOutcome;

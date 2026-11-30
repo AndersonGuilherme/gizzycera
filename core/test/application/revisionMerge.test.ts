@@ -61,7 +61,7 @@ test('stage: the words of each line stay; brackets for beats may be added', () =
   assert.equal(script!.lines[1]!.pose, 'point');
   const changed = { lines: [{ id: '02', chapter: 1, speaker: 'caio', text: 'Veja isto.', pose: 'point' }] };
   assert.deepEqual(revisedScript(answer(changed), revision({ kind: 'stage', lineIds: ['02'] }), CURRENT).problems, [
-    'fala 02: o texto mudou ("Veja isto."); aqui só mude cena, pose, expressão, olhar, beats e os elementos (props, extras, moves, hold, give, throw, point, wind, lights, open); pode pôr [colchetes] nas palavras',
+    'fala 02: o texto mudou ("Veja isto."); aqui só mude cena, pose, expressão, olhar, beats e os elementos (props, extras, moves, hold, give, throw, point, wind, lights, open, touch, highFive, holdHands, release, hug); pode pôr [colchetes] nas palavras',
   ]);
 });
 
@@ -122,7 +122,7 @@ test('staging takes every element field from the answer: props, extras, moves, h
 test('stage: an answer key that is no line field is a problem sent back, never dropped in silence', () => {
   const staged = { lines: [{ id: '01', chapter: 1, speaker: 'bia', text: 'Oi.', move: [{ who: 'ball', path: 'fall' }], windy: true }] };
   assert.deepEqual(revisedScript(JSON.stringify(staged), revision({ kind: 'stage', lineIds: ['01'] }), LIGHTS_OFF).problems, [
-    'fala 01: campo desconhecido "move" (aqui só valem scene, pose, expression, look, reaction, beats, text, props, extras, moves, hold, give, throw, point, wind, lights, open)',
-    'fala 01: campo desconhecido "windy" (aqui só valem scene, pose, expression, look, reaction, beats, text, props, extras, moves, hold, give, throw, point, wind, lights, open)',
+    'fala 01: campo desconhecido "move" (aqui só valem scene, pose, expression, look, reaction, beats, text, props, extras, moves, hold, give, throw, point, wind, lights, open, touch, highFive, holdHands, release, hug)',
+    'fala 01: campo desconhecido "windy" (aqui só valem scene, pose, expression, look, reaction, beats, text, props, extras, moves, hold, give, throw, point, wind, lights, open, touch, highFive, holdHands, release, hug)',
   ]);
 });

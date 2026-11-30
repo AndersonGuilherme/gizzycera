@@ -98,7 +98,7 @@ const planned = new WeakMap<SceneLibrary, WeakMap<EstimatedRun, StageFrames>>();
 export function plannedRun(project: Project, run: EstimatedRun, facts: StageFacts): StageFrames {
   const runs = planned.get(facts.library) ?? new WeakMap<EstimatedRun, StageFrames>();
   planned.set(facts.library, runs);
-  const known = runs.get(run) ?? StageFrames.of({ base: run.base, events: run.events }, contextOf(project, run, facts));
+  const known = runs.get(run) ?? StageFrames.of({ base: run.base, events: run.events, ends: run.ends }, contextOf(project, run, facts));
   runs.set(run, known);
   return known;
 }

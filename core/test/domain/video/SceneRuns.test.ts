@@ -119,3 +119,15 @@ test('the stage track carries the poses of each segment\'s characters and the sp
   const later = runsOf.sceneAt(run!, 60).stage!;
   assert.equal(later.events, stage.events); assert.equal(later.poses, stage.poses); assert.equal(later.frame, 60);
 });
+
+// Task 4 (character interactions): where each line of a scenario run ends, in run frames.
+test('the stage track holds each line\'s end in run frames, and keeps its base, events and poses', () => {
+  const clock = VideoClock.of(VIDEO_WITH_EVENTS.totalFrames);
+  const [run] = SceneRuns.of(VIDEO_WITH_EVENTS, clock).each();
+  const at = (frame: number) => clock.toVideo(frame) - run!.from;
+  const stage = SceneRuns.of(VIDEO_WITH_EVENTS, clock).sceneAt(run!, 0).stage!;
+  assert.deepEqual(stage.ends, [at(SECOND_START), at(SECOND_START + 40)]);
+  assert.deepEqual(stage.base, FIELD);
+  assert.deepEqual(stage.events, [{ frame: at(SECOND_START + 5), changes: { lights: 'off' } }]);
+  assert.deepEqual(stage.poses, []);
+});
