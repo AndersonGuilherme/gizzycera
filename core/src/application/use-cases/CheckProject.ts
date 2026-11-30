@@ -21,6 +21,7 @@ import type { MusicLibrary } from '../ports/MusicLibrary.ts';
 import { contactRule, contactWarningRule } from './check/contactRules.ts';
 import { contactTimingErrors, contactTimingWarnings } from './check/contactTimingRules.ts';
 import { contactTextCoverRule } from './check/contactFaceRules.ts';
+import { cutsOffWarningRule, shotErrorRule, shotWarningRule } from './check/shotRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
 export type { CheckReport, Problem } from './check/CheckRule.ts';
@@ -63,12 +64,12 @@ export class CheckProject {
     this.#rules = {
       projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule, stageSpeedRule(stage), ...musicRules.errors,
         contactRule(rigs), contactTimingErrors(stage)],
-      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule],
+      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule, shotErrorRule(stage)],
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
-        handlingBeforeEntranceRule, ...musicRules.warnings, contactWarningRule, contactTimingWarnings(stage),
+        handlingBeforeEntranceRule, cutsOffWarningRule, ...musicRules.warnings, contactWarningRule, contactTimingWarnings(stage),
       ],
-      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies)],
+      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies)],
     };
   }
 

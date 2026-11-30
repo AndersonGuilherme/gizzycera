@@ -75,15 +75,15 @@ export function presenceOf(stages: readonly RunStage[], width: number): (who: st
  * Where the stage draws its props and extras at a run frame: an insert frames them, and an animal's head is a face that
  * no shot may put under a text.
  */
-const elementsAt = (facts: StageFacts, stage: RunStage, at: number): ShotGeometry['elements'] =>
-  ElementBoxes.of(stage.frames.at(at), facts.library, animalStances(facts.rigs)).map(({ id, box, head }) => ({ id, box, ...(head ? { head } : {}) }));
+export const elementsAt = (facts: StageFacts, frames: StageFrames, at: number): ShotGeometry['elements'] =>
+  ElementBoxes.of(frames.at(at), facts.library, animalStances(facts.rigs)).map(({ id, box, head }) => ({ id, box, ...(head ? { head } : {}) }));
 
 /** The figures (on the feet the stage moved them to) and the elements a shot sees at each sampled timeline frame. */
 export function geometryOf(facts: StageFacts, stage: RunStage, frames: readonly number[]): ShotGeometry {
   const sampled = frames.map((frame) => {
     const [feet, sides] = [stage.feet(frame), stage.sides(frame)];
     const figures = stage.placed.map((placed) => standing(placed, { feet: feet.get(placed.spot.character), side: sides.get(placed.spot.character) }));
-    return { figures, elements: elementsAt(facts, stage, stage.toRun(frame)) };
+    return { figures, elements: elementsAt(facts, stage.frames, stage.toRun(frame)) };
   });
   return { figures: sampled.flatMap(({ figures }) => figures), elements: sampled.flatMap(({ elements }) => elements) };
 }
