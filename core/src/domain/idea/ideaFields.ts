@@ -1,4 +1,5 @@
 import { DomainError } from '../DomainError.ts';
+import { EPISODE_MODES } from '../episode/episodeTypes.ts';
 import { FORMATS } from '../project/Project.ts';
 import { AspectRatio } from '../values/AspectRatio.ts';
 import { CharacterId } from '../values/CharacterId.ts';
@@ -58,6 +59,16 @@ const list = (item: FieldRule): FieldRule => (value, name) => {
   });
 };
 
+const isObject = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+// An optional `{ mode }`: a long episode written whole or part by part.
+const episode: FieldRule = (value, name) => {
+  if (value === undefined) return [];
+  if (!isObject(value)) return fail(name, `esperava um objeto { "mode": ${EPISODE_MODES.join(' | ')} }`);
+  const mode = EPISODE_MODES.some((known) => known === value.mode) ? [] : fail(`${name}.mode`, `"${String(value.mode)}" inválido (use ${EPISODE_MODES.join(', ')})`);
+  return [...mode, ...Object.keys(value).filter((key) => key !== 'mode').map((key) => `${name}.${key}: campo desconhecido`)];
+};
+
 /** The fields of an idea, in the order their problems are listed. */
 export const IDEA_FIELDS: Readonly<Record<string, FieldRule>> = {
   format,
@@ -69,6 +80,7 @@ export const IDEA_FIELDS: Readonly<Record<string, FieldRule>> = {
   language: byDomain((value) => Language.of(value)),
   cast: list(byDomain((value) => CharacterId.of(value))),
   scenes: list(text(64)),
+  episode,
 };
 
 /** Every problem of an idea's JSON object: each field, then the unknown fields. */

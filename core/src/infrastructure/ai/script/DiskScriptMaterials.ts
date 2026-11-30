@@ -1,10 +1,11 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import type { CastPreset, ScenePreset, ScriptMaterials } from '../../../application/ports/ScriptMaterials.ts';
+import type { Audience } from '../../../domain/project/Audience.ts';
 import type { Format } from '../../../domain/project/Project.ts';
 import type { Language } from '../../../domain/values/Language.ts';
 import { CLEAREST_QWEN } from '../../voice/qwen/qwenModels.ts';
-import { answerReference } from './answerSchema.ts';
+import { answerReference, type AnswerOptions } from './answerSchema.ts';
 
 /** `formats/` (the guides), the folders of ready characters and `presets/scenes/`. */
 export type MaterialFolders = Readonly<{ formats: string; casts: readonly string[]; scenes: string }>;
@@ -36,8 +37,13 @@ export class DiskScriptMaterials implements ScriptMaterials {
   }
 
   async guide(format: Format, language: Language): Promise<string> {
-    const file = join(this.#folders.formats, format, `guide.${language.code()}.md`);
-    return (await readFile(file, 'utf8')).trim();
+    return this.#read(format, `guide.${language.code()}.md`);
+  }
+
+  // The long episodes are stories: their guides sit with the story format's.
+  async episodeGuide(language: Language, audience?: Audience): Promise<string> {
+    const files = ['episode', ...(audience === 'kids' ? ['episode-kids'] : [])].map((name) => `${name}.${language.code()}.md`);
+    return (await Promise.all(files.map((file) => this.#read('story', file)))).join('\n\n');
   }
 
   async castPresets(): Promise<readonly CastPreset[]> {
@@ -49,12 +55,16 @@ export class DiskScriptMaterials implements ScriptMaterials {
     return (await jsonFiles(this.#folders.scenes)).map(scenePreset);
   }
 
-  answerReference(tracks: readonly string[] = []): string {
-    return answerReference(tracks);
+  answerReference(tracks: readonly string[] = [], options: AnswerOptions = {}): string {
+    return answerReference(tracks, options);
   }
 
   /** The voices a generated character may get: the clearest in pt-BR (B1). */
   voices(): readonly string[] {
     return CLEAREST_QWEN;
+  }
+
+  async #read(format: Format, file: string): Promise<string> {
+    return (await readFile(join(this.#folders.formats, format, file), 'utf8')).trim();
   }
 }

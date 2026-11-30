@@ -138,3 +138,22 @@ test('a draft without an idea is staged without idea.json', async () => {
   const written = await folder.staged({ ...FILES, idea: undefined }, async (path) => exists(join(path, 'idea.json')));
   assert.equal(written, false);
 });
+
+test('save writes episode.json only when the files have an episode, and storedProject reads it back', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'gizzy-folder-'));
+  try {
+    const target = join(parent, 'episodio');
+    const project = { version: 2, title: 'T', cast: ['bia'] };
+    await folder.save(target, { ...FILES, project });
+    assert.equal(await exists(join(target, 'episode.json')), false);
+    assert.equal('episode' in (await folder.storedProject(target)), false, 'no episode: no new key');
+    const episode = { version: 1 as const, mode: 'following' as const, parts: [{ id: 'part-1', from: '01', to: '03', status: 'draft' as const }] };
+    await folder.save(target, { ...FILES, project, episode });
+    assert.deepEqual(JSON.parse(await readFile(join(target, 'episode.json'), 'utf8')), episode);
+    assert.deepEqual((await folder.storedProject(target)).episode, episode);
+    await writeFile(join(target, 'episode.json'), '{ quebrado');
+    await assert.rejects(folder.storedProject(target), /episode\.json: JSON inválido/);
+  } finally {
+    await rm(parent, { recursive: true, force: true });
+  }
+});

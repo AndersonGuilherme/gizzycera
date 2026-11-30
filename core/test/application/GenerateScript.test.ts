@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -10,6 +11,7 @@ import { FakeSceneLibrary } from '../doubles/FakeSceneLibrary.ts';
 import { FakeMusicLibrary } from '../doubles/FakeMusicLibrary.ts';
 import { GenerateScript } from '../../src/application/use-cases/script/GenerateScript.ts';
 import { CAPTION_LAYOUTS } from '../../src/domain/caption/captionLayouts.ts';
+import { Episode } from '../../src/domain/episode/Episode.ts';
 import { Idea } from '../../src/domain/idea/Idea.ts';
 import { createLayoutRegistry } from '../../src/domain/layout/defaultLayoutRegistry.ts';
 import { DiskScriptMaterials } from '../../src/infrastructure/ai/script/DiskScriptMaterials.ts';
@@ -334,4 +336,88 @@ test('a prop the library does not have goes back to the AI with the close matche
     assert.match(text.requests[1]!.prompt, /kite/);
     assert.deepEqual((await readJson(folder, 'script.json')).lines[0].scene.props, [{ prop: 'kite', id: 'pipa', position: 'far-right' }]);
   });
+});
+
+// A long-episode answer: a hook, the title card, 4 scenes of 5 lines of 10 words (≈ 30 s each) and a closing question.
+function episodeAnswer() {
+  const answer = structuredClone(VALID);
+  const room = { type: 'scenario', background: { vector: 'room' }, characters: [] };
+  const street = { type: 'scenario', background: { vector: 'street' }, characters: [{ character: 'bia', position: 'left' }, { character: 'caio', position: 'right' }] };
+  const story = Array.from({ length: 20 }, (_, index) => ({
+    id: `s${index + 1}`, chapter: 2 + Math.floor(index / 10), speaker: index % 2 === 0 ? 'bia' : 'caio',
+    text: `Hoje o gato número ${index + 1} pediu mais um pote de ração.`, ...(index % 5 === 0 ? { scene: street } : {}),
+  }));
+  answer.script = {
+    chapters: ['Gancho', 'O começo', 'O fim', 'Fecho'],
+    lines: [
+      { id: 'h1', chapter: 1, speaker: 'narrator', text: 'Um gato falante derrubou a cidade inteira!', scene: room },
+      { id: 't1', chapter: 1, speaker: 'narrator', text: 'Quem derrubou a cidade? Vamos voltar.', scene: { type: 'series-title', question: 'Quem derrubou a cidade?' } },
+      ...story,
+      { id: 'c1', chapter: 4, speaker: 'narrator', text: 'E você, o que pediria ao seu gato?' },
+    ],
+  };
+  answer.episode = { hook: { from: 'h1', to: 'h1' }, title: { from: 't1', to: 't1' }, closing: { from: 'c1', to: 'c1' } };
+  return answer;
+}
+
+test('a whole episode: the blocks of the answer and the parts cut between the title and the closing, saved as episode.json', async () => {
+  await withFolder(async (folder) => {
+    const { text, generate } = generator([episodeAnswer()]);
+    const result = await generate.run(Idea.fromJson({ ...IDEA, targetSeconds: 180, episode: { mode: 'whole' } }), { folder });
+    assert.equal(result.repairs, 0, text.requests[1]?.prompt.split('# Problems found')[1]);
+    const episode = await readJson(folder, 'episode.json');
+    assert.deepEqual(result.files.episode, episode);
+    assert.equal(episode.mode, 'whole');
+    assert.deepEqual(episode.blocks, episodeAnswer().episode);
+    assert.ok(episode.parts.length >= 2, JSON.stringify(episode.parts));
+    assert.deepEqual(episode.parts[0], { id: 'part-1', from: 's1', to: 's10', status: 'draft' });
+    assert.equal(episode.parts.at(-1).to, 's20');
+    const lineIds = episodeAnswer().script.lines.map((line: { id: string }) => line.id);
+    assert.doesNotThrow(() => Episode.of(episode, lineIds));
+    assert.deepEqual((await repository.load(folder)).episode()?.toJson(), episode);
+    const { prompt } = text.requests[0]!;
+    assert.match(prompt, /^### Guia do episódio longo \(pt-BR\)$/m, 'the episode guide joins the format guide');
+    assert.ok(prompt.indexOf('### Guia do formato história') < prompt.indexOf('### Guia do episódio longo') && prompt.indexOf('### Guia do episódio longo') < prompt.indexOf('</format-guide>'));
+    assert.doesNotMatch(prompt, /Episódio para crianças/, 'no kids variant without the kids audience');
+    assert.match(prompt, /"episode"/, 'the answer line names the blocks');
+    ['"series-title"', '"screen"', '"gauges"'].forEach((name) => assert.ok(prompt.includes(name), name));
+  });
+});
+
+test('a kids whole episode gets the kids variant of the episode guide', async () => {
+  await withFolder(async (folder) => {
+    const { text, generate } = generator([episodeAnswer()]);
+    await generate.run(Idea.fromJson({ ...IDEA, targetSeconds: 180, episode: { mode: 'whole' } }), { folder, audience: 'kids' });
+    assert.match(text.requests[0]!.prompt, /^### Episódio para crianças \(pt-BR\)$/m);
+  });
+});
+
+test('an episode part by part: one draft part over every line, and no blocks', async () => {
+  await withFolder(async (folder) => {
+    const { text, generate } = generator([VALID]);
+    await generate.run(Idea.fromJson({ ...IDEA, episode: { mode: 'following' } }), { folder });
+    assert.deepEqual(await readJson(folder, 'episode.json'), { version: 1, mode: 'following', parts: [{ id: 'part-1', from: '01', to: '03', status: 'draft' }] });
+    assert.match(text.requests[0]!.prompt, /### Guia do episódio longo/);
+    assert.doesNotMatch(text.requests[0]!.prompt, /"episode"/, 'no blocks are asked for part by part');
+  });
+});
+
+test('an idea without an episode: no episode.json, and the request is byte-identical to the one before episodes', async () => {
+  await withFolder(async (folder) => {
+    const { text, generate } = generator([VALID]);
+    const result = await generate.run(Idea.fromJson(IDEA), { folder });
+    assert.equal(await exists(join(folder, 'episode.json')), false);
+    assert.equal('episode' in result.files, false);
+    // The SHA-256 of the whole request (system, prompt, limits) as it was before the long-episode guide existed.
+    const digest = createHash('sha256').update(JSON.stringify(text.requests[0])).digest('hex');
+    assert.equal(digest, 'fbbd851a1d584a2d268831cffa1eafb2d956c89ca240a3d1efe1b2715be7b97d');
+  });
+});
+
+test('the idea refuses an unknown episode mode', () => {
+  assert.throws(() => Idea.fromJson({ ...IDEA, episode: { mode: 'live' } }), /episode\.mode: "live" inválido \(use whole, following\)/);
+  assert.throws(() => Idea.fromJson({ ...IDEA, episode: 'whole' }), /episode: /);
+  assert.throws(() => Idea.fromJson({ ...IDEA, episode: { mode: 'whole', parts: 3 } }), /episode\.parts: campo desconhecido/);
+  assert.deepEqual(Idea.fromJson({ ...IDEA, episode: { mode: 'following' } }).episode(), { mode: 'following' });
+  assert.equal(Idea.fromJson(IDEA).episode(), undefined);
 });

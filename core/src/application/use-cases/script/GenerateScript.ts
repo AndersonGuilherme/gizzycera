@@ -10,6 +10,7 @@ import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 import type { TextAnswer, TextProvider, TextRequest, TokenUsage } from '../../ports/TextProvider.ts';
 import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { draftErrors, type Reviewers } from './draftReview.ts';
+import { episodeGuideOf } from './episodeDraft.ts';
 import { checkIdeaChoices } from './ideaChoices.ts';
 import { libraryReference } from './libraryReference.ts';
 import { musicProblems, musicReference, offeredTracks } from './musicReference.ts';
@@ -71,12 +72,12 @@ export class GenerateScript {
 
   async #prepared(idea: Idea, audience?: Audience): Promise<Prepared> {
     const { materials, rigs, library, music } = this.#dependencies;
-    const [guide, castPresets, scenePresets] = await Promise.all([materials.guide(idea.format(), idea.language()), materials.castPresets(), materials.scenePresets()]);
+    const [guide, castPresets, scenePresets, episodeGuide] = await Promise.all([materials.guide(idea.format(), idea.language()), materials.castPresets(), materials.scenePresets(), episodeGuideOf(materials, idea, audience)]);
     checkIdeaChoices(idea, { cast: castPresets, scenes: scenePresets });
     const tracks = offeredTracks(music, audience);
     const offered = tracks.map(({ id }) => id);
-    const references = { reference: materials.answerReference(offered), rigs: rigReference(rigs), library: libraryReference(library, idea.language()), music: musicReference(tracks, audience, idea.language()) };
-    const sources = { guide, ...references, castPresets, scenePresets, voices: materials.voices() };
+    const references = { reference: materials.answerReference(offered, { episode: idea.episode()?.mode === 'whole' }), rigs: rigReference(rigs), library: libraryReference(library, idea.language()), music: musicReference(tracks, audience, idea.language()) };
+    const sources = { guide, episodeGuide, ...references, castPresets, scenePresets, voices: materials.voices() };
     return { request: scriptRequest(idea, sources), draft: { idea, presets: castPresets }, offered };
   }
 

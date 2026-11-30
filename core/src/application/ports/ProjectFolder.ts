@@ -1,4 +1,5 @@
 import type { MotionMode } from '../../domain/camera/MotionMode.ts';
+import type { EpisodeJson } from '../../domain/episode/episodeTypes.ts';
 import type { IdeaJson } from '../../domain/idea/Idea.ts';
 import type { MusicChoice } from '../../domain/music/MusicSettings.ts';
 import type { Audience } from '../../domain/project/Audience.ts';
@@ -7,18 +8,22 @@ import type { ProjectVoice } from '../../domain/project/Project.ts';
 /** One character file, `cast/<id>.json`. */
 export type CastFile = Readonly<{ id: string } & Record<string, unknown>>;
 
-/** The files of a project folder, as JSON: `idea.json` (a project written by hand may have none), `project.json`, `script.json` and `cast/`. */
+/**
+ * The files of a project folder, as JSON: `idea.json` (a project written by hand may have none), `project.json`,
+ * `script.json`, `cast/` and, for a long episode, `episode.json`.
+ */
 export type ProjectFiles = Readonly<{
   idea?: IdeaJson;
   project: Readonly<Record<string, unknown>>;
   script: unknown;
   cast: readonly CastFile[];
+  episode?: EpisodeJson;
 }>;
 
 /** The person's settings of a project.json kept when its script is regenerated (only the ones it has). */
 export type KeptSettings = Readonly<{ audience?: Audience; motion?: MotionMode; music?: MusicChoice }>;
-/** A project already on disk, as JSON: `idea.json` when there is one, `project.json` and the files of its cast. */
-export type StoredProject = Readonly<{ idea?: unknown; project: Readonly<Record<string, unknown>>; cast: readonly CastFile[] }>;
+/** A project already on disk, as JSON: `idea.json` and `episode.json` when there are, `project.json` and the files of its cast. */
+export type StoredProject = Readonly<{ idea?: unknown; episode?: unknown; project: Readonly<Record<string, unknown>>; cast: readonly CastFile[] }>;
 
 /** The last answer of a generation that never became valid, and its problems. */
 export type FailedDraft = Readonly<{ answer: string; problems: readonly string[] }>;

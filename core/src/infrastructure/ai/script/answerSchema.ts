@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CAPTION_STYLES } from '../../../domain/project/Project.ts';
 import { MOTION_MODES } from '../../../domain/camera/MotionMode.ts';
+import { blocksSchema, rangeSchema } from '../../schema/blocksSchema.ts';
 import { characterSchema } from '../../schema/characterSchema.ts';
 import { characterIdSchema, nonEmptyText } from '../../schema/refinements.ts';
 import { cameraSchema, pointSchema } from '../../schema/sceneElementSchemas.ts';
@@ -20,16 +21,20 @@ const projectOf = (music?: ReturnType<typeof offeredMusic>) =>
 // The script with each line's music limited to the offered tracks (the same chapters and line rules).
 const scriptOf = (music: ReturnType<typeof offeredMusic>) => z.object({ chapters: scriptSchema.shape.chapters, lines: z.array(lineSchema.extend({ music: music.optional() })).min(1) }).strict();
 
+/** What else the answer may carry besides the project, the cast and the script. */
+export type AnswerOptions = Readonly<{ episode?: boolean }>;
+
 /**
  * The answer the text AI gives, built from the real schemas: the project fields the AI chooses, the cast (a preset id
  * or a whole character) and the script. Only its JSON schema is sent; the answer itself is validated by loading it.
  * `tracks`: the music ids the AI is offered (those that suit the audience); the answer accepts no other, and none when
- * no track is offered.
+ * no track is offered. `episode`: a whole long episode, whose answer may also give its blocks (hook, title, closing).
  */
-export function answerSchemaFor(tracks: readonly string[] = []) {
+export function answerSchemaFor(tracks: readonly string[] = [], options: AnswerOptions = {}) {
   const [first, ...rest] = tracks;
   const music = first === undefined ? undefined : offeredMusic([first, ...rest]);
-  return z.object({ project: projectOf(music), cast: z.array(z.union([characterIdSchema, characterSchema])).min(1), script: music ? scriptOf(music) : scriptSchema }).strict();
+  const episode = options.episode ? { episode: blocksSchema.optional() } : {};
+  return z.object({ project: projectOf(music), cast: z.array(z.union([characterIdSchema, characterSchema])).min(1), script: music ? scriptOf(music) : scriptSchema, ...episode }).strict();
 }
 
 export const answerSchema = answerSchemaFor();
@@ -40,6 +45,7 @@ const SHARED_PARTS: ReadonlyArray<[z.ZodType, string]> = [
   [pointSchema, 'point'], [placeSchema, 'place'], [targetSchema, 'target'], [cameraSchema, 'camera'], [backgroundSchema, 'background'],
   [propChangeSchema, 'propChange'], [extraChangeSchema, 'extraChange'], [moveSchema, 'move'], [windSchema, 'wind'],
   [touchSchema, 'touch'], [pairSchema, 'pair'], [highFiveSchema, 'highFive'], [shotSchema, 'shot'], [screenSchema, 'screen'],
+  [rangeSchema, 'range'],
 ];
 SHARED_PARTS.forEach(([schema, id]) => SHARED.add(schema, { id }));
 
@@ -61,6 +67,6 @@ function compact(node: unknown): unknown {
 }
 
 /** The JSON schema of the answer, compact (one line): the reference the prompt carries. */
-export function answerReference(tracks: readonly string[] = []): string {
-  return JSON.stringify(compact(z.toJSONSchema(answerSchemaFor(tracks), { unrepresentable: 'any', io: 'input', metadata: SHARED })));
+export function answerReference(tracks: readonly string[] = [], options: AnswerOptions = {}): string {
+  return JSON.stringify(compact(z.toJSONSchema(answerSchemaFor(tracks, options), { unrepresentable: 'any', io: 'input', metadata: SHARED })));
 }

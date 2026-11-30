@@ -9,35 +9,12 @@ import type { MusicChoice } from '../../domain/music/MusicSettings.ts';
 import { CharacterId } from '../../domain/values/CharacterId.ts';
 import { musicChoiceSchema } from '../schema/musicChoiceSchema.ts';
 import { realPathInside } from './insideProject.ts';
+import { optionalJsonIn, readJson } from './projectJsonFiles.ts';
 
 const IDEA = 'idea.json';
+const EPISODE = 'episode.json';
 
 const asJson = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
-
-function readFailure(path: string, error: unknown): Error {
-  const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
-  return new Error(missing ? `${path}: arquivo não encontrado` : `${path}: JSON inválido (${(error as Error).message})`);
-}
-
-async function readJson(path: string): Promise<unknown> {
-  try {
-    return JSON.parse(await readFile(path, 'utf8'));
-  } catch (error) {
-    throw readFailure(path, error);
-  }
-}
-
-// Only a missing idea.json means "no idea" (a project written by hand); a broken one is a readable error.
-async function ideaIn(folder: string): Promise<unknown> {
-  const path = realPathInside(folder, IDEA);
-  const text = await readFile(path, 'utf8').catch((error: NodeJS.ErrnoException) => (error.code === 'ENOENT' ? undefined : Promise.reject(readFailure(path, error))));
-  if (text === undefined) return undefined;
-  try {
-    return JSON.parse(text);
-  } catch (error) {
-    throw readFailure(path, error);
-  }
-}
 
 // A missing or broken project.json keeps nothing: the regenerated project is validated anyway.
 async function storedJson(folder: string): Promise<Readonly<Record<string, unknown>>> {
@@ -66,8 +43,8 @@ async function writeFiles(folder: string, files: ProjectFiles): Promise<void> {
   const castPaths = files.cast.map((character) => castPath(folder, character));
   await mkdir(join(folder, 'cast'), { recursive: true });
   const cast = files.cast.map((character, index) => writeFile(castPaths[index]!, asJson(character)));
-  const idea = files.idea === undefined ? [] : [writeFile(join(folder, IDEA), asJson(files.idea))];
-  const main = [...idea, writeFile(join(folder, 'project.json'), asJson(files.project))];
+  const optional = ([[IDEA, files.idea], [EPISODE, files.episode]] as const).flatMap(([file, json]) => (json === undefined ? [] : [writeFile(join(folder, file), asJson(json))]));
+  const main = [...optional, writeFile(join(folder, 'project.json'), asJson(files.project))];
   await Promise.all([...main, writeFile(join(folder, 'script.json'), asJson(files.script)), ...cast]);
 }
 
@@ -92,8 +69,8 @@ export class DiskProjectFolder implements ProjectFolder {
     const inside = async (path: string) => readJson(realPathInside(folder, relative(folder, path)));
     const project = (await inside(join(folder, 'project.json'))) as Readonly<Record<string, unknown>>;
     const cast = (await Promise.all(castIdsOf(project).map((id) => inside(castPath(folder, { id }))))) as CastFile[];
-    const idea = await ideaIn(folder);
-    return { ...(idea === undefined ? {} : { idea }), project, cast };
+    const [idea, episode] = await Promise.all([optionalJsonIn(folder, IDEA), optionalJsonIn(folder, EPISODE)]);
+    return { ...(idea === undefined ? {} : { idea }), ...(episode === undefined ? {} : { episode }), project, cast };
   }
 
   async storedVoice(folder: string): Promise<ProjectVoice | undefined> {

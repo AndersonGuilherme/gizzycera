@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FORMATS } from '../../../../src/domain/project/Project.ts';
 import { Language } from '../../../../src/domain/values/Language.ts';
-import { answerSchema } from '../../../../src/infrastructure/ai/script/answerSchema.ts';
+import { answerSchema, answerSchemaFor } from '../../../../src/infrastructure/ai/script/answerSchema.ts';
 import { DiskScriptMaterials } from '../../../../src/infrastructure/ai/script/DiskScriptMaterials.ts';
 
 const CORE = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -100,4 +100,54 @@ test('the answer schema accepts the shape the use case reads (a preset id or a w
   const answer = { project: { title: 'T' }, cast: ['bia', { id: 'narrator', name: 'N', voice: { id: 'ryan' }, defaultExpression: 'neutral' }], script: { chapters: ['A'], lines: [{ id: '1', chapter: 1, speaker: 'bia', text: 'Oi' }] } };
   assert.equal(answerSchema.safeParse(answer).success, true);
   assert.equal(answerSchema.safeParse({ ...answer, extra: 1 }).success, false);
+});
+
+test('the episode guide: the base one, plus the kids variant when the audience is kids', async () => {
+  const kids = await materials.episodeGuide(Language.PORTUGUESE, 'kids');
+  assert.match(kids, /^# Guia do episódio longo \(pt-BR\)$/m);
+  assert.match(kids, /^# Episódio para crianças \(pt-BR\)$/m);
+  assert.ok(kids.indexOf('# Guia do episódio longo') < kids.indexOf('# Episódio para crianças'), 'the base comes first');
+  const general = await materials.episodeGuide(Language.ENGLISH);
+  assert.match(general, /^# Long episode guide \(en\)$/m);
+  assert.doesNotMatch(general, /Kids episode|crianças/);
+  assert.doesNotMatch(await materials.episodeGuide(Language.ENGLISH, 'general'), /^# Kids episode/m);
+  assert.match(await materials.episodeGuide(Language.ENGLISH, 'kids'), /^# Kids episode \(en\)$/m);
+});
+
+test('the episode guides teach the structure, the short lines, the kit and the restrained cuts, within their line caps', async () => {
+  const rules = {
+    'pt-BR': [/series-title/, /de 3 a 10 palavras/, /Sem reticências/, /narrador só faz as pontes/, /`screen`/, /`gauges`/, /Cortes com moderação/, /ação contínua/, /`shot`/, /gancho/i],
+    en: [/series-title/, /3 to 10 words/, /No ellipses/, /narrator only bridges/, /`screen`/, /`gauges`/, /Cut with restraint/, /continuous action/, /`shot`/, /hook/i],
+  } as const;
+  const kidsRules = { 'pt-BR': [/`pacing: "lively"`/, /`tv`/, /`tense`/, /abraço/], en: [/`pacing: "lively"`/, /`tv`/, /`tense`/, /hug/] } as const;
+  for (const language of [Language.PORTUGUESE, Language.ENGLISH]) {
+    const code = language.code();
+    const base = readFileSync(join(CORE, 'formats/story', `episode.${code}.md`), 'utf8');
+    const kids = readFileSync(join(CORE, 'formats/story', `episode-kids.${code}.md`), 'utf8');
+    assert.ok(base.trimEnd().split('\n').length <= 90, `episode.${code}.md`);
+    assert.ok(kids.trimEnd().split('\n').length <= 40, `episode-kids.${code}.md`);
+    rules[code].forEach((rule) => assert.match(base, rule, `${code} ${rule}`));
+    kidsRules[code].forEach((rule) => assert.match(kids, rule, `${code} kids ${rule}`));
+  }
+});
+
+test('the episode answer reference adds the blocks (hook, title, closing as line ranges), lean', () => {
+  const reference = materials.answerReference([], { episode: true });
+  const schema = JSON.parse(reference);
+  assert.deepEqual(schema.required, ['project', 'cast', 'script'], 'the blocks are optional');
+  assert.deepEqual(Object.keys(schema.properties.episode.properties), ['hook', 'title', 'closing']);
+  ['"series-title"', '"screen"', '"gauges"'].forEach((name) => assert.ok(reference.includes(name), name));
+  // Measured 323 more than the reference without episode (18 641 against 18 318): the range is shared under "$defs".
+  assert.equal(schema.properties.episode.properties.hook.$ref, '#/$defs/range');
+  assert.ok(reference.length - materials.answerReference().length < 350, `${reference.length - materials.answerReference().length}`);
+  assert.equal(materials.answerReference([], { episode: false }), materials.answerReference(), 'no episode: today\'s reference');
+});
+
+test('the episode answer schema accepts the blocks and refuses an unknown block', () => {
+  const answer = { project: { title: 'T' }, cast: ['bia'], script: { chapters: ['A'], lines: [{ id: '1', chapter: 1, speaker: 'bia', text: 'Oi' }] } };
+  const range = { from: '1', to: '1' };
+  const schema = answerSchemaFor([], { episode: true });
+  assert.equal(schema.safeParse({ ...answer, episode: { hook: range, title: range, closing: range } }).success, true);
+  assert.equal(schema.safeParse({ ...answer, episode: { hook: range, title: range, closing: range, extra: range } }).success, false);
+  assert.equal(answerSchema.safeParse({ ...answer, episode: { hook: range, title: range, closing: range } }).success, false, 'no episode without asking');
 });

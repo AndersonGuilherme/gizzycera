@@ -1,11 +1,15 @@
 import { DomainError } from '../DomainError.ts';
+import type { EpisodeMode } from '../episode/episodeTypes.ts';
 import type { Format } from '../project/Project.ts';
 import { AspectRatio, type AspectRatioText } from '../values/AspectRatio.ts';
 import { Language } from '../values/Language.ts';
 import { ideaProblems } from './ideaFields.ts';
 import { targetWords } from './speechPace.ts';
 
-/** `idea.json`: what the video is about; `cast` (preset ids) and `scenes` (backgrounds or scene presets) are optional. */
+/**
+ * `idea.json`: what the video is about; `cast` (preset ids), `scenes` (backgrounds or scene presets) and `episode` (a long
+ * episode in parts, written whole or part by part) are optional.
+ */
 export type IdeaJson = Readonly<{
   format: Format;
   aspect: AspectRatioText;
@@ -16,6 +20,7 @@ export type IdeaJson = Readonly<{
   language: ReturnType<Language['code']>;
   cast?: readonly string[];
   scenes?: readonly string[];
+  episode?: Readonly<{ mode: EpisodeMode }>;
 }>;
 
 const isObject = (json: unknown): json is Readonly<Record<string, unknown>> =>
@@ -66,6 +71,11 @@ export class Idea {
   /** The backgrounds or scene presets asked for; empty: the AI chooses. */
   sceneNames(): readonly string[] {
     return this.#json.scenes ?? [];
+  }
+
+  /** A long episode in parts; `undefined` for a single video. */
+  episode(): IdeaJson['episode'] {
+    return this.#json.episode;
   }
 
   toJson(): IdeaJson {

@@ -16,6 +16,8 @@ export type PromptMaterials = Readonly<{
   library: string;
   /** The music tracks the AI may choose and how (see `musicReference`); empty when none is offered. */
   music: string;
+  /** The long-episode guide, when the idea is an episode: it joins the format guide. */
+  episodeGuide?: string;
 }>;
 
 const LANGUAGE_NAMES = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' } as const;
@@ -49,13 +51,17 @@ function ideaSection(idea: Idea): string {
   ].join('\n');
 }
 
-function answerSection(reference: string): string {
+// A whole episode also answers with its blocks; the parts between the title and the closing are cut by themselves.
+const BLOCKS_LINE = '"episode" (a whole long episode) gives the blocks as line ranges: { "hook", "title", "closing" }, each { "from", "to" } line ids; the parts between the title and the closing are cut by themselves at scene openings.';
+
+function answerSection(idea: Idea, reference: string): string {
   return [
     '# Answer',
     'A JSON object with "project" ({ "title", optional "captionStyle", optional "motion": "gentle" for children or a sensitive audience }), "cast" and "script".',
     '"cast" lists everyone who speaks or appears: a cast preset id as a string, or a whole new character object (a narrator has no "rig").',
     'The video cuts by itself at the audience\'s pacing: name a "shot" only where the story needs one, and avoid camera moves (zoom, pan, follow) on scenes that should cut.',
     '"script" is the script.json: "chapters" and "lines". Every "speaker" and scene "characters[].character" must be in "cast".',
+    ...(idea.episode()?.mode === 'whole' ? [BLOCKS_LINE] : []),
     'JSON schema of the answer (parts shared by lines, scenes and beats are under "$defs"). No object takes keys beyond the ones its schema lists.',
     reference,
   ].join('\n');
@@ -90,13 +96,14 @@ function librarySection(idea: Idea, materials: PromptMaterials): string {
 
 // The guide is data: wrapped in tags and with its headings pushed two levels down, so they never read as sections
 // of the prompt itself.
-function guideSection(guide: string): string {
-  return `# Format guide\n<format-guide>\n${guide.replace(/^#/gm, '###')}\n</format-guide>`;
+function guideSection(guide: string, episodeGuide?: string): string {
+  const joined = episodeGuide ? `${guide}\n\n${episodeGuide}` : guide;
+  return `# Format guide\n<format-guide>\n${joined.replace(/^#/gm, '###')}\n</format-guide>`;
 }
 
 /** The request for a script: the rules (system), then the idea, the format guide, the answer schema and the presets. */
 export function scriptRequest(idea: Idea, materials: PromptMaterials): TextRequest {
-  const sections = [ideaSection(idea), guideSection(materials.guide), answerSection(materials.reference), librarySection(idea, materials)];
+  const sections = [ideaSection(idea), guideSection(materials.guide, materials.episodeGuide), answerSection(idea, materials.reference), librarySection(idea, materials)];
   const prompt = sections.join('\n\n');
   // The whole first prompt is resent by every repair: providers that cache read it back.
   return { system: system(idea), prompt, maxTokens: scriptOutputTokens(idea.targetSeconds()), json: true, stablePrefix: prompt.length };

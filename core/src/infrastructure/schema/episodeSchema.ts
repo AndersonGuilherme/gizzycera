@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { BLOCKS, EPISODE_MODES, PART_STATUSES } from '../../domain/episode/episodeTypes.ts';
 import { nonEmptyText } from './refinements.ts';
 
-const lineRange = z.object({ from: nonEmptyText, to: nonEmptyText }).strict();
+export const lineRangeSchema = z.object({ from: nonEmptyText, to: nonEmptyText }).strict();
 const published = z.object({ at: nonEmptyText, lines: nonEmptyText, voices: nonEmptyText }).strict();
 
 const part = z
@@ -15,7 +15,7 @@ const part = z
   })
   .strict();
 
-const blocks = z.object(Object.fromEntries(BLOCKS.map((block) => [block, lineRange.optional()]))).strict();
+const blocks = z.object(Object.fromEntries(BLOCKS.map((block) => [block, lineRangeSchema.optional()]))).strict();
 
 export const episodeSchema = z
   .object({
