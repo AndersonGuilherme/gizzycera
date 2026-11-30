@@ -8,6 +8,7 @@ import type { VideoProps } from '../../domain/timeline/VideoProps.ts';
 import { buildTimeline, characterSheet, checkProject, generateVoices, produceVideo, projectRepository, renderVideo } from './composition.ts';
 import { catalogCommand } from './commands/catalogCommand.ts';
 import { convertCommand } from './commands/convertCommand.ts';
+import { episodeCommand } from './commands/episodeCommand.ts';
 import { imagesCommand } from './commands/imagesCommand.ts';
 import { keysCommand } from './commands/keysCommand.ts';
 import { qaCommand } from './commands/qaCommands.ts';
@@ -105,6 +106,7 @@ const SUBCOMMANDS: Readonly<Record<string, Subcommand>> = {
   setup: (args) => setupCommand(args), models: modelsCommand, gpu: gpuCommand, qa: qaCommand, sounds: soundsCommand,
   convert: convertCommand, keys: keysCommand, new: (args) => newCommand(args), script: (args) => scriptCommand(args),
   images: (args) => imagesCommand(args), status: (args) => statusCommand(args), catalog: (args) => catalogCommand(args),
+  episode: (args) => episodeCommand(args),
 };
 
 async function main([name = '', ...args]: readonly string[]): Promise<void> {

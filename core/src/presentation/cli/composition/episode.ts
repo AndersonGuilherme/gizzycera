@@ -41,3 +41,5 @@ export async function renderEpisode(folder: string, target: EpisodeTarget, optio
   const useCase = new RenderEpisode({ ...dependencies, ...skip, check: checkProject() });
   return useCase.run(folder, project, { target, onProgress: options.onProgress, force: options.force === true });
 }
+
+export { revise } from './episodeRevision.ts';
