@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { SOUND_EFFECTS } from '../../../src/domain/script/Line.ts';
 import { SoundTrack } from '../../../src/domain/video/SoundTrack.ts';
 import { VideoClock } from '../../../src/domain/video/VideoClock.ts';
 import { props, segment } from './videoFixtures.ts';
@@ -23,7 +24,7 @@ test('each sound effect plays its file from the public sounds folder, at the mot
   ]);
 });
 test('every sound of the script has a file and a volume', () => {
-  const all = ['pop', 'whoosh', 'ding', 'dings', 'error', 'success', 'tick'] as const;
+  const all = SOUND_EFFECTS;
   const many = props([segment({})], { soundEffects: all.map((sound) => ({ frame: 0, sound })) });
   const effects = SoundTrack.of(many, VideoClock.of(many.totalFrames)).effects();
   assert.deepEqual(effects.map((effect) => effect.file), all.map((sound) => `sounds/${sound}.wav`));

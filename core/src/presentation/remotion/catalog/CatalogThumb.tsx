@@ -1,16 +1,16 @@
 import type { FC } from 'react';
 import { AbsoluteFill, Composition, type CalculateMetadataFunction } from 'remotion';
-import type { CatalogKind } from '../../../application/ports/Catalog.ts';
+import type { DrawnKind } from '../../../application/ports/Catalog.ts';
 import { AnimalThumb, CharacterThumb, PropThumb } from './FigureThumbs.tsx';
 import { BackgroundThumb, EffectThumb, SceneThumb, SET_FRAMES } from './SetThumbs.tsx';
 import { thumbSizeOf } from './thumbSizes.tsx';
 
 /** One catalog item: its kind and the `look` its catalog entry gives (plain JSON from the registries). */
-export type CatalogThumbProps = Readonly<{ kind: CatalogKind; look: Readonly<Record<string, unknown>> }>;
+export type CatalogThumbProps = Readonly<{ kind: DrawnKind; look: Readonly<Record<string, unknown>> }>;
 
 // Each kind's drawing reads its own look; the catalog source wrote it for that kind.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- calisthenics-exceção: the look is JSON the source shaped per kind
-const THUMBS: Readonly<Record<CatalogKind, FC<Readonly<{ look: any }>>>> = {
+const THUMBS: Readonly<Record<DrawnKind, FC<Readonly<{ look: any }>>>> = {
   character: CharacterThumb,
   creature: CharacterThumb,
   animal: AnimalThumb,

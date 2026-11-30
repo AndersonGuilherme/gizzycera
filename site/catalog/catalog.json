@@ -1514,7 +1514,7 @@
       "accent",
       "eyeColor"
     ],
-    "thumb": "thumbs/animal/butterfly.webp?v=e754fa8147"
+    "thumb": "thumbs/animal/butterfly.webp?v=eabfe2505c"
   },
   {
     "kind": "animal",
@@ -4639,5 +4639,1235 @@
     },
     "colors": [],
     "thumb": "thumbs/effect/fire.webp?v=91196cfeac"
+  },
+  {
+    "kind": "sound",
+    "id": "boing",
+    "names": {
+      "pt-BR": "boing de mola",
+      "en": "spring boing"
+    },
+    "group": "comedy",
+    "groupNames": {
+      "pt-BR": "comédia",
+      "en": "comedy"
+    },
+    "tags": {
+      "pt-BR": [
+        "boing de mola",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "spring boing",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/boing.mp3?v=59a18a84c7"
+  },
+  {
+    "kind": "sound",
+    "id": "coin",
+    "names": {
+      "pt-BR": "moeda",
+      "en": "coin"
+    },
+    "group": "comedy",
+    "groupNames": {
+      "pt-BR": "comédia",
+      "en": "comedy"
+    },
+    "tags": {
+      "pt-BR": [
+        "moeda",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "coin",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/coin.mp3?v=8d389e03d8"
+  },
+  {
+    "kind": "sound",
+    "id": "drumroll",
+    "names": {
+      "pt-BR": "rufar de tambor",
+      "en": "drum roll"
+    },
+    "group": "comedy",
+    "groupNames": {
+      "pt-BR": "comédia",
+      "en": "comedy"
+    },
+    "tags": {
+      "pt-BR": [
+        "rufar de tambor",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "drum roll",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/drumroll.mp3?v=86ca6729d4"
+  },
+  {
+    "kind": "sound",
+    "id": "gong",
+    "names": {
+      "pt-BR": "gongo",
+      "en": "gong"
+    },
+    "group": "comedy",
+    "groupNames": {
+      "pt-BR": "comédia",
+      "en": "comedy"
+    },
+    "tags": {
+      "pt-BR": [
+        "gongo",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "gong",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/gong.mp3?v=81bcd13501"
+  },
+  {
+    "kind": "sound",
+    "id": "notify",
+    "names": {
+      "pt-BR": "notificação",
+      "en": "notification"
+    },
+    "group": "comedy",
+    "groupNames": {
+      "pt-BR": "comédia",
+      "en": "comedy"
+    },
+    "tags": {
+      "pt-BR": [
+        "notificação",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "notification",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/notify.mp3?v=00228674a6"
+  },
+  {
+    "kind": "sound",
+    "id": "rimshot",
+    "names": {
+      "pt-BR": "ba-dum-tss",
+      "en": "ba-dum-tss"
+    },
+    "group": "comedy",
+    "groupNames": {
+      "pt-BR": "comédia",
+      "en": "comedy"
+    },
+    "tags": {
+      "pt-BR": [
+        "ba-dum-tss",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "ba-dum-tss",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/rimshot.mp3?v=c8befd5580"
+  },
+  {
+    "kind": "sound",
+    "id": "ding",
+    "names": {
+      "pt-BR": "ding",
+      "en": "ding"
+    },
+    "group": "cues",
+    "groupNames": {
+      "pt-BR": "sinais",
+      "en": "cues"
+    },
+    "tags": {
+      "pt-BR": [
+        "ding",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "ding",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/ding.mp3?v=3ba654473c"
+  },
+  {
+    "kind": "sound",
+    "id": "dings",
+    "names": {
+      "pt-BR": "chuva de dings",
+      "en": "pile of dings"
+    },
+    "group": "cues",
+    "groupNames": {
+      "pt-BR": "sinais",
+      "en": "cues"
+    },
+    "tags": {
+      "pt-BR": [
+        "chuva de dings",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "pile of dings",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/dings.mp3?v=a4aace246d"
+  },
+  {
+    "kind": "sound",
+    "id": "error",
+    "names": {
+      "pt-BR": "erro",
+      "en": "error"
+    },
+    "group": "cues",
+    "groupNames": {
+      "pt-BR": "sinais",
+      "en": "cues"
+    },
+    "tags": {
+      "pt-BR": [
+        "erro",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "error",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/error.mp3?v=e4790f6ba5"
+  },
+  {
+    "kind": "sound",
+    "id": "pop",
+    "names": {
+      "pt-BR": "pop",
+      "en": "pop"
+    },
+    "group": "cues",
+    "groupNames": {
+      "pt-BR": "sinais",
+      "en": "cues"
+    },
+    "tags": {
+      "pt-BR": [
+        "pop",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "pop",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/pop.mp3?v=6de984ea24"
+  },
+  {
+    "kind": "sound",
+    "id": "success",
+    "names": {
+      "pt-BR": "sucesso",
+      "en": "success"
+    },
+    "group": "cues",
+    "groupNames": {
+      "pt-BR": "sinais",
+      "en": "cues"
+    },
+    "tags": {
+      "pt-BR": [
+        "sucesso",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "success",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/success.mp3?v=2f33f60682"
+  },
+  {
+    "kind": "sound",
+    "id": "tick",
+    "names": {
+      "pt-BR": "tique",
+      "en": "tick"
+    },
+    "group": "cues",
+    "groupNames": {
+      "pt-BR": "sinais",
+      "en": "cues"
+    },
+    "tags": {
+      "pt-BR": [
+        "tique",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "tick",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/tick.mp3?v=b7644ba2c5"
+  },
+  {
+    "kind": "sound",
+    "id": "whoosh",
+    "names": {
+      "pt-BR": "vush",
+      "en": "whoosh"
+    },
+    "group": "cues",
+    "groupNames": {
+      "pt-BR": "sinais",
+      "en": "cues"
+    },
+    "tags": {
+      "pt-BR": [
+        "vush",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "whoosh",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/whoosh.mp3?v=28ab749648"
+  },
+  {
+    "kind": "music",
+    "id": "heroic-journey",
+    "names": {
+      "pt-BR": "Jornada heroica",
+      "en": "Heroic journey"
+    },
+    "group": "adventure",
+    "groupNames": {
+      "pt-BR": "aventura",
+      "en": "adventure"
+    },
+    "tags": {
+      "pt-BR": [
+        "aventura",
+        "épica",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "adventure",
+        "epic",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 140.92,
+    "moods": {
+      "pt-BR": [
+        "aventura",
+        "épica"
+      ],
+      "en": [
+        "adventure",
+        "epic"
+      ]
+    },
+    "audiences": [
+      "general"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/heroic-journey.mp3?v=ae1541ce97"
+  },
+  {
+    "kind": "music",
+    "id": "jungle-expedition",
+    "names": {
+      "pt-BR": "Expedição na selva",
+      "en": "Jungle expedition"
+    },
+    "group": "adventure",
+    "groupNames": {
+      "pt-BR": "aventura",
+      "en": "adventure"
+    },
+    "tags": {
+      "pt-BR": [
+        "aventura",
+        "curiosa",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "adventure",
+        "curious",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 186.29,
+    "moods": {
+      "pt-BR": [
+        "aventura",
+        "curiosa"
+      ],
+      "en": [
+        "adventure",
+        "curious"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/jungle-expedition.mp3?v=a4b05c8964"
+  },
+  {
+    "kind": "music",
+    "id": "off-to-adventure",
+    "names": {
+      "pt-BR": "Rumo à aventura",
+      "en": "Off to adventure"
+    },
+    "group": "adventure",
+    "groupNames": {
+      "pt-BR": "aventura",
+      "en": "adventure"
+    },
+    "tags": {
+      "pt-BR": [
+        "aventura",
+        "épica",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "adventure",
+        "epic",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 84.57,
+    "moods": {
+      "pt-BR": [
+        "aventura",
+        "épica"
+      ],
+      "en": [
+        "adventure",
+        "epic"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/off-to-adventure.mp3?v=3bb8c8ebd1"
+  },
+  {
+    "kind": "music",
+    "id": "riverside",
+    "names": {
+      "pt-BR": "Beira do rio",
+      "en": "Riverside"
+    },
+    "group": "calm",
+    "groupNames": {
+      "pt-BR": "calma",
+      "en": "calm"
+    },
+    "tags": {
+      "pt-BR": [
+        "calma",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "calm",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 165.22,
+    "moods": {
+      "pt-BR": [
+        "calma"
+      ],
+      "en": [
+        "calm"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/riverside.mp3?v=b6a16cb0b4"
+  },
+  {
+    "kind": "music",
+    "id": "magic-cauldron",
+    "names": {
+      "pt-BR": "Caldeirão mágico",
+      "en": "Magic cauldron"
+    },
+    "group": "curious",
+    "groupNames": {
+      "pt-BR": "curiosa",
+      "en": "curious"
+    },
+    "tags": {
+      "pt-BR": [
+        "curiosa",
+        "brincalhona",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "curious",
+        "playful",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 93.23,
+    "moods": {
+      "pt-BR": [
+        "curiosa",
+        "brincalhona"
+      ],
+      "en": [
+        "curious",
+        "playful"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/magic-cauldron.mp3?v=e4a0caff49"
+  },
+  {
+    "kind": "music",
+    "id": "mystery-chest",
+    "names": {
+      "pt-BR": "Baú misterioso",
+      "en": "Mystery chest"
+    },
+    "group": "curious",
+    "groupNames": {
+      "pt-BR": "curiosa",
+      "en": "curious"
+    },
+    "tags": {
+      "pt-BR": [
+        "curiosa",
+        "tensa",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "curious",
+        "tense",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 66.33,
+    "moods": {
+      "pt-BR": [
+        "curiosa",
+        "tensa"
+      ],
+      "en": [
+        "curious",
+        "tense"
+      ]
+    },
+    "audiences": [
+      "general"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/mystery-chest.mp3?v=8e093519fe"
+  },
+  {
+    "kind": "music",
+    "id": "oath",
+    "names": {
+      "pt-BR": "Juramento",
+      "en": "Oath"
+    },
+    "group": "epic",
+    "groupNames": {
+      "pt-BR": "épica",
+      "en": "epic"
+    },
+    "tags": {
+      "pt-BR": [
+        "épica",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "epic",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 169.61,
+    "moods": {
+      "pt-BR": [
+        "épica"
+      ],
+      "en": [
+        "epic"
+      ]
+    },
+    "audiences": [
+      "general"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/oath.mp3?v=748eb29a19"
+  },
+  {
+    "kind": "music",
+    "id": "fancy-family",
+    "names": {
+      "pt-BR": "Família chique",
+      "en": "Fancy family"
+    },
+    "group": "funny",
+    "groupNames": {
+      "pt-BR": "engraçada",
+      "en": "funny"
+    },
+    "tags": {
+      "pt-BR": [
+        "engraçada",
+        "brincalhona",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "funny",
+        "playful",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 66.55,
+    "moods": {
+      "pt-BR": [
+        "engraçada",
+        "brincalhona"
+      ],
+      "en": [
+        "funny",
+        "playful"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/fancy-family.mp3?v=2b92f3f591"
+  },
+  {
+    "kind": "music",
+    "id": "slapstick",
+    "names": {
+      "pt-BR": "Trapalhada",
+      "en": "Slapstick"
+    },
+    "group": "funny",
+    "groupNames": {
+      "pt-BR": "engraçada",
+      "en": "funny"
+    },
+    "tags": {
+      "pt-BR": [
+        "engraçada",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "funny",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 118.69,
+    "moods": {
+      "pt-BR": [
+        "engraçada"
+      ],
+      "en": [
+        "funny"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/slapstick.mp3?v=6d7d0abaa5"
+  },
+  {
+    "kind": "music",
+    "id": "everyday-life",
+    "names": {
+      "pt-BR": "Dia a dia",
+      "en": "Everyday life"
+    },
+    "group": "happy",
+    "groupNames": {
+      "pt-BR": "alegre",
+      "en": "happy"
+    },
+    "tags": {
+      "pt-BR": [
+        "alegre",
+        "calma",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "happy",
+        "calm",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 139.39,
+    "moods": {
+      "pt-BR": [
+        "alegre",
+        "calma"
+      ],
+      "en": [
+        "happy",
+        "calm"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/everyday-life.mp3?v=70b396f883"
+  },
+  {
+    "kind": "music",
+    "id": "hopping-chick",
+    "names": {
+      "pt-BR": "Pintinho saltitante",
+      "en": "Hopping chick"
+    },
+    "group": "happy",
+    "groupNames": {
+      "pt-BR": "alegre",
+      "en": "happy"
+    },
+    "tags": {
+      "pt-BR": [
+        "alegre",
+        "engraçada",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "happy",
+        "funny",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 166.65,
+    "moods": {
+      "pt-BR": [
+        "alegre",
+        "engraçada"
+      ],
+      "en": [
+        "happy",
+        "funny"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/hopping-chick.mp3?v=fe5b5a2bf2"
+  },
+  {
+    "kind": "music",
+    "id": "lively-farmyard",
+    "names": {
+      "pt-BR": "Fazendinha animada",
+      "en": "Lively farmyard"
+    },
+    "group": "happy",
+    "groupNames": {
+      "pt-BR": "alegre",
+      "en": "happy"
+    },
+    "tags": {
+      "pt-BR": [
+        "alegre",
+        "brincalhona",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "happy",
+        "playful",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 99.07,
+    "moods": {
+      "pt-BR": [
+        "alegre",
+        "brincalhona"
+      ],
+      "en": [
+        "happy",
+        "playful"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/lively-farmyard.mp3?v=6747445ddd"
+  },
+  {
+    "kind": "music",
+    "id": "sunny-morning",
+    "names": {
+      "pt-BR": "Manhã de sol",
+      "en": "Sunny morning"
+    },
+    "group": "happy",
+    "groupNames": {
+      "pt-BR": "alegre",
+      "en": "happy"
+    },
+    "tags": {
+      "pt-BR": [
+        "alegre",
+        "calma",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "happy",
+        "calm",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 173.72,
+    "moods": {
+      "pt-BR": [
+        "alegre",
+        "calma"
+      ],
+      "en": [
+        "happy",
+        "calm"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/sunny-morning.mp3?v=9eb14eeb16"
+  },
+  {
+    "kind": "music",
+    "id": "big-bunny-pal",
+    "names": {
+      "pt-BR": "Amigo coelhão",
+      "en": "Big bunny pal"
+    },
+    "group": "playful",
+    "groupNames": {
+      "pt-BR": "brincalhona",
+      "en": "playful"
+    },
+    "tags": {
+      "pt-BR": [
+        "brincalhona",
+        "terna",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "playful",
+        "tender",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 162.04,
+    "moods": {
+      "pt-BR": [
+        "brincalhona",
+        "terna"
+      ],
+      "en": [
+        "playful",
+        "tender"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/big-bunny-pal.mp3?v=4e655bd460"
+  },
+  {
+    "kind": "music",
+    "id": "mischief-afoot",
+    "names": {
+      "pt-BR": "Arte em andamento",
+      "en": "Mischief afoot"
+    },
+    "group": "playful",
+    "groupNames": {
+      "pt-BR": "brincalhona",
+      "en": "playful"
+    },
+    "tags": {
+      "pt-BR": [
+        "brincalhona",
+        "engraçada",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "playful",
+        "funny",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 42.68,
+    "moods": {
+      "pt-BR": [
+        "brincalhona",
+        "engraçada"
+      ],
+      "en": [
+        "playful",
+        "funny"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/mischief-afoot.mp3?v=e287153b80"
+  },
+  {
+    "kind": "music",
+    "id": "pajama-mischief",
+    "names": {
+      "pt-BR": "Travessura de pijama",
+      "en": "Pajama mischief"
+    },
+    "group": "playful",
+    "groupNames": {
+      "pt-BR": "brincalhona",
+      "en": "playful"
+    },
+    "tags": {
+      "pt-BR": [
+        "brincalhona",
+        "engraçada",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "playful",
+        "funny",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 95.41,
+    "moods": {
+      "pt-BR": [
+        "brincalhona",
+        "engraçada"
+      ],
+      "en": [
+        "playful",
+        "funny"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/pajama-mischief.mp3?v=8eb5af1a28"
+  },
+  {
+    "kind": "music",
+    "id": "after-the-rain",
+    "names": {
+      "pt-BR": "Depois da chuva",
+      "en": "After the rain"
+    },
+    "group": "sad",
+    "groupNames": {
+      "pt-BR": "triste",
+      "en": "sad"
+    },
+    "tags": {
+      "pt-BR": [
+        "triste",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "sad",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 95.73,
+    "moods": {
+      "pt-BR": [
+        "triste"
+      ],
+      "en": [
+        "sad"
+      ]
+    },
+    "audiences": [
+      "general"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/after-the-rain.mp3?v=301f2a391d"
+  },
+  {
+    "kind": "music",
+    "id": "gentle-piano",
+    "names": {
+      "pt-BR": "Piano carinhoso",
+      "en": "Gentle piano"
+    },
+    "group": "tender",
+    "groupNames": {
+      "pt-BR": "terna",
+      "en": "tender"
+    },
+    "tags": {
+      "pt-BR": [
+        "terna",
+        "triste",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "tender",
+        "sad",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 95.75,
+    "moods": {
+      "pt-BR": [
+        "terna",
+        "triste"
+      ],
+      "en": [
+        "tender",
+        "sad"
+      ]
+    },
+    "audiences": [
+      "general",
+      "kids"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/gentle-piano.mp3?v=201503fb92"
+  },
+  {
+    "kind": "music",
+    "id": "strange-lights",
+    "names": {
+      "pt-BR": "Luzes misteriosas",
+      "en": "Strange lights"
+    },
+    "group": "tense",
+    "groupNames": {
+      "pt-BR": "tensa",
+      "en": "tense"
+    },
+    "tags": {
+      "pt-BR": [
+        "tensa",
+        "curiosa",
+        "música",
+        "trilha"
+      ],
+      "en": [
+        "tense",
+        "curious",
+        "music",
+        "track"
+      ]
+    },
+    "colors": [],
+    "seconds": 176.55,
+    "moods": {
+      "pt-BR": [
+        "tensa",
+        "curiosa"
+      ],
+      "en": [
+        "tense",
+        "curious"
+      ]
+    },
+    "audiences": [
+      "general"
+    ],
+    "licence": "CC0-1.0",
+    "source": "FreePD",
+    "audio": "audio/strange-lights.mp3?v=57c1f024be"
   }
 ]

@@ -10,8 +10,11 @@ export type SoundCue = Readonly<{ file: string; from: number; duration: number; 
 /** A stretch of the music bed in video frames: the file loops from `from` for `duration`; `keyframes` ([frame, volume], from its start) shape its volume. */
 export type MusicCue = Readonly<MusicCueJson>;
 
-// The motor volumes (`motor/src/Lesson.tsx`): the effects stay under the voice.
-const EFFECT_VOLUMES: Readonly<Record<SoundEffect, number>> = { pop: 0.35, whoosh: 0.18, ding: 0.3, dings: 0.28, error: 0.32, success: 0.3, tick: 0.25 };
+// The motor volumes (`motor/src/Lesson.tsx`), and the comedy sounds' at the same level: the effects stay under the voice.
+const EFFECT_VOLUMES: Readonly<Record<SoundEffect, number>> = {
+  pop: 0.35, whoosh: 0.18, ding: 0.3, dings: 0.28, error: 0.32, success: 0.3, tick: 0.25,
+  boing: 0.3, coin: 0.26, notify: 0.28, gong: 0.28, rimshot: 0.32, drumroll: 0.3,
+};
 const EFFECT_SECONDS = 3;
 const VOICE_VOLUME = 1;
 

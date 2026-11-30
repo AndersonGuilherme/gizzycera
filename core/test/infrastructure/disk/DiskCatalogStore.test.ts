@@ -27,3 +27,18 @@ test('writes catalog.json with each thumbnail versioned by its content, and remo
     await rm(folder, { recursive: true, force: true });
   }
 });
+
+test('versions the audio previews too, and removes the previews no entry lists', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'catalog-'));
+  try {
+    await mkdir(join(folder, 'audio'), { recursive: true });
+    await writeFile(join(folder, 'audio', 'hop.mp3'), 'x');
+    await writeFile(join(folder, 'audio', 'gone.mp3'), 'x');
+    const track: CatalogIndexEntry = { kind: 'music', id: 'hop', names: { 'pt-BR': 'h', en: 'h' }, group: 'happy', groupNames: { 'pt-BR': 'a', en: 'h' }, tags: { 'pt-BR': [], en: [] }, colors: [], audio: 'audio/hop.mp3' };
+    await new DiskCatalogStore().save(folder, [track]);
+    assert.deepEqual(await readdir(join(folder, 'audio')), ['hop.mp3']);
+    assert.equal(JSON.parse(await readFile(join(folder, 'catalog.json'), 'utf8'))[0].audio, 'audio/hop.mp3?v=2d711642b7');
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+});

@@ -1,12 +1,15 @@
 // Gizzycera catalog page: every ready item of the library, from catalog/catalog.json (written by `gizzy catalog`).
-// Search, filters by type and by group or era, the id to copy into a script, and the same language toggle as the
+// Search, filters by type and by group or era (a track's mood), the id to copy into a script, a short preview of each
+// sound and music track, and the same language toggle as the
 // landing page (pt-BR in the HTML, English here). No dependencies, no trackers.
 'use strict';
 
 const LANG_KEY = 'gizzycera-lang';
 const INDEX_URL = 'catalog/catalog.json';
-const KINDS = ['character', 'creature', 'animal', 'prop', 'background', 'scene', 'effect'];
+const KINDS = ['character', 'creature', 'animal', 'prop', 'background', 'scene', 'effect', 'sound', 'music'];
 const WIDE = new Set(['background', 'scene', 'effect']);
+// Heard, not seen: a sound effect and a music track have an audio preview instead of a thumbnail.
+const HEARD = new Set(['sound', 'music']);
 
 // The English text of the page. The Portuguese text is the HTML itself, read once at start.
 const EN = {
@@ -16,7 +19,7 @@ const EN = {
   'nav.catalog': 'Catalog',
   'nav.download': 'Download',
   'cat.title': 'Catalog',
-  'cat.sub': 'Everything that comes ready in Gizzycera. Copy an item’s id and use it in your script: the character in the cast, the prop or the animal in the scene, the scenario as the background.',
+  'cat.sub': 'Everything that comes ready in Gizzycera. Copy an item’s id and use it in your script: the character in the cast, the prop or the animal in the scene, the scenario as the background, the sound on a line, the music under the video.',
   'cat.filters': 'Catalog filters',
   'cat.search': 'Search',
   'cat.searchHint': 'kite, cat, rain, robot…',
@@ -31,8 +34,8 @@ const DYN = {
     title: 'Catálogo — Gizzycera',
     all: 'Todos',
     allGroups: 'Todos os grupos',
-    kinds: { character: 'Personagens', creature: 'Criaturas', animal: 'Animais', prop: 'Objetos', background: 'Cenários', scene: 'Cenas prontas', effect: 'Efeitos' },
-    kind: { character: 'personagem', creature: 'criatura', animal: 'animal', prop: 'objeto', background: 'cenário', scene: 'cena pronta', effect: 'efeito' },
+    kinds: { character: 'Personagens', creature: 'Criaturas', animal: 'Animais', prop: 'Objetos', background: 'Cenários', scene: 'Cenas prontas', effect: 'Efeitos', sound: 'Sons', music: 'Músicas' },
+    kind: { character: 'personagem', creature: 'criatura', animal: 'animal', prop: 'objeto', background: 'cenário', scene: 'cena pronta', effect: 'efeito', sound: 'som', music: 'música' },
     count: (shown, total) => (shown === total ? `${total} itens` : `${shown} de ${total} itens`),
     none: 'Nada encontrado. Tente outra palavra ou limpe os filtros.',
     copy: (id) => `Copiar o id ${id} para usar no roteiro`,
@@ -42,6 +45,13 @@ const DYN = {
     motions: 'movimentos',
     colors: 'cores',
     size: (size) => `${formatNumber(size, 'pt-BR')}× a altura de uma pessoa`,
+    moods: 'clima',
+    audiences: 'para',
+    audience: { general: 'geral', kids: 'infantil' },
+    length: 'duração',
+    preview: (name) => `Ouvir ${name}`,
+    previewNote: 'prévia de 20 s',
+    own: 'feito pelo Gizzycera',
     error: 'Não foi possível carregar o catálogo agora. Tente recarregar a página.',
     toggle: 'Read in English',
     toggleShort: 'EN',
@@ -51,8 +61,8 @@ const DYN = {
     title: 'Catalog — Gizzycera',
     all: 'All',
     allGroups: 'All groups',
-    kinds: { character: 'Characters', creature: 'Creatures', animal: 'Animals', prop: 'Props', background: 'Scenarios', scene: 'Ready scenes', effect: 'Effects' },
-    kind: { character: 'character', creature: 'creature', animal: 'animal', prop: 'prop', background: 'scenario', scene: 'ready scene', effect: 'effect' },
+    kinds: { character: 'Characters', creature: 'Creatures', animal: 'Animals', prop: 'Props', background: 'Scenarios', scene: 'Ready scenes', effect: 'Effects', sound: 'Sounds', music: 'Music' },
+    kind: { character: 'character', creature: 'creature', animal: 'animal', prop: 'prop', background: 'scenario', scene: 'ready scene', effect: 'effect', sound: 'sound', music: 'music track' },
     count: (shown, total) => (shown === total ? `${total} items` : `${shown} of ${total} items`),
     none: 'Nothing found. Try another word or clear the filters.',
     copy: (id) => `Copy the id ${id} to use in a script`,
@@ -62,6 +72,13 @@ const DYN = {
     motions: 'motions',
     colors: 'colours',
     size: (size) => `${formatNumber(size, 'en')}× a person’s height`,
+    moods: 'mood',
+    audiences: 'for',
+    audience: { general: 'general', kids: 'kids' },
+    length: 'length',
+    preview: (name) => `Listen to ${name}`,
+    previewNote: '20 s preview',
+    own: 'made by Gizzycera',
     error: 'The catalog could not be loaded right now. Try reloading the page.',
     toggle: 'Ler em português',
     toggleShort: 'PT',
@@ -121,7 +138,8 @@ const fold = (text) => String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 
 function searchText(item) {
   const words = [item.id, item.names['pt-BR'], item.names.en, item.groupNames['pt-BR'], item.groupNames.en,
-    ...item.tags['pt-BR'], ...item.tags.en, ...(item.motions || []), DYN['pt-BR'].kind[item.kind], DYN.en.kind[item.kind]];
+    ...item.tags['pt-BR'], ...item.tags.en, ...(item.motions || []), DYN['pt-BR'].kind[item.kind], DYN.en.kind[item.kind],
+    ...(item.audiences || []).flatMap((audience) => [DYN['pt-BR'].audience[audience], DYN.en.audience[audience]])];
   return fold(words.join(' '));
 }
 
@@ -187,6 +205,40 @@ function thumb(item) {
   return frame;
 }
 
+// A sound or a track: a note (or a speaker) over the player of its preview, loaded only when played.
+function player(item) {
+  const t = DYN[state.lang];
+  const frame = element('div', `card-listen card-listen-${item.kind}`);
+  const audio = document.createElement('audio');
+  audio.controls = true;
+  audio.preload = 'none';
+  audio.src = `catalog/${item.audio}`;
+  audio.setAttribute('aria-label', t.preview(item.names[state.lang]));
+  const mark = element('span', 'card-listen-mark', item.kind === 'music' ? '♪' : '✶');
+  mark.setAttribute('aria-hidden', 'true');
+  frame.append(mark, audio);
+  return frame;
+}
+
+// "CC0 — FreePD" for a track of the pack; our own sounds say who made them.
+function licenceLine(item) {
+  if (item.licence === 'own') return DYN[state.lang].own;
+  return `${String(item.licence).replace(/-1\.0$/, '')} — ${item.source}`;
+}
+
+function minutes(seconds) {
+  const whole = Math.round(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+}
+
+function audioDetails(item, box) {
+  const t = DYN[state.lang];
+  if (item.moods) box.append(element('p', 'card-line', `${t.moods}: ${item.moods[state.lang].join(', ')}`));
+  if (item.audiences) box.append(element('p', 'card-line', `${t.audiences}: ${item.audiences.map((audience) => t.audience[audience] || audience).join(', ')}`));
+  if (item.seconds !== undefined) box.append(element('p', 'card-line', `${t.length}: ${minutes(item.seconds)} · ${t.previewNote}`));
+  if (item.licence) box.append(element('p', 'card-line card-licence', licenceLine(item)));
+}
+
 function copyButton(item) {
   const t = DYN[state.lang];
   const button = element('button', 'card-copy');
@@ -222,15 +274,17 @@ function details(item) {
   if (item.motions && item.motions.length) box.append(element('p', 'card-line', `${t.motions}: ${item.motions.join(', ')}`));
   if (item.size !== undefined) box.append(element('p', 'card-line', t.size(item.size)));
   if (item.colors.length) box.append(swatches(item));
+  audioDetails(item, box);
   return box;
 }
 
 function card(item) {
   const t = DYN[state.lang];
-  const li = element('li', `card card-${item.kind}${WIDE.has(item.kind) ? ' card-wide' : ''}`);
+  const wide = WIDE.has(item.kind) || HEARD.has(item.kind);
+  const li = element('li', `card card-${item.kind}${wide ? ' card-wide' : ''}`);
   const head = element('div', 'card-head');
   head.append(element('h2', 'card-name', item.names[state.lang]), element('p', 'card-kind', `${t.kind[item.kind]} · ${item.groupNames[state.lang]}`));
-  li.append(thumb(item), head, copyButton(item), details(item));
+  li.append(HEARD.has(item.kind) ? player(item) : thumb(item), head, copyButton(item), details(item));
   return li;
 }
 
@@ -330,6 +384,10 @@ function listen() {
     state.group = '';
     render();
   });
+  // One preview at a time: starting one pauses the others.
+  $('grid').addEventListener('play', (event) => {
+    document.querySelectorAll('#grid audio').forEach((audio) => { if (audio !== event.target) audio.pause(); });
+  }, true);
   $('grid').addEventListener('click', (event) => {
     const button = event.target.closest('.card-copy');
     if (button) onCopy(button);

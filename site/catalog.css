@@ -64,6 +64,15 @@
 .card-thumb.is-wide { aspect-ratio: 16 / 9; }
 .card-thumb img { width: 100%; height: 100%; object-fit: contain; }
 .card-thumb.is-wide img { object-fit: cover; }
+/* A sound or a track: a big chalk mark over the player of its preview. */
+.card-listen {
+  background: var(--slate-card); border-radius: 14px; padding: 14px 12px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.card-listen-mark { font-size: 2.6rem; line-height: 1; color: var(--yellow); }
+.card-listen-sound .card-listen-mark { color: var(--chalk); }
+.card-listen audio { width: 100%; height: 40px; }
+.card-licence { color: var(--chalk); font-weight: 700; }
 .card-head { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; }
 .card-name { font-size: 1.08rem; line-height: 1.2; font-weight: 900; overflow-wrap: anywhere; }
 .card-name::first-letter { text-transform: uppercase; }

@@ -9,7 +9,7 @@ import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
 export const GAZES = ['camera', 'other', 'content'] as const;
 export type Gaze = (typeof GAZES)[number];
 
-export const SOUND_EFFECTS = ['pop', 'whoosh', 'ding', 'dings', 'error', 'success', 'tick'] as const;
+export const SOUND_EFFECTS = ['pop', 'whoosh', 'ding', 'dings', 'error', 'success', 'tick', 'boing', 'coin', 'notify', 'gong', 'rimshot', 'drumroll'] as const;
 export type SoundEffect = (typeof SOUND_EFFECTS)[number];
 
 /** How listeners react, during the line. */

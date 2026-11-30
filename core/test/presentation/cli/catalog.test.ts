@@ -5,7 +5,9 @@ import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { catalogSource } from '../../../src/presentation/cli/composition/catalog.ts';
 import { VECTOR_BACKGROUNDS } from '../../../src/domain/scenario/BackgroundSource.ts';
+import { SOUND_EFFECTS } from '../../../src/domain/script/Line.ts';
 import { EFFECT_TYPES } from '../../../src/domain/script/SceneElements.ts';
+import { CATALOG_KINDS } from '../../../src/application/ports/Catalog.ts';
 import { PROP_ASSETS } from '../../../src/presentation/props/propLibrary.ts';
 import { ANIMAL_LIBRARY } from '../../../src/presentation/rigs/animals/animalLibrary.ts';
 
@@ -16,6 +18,7 @@ async function jsonIds(folder: string): Promise<string[]> {
 }
 
 const sorted = (ids: readonly string[]) => [...ids].sort();
+const musicIds = async () => (JSON.parse(await readFile(inPackage('library/music/manifest.json'), 'utf8')) as { tracks: { id: string }[] }).tracks.map(({ id }) => id);
 
 // The "never drifts" guarantee: every item of every registry is in the catalog, and nothing else is.
 test('the catalog lists every id of every registry, each kind exactly once', async () => {
@@ -29,8 +32,11 @@ test('the catalog lists every id of every registry, each kind exactly once', asy
   assert.deepEqual(idsOf('background'), sorted(VECTOR_BACKGROUNDS));
   assert.deepEqual(idsOf('scene'), sorted(await jsonIds('presets/scenes')));
   assert.deepEqual(idsOf('effect'), sorted(EFFECT_TYPES));
+  assert.deepEqual(idsOf('sound'), sorted(SOUND_EFFECTS));
+  assert.deepEqual(idsOf('music'), sorted(await musicIds()));
   assert.equal(items.length, eras.flat().length + (await jsonIds('casts/presets/creatures')).length + ANIMAL_LIBRARY.length
-    + PROP_ASSETS.length + VECTOR_BACKGROUNDS.length + (await jsonIds('presets/scenes')).length + EFFECT_TYPES.length);
+    + PROP_ASSETS.length + VECTOR_BACKGROUNDS.length + (await jsonIds('presets/scenes')).length + EFFECT_TYPES.length
+    + SOUND_EFFECTS.length + (await musicIds()).length);
 });
 
 test('every catalog item has both names, a group with both names and tags, and the era of a character', async () => {
@@ -56,4 +62,25 @@ test('the site catalog lists the same items as the registries (run `npm run cata
   const site = JSON.parse(await readFile(inPackage('../site/catalog/catalog.json'), 'utf8')) as readonly { kind: string; id: string }[];
   const keys = (items: readonly { kind: string; id: string }[]) => sorted(items.map(({ kind, id }) => `${kind}/${id}`));
   assert.deepEqual(keys(site), keys(await catalogSource().items()));
+});
+
+test('a music entry has its names, moods, seconds, audiences, licence and source; its preview is the first 20 s of its file', async () => {
+  const items = await catalogSource().items();
+  const farmyard = items.find((item) => item.kind === 'music' && item.id === 'lively-farmyard')!;
+  assert.deepEqual(farmyard.names, { 'pt-BR': 'Fazendinha animada', en: 'Lively farmyard' });
+  assert.deepEqual(farmyard.moods, { 'pt-BR': ['alegre', 'brincalhona'], en: ['happy', 'playful'] });
+  assert.deepEqual([farmyard.seconds, farmyard.audiences, farmyard.licence, farmyard.source], [99.07, ['general', 'kids'], 'CC0-1.0', 'FreePD']);
+  assert.ok('listen' in farmyard && farmyard.listen.file.endsWith('library/music/lively-farmyard.ogg') && farmyard.listen.seconds === 20);
+  const boing = items.find((item) => item.kind === 'sound' && item.id === 'boing')!;
+  assert.deepEqual([boing.group, boing.licence, 'listen' in boing && boing.listen.seconds], ['comedy', 'own', undefined]);
+});
+
+// The site page (site/catalog.js) has a filter button and a name for every kind, and every preview it plays is there.
+test('the site catalog page knows every kind, and every listed preview and thumbnail is in the site folder', async () => {
+  const page = await readFile(inPackage('../site/catalog.js'), 'utf8');
+  assert.equal(page.match(/const KINDS = (\[[^\]]*\])/)![1], JSON.stringify(CATALOG_KINDS).replaceAll('"', "'").replaceAll(',', ', '));
+  const site = JSON.parse(await readFile(inPackage('../site/catalog/catalog.json'), 'utf8')) as readonly { kind: string; thumb?: string; audio?: string }[];
+  const files = site.map((entry) => (entry.thumb ?? entry.audio)!.replace(/\?v=.*/, ''));
+  await Promise.all(files.map((file) => readFile(inPackage(`../site/catalog/${file}`))));
+  assert.ok(site.filter((entry) => entry.kind === 'music').every((entry) => entry.audio?.startsWith('audio/')));
 });

@@ -48,6 +48,48 @@
       "source": "synthesized by gizzy sounds (motor/scripts/sfx.ts)",
       "licence": "own",
       "sha256": "67030f9f1f9777e3d31d649ae47f0d34ab12a7c77b66e115f893e5dd66e7305b"
+    },
+    {
+      "id": "boing",
+      "file": "boing.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/comedySounds.ts)",
+      "licence": "own",
+      "sha256": "6b9d54430e557ed5b0f093364b55fae766a2cb4df730bddb2b042a8f3468e866"
+    },
+    {
+      "id": "coin",
+      "file": "coin.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/comedySounds.ts)",
+      "licence": "own",
+      "sha256": "a0c7e74732d098477ef4d82e2456350089c4a5a9a17783de9a58eab018a4dfb8"
+    },
+    {
+      "id": "notify",
+      "file": "notify.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/comedySounds.ts)",
+      "licence": "own",
+      "sha256": "7e02e5ebdedd242048917573d962f6de255b93cf624134acde785bf278908392"
+    },
+    {
+      "id": "gong",
+      "file": "gong.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/comedySounds.ts)",
+      "licence": "own",
+      "sha256": "ccc9e9b0fc29b8df509365f2eca8b8adf5c2b3c5c78f55f092b016e1e607cb5f"
+    },
+    {
+      "id": "rimshot",
+      "file": "rimshot.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/comedySounds.ts)",
+      "licence": "own",
+      "sha256": "a6a77e54ccb07133b3e2a7fb19a26e8b6418fc7115b3d5ab9b9d69e2d446b5fc"
+    },
+    {
+      "id": "drumroll",
+      "file": "drumroll.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/comedySounds.ts)",
+      "licence": "own",
+      "sha256": "780d3e93a083b2b0a08070d082747e00bfcb157f17adf2e7cd38d8aa31c07a61"
     }
   ]
 }

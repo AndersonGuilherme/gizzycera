@@ -1,35 +1,14 @@
 // The sound effects of the scripts, synthesized (no third-party file, no license to check). Port of the motor's
 // scripts/sfx.ts: the same arithmetic in the same order, so `gizzy sounds` writes the committed files byte for byte.
-export const SOUND_RATE = 48000;
+// The comedy sounds (boing, coin…) are new, made the same way (comedySounds.ts).
+import { COMEDY_RECIPES } from './comedySounds.ts';
+import { silence, withTones, type Tone } from './soundSynthesis.ts';
 
-type Shape = 'sine' | 'triangle';
-/** A tone with an attack/decay envelope; its frequency goes from `from` to `to` over `seconds`. */
-type Tone = Readonly<{ at: number; seconds: number; from: number; to: number; amplitude: number; decay?: number; shape?: Shape }>;
+export { SOUND_RATE } from './soundSynthesis.ts';
 
-const ATTACK_IN_SECONDS = 0.004;
 const NOISE_MODULUS = 2147483647;
 const NOISE_MULTIPLIER = 16807;
 const NOISE_SEED = 7;
-
-const silence = (seconds: number) => new Float32Array(Math.round(seconds * SOUND_RATE));
-
-function oscillator(phase: number, shape: Shape): number {
-  if (shape === 'sine') return Math.sin(phase);
-  return (2 / Math.PI) * Math.asin(Math.sin(phase));
-}
-
-function addTone(target: Float32Array, { at, seconds, from, to, amplitude, decay = 8, shape = 'sine' }: Tone): void {
-  let phase = 0;
-  const start = Math.round(at * SOUND_RATE);
-  const length = Math.round(seconds * SOUND_RATE);
-  for (let index = 0; index < length && start + index < target.length; index++) {
-    const time = index / SOUND_RATE;
-    const progress = index / length;
-    phase += (2 * Math.PI * (from + (to - from) * progress)) / SOUND_RATE;
-    const envelope = Math.min(1, time / ATTACK_IN_SECONDS) * Math.exp(-decay * time);
-    target[start + index] += oscillator(phase, shape) * envelope * amplitude;
-  }
-}
 
 // Noise through a low-pass whose cutoff rises and falls: a "whoosh".
 function addWhoosh(target: Float32Array, amplitude: number): void {
@@ -44,12 +23,6 @@ function addWhoosh(target: Float32Array, amplitude: number): void {
     filtered += cutoff * (noise - filtered);
     target[index] += filtered * amplitude * Math.sin(Math.PI * progress);
   }
-}
-
-function withTones(seconds: number, tones: readonly Tone[]): Float32Array {
-  const samples = silence(seconds);
-  tones.forEach((tone) => addTone(samples, tone));
-  return samples;
 }
 
 function whoosh(): Float32Array {
@@ -82,6 +55,7 @@ const RECIPES: Readonly<Record<string, () => Float32Array>> = {
   ]),
   success: () => withTones(0.7, CHORD),
   tick: () => withTones(0.08, [{ at: 0, seconds: 0.08, from: 1800, to: 1500, amplitude: 0.4, decay: 60 }]),
+  ...COMEDY_RECIPES,
 };
 
 /** Each script sound (`pop`, `whoosh`...) as mono samples at `SOUND_RATE`, clipped to -1..1. */

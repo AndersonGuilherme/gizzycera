@@ -1,7 +1,9 @@
 import { DomainError } from '../../domain/DomainError.ts';
-import { CATALOG_KINDS, type CatalogEntry, type CatalogIndexEntry, type CatalogItem, type CatalogSource, type CatalogStore, type ThumbnailJob, type ThumbnailRenderer } from '../ports/Catalog.ts';
+import type { AudioPreviewer, CatalogEntry, CatalogIndexEntry, CatalogItem, CatalogSource, CatalogStore, DrawnItem, HeardItem, ThumbnailRenderer } from '../ports/Catalog.ts';
+import { CATALOG_KINDS } from '../ports/Catalog.ts';
 
-type Dependencies = Readonly<{ source: CatalogSource; renderer: ThumbnailRenderer; store: CatalogStore }>;
+type Dependencies = Readonly<{ source: CatalogSource; renderer: ThumbnailRenderer; previewer: AudioPreviewer; store: CatalogStore }>;
+type Done = (path: string) => void;
 
 // The eras in time order; any other pair of groups sorts by id.
 const ERAS = ['past', 'present', 'future'];
@@ -21,21 +23,32 @@ function byPlace(first: CatalogItem, second: CatalogItem): number {
 /** Where an item's thumbnail goes, relative to the catalog folder. */
 export const thumbPathOf = ({ kind, id }: CatalogItem): string => `thumbs/${kind}/${id}.webp`;
 
+/** Where a sound's or a track's preview goes, relative to the catalog folder. */
+export const audioPathOf = ({ id }: CatalogItem): string => `audio/${id}.mp3`;
+
+const isHeard = (item: CatalogItem): item is HeardItem => 'listen' in item;
+const isDrawn = (item: CatalogItem): item is DrawnItem => !isHeard(item);
+
+const repeatedIn = (keys: readonly string[]) => keys.find((key, index) => keys.indexOf(key) !== index);
+
 function checkUnique(items: readonly CatalogItem[]): void {
-  const keys = items.map(({ kind, id }) => `${kind} "${id}"`);
-  const repeated = keys.find((key, index) => keys.indexOf(key) !== index);
+  const repeated = repeatedIn(items.map(({ kind, id }) => `${kind} "${id}"`));
   if (repeated) throw new DomainError(`o item ${repeated} aparece duas vezes no catálogo`);
+  const shared = repeatedIn(items.filter(isHeard).map(audioPathOf));
+  if (shared) throw new DomainError(`dois itens do catálogo teriam a mesma prévia ${shared}: dê outro id a um deles`);
 }
 
-// The index says what an item is; how its thumbnail is drawn (`look`) stays out of it.
-function entryOf({ item, path }: ThumbnailJob): CatalogIndexEntry {
-  const entry = Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'look')) as CatalogEntry;
-  return { ...entry, thumb: path };
+// The index says what an item is; how its thumbnail is drawn (`look`) or its preview cut (`listen`) stays out of it.
+function entryOf(item: CatalogItem): CatalogIndexEntry {
+  const entry = Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'look' && key !== 'listen')) as CatalogEntry;
+  if (isHeard(item)) return { ...entry, audio: audioPathOf(item) };
+  return { ...entry, thumb: thumbPathOf(item) };
 }
 
 /**
  * The public catalog: every item of the registries, in a stable order (kind, group, id; no dates), its thumbnail drawn
- * and the index written, so a run over an unchanged library changes no file.
+ * (or, for a sound or a track, its audio preview made) and the index written, so a run over an unchanged library
+ * changes no file.
  */
 export class BuildCatalog {
   readonly #dependencies: Dependencies;
@@ -44,12 +57,14 @@ export class BuildCatalog {
     this.#dependencies = dependencies;
   }
 
-  async run(folder: string, onDone?: (job: ThumbnailJob) => void): Promise<readonly CatalogIndexEntry[]> {
+  /** `onDone` gets the path of each thumbnail and preview made. */
+  async run(folder: string, onDone?: Done): Promise<readonly CatalogIndexEntry[]> {
     const items = [...(await this.#dependencies.source.items())].sort(byPlace);
     checkUnique(items);
-    const jobs = items.map((item) => ({ item, path: thumbPathOf(item) }));
-    await this.#dependencies.renderer.render(jobs, folder, onDone);
-    const index = jobs.map(entryOf);
+    const done = (job: { path: string }) => onDone?.(job.path);
+    await this.#dependencies.renderer.render(items.filter(isDrawn).map((item) => ({ item, path: thumbPathOf(item) })), folder, done);
+    await this.#dependencies.previewer.render(items.filter(isHeard).map((item) => ({ item, path: audioPathOf(item) })), folder, done);
+    const index = items.map(entryOf);
     await this.#dependencies.store.save(folder, index);
     return index;
   }

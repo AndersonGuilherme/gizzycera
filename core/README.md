@@ -86,7 +86,7 @@ ou `node src/presentation/cli/gizzy.ts <comando> ...`).
 | `render <pasta>` | Renderiza `output/video.mp4` e `output/captions.srt` com as vozes que já existem. |
 | `produce <pasta>` | Faz tudo em ordem: `check`, vozes, linha do tempo, render e legendas. Para no primeiro erro do `check`. |
 | `sheet <rig> [personagem.json]` | Desenha a ficha de um rig (poses, expressões, bocas) em `output/sheet-<nome>.png`. |
-| `catalog <pasta>` | Gera o catálogo público da biblioteca (veja "Catálogo do site" no fim): uma miniatura webp de cada item e o `catalog.json`. `npm run catalog -- ../site/catalog` atualiza o do site. |
+| `catalog <pasta>` | Gera o catálogo público da biblioteca (veja "Catálogo do site" no fim): uma miniatura webp de cada item (uma prévia mp3 de cada som e música) e o `catalog.json`. `npm run catalog -- ../site/catalog` atualiza o do site. |
 | `setup [--defaults] [--dry-run]` | A configuração guiada desta máquina (seção 1). `--defaults` aceita todas as respostas padrão. |
 | `models [--whisper]` | Baixa agora o modelo de voz do `gizzycera.config.json` (e o Whisper, com `--whisper`). |
 | `gpu info \| install` | Mostra o que a configuração da GPU vê, ou instala o provider CUDA e as bibliotecas da NVIDIA. |
@@ -396,7 +396,8 @@ Poses: `neutral`, `explain`, `point`, `wave`, `raise`, `think`, `shrug`, `celebr
 
 Expressões: `neutral`, `happy`, `excited`, `surprised`, `confused`, `thinking`, `skeptical`, `worried`, `angry`, `scared`.
 
-Sons (`sfx`): `pop`, `whoosh`, `ding`, `dings`, `error`, `success`, `tick`. Além deles, toda cena nova depois da
+Sons (`sfx`): `pop`, `whoosh`, `ding`, `dings`, `error`, `success`, `tick` e os de comédia `boing`, `coin`, `notify`,
+`gong`, `rimshot` (ba-dum-tss), `drumroll`. Além deles, toda cena nova depois da
 primeira já toca um `whoosh` sozinha.
 
 Uma fala com pose, expressão, olhar e reação:
@@ -961,4 +962,8 @@ girando ou correndo dá enjoo e tontura em quem tem labirintite ou é sensível 
   em ordem estável (tipo, grupo, id) e sem datas, com a URL de cada miniatura versionada pelo conteúdo (`?v=`): rodar de
   novo sem mudanças não muda nenhum arquivo, e miniaturas de itens que saíram são apagadas. Os nomes em pt-BR/en dos
   fundos, efeitos, grupos e cenas prontas ficam em `src/presentation/catalog/catalogNames.ts` (um fundo ou efeito novo
-  sem nome lá não compila; uma cena pronta nova sem nome em inglês usa o id). Leva cerca de um minuto para ~110 itens.
+  sem nome lá não compila; uma cena pronta nova sem nome em inglês usa o id). Os sons (`SOUND_EFFECTS`) e as músicas
+  do pacote (`library/music/manifest.json`) não têm miniatura: cada um ganha uma prévia `audio/<id>.mp3` (mp3 mono de
+  64 kb/s feito pelo ffmpeg do Remotion; das músicas, os primeiros 20 s com fade out), e a entrada traz `audio` no
+  lugar de `thumb`, mais `seconds`, `moods`, `audiences`, `licence` e `source`; os nomes dos sons e dos climas ficam em
+  `src/presentation/catalog/audioItems.ts`. Leva cerca de um minuto e meio para ~140 itens.

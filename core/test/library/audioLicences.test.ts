@@ -4,6 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SOUND_EFFECTS } from '../../src/domain/script/Line.ts';
 import { auditAudioLibrary } from '../../src/infrastructure/music/auditAudioLibrary.ts';
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
@@ -52,4 +53,10 @@ test('an entry without its file is an error', () => {
 test('a sha256 mismatch is an error', () => {
   const problems = audit(copyOfFixture((manifest) => { manifest.tracks[0]!.sha256 = '0'.repeat(64); }));
   assert.match(problems.join(), /quiet.*sha256/);
+});
+
+test('every script sound effect is a bundled file of our own, listed in the sounds manifest', () => {
+  const manifest = JSON.parse(readFileSync(path('../../library/sounds/manifest.json'), 'utf8')) as { sounds: { id: string; file: string; licence: string }[] };
+  const listed = manifest.sounds.map(({ id, file, licence }) => `${id} ${file} ${licence}`).sort();
+  assert.deepEqual(listed, [...SOUND_EFFECTS].sort().map((id) => `${id} ${id}.wav own`));
 });
