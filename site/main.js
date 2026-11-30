@@ -365,8 +365,8 @@ const CARTOON_ID = 'cartoon';
 const videos = new Map(); // id -> { el, userPaused, inView, engaged (sound turned on: the visitor drives it now), resumeAt }
 
 const cartoonFiles = (lang) => ({
-  webm: `assets/video/sneeze-kite-${lang}-v5.webm`,
-  mp4: `assets/video/sneeze-kite-${lang}-v5.mp4`,
+  webm: `assets/video/sneeze-kite-${lang}-v6.webm`,
+  mp4: `assets/video/sneeze-kite-${lang}-v6.mp4`,
   poster: `assets/img/cartoon-poster-${lang}.webp`,
 });
 
