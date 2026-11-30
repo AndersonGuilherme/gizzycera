@@ -8,6 +8,7 @@ import type { Link } from './flightLinks.ts';
 import { holdPoint, holdsPair, nearArm } from './handHolds.ts';
 import { arrivalOf, partnersOf, walkOf, type Partner } from './highFivePlans.ts';
 import { momentAt } from './flightLinks.ts';
+import type { Moment } from './stageLayout.ts';
 
 /**
  * How far `first` walks toward `second` (px; negative: back) facing `side` for both to reach where they hold hands, but
@@ -26,6 +27,15 @@ function looseWalk<Planned extends Link>(link: Planned, step: Readonly<{ pair: P
 }
 
 /** Whether the stage holds the pair's hands after the line's own `holdHands` (not when it was rejected, or forms a chain). */
+/** Whether the line already walks one of the pair (then both, side by side): they take hands as they go, no walk to take them. */
+const walkingNow = (link: Link, pair: PairJson): boolean => link.flights.some(({ move }) => move.start === link.frame && pair.between.includes(move.who));
+
+/** The walk `between[0]` takes to take hands; none when the line already walks one of them. */
+function takingWalk(link: Link, at: Readonly<{ pair: PairJson; moment: Moment; partners: readonly [Partner, Partner] }>): MoveJson | undefined {
+  const [first, second] = at.partners;
+  return walkingNow(link, at.pair) ? undefined : walkOf(at.moment, first, holdAdvance(first.body, second.body, first.side));
+}
+
 const accepted = (link: Link, pair: PairJson): boolean => link.state.bonds().some((bond) => holdsPair(bond, pair.between));
 
 /**
@@ -39,9 +49,10 @@ export function holdHandsPlan<Planned extends Link>(link: Planned, pair: PairJso
   const moment = momentAt(link, ways.replay);
   const partners = partnersOf(moment, pair.between);
   if (partners === undefined) return { link, contacts: [] };
-  const move = walkOf(moment, partners[0], holdAdvance(partners[0].body, partners[1].body, partners[0].side));
+  const move = takingWalk(link, { pair, moment, partners });
   const walked = move === undefined ? link : looseWalk(link, { pair, move }, ways);
-  const timing = { frame: link.frame, arrival: arrivalOf(walked, partners[0].id) };
+  // Without a walk to take hands they take them at once, even while the line walks them both (side by side).
+  const timing = { frame: link.frame, arrival: move === undefined ? link.frame : arrivalOf(walked, partners[0].id) };
   const plan = (actor: Partner, target: Partner): ContactPlan => {
     const arm = nearArm(actor.feet, target.feet, actor.side);
     return { kind: 'hold-hands', actor: actor.id, target: target.id, anchor: sided('hand', arm), arm, side: actor.side, ...timing };

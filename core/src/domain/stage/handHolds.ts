@@ -112,16 +112,32 @@ export function holdPoint(first: FigureBody, second: FigureBody): Point {
   return { x: (mine.x + theirs.x) / 2, y: lower.shoulder.y + HOLD_DROP * lower.length };
 }
 
-const EXITS: Readonly<Partial<Record<PathKind, -1 | 1>>> = { 'exit-left': -1, 'exit-right': 1 };
+/** How a pair's specs keep step (px): the exits all go as far, past the edge; the entrances all come as far, from it. */
+type Step = (specs: readonly MoveSpec[], edge: number) => MoveSpec[];
+
+/** Exits all as long as the one farthest from the edge needs, each from where it is. */
+const leaving = (side: -1 | 1): Step => (specs, edge) => {
+  const way = Math.max(...specs.map(({ from }) => side * (edge - from!.x)));
+  return specs.map((spec) => ({ ...spec, to: { x: spec.from!.x + side * way, y: spec.from!.y } }));
+};
+
+/** Entrances all as long as the one going farthest in needs, each starting that far back from where it goes. */
+const entering = (side: -1 | 1): Step => (specs, edge) => {
+  const ends = specs.map((spec) => (spec.to ?? spec.from!).x);
+  const way = Math.max(...ends.map((x) => side * (edge - x)));
+  return specs.map((spec, index) => ({ ...spec, edge: ends[index]! + side * way }));
+};
+
+const STEPS: Readonly<Partial<Record<PathKind, readonly [-1 | 1, Step]>>> = {
+  'exit-left': [-1, leaving(-1)], 'exit-right': [1, leaving(1)], 'enter-left': [-1, entering(-1)], 'enter-right': [1, entering(1)],
+};
 
 /**
- * A pair's exits (a mover's and its partners' copies, px), all as long as the one farthest from the edge needs: they
- * keep their offsets and leave together, in step. Any other moves, as they are.
+ * A pair's exits or entrances (a mover's and its partners' copies, px), all as long as the farthest one needs: they keep
+ * their offsets and go in step, side by side. Any other moves, as they are.
  */
-export function leavingTogether(specs: readonly MoveSpec[], width: number): MoveSpec[] {
-  const side = EXITS[specs[0]?.path ?? 'points'];
-  const starts = specs.flatMap(({ from }) => from ?? []);
-  if (side === undefined || specs.length < 2 || starts.length < specs.length) return [...specs];
-  const way = Math.max(...starts.map(({ x }) => side * (exitX(side, width) - x)));
-  return specs.map((spec) => ({ ...spec, to: { x: spec.from!.x + side * way, y: spec.from!.y } }));
+export function inStep(specs: readonly MoveSpec[], width: number): MoveSpec[] {
+  const step = STEPS[specs[0]?.path ?? 'points'];
+  if (step === undefined || specs.length < 2 || specs.some(({ from }) => from === undefined)) return [...specs];
+  return step[1](specs, exitX(step[0], width));
 }

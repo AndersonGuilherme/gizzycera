@@ -5,8 +5,11 @@ import type { Point } from '../script/SceneElements.ts';
 import type { PathKind } from '../script/StageElements.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 
-/** `here`: a fly-across starts at `from` (the element is on stage) instead of the edge nearest to it. */
-export type PathRequest = Readonly<{ kind: PathKind; from: Point; to?: Point; points?: readonly Point[]; aspect: AspectRatio; here?: boolean }>;
+/**
+ * `here`: a fly-across starts at `from` (the element is on stage) instead of the edge nearest to it; `edge`: an entrance
+ * comes in from this x (px) instead of the edge's own (a pair walking in side by side).
+ */
+export type PathRequest = Readonly<{ kind: PathKind; from: Point; to?: Point; points?: readonly Point[]; aspect: AspectRatio; here?: boolean; edge?: number }>;
 /** A path as a polyline of `SAMPLES + 1` points (a `points` path is as dense as its curve needs). */
 export type PathShape = (request: PathRequest) => Point[];
 
@@ -26,14 +29,13 @@ function target(request: PathRequest): Point {
   throw new DomainError(`o trajeto "${request.kind}" precisa de "to"`);
 }
 
+/** Where an exit toward `side` ends, and an entrance from `side` starts, off the frame (px along x). */
+export const exitX = (side: -1 | 1, width: number): number => (side < 0 ? -MARGIN * width : (1 + MARGIN) * width);
+
 const enter = (side: -1 | 1): PathShape => (request) => {
   const to = request.to ?? request.from;
-  const width = request.aspect.width();
-  return straight({ x: side < 0 ? -MARGIN * width : (1 + MARGIN) * width, y: to.y }, to);
+  return straight({ x: request.edge ?? exitX(side, request.aspect.width()), y: to.y }, to);
 };
-
-/** Where an exit toward `side` ends, off the frame (px along x). */
-export const exitX = (side: -1 | 1, width: number): number => (side < 0 ? -MARGIN * width : (1 + MARGIN) * width);
 
 // Off the frame along x: to the edge past it, or to `to` (a pair leaving together goes as far as the one behind needs).
 const leave = (side: -1 | 1): PathShape => ({ from, to, aspect }) => straight(from, to ?? { x: exitX(side, aspect.width()), y: from.y });

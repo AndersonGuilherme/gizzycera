@@ -293,3 +293,24 @@ test('a holdHands of one busy in the line\'s high-five plans no hold; a chain pl
   assert.deepEqual(chain.contacts().map(({ actor, target }) => [actor, target]), [['nina', 'fofo'], ['fofo', 'nina']]);
   assert.deepEqual(chain.moves().filter(({ start }) => start === 50), [], 'no walk toward a hold the stage did not keep');
 });
+
+test('an entrance while holding hands: both come in side by side, in step, the hands within 2 px from on screen to arrival', () => {
+  // Standing within reach (no walk to take hands), Fofo walks in from the left and Nina with him, 0.11 behind.
+  const scene = sceneOf([at('nina', 0.2), at('fofo', 0.31)]);
+  const events = [{ frame: 0, changes: { holdHands: HOLD_PAIR, moves: [{ who: 'fofo', path: 'enter-left' as const, to: { x: 0.7, y: 0.76 } }] } }];
+  const frames = StageFrames.of({ base: scene, events, ends: [150, 300] }, contextOf(scene));
+  const entries = frames.moves();
+  assert.deepEqual(entries.map(({ who, start }) => [who, start]), [['fofo', 0], ['nina', 0]]);
+  assert.equal(entries[0]!.frames, entries[1]!.frames, 'same timing');
+  const arrival = entries[0]!.frames;
+  const onScreen = (frame: number) => [...frames.feet(frame).values()].some(({ x }) => x >= 0);
+  const first = Math.max(frames.contacts()[0]!.reached, Array.from({ length: arrival }, (_empty, index) => index).find(onScreen)!);
+  assert.ok(first < arrival - 10, `held while they walk in: from ${first} to ${arrival}`);
+  for (let frame = first; frame <= arrival; frame += 1) {
+    const [one, other] = holdingHands(frames, frame, scene);
+    assert.ok(Math.hypot(one!.hand.x - other!.hand.x, one!.hand.y - other!.hand.y) <= 2, `frame ${frame}: ${JSON.stringify([one, other])}`);
+  }
+  const feet = frames.feet(arrival);
+  assert.ok(Math.abs(feet.get('fofo')!.x - feet.get('nina')!.x - 0.11 * WIDE.width()) < 1, 'side by side, the pair offset apart');
+  assert.deepEqual(fastSteps(frames, { aspect: WIDE, motion: 'standard', until: 200 }), []);
+});

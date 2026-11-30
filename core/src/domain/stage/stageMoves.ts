@@ -8,7 +8,7 @@ import type { MoveKind } from './MoveTiming.ts';
 import type { StageEventJson } from './StageEvents.ts';
 import type { StageState } from './StageState.ts';
 import { extraIdOf, propIdOf } from './elementList.ts';
-import { leavingTogether, partnerMoves } from './handHolds.ts';
+import { inStep, partnerMoves } from './handHolds.ts';
 import { stageOf, type Flight, type MoveSpec, type Replay } from './stageFlight.ts';
 import { drawnPoint, type Moment } from './stageLayout.ts';
 import { elementPoint, targetPoint, type Where } from './stagePixels.ts';
@@ -67,7 +67,7 @@ function moved(link: Link, { moves, shown }: Moves, replay: Replay): Link {
     const start = momentAt({ ...current, state: link.state }, replay);
     const end = endOf(start, next, replay);
     const partners = partnerMoves(move, { moves, bonds: current.state.bonds(), stage: stageOf(current.state, replay) });
-    const specs = leavingTogether([move, ...partners].map((one) => fromHere(moveSpec(one, start, end), shown)), start.where.context.aspect.width());
+    const specs = inStep([move, ...partners].map((one) => fromHere(moveSpec(one, start, end), shown)), start.where.context.aspect.width());
     return specs.reduce<Link>((flown, spec) => withFlight(flown, { next, spec, start }, replay), current);
   }, link);
 }

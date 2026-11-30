@@ -31,6 +31,8 @@ export type MoveSpec = Readonly<{
   grasp?: string;
   /** A fly-across that starts where the element is drawn (not at the edge): it was on stage before. */
   here?: boolean;
+  /** An entrance coming in from this x (px) off the frame, not the edge's own: a pair keeps its offset. */
+  edge?: number;
 }>;
 /**
  * The flight follows `holder`'s hand: the whole path is carried along by how far the holder walked since `shift` was
