@@ -1,7 +1,8 @@
 import type { CutPoint } from './CutPoints.ts';
 import type { PacePreset } from './Pacing.ts';
-import type { PlannedShot, ShotFocus, ShotInput, ShotRun } from './ShotInput.ts';
+import type { CutContext, PlannedShot, ShotFocus, ShotInput, ShotRun } from './ShotInput.ts';
 import { cutContextOf, type Cut, type PlanState } from './shotContext.ts';
+import { firstAt, fixedCutsOf, latestAt } from './fixedCuts.ts';
 import { chooseShot, sameShot } from './shotRules.ts';
 
 const FPS = 30;
@@ -9,6 +10,8 @@ const FPS = 30;
 const CONTACT_LEAD = 6;
 const LINE_START_BONUS = 12;
 const GAP_BONUS_CAP = 6;
+/** Without a pace, fixed cuts still keep the shortest shot of any pace apart (1.2 s). */
+const CALM_MIN = Math.round(1.2 * FPS);
 
 type Pace = Readonly<{ min: number; target: number; max: number }>;
 type Span = Readonly<{ run: ShotRun; points: readonly CutPoint[]; contacts: readonly ShotFocus[]; pace: Pace }>;
@@ -16,16 +19,6 @@ type Span = Readonly<{ run: ShotRun; points: readonly CutPoint[]; contacts: read
 type Reach = Readonly<{ last: number; limit: number }>;
 
 const paceOf = (preset: PacePreset): Pace => ({ min: Math.round(preset.min * FPS), target: Math.round(preset.target * FPS), max: Math.round(preset.max * FPS) });
-
-/** The index of the first point at or after the frame. */
-const firstAt = (points: readonly CutPoint[], frame: number): number => {
-  let [low, high] = [0, points.length];
-  while (low < high) {
-    const middle = (low + high) >> 1;
-    [low, high] = points[middle].frame < frame ? [middle + 1, high] : [low, middle];
-  }
-  return low;
-};
 
 const insideContact = (span: Span, frame: number): boolean => span.contacts.some((focus) => focus.from - CONTACT_LEAD < frame && frame < focus.to);
 
@@ -49,12 +42,15 @@ const overdue = (span: Span, reach: Reach): number | undefined => {
   return point && point.frame <= reach.limit ? point.frame : undefined;
 };
 
-/** A contact starting after `last + min` and before the next cut could follow pulls the cut to the latest point before it. */
+/**
+ * A contact starting after `last + min` and before the next cut could follow pulls the cut to the latest safe point
+ * at least 6 frames before it, within `max` of the last cut.
+ */
 const pulled = (span: Span, reach: Reach, pick: number): number => {
   const earliest = reach.last + span.pace.min;
   const lead = span.contacts.find((focus) => focus.from > earliest && focus.from < pick + span.pace.min);
   if (!lead) return pick;
-  const before = span.points[firstAt(span.points, Math.min(lead.from, reach.limit) + 1) - 1];
+  const before = latestAt(span.points, Math.min(lead.from - CONTACT_LEAD, reach.last + span.pace.max, reach.limit));
   return before && before.frame >= earliest ? before.frame : pick;
 };
 
@@ -71,41 +67,26 @@ const autoCuts = (span: Span, from: number, end: number): Cut[] => {
   return cuts;
 };
 
-const inRun = (run: ShotRun, frame: number): boolean => run.from <= frame && frame < run.to;
-
-/** Unique by frame (the later cut of a tie wins), in frame order. */
-const byFrame = (cuts: readonly Cut[]): Cut[] => [...new Map(cuts.map((cut) => [cut.frame, cut])).values()].sort((left, right) => left.frame - right.frame);
-
-const snapped = (points: readonly CutPoint[], frame: number): number => points[firstAt(points, frame)]?.frame ?? frame;
-
-/** The opening and the named shots of the run, each snapped to the first safe point at or after its frame. */
-const fixedCuts = (run: ShotRun, input: ShotInput): Cut[] => {
-  const lines = input.lines.filter((line) => inRun(run, line.start));
-  const named = lines.flatMap((line) => line.named.map((shot) => ({ frame: snapped(input.points, shot.frame), request: shot.request, named: true })));
-  return byFrame([{ frame: run.from, named: false }, ...named.filter((cut) => inRun(run, cut.frame))]);
-};
-
-/** Without a pace, a named shot lasts to its line's end: a wide shot comes back at the next line start. */
-const backToWide = (run: ShotRun, input: ShotInput): Cut[] =>
-  input.lines
-    .filter((line) => line.named.length > 0 && inRun(run, line.start))
-    .map((line) => input.lines.find((next) => next.start >= line.end)?.start ?? run.to)
-    .filter((frame) => inRun(run, frame))
-    .map((frame) => ({ frame, request: { type: 'wide' }, named: false }));
-
 /** Every cut of a run, in frame order. */
 const cutsOf = (run: ShotRun, input: ShotInput): Cut[] => {
   if (run.blocked) return [{ frame: run.from, named: false }];
-  const fixed = fixedCuts(run, input);
-  if (!input.preset) return byFrame([...backToWide(run, input), ...fixed]);
-  const span: Span = { run, points: input.points, contacts: input.focuses.filter((focus) => focus.kind === 'contact'), pace: paceOf(input.preset) };
+  const pace = input.preset && paceOf(input.preset);
+  const fixed = fixedCutsOf({ run, points: input.points, min: pace?.min ?? CALM_MIN }, input, pace !== undefined);
+  if (!pace) return fixed;
+  const span: Span = { run, points: input.points, contacts: input.focuses.filter((focus) => focus.kind === 'contact'), pace };
   return fixed.flatMap((cut, index) => [cut, ...autoCuts(span, cut.frame, fixed[index + 1]?.frame ?? run.to)]);
 };
 
-const keep = (plan: PlanState, shot: PlannedShot | undefined, focuses: readonly ShotFocus[]): void => {
+/** A shot equal to the previous one merges into it, passing its name on. */
+const merged = (plan: PlanState, shot: PlannedShot): void => {
+  if (shot.named) plan.shots[plan.shots.length - 1] = { ...plan.shots[plan.shots.length - 1], named: true };
+};
+
+const keep = (plan: PlanState, shot: PlannedShot | undefined, context: CutContext): void => {
   if (!shot) return;
+  if (sameShot(shot, context.previous)) return merged(plan, shot);
   plan.shots.push(shot);
-  if (shot.type === 'insert') focuses.filter((focus) => focus.kind === 'prop' && focus.who[0] === shot.who[0]).forEach((focus) => plan.inserted.add(focus));
+  if (shot.type === 'insert') context.focuses.filter((focus) => focus.kind === 'prop' && focus.who[0] === shot.who[0]).forEach((focus) => plan.inserted.add(focus));
 };
 
 const planRun = (plan: PlanState, run: ShotRun): void => {
@@ -114,8 +95,7 @@ const planRun = (plan: PlanState, run: ShotRun): void => {
   cuts.forEach((cut, index) => {
     const previous = plan.shots.length > first ? plan.shots.at(-1) : undefined;
     const context = cutContextOf(plan, { run, cut, to: cuts[index + 1]?.frame ?? run.to, previous });
-    const shot = chooseShot(context, plan.input.present);
-    keep(plan, sameShot(shot, previous) ? undefined : shot, context.focuses);
+    keep(plan, chooseShot(context, plan.input.present), context);
   });
 };
 

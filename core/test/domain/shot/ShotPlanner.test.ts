@@ -88,10 +88,11 @@ test('a prop focus gets exactly one insert, never two inserts back to back', () 
 
 test('a speaker missing at the cut is not framed: the next rule is used', () => {
   const plain = planShots(inputOf());
-  const cut = plain.find((s) => s.type === 'close' && s.who[0] === 'b')!;
+  const cut = plain.filter((s) => s.type === 'close' && s.who[0] === 'b').at(-1)!;
   const shots = planShots(inputOf({ present: (who, frame) => !(who === 'b' && frame === cut.from) }));
   const at = shots.find((s) => s.from === cut.from);
-  assert.ok(at === undefined || !at.who.includes('b'), brief(shots).join(' '));
+  assert.ok(at, brief(shots).join(' '));
+  assert.ok(!at.who.includes('b'), brief(shots).join(' '));
 });
 
 test('no two consecutive shots are equal (type and who)', () => {
@@ -119,4 +120,55 @@ test('a 10-minute input plans in under 100 ms', () => {
   const shots = planShots(input);
   assert.ok(performance.now() - started < 100, `${performance.now() - started} ms`);
   assert.ok(shots.length > 100);
+});
+
+const namedAt = (index: number, frame: number, request: { type: 'close' | 'medium'; who: string }) =>
+  LINES.map((l, i) => (i === index ? { ...l, named: [...l.named, { frame, request }] } : l));
+const minApart = (shots: PlannedShot[], min: number) => gaps(shots).every((gap) => gap >= min);
+
+test('a beat shot a few frames after the line shot replaces it, still named', () => {
+  const lines = namedAt(3, 270, { type: 'medium', who: 'a' }).map((l, i) => (i === 3 ? { ...l, named: [...l.named, { frame: 282, request: { type: 'close' as const, who: 'b' } }] } : l));
+  [undefined, PACE_PRESETS.tv.standard].forEach((preset) => {
+    const shots = planShots(inputOf({ preset, lines }));
+    assert.ok(!shots.some((s) => s.from === 270), brief(shots).join(' '));
+    assert.deepEqual(shots.filter((s) => s.from === 282).map((s) => [s.type, s.who, s.named]), [['close', ['b'], true]]);
+    assert.ok(minApart(shots, 36), brief(shots).join(' '));
+  });
+});
+
+test('a named shot just after the scene opening is delayed to opening + min', () => {
+  [undefined, PACE_PRESETS.tv.standard].forEach((preset) => {
+    const shots = planShots(inputOf({ preset, lines: namedAt(0, 12, { type: 'close', who: 'b' }) }));
+    assert.deepEqual(brief(shots).slice(0, 2), ['wide@0', 'close b@36']);
+    assert.ok(minApart(shots, 36), brief(shots).join(' '));
+  });
+});
+
+test('a named shot near the run end comes back to min before the next scene', () => {
+  const runs = [{ sceneKey: 0, from: 0, to: 450, blocked: false }, { sceneKey: 1, from: 450, to: 900, blocked: false }];
+  [undefined, PACE_PRESETS.tv.standard].forEach((preset) => {
+    const shots = planShots(inputOf({ preset, runs, lines: namedAt(4, 438, { type: 'close', who: 'b' }) }));
+    const named = shots.find((s) => s.named);
+    assert.ok(named && named.from <= 414 && named.type === 'close', brief(shots).join(' '));
+    assert.ok(minApart(shots, 36), brief(shots).join(' '));
+  });
+});
+
+test('a named shot with no safe point after it is dropped, never cut mid-word', () => {
+  assert.deepEqual(brief(planShots(inputOf({ preset: undefined, lines: namedAt(9, 885, { type: 'close', who: 'b' }) }))), ['wide@0']);
+});
+
+test('a contact pull never lands just before the contact nor past max', () => {
+  for (let from = 120; from <= 400; from += 2) {
+    const shots = planShots(inputOf({ focuses: [{ from, to: from + 60, kind: 'contact', who: ['a', 'b'] }] }));
+    const label = `contact ${from}: ${brief(shots).join(' ')}`;
+    assert.ok(shots.every((s) => !(s.from > from - 6 && s.from < from + 60)), label);
+    assert.ok(shots.slice(1).every((s, i) => s.from - shots[i].from <= 120 || (shots[i].from < from && s.from >= from + 60)), label);
+  }
+});
+
+test('a cut that merges into an equal shot passes its name on', () => {
+  const lines = LINES.map((l, i) => (i === 3 ? { ...l, named: [{ frame: l.start, request: { type: 'wide' as const } }] } : l));
+  const shots = planShots(inputOf({ preset: undefined, lines }));
+  assert.deepEqual(shots.map((s) => [s.type, s.from, s.named]), [['wide', 0, true]]);
 });
