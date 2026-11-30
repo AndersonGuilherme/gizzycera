@@ -46,7 +46,7 @@ export const gizzyDefinition: RigDefinition = {
   stance: STANCE,
   stanceFor: (parameters) => ({ ...STANCE, top: topOf(lookOf(parameters)) }),
   hand: (pose) => gizzyHand(pose, 'right'),
-  bodyFor: (parameters) => bodyOf(lookOf(parameters)),
+  bodyFor: (parameters) => bodyFor(parameters),
   bodyMotion: (state, parameters) => {
     const { y, rotation, scale } = state.bodyOffset();
     const lift = Species.lift(lookOf(parameters).species, state.videoSeconds());
@@ -91,6 +91,16 @@ function headBoxOf(look: Look, layers: HeadLayers): Rectangle {
   const { left, right, top, bottom } = HeadReach.extent(look, layers);
   const [x, y] = [HEAD.x - left * UNIT - CHALK_WIDTH, HEAD.y - top * UNIT - CHALK_WIDTH];
   return { x, y, width: (left + right) * UNIT + 2 * CHALK_WIDTH, height: (top + bottom) * UNIT + 2 * CHALK_WIDTH };
+}
+
+// Each parameters object's body, worked out once: its head's extent is costly and the stage and drawing ask every frame.
+const BODIES = new WeakMap<object, RigBody>();
+function bodyFor(parameters: ValidatedParameters): RigBody {
+  const known = BODIES.get(parameters);
+  if (known !== undefined) return known;
+  const body = bodyOf(lookOf(parameters));
+  BODIES.set(parameters, body);
+  return body;
 }
 
 // The body with the head's boxes (what is drawn over it; with all its hair) and whether the creature is see-through.

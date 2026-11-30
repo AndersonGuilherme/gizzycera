@@ -30,11 +30,14 @@ export class Postures {
   readonly #poses: readonly PoseChange[];
   readonly #pointing: readonly PointingWindow[];
   readonly #contacts: readonly ContactWindow[];
+  // Each character's own pose changes, in frame order: `at` is asked for every character in every frame.
+  readonly #own: ReadonlyMap<string, readonly PoseChange[]>;
 
   private constructor(poses: readonly PoseChange[], pointing: readonly PointingWindow[], contacts: readonly ContactWindow[] = []) {
     this.#poses = poses;
     this.#pointing = pointing;
     this.#contacts = contacts;
+    this.#own = new Map([...new Set(poses.map(({ character }) => character))].map((id) => [id, poses.filter(({ character }) => character === id)]));
   }
 
   static of(poses: readonly PoseChange[] = []): Postures {
@@ -54,7 +57,7 @@ export class Postures {
   at(character: string, frame: number): Posture {
     const pointing = this.pointingAt(frame).find((window) => window.character === character);
     if (pointing !== undefined) return { pose: 'point', side: pointing.side };
-    const own = this.#poses.filter((change) => change.character === character);
+    const own = this.#own.get(character) ?? [];
     const now = own.filter((change) => change.frame <= frame).at(-1) ?? own[0];
     const turned = this.contactsAt(frame).filter((window) => window.actor === character && window.side !== undefined).at(-1);
     const pose = now === undefined ? NEUTRAL : { pose: now.pose };
