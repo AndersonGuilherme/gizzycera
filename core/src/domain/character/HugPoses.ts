@@ -12,20 +12,24 @@ export type HugPose = Readonly<{ front: HugArms; back: HugArms }>;
 
 const angles = (shoulder: number, elbow: number): JointAngles => ({ shoulder, elbow });
 
-// Authored by eye against stills of each pairing at hugging distance (test/fixtures/stage/hug-*.json). A Gizzy angle
-// turns its arm outward when positive (its right arm toward the other); a lia-style one turns both arms toward the
-// other when negative (its chain angles include each shoulder's rest).
-const GIZZY_FRONT: HugArms = { left: angles(-55, -40), right: angles(115, -95), inFront: true, headTilt: 4 };
-const GIZZY_BACK: HugArms = { left: angles(-40, -55), right: angles(70, 20), inFront: false, headTilt: 4 };
-const LIA_FRONT: HugArms = { left: angles(-50, -45), right: angles(-115, 95), inFront: true, headTilt: 4 };
-const LIA_BACK: HugArms = { left: angles(-40, -55), right: angles(-70, -20), inFront: false, headTilt: 4 };
+// A side hug, authored against stills of each pairing where it stands (test/fixtures/stage/hug-*.json) and aimed with a
+// two-link solve there: the front one's near arm arcs over the other's shoulders, its hand on top of them (a lia-style
+// arm, shorter, reaches the near shoulder); the back one's near arm goes around the front one's waist, behind its body;
+// both far arms hang relaxed. A Gizzy angle turns its arm outward when positive; a lia-style one turns both arms toward
+// the other when negative (its chain angles include each shoulder's rest).
+const GIZZY_HANGING = angles(10, -12);
+const LIA_HANGING = angles(12, -10);
+const GIZZY_FRONT = (right: JointAngles): HugArms => ({ left: GIZZY_HANGING, right, inFront: true, headTilt: 4 });
+const LIA_FRONT = (right: JointAngles): HugArms => ({ left: LIA_HANGING, right, inFront: true, headTilt: 4 });
+const GIZZY_BACK: HugArms = { left: GIZZY_HANGING, right: angles(56, 28), inFront: false, headTilt: 4 };
+const LIA_BACK: HugArms = { left: LIA_HANGING, right: angles(-56, -28), inFront: false, headTilt: 4 };
 
 /** The hug poses of every armed pairing, keyed `'<front rig>+<back rig>'`. */
 export const HUG_POSES: Readonly<Record<string, HugPose>> = {
-  'gizzy+gizzy': { front: GIZZY_FRONT, back: GIZZY_BACK },
-  'gizzy+lia-style': { front: GIZZY_FRONT, back: LIA_BACK },
-  'lia-style+gizzy': { front: LIA_FRONT, back: GIZZY_BACK },
-  'lia-style+lia-style': { front: LIA_FRONT, back: LIA_BACK },
+  'gizzy+gizzy': { front: GIZZY_FRONT(angles(107, -28)), back: GIZZY_BACK },
+  'gizzy+lia-style': { front: GIZZY_FRONT(angles(106, -28)), back: LIA_BACK },
+  'lia-style+gizzy': { front: LIA_FRONT(angles(-110, 28)), back: GIZZY_BACK },
+  'lia-style+lia-style': { front: LIA_FRONT(angles(-108, 28)), back: LIA_BACK },
 };
 
 /** The hug pose of a front rig with a back rig; none for a pairing without arms on both sides (an animal). */
