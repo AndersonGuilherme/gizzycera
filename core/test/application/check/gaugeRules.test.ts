@@ -44,6 +44,14 @@ test('9:16: a head under a gauge tag warns about that character', () => {
   const counters = ['a', 'b', 'c', 'd'].map((id) => ({ id, kind: 'counter' as const, label: id.toUpperCase() }));
   const series = Series.of({ version: 1, name: 'Turma', gauges: counters });
   const gauges = { a: 1, b: 2, c: 3, d: 4 };
-  const warnings = messages(run([{ scene: solo('right'), gauges }], { series, aspect: '9:16' }).warnings);
+  const warnings = messages(run([{ scene: { ...solo('right'), hud: { fields: [{ label: 'DIA', value: '1' }] } }, gauges }], { series, aspect: '9:16' }).warnings);
   assert.ok(warnings.some((warning) => /^1: medidor .* cobre a cabeça de nina$/.test(warning)), warnings.join('\n'));
+});
+
+test('16:9: a day change over three characters and a HUD says nothing about the card, errors or warnings', () => {
+  const characters = [{ character: 'nina', position: 'left' }, { character: 'pino', position: 'center' }, { character: 'miau', position: 'right' }] as const;
+  const scene: ScenarioScene = { type: 'scenario', background: { vector: 'field' }, characters: [...characters], hud: { fields: [{ label: 'X', value: '1' }] } };
+  const report = run([{ scene, gauges: { dia: 2 } }, {}]);
+  assert.deepEqual(messages(report.errors).filter((text) => /cartão|medidor/.test(text)), []);
+  assert.deepEqual(messages(report.warnings).filter((text) => /cartão|medidor/.test(text)), []);
 });

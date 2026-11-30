@@ -28,11 +28,11 @@ function statesOf(definitions: readonly GaugeDefinition[], held: Held): GaugeSta
 }
 
 function snapshotsOf({ definitions, changes }: GaugeJson): Snapshot[] {
-  let held: Held = new Map();
-  return changes.map(({ frame, values }) => {
-    held = applied(held, frame, values);
-    return { frame, states: statesOf(definitions, held) };
-  });
+  const folded = changes.reduce<Readonly<{ held: Held; list: readonly Snapshot[] }>>((sofar, { frame, values }) => {
+    const held = applied(sofar.held, frame, values);
+    return { held, list: [...sofar.list, { frame, states: statesOf(definitions, held) }] };
+  }, { held: new Map(), list: [] });
+  return [...folded.list];
 }
 
 // How many snapshots start at or before the frame: the search narrows [low, high) by halves.

@@ -9,7 +9,7 @@ import { lineHold } from '../../../domain/timeline/ReadingHold.ts';
 import { HoldLabel } from '../../../domain/video/HoldLabel.ts';
 import type { Presenter } from '../../../domain/video/NameTags.ts';
 import { OverlayLayout, type LessonFrameContent } from '../../../domain/video/OverlayLayout.ts';
-import { gaugeBoxesOf } from './gaugeBoxes.ts';
+import { gaugeBoxesOf, gaugeShownBoxesOf } from './gaugeBoxes.ts';
 import { refusalMessage, type LineRule, type PlacedLine } from './CheckRule.ts';
 
 /** `captions`: the caption layout of each style, the same one the renderer draws with. */
@@ -94,7 +94,7 @@ export function layoutRule(dependencies: LayoutDependencies): LineRule {
     // A scene the layout refuses (too many characters, camera target out of the scene) is an error of that line, not a crash.
     try {
       const scene = sceneBoxes(dependencies.layouts, placed);
-      const others = scene.plus(overlayBoxes(placed)).plus(gaugeBoxesOf(placed));
+      const others = scene.plus(overlayBoxes(placed)).plus(gaugeShownBoxesOf(placed));
       return [...layoutMessages(others.with(captionBox(dependencies, placed)), safeArea), ...holdMessages(placed, others, safeArea)];
     } catch (error) {
       return [refusalMessage(error)];
