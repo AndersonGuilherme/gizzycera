@@ -3,7 +3,7 @@ import { sided, turned, type ArmSide, type BodyAnchor, type RigBody } from '../.
 import { HandReach, type ArmChain, type JointAngles } from '../../../domain/character/HandReach.ts';
 import { LiaStyleGeometry } from '../../../domain/character/LiaStyleGeometry.ts';
 import type { Point } from '../../../domain/script/SceneElements.ts';
-import { ARM, EYES, HEAD, MOUTH, NECK, SHOULDERS } from './measures.ts';
+import { ARM, EYES, FEET, HEAD, MOUTH, NECK, SHOULDERS } from './measures.ts';
 
 /** Both arms are drawn with `rotate(+angle)` on top of the shoulder's rest angle; the hand is a circle at the end. */
 export const LIA_ARMS: Readonly<Record<ArmSide, ArmChain>> = {
@@ -25,11 +25,15 @@ const FACE: Readonly<Partial<Record<BodyAnchor, Point>>> = {
 };
 
 const TRUNK: Readonly<Partial<Record<BodyAnchor, Point>>> = {
-  'shoulder-left': SHOULDERS.left,
-  'shoulder-right': SHOULDERS.right,
   'belly': { x: NECK.x, y: MIDDLE },
   'back': { x: TORSO.left, y: MIDDLE },
 };
+
+// The shoulders stay where the arm chains hang from, so each hand anchor stays the end of its chain.
+const SHOULDER_ANCHORS: Readonly<Partial<Record<BodyAnchor, Point>>> = { 'shoulder-left': SHOULDERS.left, 'shoulder-right': SHOULDERS.right };
+
+const turnedAll = (points: Readonly<Partial<Record<BodyAnchor, Point>>>, pivot: Point, degrees: number) =>
+  Object.fromEntries(Object.entries(points).map(([name, point]) => [name, turned(point, pivot, degrees)]));
 
 function armAngles(pose: Pose, side: ArmSide): JointAngles {
   const arm = LiaStyleGeometry.pose(pose)[side];
@@ -40,11 +44,14 @@ function armAngles(pose: Pose, side: ArmSide): JointAngles {
 export const liaStyleHand = (pose: Pose, side: ArmSide): Point => HandReach.of(armAngles(pose, side), LIA_ARMS[side]);
 
 function anchors(pose: Pose): Partial<Record<BodyAnchor, Point>> {
-  const tilt = LiaStyleGeometry.pose(pose).headTilt;
-  const face = Object.fromEntries(Object.entries(FACE).map(([name, point]) => [name, turned(point, NECK, tilt)]));
+  const { headTilt, lean } = LiaStyleGeometry.pose(pose);
+  const face = turnedAll(turnedAll(FACE, NECK, headTilt), FEET, lean);
   const hands = Object.fromEntries((['left', 'right'] as const).map((side) => [sided('hand', side), liaStyleHand(pose, side)]));
-  return { ...face, ...TRUNK, ...hands };
+  return { ...face, ...turnedAll(TRUNK, FEET, lean), ...SHOULDER_ANCHORS, ...hands };
 }
 
-/** The lia-style body: the face tilts with the head, the hands are at the end of each arm (the body's lean aside). */
+/**
+ * The lia-style body: the face tilts with the head, and the face and the trunk lean with the body around the feet, as
+ * drawn; the shoulders and the hands are the arm chains', unleaned (`hand` ignores the lean too: 1.5° at most, `point`).
+ */
 export const LIA_STYLE_BODY: RigBody = { anchors, arms: LIA_ARMS, armAngles, width: TORSO.right - TORSO.left };

@@ -16,18 +16,24 @@ const BOX: StanceData = { viewBox: { x: 0, y: 0, width: 100, height: 100 }, feet
 /** The test rig's facing hand: out to the side at mid height, whatever the pose. */
 const HAND: Point = { x: 80, y: 50 };
 
-/** The test rig's arms: 30 units each (15 + 15), from shoulders at (40, 40) and (60, 40), hanging in every pose. */
+/**
+ * The test rig's arms: 30 units each (15 + 15), from shoulders at (40, 40) and (60, 40), bent so the hands are at
+ * (20, 50) and `HAND` (80, 50) in every pose: the shoulder turns toward the hand and past it by the bend, the elbow folds back.
+ */
 const ARMS = {
   left: { shoulder: { x: 40, y: 40 }, upper: 15, fore: 15, turn: -1 },
   right: { shoulder: { x: 60, y: 40 }, upper: 15, fore: 15, turn: 1 },
 } as const;
+const DEGREES = 180 / Math.PI;
+const BEND = Math.acos(Math.hypot(20, 10) / 30) * DEGREES;
+const TOWARD = Math.atan2(20, 10) * DEGREES;
 const PERSON: RigBody = {
   anchors: () => ({
     'nose': { x: 50, y: 15 }, 'head-top': { x: 50, y: 5 }, 'shoulder-left': ARMS.left.shoulder, 'shoulder-right': ARMS.right.shoulder,
-    'hand-left': { x: 40, y: 70 }, 'hand-right': { x: 60, y: 70 }, 'belly': { x: 50, y: 55 }, 'back': { x: 35, y: 55 },
+    'hand-left': { x: 20, y: 50 }, 'hand-right': HAND, 'belly': { x: 50, y: 55 }, 'back': { x: 35, y: 55 },
   }),
   arms: ARMS,
-  armAngles: () => ({ shoulder: 0, elbow: 0 }),
+  armAngles: () => ({ shoulder: TOWARD + BEND, elbow: -2 * BEND }),
   width: 30,
 };
 /** The test animal: a nose, a head-top and a back, no arms. */

@@ -32,6 +32,9 @@ const POSES: Readonly<Record<Pose, Gesture>> = {
   'hands-on-mouth': still(-8, 8, { antennae: -8, rise: 3 }),
 };
 
+/** The pose's gesture as it is held, without the gait on top. */
+export const insectStill = (pose: Pose): Gesture => POSES[pose];
+
 /** The gait it shows: fluttering when told to (travelling, up in the sky), otherwise at rest, the wings slowly opening and closing. */
 export const flutterGaitOf = (motion: AnimalMotion | undefined): FlutterGaitName => (motion === 'flutter' ? 'flutter' : 'idle');
 

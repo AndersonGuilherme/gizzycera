@@ -24,6 +24,9 @@ const POSES: Readonly<Record<Pose, BirdPose>> = {
   'hands-on-mouth': still(-160, 8, { tail: -12, crouch: 4 }),
 };
 
+/** The pose as it is held, without the gait on top (where a touch lands on a perched bird). */
+export const birdStill = (pose: Pose): BirdPose => POSES[pose];
+
 /** In flight the wings beat around this turn, spread up and back, instead of around folded. */
 export const FLIGHT_SPREAD = 50;
 /** In flight the wings open larger than folded, and the far one shows a little above the near one. */

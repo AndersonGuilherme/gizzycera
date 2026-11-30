@@ -28,6 +28,9 @@ const POSES: Readonly<Record<Pose, SwimmerPose>> = {
   'hands-on-mouth': still(-176, 6, { tail: -10, rise: 3 }),
 };
 
+/** The pose as it is held, without the swim on top. */
+export const swimmerStill = (pose: Pose): SwimmerPose => POSES[pose];
+
 // A side fin turned further than this either way reaches past the head: it is drawn in front of it.
 const FRONT = 110;
 

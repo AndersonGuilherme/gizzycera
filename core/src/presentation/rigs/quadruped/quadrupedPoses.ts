@@ -23,6 +23,9 @@ const POSES: Readonly<Record<Pose, QuadrupedPose>> = {
   'hands-on-mouth': still(8, -14, { crouch: 5, paw: -142 }),
 };
 
+/** The pose as it is held, without the gait on top (where a touch lands on a standing animal). */
+export const quadrupedStill = (pose: Pose): QuadrupedPose => POSES[pose];
+
 const GAITS: ReadonlySet<AnimalMotion> = new Set(['walk', 'hop']);
 
 /** The gait it shows: walking or hopping when told to, otherwise standing (idle). */

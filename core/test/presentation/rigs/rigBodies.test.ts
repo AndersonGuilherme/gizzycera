@@ -12,6 +12,7 @@ import { liaStyleDefinition } from '../../../src/presentation/rigs/lia-style/par
 import { quadrupedDefinition } from '../../../src/presentation/rigs/quadruped/parameters.ts';
 import type { RigDefinition } from '../../../src/presentation/rigs/RigModel.ts';
 import { swimmerDefinition } from '../../../src/presentation/rigs/swimmer/parameters.ts';
+import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
 
 const SIDES = ['left', 'right'] as const;
 const PEOPLE = [gizzyDefinition, liaStyleDefinition];
@@ -77,3 +78,32 @@ for (const rig of ANIMALS) {
     });
   });
 }
+
+test('the left hands, pinned: Gizzy hangs its left palm mirrored in neutral; lia-style opens its left arm outward to explain', () => {
+  near(bodyOf(gizzyDefinition).anchors('neutral')['hand-left'], { x: 127.7528, y: 499.1436 }, 'gizzy neutral');
+  near(bodyOf(gizzyDefinition).anchors('explain')['hand-left'], { x: 196.9273, y: 427.0751 }, 'gizzy explain');
+  near(bodyOf(liaStyleDefinition).anchors('neutral')['hand-left'], { x: 121.0248, y: 418.8259 }, 'lia-style neutral');
+  near(bodyOf(liaStyleDefinition).anchors('explain')['hand-left'], { x: 44.5952, y: 345.7736 }, 'lia-style explain');
+});
+
+test('lia-style leans its face with the body to point; the hands stay on the arm chains', () => {
+  const body = bodyOf(liaStyleDefinition);
+  const [neutral, point] = [body.anchors('neutral'), body.anchors('point')];
+  assert.ok(point.belly!.x > neutral.belly!.x + 1, `belly ${neutral.belly!.x} → ${point.belly!.x}`);
+  assert.deepEqual(point['shoulder-right'], neutral['shoulder-right']);
+});
+
+test('a cat celebrating springs 12 up and tips its head back 6° at the neck: the nose follows, the back only rises', () => {
+  const body = bodyOf(quadrupedDefinition, { animal: 'cat' });
+  const [neutral, celebrate] = [body.anchors('neutral'), body.anchors('celebrate')];
+  near(neutral.nose, { x: 284, y: 461.6 }, 'neutral nose');
+  near(celebrate.nose, { x: 280.7237, y: 447.885 }, 'celebrating nose');
+  near(celebrate.back, { x: neutral.back!.x, y: neutral.back!.y - 12 }, 'celebrating back');
+});
+
+test('the fake test rig: its arm chains end on its hand anchors, and the right one is its held-prop hand', () => {
+  const [catalog, pose] = [new FakeRigCatalog(), 'neutral' as const];
+  const body = catalog.body('test')!;
+  near(body.anchors(pose)['hand-right'], catalog.hand('test'), 'right hand');
+  SIDES.forEach((side) => near(HandReach.of(body.armAngles!(pose, side), body.arms![side]), body.anchors(pose)[sided('hand', side)], side));
+});

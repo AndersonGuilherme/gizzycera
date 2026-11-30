@@ -4,6 +4,8 @@ import { AUTO } from '../../../domain/character/Palette.ts';
 import { Silhouette } from '../../../domain/drawing/Silhouette.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
+import type { RigBody } from '../../../domain/character/BodyAnchors.ts';
+import { birdStill } from './birdPoses.ts';
 import { animalBody } from '../animals/animalBodies.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { birdPoseAt, isFlying, wingsOf } from './birdPoses.ts';
@@ -50,6 +52,14 @@ function stanceOfBird(animal: string): StanceData {
   return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: reach(design) - CHALK_WIDTH };
 }
 
+/** Where a touch lands: the head turns at the neck, the whole body crouches or springs. */
+function bodyOf(design: BirdDesign): RigBody {
+  return animalBody(design, (pose) => {
+    const { bodyY, headTilt } = birdStill(pose);
+    return { lift: bodyY, tilt: headTilt, pivot: design.joints.neck, head: true };
+  });
+}
+
 /** The bird body plan: one rig, an `animal` design each. No hands: nothing can be held by it. */
 export const birdDefinition: RigDefinition = {
   id: 'bird',
@@ -65,7 +75,7 @@ export const birdDefinition: RigDefinition = {
   stance: stanceOfBird(DEFAULT_BIRD),
   stanceFor: (parameters) => stanceOfBird(String(parameters.animal ?? DEFAULT_BIRD)),
   gaits: BIRD_GAITS,
-  bodyFor: (parameters) => animalBody(designOf(String(parameters.animal ?? DEFAULT_BIRD))),
+  bodyFor: (parameters) => bodyOf(designOf(String(parameters.animal ?? DEFAULT_BIRD))),
 };
 
 /** The parameters, typed for drawing, plus the id that seeds the chalk line. */

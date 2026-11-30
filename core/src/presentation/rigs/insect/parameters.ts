@@ -3,6 +3,8 @@ import { FLUTTER_GAITS } from '../../../domain/character/gait/FlutterGait.ts';
 import { AUTO } from '../../../domain/character/Palette.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
+import type { RigBody } from '../../../domain/character/BodyAnchors.ts';
+import { insectStill } from './insectPoses.ts';
 import { animalBody } from '../animals/animalBodies.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { BUTTERFLY } from './designs/butterfly.ts';
@@ -41,6 +43,14 @@ function stanceOfInsect(animal: string): StanceData {
   return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: top - chalkWidthOf(design), bottom: bottom + chalkWidthOf(design) };
 }
 
+/** Where a touch lands: the whole body tilts around its centre and rises or sinks. */
+function bodyOf(design: InsectDesign): RigBody {
+  return animalBody(design, (pose) => {
+    const { bodyY, tilt } = insectStill(pose);
+    return { lift: bodyY, tilt, pivot: design.joints.center, head: false };
+  });
+}
+
 /** The flying-insect body plan: one rig, an `animal` design each. No hands: nothing can be held by it. */
 export const insectDefinition: RigDefinition = {
   id: 'insect',
@@ -56,7 +66,7 @@ export const insectDefinition: RigDefinition = {
   stance: stanceOfInsect(DEFAULT_INSECT),
   stanceFor: (parameters) => stanceOfInsect(String(parameters.animal ?? DEFAULT_INSECT)),
   gaits: FLUTTER_GAITS,
-  bodyFor: (parameters) => animalBody(designOf(String(parameters.animal ?? DEFAULT_INSECT))),
+  bodyFor: (parameters) => bodyOf(designOf(String(parameters.animal ?? DEFAULT_INSECT))),
 };
 
 /** The parameters, typed for drawing, plus the id that seeds the chalk line and that line's width. */
