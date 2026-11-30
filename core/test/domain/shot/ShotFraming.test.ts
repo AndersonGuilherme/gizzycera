@@ -80,6 +80,7 @@ test('when no shift clears it, the shot zooms out and says it fell', () => {
   ]);
   const fit = frameShot(shotOf('close'), geometryOf([a]), { aspect: H16, keepOut: big });
   assert.deepEqual(big.overlapping(framedBox(a.head, fit.framing, H16)), []);
+  assert.ok(inFrame(framedBox(a.head, fit.framing, H16), H16), 'the subject head is not shifted off screen');
   assert.ok(fit.framing.zoom > 1 && fit.framing.zoom < 2.2, `${fit.framing.zoom}`);
   assert.equal(fit.fell, true);
 });
@@ -91,6 +92,14 @@ test('a head already under the caption falls back to wide', () => {
     assert.ok(isWide(fit.framing), type);
     assert.equal(fit.fell, true, type);
   }
+});
+
+test('a neighbour wholly off screen below the close does not count: the close stays a close', () => {
+  const [a, b] = [figure('a', 900, 200), figure('b', 900, 950)];
+  const fit = frameShot(shotOf('close'), geometryOf([a, b]), { aspect: H16, keepOut: caption16 });
+  assert.ok(framedBox(b.head, fit.framing, H16).y >= 1080, 'the neighbour head is below the frame');
+  assert.equal(fit.framing.zoom, 2.2);
+  assert.equal(fit.fell, false);
 });
 
 test('a two on figures 1200 px apart keeps both whole heads in the frame', () => {

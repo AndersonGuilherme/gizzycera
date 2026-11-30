@@ -1,5 +1,5 @@
 import { Framing } from '../camera/Framing.ts';
-import type { Box, Rectangle } from '../layout/Box.ts';
+import { Box, type Rectangle } from '../layout/Box.ts';
 import type { Boxes } from '../layout/Boxes.ts';
 import { framedBox } from '../layout/framedBox.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
@@ -23,7 +23,8 @@ const MARGIN = 1;
 const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
 const FELL: ShotFit = { framing: Framing.neutral(), fell: true };
 
-type Plan = Readonly<{ region: Rectangle; heads: readonly Box[]; scene: ShotScene }>;
+/** `subject`: the boxes of who the shot frames (heads, or the element of an insert); none may leave the screen. */
+type Plan = Readonly<{ region: Rectangle; heads: readonly Box[]; subject: readonly Box[]; scene: ShotScene }>;
 
 function zoomFor(region: Rectangle, fill: RegionFill, aspect: AspectRatio): number {
   const tall = (fill.height * aspect.height()) / region.height;
@@ -39,14 +40,19 @@ function aimed(zoom: number, plan: Plan): Framing {
   return Framing.of({ zoom, x: -zoom * across, y: -zoom * down, rotation: 0 });
 }
 
-/** A face on screen touches no keep-out box and is not cut by the top or bottom edge (an off-screen head is not on screen). */
+/** A head that intersects the frame on both axes. */
+const onScreen = (head: Box, aspect: AspectRatio): boolean =>
+  head.overlaps(Box.of('frame', { x: 0, y: 0, width: aspect.width(), height: aspect.height() }));
+
+/** A face on screen touches no keep-out box and is not cut by the top or bottom edge; a head wholly off screen does not count. */
 function headClear(head: Box, scene: ShotScene): boolean {
+  if (!onScreen(head, scene.aspect)) return true;
   if (scene.keepOut.overlapping(head).length > 0) return false;
-  const visible = head.x < scene.aspect.width() && head.x + head.width > 0;
-  return !visible || (head.y >= 0 && head.y + head.height <= scene.aspect.height());
+  return head.y >= 0 && head.y + head.height <= scene.aspect.height();
 }
 
 const isClear = (framing: Framing, plan: Plan): boolean =>
+  plan.subject.every((box) => onScreen(framedBox(box, framing, plan.scene.aspect), plan.scene.aspect)) &&
   plan.heads.every((head) => headClear(framedBox(head, framing, plan.scene.aspect), plan.scene));
 
 /** Screen rows (px) where a head top could go: under a keep-out box or the frame top, or with its base over them. */
@@ -83,6 +89,11 @@ function zoomedOut(zoom: number, plan: Plan): ShotFit {
   return framing ? { framing, fell: true } : FELL;
 }
 
+function subjectOf(who: readonly string[], geometry: ShotGeometry): Box[] {
+  const heads = geometry.figures.filter((figure) => who.includes(figure.id)).map((figure) => figure.head);
+  return [...heads, ...geometry.elements.filter((element) => who.includes(element.id)).map((element) => element.box)];
+}
+
 /**
  * The framing of a planned shot (W2): its region filled as its type asks, capped by `SHOT_ZOOM_CAPS`, and centred.
  * When a face would touch a keep-out box or a frame edge: shift y, else zoom out, else wide (`fell`). A subject with no
@@ -93,7 +104,7 @@ export function frameShot(shot: Pick<PlannedShot, 'type' | 'who'>, geometry: Sho
   if (!rule) return WIDE;
   const region = rule.region(shot.who, geometry);
   if (!region) return FELL;
-  const plan: Plan = { region, heads: geometry.figures.map((figure) => figure.head), scene };
+  const plan: Plan = { region, heads: geometry.figures.map((figure) => figure.head), subject: subjectOf(shot.who, geometry), scene };
   const zoom = Math.max(1, Math.min(SHOT_ZOOM_CAPS[shot.type], zoomFor(region, rule.fill, scene.aspect)));
   const asked = fitAt(zoom, plan);
   return asked ? { framing: asked, fell: false } : zoomedOut(zoom, plan);
