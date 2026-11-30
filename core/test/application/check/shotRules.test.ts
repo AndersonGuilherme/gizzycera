@@ -52,7 +52,7 @@ test('a named shot that cannot keep the face clear of the text falls back, and t
   none(warningsOf(dialogue(2, PAIR, { 0: { shot: { type: 'close', who: 'a' } } })), 'vira plano geral');
 });
 
-test('a scene with a camera move turns the automatic cuts off, once', () => {
+test('a scene with a camera move turns the automatic cuts off, said once when it stays uncut longer than 3 × the longest shot', () => {
   const scene: ScenarioScene = { ...PAIR, camera: { type: 'zoom-in' } };
   const message = '1: esta cena tem movimento de câmera (zoom-in): os cortes automáticos ficam desligados nela (tire o movimento ou dê um "shot" a uma fala)';
   has(warningsOf(dialogue(4, scene), { audience: 'general' }), message);
@@ -61,6 +61,15 @@ test('a scene with a camera move turns the automatic cuts off, once', () => {
   none(warningsOf(dialogue(4, scene), { pacing: 'calm', audience: 'general' }), 'cortes automáticos');
   none(warningsOf(dialogue(4, { ...PAIR, camera: { type: 'shake' } }), { audience: 'general' }), 'cortes automáticos');
   none(warningsOf(dialogue(4, scene, { 2: { shot: { type: 'wide' } } }), { audience: 'general' }), 'cortes automáticos');
+});
+
+test('a short scene with a camera move (uncut for no more than 3 × the longest shot) gets no warning; calm never does', () => {
+  const scene: ScenarioScene = { ...PAIR, camera: { type: 'zoom-in' } };
+  // About 5.2 s a line: two lines (10.4 s) stay under tv's 3 × 4 s; four (20.8 s) go past it, and past lively's 3 × 6 s.
+  none(warningsOf(dialogue(2, scene), { audience: 'general' }), 'cortes automáticos');
+  none(warningsOf(dialogue(1, scene), { pacing: 'tv' }), 'cortes automáticos');
+  has(warningsOf(dialogue(4, scene), { pacing: 'lively' }), '1: esta cena tem movimento de câmera (zoom-in): os cortes automáticos ficam desligados nela (tire o movimento ou dê um "shot" a uma fala)');
+  none(warningsOf(dialogue(8, scene), { pacing: 'calm' }), 'cortes automáticos');
 });
 
 test('a move with a target inside a run with named shots is ignored, and the check says so', () => {

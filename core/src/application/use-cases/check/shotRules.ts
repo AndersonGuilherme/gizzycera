@@ -2,7 +2,8 @@ import { Placement } from '../../../domain/scenario/Placement.ts';
 import type { Project } from '../../../domain/project/Project.ts';
 import { cameraCuesOf, isMove } from '../../../domain/script/CameraCues.ts';
 import type { Line } from '../../../domain/script/Line.ts';
-import { presetOf } from '../../../domain/shot/Pacing.ts';
+import { presetOf, type PacePreset } from '../../../domain/shot/Pacing.ts';
+import { Fps } from '../../../domain/values/Time.ts';
 import { frameShot, type ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
 import type { ShotRequest, ShotType } from '../../../domain/shot/ShotType.ts';
 import { keepOutOf } from '../shots/shotKeepOut.ts';
@@ -104,13 +105,22 @@ export function shotWarningRule(facts: ShotFacts): LineRule {
   return (placed) => [...fellMessages(placed, facts), ...targetMessages(placed, facts)];
 }
 
-function cutsOffProblem(run: EstimatedRun): Problem[] {
+// A run with a move stays on one shot; only a stretch longer than this many of the pace's longest shots is worth a word.
+const LONG_UNCUT = 3;
+
+function cutsOffProblem(run: EstimatedRun, preset: PacePreset): Problem[] {
   const moves = cameraCuesOf(run.lines).filter(({ camera }) => isMove(camera));
-  if (moves.length === 0 || run.lines.some(namesAShot)) return [];
+  const seconds = (run.ends.at(-1) ?? 0) / Fps.DEFAULT.value();
+  if (moves.length === 0 || run.lines.some(namesAShot) || seconds <= LONG_UNCUT * preset.max) return [];
   const message = `esta cena tem movimento de câmera (${moves[0]!.camera.type}): os cortes automáticos ficam desligados nela (tire o movimento ou dê um "shot" a uma fala)`;
   return [{ line: run.lines[0]!.id(), message }];
 }
 
-/** A run with a camera move and no named shot has no automatic cuts: said once, on its opening line, when the pacing cuts. */
-export const cutsOffWarningRule: ProjectRule = (project) =>
-  presetOf(project.pacing(), project.motion()) === undefined ? [] : estimatedRuns(project).flatMap(cutsOffProblem);
+/**
+ * A run with a camera move and no named shot has no automatic cuts: said once, on its opening line, when the pacing
+ * cuts and the run would stay uncut longer than 3 × the pace's longest shot (a short scene with a move is fine as it is).
+ */
+export const cutsOffWarningRule: ProjectRule = (project) => {
+  const preset = presetOf(project.pacing(), project.motion());
+  return preset === undefined ? [] : estimatedRuns(project).flatMap((run) => cutsOffProblem(run, preset));
+};
