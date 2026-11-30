@@ -7,6 +7,7 @@ import type { EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary
 
 import type { MediaApi } from './mediaApi.ts';
 import type { AiDraft, RevisedScript, RevisionRequest } from './scriptAi.ts';
+import type { MusicCatalog, MusicChoice } from './music.ts';
 import type { Audience, Motion, VideoDocument } from './video.ts';
 
 type Reply<T> = Promise<Result<T>>;
@@ -66,9 +67,17 @@ export type GizzyApi = MediaApi & Readonly<{
     setMotion(folder: string, motion: Motion): Reply<true>;
     /** Writes the audience to project.json (undefined takes it out): who watches, and so the pace of the voices. */
     setAudience(folder: string, audience: Audience | undefined): Reply<true>;
+    /** Writes the music bed to project.json (undefined takes it out: the audience's default track plays). */
+    setMusic(folder: string, music: MusicChoice | undefined): Reply<true>;
     openFolder(folder: string): Reply<true>;
     copyCaptions(folder: string, aspect: Aspect): Reply<true>;
     exportCaptions(folder: string, aspect: Aspect): Reply<string | null>;
+  }>;
+  /** The music pack for a project and the person's own file, copied into the project. */
+  music: Readonly<{
+    catalog(folder: string): Reply<MusicCatalog>;
+    /** The system dialog, then a copy in the project's `music/`: its path in the project, or null when closed. */
+    importFile(folder: string): Reply<string | null>;
   }>;
   /** The key goes in and never comes back out: there is no call that reads it. */
   keys: Readonly<{

@@ -10,6 +10,7 @@ import { FailurePanel } from '../FailurePanel.tsx';
 import type { StageProps } from '../project/ProjectScreen.tsx';
 import { MissingPanel } from './MissingPanel.tsx';
 import { MontageFailure } from './MontageFailure.tsx';
+import { MusicCard } from './MusicCard.tsx';
 import { PreviewPlayer } from './PreviewPlayer.tsx';
 import { RenderCard } from './RenderCard.tsx';
 import { VideoCheck } from './VideoCheck.tsx';
@@ -71,6 +72,7 @@ function Stage({ api, document, load, onStage }: Loaded) {
       <aside className="video-side">
         <MissingPanel document={document} onStage={onStage} />
         <VideoCheck document={document} onLine={(lineId) => onStage('script', lineId)} />
+        <MusicCard api={api} document={document} load={load} />
         <section className="card"><RenderCard api={api} document={document} onRendered={reload} /></section>
       </aside>
     </div>

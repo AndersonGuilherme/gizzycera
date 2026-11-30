@@ -1,5 +1,6 @@
 import { basename, dirname, join } from 'node:path';
 import { ASPECTS, type Aspect } from '../../../shared/contract.ts';
+import type { MusicChoice } from '../../../shared/music.ts';
 import { AUDIENCES, MOTIONS, type Audience, type Motion, type RenderedVideo, type VideoDocument, type VideoMissing, type VideoMontage } from '../../../shared/video.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
 import type { FolderQueue } from '../FolderQueue.ts';
@@ -22,6 +23,9 @@ const missingOf = ({ items }: Montage): VideoMissing => ({
   voices: items.voices.missing, staleVoices: items.voices.stale,
   images: items.scenarios.missing, staleImages: items.scenarios.stale, blockedImages: items.scenarios.blocked,
 });
+
+// The music of project.json as the picker shows it: `false` or the settings object (core's check judges what is inside).
+const musicOf = (value: unknown): MusicChoice | undefined => (value === false || (typeof value === 'object' && value !== null && !Array.isArray(value)) ? (value as MusicChoice) : undefined);
 
 /** The Video stage: the preview document, the output folder and the captions of the last render in an aspect. */
 export class VideoService {
@@ -51,8 +55,13 @@ export class VideoService {
     return this.#setField(folder, 'audience', audience);
   }
 
+  /** The music bed of the whole video: written to project.json; undefined takes the field out (the audience's default plays). */
+  setMusic(folder: string, music: MusicChoice | undefined): Promise<true> {
+    return this.#setField(folder, 'music', music);
+  }
+
   // One field of project.json, written in the folder's turn: undefined takes it out.
-  async #setField(folder: string, name: string, value: string | undefined): Promise<true> {
+  async #setField(folder: string, name: string, value: unknown): Promise<true> {
     const { disk, grants, saves } = this.#dependencies;
     const path = grants.require(folder);
     return saves.run(path, async () => {
@@ -62,11 +71,12 @@ export class VideoService {
     });
   }
 
-  async #settingsOf(folder: string): Promise<Pick<VideoDocument, 'motion' | 'audience'>> {
+  async #settingsOf(folder: string): Promise<Pick<VideoDocument, 'motion' | 'audience' | 'music'>> {
     const project = await projectOf(this.#dependencies.disk, folder).catch(() => ({}) as Record<string, unknown>);
     const motion = MOTIONS.find((candidate) => candidate === project.motion) ?? 'standard';
     const audience = AUDIENCES.find((candidate) => candidate === project.audience);
-    return audience === undefined ? { motion } : { motion, audience };
+    const music = musicOf(project.music);
+    return { motion, ...(audience === undefined ? {} : { audience }), ...(music === undefined ? {} : { music }) };
   }
 
   /** The output folder; the project folder while there is none, or when `output` is not a folder (never a file to run). */

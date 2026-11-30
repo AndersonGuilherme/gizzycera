@@ -19,3 +19,11 @@ test('the audience is general, kids or left out (none); anything else is refused
   assert.equal(VIDEO_SCHEMAS['video.setAudience'].safeParse({ folder: '/p' }).success, true);
   assert.equal(VIDEO_SCHEMAS['video.setAudience'].safeParse({ folder: '/p', audience: 'teens' }).success, false);
 });
+
+test('the music is false, a track or an own file with a volume of 0.5 to 1.5, or left out; nothing else', () => {
+  const ok = (music: unknown) => VIDEO_SCHEMAS['video.setMusic'].safeParse(music === undefined ? { folder: '/p' } : { folder: '/p', music }).success;
+  assert.deepEqual([ok(undefined), ok(false), ok({ track: 'lively-farmyard' }), ok({ file: 'music/song.mp3', volume: 1.5 }), ok({ volume: 0.5 })], [true, true, true, true, true]);
+  assert.deepEqual([ok(true), ok({ track: '' }), ok({ volume: 2 }), ok({ volume: 0.4 }), ok({ track: 'a', loop: true })], [false, false, false, false, false]);
+  assert.equal(VIDEO_SCHEMAS['music.catalog'].safeParse({ folder: '/p' }).success, true);
+  assert.equal(VIDEO_SCHEMAS['music.importFile'].safeParse({ folder: '/p', path: '/home/ana/song.mp3' }).success, false, 'the window never names the file: the dialog in main does');
+});

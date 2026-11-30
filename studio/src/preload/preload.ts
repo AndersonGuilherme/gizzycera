@@ -62,9 +62,14 @@ const gizzy: GizzyApi = {
     preview: (folder, aspect) => call('video.preview', { folder, ...(aspect ? { aspect } : {}) }),
     setMotion: (folder, motion) => call('video.setMotion', { folder, motion }),
     setAudience: (folder, audience) => call('video.setAudience', audience === undefined ? { folder } : { folder, audience }),
+    setMusic: (folder, music) => call('video.setMusic', music === undefined ? { folder } : { folder, music }),
     openFolder: (folder) => call('video.openFolder', { folder }),
     copyCaptions: (folder, aspect) => call('video.copyCaptions', { folder, aspect }),
     exportCaptions: (folder, aspect) => call('video.exportCaptions', { folder, aspect }),
+  },
+  music: {
+    catalog: (folder) => call('music.catalog', { folder }),
+    importFile: (folder) => call('music.importFile', { folder }),
   },
   keys: {
     set: (provider, key) => call('keys.set', { provider, key }),

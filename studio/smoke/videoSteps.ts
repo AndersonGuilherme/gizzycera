@@ -174,6 +174,26 @@ async function motionChoice({ page, shoot }: Context, folder: string): Promise<v
   await page.until('[data-testid="video-screen"][data-loading="false"]');
 }
 
+/**
+ * The music picker (music bed T7): a pack track ("Usar") is written to project.json and marked in use, the own-music
+ * button asks the responsibility notice first (cancelled: no dialog, nothing copied), and the default takes it out again.
+ */
+async function musicChoice({ page, shoot }: Context, folder: string): Promise<void> {
+  const music = async () => (JSON.parse(await readFile(join(folder, 'project.json'), 'utf8')) as { music?: { track?: string } }).music;
+  await page.until('[data-testid="video-music-use-big-bunny-pal"]');
+  await page.click('[data-testid="video-music-use-big-bunny-pal"]');
+  await until(async () => (await music())?.track === 'big-bunny-pal', 'project.json with music.track: big-bunny-pal');
+  await page.until('[data-testid="video-music-track-big-bunny-pal"][data-in-use="true"]');
+  await page.until('[data-testid="video-screen"][data-loading="false"]');
+  await shoot(page, 't7-trilha-escolhida');
+  await page.click('[data-testid="video-music-own"]');
+  assert.equal(await text(page, '[data-testid="music-notice"]'), 'Você confirma que tem o direito de usar esta música. Ela fica só no seu projeto.');
+  await page.click('[data-testid="confirm-no"]');
+  await page.click('[data-testid="video-music-unset"]');
+  await until(async () => (await music()) === undefined, 'project.json without music');
+  await page.until('[data-testid="video-screen"][data-loading="false"]');
+}
+
 /** The Video stage, from a missing voice to a rendered, watched video with its captions. */
 export async function videoStage(context: Context, coupon: string): Promise<void> {
   const folder = await couponCopy(context.home, coupon);
@@ -182,6 +202,7 @@ export async function videoStage(context: Context, coupon: string): Promise<void
   await playAndSeek(context);
   await otherAspect(context);
   await motionChoice(context, folder);
+  await musicChoice(context, folder);
   await render(context, folder);
   assert.equal(await text(context.page, '[data-testid="video-check-summary"]'), 'Tudo certo: nenhum erro, nenhum aviso.');
   await context.page.click('[data-testid="tab-script"]');

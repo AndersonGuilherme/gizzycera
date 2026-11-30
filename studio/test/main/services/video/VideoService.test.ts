@@ -109,3 +109,16 @@ test('the audience of the project: none until it is set; kids is written to proj
   assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9' });
   await assert.rejects(service.setAudience('/etc', 'kids'), { code: 'invalid-request' });
 });
+
+test('the music of the project: none until it is set; a track or false is written to project.json, undefined takes it out', async () => {
+  const { disk, service } = setup();
+  assert.equal((await service.preview('/p')).music, undefined);
+  await service.setMusic('/p', { track: 'big-bunny-pal', volume: 1.2 });
+  assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9', music: { track: 'big-bunny-pal', volume: 1.2 } });
+  assert.deepEqual((await service.preview('/p')).music, { track: 'big-bunny-pal', volume: 1.2 });
+  await service.setMusic('/p', false);
+  assert.equal((await service.preview('/p')).music, false);
+  await service.setMusic('/p', undefined);
+  assert.deepEqual(await disk.readJson('/p', 'project.json'), { version: 2, title: 'O cupom', aspect: '16:9' });
+  await assert.rejects(service.setMusic('/etc', false), { code: 'invalid-request' });
+});

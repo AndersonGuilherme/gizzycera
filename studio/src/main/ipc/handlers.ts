@@ -12,6 +12,7 @@ import type { CastService } from '../services/media/CastService.ts';
 import type { ScenarioService } from '../services/media/ScenarioService.ts';
 import type { VoiceService } from '../services/media/VoiceService.ts';
 import type { VideoService } from '../services/video/VideoService.ts';
+import type { MusicService } from '../services/music/MusicService.ts';
 import type { FolderGrants } from '../services/FolderGrants.ts';
 import type { ServedFolders } from '../services/media/ServedFolders.ts';
 import { FolderJobs } from '../services/FolderJobs.ts';
@@ -32,6 +33,8 @@ export type Services = Readonly<{
   drafts: DraftsService;
   video: RenderService;
   videoStage: VideoService;
+  /** The music picker: the pack for a project and the person's own file. */
+  music: MusicService;
   keys: KeyService;
   settings: SettingsService;
   setup: SetupService;
@@ -52,7 +55,7 @@ export function handlersOf(services: Services): Handlers {
     ...projectHandlers(projects, listing),
     ...scriptHandlers(ideas, script),
     ...scriptAiHandlers(services.scriptAi, services.drafts),
-    ...videoHandlers(video, services.videoStage),
+    ...videoHandlers(video, services.videoStage, services.music),
     ...keyHandlers(keys),
     ...settingsHandlers(settings),
     'gpu.status': () => setup.gpu(),

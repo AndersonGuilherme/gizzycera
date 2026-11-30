@@ -52,3 +52,17 @@
 .watch-video { display: block; border-radius: 10px; background: #000; margin: 0 auto; }
 .watch-video.wide { width: 100%; }
 .watch-video.tall { height: min(70vh, 720px); }
+
+/* The music picker (the Video stage's "Trilha" and a line's "Trocar a trilha aqui"). */
+.music-card h2 { margin: 0 0 4px; font-size: 18px; }
+.music-card > p { margin: 0 0 10px; }
+.music-picker { display: flex; flex-direction: column; gap: 10px; }
+.music-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.music-choices [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--chalk-yellow); }
+.music-tracks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow: auto; }
+.music-track { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 8px; }
+.music-track.on { background: rgba(242, 193, 78, 0.12); box-shadow: inset 3px 0 0 var(--chalk-yellow); }
+.music-track-text { display: flex; flex-direction: column; min-width: 0; }
+.music-track-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.music-volume input { width: 100%; accent-color: var(--chalk-yellow); }
+.line-music .music-picker { margin-top: 8px; }
