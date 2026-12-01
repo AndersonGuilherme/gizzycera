@@ -104,7 +104,7 @@ const SUGGESTIONS = 'O cupom some da carteira do Teo\nA Lia descobre quem invent
 
 /** Two suggestions pasted, 2 001 characters refused before any call; the part lands, saved with its episode.json. */
 async function nextPartWithAi({ page, shoot }: Context, folder: string): Promise<void> {
-  const before = await scriptIds(folder);
+  const [before, episodeBefore] = [await scriptIds(folder), await episodeOf(folder)];
   await page.click('[data-testid="episode-next-part"]');
   await page.until('[data-testid="ai-dialog"] [data-testid="ai-kinds"] [data-kind="part"].on');
   await replace(page, '[data-testid="ai-suggestions"]', 'x'.repeat(2001));
@@ -126,6 +126,23 @@ async function nextPartWithAi({ page, shoot }: Context, folder: string): Promise
   assert.deepEqual((await episodeOf(folder)).parts[2], { id: 'part-3', from: added[0], to: added[1], status: 'draft' });
   assert.equal(await page.evaluate(`document.querySelector('[data-testid="ai-episode-failed"]') === null`), true);
   await shoot(page, 't14-02-parte-escrita');
+  await undoAndRedoThePart(page, folder, { episode: episodeBefore, lines: before.length });
+}
+
+/** Undo takes the part's lines out and writes episode.json back as it was; redo brings both again. */
+async function undoAndRedoThePart(page: Page, folder: string, before: { episode: EpisodeFile; lines: number }): Promise<void> {
+  const written = await episodeOf(folder);
+  await page.click('[data-testid="undo"]');
+  await until(async () => (await episodeOf(folder)).parts.length === before.episode.parts.length, 'undo: episode.json without the part').catch(async (error: Error) => {
+    const shown = await page.evaluate(`document.querySelector('[data-testid="ai-episode-failed"]')?.textContent ?? 'no failure shown'`);
+    throw new Error(`${error.message} (${String(shown)}; script lines: ${(await scriptIds(folder)).length})`);
+  });
+  assert.deepEqual(await episodeOf(folder), before.episode, 'undo: episode.json as it was before the part');
+  assert.equal((await scriptIds(folder)).length, before.lines, 'undo: the script without the part (saved before its episode)');
+  await page.click('[data-testid="redo"]');
+  await until(async () => (await episodeOf(folder)).parts.length === 3, 'redo: episode.json with the part again');
+  assert.deepEqual(await episodeOf(folder), written);
+  assert.equal(await page.evaluate(`document.querySelector('[data-testid="ai-episode-failed"]') === null`), true);
 }
 
 /** The episode panel, from the parts to a part's render, and the AI's next part. */

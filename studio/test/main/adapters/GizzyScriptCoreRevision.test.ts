@@ -53,6 +53,7 @@ for (const revision of [{ kind: 'continue', count: 2 }, { kind: 'rewrite', lineI
       assert.notDeepEqual(revised.script, script);
       assert.deepEqual(JSON.parse(await readFile(join(folder, 'script.json'), 'utf8')), script);
       if (revision.kind === 'continue') assert.equal(revised.script.lines.length, script.lines.length + 2);
+      assert.equal('episodeBefore' in revised, false, 'no episode, nothing to undo');
       await validAfterSaving(folder, revised.script);
     });
   });
@@ -110,6 +111,7 @@ test('part: the rehearsal AI writes the next part from the suggestions; the answ
     const added = revised.script.lines.slice(script.lines.length).map(({ id }) => id);
     assert.deepEqual(episode.parts.map(({ from, to, status }) => [from, to, status]), [['01', '03', 'draft'], [added[0], added.at(-1), 'draft']]);
     assert.ok(episode.summary, 'the story so far, for the next part');
+    assert.deepEqual(revised.episodeBefore, ONE_PART, 'the episode.json before the run, as it was on disk (for undo)');
     assert.deepEqual(JSON.parse(await readFile(join(folder, 'episode.json'), 'utf8')), ONE_PART, 'nothing is saved by the run');
     await validWithEpisode(folder, revised.script, episode);
   });
@@ -121,6 +123,7 @@ test('blocks: the hook and the title card before the first part, the closing aft
     const revised = await core.revise({ folder, script, revision: { kind: 'blocks' } }, job());
     const episode = revised.episode as EpisodeAnswer;
     assert.deepEqual(Object.keys(episode.blocks ?? {}).sort(), ['closing', 'hook', 'title']);
+    assert.deepEqual(revised.episodeBefore, ONE_PART);
     assert.deepEqual(revised.script.lines.slice(2, 5).map(({ id }) => id), ['01', '02', '03'], 'the part stays between the blocks');
     await validWithEpisode(folder, revised.script, episode);
   });

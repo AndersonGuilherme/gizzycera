@@ -36,15 +36,17 @@ function Writing({ ai }: Readonly<{ ai: ScriptAi }>) {
 
 // The text AI; reached from another stage to write with it (the episode panel's next part), its dialog opens on that
 // kind once, as soon as the project is known to have an episode.
-function useOpenedAi(tools: EditorTools, opening: RevisionKind | undefined): ScriptAi {
-  const ai = useScriptAi(tools);
+// An episode.json that could not be read opens it too (the dialog says why it was not read).
+function useOpenedAi(tools: EditorTools, editor: Editor, opening: RevisionKind | undefined): ScriptAi {
+  const ai = useScriptAi(tools, editor.checked);
   const opened = useRef(false);
-  const { episode, openKind } = ai;
+  const { openKind } = ai;
+  const known = ai.episode || ai.readFailure !== null;
   useEffect(() => {
-    if (opened.current || !opening || !episode) return;
+    if (opened.current || !opening || !known) return;
     opened.current = true;
     openKind(opening);
-  }, [opening, episode, openKind]);
+  }, [opening, known, openKind]);
   return ai;
 }
 
@@ -53,7 +55,7 @@ export function EditorToolbar({ editor, opening }: Readonly<{ editor: Editor; op
   const translate = useTranslate();
   const tools = useEditorTools();
   const [chapters, setChapters] = useState(false);
-  const [ai, history] = [useOpenedAi(tools, opening), editor.history];
+  const [ai, history] = [useOpenedAi(tools, editor, opening), editor.history];
   return (
     <div className="editor-toolbar">
       <div className="row">

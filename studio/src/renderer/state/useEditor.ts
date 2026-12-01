@@ -75,7 +75,7 @@ export function useEditor(api: GizzyApi, folder: string) {
   const { history, ...changes } = useHistory(loaded);
   useImageLinks(api, folder, changes.relink);
   const save = useAutosave(api, folder, shownOf(history, loaded));
-  return { loaded, failure, history, ...changes, castChanged, castFailure, report: latestReport(save.report, loaded), saving: save.status, saveFailure: save.failure };
+  return { loaded, failure, history, ...changes, castChanged, castFailure, report: latestReport(save.report, loaded), saving: save.status, saveFailure: save.failure, checked: save.checked };
 }
 
 export type Editor = ReturnType<typeof useEditor>;

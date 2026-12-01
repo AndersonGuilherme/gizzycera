@@ -24,9 +24,10 @@ export type RevisionFields = Readonly<{ kind: RevisionKind; lineIds?: readonly s
 export type RevisionRequest = Readonly<{ folder: string; script: ScriptJson; revision: RevisionFields }>;
 /**
  * The new script, valid where it changed; the editor puts it in as one step to undo (and saves it). `episode`: the new
- * episode.json of a part or the blocks, saved by the window after the script (core checks it against the saved one).
+ * episode.json of a part or the blocks, saved by the window after the script (core checks it against the saved one);
+ * `episodeBefore`: episode.json as it was on disk before the run, written back when that step is undone.
  */
-export type RevisedScript = Readonly<{ script: ScriptJson; episode?: unknown; repairs: number; calls: number }>;
+export type RevisedScript = Readonly<{ script: ScriptJson; episode?: unknown; episodeBefore?: unknown; repairs: number; calls: number }>;
 
 /**
  * The last answer of an AI run that never became valid, kept in the projects folder as `<name>.draft/` (answer.json or

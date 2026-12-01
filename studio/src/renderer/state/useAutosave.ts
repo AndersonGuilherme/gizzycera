@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Failure } from '../../shared/contract.ts';
 import type { GizzyApi } from '../../shared/GizzyApi.ts';
 import type { EditorReport, ScriptJson } from '../../shared/script.ts';
@@ -33,8 +33,11 @@ export function guardClose(saver: Pick<ScriptSaver, 'hasPending' | 'flush'>): ()
   return () => window.removeEventListener('beforeunload', listener);
 }
 
-/** The script saved a moment after it stops changing, and flushed when the editor goes away or the window closes. */
-export function useAutosave(api: GizzyApi, folder: string, { script, opened }: Shown): Answer {
+/**
+ * The script saved a moment after it stops changing, and flushed when the editor goes away or the window closes;
+ * `checked` puts a check made elsewhere (after episode.json changed) in place of the last one.
+ */
+export function useAutosave(api: GizzyApi, folder: string, { script, opened }: Shown): Answer & Readonly<{ checked: (report: EditorReport) => void }> {
   const [answer, setAnswer] = useState<Answer>(SAVED);
   const saver = useMemo(() => {
     if (opened === null) return null;
@@ -51,5 +54,6 @@ export function useAutosave(api: GizzyApi, folder: string, { script, opened }: S
       void saver.flush();
     };
   }, [saver]);
-  return answer;
+  const checked = useCallback((report: EditorReport) => setAnswer((current) => ({ ...current, report })), []);
+  return { ...answer, checked };
 }

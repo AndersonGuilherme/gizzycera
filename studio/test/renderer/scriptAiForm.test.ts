@@ -15,9 +15,9 @@ const SCRIPT: ScriptJson = { chapters: ['A'], lines: [{ id: '01', chapter: 1, sp
 const PART: AiChoice = { kind: 'part', count: 3, lineIds: [], instruction: '', suggestions: '' };
 const nothing = () => undefined;
 
-async function formHtml(choice: AiChoice, episode: boolean): Promise<string> {
+async function formHtml(choice: AiChoice, episode: boolean, readFailure: string | null = null): Promise<string> {
   const [{ ScriptAiForm }, { EditorContext }] = await Promise.all([importComponent<FormModule>(formPath), importComponent<ContextModule>(contextPath)]);
-  const ai = { episode, change: nothing, close: nothing, estimate: nothing } as unknown as ScriptAi;
+  const ai = { episode, readFailure, change: nothing, close: nothing, estimate: nothing } as unknown as ScriptAi;
   const tools = { script: SCRIPT, document: { cast: [] } } as never;
   return renderHtml(createElement(EditorContext.Provider, { value: tools }, createElement(ScriptAiForm, { ai, choice })));
 }
@@ -50,4 +50,11 @@ test('2 001 characters pasted: the count shows it, the limit is said and the run
 test('the blocks ask no suggestions', async () => {
   const html = await formHtml({ ...PART, kind: 'blocks' }, true);
   assert.doesNotMatch(html, /ai-suggestions/);
+});
+
+test('an episode that could not be read: the two kinds are still offered, and why it was not read is said', async () => {
+  const html = await formHtml(PART, false, 'episode.json inválido');
+  assert.match(html, /data-kind="part"/);
+  assert.match(html, /data-testid="ai-episode-unread"[^>]*>Não deu para ler o episode\.json: episode\.json inválido/);
+  assert.doesNotMatch(await formHtml(PART, true), /ai-episode-unread/);
 });

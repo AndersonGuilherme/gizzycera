@@ -92,6 +92,26 @@ function Instruction({ choice, change }: Part) {
 
 const PROBLEM_VALUES = { min: REVISION_LIMITS.count.min, max: REVISION_LIMITS.count.max, most: REVISION_LIMITS.instruction, lines: REVISION_LIMITS.lines, limit: REVISION_LIMITS.suggestions };
 
+// The intro, why the episode could not be read (if so), and the kinds (the episode's when it has one or was unreadable).
+function Head({ ai, choice }: Readonly<{ ai: ScriptAi; choice: AiChoice }>) {
+  const translate = useTranslate();
+  return (
+    <>
+      <p className="muted small">{translate('scriptAi.intro')}</p>
+      {ai.readFailure && <p className="warning-text" data-testid="ai-episode-unread">{translate('scriptAi.episodeUnread', { reason: ai.readFailure })}</p>}
+      <Kinds choice={choice} change={ai.change} episode={ai.episode || ai.readFailure !== null} />
+    </>
+  );
+}
+
+// What each kind asks besides the request: how many lines, which lines, or the audience's suggestions.
+function KindFields({ choice, change }: Part) {
+  const { script } = useEditorTools();
+  if (choice.kind === 'continue') return <Count choice={choice} change={change} />;
+  if (choice.kind === 'rewrite' || choice.kind === 'stage') return <Lines choice={choice} change={change} script={script} />;
+  return choice.kind === 'part' ? <Suggestions choice={choice} change={change} /> : null;
+}
+
 /** What the AI should do: the kind, then its count or lines, and a request in the person's words. */
 export function ScriptAiForm({ ai, choice }: Readonly<{ ai: ScriptAi; choice: AiChoice }>) {
   const translate = useTranslate();
@@ -99,11 +119,8 @@ export function ScriptAiForm({ ai, choice }: Readonly<{ ai: ScriptAi; choice: Ai
   const problem = choiceProblem(choice, script);
   return (
     <div className="ai-form" data-testid="ai-form">
-      <p className="muted small">{translate('scriptAi.intro')}</p>
-      <Kinds choice={choice} change={ai.change} episode={ai.episode} />
-      {choice.kind === 'continue' && <Count choice={choice} change={ai.change} />}
-      {(choice.kind === 'rewrite' || choice.kind === 'stage') && <Lines choice={choice} change={ai.change} script={script} />}
-      {choice.kind === 'part' && <Suggestions choice={choice} change={ai.change} />}
+      <Head ai={ai} choice={choice} />
+      <KindFields choice={choice} change={ai.change} />
       <Instruction choice={choice} change={ai.change} />
       {problem && <p className="warning-text" data-testid="ai-problem">{translate(problem, PROBLEM_VALUES)}</p>}
       <div className="dialog-actions">

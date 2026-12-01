@@ -1,18 +1,16 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type Dispatch } from 'react';
-import type { RevisedScript, RevisionKind, RevisionRequest } from '../../shared/scriptAi.ts';
-import type { ScriptJson } from '../../shared/script.ts';
+import type { RevisionKind, RevisionRequest } from '../../shared/scriptAi.ts';
+import type { EditorReport, ScriptJson } from '../../shared/script.ts';
 import type { GizzyApi } from '../../shared/GizzyApi.ts';
 import type { EditorTools } from '../components/editor/EditorContext.ts';
-import { landedScript, landsWhole } from '../editor/aiLanding.ts';
-import type { LandedEpisode } from '../editor/episodeLanding.ts';
-import { appliedSummary, choiceOf, revisionOf, withKind, type AiChoice } from '../editor/scriptAiChoice.ts';
+import { landerOf, type AiApplied, type Land } from '../editor/aiLander.ts';
+import type { EpisodeStep } from '../editor/episodeUndo.ts';
+import { choiceOf, revisionOf, withKind, type AiChoice } from '../editor/scriptAiChoice.ts';
 import { IDLE, reduceGeneration, type GenerationEvent } from '../idea/generation.ts';
 import { useAiEpisode } from './useAiEpisode.ts';
+import { useEpisodeUndo } from './useEpisodeUndo.ts';
 
-/** What the notice says, the script the AI's step made (the notice goes once the person changes it) and whether the
- * script changed while the AI worked. */
-export type AiApplied = ReturnType<typeof appliedSummary> & Readonly<{ script: ScriptJson; changed: boolean; whole: boolean }>;
-type Land = (request: RevisionRequest, revised: RevisedScript) => void;
+export type { AiApplied } from '../editor/aiLander.ts';
 
 const requestOf = (tools: EditorTools, choice: AiChoice): RevisionRequest => ({ folder: tools.document.folder, script: tools.script, revision: revisionOf(choice, tools.script) });
 
@@ -54,20 +52,20 @@ function useApplied(script: ScriptJson) {
   return { applied: stale ? null : applied, setApplied };
 }
 
-type Landing = Readonly<{ setApplied: (applied: AiApplied) => void; close: () => void; save: (landed: LandedEpisode) => Promise<void> }>;
+type Landing = Readonly<{ setApplied: (applied: AiApplied) => void; close: () => void; episode: (step: EpisodeStep) => void }>;
 
 // The AI's script lands on the current script as one step to undo, a line says what it changed, and the episode of a
-// part or the blocks is saved after the script.
-function useLand(tools: EditorTools, { setApplied, close, save }: Landing): Land {
+// part or the blocks is saved after the script (landerOf, tested under Node).
+function useLand(tools: EditorTools, { setApplied, close, episode }: Landing): Land {
   const latest = useLatest(tools.script);
   const { edit } = tools;
-  return useCallback<Land>(({ script: sent, revision }, { script: revised, episode }) => {
-    edit((current) => landedScript(revision, { sent, current, revised }).script);
-    const landed = landedScript(revision, { sent, current: latest.current, revised });
-    setApplied({ ...appliedSummary(revision.kind, latest.current, landed.script), script: landed.script, changed: landed.changed, whole: landsWhole(revision.kind) });
-    close();
-    void save(episode === undefined ? { script: landed.script } : { script: landed.script, episode });
-  }, [edit, close, latest, setApplied, save]);
+  return useMemo(() => landerOf({ edit, current: () => latest.current, applied: setApplied, close, episode }), [edit, latest, setApplied, close, episode]);
+}
+
+// The episode of the project: whether it has one, and the save (and undo) of the one a part or the blocks bring.
+function useEpisode(tools: EditorTools, checked: (report: EditorReport) => void) {
+  const { api, document, script } = tools;
+  return { ...useAiEpisode(api, document.folder), ...useEpisodeUndo(api, document.folder, { script, checked }) };
 }
 
 // "Abrir a pasta do rascunho": null when it opened, else the reason (shown under the button, never silent).
@@ -79,24 +77,25 @@ const draftOpener = (api: GizzyApi) => async (folder: string) => {
 /**
  * "Gerar com IA" in the Script tab: the choice (null while the dialog is closed), the estimate and confirmation, the
  * calls with their progress; the AI's script lands on the current script as one step to undo, and a line says what it
- * changed. `episode`: the project has one (the next part and the blocks are offered); `openKind` opens on a kind.
+ * changed. `episode`: the project has one (the next part and the blocks are offered); `openKind` opens on a kind;
+ * `checked`: puts the check made after an episode is saved in the editor.
  */
-export function useScriptAi(tools: EditorTools) {
+export function useScriptAi(tools: EditorTools, checked: (report: EditorReport) => void) {
   const { api } = tools;
   const [choice, setChoice] = useState<AiChoice | null>(null);
   const [generation, dispatch] = useReducer(reduceGeneration, IDLE);
   const { applied, setApplied } = useApplied(tools.script);
-  const { episode, failure: episodeFailure, save, forget } = useAiEpisode(api, tools.document.folder);
+  const { episode, readFailure, failure: episodeFailure, land, forget } = useEpisode(tools, checked);
   useEffect(() => api.script.onProgress((progress) => dispatch({ type: 'progress', progress })), [api]);
   const openKind = useCallback((kind?: RevisionKind) => {
     const chosen = choiceOf(tools.script, tools.selected);
     return [setChoice(kind ? withKind(chosen, kind) : chosen), setApplied(null), forget(), dispatch({ type: 'close' })];
   }, [tools.script, tools.selected, setApplied, forget]);
   const close = useCallback(() => [setChoice(null), dispatch({ type: 'close' })], []);
-  const calls = useCalls(tools, dispatch, useLand(tools, { setApplied, close, save }));
+  const calls = useCalls(tools, dispatch, useLand(tools, { setApplied, close, episode: land }));
   const asked = (work: (chosen: AiChoice) => Promise<void>) => () => void (choice && work(choice));
   const desktop = { cancel: () => void api.scriptAi.cancel(), openDraft: draftOpener(api) };
-  const shown = { choice, generation, applied, episode, episodeFailure };
+  const shown = { choice, generation, applied, episode, readFailure, episodeFailure };
   return { ...shown, open: () => void openKind(), openKind, close, change: setChoice, estimate: asked(calls.estimate), run: asked(calls.run), back: () => dispatch({ type: 'close' }), dismiss: () => setApplied(null), ...desktop };
 }
 
