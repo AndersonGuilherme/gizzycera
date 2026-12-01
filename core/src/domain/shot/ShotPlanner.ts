@@ -1,5 +1,6 @@
 import { Fps } from '../values/Time.ts';
-import { CONTACT_LEAD, intoContact } from './contactCuts.ts';
+import { intoContact } from './contactCuts.ts';
+import { CONTACT_LEAD, contactsOf, cutInto } from './contactSpans.ts';
 import type { CutPoint } from './CutPoints.ts';
 import type { PacePreset } from './Pacing.ts';
 import type { CutContext, PlannedShot, ShotFocus, ShotInput, ShotRun } from './ShotInput.ts';
@@ -20,7 +21,7 @@ type Reach = Readonly<{ last: number; limit: number }>;
 
 const paceOf = (preset: PacePreset): Pace => ({ min: Math.round(preset.min * FPS), target: Math.round(preset.target * FPS), max: Math.round(preset.max * FPS) });
 
-const insideContact = (span: Span, frame: number): boolean => span.contacts.some((focus) => focus.from - CONTACT_LEAD < frame && frame < focus.to);
+const insideContact = (span: Span, frame: number): boolean => span.contacts.some((focus) => cutInto(focus, frame));
 
 const scoreOf = (point: CutPoint, aim: number): number =>
   Math.abs(point.frame - aim) - (point.lineStart ? LINE_START_BONUS : 0) - Math.min(point.gap, GAP_BONUS_CAP);
@@ -67,15 +68,13 @@ const autoCuts = (span: Span, from: number, end: number): Cut[] => {
   return cuts;
 };
 
-const contactsOf = (input: ShotInput): ShotFocus[] => input.focuses.filter((focus) => focus.kind === 'contact');
-
 /** Every cut of a run, in frame order, with the `extra` cuts asked into contacts. */
 const cutsOf = (run: ShotRun, input: ShotInput, extra: readonly Cut[]): Cut[] => {
   if (run.blocked) return [{ frame: run.from, named: false }];
   const pace = input.preset && paceOf(input.preset);
   const fixed = fixedCutsOf({ run, points: input.points, min: pace?.min ?? CALM_MIN, extra }, input, pace !== undefined);
   if (!pace) return fixed;
-  const span: Span = { run, points: input.points, contacts: contactsOf(input), pace };
+  const span: Span = { run, points: input.points, contacts: contactsOf(input.focuses), pace };
   return fixed.flatMap((cut, index) => [cut, ...autoCuts(span, cut.frame, fixed[index + 1]?.frame ?? run.to)]);
 };
 
@@ -109,7 +108,7 @@ const plannedRun = (plan: PlanState, run: ShotRun, extra: readonly Cut[]): PlanS
   const preset = plan.input.preset;
   if (preset === undefined || run.blocked) return trial;
   const shots = trial.shots.slice(plan.shots.length);
-  const into = intoContact({ run, shots, contacts: contactsOf(plan.input), points: plan.input.points, min: paceOf(preset).min, extra });
+  const into = intoContact({ run, shots, contacts: contactsOf(plan.input.focuses), points: plan.input.points, min: paceOf(preset).min, extra });
   return into === undefined ? trial : plannedRun(plan, run, [...extra, into]);
 };
 

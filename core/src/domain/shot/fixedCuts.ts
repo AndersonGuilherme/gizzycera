@@ -1,3 +1,4 @@
+import { contactsOf, cutInto } from './contactSpans.ts';
 import type { CutPoint } from './CutPoints.ts';
 import type { ShotInput, ShotRun } from './ShotInput.ts';
 import type { Cut } from './shotContext.ts';
@@ -58,15 +59,19 @@ const namedCuts = (spacing: Spacing, input: ShotInput): Cut[] =>
     .filter((named) => named.point !== undefined)
     .map((named) => ({ frame: Math.min(named.point.frame, spacing.run.to), request: named.request, named: true }));
 
+/** A contact runs at the frame (or starts within `CONTACT_LEAD` after it). */
+const duringContact = (input: ShotInput, frame: number): boolean => contactsOf(input.focuses).some((focus) => cutInto(focus, frame));
+
 /**
  * A named shot lasts to its line's end: a cut comes back at the next line start (a line start is a safe point). Without
- * a pace it is a wide; with one it asks nothing, so the choice rules pick its shot and the automatic plan resumes.
+ * a pace it is a wide; with one it asks nothing, so the choice rules pick its shot and the automatic plan resumes; with
+ * one, no such cut lands while a contact runs (the plan resumes after it).
  */
 const releases = (spacing: Spacing, input: ShotInput, paced: boolean): Cut[] =>
   input.lines
     .filter((line) => line.named.length > 0 && inRun(spacing.run, line.start))
     .map((line) => input.lines.find((next) => next.start >= line.end)?.start ?? spacing.run.to)
-    .filter((frame) => inRun(spacing.run, frame))
+    .filter((frame) => inRun(spacing.run, frame) && !(paced && duringContact(input, frame)))
     .map((frame): Cut => (paced ? { frame, named: false } : { frame, request: { type: 'wide' }, named: false }));
 
 /**

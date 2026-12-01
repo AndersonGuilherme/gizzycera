@@ -224,3 +224,20 @@ test('a contact whose next cut comes within min of the earliest cut into it gets
   const shots = planShots(inputOf({ lines, focuses, points: cutPointsOf(segments) }));
   assert.deepEqual(brief(shots.filter((s) => s.from > 180 && s.from < 330)), ['medium b@240'], brief(shots).join(' '));
 });
+
+// Restraint: a touch, a hug or holding hands is not cut while it runs. One cut into it, when the shot does not frame its pair.
+const cutsInside = (shots: PlannedShot[], from: number, to: number): string[] => brief(shots.filter((s) => s.from > from - 6 && s.from < to));
+
+test('a hug that runs on past its line (a named close ends there) gets no automatic cut inside it: the cut into it, then none', () => {
+  const lines = LINES.map((l, i) => (i === 2 ? { ...l, named: [{ frame: l.start, request: { type: 'close' as const, who: 'a' } }] } : l));
+  const shots = planShots(inputOf({ lines, focuses: [{ from: 200, to: 600, kind: 'contact', who: ['a', 'b'] }] }));
+  assert.deepEqual(cutsInside(shots, 200, 600), ['two a+b@216'], brief(shots).join(' '));
+  assert.ok(shots.some((s) => s.from >= 600), brief(shots).join(' '));
+});
+
+test('holding hands is a contact too: no automatic cut while the pair holds hands', () => {
+  const shots = planShots(inputOf({ focuses: [{ from: 300, to: 600, kind: 'hold-hands', who: ['a', 'b'] }] }));
+  assert.deepEqual(cutsInside(shots, 300, 600), [], brief(shots).join(' '));
+  const at = shots.filter((s) => s.from <= 300).at(-1)!;
+  assert.deepEqual([at.type, at.who], ['two', ['a', 'b']], brief(shots).join(' '));
+});

@@ -2,16 +2,12 @@ import type { CutPoint } from './CutPoints.ts';
 import { firstAt } from './fixedCuts.ts';
 import type { PlannedShot, ShotFocus, ShotRun } from './ShotInput.ts';
 import type { Cut } from './shotContext.ts';
-
-/** No automatic cut lands this many frames before a contact, nor inside it. */
-export const CONTACT_LEAD = 6;
+import { cutInto } from './contactSpans.ts';
 
 /** A run as planned so far: its shots, its contacts, its safe points, the shortest shot (frames) and the cuts already added. */
 export type PlannedRun = Readonly<{
   run: ShotRun; shots: readonly PlannedShot[]; contacts: readonly ShotFocus[]; points: readonly CutPoint[]; min: number; extra: readonly Cut[];
 }>;
-
-const cutInto = (focus: ShotFocus, frame: number): boolean => focus.from - CONTACT_LEAD < frame && frame < focus.to;
 
 /** A wide frames everyone; any other shot frames the pair only when it has both. */
 const framesPair = (shot: PlannedShot, focus: ShotFocus): boolean => shot.type === 'wide' || focus.who.every((who) => shot.who.includes(who));
