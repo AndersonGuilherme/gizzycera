@@ -8,8 +8,8 @@
     "hair": "bun",
     "hairColor": "#c9c4bb",
     "eyeColor": "#5a3a22",
-    "outfitColor": "#8d9196",
-    "outfit": "hoodie"
+    "outfit": "tunic-over-hoodie",
+    "elder": true
   },
   "voice": {
     "id": "vivian",

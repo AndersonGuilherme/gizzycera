@@ -7,10 +7,10 @@
     "headShape": "soft-square",
     "hair": "bun",
     "hairColor": "#4a3a30",
-    "outfit": "commoner",
-    "outfitColor": "#6e5d4c",
+    "eyeColor": "#5b4636",
+    "outfit": "mantle-dress",
     "accessoryColor": "#e6dcc6",
-    "headwear": "scarf",
+    "headwear": "veil",
     "headwearColor": "#f1ece0"
   },
   "voice": {

@@ -7,11 +7,13 @@
     "headShape": "soft-square",
     "hair": "bun",
     "hairColor": "#d8d2c8",
-    "outfit": "commoner",
-    "outfitColor": "#5a4e44",
+    "eyeColor": "#5b4636",
+    "outfit": "mantle-dress",
     "accessoryColor": "#e6dcc6",
-    "headwear": "scarf",
-    "headwearColor": "#f1ece0"
+    "headwear": "veil",
+    "headwearColor": "#f1ece0",
+    "outfitColor": "#36322e",
+    "elder": true
   },
   "voice": {
     "id": "sohee",

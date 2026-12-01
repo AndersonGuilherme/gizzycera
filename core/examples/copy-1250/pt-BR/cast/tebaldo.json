@@ -5,9 +5,9 @@
   "parameters": {
     "skin": "fair",
     "headShape": "oval",
-    "hair": "short",
+    "hair": "tonsure",
     "hairColor": "#6a5a4a",
-    "outfit": "commoner",
+    "outfit": "dominican-habit",
     "outfitColor": "#efe9dc"
   },
   "voice": {

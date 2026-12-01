@@ -7,8 +7,9 @@
     "headShape": "round",
     "hair": "curly",
     "hairColor": "#3a2418",
+    "eyeColor": "#4a3020",
     "eyeScale": 1.15,
-    "outfit": "commoner",
+    "outfit": "short-tunic",
     "outfitColor": "#7a8a5a"
   },
   "voice": {

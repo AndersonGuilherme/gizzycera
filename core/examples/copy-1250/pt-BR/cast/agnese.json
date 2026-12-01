@@ -5,8 +5,9 @@
   "parameters": {
     "skin": "fair",
     "headShape": "soft-square",
-    "hair": "bun",
-    "outfit": "commoner",
+    "hair": "short",
+    "hairColor": "#6b4a2e",
+    "outfit": "leather-apron",
     "outfitColor": "#7a5a3c",
     "headwear": "scarf",
     "headwearColor": "#b08452"

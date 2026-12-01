@@ -7,14 +7,15 @@
     "headShape": "round",
     "hair": "curly",
     "hairColor": "#3a2418",
+    "eyeColor": "#4a3020",
     "eyeScale": 1.05,
-    "outfit": "commoner",
+    "outfit": "short-tunic",
     "outfitColor": "#8a6f4e"
   },
   "voice": {
     "id": "aiden",
     "style": "Fale em português do Brasil, com sotaque brasileiro, voz esperta, rápida e um pouco teimosa, voz de adolescente, já mais grave, sem perder a rapidez",
-    "pitch": 2
+    "pitch": 1.5
   },
   "personality": "menino de entregas que sabe o caminho de tudo na cidade e vira o guardião das fichas",
   "defaultExpression": "neutral"
