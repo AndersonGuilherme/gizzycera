@@ -26,13 +26,16 @@ function limitOf(framed: readonly FramedShot[], medium: PlannedShot): number {
 function tightened(one: FramedShot, framed: readonly FramedShot[], reframe: Reframe): FramedShot {
   const limit = one.shot.type === 'medium' ? limitOf(framed, one.shot) : Infinity;
   if (one.fit.framing.zoom <= limit) return one;
+  // A named medium is kept as the script asked: with no room under the close, it stays as framed rather than vanish into a wide.
+  if (limit < LOOSEST_MEDIUM && one.shot.named) return one;
   if (limit < LOOSEST_MEDIUM) return { ...one, shot: { ...one.shot, type: 'wide', who: [] }, fit: { framing: Framing.neutral(), fell: true } };
   return { ...one, fit: reframe(one, limit) };
 }
 
 /**
  * The shots in their order of tightness: a medium frames at most at 0.75 × the zoom of a close-up on the same subject
- * in the same run (fallen or not), reframed there, or as a wide when that is under 1.3, so it reads wider than the close.
+ * in the same run (fallen or not), reframed there, or as a wide when that is under 1.3, so it reads wider than the close;
+ * a named medium with no such room is kept as framed (the script asked for it).
  */
 export function inTightnessOrder(framed: readonly FramedShot[], reframe: Reframe): FramedShot[] {
   return framed.map((one) => tightened(one, framed, reframe));
