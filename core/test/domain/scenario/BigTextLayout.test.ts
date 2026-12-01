@@ -81,13 +81,14 @@ test('in 9:16 the big text takes the top of the safe area when there is no HUD, 
   assert.ok(withHud.y >= HudLayout.for(HUD, aspect).panel.y + HudLayout.for(HUD, aspect).panel.height);
 });
 
-test('a centred big text sits in the middle of the frame, inside the safe area and above the caption', () => {
+test('a centred big text is centred across the frame (16:9: in its middle; 9:16: at the top), in the safe area, above the caption', () => {
   for (const aspect of ASPECTS) {
     const scene = { type: 'scenario' as const, background: {}, characters: [], highlight: { text: 'E você, o que saberia provar?', align: 'center' as const } };
     const { rectangle, fit } = BigTextLayout.inScene(scene, aspect);
     assert.ok(fit.fits, aspect.text());
     assert.equal(rectangle.x + rectangle.width / 2, aspect.width() / 2, aspect.text());
-    assert.ok(Math.abs(rectangle.y + rectangle.height / 2 - aspect.height() / 2) <= aspect.height() * 0.1, aspect.text());
+    const middle = aspect.vertical() ? aspect.height() * 0.2 : aspect.height() / 2;
+    assert.ok(Math.abs(rectangle.y + rectangle.height / 2 - middle) <= aspect.height() * 0.1, aspect.text());
     assert.ok(Box.of('destaque', rectangle).isInside(SafeArea.for(aspect)), aspect.text());
     const captions = Object.values(CAPTION_LAYOUTS).map((layout) => layout.box('legenda', aspect, 'story'));
     assert.ok(captions.every((caption) => !Box.of('destaque', rectangle).overlaps(caption)), aspect.text());

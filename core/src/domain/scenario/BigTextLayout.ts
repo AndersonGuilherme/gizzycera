@@ -34,9 +34,10 @@ const HORIZONTAL: readonly Slot[] = [
   { x: 96, y: 260, width: 1080, font: WIDE }, { x: 744, y: 260, width: 1080, font: WIDE }, { x: 96, y: 260, width: 680, font: WIDE_TALL },
   { x: 1144, y: 260, width: 680, font: WIDE_TALL }, { x: 96, y: 552, width: 1728, font: WIDE },
 ];
-// A centred text (`align: center`): across the whole safe width, its middle on the middle of the frame; where a head is
-// in the way, it takes the usual places after these.
-const CENTERED_VERTICAL: readonly Slot[] = [{ x: 86, y: 960, width: 908, font: SHORT, middle: true }, { x: 86, y: 960, width: 908, font: TALL, middle: true }];
+// A centred text (`align: center`), across the whole safe width: in 16:9 its middle on the middle of the frame; in 9:16
+// at the top of the safe area (the middle of a tall frame is the busiest stretch of a scene). Where a head is in the
+// way, it takes the usual places after these.
+const CENTERED_VERTICAL: readonly Slot[] = [{ x: 86, y: 250, width: 908, font: SHORT }, { x: 86, y: 250, width: 908, font: TALL }];
 const CENTERED_HORIZONTAL: readonly Slot[] = [
   { x: 96, y: 540, width: 1728, font: WIDE, middle: true }, { x: 96, y: 540, width: 1728, font: WIDE_TALL, middle: true },
 ];
