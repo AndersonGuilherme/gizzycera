@@ -31,7 +31,7 @@ fatos novos entram em `continuity.md`.
 {
   "id": "EP001",
   "title": "O Atchim do Fofo",
-  "status": "draft",
+  "status": "published",
   "protagonist": "fofo",
   "narrativeEngine": "emocional",
   "primaryTheme": "autoaceitação",
