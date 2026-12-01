@@ -1,0 +1,55 @@
+{
+  "id": "pouch-folded-sheet",
+  "names": {
+    "pt-BR": "folha dobrada na bolsa de Ivo",
+    "en": "folded sheet in Ivo’s pouch"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "bolsa",
+      "couro",
+      "folha"
+    ],
+    "en": [
+      "pouch",
+      "leather",
+      "sheet"
+    ]
+  },
+  "size": 0.25,
+  "ground": {
+    "x": 202,
+    "y": 333
+  },
+  "cover": {
+    "x": 66,
+    "y": 26,
+    "width": 267,
+    "height": 309
+  },
+  "anchors": {
+    "grip": {
+      "x": 117,
+      "y": 154
+    },
+    "tip": {
+      "x": 274,
+      "y": 76
+    },
+    "mouth": {
+      "x": 204,
+      "y": 166
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "leather": "#a27152",
+    "shadow": "#6b4b3c",
+    "seam": "#dfaa78",
+    "page": "#e3d3aa",
+    "fold": "#b9a277"
+  },
+  "motions": {},
+  "layer": "front"
+}

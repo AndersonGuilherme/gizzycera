@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="body">
+    <path d="M100 161 C82 195 61 230 74 272 C86 311 145 330 203 331 C264 331 313 310 326 273 C338 226 313 188 301 161 Z" fill="var(--c-leather)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="201" cy="164" rx="102" ry="31" fill="var(--c-shadow)" stroke="var(--c-ink)" stroke-width="4"/>
+  </g>
+  <g id="folded-sheet">
+    <path d="M111 85 L224 31 L277 76 L292 151 L146 188 L125 161 Z" fill="var(--c-page)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M111 85 L128 96 L277 76 L224 31 Z" fill="var(--c-page)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M159 119 L173 196 L125 161 L111 85 Z" fill="var(--c-fold)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M147 112 L270 94" fill="none" stroke="var(--c-fold)" stroke-width="4"/>
+    <path d="M150 122 L280 103" fill="none" stroke="var(--c-fold)" stroke-width="3"/>
+  </g>
+  <g id="drawstring">
+    <path d="M98 162 Q200 205 305 163 L301 182 Q204 224 102 182 Z" fill="var(--c-shadow)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M105 174 Q201 211 299 174" fill="none" stroke="var(--c-seam)" stroke-width="5"/>
+    <path d="M194 195 C167 161 151 186 171 198 Q182 206 200 202 C219 175 248 183 226 201 Q212 210 200 202 Q176 217 165 244" fill="none" stroke="var(--c-seam)" stroke-width="6"/>
+    <path d="M201 202 Q226 216 234 244" fill="none" stroke="var(--c-seam)" stroke-width="6"/>
+    <path d="M91 256 Q109 298 165 307" fill="none" stroke="var(--c-seam)" stroke-width="4"/>
+    <path d="M305 258 Q288 292 252 301" fill="none" stroke="var(--c-seam)" stroke-width="4"/>
+    <path d="M122 218 Q111 235 114 251" fill="none" stroke="var(--c-shadow)" stroke-width="4"/>
+    <path d="M285 216 Q297 236 292 252" fill="none" stroke="var(--c-shadow)" stroke-width="4"/>
+  </g>
+</svg>

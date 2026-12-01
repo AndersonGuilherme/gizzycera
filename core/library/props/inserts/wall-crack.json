@@ -1,0 +1,52 @@
+{
+  "id": "wall-crack",
+  "names": {
+    "pt-BR": "rachadura no muro de Ivo",
+    "en": "crack in Ivo’s wall"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "muro",
+      "tijolo",
+      "rachadura"
+    ],
+    "en": [
+      "wall",
+      "brick",
+      "crack"
+    ]
+  },
+  "size": 0.7,
+  "ground": {
+    "x": 200,
+    "y": 329
+  },
+  "cover": {
+    "x": 29,
+    "y": 48,
+    "width": 342,
+    "height": 283
+  },
+  "anchors": {
+    "tip": {
+      "x": 248,
+      "y": 73
+    },
+    "base": {
+      "x": 175,
+      "y": 296
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "brick": "#af7c64",
+    "mortar": "#77584c",
+    "rim": "#e2af8c",
+    "earth": "#a68c68",
+    "bank": "#745b47",
+    "stone": "#c8a284"
+  },
+  "motions": {},
+  "layer": "front"
+}

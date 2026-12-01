@@ -1,0 +1,57 @@
+{
+  "id": "demons-sketch",
+  "names": {
+    "pt-BR": "esboço dos pontos e bastonetes",
+    "en": "sketch of dots and rods"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "esboço",
+      "pasta",
+      "bastonetes"
+    ],
+    "en": [
+      "sketch",
+      "folder",
+      "rods"
+    ]
+  },
+  "size": 0.34,
+  "ground": {
+    "x": 201,
+    "y": 329
+  },
+  "cover": {
+    "x": 20,
+    "y": 42,
+    "width": 358,
+    "height": 289
+  },
+  "anchors": {
+    "grip": {
+      "x": 344,
+      "y": 246
+    },
+    "sheet": {
+      "x": 246,
+      "y": 177
+    },
+    "tie": {
+      "x": 65,
+      "y": 251
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "leather": "#926950",
+    "rim": "#b88864",
+    "shadow": "#745142",
+    "page": "#e2d0aa",
+    "fold": "#b9a47b",
+    "charcoal": "#5d4a3c",
+    "thread": "#d3ae80"
+  },
+  "motions": {},
+  "layer": "front"
+}

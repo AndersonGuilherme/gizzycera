@@ -1,0 +1,60 @@
+{
+  "id": "mud-map",
+  "names": {
+    "pt-BR": "mapa de Colino na lama",
+    "en": "Colino’s map in the mud"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "curtume",
+      "fossa",
+      "vala",
+      "poço"
+    ],
+    "en": [
+      "tannery",
+      "cesspit",
+      "ditch",
+      "well"
+    ]
+  },
+  "size": 0.5,
+  "ground": {
+    "x": 201,
+    "y": 333
+  },
+  "cover": {
+    "x": 11,
+    "y": 35,
+    "width": 376,
+    "height": 300
+  },
+  "anchors": {
+    "well": {
+      "x": 295,
+      "y": 228
+    },
+    "cesspit": {
+      "x": 109,
+      "y": 209
+    },
+    "tannery": {
+      "x": 114,
+      "y": 103
+    },
+    "ditch": {
+      "x": 208,
+      "y": 221
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "mud": "#8c6d52",
+    "light": "#ecc99a",
+    "groove": "#5b4637",
+    "stick": "#b98b5c"
+  },
+  "motions": {},
+  "layer": "front"
+}

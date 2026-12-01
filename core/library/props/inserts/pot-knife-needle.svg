@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="pot">
+    <path d="M78 177 C12 158 14 236 83 224 L83 207 C38 213 40 181 78 192 Z" fill="var(--c-rim)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M67 179 L83 280 C94 341 285 351 304 285 L324 179 Z" fill="var(--c-copper)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M105 249 Q126 287 165 295" fill="none" stroke="var(--c-rim)" stroke-width="6"/>
+    <path d="M290 253 Q286 286 268 301" fill="none" stroke="var(--c-ink)" stroke-width="5"/>
+    <ellipse cx="195" cy="179" rx="130" ry="49" fill="var(--c-rim)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="195" cy="180" rx="109" ry="34" fill="var(--c-water)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M95 182 Q125 162 170 168" fill="none" stroke="var(--c-steam)" stroke-width="4"/>
+    <path d="M235 191 Q271 193 290 178" fill="none" stroke="var(--c-steam)" stroke-width="4"/>
+  </g>
+  <g id="knife">
+    <path d="M256 91 L276 101 Q263 158 222 186 Q220 152 236 122 Z" fill="var(--c-iron)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M252 97 L276 108 L309 46 Q314 35 300 30 Q291 24 283 33 Z" fill="var(--c-wood)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="284" cy="62" rx="4" ry="5" fill="var(--c-rim)" data-chalk="none"/>
+    <path d="M269 163 Q282 163 293 170" fill="none" stroke="var(--c-steam)" stroke-width="4"/>
+  </g>
+  <g id="needle">
+    <path d="M269 286 L346 236 L372 286 L331 335 L250 334 Z" fill="var(--c-rag)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M261 321 L343 258 Q356 250 359 260 Q358 269 348 272 Z" fill="var(--c-iron)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M348 264 L353 260" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+  </g>
+  <g id="steam">
+    <path d="M123 137 C107 116 147 105 132 82 C121 63 138 50 152 37" fill="none" stroke="var(--c-steam)" stroke-width="6"/>
+    <path d="M176 132 C160 107 200 92 185 69 C173 52 188 35 196 23" fill="none" stroke="var(--c-steam)" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="window">
+    <path d="M55 305 L55 150 C55 85 113 26 199 26 C284 26 343 85 343 150 L343 305 Z" fill="var(--c-stone)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M82 305 L82 154 C82 101 131 56 199 56 C265 56 315 100 315 154 L315 305 Z" fill="var(--c-sky)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M83 218 L127 183 L158 200 L193 175 L231 208 L267 177 L314 198 L314 285 L83 285 Z" fill="var(--c-dusk)" data-chalk="none"/>
+    <path d="M198 56 L198 282" fill="none" stroke="var(--c-shade)" stroke-width="10"/>
+    <path d="M84 152 L312 152" fill="none" stroke="var(--c-shade)" stroke-width="9"/>
+    <path d="M50 286 L348 286 L358 310 L346 330 L52 330 L42 310 Z" fill="var(--c-stone)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M44 311 L355 311" fill="none" stroke="var(--c-shade)" stroke-width="4"/>
+  </g>
+  <g id="candle">
+    <ellipse cx="139" cy="291" rx="45" ry="13" fill="var(--c-shade)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M113 219 L110 283 Q140 296 167 283 L163 219 Z" fill="var(--c-wax)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="138" cy="219" rx="25" ry="7" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M137 219 L138 203" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M138 209 C113 200 125 179 144 159 C141 176 163 194 145 207 Z" fill="var(--c-fire)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M139 205 Q131 196 141 184 Q148 198 139 205 Z" fill="var(--c-light)" data-chalk="none"/>
+    <path d="M155 225 L156 249 Q151 256 147 248 L146 232" fill="none" stroke="var(--c-edge)" stroke-width="4"/>
+  </g>
+</svg>

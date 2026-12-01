@@ -44,6 +44,15 @@ for (const [batch, count] of Object.entries({ a: 13, b: 13, fofo: 6, 'bologna-1'
   });
 }
 
+for (const [batch, count] of Object.entries({ 'bologna-1': 10 })) {
+  test(`every id of the inserts ${batch} sheet is an insert drawing of the library`, async () => {
+    const sheet = JSON.parse(await readFile(fileURLToPath(new URL(`../../../library/sheets/inserts-${batch}.json`, import.meta.url)), 'utf8')) as { ids: string[] };
+    const inserts = new Set(PROP_ASSETS.filter(({ group }) => group === 'inserts').map(({ id }) => id));
+    assert.equal(sheet.ids.length, count);
+    sheet.ids.forEach((id) => assert.ok(inserts.has(id), id));
+  });
+}
+
 test('a kite on the floor stands on the bottom of its drawing, and sways (held or not) around its bridle, where the hand holds it', () => {
   const kite = propAsset('kite')!;
   // its ground is the tail's tip, at the bottom of the drawing: nothing of it goes below the floor but that tip's chalk

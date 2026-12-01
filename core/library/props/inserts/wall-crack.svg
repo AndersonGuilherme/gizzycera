@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="footing">
+    <path d="M56 279 L340 277 L365 310 Q252 331 166 325 L35 316 Z" fill="var(--c-earth)" stroke="var(--c-bank)" stroke-width="4"/>
+  </g>
+  <g id="brickwork">
+    <path d="M67 57 L333 53 L350 294 L49 294 Z" fill="var(--c-brick)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M58 103 L339 98" fill="none" stroke="var(--c-mortar)" stroke-width="5"/>
+    <path d="M55 151 L342 146" fill="none" stroke="var(--c-mortar)" stroke-width="5"/>
+    <path d="M52 200 L344 194" fill="none" stroke="var(--c-mortar)" stroke-width="5"/>
+    <path d="M51 250 L348 243" fill="none" stroke="var(--c-mortar)" stroke-width="5"/>
+    <path d="M126 56 L124 102" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M217 55 L217 100" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M292 54 L295 99" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M166 101 L165 149" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M263 99 L266 147" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M104 151 L101 198" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M213 149 L211 197" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M303 147 L307 195" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M147 198 L146 247" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M259 196 L263 245" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M100 249 L97 294" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M211 246 L214 294" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M309 244 L313 294" fill="none" stroke="var(--c-mortar)" stroke-width="4"/>
+    <path d="M157 292 L187 257 L181 228 L211 201 L200 173 L227 149 L221 121 L244 98 L248 73 L253 101 L235 125 L243 153 L216 176 L228 204 L201 231 L204 260 L189 296 Z" fill="var(--c-rim)" data-chalk="none"/>
+    <path d="M160 294 L191 257 L185 229 L215 201 L204 174 L231 150 L225 122 L247 98 L248 73 L250 99 L232 124 L238 152 L212 175 L224 203 L197 230 L200 258 L182 295 Z" fill="var(--c-ink)" data-chalk="none"/>
+    <path d="M190 250 L157 234 L143 215" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M218 197 L244 188 L260 171" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M228 132 L207 119 L204 107" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+  </g>
+  <g id="loose-mortar">
+    <path d="M133 307 L143 295 L153 309 Z" fill="var(--c-stone)" stroke="var(--c-bank)" stroke-width="3"/>
+    <path d="M186 305 L197 297 L205 311 Z" fill="var(--c-stone)" stroke="var(--c-bank)" stroke-width="3"/>
+    <path d="M216 316 L224 306 L230 312 Z" fill="var(--c-stone)" stroke="var(--c-bank)" stroke-width="3"/>
+  </g>
+</svg>

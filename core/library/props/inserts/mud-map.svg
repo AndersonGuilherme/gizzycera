@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="mud-bed">
+    <path d="M29 93 C49 50 143 36 205 40 C288 36 363 51 378 107 C391 163 371 199 379 245 C383 288 330 324 271 329 C197 327 173 337 98 321 C40 307 10 273 16 216 C19 162 11 132 29 93 Z" fill="var(--c-mud)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M39 100 L54 89" fill="none" stroke="var(--c-groove)" stroke-width="3"/>
+    <path d="M344 130 L359 123" fill="none" stroke="var(--c-groove)" stroke-width="3"/>
+    <path d="M36 244 L51 253" fill="none" stroke="var(--c-groove)" stroke-width="3"/>
+    <path d="M65 281 L77 277" fill="none" stroke="var(--c-groove)" stroke-width="3"/>
+    <path d="M310 302 L325 290" fill="none" stroke="var(--c-groove)" stroke-width="3"/>
+    <path d="M343 279 L356 262" fill="none" stroke="var(--c-groove)" stroke-width="3"/>
+  </g>
+  <g id="scratched-map">
+    <path d="M56 112 L109 72 L167 110 L157 114 L157 153 L67 153 L67 113" fill="none" stroke="var(--c-light)" stroke-width="6"/>
+    <path d="M88 146 L88 122 L109 122 L109 146 Z" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M119 124 L145 119 L138 132 L146 143 L122 139 Z" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <ellipse cx="104" cy="209" rx="43" ry="25" fill="var(--c-groove)" stroke="var(--c-light)" stroke-width="5"/>
+    <path d="M80 209 Q95 199 111 208 Q124 214 133 206" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M115 155 Q111 167 124 180 L154 201 Q176 213 165 230 Q160 243 180 248 L214 248 Q241 248 258 267 L271 295" fill="none" stroke="var(--c-light)" stroke-width="7"/>
+    <path d="M139 154 Q141 166 155 175 L176 188 Q199 204 193 219 Q192 225 209 226 Q240 225 263 244" fill="none" stroke="var(--c-light)" stroke-width="6"/>
+    <ellipse cx="293" cy="221" rx="41" ry="24" fill="var(--c-groove)" stroke="var(--c-light)" stroke-width="6"/>
+    <ellipse cx="293" cy="221" rx="24" ry="12" fill="var(--c-mud)" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M252 223 L256 245 Q293 278 329 245 L334 221" fill="none" stroke="var(--c-light)" stroke-width="5"/>
+    <path d="M275 245 L277 255" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M309 244 L307 255" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M253 219 L253 185 L292 164 L334 184 L334 219" fill="none" stroke="var(--c-light)" stroke-width="5"/>
+    <path d="M294 168 L294 206" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+  </g>
+  <g id="twig">
+    <path d="M207 229 L355 73 Q364 67 369 74 Q370 79 364 85 L226 224 Z" fill="var(--c-stick)" stroke="var(--c-ink)" stroke-width="4"/>
+  </g>
+</svg>

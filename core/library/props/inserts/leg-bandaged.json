@@ -1,0 +1,56 @@
+{
+  "id": "leg-bandaged",
+  "names": {
+    "pt-BR": "perna em repouso com curativo",
+    "en": "resting leg with a bandage"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "perna",
+      "curativo",
+      "pano"
+    ],
+    "en": [
+      "leg",
+      "bandage",
+      "cloth"
+    ]
+  },
+  "size": 0.55,
+  "ground": {
+    "x": 198,
+    "y": 315
+  },
+  "cover": {
+    "x": 15,
+    "y": 58,
+    "width": 371,
+    "height": 259
+  },
+  "anchors": {
+    "bandage": {
+      "x": 213,
+      "y": 174
+    },
+    "heel": {
+      "x": 334,
+      "y": 283
+    },
+    "tip": {
+      "x": 359,
+      "y": 311
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "skin": "#bf8a67",
+    "shade": "#9d694f",
+    "cloth": "#e5d6b6",
+    "fold": "#a88e6c",
+    "tunic": "#746953",
+    "hem": "#a99872"
+  },
+  "motions": {},
+  "layer": "front"
+}

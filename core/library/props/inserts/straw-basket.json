@@ -1,0 +1,53 @@
+{
+  "id": "straw-basket",
+  "names": {
+    "pt-BR": "cesto com palha socada",
+    "en": "basket packed with straw"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "cesto",
+      "palha",
+      "maçã"
+    ],
+    "en": [
+      "basket",
+      "straw",
+      "apple"
+    ]
+  },
+  "size": 0.36,
+  "ground": {
+    "x": 200,
+    "y": 333
+  },
+  "cover": {
+    "x": 41,
+    "y": 27,
+    "width": 318,
+    "height": 308
+  },
+  "anchors": {
+    "grip": {
+      "x": 312,
+      "y": 175
+    },
+    "straw": {
+      "x": 208,
+      "y": 184
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "wicker": "#a6794f",
+    "wood": "#754e39",
+    "straw": "#dfb968",
+    "chaff": "#f1d388",
+    "apple": "#ae5448",
+    "light": "#c76d53",
+    "leaf": "#667650"
+  },
+  "motions": {},
+  "layer": "front"
+}

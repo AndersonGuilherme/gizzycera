@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="lifted-apples">
+    <path d="M101 104 Q119 80 273 78 L302 106 Q248 140 109 131 Z" fill="var(--c-wood)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M115 72 C113 47 136 44 149 54 C166 42 187 57 182 80 C179 102 166 111 149 103 C132 113 114 93 115 72 Z" fill="var(--c-apple)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M150 57 Q149 42 157 33" fill="none" stroke="var(--c-ink)" stroke-width="5"/>
+    <path d="M153 47 Q166 25 186 34 Q181 51 153 47 Z" fill="var(--c-leaf)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M178 68 C180 47 200 42 218 54 C234 43 256 56 253 78 C252 104 232 120 218 111 C195 121 176 94 178 68 Z" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M219 56 Q222 42 214 36" fill="none" stroke="var(--c-ink)" stroke-width="5"/>
+    <path d="M246 82 C250 63 269 57 284 68 C301 61 318 75 313 94 C308 117 295 125 277 118 C257 122 243 103 246 82 Z" fill="var(--c-apple)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M284 70 Q282 55 291 48" fill="none" stroke="var(--c-ink)" stroke-width="5"/>
+  </g>
+  <g id="wicker">
+    <path d="M55 178 L83 288 C97 342 305 347 319 287 L345 178 Z" fill="var(--c-wicker)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M79 216 Q97 283 108 311" fill="none" stroke="var(--c-wood)" stroke-width="4"/>
+    <path d="M111 216 Q122 283 140 311" fill="none" stroke="var(--c-wood)" stroke-width="4"/>
+    <path d="M149 216 Q157 283 171 311" fill="none" stroke="var(--c-wood)" stroke-width="4"/>
+    <path d="M190 216 Q195 283 200 311" fill="none" stroke="var(--c-wood)" stroke-width="4"/>
+    <path d="M231 216 Q226 283 231 311" fill="none" stroke="var(--c-wood)" stroke-width="4"/>
+    <path d="M270 216 Q265 283 262 311" fill="none" stroke="var(--c-wood)" stroke-width="4"/>
+    <path d="M310 216 Q295 283 292 311" fill="none" stroke="var(--c-wood)" stroke-width="4"/>
+    <path d="M69 235 Q200 288 330 235" fill="none" stroke="var(--c-wood)" stroke-width="6"/>
+    <path d="M77 263 Q200 313 324 263" fill="none" stroke="var(--c-wood)" stroke-width="6"/>
+    <path d="M89 291 Q202 336 313 290" fill="none" stroke="var(--c-wood)" stroke-width="5"/>
+    <ellipse cx="200" cy="179" rx="153" ry="51" fill="var(--c-wood)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M62 178 Q83 156 105 165 Q115 146 139 156 Q157 139 176 152 Q193 137 210 153 Q233 138 253 154 Q284 145 298 167 Q320 162 337 181 Q318 216 200 221 Q94 219 62 178 Z" fill="var(--c-straw)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M79 181 Q122 164 164 171" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M110 197 L166 183" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M142 207 Q177 191 218 187" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M170 165 L216 176" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M204 207 L251 190" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M221 167 Q258 166 281 183" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M258 202 L309 188" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M278 170 L320 180" fill="none" stroke="var(--c-chaff)" stroke-width="4"/>
+    <path d="M83 187 L126 182 L143 171" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+    <path d="M116 203 L160 192 L186 192" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+    <path d="M158 162 L186 171 L216 170" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+    <path d="M175 214 L206 203 L233 202" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+    <path d="M217 180 L243 175 L265 186" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+    <path d="M264 196 L287 181 L310 181" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+    <path d="M47 180 C58 205 121 227 199 229 C279 228 344 209 353 181" fill="none" stroke="var(--c-ink)" stroke-width="7"/>
+    <path d="M74 207 Q196 263 325 207" fill="none" stroke="var(--c-wicker)" stroke-width="6"/>
+  </g>
+</svg>

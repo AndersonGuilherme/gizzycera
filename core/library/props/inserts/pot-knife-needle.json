@@ -1,0 +1,67 @@
+{
+  "id": "pot-knife-needle",
+  "names": {
+    "pt-BR": "panela, faca e agulha",
+    "en": "pot, knife and needle"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "panela",
+      "faca",
+      "agulha",
+      "fervura"
+    ],
+    "en": [
+      "pot",
+      "knife",
+      "needle",
+      "boiling"
+    ]
+  },
+  "size": 0.42,
+  "ground": {
+    "x": 205,
+    "y": 338
+  },
+  "cover": {
+    "x": 25,
+    "y": 19,
+    "width": 352,
+    "height": 321
+  },
+  "anchors": {
+    "grip": {
+      "x": 48,
+      "y": 199
+    },
+    "knife-grip": {
+      "x": 286,
+      "y": 64
+    },
+    "knife-tip": {
+      "x": 222,
+      "y": 186
+    },
+    "needle-eye": {
+      "x": 351,
+      "y": 263
+    },
+    "needle-tip": {
+      "x": 260,
+      "y": 324
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "copper": "#a46c50",
+    "rim": "#c49770",
+    "iron": "#c2c4b3",
+    "wood": "#754c37",
+    "water": "#778d88",
+    "steam": "#f1dec0",
+    "rag": "#d5be99"
+  },
+  "motions": {},
+  "layer": "front"
+}

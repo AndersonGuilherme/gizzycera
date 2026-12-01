@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="resting-leg">
+    <path d="M39 76 C78 60 124 71 164 104 C195 130 216 137 249 155 C277 169 302 193 324 210 C340 219 350 222 365 220 C378 219 386 229 379 246 C366 274 369 305 350 311 C333 317 325 304 326 285 Q326 268 308 260 C267 242 226 221 195 208 C155 194 122 178 89 162 Q55 153 27 139 Z" fill="var(--c-skin)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M74 151 Q160 185 192 195 C237 215 277 238 309 247 Q337 256 340 285 Q343 297 353 299" fill="none" stroke="var(--c-shade)" stroke-width="5"/>
+    <path d="M25 67 Q75 54 125 76 L156 98 Q144 127 123 146 L94 172 Q55 157 20 147 Z" fill="var(--c-tunic)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M136 90 Q121 123 88 160" fill="none" stroke="var(--c-hem)" stroke-width="6"/>
+    <path d="M46 85 Q72 75 110 89" fill="none" stroke="var(--c-hem)" stroke-width="4"/>
+  </g>
+  <g id="linen-bandage">
+    <path d="M169 109 Q205 127 239 146 Q255 152 266 164 Q250 188 231 224 Q196 212 177 205 Q149 196 133 183 Q155 144 169 109 Z" fill="var(--c-cloth)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M183 118 Q181 143 149 191" fill="none" stroke="var(--c-fold)" stroke-width="4"/>
+    <path d="M202 129 Q187 163 170 201" fill="none" stroke="var(--c-fold)" stroke-width="4"/>
+    <path d="M221 139 Q214 163 190 208" fill="none" stroke="var(--c-fold)" stroke-width="4"/>
+    <path d="M243 150 Q230 172 213 216" fill="none" stroke="var(--c-fold)" stroke-width="4"/>
+    <path d="M211 154 Q212 141 225 146 Q242 148 244 157 Q235 166 222 163 Q213 170 211 154 Z" fill="var(--c-cloth)" stroke="var(--c-fold)" stroke-width="4"/>
+    <path d="M222 161 Q247 170 253 188 L238 191 Q229 174 217 167 Z" fill="var(--c-cloth)" stroke="var(--c-fold)" stroke-width="4"/>
+  </g>
+</svg>

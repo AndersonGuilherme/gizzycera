@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360">
+  <g id="opened-folder">
+    <path d="M28 95 L174 64 L201 78 L339 62 L373 296 L214 326 L180 309 L25 320 Z" fill="var(--c-leather)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M29 115 L176 90 L193 298 L29 304 Z" fill="var(--c-rim)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M177 75 Q193 192 204 313" fill="none" stroke="var(--c-shadow)" stroke-width="7"/>
+    <path d="M43 124 L43 289 L162 273" fill="none" stroke="var(--c-shadow)" stroke-width="4"/>
+    <path d="M53 260 C91 229 110 249 83 270 Q65 282 52 266 C24 254 19 280 44 293" fill="none" stroke="var(--c-thread)" stroke-width="5"/>
+  </g>
+  <g id="parchment">
+    <path d="M144 75 L316 47 L351 272 L200 300 L169 280 Z" fill="var(--c-fold)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M147 67 L310 52 L337 248 L314 276 L174 294 Z" fill="var(--c-page)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M337 248 L310 253 L314 276 Z" fill="var(--c-fold)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M161 84 L171 144" fill="none" stroke="var(--c-fold)" stroke-width="3"/>
+    <path d="M188 274 L273 262" fill="none" stroke="var(--c-fold)" stroke-width="3"/>
+  </g>
+  <g id="dots-and-rods">
+    <ellipse cx="199" cy="120" rx="6" ry="6" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="218" cy="109" rx="4" ry="4" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="224" cy="129" rx="5" ry="5" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="246" cy="117" rx="4" ry="4" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="274" cy="136" rx="6" ry="6" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="206" cy="165" rx="5" ry="5" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="195" cy="181" rx="4" ry="4" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="214" cy="188" rx="6" ry="6" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="233" cy="178" rx="4" ry="4" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="278" cy="182" rx="5" ry="5" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="299" cy="196" rx="6" ry="6" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="256" cy="226" rx="5" ry="5" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="237" cy="242" rx="4" ry="4" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="219" cy="225" rx="5" ry="5" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="260" cy="247" rx="4" ry="4" fill="var(--c-charcoal)" data-chalk="none"/>
+    <ellipse cx="299" cy="226" rx="4" ry="4" fill="var(--c-charcoal)" data-chalk="none"/>
+    <path d="M264 103 L281 109" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+    <path d="M190 150 L204 142" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+    <path d="M238 151 Q248 144 259 145" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+    <path d="M282 156 L295 163" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+    <path d="M238 203 L253 193" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+    <path d="M268 209 L281 215" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+    <path d="M198 207 L204 219" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+    <path d="M277 239 L291 247" fill="none" stroke="var(--c-charcoal)" stroke-width="8"/>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "id": "window-candle",
+  "names": {
+    "pt-BR": "vela votiva na janela",
+    "en": "votive candle at the window"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "vela",
+      "janela",
+      "devoção"
+    ],
+    "en": [
+      "candle",
+      "window",
+      "devotion"
+    ]
+  },
+  "size": 0.44,
+  "ground": {
+    "x": 199,
+    "y": 332
+  },
+  "cover": {
+    "x": 37,
+    "y": 22,
+    "width": 326,
+    "height": 312
+  },
+  "anchors": {
+    "flame": {
+      "x": 139,
+      "y": 180
+    },
+    "wick": {
+      "x": 137,
+      "y": 210
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "stone": "#a48f73",
+    "shade": "#766756",
+    "sky": "#777f7c",
+    "dusk": "#a5a29b",
+    "edge": "#c0a17a",
+    "wax": "#e1c79b",
+    "fire": "#e6a753",
+    "light": "#f1d899"
+  },
+  "motions": {},
+  "layer": "front"
+}

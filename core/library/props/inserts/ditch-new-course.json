@@ -1,0 +1,58 @@
+{
+  "id": "ditch-new-course",
+  "names": {
+    "pt-BR": "novo curso da vala",
+    "en": "ditch diverted from the well"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "vala",
+      "desvio",
+      "poço"
+    ],
+    "en": [
+      "ditch",
+      "diversion",
+      "well"
+    ]
+  },
+  "size": 0.62,
+  "ground": {
+    "x": 197,
+    "y": 333
+  },
+  "cover": {
+    "x": 13,
+    "y": 37,
+    "width": 374,
+    "height": 298
+  },
+  "anchors": {
+    "well": {
+      "x": 109,
+      "y": 191
+    },
+    "old-course": {
+      "x": 173,
+      "y": 220
+    },
+    "new-course": {
+      "x": 287,
+      "y": 265
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "earth": "#a68c68",
+    "bank": "#745b47",
+    "water": "#668985",
+    "ripple": "#bcd2bd",
+    "stone": "#ad9b80",
+    "brick": "#af7c64",
+    "mortar": "#77584c",
+    "dry": "#cdb28b"
+  },
+  "motions": {},
+  "layer": "front"
+}

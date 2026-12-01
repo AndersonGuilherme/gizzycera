@@ -1,0 +1,56 @@
+{
+  "id": "foot-on-floor",
+  "names": {
+    "pt-BR": "pé apoiado no chão",
+    "en": "foot planted on the floor"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "pé",
+      "apoio",
+      "recuperação"
+    ],
+    "en": [
+      "foot",
+      "weight",
+      "recovery"
+    ]
+  },
+  "size": 0.42,
+  "ground": {
+    "x": 205,
+    "y": 324
+  },
+  "cover": {
+    "x": 16,
+    "y": 19,
+    "width": 369,
+    "height": 307
+  },
+  "anchors": {
+    "heel": {
+      "x": 118,
+      "y": 291
+    },
+    "tip": {
+      "x": 329,
+      "y": 283
+    },
+    "ankle": {
+      "x": 146,
+      "y": 220
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "skin": "#bf8a67",
+    "shade": "#9d694f",
+    "cloth": "#e5d6b6",
+    "fold": "#a88e6c",
+    "stone": "#8f8070",
+    "seam": "#61554d"
+  },
+  "motions": {},
+  "layer": "front"
+}
