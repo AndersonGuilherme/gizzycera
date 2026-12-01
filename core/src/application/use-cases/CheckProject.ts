@@ -6,6 +6,7 @@ import type { RigCatalog } from '../ports/RigCatalog.ts';
 import type { SceneLibrary } from '../ports/SceneLibrary.ts';
 import { presenterFrameRule, scenarioFrameRule } from './check/characterRules.ts';
 import { beatRule, firstSceneRule, presenterRule, storyOpeningRule } from './check/scriptRules.ts';
+import { crowdBeatRule } from './check/crowdRules.ts';
 import { presenterCoverRule, scenarioCoverRule } from './check/coverRules.ts';
 import { elementIdRule, stageReferenceRule } from './check/elementRules.ts';
 import { handRule } from './check/handRules.ts';
@@ -70,7 +71,7 @@ export class CheckProject {
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
         handlingBeforeEntranceRule, cutsOffWarningRule, ...musicRules.warnings, contactWarningRule, contactTimingWarnings(stage),
-        partLengthRule, partChangedRule, episodeBlocksRule, outsideLinesRule,
+        partLengthRule, partChangedRule, episodeBlocksRule, outsideLinesRule, crowdBeatRule,
       ],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies)],
     };
