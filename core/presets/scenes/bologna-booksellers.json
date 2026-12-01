@@ -1,0 +1,35 @@
+{
+  "name": "rua dos livreiros em Bolonha",
+  "description": "Livros e cadernos ficam expostos sob um toldo na rua de Bolonha.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bologna-street",
+      "colors": {
+        "skyTop": "#afc5c4",
+        "skyBottom": "#f2d6ae",
+        "canvas": "#aa6a54"
+      }
+    },
+    "characters": [],
+    "props": [
+      {
+        "prop": "bookseller-stall",
+        "position": {
+          "x": 0.77,
+          "y": 0.68
+        },
+        "scale": 0.42,
+        "layer": "behind",
+        "colors": {
+          "rust": "#708373"
+        }
+      }
+    ],
+    "crowd": {
+      "preset": "street",
+      "look": "medieval",
+      "density": 0.42
+    }
+  }
+}

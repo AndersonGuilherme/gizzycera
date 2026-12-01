@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 94">
+  <path d="M16 10 H109 Q117 10 117 18 V76 Q117 84 109 85 H16 Q8 85 8 77 V19 Q8 10 16 10Z" fill="var(--c-case)" stroke="var(--c-edge)" stroke-width="2.8"/>
+  <rect x="11" y="11" width="103" height="71" rx="6" fill="var(--c-bezel)" data-chalk="none"/>
+  <rect x="18" y="17" width="90" height="59" rx="2.5" fill="var(--c-screen)" data-chalk="none"/>
+</svg>

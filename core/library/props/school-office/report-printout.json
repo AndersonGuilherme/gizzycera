@@ -1,0 +1,44 @@
+{
+  "id": "report-printout",
+  "names": {
+    "pt-BR": "relatório impresso",
+    "en": "report printout"
+  },
+  "group": "school-office",
+  "tags": {
+    "pt-BR": [
+      "relatório",
+      "papel"
+    ],
+    "en": [
+      "report",
+      "paper"
+    ]
+  },
+  "size": 0.16,
+  "ground": {
+    "x": 50,
+    "y": 122
+  },
+  "cover": {
+    "x": 10,
+    "y": 7,
+    "width": 80,
+    "height": 118
+  },
+  "anchors": {
+    "grip": {
+      "x": 21,
+      "y": 79
+    }
+  },
+  "colors": {
+    "paper": "#e8e2ce",
+    "rear": "#cbc3ad",
+    "edge": "#777568",
+    "mark": "#8b9b95",
+    "pale": "#b7baa8"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 115">
+  <path d="M33 19 H56 L56 38 Q57 44 65 51 Q72 57 72 67 V94 Q72 106 61 106 H28 Q16 106 16 95 V66 Q16 57 25 50 Q33 43 33 38Z" fill="var(--c-glass)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <path d="M18 63 Q32 68 44 63 Q58 59 70 63 V94 Q70 104 61 104 H28 Q18 104 18 95Z" fill="var(--c-water)" data-chalk="none"/>
+  <path d="M25 60 Q23 66 23 74 V95" fill="none" stroke="var(--c-light)" stroke-width="2.8"/>
+  <path d="M31 11 Q31 8 36 8 H53 Q58 8 58 11 V24 H31Z" fill="var(--c-seal)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <path d="M32 20 H57 V26 H32Z" fill="var(--c-band)" stroke="var(--c-edge)" stroke-width="1.5"/>
+  <rect x="29" y="72" width="31" height="20" rx="1.5" fill="var(--c-label)" data-chalk="none"/>
+  <circle cx="36" cy="82" r="2.2" fill="var(--c-marks)" data-chalk="none"/>
+  <path d="M41 82 L45 78 L49 82 L45 86Z" fill="var(--c-marks)" data-chalk="none"/>
+  <path d="M53 78 L57 85 H51Z" fill="var(--c-marks)" data-chalk="none"/>
+</svg>

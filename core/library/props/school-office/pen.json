@@ -1,0 +1,48 @@
+{
+  "id": "pen",
+  "names": {
+    "pt-BR": "caneta",
+    "en": "pen"
+  },
+  "group": "school-office",
+  "tags": {
+    "pt-BR": [
+      "caneta",
+      "escrita"
+    ],
+    "en": [
+      "pen",
+      "writing"
+    ]
+  },
+  "size": 0.083,
+  "ground": {
+    "x": 58,
+    "y": 53
+  },
+  "cover": {
+    "x": 7,
+    "y": 8,
+    "width": 104,
+    "height": 46
+  },
+  "anchors": {
+    "grip": {
+      "x": 47,
+      "y": 36
+    },
+    "tip": {
+      "x": 9,
+      "y": 52
+    }
+  },
+  "colors": {
+    "ink": "#4b5e64",
+    "barrel": "#667e81",
+    "light": "#a3b4ac",
+    "metal": "#aaa69b",
+    "edge": "#434d50"
+  },
+  "motions": {},
+  "layer": "front"
+}

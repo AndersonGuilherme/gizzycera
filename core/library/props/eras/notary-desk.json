@@ -1,0 +1,47 @@
+{
+  "id": "notary-desk",
+  "names": {
+    "pt-BR": "mesa do tabelião",
+    "en": "notary desk"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "tabelião",
+      "pórtico"
+    ],
+    "en": [
+      "notary",
+      "portico"
+    ]
+  },
+  "size": 0.51,
+  "ground": {
+    "x": 108,
+    "y": 136
+  },
+  "cover": {
+    "x": 8,
+    "y": 21,
+    "width": 199,
+    "height": 117
+  },
+  "anchors": {
+    "surface": {
+      "x": 108,
+      "y": 62
+    }
+  },
+  "colors": {
+    "wood": "#a1704e",
+    "side": "#7c523e",
+    "edge": "#533e34",
+    "grain": "#bd9167",
+    "paper": "#e3cda6",
+    "wax": "#9f5852",
+    "ink": "#48454a",
+    "quill": "#ede0ba"
+  },
+  "motions": {},
+  "layer": "front"
+}

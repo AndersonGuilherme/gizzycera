@@ -38,4 +38,6 @@ export const BOLOGNA_SCENE_NAMES_EN = {
   'archive-day': 'municipal archive by daylight',
   'archive-reading': 'archive reading room',
   'lab-dawn': 'laboratory at dawn',
+  'bologna-notary-portico': 'notary under the Bologna portico',
+  'bologna-booksellers': 'Bologna booksellers’ street',
 } as const;

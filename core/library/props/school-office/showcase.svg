@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 161 141">
+  <path d="M12 98 L32 84 H149 V120 L132 133 H12Z" fill="var(--c-base)" stroke="var(--c-dark)" stroke-width="3"/>
+  <path d="M132 99 L149 86 V120 L132 133Z" fill="var(--c-dark)" data-chalk="none"/>
+  <path d="M12 98 H132 L149 85" fill="none" stroke="var(--c-dark)" stroke-width="2.5"/>
+  <path d="M22 119 H120" fill="none" stroke="var(--c-dark)" stroke-width="2.5"/>
+  <path d="M10 25 L31 11 H150 L132 25 V96 H10Z" fill="var(--c-glass)" stroke="var(--c-frame)" stroke-width="2.5"/>
+  <path d="M132 25 L150 11 V83 L132 96Z" fill="var(--c-side)" stroke="var(--c-frame)" stroke-width="2.5"/>
+  <path d="M20 85 L39 73 H126 L117 90 H19Z" fill="var(--c-side)" data-chalk="none"/>
+  <path d="M64 82 L74 71 H91 L99 82Z" fill="var(--c-dark)" data-chalk="none"/>
+  <path d="M79 66 H87 L87 79 Q83 82 79 79Z" fill="var(--c-brass)" stroke="var(--c-dark)" stroke-width="1.5"/>
+  <path d="M64 43 L101 42 Q105 42 104 47 V66 Q104 71 100 71 H65 Q61 71 61 67 V47 Q61 43 64 43Z" fill="var(--c-brass)" stroke="var(--c-dark)" stroke-width="1.8"/>
+  <path d="M64 46 H100" fill="none" stroke="var(--c-rim)" stroke-width="1.5"/>
+  <path d="M66 68 H99" fill="none" stroke="var(--c-rim)" stroke-width="1.5"/>
+  <circle cx="81" cy="56" r="8.5" fill="var(--c-dark)" data-chalk="none"/>
+  <circle cx="81" cy="56" r="6.5" fill="var(--c-lens)" data-chalk="none"/>
+  <path d="M94 39 H97 V57 H94Z" fill="var(--c-rim)" stroke="var(--c-dark)" stroke-width="1.2"/>
+  <path d="M91 38 Q95 36 100 38 V41 H91Z" fill="var(--c-rim)" stroke="var(--c-dark)" stroke-width="1.2"/>
+  <path d="M77 55 Q78 52 81 52" fill="none" stroke="var(--c-glint)" stroke-width="2.6"/>
+  <path d="M20 37 L37 30" fill="none" stroke="var(--c-glint)" stroke-width="2.6"/>
+  <path d="M19 48 L51 34" fill="none" stroke="var(--c-glint)" stroke-width="2.6"/>
+  <path d="M115 83 L128 77" fill="none" stroke="var(--c-glint)" stroke-width="2.6"/>
+</svg>

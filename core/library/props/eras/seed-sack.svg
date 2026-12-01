@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 119">
+  <path d="M34 36 L25 13 Q36 6 47 12 Q66 5 82 13 L73 35 Q83 53 91 76 Q100 99 84 106 Q58 115 26 106 Q9 103 12 85 Q16 59 34 36Z" fill="var(--c-sack)" stroke="var(--c-edge)" stroke-width="2.7"/>
+  <path d="M73 36 Q82 53 90 76 Q98 98 84 105 Q70 110 53 109 Q78 98 76 76 Q75 49 67 41Z" fill="var(--c-shade)" data-chalk="none"/>
+  <path d="M24 96 Q18 76 33 52" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  <path d="M30 18 L40 31" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  <path d="M72 18 L64 30" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  <path d="M33 33 Q55 40 75 32 L75 39 Q55 45 32 39Z" fill="var(--c-tie)" stroke="var(--c-edge)" stroke-width="1.5"/>
+  <path d="M53 39 Q67 42 65 48 Q61 53 53 39 Q49 54 42 50 Q38 45 53 39Z" fill="none" stroke="var(--c-tie)" stroke-width="2"/>
+  <path d="M54 41 L61 57" fill="none" stroke="var(--c-tie)" stroke-width="2"/>
+  <path d="M53 42 L49 59" fill="none" stroke="var(--c-tie)" stroke-width="2"/>
+  <ellipse cx="53" cy="18" rx="19" ry="5" fill="var(--c-shade)" data-chalk="none"/>
+  <ellipse cx="47" cy="18" rx="5" ry="2.6" fill="var(--c-seed)" data-chalk="none"/>
+  <ellipse cx="58" cy="17" rx="4" ry="2.8" fill="var(--c-seed)" data-chalk="none"/>
+</svg>

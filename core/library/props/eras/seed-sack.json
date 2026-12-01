@@ -1,0 +1,49 @@
+{
+  "id": "seed-sack",
+  "names": {
+    "pt-BR": "saco de sementes",
+    "en": "seed sack"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "sementes",
+      "roça"
+    ],
+    "en": [
+      "seeds",
+      "field"
+    ]
+  },
+  "size": 0.29,
+  "ground": {
+    "x": 54,
+    "y": 110
+  },
+  "cover": {
+    "x": 10,
+    "y": 6,
+    "width": 86,
+    "height": 106
+  },
+  "anchors": {
+    "grip": {
+      "x": 53,
+      "y": 37
+    },
+    "mouth": {
+      "x": 53,
+      "y": 21
+    }
+  },
+  "colors": {
+    "sack": "#bd9c70",
+    "shade": "#937656",
+    "light": "#d5bb8e",
+    "edge": "#665042",
+    "tie": "#79604b",
+    "seed": "#a27247"
+  },
+  "motions": {},
+  "layer": "front"
+}

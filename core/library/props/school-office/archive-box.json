@@ -1,0 +1,44 @@
+{
+  "id": "archive-box",
+  "names": {
+    "pt-BR": "caixa de arquivo",
+    "en": "archive box"
+  },
+  "group": "school-office",
+  "tags": {
+    "pt-BR": [
+      "arquivo",
+      "documentos"
+    ],
+    "en": [
+      "archive",
+      "documents"
+    ]
+  },
+  "size": 0.265,
+  "ground": {
+    "x": 69,
+    "y": 98
+  },
+  "cover": {
+    "x": 8,
+    "y": 8,
+    "width": 129,
+    "height": 92
+  },
+  "anchors": {
+    "grip": {
+      "x": 47,
+      "y": 48
+    }
+  },
+  "colors": {
+    "kraft": "#bb9f77",
+    "top": "#d8bf95",
+    "side": "#947c60",
+    "edge": "#655747",
+    "label": "#ede2cb"
+  },
+  "motions": {},
+  "layer": "front"
+}

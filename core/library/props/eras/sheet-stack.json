@@ -1,0 +1,43 @@
+{
+  "id": "sheet-stack",
+  "names": {
+    "pt-BR": "pilha de folhas",
+    "en": "stack of sheets"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "papel",
+      "oficina-escola"
+    ],
+    "en": [
+      "paper",
+      "workshop school"
+    ]
+  },
+  "size": 0.105,
+  "ground": {
+    "x": 74,
+    "y": 67
+  },
+  "cover": {
+    "x": 8,
+    "y": 9,
+    "width": 135,
+    "height": 60
+  },
+  "anchors": {
+    "grip": {
+      "x": 25,
+      "y": 43
+    }
+  },
+  "colors": {
+    "paper": "#eeddb9",
+    "side": "#c9af84",
+    "pale": "#f5e6c6",
+    "edge": "#83694f"
+  },
+  "motions": {},
+  "layer": "front"
+}

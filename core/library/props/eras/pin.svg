@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 62">
+  <path d="M9 53 L72 15 L76 19 L19 50 Z" fill="var(--c-steel)" stroke="var(--c-edge)" stroke-width="1.6"/>
+  <path d="M24 45 L69 18" fill="none" stroke="var(--c-light)" stroke-width="1.5"/>
+  <ellipse cx="77" cy="15" rx="8" ry="6" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="1.8"/>
+  <path d="M73 14 Q77 11 81 13" fill="none" stroke="var(--c-light)" stroke-width="1.6"/>
+</svg>

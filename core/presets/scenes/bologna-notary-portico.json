@@ -1,0 +1,27 @@
+{
+  "name": "pórtico do tabelião em Bolonha",
+  "description": "Uma mesa com pena e papel selado fica junto ao pórtico de Bolonha.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bologna-street",
+      "colors": {
+        "skyTop": "#bdcace",
+        "skyBottom": "#f0dbba",
+        "paving": "#a08b80"
+      }
+    },
+    "characters": [],
+    "props": [
+      {
+        "prop": "notary-desk",
+        "position": {
+          "x": 0.2,
+          "y": 0.68
+        },
+        "scale": 0.52,
+        "layer": "behind"
+      }
+    ]
+  }
+}

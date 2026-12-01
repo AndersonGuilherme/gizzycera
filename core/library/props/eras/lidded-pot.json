@@ -1,0 +1,48 @@
+{
+  "id": "lidded-pot",
+  "names": {
+    "pt-BR": "pote de conserva com tampa",
+    "en": "lidded preserve pot"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "conserva",
+      "cerâmica"
+    ],
+    "en": [
+      "preserves",
+      "pottery"
+    ]
+  },
+  "size": 0.225,
+  "ground": {
+    "x": 53,
+    "y": 103
+  },
+  "cover": {
+    "x": 9,
+    "y": 8,
+    "width": 85,
+    "height": 97
+  },
+  "anchors": {
+    "grip": {
+      "x": 77,
+      "y": 54
+    },
+    "lid": {
+      "x": 52,
+      "y": 16
+    }
+  },
+  "colors": {
+    "clay": "#b77b5e",
+    "shade": "#945b47",
+    "light": "#d8a884",
+    "edge": "#63463e",
+    "slip": "#d5bc93"
+  },
+  "motions": {},
+  "layer": "front"
+}

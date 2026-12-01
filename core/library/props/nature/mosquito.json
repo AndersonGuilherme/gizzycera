@@ -1,0 +1,51 @@
+{
+  "id": "mosquito",
+  "names": {
+    "pt-BR": "mosquito",
+    "en": "mosquito"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "inseto",
+      "vala"
+    ],
+    "en": [
+      "insect",
+      "ditch"
+    ]
+  },
+  "size": 0.071,
+  "ground": {
+    "x": 66,
+    "y": 83
+  },
+  "cover": {
+    "x": 9,
+    "y": 0,
+    "width": 103,
+    "height": 85
+  },
+  "anchors": {
+    "tip": {
+      "x": 109,
+      "y": 37
+    }
+  },
+  "colors": {
+    "ink": "#4b3936",
+    "wing": "#c1cec6",
+    "vein": "#787f78",
+    "body": "#86644e"
+  },
+  "motions": {
+    "flutter": {
+      "parts": [
+        "rear-wing",
+        "front-wing"
+      ]
+    }
+  },
+  "travel": "flutter",
+  "layer": "front"
+}

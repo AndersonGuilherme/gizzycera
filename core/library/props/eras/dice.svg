@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 73">
+  <path d="M7 25 L33 15 L56 29 L31 40Z" fill="var(--c-bone)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M7 25 L31 40 V64 L8 49Z" fill="var(--c-face)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M31 40 L56 29 L55 53 L31 64Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="31" cy="27" rx="4" ry="2.6" fill="var(--c-dots)" data-chalk="none"/>
+  <path d="M58 20 L82 9 L105 24 L81 35Z" fill="var(--c-bone)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M58 20 L81 35 V58 L58 44Z" fill="var(--c-face)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M81 35 L105 24 V48 L81 58Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M60 20 L82 11 L103 24 L81 33Z" fill="var(--c-bone)" data-chalk="none"/>
+  <ellipse cx="75" cy="18" rx="3" ry="2" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="82" cy="22" rx="3" ry="2" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="89" cy="26" rx="3" ry="2" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="14" cy="37" rx="2.6" ry="3.2" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="24" cy="52" rx="2.6" ry="3.2" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="38" cy="44" rx="2.3" ry="2.8" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="49" cy="39" rx="2.3" ry="2.8" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="38" cy="54" rx="2.3" ry="2.8" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="49" cy="49" rx="2.3" ry="2.8" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="64" cy="31" rx="2.2" ry="2.9" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="75" cy="46" rx="2.2" ry="2.9" fill="var(--c-dots)" data-chalk="none"/>
+  <ellipse cx="92" cy="41" rx="2.6" ry="3.2" fill="var(--c-dots)" data-chalk="none"/>
+</svg>

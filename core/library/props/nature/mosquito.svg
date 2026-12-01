@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96">
+  <path d="M67 45 L45 39 L23 49 L11 64" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+  <path d="M66 49 L38 57 L29 75 L14 78" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+  <path d="M70 51 L52 66 L60 82" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+  <path d="M71 47 L88 55 L103 52" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+  <path d="M70 50 L84 65 L77 83" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+  <path d="M71 46 L88 44 L99 61 L109 63" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+  <g id="rear-wing" data-pivot="67 45">
+    <path d="M67 45 Q61 24 42 14 Q24 6 27 20 Q33 35 67 45Z" fill="var(--c-wing)" stroke="var(--c-vein)" stroke-width="2"/>
+    <path d="M32 16 Q47 20 63 41" fill="none" stroke="var(--c-vein)" stroke-width="1.4"/>
+  </g>
+  <g id="front-wing" data-pivot="67 44">
+    <path d="M67 44 Q70 18 53 10 Q42 5 46 19 Q49 30 67 44Z" fill="var(--c-wing)" stroke="var(--c-vein)" stroke-width="2"/>
+    <path d="M51 13 L63 38" fill="none" stroke="var(--c-vein)" stroke-width="1.4"/>
+  </g>
+  <g id="body">
+    <path d="M77 43 L87 31 L94 29" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+    <path d="M78 44 L92 41 L109 37" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+    <path d="M75 44 Q69 50 57 52 Q42 56 35 53 Q42 47 57 44 Q67 41 75 44Z" fill="var(--c-body)" stroke="var(--c-ink)" stroke-width="2"/>
+    <circle cx="76" cy="44" r="5" fill="var(--c-ink)" data-chalk="none"/>
+  </g>
+</svg>

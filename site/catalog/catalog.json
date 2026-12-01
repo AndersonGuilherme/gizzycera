@@ -1757,6 +1757,52 @@
   },
   {
     "kind": "prop",
+    "id": "bookseller-stall",
+    "names": {
+      "pt-BR": "banca de livreiros",
+      "en": "bookseller stall"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "livros",
+        "pórtico"
+      ],
+      "en": [
+        "books",
+        "portico"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "edge",
+      "dark",
+      "linen",
+      "rust",
+      "shade",
+      "pages",
+      "green"
+    ],
+    "palette": {
+      "wood": "#a47552",
+      "edge": "#564035",
+      "dark": "#744d40",
+      "linen": "#cead7d",
+      "rust": "#a65f4b",
+      "shade": "#b28965",
+      "pages": "#e8d4ac",
+      "green": "#667b68"
+    },
+    "size": 0.82,
+    "thumb": "thumbs/prop/bookseller-stall.webp?v=7ca5116f29"
+  },
+  {
+    "kind": "prop",
     "id": "bowl-covered",
     "names": {
       "pt-BR": "tigela coberta",
@@ -2077,6 +2123,44 @@
   },
   {
     "kind": "prop",
+    "id": "clay-clod",
+    "names": {
+      "pt-BR": "torrão de argila",
+      "en": "clay clod"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "argila",
+        "roça"
+      ],
+      "en": [
+        "clay",
+        "field"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "clay",
+      "dark",
+      "light",
+      "edge"
+    ],
+    "palette": {
+      "clay": "#a06a50",
+      "dark": "#774d40",
+      "light": "#c38c65",
+      "edge": "#5d443b"
+    },
+    "size": 0.136,
+    "thumb": "thumbs/prop/clay-clod.webp?v=9733ca7d49"
+  },
+  {
+    "kind": "prop",
     "id": "coin-purse",
     "names": {
       "pt-BR": "bolsa de moedas",
@@ -2288,6 +2372,46 @@
     },
     "size": 0.19,
     "thumb": "thumbs/prop/crooked-gauges.webp?v=48fa1f90ef"
+  },
+  {
+    "kind": "prop",
+    "id": "dice",
+    "names": {
+      "pt-BR": "dados de osso",
+      "en": "bone dice"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "dados",
+        "jogo"
+      ],
+      "en": [
+        "dice",
+        "game"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "bone",
+      "face",
+      "side",
+      "edge",
+      "dots"
+    ],
+    "palette": {
+      "bone": "#ded0ad",
+      "face": "#c1a684",
+      "side": "#9a7f65",
+      "edge": "#614c40",
+      "dots": "#594740"
+    },
+    "size": 0.099,
+    "thumb": "thumbs/prop/dice.webp?v=fe6a2a826c"
   },
   {
     "kind": "prop",
@@ -2651,6 +2775,46 @@
   },
   {
     "kind": "prop",
+    "id": "lidded-pot",
+    "names": {
+      "pt-BR": "pote de conserva com tampa",
+      "en": "lidded preserve pot"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "conserva",
+        "cerâmica"
+      ],
+      "en": [
+        "preserves",
+        "pottery"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "clay",
+      "shade",
+      "light",
+      "edge",
+      "slip"
+    ],
+    "palette": {
+      "clay": "#b77b5e",
+      "shade": "#945b47",
+      "light": "#d8a884",
+      "edge": "#63463e",
+      "slip": "#d5bc93"
+    },
+    "size": 0.225,
+    "thumb": "thumbs/prop/lidded-pot.webp?v=a70b9d1183"
+  },
+  {
+    "kind": "prop",
     "id": "metal-pile",
     "names": {
       "pt-BR": "pilha de discos metálicos",
@@ -2694,6 +2858,52 @@
     },
     "size": 0.2,
     "thumb": "thumbs/prop/metal-pile.webp?v=b24c3ad291"
+  },
+  {
+    "kind": "prop",
+    "id": "notary-desk",
+    "names": {
+      "pt-BR": "mesa do tabelião",
+      "en": "notary desk"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "tabelião",
+        "pórtico"
+      ],
+      "en": [
+        "notary",
+        "portico"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "side",
+      "edge",
+      "grain",
+      "paper",
+      "wax",
+      "ink",
+      "quill"
+    ],
+    "palette": {
+      "wood": "#a1704e",
+      "side": "#7c523e",
+      "edge": "#533e34",
+      "grain": "#bd9167",
+      "paper": "#e3cda6",
+      "wax": "#9f5852",
+      "ink": "#48454a",
+      "quill": "#ede0ba"
+    },
+    "size": 0.51,
+    "thumb": "thumbs/prop/notary-desk.webp?v=62707f6e30"
   },
   {
     "kind": "prop",
@@ -2770,6 +2980,44 @@
     },
     "size": 0.23,
     "thumb": "thumbs/prop/physician-satchel.webp?v=f67874532d"
+  },
+  {
+    "kind": "prop",
+    "id": "pin",
+    "names": {
+      "pt-BR": "alfinete",
+      "en": "pin"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "metal",
+        "costura"
+      ],
+      "en": [
+        "metal",
+        "sewing"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "steel",
+      "edge",
+      "brass",
+      "light"
+    ],
+    "palette": {
+      "steel": "#a2a5a1",
+      "edge": "#505458",
+      "brass": "#c19b62",
+      "light": "#e7d7aa"
+    },
+    "size": 0.059,
+    "thumb": "thumbs/prop/pin.webp?v=b2961135de"
   },
   {
     "kind": "prop",
@@ -2942,6 +3190,86 @@
     },
     "size": 0.78,
     "thumb": "thumbs/prop/screw-press.webp?v=edf724dd1a"
+  },
+  {
+    "kind": "prop",
+    "id": "seed-sack",
+    "names": {
+      "pt-BR": "saco de sementes",
+      "en": "seed sack"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "sementes",
+        "roça"
+      ],
+      "en": [
+        "seeds",
+        "field"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "sack",
+      "shade",
+      "light",
+      "edge",
+      "tie",
+      "seed"
+    ],
+    "palette": {
+      "sack": "#bd9c70",
+      "shade": "#937656",
+      "light": "#d5bb8e",
+      "edge": "#665042",
+      "tie": "#79604b",
+      "seed": "#a27247"
+    },
+    "size": 0.29,
+    "thumb": "thumbs/prop/seed-sack.webp?v=1deadae3f4"
+  },
+  {
+    "kind": "prop",
+    "id": "sheet-stack",
+    "names": {
+      "pt-BR": "pilha de folhas",
+      "en": "stack of sheets"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "papel",
+        "oficina-escola"
+      ],
+      "en": [
+        "paper",
+        "workshop school"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "paper",
+      "side",
+      "pale",
+      "edge"
+    ],
+    "palette": {
+      "paper": "#eeddb9",
+      "side": "#c9af84",
+      "pale": "#f5e6c6",
+      "edge": "#83694f"
+    },
+    "size": 0.105,
+    "thumb": "thumbs/prop/sheet-stack.webp?v=f7a5c3ef6a"
   },
   {
     "kind": "prop",
@@ -3779,6 +4107,46 @@
   },
   {
     "kind": "prop",
+    "id": "mosquito",
+    "names": {
+      "pt-BR": "mosquito",
+      "en": "mosquito"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "inseto",
+        "vala"
+      ],
+      "en": [
+        "insect",
+        "ditch"
+      ]
+    },
+    "motions": [
+      "flutter"
+    ],
+    "colors": [
+      "ink",
+      "wing",
+      "vein",
+      "body"
+    ],
+    "palette": {
+      "ink": "#4b3936",
+      "wing": "#c1cec6",
+      "vein": "#787f78",
+      "body": "#86644e"
+    },
+    "size": 0.071,
+    "thumb": "thumbs/prop/mosquito.webp?v=a34d8ed972"
+  },
+  {
+    "kind": "prop",
     "id": "rock",
     "names": {
       "pt-BR": "pedra",
@@ -3856,6 +4224,134 @@
     },
     "size": 1.5,
     "thumb": "thumbs/prop/tree.webp?v=230b2405db"
+  },
+  {
+    "kind": "prop",
+    "id": "analyzer",
+    "names": {
+      "pt-BR": "analisador de bancada",
+      "en": "bench analyzer"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "análise",
+        "laboratório"
+      ],
+      "en": [
+        "analysis",
+        "laboratory"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "shell",
+      "top",
+      "side",
+      "edge",
+      "panel",
+      "signal",
+      "tray",
+      "knob"
+    ],
+    "palette": {
+      "shell": "#c0c4b5",
+      "top": "#dce0cd",
+      "side": "#8e9d94",
+      "edge": "#515e5e",
+      "panel": "#607a79",
+      "signal": "#aac3a9",
+      "tray": "#778b85",
+      "knob": "#b18c69"
+    },
+    "size": 0.36,
+    "thumb": "thumbs/prop/analyzer.webp?v=9b2f04d63c"
+  },
+  {
+    "kind": "prop",
+    "id": "archive-box",
+    "names": {
+      "pt-BR": "caixa de arquivo",
+      "en": "archive box"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "arquivo",
+        "documentos"
+      ],
+      "en": [
+        "archive",
+        "documents"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "kraft",
+      "top",
+      "side",
+      "edge",
+      "label"
+    ],
+    "palette": {
+      "kraft": "#bb9f77",
+      "top": "#d8bf95",
+      "side": "#947c60",
+      "edge": "#655747",
+      "label": "#ede2cb"
+    },
+    "size": 0.265,
+    "thumb": "thumbs/prop/archive-box.webp?v=8b046aefe6"
+  },
+  {
+    "kind": "prop",
+    "id": "backpack",
+    "names": {
+      "pt-BR": "mochila",
+      "en": "backpack"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "mochila",
+        "viagem"
+      ],
+      "en": [
+        "backpack",
+        "travel"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "fabric",
+      "shade",
+      "seam",
+      "edge",
+      "trim",
+      "metal"
+    ],
+    "palette": {
+      "fabric": "#677e78",
+      "shade": "#526864",
+      "seam": "#a2aca0",
+      "edge": "#394e4d",
+      "trim": "#af8965",
+      "metal": "#d5c6a6"
+    },
+    "size": 0.34,
+    "thumb": "thumbs/prop/backpack.webp?v=919443b988"
   },
   {
     "kind": "prop",
@@ -3980,6 +4476,46 @@
   },
   {
     "kind": "prop",
+    "id": "pen",
+    "names": {
+      "pt-BR": "caneta",
+      "en": "pen"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "caneta",
+        "escrita"
+      ],
+      "en": [
+        "pen",
+        "writing"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "barrel",
+      "light",
+      "metal",
+      "edge"
+    ],
+    "palette": {
+      "ink": "#4b5e64",
+      "barrel": "#667e81",
+      "light": "#a3b4ac",
+      "metal": "#aaa69b",
+      "edge": "#434d50"
+    },
+    "size": 0.083,
+    "thumb": "thumbs/prop/pen.webp?v=451f3c787b"
+  },
+  {
+    "kind": "prop",
     "id": "phone",
     "names": {
       "pt-BR": "celular",
@@ -4017,6 +4553,178 @@
     },
     "size": 0.1,
     "thumb": "thumbs/prop/phone.webp?v=4d605a7c2c"
+  },
+  {
+    "kind": "prop",
+    "id": "report-printout",
+    "names": {
+      "pt-BR": "relatório impresso",
+      "en": "report printout"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "relatório",
+        "papel"
+      ],
+      "en": [
+        "report",
+        "paper"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "paper",
+      "rear",
+      "edge",
+      "mark",
+      "pale"
+    ],
+    "palette": {
+      "paper": "#e8e2ce",
+      "rear": "#cbc3ad",
+      "edge": "#777568",
+      "mark": "#8b9b95",
+      "pale": "#b7baa8"
+    },
+    "size": 0.16,
+    "thumb": "thumbs/prop/report-printout.webp?v=909b8cb16b"
+  },
+  {
+    "kind": "prop",
+    "id": "sample-flask",
+    "names": {
+      "pt-BR": "frasco lacrado de amostra",
+      "en": "sealed sample flask"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "amostra",
+        "laboratório"
+      ],
+      "en": [
+        "sample",
+        "laboratory"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "glass",
+      "water",
+      "edge",
+      "seal",
+      "band",
+      "label",
+      "marks",
+      "light"
+    ],
+    "palette": {
+      "glass": "#b8cdcb",
+      "water": "#88aca9",
+      "edge": "#586c6d",
+      "seal": "#70817e",
+      "band": "#ae785a",
+      "label": "#ece0c6",
+      "marks": "#766b5c",
+      "light": "#e1e5d8"
+    },
+    "size": 0.19,
+    "thumb": "thumbs/prop/sample-flask.webp?v=60c33d3a5d"
+  },
+  {
+    "kind": "prop",
+    "id": "showcase",
+    "names": {
+      "pt-BR": "vitrine da placa de lente",
+      "en": "lens plate display case"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "vitrine",
+        "lente"
+      ],
+      "en": [
+        "display case",
+        "lens"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "glass",
+      "side",
+      "frame",
+      "glint",
+      "base",
+      "dark",
+      "brass",
+      "rim",
+      "lens"
+    ],
+    "palette": {
+      "glass": "#c1d3c8",
+      "side": "#9db6ad",
+      "frame": "#667972",
+      "glint": "#e1e8d9",
+      "base": "#a68569",
+      "dark": "#745d52",
+      "brass": "#bc9a60",
+      "rim": "#d6b57b",
+      "lens": "#7eaaa8"
+    },
+    "size": 0.49,
+    "thumb": "thumbs/prop/showcase.webp?v=3ec198494c"
+  },
+  {
+    "kind": "prop",
+    "id": "tablet",
+    "names": {
+      "pt-BR": "tablet",
+      "en": "tablet"
+    },
+    "group": "school-office",
+    "groupNames": {
+      "pt-BR": "escola e escritório",
+      "en": "school and office"
+    },
+    "tags": {
+      "pt-BR": [
+        "tela",
+        "arquivo"
+      ],
+      "en": [
+        "screen",
+        "archive"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "case",
+      "bezel",
+      "screen",
+      "edge"
+    ],
+    "palette": {
+      "case": "#6c7878",
+      "bezel": "#3e4849",
+      "screen": "#8a9e9b",
+      "edge": "#363e40"
+    },
+    "size": 0.235,
+    "thumb": "thumbs/prop/tablet.webp?v=14ca5cac10"
   },
   {
     "kind": "prop",
@@ -7423,6 +8131,30 @@
   },
   {
     "kind": "scene",
+    "id": "bologna-booksellers",
+    "names": {
+      "pt-BR": "rua dos livreiros em Bolonha",
+      "en": "Bologna booksellers’ street"
+    },
+    "group": "bologna-street",
+    "groupNames": {
+      "pt-BR": "rua de Bolonha",
+      "en": "Bologna street"
+    },
+    "tags": {
+      "pt-BR": [
+        "Livros e cadernos ficam expostos sob um toldo na rua de Bolonha.",
+        "rua de Bolonha"
+      ],
+      "en": [
+        "Bologna street"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/bologna-booksellers.webp?v=2a17fc1745"
+  },
+  {
+    "kind": "scene",
     "id": "bologna-market-morning",
     "names": {
       "pt-BR": "mercado de Bolonha pela manhã",
@@ -7444,6 +8176,30 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/bologna-market-morning.webp?v=35a984f06c"
+  },
+  {
+    "kind": "scene",
+    "id": "bologna-notary-portico",
+    "names": {
+      "pt-BR": "pórtico do tabelião em Bolonha",
+      "en": "notary under the Bologna portico"
+    },
+    "group": "bologna-street",
+    "groupNames": {
+      "pt-BR": "rua de Bolonha",
+      "en": "Bologna street"
+    },
+    "tags": {
+      "pt-BR": [
+        "Uma mesa com pena e papel selado fica junto ao pórtico de Bolonha.",
+        "rua de Bolonha"
+      ],
+      "en": [
+        "Bologna street"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/bologna-notary-portico.webp?v=5f98d35de9"
   },
   {
     "kind": "scene",
@@ -8577,7 +9333,7 @@
       ]
     },
     "colors": [],
-    "thumb": "thumbs/scene/school-1280-day.webp?v=9964663c34"
+    "thumb": "thumbs/scene/school-1280-day.webp?v=6181678fa3"
   },
   {
     "kind": "scene",
@@ -8601,7 +9357,7 @@
       ]
     },
     "colors": [],
-    "thumb": "thumbs/scene/school-1280-night.webp?v=88c5254731"
+    "thumb": "thumbs/scene/school-1280-night.webp?v=3981916e61"
   },
   {
     "kind": "interaction",

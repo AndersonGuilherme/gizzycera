@@ -52,6 +52,15 @@
           "cover": "#90624e",
           "pages": "#e7d8b6"
         }
+      },
+      {
+        "prop": "sheet-stack",
+        "position": {
+          "x": 0.2,
+          "y": 0.64
+        },
+        "scale": 0.5,
+        "layer": "behind"
       }
     ]
   }

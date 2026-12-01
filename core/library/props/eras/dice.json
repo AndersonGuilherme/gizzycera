@@ -1,0 +1,44 @@
+{
+  "id": "dice",
+  "names": {
+    "pt-BR": "dados de osso",
+    "en": "bone dice"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "dados",
+      "jogo"
+    ],
+    "en": [
+      "dice",
+      "game"
+    ]
+  },
+  "size": 0.099,
+  "ground": {
+    "x": 56,
+    "y": 64
+  },
+  "cover": {
+    "x": 4,
+    "y": 7,
+    "width": 104,
+    "height": 59
+  },
+  "anchors": {
+    "grip": {
+      "x": 49,
+      "y": 39
+    }
+  },
+  "colors": {
+    "bone": "#ded0ad",
+    "face": "#c1a684",
+    "side": "#9a7f65",
+    "edge": "#614c40",
+    "dots": "#594740"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "analyzer",
+  "names": {
+    "pt-BR": "analisador de bancada",
+    "en": "bench analyzer"
+  },
+  "group": "school-office",
+  "tags": {
+    "pt-BR": [
+      "análise",
+      "laboratório"
+    ],
+    "en": [
+      "analysis",
+      "laboratory"
+    ]
+  },
+  "size": 0.36,
+  "ground": {
+    "x": 73,
+    "y": 99
+  },
+  "cover": {
+    "x": 8,
+    "y": 9,
+    "width": 135,
+    "height": 92
+  },
+  "anchors": {
+    "sample": {
+      "x": 106,
+      "y": 73
+    },
+    "screen": {
+      "x": 54,
+      "y": 35
+    }
+  },
+  "colors": {
+    "shell": "#c0c4b5",
+    "top": "#dce0cd",
+    "side": "#8e9d94",
+    "edge": "#515e5e",
+    "panel": "#607a79",
+    "signal": "#aac3a9",
+    "tray": "#778b85",
+    "knob": "#b18c69"
+  },
+  "motions": {},
+  "layer": "front"
+}

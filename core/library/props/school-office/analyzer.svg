@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 108">
+  <path d="M20 85 H38 V99 H17Z" fill="var(--c-edge)" data-chalk="none"/>
+  <path d="M111 85 H130 L134 99 H113Z" fill="var(--c-edge)" data-chalk="none"/>
+  <path d="M10 33 L30 11 H123 L140 35 V96 H10Z" fill="var(--c-shell)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M11 33 L30 11 H123 L139 33Z" fill="var(--c-top)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <path d="M15 34 H134 L127 58 H19Z" fill="var(--c-side)" data-chalk="none"/>
+  <path d="M25 25 H82 L77 49 H24Z" fill="var(--c-panel)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <rect x="87" y="60" width="41" height="29" rx="4" fill="var(--c-tray)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="107" cy="75" rx="11" ry="6" fill="var(--c-edge)" data-chalk="none"/>
+  <ellipse cx="107" cy="73" rx="8" ry="4" fill="var(--c-side)" data-chalk="none"/>
+  <path d="M23 81 H56" fill="none" stroke="var(--c-side)" stroke-width="2.3"/>
+  <path d="M23 87 H49" fill="none" stroke="var(--c-side)" stroke-width="2.3"/>
+  <circle cx="101" cy="42" r="3.5" fill="var(--c-signal)" stroke="var(--c-edge)" stroke-width="1.4"/>
+  <circle cx="114" cy="42" r="4.5" fill="var(--c-knob)" stroke="var(--c-edge)" stroke-width="1.4"/>
+</svg>

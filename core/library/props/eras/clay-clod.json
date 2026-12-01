@@ -1,0 +1,43 @@
+{
+  "id": "clay-clod",
+  "names": {
+    "pt-BR": "torrão de argila",
+    "en": "clay clod"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "argila",
+      "roça"
+    ],
+    "en": [
+      "clay",
+      "field"
+    ]
+  },
+  "size": 0.136,
+  "ground": {
+    "x": 51,
+    "y": 67
+  },
+  "cover": {
+    "x": 7,
+    "y": 10,
+    "width": 91,
+    "height": 59
+  },
+  "anchors": {
+    "grip": {
+      "x": 55,
+      "y": 39
+    }
+  },
+  "colors": {
+    "clay": "#a06a50",
+    "dark": "#774d40",
+    "light": "#c38c65",
+    "edge": "#5d443b"
+  },
+  "motions": {},
+  "layer": "front"
+}

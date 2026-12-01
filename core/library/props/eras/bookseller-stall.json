@@ -1,0 +1,47 @@
+{
+  "id": "bookseller-stall",
+  "names": {
+    "pt-BR": "banca de livreiros",
+    "en": "bookseller stall"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "livros",
+      "pórtico"
+    ],
+    "en": [
+      "books",
+      "portico"
+    ]
+  },
+  "size": 0.82,
+  "ground": {
+    "x": 101,
+    "y": 166
+  },
+  "cover": {
+    "x": 6,
+    "y": 5,
+    "width": 192,
+    "height": 163
+  },
+  "anchors": {
+    "surface": {
+      "x": 100,
+      "y": 106
+    }
+  },
+  "colors": {
+    "wood": "#a47552",
+    "edge": "#564035",
+    "dark": "#744d40",
+    "linen": "#cead7d",
+    "rust": "#a65f4b",
+    "shade": "#b28965",
+    "pages": "#e8d4ac",
+    "green": "#667b68"
+  },
+  "motions": {},
+  "layer": "front"
+}

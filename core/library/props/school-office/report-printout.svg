@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99 130">
+  <path d="M13 19 L76 9 L88 114 L21 121Z" fill="var(--c-rear)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M12 12 L78 18 L82 100 Q79 110 67 122 L15 115Z" fill="var(--c-paper)" stroke="var(--c-edge)" stroke-width="2.3"/>
+  <path d="M67 122 L66 103 L82 100Z" fill="var(--c-rear)" stroke="var(--c-edge)" stroke-width="1.7"/>
+  <path d="M24 31 L61 34" fill="none" stroke="var(--c-pale)" stroke-width="2.7"/>
+  <path d="M24 40 L50 42" fill="none" stroke="var(--c-pale)" stroke-width="2.7"/>
+  <path d="M25 48 L70 52" fill="none" stroke="var(--c-pale)" stroke-width="2.7"/>
+  <path d="M27 98 L54 100" fill="none" stroke="var(--c-pale)" stroke-width="2.7"/>
+  <path d="M27 59 L70 62 L71 87 L28 84Z" fill="none" stroke="var(--c-pale)" stroke-width="1.8"/>
+  <path d="M32 78 L42 73 L50 76 L57 67 L66 70" fill="none" stroke="var(--c-mark)" stroke-width="2.6"/>
+</svg>

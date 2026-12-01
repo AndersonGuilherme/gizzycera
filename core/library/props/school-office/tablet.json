@@ -1,0 +1,43 @@
+{
+  "id": "tablet",
+  "names": {
+    "pt-BR": "tablet",
+    "en": "tablet"
+  },
+  "group": "school-office",
+  "tags": {
+    "pt-BR": [
+      "tela",
+      "arquivo"
+    ],
+    "en": [
+      "screen",
+      "archive"
+    ]
+  },
+  "size": 0.235,
+  "ground": {
+    "x": 63,
+    "y": 85
+  },
+  "cover": {
+    "x": 6,
+    "y": 8,
+    "width": 113,
+    "height": 79
+  },
+  "anchors": {
+    "grip": {
+      "x": 13,
+      "y": 62
+    }
+  },
+  "colors": {
+    "case": "#6c7878",
+    "bezel": "#3e4849",
+    "screen": "#8a9e9b",
+    "edge": "#363e40"
+  },
+  "motions": {},
+  "layer": "front"
+}

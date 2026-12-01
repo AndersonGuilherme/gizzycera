@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 145">
+  <path d="M31 67 H47 L44 132 L30 136 Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M167 69 H184 L188 136 L173 132Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M39 111 L177 108 V118 L39 122Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <path d="M21 63 L196 61 L194 84 L23 86Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M10 63 L33 44 L181 43 L204 60 L205 69 L11 72Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M12 63 L202 60" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <path d="M53 75 L159 73" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <path d="M36 93 L36 123" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <path d="M179 92 L182 123" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <path d="M62 47 L118 46 L129 60 L53 61Z" fill="var(--c-paper)" stroke="var(--c-edge)" stroke-width="1.6"/>
+  <path d="M59 57 Q70 54 78 55" fill="none" stroke="var(--c-grain)" stroke-width="1.6"/>
+  <path d="M84 52 L111 51" fill="none" stroke="var(--c-grain)" stroke-width="1.6"/>
+  <ellipse cx="111" cy="56" rx="6" ry="3" fill="var(--c-wax)" data-chalk="none"/>
+  <path d="M151 41 H165 L170 49 Q160 56 147 51Z" fill="var(--c-ink)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M158 46 L174 23 Q178 33 169 39Z" fill="var(--c-quill)" stroke="var(--c-edge)" stroke-width="1.8"/>
+</svg>

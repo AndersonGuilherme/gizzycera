@@ -1,0 +1,47 @@
+{
+  "id": "pin",
+  "names": {
+    "pt-BR": "alfinete",
+    "en": "pin"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "metal",
+      "costura"
+    ],
+    "en": [
+      "metal",
+      "sewing"
+    ]
+  },
+  "size": 0.059,
+  "ground": {
+    "x": 45,
+    "y": 54
+  },
+  "cover": {
+    "x": 7,
+    "y": 8,
+    "width": 79,
+    "height": 47
+  },
+  "anchors": {
+    "grip": {
+      "x": 77,
+      "y": 15
+    },
+    "tip": {
+      "x": 9,
+      "y": 53
+    }
+  },
+  "colors": {
+    "steel": "#a2a5a1",
+    "edge": "#505458",
+    "brass": "#c19b62",
+    "light": "#e7d7aa"
+  },
+  "motions": {},
+  "layer": "front"
+}
