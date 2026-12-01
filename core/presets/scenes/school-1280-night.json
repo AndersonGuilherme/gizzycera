@@ -1,0 +1,73 @@
+{
+  "name": "oficina-escola de 1280 à noite",
+  "description": "O banco, o baú e o livro ficam em penumbra nas laterais da sala.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "workshop-school",
+      "colors": {
+        "ceiling": "#373443",
+        "timber": "#635152",
+        "wallTop": "#56546b",
+        "wall": "#817283",
+        "lime": "#a49299",
+        "board": "#88706d",
+        "shelfShade": "#504653",
+        "sky": "#4e5f7a",
+        "light": "#a7a8ba",
+        "floorFar": "#796772",
+        "floor": "#5e515f",
+        "seam": "#51434f",
+        "palaceBrick": "#776578",
+        "palaceShade": "#574b60",
+        "palaceTrim": "#9b8393",
+        "palaceOpening": "#463f56",
+        "brick": "#7a5a5c",
+        "clay": "#7c5650"
+      }
+    },
+    "characters": [],
+    "props": [
+      {
+        "prop": "bench",
+        "position": {
+          "x": 0.15,
+          "y": 0.7
+        },
+        "scale": 0.6,
+        "layer": "behind",
+        "colors": {
+          "wood": "#946848",
+          "iron": "#5c514b"
+        }
+      },
+      {
+        "prop": "treasure-chest",
+        "position": {
+          "x": 0.86,
+          "y": 0.7
+        },
+        "scale": 0.5,
+        "layer": "behind",
+        "colors": {
+          "wood": "#805943",
+          "metal": "#695c54",
+          "gold": "#b29769"
+        }
+      },
+      {
+        "prop": "book",
+        "position": {
+          "x": 0.15,
+          "y": 0.64
+        },
+        "scale": 0.55,
+        "layer": "behind",
+        "colors": {
+          "cover": "#90624e",
+          "pages": "#e7d8b6"
+        }
+      }
+    ]
+  }
+}

@@ -13,6 +13,8 @@ const EXTRA_FILES: Readonly<Record<string, readonly string[]>> = {
   'medieval-house': ['houseParts'],
   'medieval-workshop': ['workshopParts'],
   'medieval-study': ['studyParts'],
+  'bologna-square': ['bolognaPalace', 'bolognaPortico', 'bolognaTowers', 'bolognaMarket'],
+  'workshop-school': ['bolognaPalace', 'workshopSchoolParts'],
 };
 
 // Every `colors.<name>` the drawing of a background reads (`layer.colors.fog` included).

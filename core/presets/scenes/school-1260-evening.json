@@ -1,0 +1,19 @@
+{
+  "name": "oficina-escola de 1260 ao entardecer",
+  "description": "A sala ainda vazia recebe a luz baixa da janela voltada para o palácio.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "workshop-school",
+      "colors": {
+        "wallTop": "#bfa591",
+        "wall": "#ddc2a2",
+        "sky": "#dcb692",
+        "light": "#f2c180",
+        "floorFar": "#ab8c75",
+        "floor": "#8c6e61"
+      }
+    },
+    "characters": []
+  }
+}

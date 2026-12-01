@@ -1,0 +1,20 @@
+{
+  "name": "oficina à noite",
+  "description": "À noite, a luz da forja alcança a bancada e a bigorna da oficina.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "medieval-workshop",
+      "colors": {
+        "ceiling": "#2d252b",
+        "wallTop": "#38303a",
+        "wall": "#594950",
+        "daylight": "#696981",
+        "floorFar": "#6a5357",
+        "floor": "#4e4149",
+        "glow": "#f4a064"
+      }
+    },
+    "characters": []
+  }
+}

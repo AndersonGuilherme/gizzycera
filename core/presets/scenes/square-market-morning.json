@@ -1,0 +1,15 @@
+{
+  "name": "praça de Bolonha pela manhã",
+  "description": "A banca de Ivo abre junto à praça. Ao fundo, dois guardas ficam à porta do palácio de tijolos.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bologna-square",
+      "colors": {
+        "skyTop": "#a7c7d0",
+        "skyBottom": "#f4dcb2"
+      }
+    },
+    "characters": []
+  }
+}

@@ -3,6 +3,7 @@ import { ancientEgypt } from './ancient-egypt.tsx';
 import { ancientRome } from './ancient-rome.tsx';
 import { arcade } from './arcade.tsx';
 import { bathroom } from './bathroom.tsx';
+import { bolognaSquare } from './bologna-square.tsx';
 import { bolognaStreet } from './bologna-street.tsx';
 import { busInterior } from './bus-interior.tsx';
 import { busStop } from './bus-stop.tsx';
@@ -33,6 +34,7 @@ import { tvStudio } from './tv-studio.tsx';
 import type { ColorsOf, VectorBackgroundModel } from './VectorBackgroundModel.ts';
 import { victorianStreet } from './victorian-street.tsx';
 import { village } from './village.tsx';
+import { workshopSchool } from './workshop-school.tsx';
 
 /**
  * The vector backgrounds by name: every name of the domain list has its drawing, and each drawing reads exactly the
@@ -72,4 +74,6 @@ export const backgroundRegistry: { readonly [B in VectorBackground]: VectorBackg
   'medieval-house': medievalHouse,
   'medieval-workshop': medievalWorkshop,
   'medieval-study': medievalStudy,
+  'bologna-square': bolognaSquare,
+  'workshop-school': workshopSchool,
 };

@@ -1,0 +1,24 @@
+import type { CatalogNames } from '../../application/ports/Catalog.ts';
+
+// The catalog names of the Bologna settings ("A cópia de 1250"), beside `catalogNames.ts`: the backgrounds in both
+// languages and the English names of their scene presets.
+
+const names = (portuguese: string, english: string): CatalogNames => ({ 'pt-BR': portuguese, en: english });
+
+export const BOLOGNA_BACKGROUND_NAMES = {
+  'bologna-square': names('praça de Bolonha', 'Bologna square'),
+  'workshop-school': names('oficina-escola', 'workshop school'),
+} as const;
+
+export const BOLOGNA_SCENE_NAMES_EN = {
+  'bologna-portico-rain': 'Bologna portico in the rain',
+  'square-market-morning': 'Bologna square on market morning',
+  'square-after-market': 'Bologna square after market',
+  'house-tanners-day': 'tanners’ house by daylight',
+  'workshop-noon': 'workshop at noon',
+  'workshop-night': 'workshop at night',
+  'school-1260-evening': 'workshop school in 1260 at dusk',
+  'school-1260-night': 'workshop school in 1260 at night',
+  'school-1280-day': 'workshop school in 1280 by daylight',
+  'school-1280-night': 'workshop school in 1280 at night',
+} as const;

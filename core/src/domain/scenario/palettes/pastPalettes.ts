@@ -1,3 +1,4 @@
+import { BOLOGNA_PALETTES } from './bolognaPalettes.ts';
 import { MEDIEVAL_PALETTES } from './medievalPalettes.ts';
 
 /** The settings of the past: the named colors of each vector background (its default palette). */
@@ -135,4 +136,5 @@ export const PAST_PALETTES = {
     foreground: '#3d2a2a',
   },
   ...MEDIEVAL_PALETTES,
+  ...BOLOGNA_PALETTES,
 } as const;

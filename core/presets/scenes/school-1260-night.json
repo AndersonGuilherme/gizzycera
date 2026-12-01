@@ -1,0 +1,31 @@
+{
+  "name": "oficina-escola de 1260 à noite",
+  "description": "A oficina-escola vazia aguarda seus primeiros móveis. O palácio aparece na penumbra pela janela.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "workshop-school",
+      "colors": {
+        "ceiling": "#373443",
+        "timber": "#635152",
+        "wallTop": "#56546b",
+        "wall": "#817283",
+        "lime": "#a49299",
+        "board": "#88706d",
+        "shelfShade": "#504653",
+        "sky": "#4e5f7a",
+        "light": "#a7a8ba",
+        "floorFar": "#796772",
+        "floor": "#5e515f",
+        "seam": "#51434f",
+        "palaceBrick": "#776578",
+        "palaceShade": "#574b60",
+        "palaceTrim": "#9b8393",
+        "palaceOpening": "#463f56",
+        "brick": "#7a5a5c",
+        "clay": "#7c5650"
+      }
+    },
+    "characters": []
+  }
+}

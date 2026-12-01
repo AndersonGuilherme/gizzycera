@@ -1,0 +1,19 @@
+{
+  "name": "praça de Bolonha depois da feira",
+  "description": "A banca está recolhida. O sol baixo aquece os tijolos do palácio.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bologna-square",
+      "colors": {
+        "skyTop": "#8492ab",
+        "skyBottom": "#e2b389",
+        "palaceBrick": "#ad705c",
+        "pavingFar": "#bba28e",
+        "paving": "#927889",
+        "canvas": "#6b4a3a"
+      }
+    },
+    "characters": []
+  }
+}

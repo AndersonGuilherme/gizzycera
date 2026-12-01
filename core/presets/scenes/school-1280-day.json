@@ -1,0 +1,58 @@
+{
+  "name": "oficina-escola de 1280 durante o dia",
+  "description": "O banco, o baú de documentos e o livro ocupam as laterais da oficina-escola.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "workshop-school",
+      "colors": {
+        "sky": "#c7dada",
+        "wall": "#e9ddc6",
+        "light": "#f7e0ae"
+      }
+    },
+    "characters": [],
+    "props": [
+      {
+        "prop": "bench",
+        "position": {
+          "x": 0.15,
+          "y": 0.7
+        },
+        "scale": 0.6,
+        "layer": "behind",
+        "colors": {
+          "wood": "#946848",
+          "iron": "#5c514b"
+        }
+      },
+      {
+        "prop": "treasure-chest",
+        "position": {
+          "x": 0.86,
+          "y": 0.7
+        },
+        "scale": 0.5,
+        "layer": "behind",
+        "colors": {
+          "wood": "#805943",
+          "metal": "#695c54",
+          "gold": "#b29769"
+        }
+      },
+      {
+        "prop": "book",
+        "position": {
+          "x": 0.15,
+          "y": 0.64
+        },
+        "scale": 0.55,
+        "layer": "behind",
+        "colors": {
+          "cover": "#90624e",
+          "pages": "#e7d8b6"
+        }
+      }
+    ]
+  }
+}

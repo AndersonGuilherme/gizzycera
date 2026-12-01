@@ -3,6 +3,7 @@ import type { VectorBackground } from '../../domain/scenario/BackgroundSource.ts
 import type { EffectLayer } from '../../domain/scenario/EffectLayers.ts';
 import type { EFFECT_TYPES } from '../../domain/script/SceneElements.ts';
 import type { BodyPlan, PropGroup } from '../../domain/stage/ElementFacts.ts';
+import { BOLOGNA_BACKGROUND_NAMES, BOLOGNA_SCENE_NAMES_EN } from './bolognaSceneNames.ts';
 
 // The catalog's names in both languages. The typed tables do not compile when a registry grows without a name here.
 const names = (portuguese: string, english: string): CatalogNames => ({ 'pt-BR': portuguese, en: english });
@@ -38,6 +39,7 @@ export const BACKGROUND_NAMES: Readonly<Record<VectorBackground, CatalogNames>> 
   'medieval-house': names('casa medieval', 'medieval house'),
   'medieval-workshop': names('oficina medieval', 'medieval workshop'),
   'medieval-study': names('sala de estudo medieval', 'medieval study'),
+  ...BOLOGNA_BACKGROUND_NAMES,
   'sports-court': names('quadra', 'sports court'),
   'stadium-stands': names('arquibancada', 'stadium stands'),
   'tv-studio': names('estúdio de TV', 'TV studio'),
@@ -138,6 +140,7 @@ export const SCENE_NAMES_EN: Readonly<Record<string, string>> = {
   'station-alert': 'space station on alert',
   'victorian-fog': 'Victorian street in the fog',
   'village-morning': 'village in the morning',
+  ...BOLOGNA_SCENE_NAMES_EN,
 };
 
 /** A name from a table, or the id itself in both languages (a new species, a new group). */

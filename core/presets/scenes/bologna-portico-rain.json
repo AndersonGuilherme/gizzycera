@@ -1,0 +1,31 @@
+{
+  "name": "pórtico de Bolonha na chuva",
+  "description": "A chuva do fim da tarde cai diante dos pórticos, com as torres ao longe.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bologna-street",
+      "colors": {
+        "skyTop": "#52647b",
+        "skyBottom": "#b79a90",
+        "cloud": "#a096a0",
+        "haze": "#a58683",
+        "pavingFar": "#a08b89",
+        "paving": "#776c73",
+        "doorway": "#e9b87c",
+        "brick": "#9e6e65",
+        "ochre": "#bc906f",
+        "rose": "#ad8078",
+        "roof": "#804e50",
+        "canvas": "#a75649"
+      }
+    },
+    "characters": [],
+    "effects": [
+      {
+        "type": "rain",
+        "intensity": 0.68
+      }
+    ]
+  }
+}

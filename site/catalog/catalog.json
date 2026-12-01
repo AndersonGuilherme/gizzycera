@@ -3467,6 +3467,90 @@
   },
   {
     "kind": "background",
+    "id": "bologna-square",
+    "names": {
+      "pt-BR": "praça de Bolonha",
+      "en": "Bologna square"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "cloud",
+      "haze",
+      "tower",
+      "towerShade",
+      "towerDark",
+      "brick",
+      "ochre",
+      "rose",
+      "roof",
+      "timber",
+      "arcade",
+      "doorway",
+      "pavingFar",
+      "paving",
+      "mortar",
+      "stone",
+      "stoneShade",
+      "water",
+      "canvas",
+      "stripe",
+      "produce",
+      "greens",
+      "palaceBrick",
+      "palaceShade",
+      "palaceTrim",
+      "palaceOpening",
+      "guardCloth"
+    ],
+    "palette": {
+      "skyTop": "#9cc3cf",
+      "skyBottom": "#f4e3c2",
+      "cloud": "#fbf3e4",
+      "haze": "#d7b5a0",
+      "tower": "#b8735a",
+      "towerShade": "#96563f",
+      "towerDark": "#5c372b",
+      "brick": "#c27a5c",
+      "ochre": "#dca86c",
+      "rose": "#d9937a",
+      "roof": "#a9543a",
+      "timber": "#6b4a3a",
+      "arcade": "#6e4c40",
+      "doorway": "#f0c88c",
+      "pavingFar": "#c9b29c",
+      "paving": "#a88d78",
+      "mortar": "#7b6457",
+      "stone": "#b9b0a2",
+      "stoneShade": "#8e8579",
+      "water": "#7fa9b2",
+      "canvas": "#c65a3f",
+      "stripe": "#f2e0b9",
+      "produce": "#e3a03b",
+      "greens": "#8fa850",
+      "palaceBrick": "#b67b65",
+      "palaceShade": "#8b5f52",
+      "palaceTrim": "#d8b299",
+      "palaceOpening": "#604942",
+      "guardCloth": "#788080"
+    },
+    "thumb": "thumbs/background/bologna-square.webp?v=c7af293a96"
+  },
+  {
+    "kind": "background",
     "id": "bologna-street",
     "names": {
       "pt-BR": "rua de Bolonha",
@@ -4026,6 +4110,68 @@
       "foreground": "#1d1b22"
     },
     "thumb": "thumbs/background/victorian-street.webp?v=db4dec54a8"
+  },
+  {
+    "kind": "background",
+    "id": "workshop-school",
+    "names": {
+      "pt-BR": "oficina-escola",
+      "en": "workshop school"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "palaceBrick",
+      "palaceShade",
+      "palaceTrim",
+      "palaceOpening",
+      "ceiling",
+      "timber",
+      "wallTop",
+      "wall",
+      "lime",
+      "board",
+      "shelfShade",
+      "floorFar",
+      "floor",
+      "seam",
+      "sky",
+      "light",
+      "brick",
+      "clay"
+    ],
+    "palette": {
+      "palaceBrick": "#b67b65",
+      "palaceShade": "#8b5f52",
+      "palaceTrim": "#d8b299",
+      "palaceOpening": "#604942",
+      "ceiling": "#675447",
+      "timber": "#886a53",
+      "wallTop": "#d1c3ae",
+      "wall": "#e7dac3",
+      "lime": "#f8ebd1",
+      "board": "#bba28a",
+      "shelfShade": "#745e50",
+      "floorFar": "#b69e83",
+      "floor": "#947b65",
+      "seam": "#796455",
+      "sky": "#bfd3cf",
+      "light": "#f5daa7",
+      "brick": "#c08a70",
+      "clay": "#b8704e"
+    },
+    "thumb": "thumbs/background/workshop-school.webp?v=a55671ce39"
   },
   {
     "kind": "background",
@@ -5243,6 +5389,54 @@
   },
   {
     "kind": "scene",
+    "id": "square-after-market",
+    "names": {
+      "pt-BR": "praça de Bolonha depois da feira",
+      "en": "Bologna square after market"
+    },
+    "group": "bologna-square",
+    "groupNames": {
+      "pt-BR": "praça de Bolonha",
+      "en": "Bologna square"
+    },
+    "tags": {
+      "pt-BR": [
+        "A banca está recolhida. O sol baixo aquece os tijolos do palácio.",
+        "praça de Bolonha"
+      ],
+      "en": [
+        "Bologna square"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/square-after-market.webp?v=91d861469b"
+  },
+  {
+    "kind": "scene",
+    "id": "square-market-morning",
+    "names": {
+      "pt-BR": "praça de Bolonha pela manhã",
+      "en": "Bologna square on market morning"
+    },
+    "group": "bologna-square",
+    "groupNames": {
+      "pt-BR": "praça de Bolonha",
+      "en": "Bologna square"
+    },
+    "tags": {
+      "pt-BR": [
+        "A banca de Ivo abre junto à praça. Ao fundo, dois guardas ficam à porta do palácio de tijolos.",
+        "praça de Bolonha"
+      ],
+      "en": [
+        "Bologna square"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/square-market-morning.webp?v=b6d6683b8c"
+  },
+  {
+    "kind": "scene",
     "id": "bologna-market-morning",
     "names": {
       "pt-BR": "mercado de Bolonha pela manhã",
@@ -5264,6 +5458,32 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/bologna-market-morning.webp?v=35a984f06c"
+  },
+  {
+    "kind": "scene",
+    "id": "bologna-portico-rain",
+    "names": {
+      "pt-BR": "pórtico de Bolonha na chuva",
+      "en": "Bologna portico in the rain"
+    },
+    "group": "bologna-street",
+    "groupNames": {
+      "pt-BR": "rua de Bolonha",
+      "en": "Bologna street"
+    },
+    "tags": {
+      "pt-BR": [
+        "A chuva do fim da tarde cai diante dos pórticos, com as torres ao longe.",
+        "rua de Bolonha",
+        "rain"
+      ],
+      "en": [
+        "Bologna street",
+        "rain"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/bologna-portico-rain.webp?v=27cc85459f"
   },
   {
     "kind": "scene",
@@ -5661,6 +5881,30 @@
   },
   {
     "kind": "scene",
+    "id": "house-tanners-day",
+    "names": {
+      "pt-BR": "casa dos curtidores durante o dia",
+      "en": "tanners’ house by daylight"
+    },
+    "group": "medieval-house",
+    "groupNames": {
+      "pt-BR": "casa medieval",
+      "en": "medieval house"
+    },
+    "tags": {
+      "pt-BR": [
+        "A claridade da janela atravessa a casa caiada dos curtidores.",
+        "casa medieval"
+      ],
+      "en": [
+        "medieval house"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/house-tanners-day.webp?v=1312b9139b"
+  },
+  {
+    "kind": "scene",
     "id": "study-day",
     "names": {
       "pt-BR": "sala de estudo durante o dia",
@@ -5706,6 +5950,54 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/workshop-glow.webp?v=28a39303cd"
+  },
+  {
+    "kind": "scene",
+    "id": "workshop-night",
+    "names": {
+      "pt-BR": "oficina à noite",
+      "en": "workshop at night"
+    },
+    "group": "medieval-workshop",
+    "groupNames": {
+      "pt-BR": "oficina medieval",
+      "en": "medieval workshop"
+    },
+    "tags": {
+      "pt-BR": [
+        "À noite, a luz da forja alcança a bancada e a bigorna da oficina.",
+        "oficina medieval"
+      ],
+      "en": [
+        "medieval workshop"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/workshop-night.webp?v=2ad07cd124"
+  },
+  {
+    "kind": "scene",
+    "id": "workshop-noon",
+    "names": {
+      "pt-BR": "oficina ao meio-dia",
+      "en": "workshop at noon"
+    },
+    "group": "medieval-workshop",
+    "groupNames": {
+      "pt-BR": "oficina medieval",
+      "en": "medieval workshop"
+    },
+    "tags": {
+      "pt-BR": [
+        "A luz do meio-dia entra pelo respiro sobre a oficina de Agnese.",
+        "oficina medieval"
+      ],
+      "en": [
+        "medieval workshop"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/workshop-noon.webp?v=8a5eb92547"
   },
   {
     "kind": "scene",
@@ -6036,6 +6328,102 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/village-morning.webp?v=c56a180fb4"
+  },
+  {
+    "kind": "scene",
+    "id": "school-1260-evening",
+    "names": {
+      "pt-BR": "oficina-escola de 1260 ao entardecer",
+      "en": "workshop school in 1260 at dusk"
+    },
+    "group": "workshop-school",
+    "groupNames": {
+      "pt-BR": "oficina-escola",
+      "en": "workshop school"
+    },
+    "tags": {
+      "pt-BR": [
+        "A sala ainda vazia recebe a luz baixa da janela voltada para o palácio.",
+        "oficina-escola"
+      ],
+      "en": [
+        "workshop school"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/school-1260-evening.webp?v=5c5bfbf9ca"
+  },
+  {
+    "kind": "scene",
+    "id": "school-1260-night",
+    "names": {
+      "pt-BR": "oficina-escola de 1260 à noite",
+      "en": "workshop school in 1260 at night"
+    },
+    "group": "workshop-school",
+    "groupNames": {
+      "pt-BR": "oficina-escola",
+      "en": "workshop school"
+    },
+    "tags": {
+      "pt-BR": [
+        "A oficina-escola vazia aguarda seus primeiros móveis. O palácio aparece na penumbra pela janela.",
+        "oficina-escola"
+      ],
+      "en": [
+        "workshop school"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/school-1260-night.webp?v=372e393200"
+  },
+  {
+    "kind": "scene",
+    "id": "school-1280-day",
+    "names": {
+      "pt-BR": "oficina-escola de 1280 durante o dia",
+      "en": "workshop school in 1280 by daylight"
+    },
+    "group": "workshop-school",
+    "groupNames": {
+      "pt-BR": "oficina-escola",
+      "en": "workshop school"
+    },
+    "tags": {
+      "pt-BR": [
+        "O banco, o baú de documentos e o livro ocupam as laterais da oficina-escola.",
+        "oficina-escola"
+      ],
+      "en": [
+        "workshop school"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/school-1280-day.webp?v=9964663c34"
+  },
+  {
+    "kind": "scene",
+    "id": "school-1280-night",
+    "names": {
+      "pt-BR": "oficina-escola de 1280 à noite",
+      "en": "workshop school in 1280 at night"
+    },
+    "group": "workshop-school",
+    "groupNames": {
+      "pt-BR": "oficina-escola",
+      "en": "workshop school"
+    },
+    "tags": {
+      "pt-BR": [
+        "O banco, o baú e o livro ficam em penumbra nas laterais da sala.",
+        "oficina-escola"
+      ],
+      "en": [
+        "workshop school"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/school-1280-night.webp?v=88c5254731"
   },
   {
     "kind": "interaction",

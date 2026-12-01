@@ -9,6 +9,7 @@ export const VECTOR_BACKGROUNDS = [
   'classroom', 'office', 'city-night', 'space-station', 'cyber-city', 'graveyard', 'haunted-house',
   'kitchen', 'bathroom', 'bus-interior', 'bus-stop', 'town-square', 'sports-court', 'stadium-stands', 'tv-studio', 'arcade',
   'bologna-street', 'medieval-house', 'medieval-workshop', 'medieval-study',
+  'bologna-square', 'workshop-school',
 ] as const;
 export type VectorBackground = (typeof VECTOR_BACKGROUNDS)[number];
 
