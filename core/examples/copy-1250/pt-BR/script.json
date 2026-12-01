@@ -45,7 +45,10 @@
           {
             "position": "center",
             "character": "helena-1250",
-            "scale": 0.64
+            "scale": 0.64,
+            "badge": {
+              "text": "Depósito · Estoque"
+            }
           }
         ],
         "lights": "dim",
@@ -85,53 +88,7 @@
       "text": "Terminou o ensino médio. Sabe um pouco de ciência, de história, de matemática.",
       "direction": "no mesmo tom, leve",
       "expression": "neutral",
-      "look": "other",
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "bus-interior",
-          "colors": {
-            "ceiling": "#5b6472",
-            "light": "#d8ecff",
-            "wallTop": "#56636a",
-            "wall": "#4b5a60",
-            "stripe": "#24575a",
-            "windowFrame": "#2c333a",
-            "skyTop": "#0f1522",
-            "skyBottom": "#1f2a3d",
-            "street": "#2b3447",
-            "streetNear": "#222a3a",
-            "floorFar": "#4a4944",
-            "floor": "#3f3e3a",
-            "seam": "#2f2e2b"
-          }
-        },
-        "characters": [
-          {
-            "position": "center",
-            "character": "helena-1250",
-            "scale": 0.64
-          }
-        ],
-        "lights": "dim",
-        "props": [
-          {
-            "prop": "phone",
-            "at": {
-              "of": "helena-1250"
-            },
-            "lit": true
-          }
-        ],
-        "hud": {
-          "fields": [
-            {
-              "label": "Helena",
-              "value": "Depósito · Estoque"
-            }
-          ]
-        }
-      }
+      "look": "other"
     },
     {
       "id": "h00e",
@@ -167,7 +124,10 @@
           {
             "position": "center",
             "character": "helena-1250",
-            "scale": 0.64
+            "scale": 0.64,
+            "badge": {
+              "text": "Depósito · Estoque"
+            }
           }
         ],
         "lights": "dim",
@@ -233,7 +193,10 @@
           {
             "position": "center",
             "character": "helena-1250",
-            "scale": 0.64
+            "scale": 0.64,
+            "badge": {
+              "text": "Depósito · Estoque"
+            }
           }
         ],
         "lights": "dim",
@@ -7052,11 +7015,10 @@
       }
     },
     {
-      "id": "p12-02",
+      "id": "p12-01b",
       "chapter": 4,
       "speaker": "agnese",
-      "text": "Sexta. Sol a pino.",
-      "pronunciation": "Sesta! Sol, a pino.",
+      "text": "Meio-dia. Sol a pino.",
       "direction": "impaciente, de braços cruzados",
       "expression": "skeptical"
     },
@@ -10282,10 +10244,167 @@
           "preset": "street",
           "look": "medieval"
         },
-        "highlight": {
-          "text": "Março de 1261",
-          "color": "#e2b24a",
-          "entrance": "pop"
+        "props": [
+          {
+            "prop": "sign",
+            "id": "plot-1",
+            "position": {
+              "x": 0.13,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "1",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-2",
+            "position": {
+              "x": 0.33,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "2",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-3",
+            "position": {
+              "x": 0.53,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "3",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-4",
+            "position": {
+              "x": 0.73,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "4",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-5",
+            "position": {
+              "x": 0.05,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "5",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-6",
+            "position": {
+              "x": 0.29,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "6",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-7",
+            "position": {
+              "x": 0.53,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "7",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-8",
+            "position": {
+              "x": 0.77,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "8",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          }
+        ],
+        "hud": {
+          "fields": [
+            {
+              "label": "Março de",
+              "value": "1261"
+            }
+          ]
         }
       }
     },
@@ -10325,7 +10444,161 @@
         "crowd": {
           "preset": "street",
           "look": "medieval"
-        }
+        },
+        "props": [
+          {
+            "prop": "sign",
+            "id": "plot-1",
+            "position": {
+              "x": 0.13,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "1",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-2",
+            "position": {
+              "x": 0.33,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "2",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-3",
+            "position": {
+              "x": 0.53,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "3",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-4",
+            "position": {
+              "x": 0.73,
+              "y": 0.62
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "4",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-5",
+            "position": {
+              "x": 0.05,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "5",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-6",
+            "position": {
+              "x": 0.29,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "6",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-7",
+            "position": {
+              "x": 0.53,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "7",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          },
+          {
+            "prop": "sign",
+            "id": "plot-8",
+            "position": {
+              "x": 0.77,
+              "y": 0.665
+            },
+            "scale": 0.17,
+            "layer": "behind",
+            "label": {
+              "text": "8",
+              "area": {
+                "x": 0.3,
+                "y": 0.29,
+                "width": 0.56,
+                "height": 0.25
+              }
+            }
+          }
+        ]
       }
     },
     {
@@ -10538,6 +10811,10 @@
               "seed": "#7d5a3c",
               "sack": "#a88a62"
             },
+            "label": {
+              "text": "1260",
+              "card": true
+            },
             "position": {
               "x": 0.42,
               "y": 0.65
@@ -10546,6 +10823,10 @@
           {
             "prop": "seed-sack",
             "id": "sack-new",
+            "label": {
+              "text": "1261",
+              "card": true
+            },
             "position": {
               "x": 0.58,
               "y": 0.65
@@ -10595,11 +10876,7 @@
             "id": "grain-palm",
             "scale": 1.5
           }
-        ],
-        "label": {
-          "text": "Safra 1260 · safra 1261",
-          "corner": "bottom-left"
-        }
+        ]
       }
     },
     {
@@ -11877,6 +12154,16 @@
               "gold": "#e2d4b4",
               "gem": "#e2d4b4",
               "gem-edge": "#b8a27a"
+            },
+            "label": {
+              "text": "Comuna",
+              "card": true,
+              "area": {
+                "x": 0.3,
+                "y": 0.55,
+                "width": 0.4,
+                "height": 0.18
+              }
             }
           }
         ],
@@ -11949,6 +12236,16 @@
               "gold": "#e2d4b4",
               "gem": "#e2d4b4",
               "gem-edge": "#b8a27a"
+            },
+            "label": {
+              "text": "Comuna",
+              "card": true,
+              "area": {
+                "x": 0.3,
+                "y": 0.55,
+                "width": 0.4,
+                "height": 0.18
+              }
             }
           },
           {
@@ -12410,25 +12707,23 @@
         },
         "characters": [
           {
+            "position": "left",
             "character": "ottavio",
-            "position": "left"
+            "badge": {
+              "text": "Ottavio · Comissão da Água"
+            }
           },
           {
+            "position": "right",
             "character": "raffaella",
-            "position": "right"
+            "badge": {
+              "text": "Raffaella · Laboratório"
+            }
           }
         ],
         "props": [],
         "camera": {
           "type": "still"
-        },
-        "hud": {
-          "fields": [
-            {
-              "label": "Ottavio",
-              "value": "Comissão da Água"
-            }
-          ]
         }
       },
       "moves": [
@@ -12452,47 +12747,15 @@
       "reaction": {
         "expression": "confused"
       },
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "archive-room",
-          "colors": {
-            "sky": "#d6e0da",
-            "wall": "#dad3c0",
-            "tableTop": "#bda283"
+      "props": [
+        {
+          "prop": "parchment",
+          "id": "ficha",
+          "at": {
+            "of": "raffaella"
           }
-        },
-        "characters": [
-          {
-            "character": "ottavio",
-            "position": "left"
-          },
-          {
-            "character": "raffaella",
-            "position": "right"
-          }
-        ],
-        "props": [
-          {
-            "prop": "parchment",
-            "id": "ficha",
-            "at": {
-              "of": "raffaella"
-            }
-          }
-        ],
-        "camera": {
-          "type": "still"
-        },
-        "hud": {
-          "fields": [
-            {
-              "label": "Raffaella",
-              "value": "Laboratório"
-            }
-          ]
         }
-      }
+      ]
     },
     {
       "id": "p22-04",
@@ -12503,38 +12766,9 @@
       "pose": "shrug",
       "expression": "skeptical",
       "look": "other",
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "archive-room",
-          "colors": {
-            "sky": "#d6e0da",
-            "wall": "#dad3c0",
-            "tableTop": "#bda283"
-          }
-        },
-        "characters": [
-          {
-            "character": "ottavio",
-            "position": "left"
-          },
-          {
-            "character": "raffaella",
-            "position": "right"
-          }
-        ],
-        "props": [
-          {
-            "prop": "parchment",
-            "id": "ficha",
-            "at": {
-              "of": "raffaella"
-            }
-          }
-        ],
-        "camera": {
-          "type": "still"
-        }
+      "shot": {
+        "type": "medium",
+        "who": "ottavio"
       }
     },
     {
@@ -12545,6 +12779,10 @@
       "direction": "virando a folha para ele",
       "expression": "neutral",
       "look": "other",
+      "shot": {
+        "type": "medium",
+        "who": "ottavio"
+      },
       "point": {
         "character": "raffaella",
         "at": "ottavio"
@@ -12688,7 +12926,7 @@
         "expression": "surprised"
       },
       "shot": {
-        "type": "medium",
+        "type": "close",
         "who": "raffaella"
       }
     },
@@ -12749,8 +12987,11 @@
         "expression": "skeptical"
       },
       "shot": {
-        "type": "close",
-        "who": "ottavio"
+        "type": "two",
+        "who": [
+          "ottavio",
+          "raffaella"
+        ]
       }
     },
     {
@@ -12782,11 +13023,8 @@
         "expression": "thinking"
       },
       "shot": {
-        "type": "two",
-        "who": [
-          "ottavio",
-          "raffaella"
-        ]
+        "type": "close",
+        "who": "raffaella"
       }
     },
     {
@@ -12799,6 +13037,13 @@
       "pose": "explain",
       "expression": "worried",
       "look": "other",
+      "shot": {
+        "type": "two",
+        "who": [
+          "ottavio",
+          "raffaella"
+        ]
+      },
       "props": [
         {
           "prop": "tablet",
@@ -12819,6 +13064,13 @@
       "look": "other",
       "reaction": {
         "expression": "worried"
+      },
+      "shot": {
+        "type": "two",
+        "who": [
+          "ottavio",
+          "raffaella"
+        ]
       }
     },
     {
@@ -12849,7 +13101,7 @@
       "expression": "confused",
       "look": "content",
       "shot": {
-        "type": "medium",
+        "type": "close",
         "who": "ottavio"
       }
     },
@@ -12866,7 +13118,7 @@
         "expression": "surprised"
       },
       "shot": {
-        "type": "medium",
+        "type": "close",
         "who": "ottavio"
       }
     },
@@ -12879,11 +13131,8 @@
       "expression": "confused",
       "look": "other",
       "shot": {
-        "type": "two",
-        "who": [
-          "ottavio",
-          "raffaella"
-        ]
+        "type": "medium",
+        "who": "ottavio"
       }
     },
     {
@@ -12898,11 +13147,8 @@
         "expression": "thinking"
       },
       "shot": {
-        "type": "two",
-        "who": [
-          "ottavio",
-          "raffaella"
-        ]
+        "type": "medium",
+        "who": "ottavio"
       }
     },
     {
@@ -12929,12 +13175,18 @@
         },
         "characters": [
           {
+            "position": "left",
             "character": "ottavio",
-            "position": "left"
+            "badge": {
+              "text": "Ottavio · Comissão da Água"
+            }
           },
           {
+            "position": "right",
             "character": "raffaella",
-            "position": "right"
+            "badge": {
+              "text": "Raffaella · Laboratório"
+            }
           }
         ],
         "props": [
@@ -13430,8 +13682,11 @@
         },
         "characters": [
           {
+            "position": "center",
             "character": "raffaella",
-            "position": "center"
+            "badge": {
+              "text": "Raffaella · Laboratório"
+            }
           }
         ],
         "props": [
@@ -13559,12 +13814,18 @@
         },
         "characters": [
           {
+            "position": "left",
             "character": "ottavio",
-            "position": "left"
+            "badge": {
+              "text": "Ottavio · Comissão da Água"
+            }
           },
           {
+            "position": "right",
             "character": "raffaella",
-            "position": "right"
+            "badge": {
+              "text": "Raffaella · Laboratório"
+            }
           }
         ],
         "props": [
@@ -14115,6 +14376,16 @@
               "gold": "#e2d4b4",
               "gem": "#e2d4b4",
               "gem-edge": "#b8a27a"
+            },
+            "label": {
+              "text": "Comuna",
+              "card": true,
+              "area": {
+                "x": 0.3,
+                "y": 0.55,
+                "width": 0.4,
+                "height": 0.18
+              }
             }
           },
           {
