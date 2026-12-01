@@ -287,8 +287,10 @@ Roupas (`outfit`), cada uma com a sua paleta:
   `1920s`, `1950s`; e a Bolonha de 1250: `tunic-over-hoodie` (túnica crua sobre moletom cinza, jeans e tênis),
   `mantle-dress` (vestido longo, avental de linho e manto escuro, o manto é a cor principal), `leather-apron` (avental
   de couro sobre vestido de trabalho, mangas arregaçadas), `scholar-robe` (beca escura de médico, mangas largas, capuz
-  nos ombros);
-- presente: `casual`, `hoodie`, `dress`, `suit`, `school-uniform`, `lab-coat`, `scrubs`, `chef`, `athlete`, `hi-vis`;
+  nos ombros), `dominican-habit` (hábito branco de dominicano com escapulário, capa preta aberta e cinto de couro),
+  `short-tunic` (túnica de menino até o joelho, com cinto, sobre meias-calças);
+- presente: `casual`, `hoodie`, `dress`, `suit`, `school-uniform`, `lab-coat`, `scrubs`, `chef`, `athlete`, `hi-vis`,
+  `office-badge` (camisa de mangas arregaçadas com cordão e crachá em branco);
 - futuro: `spacesuit`, `cyber`, `robot-armor`, `utopian`.
 
 Na cabeça (`headwear`): `crown`, `laurel`, `viking-helmet`, `knight-helmet`, `pirate-hat`, `top-hat`, `flat-cap`,

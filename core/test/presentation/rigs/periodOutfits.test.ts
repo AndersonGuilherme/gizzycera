@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 import { POSES } from '../../../src/domain/cast/PoseAndExpression.ts';
 import { Wardrobe, type OutfitName } from '../../../src/domain/character/wardrobe/Wardrobe.ts';
 
-const PERIOD: readonly OutfitName[] = ['tunic-over-hoodie', 'mantle-dress', 'leather-apron', 'scholar-robe'];
+const PERIOD: readonly OutfitName[] = ['tunic-over-hoodie', 'mantle-dress', 'leather-apron', 'scholar-robe', 'dominican-habit', 'short-tunic', 'office-badge'];
 // The top of the shoes' curve: a hem lower than this would hide the feet.
 const SHOE_TOP = 556;
 const AUTO = { main: 'auto', accent: 'auto' };
@@ -51,4 +51,11 @@ test('a creature without clothes draws no over-sleeve', async () => {
   const { gizzyMarkup } = await markupModule();
   const { main } = Wardrobe.palette('tunic-over-hoodie', AUTO);
   assert.equal((gizzyMarkup({ outfit: 'tunic-over-hoodie', species: 'ghost' }).match(new RegExp(`<rect[^>]*fill="${main}"`, 'g')) ?? []).length, 0);
+});
+
+test('the badge card is blank: no text anywhere, only the card and a plain band', async () => {
+  const { gizzyMarkup } = await markupModule();
+  const markup = gizzyMarkup({ outfit: 'office-badge' });
+  assert.doesNotMatch(markup, /<text|<tspan|<foreignObject/);
+  assert.match(markup, /data-part="badge"/);
 });

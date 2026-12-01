@@ -27,7 +27,7 @@ test('the gizzy rig comes registered with the house-style parameters: skin tones
   const [outfit, headwear] = [parameters.outfit!, parameters.headwear!];
   assert.equal(outfit.defaultValue, 'casual');
   assert.deepEqual(outfit.options!.slice(0, 3), ['caveman', 'ancient-egypt', 'toga']);
-  assert.equal(outfit.options!.length, 29);
+  assert.equal(outfit.options!.length, 32);
   assert.deepEqual(parameters.hair, {
     type: 'option', defaultValue: 'short', options: ['bald', 'short', 'long', 'curly', 'afro', 'braids', 'bun', 'ponytail', 'mohawk', 'tonsure'],
   });

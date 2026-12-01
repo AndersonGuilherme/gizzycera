@@ -9,9 +9,11 @@ const AUTO = { main: 'auto', accent: 'auto' };
 test('the wardrobe by era', () => {
   assert.deepEqual(Wardrobe.ofEra('past'), [
     'caveman', 'ancient-egypt', 'toga', 'viking', 'knight', 'commoner', 'renaissance', 'pirate', 'victorian', '1920s', '1950s',
-    'tunic-over-hoodie', 'mantle-dress', 'leather-apron', 'scholar-robe',
+    'tunic-over-hoodie', 'mantle-dress', 'leather-apron', 'scholar-robe', 'dominican-habit', 'short-tunic',
   ]);
-  assert.deepEqual(Wardrobe.ofEra('present'), ['casual', 'hoodie', 'dress', 'suit', 'school-uniform', 'lab-coat', 'scrubs', 'chef', 'athlete', 'hi-vis']);
+  assert.deepEqual(Wardrobe.ofEra('present'), [
+    'casual', 'hoodie', 'dress', 'suit', 'school-uniform', 'lab-coat', 'scrubs', 'chef', 'athlete', 'hi-vis', 'office-badge',
+  ]);
   assert.deepEqual(Wardrobe.ofEra('future'), ['spacesuit', 'cyber', 'robot-armor', 'utopian']);
   assert.equal(OUTFITS.length, ERAS.flatMap((era) => Wardrobe.ofEra(era)).length, 'every outfit has one era');
   assert.equal(Wardrobe.DEFAULT, 'casual');
@@ -89,4 +91,11 @@ test('the mantle is the main colour (a cast file can darken it), the gown and it
   const dress = Wardrobe.palette('mantle-dress', { main: '#2a2622', accent: 'auto' });
   assert.equal(dress.main, '#2a2622');
   assert.equal(dress.secondary, Wardrobe.palette('mantle-dress', AUTO).secondary);
+});
+
+test('the friar\'s habit has wide sleeves, the boy\'s tunic long plain ones, the badge shirt rolled short ones', () => {
+  assert.deepEqual([Wardrobe.sleeve('dominican-habit'), Wardrobe.oversleeve('dominican-habit')], ['long', 'bell']);
+  assert.deepEqual([Wardrobe.sleeve('short-tunic'), Wardrobe.oversleeve('short-tunic')], ['long', undefined]);
+  assert.deepEqual([Wardrobe.sleeve('office-badge'), Wardrobe.oversleeve('office-badge')], ['short', 'rolled']);
+  assert.notEqual(Wardrobe.palette('short-tunic', AUTO).legs, Wardrobe.palette('short-tunic', AUTO).main, 'hose under the tunic');
 });
