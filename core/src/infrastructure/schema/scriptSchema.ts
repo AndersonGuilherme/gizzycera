@@ -9,6 +9,8 @@ import { characterIdSchema, nonEmptyText, validatedByDomain } from './refinement
 import { shotSchema } from './shotSchema.ts';
 import { screenSchema } from './screenSchema.ts';
 import { musicChoiceSchema } from './musicChoiceSchema.ts';
+import { crowdSchema } from './crowdSchema.ts';
+import { directionSchema } from './lineVoiceSchemas.ts';
 
 const pose = z.enum(POSES);
 const expression = z.enum(EXPRESSIONS);
@@ -20,9 +22,9 @@ const reactionSchema = z
   .strict();
 
 // The other scene fields a beat changes pass through; its background is checked like a scene's (the image path rules), and
-// so is its camera (the check measures the shakes a beat asks for).
+// so is its camera (the check measures the shakes a beat asks for) and its crowd (a mood change mid-scene).
 const beatSchema = z
-  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional(), shot: shotSchema.optional(), screen: screenSchema.optional(), ...stageChangeShape })
+  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional(), shot: shotSchema.optional(), screen: screenSchema.optional(), crowd: crowdSchema.optional(), ...stageChangeShape })
   .passthrough();
 
 const holdSchema = z.object({ seconds: z.number().positive(), label: z.string() }).strict();
@@ -49,6 +51,7 @@ export const lineSchema = z
     music: musicChoiceSchema.optional(),
     shot: shotSchema.optional(),
     gauges: z.record(z.string(), z.number().min(0).nullable()).optional(),
+    direction: directionSchema.optional(),
     ...stageChangeShape,
   })
   .strict();

@@ -139,6 +139,7 @@ Viewers with photosensitive epilepsy, vestibular disorders or motion sickness wa
 
 ## Voice and pronunciation
 
+- Give each line a short intention-based `direction` (up to 120 characters): "deflated, avoiding Nina's eyes; a small pause first", never a generic label.
 - Write acronyms normally in `text` and, when the voice would misread them, the spoken form in `pronunciation`.
 - Numbers: digits in `text`, spelled out in `pronunciation` when the reading is ambiguous.
 - Short questions with the key word at the end ("All of that in one day?").

@@ -116,6 +116,8 @@
   "editor.remove": "Remover",
   "editor.text": "Texto (a legenda)",
   "editor.textHint": "Os [trechos] entre colchetes disparam os beats, na mesma ordem.",
+  "editor.direction": "Direção da voz",
+  "editor.directionHint": "Intenção e jeito de falar, curto: \"desanimado, evitando olhar para a Nina; pequena pausa antes\".",
   "editor.pronunciation": "Pronúncia",
   "editor.pronunciationLabel": "O que a voz fala, quando é diferente do texto",
   "editor.pose": "Pose",

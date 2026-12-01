@@ -44,15 +44,17 @@ function pauseField(project: Project, linePause: number | undefined, paced: bool
   return `pause ${linePauseOf(linePause, project.audience())}`;
 }
 
-// Changing any of these fields re-records the line; the rest (pose, scene...) does not touch the voice. The model and
-// the provider fingerprint (a recording take) go in only when present, so the hash of a line without them is unchanged.
+// Changing any of these fields re-records the line; the rest (pose, scene...) does not touch the voice. The model, the
+// provider fingerprint (a recording take) and the line's direction go in only when present, so the hash of a line
+// without them is unchanged.
 function lineHash(project: Project, line: Line, source: Source): Promise<string> {
   const { provider, model, linePause } = project.voice();
   const { request, fingerprint, target } = source;
   const language = request.language;
   const fields = [line.text(), request.text, request.voice, request.style ?? '', language.code(), provider];
   const tuning = [pauseField(project, linePause, target !== undefined), request.pace === undefined ? '' : `pace ${request.pace}`, request.pitch === undefined ? '' : `pitch ${request.pitch}`];
-  const extras = [model, fingerprint, ...tuning, target === undefined ? '' : `target ${target}`].filter((field) => field);
+  const direction = line.direction();
+  const extras = [model, fingerprint, ...tuning, target === undefined ? '' : `target ${target}`, direction === undefined ? '' : `direction ${direction}`].filter((field) => field);
   return sha1([...fields, ...extras].join('|'));
 }
 

@@ -116,6 +116,8 @@
   "editor.remove": "Remove",
   "editor.text": "Text (the caption)",
   "editor.textHint": "The [spans] in brackets fire the beats, in the same order.",
+  "editor.direction": "Voice direction",
+  "editor.directionHint": "Intention and delivery, short: \"deflated, avoiding Nina's eyes; a small pause first\".",
   "editor.pronunciation": "Pronunciation",
   "editor.pronunciationLabel": "What the voice says, when it differs from the text",
   "editor.pose": "Pose",

@@ -140,6 +140,7 @@ Quem tem epilepsia fotossensível, labirintite ou enjoo com movimento também as
 
 ## Voz e pronúncia
 
+- Dê a cada fala uma `direction` curta, de intenção (até 120 caracteres): "desanimado, evitando olhar para a Nina; pequena pausa antes", nunca um rótulo genérico.
 - Siglas e palavras em inglês vão escritas normalmente em `text` e com a grafia falada em `pronunciation`
   ("Wi-Fi" → "uai-fai"). Prefira a palavra em português quando existir.
 - Números: dígitos em `text` e por extenso em `pronunciation` quando a leitura for ambígua.

@@ -2,6 +2,7 @@ import { useTranslate } from '../../i18n.ts';
 import { piecesOf } from '../../editor/textSpans.ts';
 import { TextField } from '../common/TextField.tsx';
 import { useLine } from './lineAccess.ts';
+import { directionEdit } from '../../editor/lineDirection.ts';
 
 /** The text with its `[spans]` lit up and numbered: each one fires the beat of the same number. */
 function Spans({ text }: Readonly<{ text: string }>) {
@@ -14,7 +15,14 @@ function Spans({ text }: Readonly<{ text: string }>) {
   );
 }
 
-/** What the caption shows and, folded, what the voice says when it must differ (an acronym, a foreign word). */
+/** How the voice says the line, under its text: a short intention that leads the voice's delivery. */
+function LineDirection({ index }: Readonly<{ index: number }>) {
+  const translate = useTranslate();
+  const { set, text } = useLine(index);
+  return <TextField label={translate('editor.direction')} value={text('direction') ?? ''} onChange={(value) => set('direction', directionEdit(value))} testId={`direction-${index}`} hint={translate('editor.directionHint')} />;
+}
+
+/** What the caption shows, its voice direction and, folded, what the voice says when it must differ (an acronym, a foreign word). */
 export function LineText({ index }: Readonly<{ index: number }>) {
   const translate = useTranslate();
   const { line, set, text } = useLine(index);
@@ -23,6 +31,7 @@ export function LineText({ index }: Readonly<{ index: number }>) {
     <div className="line-text" data-tour="text">
       <TextField label={translate('editor.text')} value={line.text ?? ''} multiline onChange={(value) => set('text', value)} testId={`text-${index}`} hint={translate('editor.textHint')} />
       <Spans text={pronunciation ?? line.text ?? ''} />
+      <LineDirection index={index} />
       <details className="fold" open={pronunciation !== undefined}>
         <summary>{translate('editor.pronunciation')}</summary>
         <TextField label={translate('editor.pronunciationLabel')} value={pronunciation ?? ''} onChange={(value) => set('pronunciation', value || undefined)} testId={`pronunciation-${index}`} />

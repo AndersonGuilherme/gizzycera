@@ -29,6 +29,7 @@ differ, this one wins.
 
 ## Lines: a conversation pace
 
+- Give each line a short intention-based `direction` ("unsure, but starting to hope again").
 - Each line has 3 to 10 words and one idea.
 - Direct forms: "My sneeze knocks everything down!", not "My sneeze is so strong that it knocks everything down.".
 - No ellipses for effect ("I could help... but"): the voice hesitates and the video drags. Use a full stop or "!".

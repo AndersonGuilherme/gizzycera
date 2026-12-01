@@ -9,42 +9,9 @@ import { withTogether } from './scenePairs.ts';
 import type { GaugeValues } from '../series/GaugeTrack.ts';
 import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
 
-export const GAZES = ['camera', 'other', 'content'] as const;
-export type Gaze = (typeof GAZES)[number];
+import type { Beat, Gaze, HoldAfter, LineData, Performer, Reaction, SoundEffect } from './LineData.ts';
 
-export const SOUND_EFFECTS = ['pop', 'whoosh', 'ding', 'dings', 'error', 'success', 'tick', 'boing', 'coin', 'notify', 'gong', 'rimshot', 'drumroll'] as const;
-export type SoundEffect = (typeof SOUND_EFFECTS)[number];
-
-/** How listeners react, during the line. */
-export type Reaction = Readonly<{ expression?: Expression; pose?: Pose; look?: Gaze }>;
-
-/** Beat (the old motor beat): applied when the narration reaches the k-th `[span]`; accepts scene fields. */
-export type Beat = Readonly<Record<string, unknown>> &
-  Readonly<{ expression?: Expression; pose?: Pose; sfx?: SoundEffect }> &
-  StageChanges;
-
-export type HoldAfter = Readonly<{ seconds: number; label: string }>;
-
-/** `pronunciation` is the text for the voice (the old `say`). */
-export type LineData = Readonly<{
-  id: string;
-  chapter: Chapter;
-  text: string;
-  pronunciation?: string;
-  pose?: Pose;
-  expression?: Expression;
-  look?: Gaze;
-  reaction?: Reaction;
-  scene?: Scene;
-  beats?: readonly Beat[];
-  holdAfter?: HoldAfter;
-  reading?: number | false;
-  sfx?: SoundEffect;
-  music?: MusicChoice;
-  shot?: ShotRequest;
-  gauges?: GaugeValues;
-}> &
-  StageChanges;
+export { GAZES, SOUND_EFFECTS, type Gaze, type SoundEffect, type Reaction, type Beat, type HoldAfter, type LineData, type Performer } from './LineData.ts';
 
 const NO_BEATS: readonly Beat[] = [];
 
@@ -140,6 +107,16 @@ export class Line {
   /** The series gauges the line sets (`null` hides one); absent: none. */
   gauges(): GaugeValues | undefined {
     return this.#data.gauges;
+  }
+
+  /** How the voice says the line, in a few words of intention; absent: from its expression and pose. */
+  direction(): string | undefined {
+    return this.#data.direction;
+  }
+
+  /** What performs the line instead of a voice (a sound effect); absent: a voice says it. */
+  performedBy(): Performer | undefined {
+    return this.#data.performedBy;
   }
 
   /** The stage fields of the line (they fire at its start); `{}` when it has none. */

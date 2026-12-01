@@ -29,6 +29,7 @@ onde os dois diferem, vale este.
 
 ## Falas: ritmo de conversa
 
+- Dê a cada fala uma `direction` curta, de intenção ("inseguro, mas começando a recuperar a esperança").
 - Cada fala tem de 3 a 10 palavras e uma ideia só.
 - Formas diretas: "Meu espirro derruba tudo!", não "O meu espirro é tão forte que derruba tudo.".
 - Sem reticências de efeito ("Eu até podia... mas"): a voz hesita e o vídeo arrasta. Use ponto ou "!". Alongar a
