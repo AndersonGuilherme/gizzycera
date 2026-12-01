@@ -19,8 +19,9 @@ export type CrowdPlace = Readonly<{ backdrop: Backdrop; aspect: AspectRatio; kee
 
 type Slot = Readonly<{ row: number; rows: number; index: number; count: number; order: number }>;
 
-// The front row stands this share of the way from the horizon to the cast's ground line (the back row on the horizon).
-const DEPTH = 0.6;
+// The front row stands this share of the way from the horizon to the cast's ground line (the back row on the horizon):
+// far enough behind the cast to read as people in the back, not as cast.
+const DEPTH = 0.35;
 // The side margins of the rows (frame share), and how far a figure strays from the middle of its place (place share).
 const MARGIN = 0.04;
 const JITTER = 0.4;

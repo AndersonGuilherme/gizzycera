@@ -36,17 +36,26 @@ type PersonProps = Readonly<{ figure: CrowdFigure; pose: CrowdPose; seed: string
 
 type Shaped = Readonly<{ figure: CrowdFigure; shape: CrowdBodyShape; look: CrowdColors; seed: string }>;
 
-// The legs and the torso: standing legs, or a seat (behind the body when we see the faces; legs hidden on a seat).
-const Lower: FC<Shaped> = ({ figure, shape, look, seed }) => (
-  <>
-    {figure.seated && !figure.back && <Seat drop={shape.drop} front={false} />}
-    {!figure.seated && shape.legs.map((leg, index) => <Noodle key={index} limb={leg} colour={look.pants} end="#3b2f2a" width={12} />)}
-    <g transform={`translate(0 ${shape.drop})`}>
-      <path d={TORSO.path()} fill={look.shirt} />
-      <Chalk outline={TORSO} seed={`${seed}/torso`} width={CROWD_BODY.chalk} color={CHALK} />
-    </g>
-  </>
-);
+// The legs and the torso, or a seat (behind the body when we see the faces; legs hidden on a seat).
+const Legs: FC<Shaped> = ({ figure, shape, look }) =>
+  (figure.seated ? null : <>{shape.legs.map((leg, index) => <Noodle key={index} limb={leg} colour={look.pants} end="#3b2f2a" width={12} />)}</>);
+
+// Sitting on the grass, the legs lie over the shirt's hem (the lap shows); standing, they come out from under it.
+const Lower: FC<Shaped> = (props) => {
+  const { figure, shape, look, seed } = props;
+  const lap = shape.drop > CROWD_BODY.leg / 2;
+  return (
+    <>
+      {figure.seated && !figure.back && <Seat drop={shape.drop} front={false} />}
+      {!lap && <Legs {...props} />}
+      <g transform={`translate(0 ${shape.drop})`}>
+        <path d={TORSO.path()} fill={look.shirt} />
+        <Chalk outline={TORSO} seed={`${seed}/torso`} width={CROWD_BODY.chalk} color={CHALK} />
+      </g>
+      {lap && <Legs {...props} />}
+    </>
+  );
+};
 
 // The arms, a finger up when one points at the sky.
 const Upper: FC<Shaped> = ({ shape, look }) => {

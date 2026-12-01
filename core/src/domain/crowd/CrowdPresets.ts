@@ -12,8 +12,11 @@ export type CrowdMood = (typeof CROWD_MOODS)[number];
 /** A scene's crowd: `density` 0–1 (default 0.6) scales how many come; `seed` picks another arrangement. */
 export type CrowdJson = Readonly<{ preset: CrowdPreset; density?: number; seed?: string; mood?: CrowdMood }>;
 
-/** At most 18 figures, cycles at or under 1 Hz, at most 3 rows, each 0.45–0.8 of a person's height. */
-export const CROWD_LIMITS = { figures: 18, hertz: 1, rows: 3, minScale: 0.45, maxScale: 0.8 } as const;
+/**
+ * At most 18 figures, cycles at or under 1 Hz, at most 3 rows, each 0.32–0.52 of a person's height (smaller than the
+ * plan's 0.45–0.8: at that size the front row stood shoulder to shoulder with the cast and read as more cast).
+ */
+export const CROWD_LIMITS = { figures: 18, hertz: 1, rows: 3, minScale: 0.32, maxScale: 0.52 } as const;
 
 /** The preset's idle motion: heads bobbing now and then, claps and cheers in turns, a slow sway, or all rocking together. */
 export type CrowdMotion = 'clap' | 'bob' | 'sway' | 'rock';
@@ -31,7 +34,7 @@ export const CROWD_PRESET_FACTS: Readonly<Record<CrowdPreset, CrowdPresetFacts>>
   audience: { rows: { wide: [6, 6, 6], tall: [4, 4, 3] }, seated: true, back: false, motion: 'clap' },
   bus: { rows: { wide: [6], tall: [3] }, seated: true, back: false, motion: 'rock' },
   street: { rows: { wide: [7, 6], tall: [4, 3] }, seated: false, back: false, motion: 'sway' },
-  festival: { rows: { wide: [9, 8], tall: [5, 4] }, seated: false, back: false, motion: 'sway' },
+  festival: { rows: { wide: [9, 8], tall: [6, 5] }, seated: false, back: false, motion: 'sway' },
 };
 
 /** Without a density a crowd fills 60 % of its places. */

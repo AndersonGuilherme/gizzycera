@@ -10,6 +10,7 @@ import { PresetSheet, presetSheetMetadata } from './PresetSheet.tsx';
 import { previewMetadata, ScenePreview } from './ScenePreview.tsx';
 import { EMPTY_VIDEO } from './emptyVideo.ts';
 import { LibrarySheet } from './LibrarySheet.tsx';
+import { CrowdSheetComposition } from './libraryCompositions.tsx';
 import { PROP_ASSETS } from '../props/propLibrary.ts';
 import { Video, videoMetadata } from './Video.tsx';
 
@@ -132,5 +133,6 @@ export const Root: FC = () => (
     <BackgroundGalleryComposition />
     <CastPortraitsComposition />
     <LibrarySheetComposition />
+    <CrowdSheetComposition />
   </>
 );

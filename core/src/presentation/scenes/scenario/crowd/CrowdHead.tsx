@@ -25,7 +25,7 @@ const Curls: FC<Hair> = ({ look }) => (
 // Behind the head, by shape: nothing (short), a bob, two puffs, a ponytail to the figure's side, nothing (curls).
 const BEHIND: readonly FC<Hair>[] = [
   () => null,
-  ({ look }) => <rect x={-43} y={-28} width={86} height={52} rx={22} fill={look.hair} />,
+  ({ look }) => <path d="M-40 -14 C-46 12 -42 30 -30 34 L30 34 C42 30 46 12 40 -14 Z" fill={look.hair} />,
   ({ look }) => <g fill={look.hair}><circle cx={-31} cy={-30} r={14} /><circle cx={31} cy={-30} r={14} /></g>,
   ({ look, side }) => <ellipse cx={side * 40} cy={-8} rx={11} ry={20} fill={look.hair} transform={`rotate(${side * -18} ${side * 40} -8)`} />,
   () => null,

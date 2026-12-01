@@ -40,7 +40,7 @@ function legOf(pose: CrowdPose, side: -1 | 1, drop: number): Limb {
   const from = { x: side * 10, y: CROWD_BODY.hips + drop };
   const to = { x: side * mix(12, 40, pose.sit), y: mix(0, -2, pose.sit) };
   const middle = mixPoint(from, to, 0.5);
-  return { from, bend: { x: middle.x + side * 4 * pose.sit, y: middle.y - 6 * pose.sit }, to };
+  return { from, bend: { x: middle.x + side * 6 * pose.sit, y: middle.y - 16 * pose.sit }, to };
 }
 
 /** The body of a pose; `lead` is the arm that points (the figure's side). */

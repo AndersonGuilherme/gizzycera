@@ -42,7 +42,7 @@ test('the density scales the count, and the default density is 0.6', () => {
   assert.equal(plain, Math.round(0.6 * full));
 });
 
-test('every figure stands in the background band, behind the cast line, at 0.45–0.8 of a person', () => {
+test('every figure stands in the background band, behind the cast line, at 0.32–0.52 of a person', () => {
   const figures = EVERY.flatMap(({ preset, aspect }) => crowdLayout({ preset, density: 1 }, placeOf(aspect)).map((figure) => ({ figure, aspect })));
   for (const { figure, aspect } of figures) {
     const { horizon, ground } = BackdropLayout.for(aspect);
