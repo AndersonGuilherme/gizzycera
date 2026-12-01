@@ -85,16 +85,16 @@
       "insert": {
         "paper": "paper",
         "document": {
-          "title": "Ensaio da fava · Bolonha",
+          "title": "Ensaio da fava · Pádua",
           "lines": [
             {
               "text": "Oito canteiros, sorteados com dados."
             },
             {
-              "text": "Fava antes do trigo em quatro."
+              "text": "Quatro com fava, quatro sem."
             },
             {
-              "text": "Um lote só de semente."
+              "text": "Um lote por local."
             },
             {
               "text": "Aumento de rendimento",
@@ -1283,7 +1283,8 @@
         "highlight": {
           "text": "Dois meses depois",
           "color": "#e2b24a",
-          "entrance": "pop"
+          "entrance": "pop",
+          "align": "center"
         }
       }
     },
@@ -2242,7 +2243,9 @@
             "layer": "behind",
             "scale": 0.7,
             "colors": {
-              "gold": "#5a6470"
+              "gold": "#5a6470",
+              "gem": "#5a6470",
+              "gem-edge": "#3a4048"
             }
           }
         ]
@@ -3145,7 +3148,10 @@
           },
           {
             "prop": "bowl-covered",
-            "position": "far-right"
+            "position": {
+              "x": 0.85,
+              "y": 0.69
+            }
           }
         ]
       }
@@ -3613,7 +3619,10 @@
         {
           "id": "bowl-empty",
           "prop": "bowl-empty",
-          "position": "far-right"
+          "position": {
+            "x": 0.85,
+            "y": 0.69
+          }
         }
       ]
     },
@@ -6637,7 +6646,7 @@
       "speaker": "helena",
       "text": "",
       "performedBy": {
-        "silence": 1.5
+        "silence": 2.0
       },
       "pose": "explain"
     },
@@ -6680,12 +6689,17 @@
       "speaker": "narrator",
       "text": "",
       "performedBy": {
-        "silence": 1.0
+        "silence": 1.5
       },
       "insert": {
         "paper": "paper",
         "document": {
-          "title": "AINONOB"
+          "title": "Primeira folha · 1256",
+          "lines": [
+            {
+              "text": "AINONOB"
+            }
+          ]
         }
       }
     },
@@ -6698,7 +6712,12 @@
       "insert": {
         "paper": "paper",
         "document": {
-          "title": "AINONOB"
+          "title": "Primeira folha · 1256",
+          "lines": [
+            {
+              "text": "AINONOB"
+            }
+          ]
         }
       }
     },
@@ -6726,12 +6745,17 @@
       "speaker": "narrator",
       "text": ". [.] .",
       "performedBy": {
-        "silence": 1.5
+        "silence": 2.0
       },
       "insert": {
         "paper": "paper",
         "document": {
-          "title": "BONONIA"
+          "title": "Segunda folha",
+          "lines": [
+            {
+              "text": "BONONIA"
+            }
+          ]
         }
       },
       "beats": [
@@ -6741,10 +6765,20 @@
             "document": {
               "pages": [
                 {
-                  "title": "BONONIA"
+                  "title": "Segunda folha",
+                  "lines": [
+                    {
+                      "text": "BONONIA"
+                    }
+                  ]
                 },
                 {
-                  "title": "BONONIA"
+                  "title": "Terceira folha",
+                  "lines": [
+                    {
+                      "text": "BONONIA"
+                    }
+                  ]
                 }
               ]
             }
@@ -6763,10 +6797,20 @@
         "document": {
           "pages": [
             {
-              "title": "BONONIA"
+              "title": "Segunda folha",
+              "lines": [
+                {
+                  "text": "BONONIA"
+                }
+              ]
             },
             {
-              "title": "BONONIA"
+              "title": "Terceira folha",
+              "lines": [
+                {
+                  "text": "BONONIA"
+                }
+              ]
             }
           ]
         }
@@ -6865,7 +6909,8 @@
         "highlight": {
           "text": "Na China, tipos móveis de barro",
           "color": "#e2b24a",
-          "entrance": "pop"
+          "entrance": "pop",
+          "align": "center"
         }
       }
     },
@@ -6875,7 +6920,7 @@
       "speaker": "narrator",
       "text": "",
       "performedBy": {
-        "silence": 2.5
+        "silence": 3.5
       },
       "scene": {
         "type": "scenario",
@@ -6888,34 +6933,10 @@
         },
         "characters": [],
         "highlight": {
-          "text": "existiam desde c. 1040.",
+          "text": "existiam desde c. 1040. Ninguém em Bolonha sabia.",
           "color": "#e2b24a",
-          "entrance": "pop"
-        }
-      }
-    },
-    {
-      "id": "p13-22-3",
-      "chapter": 4,
-      "speaker": "narrator",
-      "text": "",
-      "performedBy": {
-        "silence": 2.5
-      },
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "medieval-workshop",
-          "colors": {
-            "ember": "#f39d60",
-            "glow": "#ffa860"
-          }
-        },
-        "characters": [],
-        "highlight": {
-          "text": "Ninguém em Bolonha sabia.",
-          "color": "#e2b24a",
-          "entrance": "pop"
+          "entrance": "pop",
+          "align": "center"
         }
       }
     },
@@ -8655,7 +8676,8 @@
         "highlight": {
           "text": "Fava na primavera. Trigo no outono.",
           "color": "#e2b24a",
-          "entrance": "pop"
+          "entrance": "pop",
+          "align": "center"
         }
       }
     },
@@ -8684,7 +8706,8 @@
         "highlight": {
           "text": "Colheita no verão seguinte.",
           "color": "#e2b24a",
-          "entrance": "pop"
+          "entrance": "pop",
+          "align": "center"
         }
       }
     },
@@ -9314,9 +9337,10 @@
               "of": "perina-75"
             },
             "colors": {
-              "wood": "#7a5a3c",
-              "shade": "#5a4030",
-              "light": "#9c7b58"
+              "wood": "#5a3a24",
+              "shade": "#3a2418",
+              "light": "#6e4a30",
+              "ferrule": "#3c3a34"
             }
           },
           {
@@ -9489,9 +9513,10 @@
               "of": "perina-75"
             },
             "colors": {
-              "wood": "#7a5a3c",
-              "shade": "#5a4030",
-              "light": "#9c7b58"
+              "wood": "#5a3a24",
+              "shade": "#3a2418",
+              "light": "#6e4a30",
+              "ferrule": "#3c3a34"
             }
           }
         ],
@@ -10144,7 +10169,9 @@
             "colors": {
               "wood": "#805943",
               "metal": "#695c54",
-              "gold": "#e2d4b4"
+              "gold": "#e2d4b4",
+              "gem": "#e2d4b4",
+              "gem-edge": "#b8a27a"
             }
           }
         ],
@@ -10213,7 +10240,9 @@
             "colors": {
               "wood": "#805943",
               "metal": "#695c54",
-              "gold": "#e2d4b4"
+              "gold": "#e2d4b4",
+              "gem": "#e2d4b4",
+              "gem-edge": "#b8a27a"
             }
           },
           {
@@ -11066,7 +11095,7 @@
           "title": "Petição dos pescadores do Reno · 1480",
           "lines": [
             {
-              "text": "Bartolo di Zeno",
+              "text": "Domenico di Zeno",
               "hand": 1
             },
             {
@@ -11074,11 +11103,11 @@
               "hand": 2
             },
             {
-              "text": "Nanni dal Reno",
+              "text": "Cristoforo dal Reno",
               "hand": 3
             },
             {
-              "text": "Tura di Ugo",
+              "text": "Antonio di Ugo",
               "hand": 4
             },
             {
@@ -11254,7 +11283,7 @@
               "title": "Petição dos pescadores do Reno · 1480",
               "lines": [
                 {
-                  "text": "Bartolo di Zeno",
+                  "text": "Domenico di Zeno",
                   "hand": 1
                 },
                 {
@@ -11262,11 +11291,11 @@
                   "hand": 2
                 },
                 {
-                  "text": "Nanni dal Reno",
+                  "text": "Cristoforo dal Reno",
                   "hand": 3
                 },
                 {
-                  "text": "Tura di Ugo",
+                  "text": "Antonio di Ugo",
                   "hand": 4
                 },
                 {
@@ -11365,11 +11394,11 @@
             "tile": "#858989",
             "shelf": "#656d6c",
             "glass": "#c4ccc9",
-            "liquid1": "#99aaa4",
-            "liquid2": "#9fa8a4",
-            "liquid3": "#a7ada6",
-            "poster": "#a4a7a2",
-            "ink": "#838d89",
+            "liquid1": "#a6b8bc",
+            "liquid2": "#b4c0c1",
+            "liquid3": "#aebdbe",
+            "poster": "#b4c0c1",
+            "ink": "#b4c0c1",
             "floor": "#828887",
             "floorFar": "#a3a6a1",
             "bench": "#626d70",
@@ -11479,11 +11508,11 @@
             "tile": "#858989",
             "shelf": "#656d6c",
             "glass": "#c4ccc9",
-            "liquid1": "#99aaa4",
-            "liquid2": "#9fa8a4",
-            "liquid3": "#a7ada6",
-            "poster": "#a4a7a2",
-            "ink": "#838d89",
+            "liquid1": "#a6b8bc",
+            "liquid2": "#b4c0c1",
+            "liquid3": "#aebdbe",
+            "poster": "#b4c0c1",
+            "ink": "#b4c0c1",
             "floor": "#828887",
             "floorFar": "#a3a6a1",
             "bench": "#626d70",
@@ -11718,8 +11747,7 @@
                   "hand": 2
                 },
                 {
-                  "text": "Acima do limite",
-                  "hand": 2
+                  "blank": true
                 },
                 {
                   "blank": true
@@ -11952,7 +11980,9 @@
             "colors": {
               "wood": "#805943",
               "metal": "#695c54",
-              "gold": "#e2d4b4"
+              "gold": "#e2d4b4",
+              "gem": "#e2d4b4",
+              "gem-edge": "#b8a27a"
             }
           },
           {
@@ -12184,62 +12214,12 @@
             "clay": "#7c5650"
           }
         },
-        "props": [
-          {
-            "prop": "bench",
-            "position": {
-              "x": 0.15,
-              "y": 0.7
-            },
-            "scale": 0.6,
-            "layer": "behind",
-            "colors": {
-              "wood": "#946848",
-              "iron": "#5c514b"
-            }
-          },
-          {
-            "prop": "treasure-chest",
-            "position": {
-              "x": 0.86,
-              "y": 0.7
-            },
-            "scale": 0.5,
-            "layer": "behind",
-            "colors": {
-              "wood": "#805943",
-              "metal": "#695c54",
-              "gold": "#b29769"
-            }
-          },
-          {
-            "prop": "book",
-            "position": {
-              "x": 0.15,
-              "y": 0.64
-            },
-            "scale": 0.55,
-            "layer": "behind",
-            "colors": {
-              "cover": "#90624e",
-              "pages": "#e7d8b6"
-            }
-          },
-          {
-            "prop": "sheet-stack",
-            "position": {
-              "x": 0.2,
-              "y": 0.64
-            },
-            "scale": 0.5,
-            "layer": "behind"
-          }
-        ],
         "characters": [],
         "highlight": {
           "text": "E você, o que saberia provar?",
           "color": "#e2b24a",
-          "entrance": "pop"
+          "entrance": "pop",
+          "align": "center"
         }
       }
     }
