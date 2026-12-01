@@ -1,0 +1,71 @@
+{
+  "id": "mud-map-diverted",
+  "names": {
+    "pt-BR": "mapa de Colino na lama, com a vala desviada",
+    "en": "Colino’s map in the mud, the ditch turned away"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "curtume",
+      "fossa",
+      "vala",
+      "poço",
+      "desvio"
+    ],
+    "en": [
+      "tannery",
+      "cesspit",
+      "ditch",
+      "well",
+      "diversion"
+    ]
+  },
+  "size": 0.5,
+  "ground": {
+    "x": 201,
+    "y": 333
+  },
+  "cover": {
+    "x": 11,
+    "y": 35,
+    "width": 376,
+    "height": 300
+  },
+  "anchors": {
+    "well": {
+      "x": 295,
+      "y": 228
+    },
+    "cesspit": {
+      "x": 109,
+      "y": 209
+    },
+    "tannery": {
+      "x": 114,
+      "y": 103
+    },
+    "ditch": {
+      "x": 200,
+      "y": 236
+    },
+    "tannery-canal": {
+      "x": 300,
+      "y": 100
+    },
+    "new-course": {
+      "x": 186,
+      "y": 290
+    }
+  },
+  "colors": {
+    "ink": "#42352f",
+    "mud": "#8c6d52",
+    "light": "#ecc99a",
+    "groove": "#5b4637",
+    "stick": "#b98b5c",
+    "fresh": "#f7e6bf"
+  },
+  "motions": {},
+  "layer": "front"
+}

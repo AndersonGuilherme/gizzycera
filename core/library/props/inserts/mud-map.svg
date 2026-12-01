@@ -14,8 +14,11 @@
     <path d="M119 124 L145 119 L138 132 L146 143 L122 139 Z" fill="none" stroke="var(--c-light)" stroke-width="4"/>
     <ellipse cx="104" cy="209" rx="43" ry="25" fill="var(--c-groove)" stroke="var(--c-light)" stroke-width="5"/>
     <path d="M80 209 Q95 199 111 208 Q124 214 133 206" fill="none" stroke="var(--c-light)" stroke-width="4"/>
-    <path d="M115 155 Q111 167 124 180 L154 201 Q176 213 165 230 Q160 243 180 248 L214 248 Q241 248 258 267 L271 295" fill="none" stroke="var(--c-light)" stroke-width="7"/>
-    <path d="M139 154 Q141 166 155 175 L176 188 Q199 204 193 219 Q192 225 209 226 Q240 225 263 244" fill="none" stroke="var(--c-light)" stroke-width="6"/>
+    <path d="M167 118 Q240 100 300 90 Q340 84 372 92" fill="none" stroke="var(--c-light)" stroke-width="6"/>
+    <path d="M160 136 Q236 120 300 110 Q342 104 374 112" fill="none" stroke="var(--c-light)" stroke-width="6"/>
+    <path d="M205 113 Q222 110 236 113" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M275 103 Q292 100 306 102" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M147 213 Q166 238 186 231 Q206 224 213 243 Q222 262 248 251" fill="none" stroke="var(--c-light)" stroke-width="7"/>
     <ellipse cx="293" cy="221" rx="41" ry="24" fill="var(--c-groove)" stroke="var(--c-light)" stroke-width="6"/>
     <ellipse cx="293" cy="221" rx="24" ry="12" fill="var(--c-mud)" stroke="var(--c-light)" stroke-width="4"/>
     <path d="M252 223 L256 245 Q293 278 329 245 L334 221" fill="none" stroke="var(--c-light)" stroke-width="5"/>
