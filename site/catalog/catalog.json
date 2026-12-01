@@ -4791,6 +4791,120 @@
   },
   {
     "kind": "background",
+    "id": "convent-hall",
+    "names": {
+      "pt-BR": "sala capitular do convento",
+      "en": "convent chapter room"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "lime",
+      "vault",
+      "rib",
+      "pier",
+      "base",
+      "daylight",
+      "reveal",
+      "floorFar",
+      "floor",
+      "seam",
+      "oak",
+      "woodDark",
+      "woodLight",
+      "page",
+      "flame"
+    ],
+    "palette": {
+      "lime": "#e8e0cf",
+      "vault": "#d2c8b7",
+      "rib": "#f0e8d8",
+      "pier": "#bbb19f",
+      "base": "#a89c8b",
+      "daylight": "#d5ddd4",
+      "reveal": "#aea698",
+      "floorFar": "#baab96",
+      "floor": "#9f8d79",
+      "seam": "#80715f",
+      "oak": "#806b55",
+      "woodDark": "#5f5145",
+      "woodLight": "#ad9576",
+      "page": "#f1e7d2",
+      "flame": "#e8b866"
+    },
+    "thumb": "thumbs/background/convent-hall.webp?v=5314ebc38c"
+  },
+  {
+    "kind": "background",
+    "id": "ditch-lane",
+    "names": {
+      "pt-BR": "rua da vala",
+      "en": "ditch lane"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "sky",
+      "haze",
+      "plaster",
+      "renderShade",
+      "brick",
+      "tile",
+      "wood",
+      "doorShade",
+      "sill",
+      "dirt",
+      "dirtFar",
+      "bank",
+      "water",
+      "ripple",
+      "grass",
+      "shutter"
+    ],
+    "palette": {
+      "sky": "#b5c6ba",
+      "haze": "#dfcdb0",
+      "plaster": "#cbb38d",
+      "renderShade": "#ac937b",
+      "brick": "#9d7462",
+      "tile": "#855f54",
+      "wood": "#776351",
+      "doorShade": "#554942",
+      "sill": "#c1aa91",
+      "dirt": "#ad9278",
+      "dirtFar": "#cbb194",
+      "bank": "#8c775e",
+      "water": "#565b46",
+      "ripple": "#898975",
+      "grass": "#84835e",
+      "shutter": "#6f7d6c"
+    },
+    "thumb": "thumbs/background/ditch-lane.webp?v=cf3bcdfe30"
+  },
+  {
+    "kind": "background",
     "id": "fifties-diner",
     "names": {
       "pt-BR": "lanchonete anos 50",
@@ -5220,6 +5334,66 @@
       "foreground": "#1d1b22"
     },
     "thumb": "thumbs/background/victorian-street.webp?v=db4dec54a8"
+  },
+  {
+    "kind": "background",
+    "id": "well-courtyard",
+    "names": {
+      "pt-BR": "pátio do poço",
+      "en": "well courtyard"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "sky",
+      "dawn",
+      "roof",
+      "plaster",
+      "brick",
+      "mortar",
+      "paving",
+      "pavingFar",
+      "stone",
+      "rim",
+      "shadow",
+      "water",
+      "ripple",
+      "wood",
+      "iron",
+      "hide",
+      "weed"
+    ],
+    "palette": {
+      "sky": "#9eafb5",
+      "dawn": "#e3c2a8",
+      "roof": "#88655d",
+      "plaster": "#c5aa90",
+      "brick": "#a98271",
+      "mortar": "#92776a",
+      "paving": "#a18c7e",
+      "pavingFar": "#c2a996",
+      "stone": "#ad9985",
+      "rim": "#d6c0a6",
+      "shadow": "#665650",
+      "water": "#4c5751",
+      "ripple": "#808477",
+      "wood": "#725741",
+      "iron": "#62676a",
+      "hide": "#b98c64",
+      "weed": "#7d8559"
+    },
+    "thumb": "thumbs/background/well-courtyard.webp?v=36a23cc600"
   },
   {
     "kind": "background",
@@ -6749,6 +6923,30 @@
   },
   {
     "kind": "scene",
+    "id": "convent-hall-day",
+    "names": {
+      "pt-BR": "sala capitular durante o dia",
+      "en": "convent chapter room by daylight"
+    },
+    "group": "convent-hall",
+    "groupNames": {
+      "pt-BR": "sala capitular do convento",
+      "en": "convent chapter room"
+    },
+    "tags": {
+      "pt-BR": [
+        "A luz entra pelas janelas estreitas da sala caiada, com um atril de madeira e bancos simples.",
+        "sala capitular do convento"
+      ],
+      "en": [
+        "convent chapter room"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/convent-hall-day.webp?v=0e6b6746d2"
+  },
+  {
+    "kind": "scene",
     "id": "cyber-night",
     "names": {
       "pt-BR": "cidade cyber à noite",
@@ -6778,6 +6976,54 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/cyber-night.webp?v=16a007efe0"
+  },
+  {
+    "kind": "scene",
+    "id": "ditch-lane-spring",
+    "names": {
+      "pt-BR": "rua da vala na primavera",
+      "en": "ditch lane in spring"
+    },
+    "group": "ditch-lane",
+    "groupNames": {
+      "pt-BR": "rua da vala",
+      "en": "ditch lane"
+    },
+    "tags": {
+      "pt-BR": [
+        "A terra úmida e os tufos verdes margeiam a mesma vala e a soleira de pedra.",
+        "rua da vala"
+      ],
+      "en": [
+        "ditch lane"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/ditch-lane-spring.webp?v=ee2974be23"
+  },
+  {
+    "kind": "scene",
+    "id": "ditch-lane-summer",
+    "names": {
+      "pt-BR": "rua da vala no verão",
+      "en": "ditch lane in summer"
+    },
+    "group": "ditch-lane",
+    "groupNames": {
+      "pt-BR": "rua da vala",
+      "en": "ditch lane"
+    },
+    "tags": {
+      "pt-BR": [
+        "Uma vala aberta acompanha a rua estreita de terra seca. A soleira de pedra fica junto à parede da casa.",
+        "rua da vala"
+      ],
+      "en": [
+        "ditch lane"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/ditch-lane-summer.webp?v=5ed6d041fd"
   },
   {
     "kind": "scene",
@@ -7438,6 +7684,30 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/village-morning.webp?v=c56a180fb4"
+  },
+  {
+    "kind": "scene",
+    "id": "courtyard-dawn",
+    "names": {
+      "pt-BR": "pátio do poço ao amanhecer",
+      "en": "well courtyard at dawn"
+    },
+    "group": "well-courtyard",
+    "groupNames": {
+      "pt-BR": "pátio do poço",
+      "en": "well courtyard"
+    },
+    "tags": {
+      "pt-BR": [
+        "O poço de pedra fica a dez passos do canal do curtume. Uma pá repousa junto ao poço.",
+        "pátio do poço"
+      ],
+      "en": [
+        "well courtyard"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/courtyard-dawn.webp?v=cfade13a68"
   },
   {
     "kind": "scene",

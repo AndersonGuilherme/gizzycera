@@ -1,0 +1,16 @@
+{
+  "name": "sala capitular durante o dia",
+  "description": "A luz entra pelas janelas estreitas da sala caiada, com um atril de madeira e bancos simples.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "convent-hall",
+      "colors": {
+        "lime": "#e6dfd0",
+        "daylight": "#e4ebe2",
+        "rib": "#f0eadc"
+      }
+    },
+    "characters": []
+  }
+}

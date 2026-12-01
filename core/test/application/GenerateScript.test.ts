@@ -414,7 +414,7 @@ test('an idea without an episode: no episode.json, and the request is byte-ident
     // only the story guide and the answer reference grown since (each line's voice `direction` and `performedBy`, the episode sounds, the
     // crowd, and the pose, expression and sound lists written once under "$defs"; the guide's crowd bullet, a beat's crowd that gives only what changes, a beat's gauges, a tag gauge's true, the phone's status, photo and sheet, the crowd's look, a line's silence, and a direction only where the delivery matters; the Bologna backgrounds and scenes in the lists; the rig's elder, tonsure and veil, and the period outfits).
     const digest = createHash('sha256').update(JSON.stringify(text.requests[0])).digest('hex');
-    assert.equal(digest, 'd008e90b337e6fa9170f97190c36d3fe4b5bf539e6cbc0bbe32a6cde7bc2b6ed');
+    assert.equal(digest, 'f0876991cd6d63fbc48c6f20d5430f6becb662a0608380a209a71f168f4cdbc4');
   });
 });
 

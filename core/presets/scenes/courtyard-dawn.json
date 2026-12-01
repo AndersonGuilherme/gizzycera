@@ -1,0 +1,17 @@
+{
+  "name": "pátio do poço ao amanhecer",
+  "description": "O poço de pedra fica a dez passos do canal do curtume. Uma pá repousa junto ao poço.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "well-courtyard",
+      "colors": {
+        "sky": "#a1afb9",
+        "dawn": "#efc6a7",
+        "plaster": "#d0ad90",
+        "pavingFar": "#cfae97"
+      }
+    },
+    "characters": []
+  }
+}

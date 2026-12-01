@@ -8,6 +8,9 @@ const names = (portuguese: string, english: string): CatalogNames => ({ 'pt-BR':
 export const BOLOGNA_BACKGROUND_NAMES = {
   'bologna-square': names('praça de Bolonha', 'Bologna square'),
   'workshop-school': names('oficina-escola', 'workshop school'),
+  'well-courtyard': names('pátio do poço', 'well courtyard'),
+  'ditch-lane': names('rua da vala', 'ditch lane'),
+  'convent-hall': names('sala capitular do convento', 'convent chapter room'),
 } as const;
 
 export const BOLOGNA_SCENE_NAMES_EN = {
@@ -21,4 +24,8 @@ export const BOLOGNA_SCENE_NAMES_EN = {
   'school-1260-night': 'workshop school in 1260 at night',
   'school-1280-day': 'workshop school in 1280 by daylight',
   'school-1280-night': 'workshop school in 1280 at night',
+  'courtyard-dawn': 'well courtyard at dawn',
+  'ditch-lane-summer': 'ditch lane in summer',
+  'ditch-lane-spring': 'ditch lane in spring',
+  'convent-hall-day': 'convent chapter room by daylight',
 } as const;

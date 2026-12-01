@@ -77,6 +77,9 @@ test('the Bologna backgrounds are in the past group and named in both languages'
     ['medieval-study', 'sala de estudo medieval', 'medieval study'],
     ['bologna-square', 'praça de Bolonha', 'Bologna square'],
     ['workshop-school', 'oficina-escola', 'workshop school'],
+    ['well-courtyard', 'pátio do poço', 'well courtyard'],
+    ['ditch-lane', 'rua da vala', 'ditch lane'],
+    ['convent-hall', 'sala capitular do convento', 'convent chapter room'],
   ] as const) {
     assert.equal(backgroundItem(id).group, 'past');
     assert.deepEqual(backgroundItem(id).names, { 'pt-BR': pt, en });

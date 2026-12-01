@@ -1,0 +1,20 @@
+{
+  "name": "rua da vala na primavera",
+  "description": "A terra úmida e os tufos verdes margeiam a mesma vala e a soleira de pedra.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "ditch-lane",
+      "colors": {
+        "sky": "#aac0bb",
+        "haze": "#d2cbbb",
+        "dirt": "#9e8c76",
+        "dirtFar": "#baa790",
+        "grass": "#708359",
+        "water": "#4e6151",
+        "ripple": "#819780"
+      }
+    },
+    "characters": []
+  }
+}

@@ -10,7 +10,9 @@ import { busStop } from './bus-stop.tsx';
 import { cave } from './cave.tsx';
 import { cityNight } from './city-night.tsx';
 import { classroom } from './classroom.tsx';
+import { conventHall } from './convent-hall.tsx';
 import { cyberCity } from './cyber-city.tsx';
+import { ditchLane } from './ditch-lane.tsx';
 import { field } from './field.tsx';
 import { fiftiesDiner } from './fifties-diner.tsx';
 import { graveyard } from './graveyard.tsx';
@@ -34,6 +36,7 @@ import { tvStudio } from './tv-studio.tsx';
 import type { ColorsOf, VectorBackgroundModel } from './VectorBackgroundModel.ts';
 import { victorianStreet } from './victorian-street.tsx';
 import { village } from './village.tsx';
+import { wellCourtyard } from './well-courtyard.tsx';
 import { workshopSchool } from './workshop-school.tsx';
 
 /**
@@ -76,4 +79,7 @@ export const backgroundRegistry: { readonly [B in VectorBackground]: VectorBackg
   'medieval-study': medievalStudy,
   'bologna-square': bolognaSquare,
   'workshop-school': workshopSchool,
+  'well-courtyard': wellCourtyard,
+  'ditch-lane': ditchLane,
+  'convent-hall': conventHall,
 };
