@@ -5,7 +5,7 @@ import { presetOf, type PacePreset } from '../../../domain/shot/Pacing.ts';
 import { Fps } from '../../../domain/values/Time.ts';
 import type { ShotRequest, ShotType } from '../../../domain/shot/ShotType.ts';
 import { namesAShot } from '../shots/shotLines.ts';
-import { fitMessage, namedShotFit, type Shot } from './namedShotFit.ts';
+import { namedShotOutcome, outcomeMessage, type Shot } from './namedShotFit.ts';
 import type { ShotFacts } from '../shots/timelineShots.ts';
 import type { StageFacts } from './checkAnchors.ts';
 import { placedAt, runOf, type Placed } from './shotPlacement.ts';
@@ -74,7 +74,7 @@ function fellMessages(placed: Parameters<LineRule>[0], facts: ShotFacts): string
   const at = askedBy(line).length === 0 ? undefined : placedAt(project, line, facts);
   if (at === undefined) return [];
   return shotsOf(at, line).filter((shot) => requestProblems(project, at, shot).length === 0)
-    .flatMap((shot) => fitMessage({ type: shot.request.type, who: whoOf(shot.request) }, namedShotFit({ ...placed, at, facts }, shot)));
+    .flatMap((shot) => outcomeMessage({ type: shot.request.type, who: whoOf(shot.request) }, namedShotOutcome({ ...placed, at, facts }, shot).shot));
 }
 
 const targetMessages = ({ project, line }: Parameters<LineRule>[0], facts: ShotFacts): string[] => {
@@ -83,7 +83,7 @@ const targetMessages = ({ project, line }: Parameters<LineRule>[0], facts: ShotF
   return targeted && run?.lines.some(namesAShot) ? ['câmera com alvo dentro de um plano fechado é ignorada'] : [];
 };
 
-/** A named shot that zooms out, falls under the visibility floor or back to wide, and a camera move with a target inside a run with named shots. */
+/** A named shot the build ships as another shot (widened, opened by a floor or wide), and a camera move with a target inside a run with named shots. */
 export function shotWarningRule(facts: ShotFacts): LineRule {
   return (placed) => [...fellMessages(placed, facts), ...targetMessages(placed, facts)];
 }

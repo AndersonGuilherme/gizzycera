@@ -7,9 +7,8 @@ import type { Beat } from '../../../src/domain/script/Line.ts';
 import { placedAt } from '../../../src/application/use-cases/check/shotPlacement.ts';
 import { estimatedRuns } from '../../../src/application/use-cases/check/stageTracks.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
-import { fitMessage } from '../../../src/application/use-cases/check/namedShotFit.ts';
+import { namedShotOutcome, outcomeMessage } from '../../../src/application/use-cases/check/namedShotFit.ts';
 import { timelineShots } from '../../../src/application/use-cases/shots/timelineShots.ts';
-import { Framing } from '../../../src/domain/camera/Framing.ts';
 import { built, dialogue, PAIR, shotFacts, shotProject, type ShotTestLine } from '../shots/shotFixture.ts';
 
 // Task 8: named shots and runs without cuts, as `check` errors and warnings (pt-BR).
@@ -47,27 +46,29 @@ test('an insert needs a prop or an animal of the scene', () => {
   assert.deepEqual(errorsOf(dialogue(2, scene, { 0: { shot: { type: 'insert', who: 'ball' } } })), []);
 });
 
-test('a named shot that has to zoom out to keep the faces clear: the check says how far, as the build frames it', async () => {
+// The check frames a named shot as the build does (zoom out, widen, the visibility and insert floors): a shot the build
+// keeps, zoomed out or not, is no warning (nothing for the author to fix); one the build turns into another says what it becomes.
+test('a named shot the build only zooms out (to keep a face off the caption) is no warning; the check frames it as the build does', async () => {
   // A cat lying on the caption line beside a: the close on a opens up so the cat's face is not under the caption.
   const cat: ScenarioScene = { ...PAIR, extras: [{ animal: 'cat', id: 'cat', position: { x: 0.3, y: 0.95 } }] };
   const lines = dialogue(2, cat, { 0: { shot: { type: 'close', who: 'a' } } });
-  const warning = warningsOf(lines).find((each) => each.startsWith('1: plano "close" de a'));
-  assert.ok(warning, warningsOf(lines).join('\n'));
-  const [, zoom] = /abre para zoom (\d,\d)$/.exec(warning) ?? [];
   const project = shotProject(lines);
   const close = timelineShots(project, await built(project, false), shotFacts()).find(({ type }) => type === 'close')!;
-  assert.equal(zoom, close.framing.zoom.toFixed(1).replace('.', ','), 'the check and the build frame the shot alike');
-  none(warningsOf(dialogue(2, cat, { 0: { shot: { type: 'wide' } } })), 'plano "wide"');
-  none(warningsOf(dialogue(2, PAIR, { 0: { shot: { type: 'close', who: 'a' } } })), 'plano "close"');
+  assert.ok(close.framing.zoom < 2.2, `the build zooms the close out: ${close.framing.zoom}`);
+  none(warningsOf(lines), 'plano "close"');
+  const line = project.script().lines().each()[0]!;
+  const at = placedAt(project, line, shotFacts())!;
+  const outcome = namedShotOutcome({ project, line, at, facts: shotFacts() }, { request: { type: 'close', who: 'a' }, frame: at.start });
+  assert.deepEqual([outcome.shot.type, outcome.fit.framing.zoom.toFixed(4)], ['close', close.framing.zoom.toFixed(4)], 'the check and the build frame the shot alike');
 });
 
-test('a named shot that falls back to wide, or under the visibility floor, gets its own message', () => {
-  const at = (zoom: number, fell: boolean) => ({ framing: Framing.of({ zoom, x: 0, y: 0, rotation: 0 }), fell });
-  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(1, true)), ['plano "close" de a deixaria o rosto sob o texto ou fora do quadro: vira plano geral']);
-  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(1.2, true)), ['plano "close" de a ficaria quase igual ao plano geral (zoom 1,2): vira plano médio ou geral']);
-  assert.deepEqual(fitMessage({ type: 'two', who: ['a', 'b'] }, at(1.1, false)), ['plano "two" de a e b ficaria quase igual ao plano geral (zoom 1,1): vira plano geral']);
-  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(1.8, true)), ['plano "close" de a deixaria o rosto sob o texto ou fora do quadro: abre para zoom 1,8']);
-  assert.deepEqual(fitMessage({ type: 'close', who: ['a'] }, at(2.2, false)), []);
+test('a named shot the build turns into another says what it becomes, and only then', () => {
+  const shipped = (type: 'close' | 'medium' | 'wide', who: string[]) => ({ type, who });
+  assert.deepEqual(outcomeMessage({ type: 'close', who: ['a'] }, shipped('close', ['a'])), []);
+  assert.deepEqual(outcomeMessage({ type: 'close', who: ['a'] }, shipped('medium', ['a'])),
+    ['plano "close" de a vira plano "medium" de a: como pedido, cortaria um rosto na borda, deixaria um rosto sob o texto ou ficaria pequeno demais']);
+  assert.deepEqual(outcomeMessage({ type: 'two', who: ['a', 'b'] }, shipped('wide', [])),
+    ['plano "two" de a e b vira plano geral: como pedido, cortaria um rosto na borda, deixaria um rosto sob o texto ou ficaria pequeno demais']);
 });
 
 test('a scene with a camera move turns the automatic cuts off, said once when it stays uncut longer than 3 × the longest shot', () => {
