@@ -10,141 +10,248 @@
   ],
   "lines": [
     {
-      "id": "h01",
+      "id": "h00b",
       "chapter": 1,
-      "speaker": "colino-41",
-      "text": "Voltou de Pádua. Com uma linha riscada.",
-      "direction": "contido, como quem traz notícia ruim",
-      "expression": "worried",
-      "look": "other",
+      "speaker": "narrator",
+      "text": "Em 2026, Helena tem trinta e dois anos.",
+      "pronunciation": "em dois mil e vinte e seis, helena tem trinta e dois anos.",
+      "direction": "apresentando, sem pressa, um sorriso na voz",
+      "expression": "neutral",
+      "look": "content",
       "music": {
         "track": "mystery-chest"
       },
       "scene": {
         "type": "scenario",
         "background": {
-          "vector": "workshop-school",
+          "vector": "bus-interior",
           "colors": {
-            "sky": "#c7dada",
-            "wall": "#e9ddc6",
-            "light": "#f7e0ae"
+            "ceiling": "#5b6472",
+            "light": "#d8ecff",
+            "wallTop": "#56636a",
+            "wall": "#4b5a60",
+            "stripe": "#24575a",
+            "windowFrame": "#2c333a",
+            "skyTop": "#0f1522",
+            "skyBottom": "#1f2a3d",
+            "street": "#2b3447",
+            "streetNear": "#222a3a",
+            "floorFar": "#4a4944",
+            "floor": "#3f3e3a",
+            "seam": "#2f2e2b"
           }
         },
-        "props": [
-          {
-            "prop": "table",
-            "position": {
-              "x": 0.83,
-              "y": 0.62
-            },
-            "scale": 0.8,
-            "layer": "behind"
-          },
-          {
-            "prop": "sheet-stack",
-            "position": {
-              "x": 0.86,
-              "y": 0.5
-            },
-            "scale": 0.7,
-            "layer": "behind"
-          },
-          {
-            "prop": "printed-sheet",
-            "at": {
-              "of": "colino-41"
-            }
-          }
-        ],
         "characters": [
           {
-            "character": "colino-41",
-            "position": "left"
-          },
-          {
-            "character": "helena-62",
-            "position": "right"
+            "character": "helena-1250",
+            "position": "center"
           }
-        ]
-      },
-      "moves": [
-        {
-          "who": "colino-41",
-          "path": "enter-left"
-        }
-      ]
-    },
-    {
-      "id": "h02",
-      "chapter": 1,
-      "speaker": "narrator",
-      "text": "",
-      "performedBy": {
-        "silence": 2.0
-      },
-      "insert": {
-        "paper": "paper",
-        "document": {
-          "title": "Ensaio da fava · Pádua",
-          "lines": [
+        ],
+        "lights": "dim",
+        "props": [
+          {
+            "prop": "phone",
+            "at": {
+              "of": "helena-1250"
+            },
+            "lit": true
+          }
+        ],
+        "screen": {
+          "kind": "phone",
+          "status": {
+            "battery": 9
+          },
+          "bubbles": [
             {
-              "text": "Oito canteiros, sorteados com dados."
+              "from": "them",
+              "text": "Chegou?"
             },
             {
-              "text": "Quatro com fava, quatro sem."
-            },
-            {
-              "text": "Um lote por local."
-            },
-            {
-              "text": "Aumento de rendimento",
-              "struck": true
+              "from": "me",
+              "text": "Tô no ônibus. Chego meia-noite."
             }
-          ]
+          ],
+          "side": "right"
         }
       }
     },
     {
-      "id": "h03",
+      "id": "h00c",
       "chapter": 1,
-      "speaker": "helena-62",
-      "text": "Essa ficha é minha. Eu desenhei esse teste.",
-      "direction": "reconhecendo a ficha, seca",
-      "pose": "point",
-      "expression": "thinking",
-      "look": "other"
-    },
-    {
-      "id": "h04",
-      "chapter": 1,
-      "speaker": "colino-41",
-      "text": "Mesmo sorteio. Mesma conta. Outra colheita.",
-      "direction": "pondo as folhas lado a lado",
-      "pose": "explain",
+      "speaker": "narrator",
+      "text": "Terminou o ensino médio. Sabe um pouco de ciência, de história, de matemática.",
+      "direction": "no mesmo tom, leve",
       "expression": "neutral",
       "look": "other"
     },
     {
-      "id": "h05",
+      "id": "h00d",
       "chapter": 1,
-      "speaker": "helena-62",
-      "text": "Ou eles erraram. Ou a gente. Ou os dois.",
-      "direction": "um meio sorriso, quase orgulho",
-      "pose": "shrug",
-      "expression": "happy",
-      "look": "other"
+      "speaker": "helena-1250",
+      "text": "Só vou fechar o olho um minuto.",
+      "direction": "bocejando, os olhos pesando",
+      "expression": "squint-happy",
+      "look": "other",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bus-interior",
+          "colors": {
+            "ceiling": "#5b6472",
+            "light": "#d8ecff",
+            "wallTop": "#56636a",
+            "wall": "#4b5a60",
+            "stripe": "#24575a",
+            "windowFrame": "#2c333a",
+            "skyTop": "#0f1522",
+            "skyBottom": "#1f2a3d",
+            "street": "#2b3447",
+            "streetNear": "#222a3a",
+            "floorFar": "#4a4944",
+            "floor": "#3f3e3a",
+            "seam": "#2f2e2b"
+          }
+        },
+        "characters": [
+          {
+            "character": "helena-1250",
+            "position": "center"
+          }
+        ],
+        "lights": "dim",
+        "props": [
+          {
+            "prop": "phone",
+            "at": {
+              "of": "helena-1250"
+            },
+            "lit": true
+          }
+        ]
+      }
     },
     {
-      "id": "h06",
+      "id": "h02",
       "chapter": 1,
       "speaker": "helena-1250",
       "text": "",
       "performedBy": {
+        "silence": 2.0
+      },
+      "pose": "neutral",
+      "expression": "squint-happy",
+      "look": "other",
+      "props": [
+        {
+          "id": "phone",
+          "lit": false
+        }
+      ]
+    },
+    {
+      "id": "h02b",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "Ela vai acordar em 1250.",
+      "pronunciation": "ela vai acordar em mil duzentos e cinquenta.",
+      "direction": "baixo, quase cúmplice",
+      "reaction": {
+        "expression": "squint-happy",
+        "look": "other"
+      }
+    },
+    {
+      "id": "h02c",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
         "silence": 0.8
       },
-      "expression": "scared",
-      "look": "content",
-      "sfx": "notify",
+      "sfx": "whoosh",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bus-interior",
+          "colors": {
+            "ceiling": "#5b6472",
+            "light": "#d8ecff",
+            "wallTop": "#56636a",
+            "wall": "#4b5a60",
+            "stripe": "#24575a",
+            "windowFrame": "#2c333a",
+            "skyTop": "#0f1522",
+            "skyBottom": "#1f2a3d",
+            "street": "#2b3447",
+            "streetNear": "#222a3a",
+            "floorFar": "#4a4944",
+            "floor": "#3f3e3a",
+            "seam": "#2f2e2b"
+          }
+        },
+        "characters": [],
+        "lights": "off",
+        "effects": [
+          {
+            "type": "vignette",
+            "intensity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "h02d",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#52647b",
+            "skyBottom": "#b79a90",
+            "cloud": "#a096a0",
+            "haze": "#a58683",
+            "pavingFar": "#a08b89",
+            "paving": "#776c73",
+            "doorway": "#e9b87c",
+            "brick": "#9e6e65",
+            "ochre": "#bc906f",
+            "rose": "#ad8078",
+            "roof": "#804e50",
+            "canvas": "#a75649"
+          }
+        },
+        "effects": [
+          {
+            "type": "rain",
+            "intensity": 0.68
+          }
+        ],
+        "characters": [],
+        "highlight": {
+          "text": "Bolonha, Itália · setembro de 1250",
+          "color": "#e2b24a",
+          "entrance": "pop",
+          "align": "center"
+        }
+      }
+    },
+    {
+      "id": "h02e",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      },
+      "expression": "surprised",
+      "look": "other",
       "scene": {
         "type": "scenario",
         "background": {
@@ -178,51 +285,34 @@
         ],
         "props": [
           {
-            "prop": "phone",
-            "at": {
-              "of": "helena-1250"
-            },
-            "lit": true
+            "prop": "backpack",
+            "position": "far-left"
           }
-        ],
-        "lights": "dim",
-        "screen": {
-          "kind": "phone",
-          "status": {
-            "signal": false,
-            "battery": 5
-          },
-          "side": "right",
-          "notification": {
-            "app": "Telefone",
-            "text": "Sem serviço"
-          }
-        }
+        ]
       }
     },
     {
-      "id": "h07",
-      "chapter": 1,
-      "speaker": "helena-1250",
-      "text": "Cinco por cento. Onde é que eu estou?",
-      "direction": "32 anos, ofegante, encharcada",
-      "expression": "worried",
-      "look": "other"
-    },
-    {
-      "id": "t01",
+      "id": "t00b",
       "chapter": 1,
       "speaker": "narrator",
-      "text": "Quanto do futuro cabe num bolso?",
+      "text": "Se alguém de 2026 acordasse na Idade Média de verdade, o que conseguiria mudar?",
+      "pronunciation": "se alguém de dois mil e vinte e seis acordasse na idade média de verdade, o que conseguiria mudar?",
       "direction": "curioso, um sorriso na voz",
       "scene": {
         "type": "series-title",
-        "question": "Quanto do futuro cabe num bolso?",
+        "question": "O que alguém de 2026 conseguiria mudar?",
         "name": "A cópia de 1250",
         "background": {
           "vector": "bologna-street"
         }
       }
+    },
+    {
+      "id": "t00c",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "E o que ficaria fora do alcance?",
+      "direction": "mais baixo, provocando"
     },
     {
       "id": "p01-01",
@@ -2187,7 +2277,12 @@
               "of": "helena"
             }
           }
-        ]
+        ],
+        "highlight": {
+          "text": "1251",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
       }
     },
     {
@@ -4007,7 +4102,12 @@
             "layer": "behind",
             "scale": 0.9
           }
-        ]
+        ],
+        "highlight": {
+          "text": "1252",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
       }
     },
     {
@@ -5506,7 +5606,12 @@
               "y": 0.52
             }
           }
-        ]
+        ],
+        "highlight": {
+          "text": "1255",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
       }
     },
     {
@@ -6486,7 +6591,12 @@
           "preset": "street",
           "look": "medieval"
         },
-        "characters": []
+        "characters": [],
+        "highlight": {
+          "text": "1256",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
       }
     },
     {
@@ -7540,7 +7650,13 @@
               "y": 0.62
             }
           }
-        ]
+        ],
+        "highlight": {
+          "text": "1260",
+          "color": "#e2b24a",
+          "entrance": "pop",
+          "align": "center-low"
+        }
       }
     },
     {
@@ -9105,7 +9221,12 @@
             "character": "helena-62",
             "position": "center"
           }
-        ]
+        ],
+        "highlight": {
+          "text": "1280",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
       }
     },
     {
