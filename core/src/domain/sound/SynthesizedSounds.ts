@@ -1,7 +1,9 @@
 // The sound effects of the scripts, synthesized (no third-party file, no license to check). Port of the motor's
 // scripts/sfx.ts: the same arithmetic in the same order, so `gizzy sounds` writes the committed files byte for byte.
-// The comedy sounds (boing, coin…) are new, made the same way (comedySounds.ts).
+// The comedy sounds (boing, coin…), the sneezes, the kite notes and the gust are new, made the same way.
 import { COMEDY_RECIPES } from './comedySounds.ts';
+import { SNEEZE_RECIPES } from './sneezeSounds.ts';
+import { WIND_RECIPES } from './windSounds.ts';
 import { silence, withTones, type Tone } from './soundSynthesis.ts';
 
 export { SOUND_RATE } from './soundSynthesis.ts';
@@ -56,10 +58,20 @@ const RECIPES: Readonly<Record<string, () => Float32Array>> = {
   success: () => withTones(0.7, CHORD),
   tick: () => withTones(0.08, [{ at: 0, seconds: 0.08, from: 1800, to: 1500, amplitude: 0.4, decay: 60 }]),
   ...COMEDY_RECIPES,
+  ...SNEEZE_RECIPES,
+  ...WIND_RECIPES,
 };
+
+const clipped = (samples: Float32Array) => samples.map((sample) => Math.max(-1, Math.min(1, sample)));
 
 /** Each script sound (`pop`, `whoosh`...) as mono samples at `SOUND_RATE`, clipped to -1..1. */
 export function synthesizedSounds(): Record<string, Float32Array> {
-  const clipped = (samples: Float32Array) => samples.map((sample) => Math.max(-1, Math.min(1, sample)));
   return Object.fromEntries(Object.entries(RECIPES).map(([name, make]) => [name, clipped(make())]));
+}
+
+/** One script sound, the same samples as in the whole set. */
+export function synthesizedSound(name: string): Float32Array {
+  const make = RECIPES[name];
+  if (make === undefined) throw new Error(`o efeito sonoro "${name}" não existe`);
+  return clipped(make());
 }

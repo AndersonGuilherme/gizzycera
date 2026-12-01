@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { EXPRESSIONS, POSES } from '../../domain/cast/PoseAndExpression.ts';
-import { SOUND_EFFECTS, GAZES } from '../../domain/script/Line.ts';
+import { GAZES } from '../../domain/script/Line.ts';
+import { expressionSchema, poseSchema, sfxSchema } from './lineEnums.ts';
 import { backgroundSchema, sceneSchema } from './sceneSchema.ts';
 import { cameraSchema } from './sceneElementSchemas.ts';
 import { LineId } from '../../domain/values/LineId.ts';
@@ -12,10 +12,10 @@ import { musicChoiceSchema } from './musicChoiceSchema.ts';
 import { crowdSchema } from './crowdSchema.ts';
 import { directionSchema } from './lineVoiceSchemas.ts';
 
-const pose = z.enum(POSES);
-const expression = z.enum(EXPRESSIONS);
+const pose = poseSchema;
+const expression = expressionSchema;
 const look = z.enum(GAZES);
-const sfx = z.enum(SOUND_EFFECTS);
+const sfx = sfxSchema;
 
 const reactionSchema = z
   .object({ expression: expression.optional(), pose: pose.optional(), look: look.optional() })

@@ -159,7 +159,9 @@ test('the prompt carries the rules, the idea, the format guide, the answer schem
     assert.match(prompt, /audience's pacing/, 'the prompt says what the audience pacing means for the camera');
     assert.match(prompt, /1,8 palavras por segundo/);
     assert.match(prompt, /\{"type":"object","properties":\{"project":/);
-    assert.match(prompt, /"defaultExpression":\{"enum":\["neutral","happy"/);
+    // The expressions are written once under "$defs" (a line, a reaction and a character refer to them).
+    assert.match(prompt, /"defaultExpression":\{"\$ref":"#\/\$defs\/expression"\}/);
+    assert.match(prompt, /"expression":\{"enum":\["neutral","happy"/);
     assert.match(prompt, /No object takes keys beyond the ones its schema lists\./);
     assert.match(prompt, /- ball \(bola; toys; motions: none; can be held\)/);
     assert.match(prompt, /- cat \(gato; quadruped; motions: idle, walk\)/);
@@ -409,9 +411,10 @@ test('an idea without an episode: no episode.json, and the request is byte-ident
     assert.equal(await exists(join(folder, 'episode.json')), false);
     assert.equal('episode' in result.files, false);
     // The SHA-256 of the whole request (system, prompt, limits): the one before the long-episode guide existed, with
-    // only the story guide and the answer reference grown since (each line's voice `direction`).
+    // only the story guide and the answer reference grown since (each line's voice `direction`, the episode sounds, the
+    // crowd, and the pose, expression and sound lists written once under "$defs").
     const digest = createHash('sha256').update(JSON.stringify(text.requests[0])).digest('hex');
-    assert.equal(digest, '2a873c295c8a84a3c96272c5c9b1f2180e735aabf60bad648a580e6b6eddaaa7');
+    assert.equal(digest, '1c8d6cc2077b920d5c53fe99066e85f1b6416d0c2b9cc25667329d082144cee4');
   });
 });
 

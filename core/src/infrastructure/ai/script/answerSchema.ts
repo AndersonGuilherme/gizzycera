@@ -7,8 +7,10 @@ import { characterIdSchema, nonEmptyText } from '../../schema/refinements.ts';
 import { cameraSchema, pointSchema } from '../../schema/sceneElementSchemas.ts';
 import { backgroundSchema } from '../../schema/sceneSchema.ts';
 import { lineSchema, scriptSchema } from '../../schema/scriptSchema.ts';
+import { expressionSchema, poseSchema, sfxSchema } from '../../schema/lineEnums.ts';
 import { shotSchema } from '../../schema/shotSchema.ts';
 import { screenSchema } from '../../schema/screenSchema.ts';
+import { crowdSchema } from '../../schema/crowdSchema.ts';
 import { highFiveSchema, pairSchema, touchSchema } from '../../schema/contactSchemas.ts';
 import { extraChangeSchema, moveSchema, placeSchema, propChangeSchema, targetSchema, windSchema } from '../../schema/stageSchemas.ts';
 
@@ -45,7 +47,7 @@ const SHARED_PARTS: ReadonlyArray<[z.ZodType, string]> = [
   [pointSchema, 'point'], [placeSchema, 'place'], [targetSchema, 'target'], [cameraSchema, 'camera'], [backgroundSchema, 'background'],
   [propChangeSchema, 'propChange'], [extraChangeSchema, 'extraChange'], [moveSchema, 'move'], [windSchema, 'wind'],
   [touchSchema, 'touch'], [pairSchema, 'pair'], [highFiveSchema, 'highFive'], [shotSchema, 'shot'], [screenSchema, 'screen'],
-  [rangeSchema, 'range'],
+  [rangeSchema, 'range'], [sfxSchema, 'sfx'], [poseSchema, 'pose'], [expressionSchema, 'expression'], [crowdSchema, 'crowd'],
 ];
 SHARED_PARTS.forEach(([schema, id]) => SHARED.add(schema, { id }));
 

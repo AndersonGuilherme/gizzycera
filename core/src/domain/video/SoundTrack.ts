@@ -1,5 +1,6 @@
 import type { MusicCueJson } from '../music/MusicPlan.ts';
 import type { SoundEffect } from '../script/Line.ts';
+import { KITE_NOTES, type KiteNote } from '../sound/SoundEffectIds.ts';
 import type { SoundEffectJson, SegmentJson, VideoProps } from '../timeline/VideoProps.ts';
 import { Fps, Seconds } from '../values/Time.ts';
 import type { VideoClock } from './VideoClock.ts';
@@ -10,10 +11,14 @@ export type SoundCue = Readonly<{ file: string; from: number; duration: number; 
 /** A stretch of the music bed in video frames: the file loops from `from` for `duration`; `keyframes` ([frame, volume], from its start) shape its volume. */
 export type MusicCue = Readonly<MusicCueJson>;
 
+const KITE_NOTE_VOLUME = 0.24;
 // The motor volumes (`motor/src/Lesson.tsx`), and the comedy sounds' at the same level: the effects stay under the voice.
+// A sneeze as an effect sits a little higher (it is a character's sound); the kite notes and the gust stay soft.
 const EFFECT_VOLUMES: Readonly<Record<SoundEffect, number>> = {
-  pop: 0.35, whoosh: 0.18, ding: 0.3, dings: 0.28, error: 0.32, success: 0.3, tick: 0.25,
-  boing: 0.3, coin: 0.26, notify: 0.28, gong: 0.28, rimshot: 0.32, drumroll: 0.3,
+  'pop': 0.35, 'whoosh': 0.18, 'ding': 0.3, 'dings': 0.28, 'error': 0.32, 'success': 0.3, 'tick': 0.25,
+  'boing': 0.3, 'coin': 0.26, 'notify': 0.28, 'gong': 0.28, 'rimshot': 0.32, 'drumroll': 0.3,
+  'sneeze-tiny': 0.4, 'sneeze-small': 0.42, 'sneeze-big': 0.45, 'whoosh-gust': 0.16,
+  ...Object.fromEntries(KITE_NOTES.map((note) => [note, KITE_NOTE_VOLUME])) as Record<KiteNote, number>,
 };
 /** How loud a sound effect plays (0..1). */
 export const effectVolume = (sound: SoundEffect): number => EFFECT_VOLUMES[sound];

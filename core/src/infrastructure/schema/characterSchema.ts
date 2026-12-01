@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { currentRigId } from '../../domain/cast/formerRigIds.ts';
-import { EXPRESSIONS } from '../../domain/cast/PoseAndExpression.ts';
+import { expressionSchema } from './lineEnums.ts';
 import { characterIdSchema, nonEmptyText } from './refinements.ts';
 
 /**
@@ -17,7 +17,7 @@ export const characterSchema = z
       .object({ id: nonEmptyText, style: nonEmptyText.optional(), pitch: z.number().min(-6).max(6).optional(), paceScale: z.number().min(0.5).max(1.2).optional() })
       .strict(),
     personality: z.string().optional(),
-    defaultExpression: z.enum(EXPRESSIONS),
+    defaultExpression: expressionSchema,
   })
   .strict();
 

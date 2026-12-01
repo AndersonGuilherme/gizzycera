@@ -90,6 +90,118 @@
       "source": "synthesized by gizzy sounds (core/src/domain/sound/comedySounds.ts)",
       "licence": "own",
       "sha256": "780d3e93a083b2b0a08070d082747e00bfcb157f17adf2e7cd38d8aa31c07a61"
+    },
+    {
+      "id": "sneeze-tiny",
+      "file": "sneeze-tiny.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/sneezeSounds.ts)",
+      "licence": "own",
+      "sha256": "a23038c1704184061ceb7aa0a3a00d74a51c7ca5e635ab770fe3389b5b6da9ce"
+    },
+    {
+      "id": "sneeze-small",
+      "file": "sneeze-small.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/sneezeSounds.ts)",
+      "licence": "own",
+      "sha256": "f7045e80e5a8f43bd12d90131d920c86abaebef4f240b119fda15a7ab31b8ae6"
+    },
+    {
+      "id": "sneeze-big",
+      "file": "sneeze-big.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/sneezeSounds.ts)",
+      "licence": "own",
+      "sha256": "6e9359e70cca375d12d19fa5c70922fd1470c13571b02802276f0716fe3ef87d"
+    },
+    {
+      "id": "kite-note-1",
+      "file": "kite-note-1.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "9f1f8e4f5d23211aa901f1a699db5c4beef52a048239959a1edb3df8e2973a1e"
+    },
+    {
+      "id": "kite-note-2",
+      "file": "kite-note-2.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "0f7dced295c33d5a1d775546f7418cbf34cc6458af814eb2083695504ff401b0"
+    },
+    {
+      "id": "kite-note-3",
+      "file": "kite-note-3.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "bb2de9955e7d9d8cea2db7e509f216596279cb80daa5017fe792bd8f06868088"
+    },
+    {
+      "id": "kite-note-4",
+      "file": "kite-note-4.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "17e94d873cc5da257ffef4278d22ae76281ad54d01245874a0d44b2326a22e31"
+    },
+    {
+      "id": "kite-note-5",
+      "file": "kite-note-5.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "5638a05a34359a81687d9e4f0bd5b42d65d46011a4bc43e2833bc76e5b303e8a"
+    },
+    {
+      "id": "kite-note-6",
+      "file": "kite-note-6.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "7d6eee62791856a77c0b83f595b0813a7d8d54870dc16cf6512712726eb2bc2d"
+    },
+    {
+      "id": "kite-note-7",
+      "file": "kite-note-7.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "b604624e6362d48347ab167247801b66d0718e724997df7caadb14d05852ee24"
+    },
+    {
+      "id": "kite-note-8",
+      "file": "kite-note-8.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "ec0e03811bd71a2056192d0f52d835c7e9ecd579af8344b5b4ee3b78bb24075b"
+    },
+    {
+      "id": "kite-note-9",
+      "file": "kite-note-9.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "6469b30a8b26843b4e0b729e85c0bf2a65298f365a3bd08b24c0f07b31372624"
+    },
+    {
+      "id": "kite-note-10",
+      "file": "kite-note-10.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "bf668bbd8e036a8d11a7e471f2ced2f40ee77cac68bb3f118c9b20b072eef8ea"
+    },
+    {
+      "id": "kite-note-11",
+      "file": "kite-note-11.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "bdf198af71c4a9cb6a301b0cff3fa3c7da723cb185e916e179a91b80d7d6d395"
+    },
+    {
+      "id": "kite-note-12",
+      "file": "kite-note-12.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "2729215cf8dc614e52408b19d84bf72e8cc01616b733c32d6bfdecae1fa8ca91"
+    },
+    {
+      "id": "whoosh-gust",
+      "file": "whoosh-gust.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
+      "licence": "own",
+      "sha256": "48d1cd681e7a644ffd58aaf9f60dcf41d9201fef94c3bc7d7547e7d9535e62e9"
     }
   ]
 }
