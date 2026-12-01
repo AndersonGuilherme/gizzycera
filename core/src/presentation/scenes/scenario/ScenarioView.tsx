@@ -98,7 +98,7 @@ export const ScenarioView: FC<SceneProps<ScenarioScene>> = (props) => {
   const { choice, onImageError } = useBackgroundChoice(scene.background);
   const stage = useStageWorld(props);
   const camera = cameraOf(props, stage.spots);
-  const background = { choice, camera, aspect, onImageError, sway: stage.sway };
+  const background = { choice, camera, aspect, onImageError, sway: stage.sway, underlay: framesSomeone(props.shot) };
   const effects = { effects: scene.effects ?? [], aspect, frame: Frame.of(useCurrentFrame()) };
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#120b07' }}>
