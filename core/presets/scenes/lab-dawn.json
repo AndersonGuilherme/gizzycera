@@ -1,0 +1,30 @@
+{
+  "name": "laboratório ao amanhecer",
+  "description": "A bancada do laboratório em tons minerais, sob a luz suave do amanhecer.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "lab",
+      "colors": {
+        "wall": "#a2a09b",
+        "wallShade": "#898d90",
+        "tile": "#858989",
+        "shelf": "#656d6c",
+        "glass": "#c4ccc9",
+        "liquid1": "#99aaa4",
+        "liquid2": "#9fa8a4",
+        "liquid3": "#a7ada6",
+        "poster": "#a4a7a2",
+        "ink": "#838d89",
+        "floor": "#828887",
+        "floorFar": "#a3a6a1",
+        "bench": "#626d70",
+        "benchTop": "#b4b7b1",
+        "metal": "#6c777b",
+        "lamp": "#b7b6ae",
+        "foreground": "#596466"
+      }
+    },
+    "characters": []
+  }
+}

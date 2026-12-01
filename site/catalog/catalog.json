@@ -4905,6 +4905,102 @@
   },
   {
     "kind": "background",
+    "id": "field-pair",
+    "names": {
+      "pt-BR": "campo de dois canteiros",
+      "en": "two-bed field"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "sky",
+      "haze",
+      "hill",
+      "hedge",
+      "earthFar",
+      "earth",
+      "clay",
+      "cut",
+      "furrow",
+      "stake",
+      "straw"
+    ],
+    "palette": {
+      "sky": "#a8b7b2",
+      "haze": "#ddd0b3",
+      "hill": "#8f9675",
+      "hedge": "#7f8465",
+      "earthFar": "#b59b7e",
+      "earth": "#92745e",
+      "clay": "#80604e",
+      "cut": "#6c5144",
+      "furrow": "#b39475",
+      "stake": "#6e5947",
+      "straw": "#b2a175"
+    },
+    "thumb": "thumbs/background/field-pair.webp?v=18efcd5a66"
+  },
+  {
+    "kind": "background",
+    "id": "field-plots",
+    "names": {
+      "pt-BR": "campo de oito canteiros",
+      "en": "eight-bed field"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "sky",
+      "haze",
+      "hill",
+      "hedge",
+      "earthFar",
+      "earth",
+      "clay",
+      "cut",
+      "furrow",
+      "stake",
+      "straw"
+    ],
+    "palette": {
+      "sky": "#a8b7b2",
+      "haze": "#ddd0b3",
+      "hill": "#8f9675",
+      "hedge": "#7f8465",
+      "earthFar": "#b59b7e",
+      "earth": "#92745e",
+      "clay": "#80604e",
+      "cut": "#6c5144",
+      "furrow": "#b39475",
+      "stake": "#6e5947",
+      "straw": "#b2a175"
+    },
+    "thumb": "thumbs/background/field-plots.webp?v=199d85471d"
+  },
+  {
+    "kind": "background",
     "id": "fifties-diner",
     "names": {
       "pt-BR": "lanchonete anos 50",
@@ -4962,6 +5058,58 @@
       "foreground": "#3d2a2a"
     },
     "thumb": "thumbs/background/fifties-diner.webp?v=15676bb586"
+  },
+  {
+    "kind": "background",
+    "id": "grain-shed",
+    "names": {
+      "pt-BR": "galpão de grãos",
+      "en": "grain shed"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "seam",
+      "beam",
+      "timber",
+      "door",
+      "daylight",
+      "floorFar",
+      "floor",
+      "burlap",
+      "sackDark",
+      "grain",
+      "kernel"
+    ],
+    "palette": {
+      "wallTop": "#8f7562",
+      "wall": "#b79d82",
+      "seam": "#6e5648",
+      "beam": "#745643",
+      "timber": "#947456",
+      "door": "#786b57",
+      "daylight": "#e5cba1",
+      "floorFar": "#b29a7e",
+      "floor": "#90745c",
+      "burlap": "#c2a77b",
+      "sackDark": "#aa875c",
+      "grain": "#cca86a",
+      "kernel": "#947345"
+    },
+    "thumb": "thumbs/background/grain-shed.webp?v=a7dad57dd7"
   },
   {
     "kind": "background",
@@ -5456,6 +5604,76 @@
       "clay": "#b8704e"
     },
     "thumb": "thumbs/background/workshop-school.webp?v=a55671ce39"
+  },
+  {
+    "kind": "background",
+    "id": "archive-room",
+    "names": {
+      "pt-BR": "arquivo municipal",
+      "en": "municipal archive"
+    },
+    "group": "present-future",
+    "groupNames": {
+      "pt-BR": "presente e futuro",
+      "en": "present and future"
+    },
+    "tags": {
+      "pt-BR": [
+        "presente e futuro"
+      ],
+      "en": [
+        "present and future"
+      ]
+    },
+    "colors": [
+      "wallTop",
+      "wall",
+      "floorFar",
+      "floor",
+      "seam",
+      "cabinet",
+      "shelf",
+      "box",
+      "boxPale",
+      "label",
+      "table",
+      "tableTop",
+      "metal",
+      "sky",
+      "paving",
+      "roof",
+      "chimney",
+      "smoke",
+      "palaceBrick",
+      "palaceShade",
+      "palaceTrim",
+      "palaceOpening"
+    ],
+    "palette": {
+      "wallTop": "#b8b4a6",
+      "wall": "#d0cab9",
+      "floorFar": "#b9ad99",
+      "floor": "#a09484",
+      "seam": "#847b70",
+      "cabinet": "#746d61",
+      "shelf": "#a39681",
+      "box": "#afa48c",
+      "boxPale": "#c9baa0",
+      "label": "#ded6c2",
+      "table": "#8b7560",
+      "tableTop": "#b49a7b",
+      "metal": "#777c76",
+      "sky": "#cdd8d6",
+      "paving": "#b7b1a1",
+      "roof": "#93827a",
+      "chimney": "#98756a",
+      "smoke": "#92958e",
+      "palaceBrick": "#a77f6c",
+      "palaceShade": "#87695d",
+      "palaceTrim": "#c4a38b",
+      "palaceOpening": "#74645a"
+    },
+    "thumb": "thumbs/background/archive-room.webp?v=86a626032e"
   },
   {
     "kind": "background",
@@ -6645,6 +6863,54 @@
   },
   {
     "kind": "scene",
+    "id": "archive-day",
+    "names": {
+      "pt-BR": "arquivo municipal durante o dia",
+      "en": "municipal archive by daylight"
+    },
+    "group": "archive-room",
+    "groupNames": {
+      "pt-BR": "arquivo municipal",
+      "en": "municipal archive"
+    },
+    "tags": {
+      "pt-BR": [
+        "Estantes de caixas e uma janela para a praça e as chaminés ao longe.",
+        "arquivo municipal"
+      ],
+      "en": [
+        "municipal archive"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/archive-day.webp?v=dd62c3699c"
+  },
+  {
+    "kind": "scene",
+    "id": "archive-reading",
+    "names": {
+      "pt-BR": "sala de leitura do arquivo",
+      "en": "archive reading room"
+    },
+    "group": "archive-room",
+    "groupNames": {
+      "pt-BR": "arquivo municipal",
+      "en": "municipal archive"
+    },
+    "tags": {
+      "pt-BR": [
+        "A mesa de consulta recebe a luz discreta da praça.",
+        "arquivo municipal"
+      ],
+      "en": [
+        "municipal archive"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/archive-reading.webp?v=3ff9433999"
+  },
+  {
+    "kind": "scene",
     "id": "bathroom-morning",
     "names": {
       "pt-BR": "banheiro de manhã",
@@ -7027,6 +7293,54 @@
   },
   {
     "kind": "scene",
+    "id": "field-1280-morning",
+    "names": {
+      "pt-BR": "campo de 1280 pela manhã",
+      "en": "field in 1280 by morning light"
+    },
+    "group": "field-pair",
+    "groupNames": {
+      "pt-BR": "campo de dois canteiros",
+      "en": "two-bed field"
+    },
+    "tags": {
+      "pt-BR": [
+        "Dois canteiros de argila sob a luz suave da manhã.",
+        "campo de dois canteiros"
+      ],
+      "en": [
+        "two-bed field"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/field-1280-morning.webp?v=696d22f62c"
+  },
+  {
+    "kind": "scene",
+    "id": "field-march",
+    "names": {
+      "pt-BR": "campo de março",
+      "en": "field in March"
+    },
+    "group": "field-plots",
+    "groupNames": {
+      "pt-BR": "campo de oito canteiros",
+      "en": "eight-bed field"
+    },
+    "tags": {
+      "pt-BR": [
+        "Oito canteiros estaqueados na argila úmida do contado bolonhês.",
+        "campo de oito canteiros"
+      ],
+      "en": [
+        "eight-bed field"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/field-march.webp?v=ace92a6956"
+  },
+  {
+    "kind": "scene",
     "id": "diner-evening",
     "names": {
       "pt-BR": "lanchonete dos anos 50",
@@ -7054,6 +7368,30 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/diner-evening.webp?v=966aff9add"
+  },
+  {
+    "kind": "scene",
+    "id": "grain-shed-summer",
+    "names": {
+      "pt-BR": "galpão de grãos no verão",
+      "en": "grain shed in summer"
+    },
+    "group": "grain-shed",
+    "groupNames": {
+      "pt-BR": "galpão de grãos",
+      "en": "grain shed"
+    },
+    "tags": {
+      "pt-BR": [
+        "A luz de verão entra no depósito de sacos e montes de grãos.",
+        "galpão de grãos"
+      ],
+      "en": [
+        "grain shed"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/grain-shed-summer.webp?v=0809f2bdc2"
   },
   {
     "kind": "scene",
@@ -7178,6 +7516,30 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/kitchen-night.webp?v=519891a263"
+  },
+  {
+    "kind": "scene",
+    "id": "lab-dawn",
+    "names": {
+      "pt-BR": "laboratório ao amanhecer",
+      "en": "laboratory at dawn"
+    },
+    "group": "lab",
+    "groupNames": {
+      "pt-BR": "laboratório",
+      "en": "lab"
+    },
+    "tags": {
+      "pt-BR": [
+        "A bancada do laboratório em tons minerais, sob a luz suave do amanhecer.",
+        "laboratório"
+      ],
+      "en": [
+        "lab"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/lab-dawn.webp?v=78604406c6"
   },
   {
     "kind": "scene",

@@ -1,0 +1,20 @@
+{
+  "name": "campo de 1280 pela manhã",
+  "description": "Dois canteiros de argila sob a luz suave da manhã.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "field-pair",
+      "colors": {
+        "sky": "#b6c5c1",
+        "haze": "#e9d4ad",
+        "clay": "#98735b",
+        "cut": "#7b604e",
+        "earthFar": "#c2ab89",
+        "earth": "#a5886c",
+        "furrow": "#bc9f7c"
+      }
+    },
+    "characters": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "campo de março",
+  "description": "Oito canteiros estaqueados na argila úmida do contado bolonhês.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "field-plots",
+      "colors": {
+        "sky": "#aab9b5",
+        "haze": "#d1c7ac",
+        "clay": "#785a4b",
+        "earth": "#8f7360",
+        "hedge": "#717e60",
+        "furrow": "#aa8e72"
+      }
+    },
+    "characters": []
+  }
+}

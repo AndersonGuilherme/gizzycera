@@ -11,6 +11,10 @@ export const BOLOGNA_BACKGROUND_NAMES = {
   'well-courtyard': names('pátio do poço', 'well courtyard'),
   'ditch-lane': names('rua da vala', 'ditch lane'),
   'convent-hall': names('sala capitular do convento', 'convent chapter room'),
+  'field-plots': names('campo de oito canteiros', 'eight-bed field'),
+  'field-pair': names('campo de dois canteiros', 'two-bed field'),
+  'grain-shed': names('galpão de grãos', 'grain shed'),
+  'archive-room': names('arquivo municipal', 'municipal archive'),
 } as const;
 
 export const BOLOGNA_SCENE_NAMES_EN = {
@@ -28,4 +32,10 @@ export const BOLOGNA_SCENE_NAMES_EN = {
   'ditch-lane-summer': 'ditch lane in summer',
   'ditch-lane-spring': 'ditch lane in spring',
   'convent-hall-day': 'convent chapter room by daylight',
+  'field-march': 'field in March',
+  'field-1280-morning': 'field in 1280 by morning light',
+  'grain-shed-summer': 'grain shed in summer',
+  'archive-day': 'municipal archive by daylight',
+  'archive-reading': 'archive reading room',
+  'lab-dawn': 'laboratory at dawn',
 } as const;

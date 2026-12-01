@@ -1,0 +1,19 @@
+{
+  "name": "sala de leitura do arquivo",
+  "description": "A mesa de consulta recebe a luz discreta da praça.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "archive-room",
+      "colors": {
+        "sky": "#c5ceca",
+        "wallTop": "#aca99d",
+        "wall": "#c5bfac",
+        "floor": "#968c7e",
+        "tableTop": "#ad947b",
+        "boxPale": "#c5b59c"
+      }
+    },
+    "characters": []
+  }
+}

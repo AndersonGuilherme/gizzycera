@@ -1,3 +1,5 @@
+import { ARCHIVE_ROOM_PALETTE } from './archiveRoomPalette.ts';
+
 /** The settings of the present and of the future: the named colors of each vector background (its default palette). */
 export const PRESENT_AND_FUTURE_PALETTES = {
   classroom: {
@@ -108,4 +110,5 @@ export const PRESENT_AND_FUTURE_PALETTES = {
     car: '#c9d3f0',
     foreground: '#0b0818',
   },
+  'archive-room': ARCHIVE_ROOM_PALETTE,
 } as const;

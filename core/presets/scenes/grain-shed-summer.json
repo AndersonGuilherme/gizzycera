@@ -1,0 +1,18 @@
+{
+  "name": "galpão de grãos no verão",
+  "description": "A luz de verão entra no depósito de sacos e montes de grãos.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "grain-shed",
+      "colors": {
+        "daylight": "#f1d7a0",
+        "wall": "#c2a484",
+        "floorFar": "#c1a684",
+        "grain": "#d7b371",
+        "burlap": "#cfb38a"
+      }
+    },
+    "characters": []
+  }
+}

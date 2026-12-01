@@ -80,10 +80,15 @@ test('the Bologna backgrounds are in the past group and named in both languages'
     ['well-courtyard', 'pátio do poço', 'well courtyard'],
     ['ditch-lane', 'rua da vala', 'ditch lane'],
     ['convent-hall', 'sala capitular do convento', 'convent chapter room'],
+    ['field-plots', 'campo de oito canteiros', 'eight-bed field'],
+    ['field-pair', 'campo de dois canteiros', 'two-bed field'],
+    ['grain-shed', 'galpão de grãos', 'grain shed'],
   ] as const) {
     assert.equal(backgroundItem(id).group, 'past');
     assert.deepEqual(backgroundItem(id).names, { 'pt-BR': pt, en });
   }
+  assert.equal(backgroundItem('archive-room').group, 'present-future');
+  assert.deepEqual(backgroundItem('archive-room').names, { 'pt-BR': 'arquivo municipal', en: 'municipal archive' });
 });
 
 // The site's committed catalog (site/catalog/catalog.json, written by `gizzy catalog`) lists what the registries have:

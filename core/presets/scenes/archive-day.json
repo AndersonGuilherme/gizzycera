@@ -1,0 +1,16 @@
+{
+  "name": "arquivo municipal durante o dia",
+  "description": "Estantes de caixas e uma janela para a praça e as chaminés ao longe.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "archive-room",
+      "colors": {
+        "sky": "#d6e0da",
+        "wall": "#dad3c0",
+        "tableTop": "#bda283"
+      }
+    },
+    "characters": []
+  }
+}
