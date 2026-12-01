@@ -1,10 +1,12 @@
 import type { Project } from '../../../domain/project/Project.ts';
+import { gaugeValuesOf } from '../../../domain/series/gaugeChanges.ts';
+import type { GaugeValues } from '../../../domain/series/GaugeTrack.ts';
 import type { Series } from '../../../domain/series/Series.ts';
 import type { Problem, ProjectRule } from './CheckRule.ts';
 
 const NO_SERIES = '"gauges" precisa de uma série com medidores (project.json "series")';
 
-function messagesOf(values: Readonly<Record<string, number | null>>, series: Series): string[] {
+function messagesOf(values: GaugeValues, series: Series): string[] {
   const ids = series.gauges().map(({ id }) => id).join(', ');
   return Object.entries(values).flatMap(([id, value]) => {
     const gauge = series.gauge(id);
@@ -14,14 +16,14 @@ function messagesOf(values: Readonly<Record<string, number | null>>, series: Ser
   });
 }
 
-/** The gauges a line sets must exist in the series and a meter stays within its max. */
+const withGauges = (series: Series | undefined): series is Series => series !== undefined && series.gauges().length > 0;
+
+/** The gauges a line or one of its beats sets must exist in the series and a meter stays within its max (a beat's problem names it). */
 export const gaugeRule: ProjectRule = (project: Project): Problem[] => {
   const series = project.series();
-  const withGauges = series !== undefined && series.gauges().length > 0;
-  return project.script().lines().each().flatMap((line) => {
-    const values = line.gauges();
-    if (values === undefined) return [];
-    const messages = withGauges ? messagesOf(values, series) : [NO_SERIES];
-    return messages.map((message) => ({ line: line.id(), message }));
-  });
+  return project.script().lines().each().flatMap((line) => gaugeValuesOf(line).flatMap(({ beat, values }) => {
+    const messages = withGauges(series) ? messagesOf(values, series) : [NO_SERIES];
+    const where = beat === undefined ? '' : `beat ${beat}: `;
+    return messages.map((message) => ({ line: line.id(), message: `${where}${message}` }));
+  }));
 };

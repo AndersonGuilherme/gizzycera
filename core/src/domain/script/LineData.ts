@@ -15,9 +15,9 @@ export type Gaze = (typeof GAZES)[number];
 /** How listeners react, during the line. */
 export type Reaction = Readonly<{ expression?: Expression; pose?: Pose; look?: Gaze }>;
 
-/** Beat (the old motor beat): applied when the narration reaches the k-th `[span]`; accepts scene fields. */
+/** Beat (the old motor beat): applied when the narration reaches the k-th `[span]`; accepts scene fields. `gauges`: the series gauges it sets, at its frame. */
 export type Beat = Readonly<Record<string, unknown>> &
-  Readonly<{ expression?: Expression; pose?: Pose; sfx?: SoundEffect }> &
+  Readonly<{ expression?: Expression; pose?: Pose; sfx?: SoundEffect; gauges?: GaugeValues }> &
   StageChanges;
 
 export type HoldAfter = Readonly<{ seconds: number; label: string }>;

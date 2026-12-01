@@ -4,6 +4,7 @@ import { CheckProject } from '../../../src/application/use-cases/CheckProject.ts
 import { CAPTION_LAYOUTS } from '../../../src/domain/caption/captionLayouts.ts';
 import { createLayoutRegistry } from '../../../src/domain/layout/defaultLayoutRegistry.ts';
 import type { Project } from '../../../src/domain/project/Project.ts';
+import type { Beat } from '../../../src/domain/script/Line.ts';
 import type { ScenarioScene } from '../../../src/domain/script/Scene.ts';
 import { Series } from '../../../src/domain/series/Series.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
@@ -54,4 +55,17 @@ test('16:9: a day change over three characters and a HUD says nothing about the 
   const report = run([{ scene, gauges: { dia: 2 } }, {}]);
   assert.deepEqual(messages(report.errors).filter((text) => /cartão|medidor/.test(text)), []);
   assert.deepEqual(messages(report.warnings).filter((text) => /cartão|medidor/.test(text)), []);
+});
+
+test('a beat\'s gauges are checked like the line\'s, pointing at the line and naming the beat', () => {
+  const beats: Beat[] = [{ gauges: { vento: 10 } }, { gauges: { fantasma: 1 } }, { gauges: { vento: 60 } }];
+  const errors = messages(run([{ scene: solo('left'), text: '[Um], [dois], [três].', beats }]).errors);
+  assert.ok(errors.includes('1: beat 2: medidor "fantasma" não existe na série (há: vento, dia)'), errors.join('\n'));
+  assert.ok(errors.includes('1: beat 3: medidor "vento" passa do máximo (60 > 50)'), errors.join('\n'));
+  assert.equal(errors.filter((text) => text.includes('beat 1')).length, 0, errors.join('\n'));
+});
+
+test('a beat\'s gauges without a series with gauges is an error too', () => {
+  const errors = messages(run([{ scene: solo('left'), text: '[Um].', beats: [{ gauges: { vento: 1 } }] }], {}).errors);
+  assert.ok(errors.includes('1: beat 1: "gauges" precisa de uma série com medidores (project.json "series")'), errors.join('\n'));
 });

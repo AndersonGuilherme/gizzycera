@@ -15,12 +15,12 @@ function scenesOf(project: Project): (Scene | undefined)[] {
   return project.script().lines().each().reduce<(Scene | undefined)[]>((scenes, line) => [...scenes, line.scene() ?? scenes.at(-1)], []);
 }
 
-// The changes of the whole script, one frame per line (its position): each line asks for the state in force at it.
+// The changes of the whole script, one frame per line (its position, its beats' too): each line asks for the state in force after it.
 function knownOf(project: Project): Known | undefined {
   const series = project.series();
   if (series === undefined || series.gauges().length === 0) return undefined;
   const lines = project.script().lines().each();
-  const changes = gaugeChangesOf(lines, lines.map((_line, position) => position));
+  const changes = gaugeChangesOf(lines, lines.map((line, position) => ({ start: position, beats: line.beats().map(() => position) })));
   const index = new Map(lines.map((line, position) => [line.id(), position]));
   return { track: GaugeTrack.of({ definitions: series.gauges(), changes }), index, scenes: scenesOf(project) };
 }
@@ -30,7 +30,7 @@ function knownFor(project: Project): Known | undefined {
   return known.get(project);
 }
 
-// The gauges on a line: the tags in force after the line's own `gauges`, and the day card when the line changes a day.
+// The gauges on a line: the tags in force after the line's own `gauges` and its beats', and the day card when the line or a beat changes a day.
 function drawingOf({ project, line }: PlacedLine): GaugeDrawing | undefined {
   const found = knownFor(project);
   const position = found?.index.get(line.id());
