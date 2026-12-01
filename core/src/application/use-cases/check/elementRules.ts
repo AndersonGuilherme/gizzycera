@@ -1,5 +1,6 @@
 import type { Line } from '../../../domain/script/Line.ts';
 import type { ElementChange, ExtraInScene, PropInScene, StageChanges } from '../../../domain/script/StageElements.ts';
+import type { StoryScreen } from '../../../domain/script/StoryScreens.ts';
 import { closeMatches } from '../../../domain/stage/closeMatches.ts';
 import type { StageState } from '../../../domain/stage/StageState.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
@@ -92,12 +93,19 @@ function sceneItems(line: Line): Named[] {
   return [...(scene.props ?? []).map(placedProp), ...(scene.extras ?? []).map(placedExtra)];
 }
 
-/** Every prop and extra a line places or changes (in its scene, its own changes and its beats) must be in the library. */
+// The drawing a phone photo shows is a library prop too (in the line's scene's screen, or a beat's).
+function photoItems(line: Line): Named[] {
+  const scene = line.scene();
+  const screens = [scene?.type === 'scenario' ? scene.screen : undefined, ...line.beats().map((beat) => beat.screen as StoryScreen | undefined)];
+  return screens.flatMap((screen) => (screen?.kind === 'phone' && screen.photo ? [{ kind: 'prop', id: screen.photo.drawing, named: true } as const] : []));
+}
+
+/** Every prop and extra a line places or changes (in its scene, its own changes and its beats), and every phone photo's drawing, must be in the library. */
 export function elementIdRule(library: SceneLibrary): LineRule {
   return ({ project, line }) => {
     const staged = stagedLine(project, line);
     const stages = staged === undefined ? [] : [staged.before, staged.after];
-    const items = [...sceneItems(line), ...changesOf(line).flatMap((changes) => changedItems(changes, stages))];
+    const items = [...sceneItems(line), ...photoItems(line), ...changesOf(line).flatMap((changes) => changedItems(changes, stages))];
     return [...new Set(items.flatMap((item) => itemMessages(library, item)))];
   };
 }

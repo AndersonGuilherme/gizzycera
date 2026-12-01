@@ -51,3 +51,12 @@ test('9:16: a full phone over one character shrinks to clear the head: no error 
   assert.deepEqual(messages(report.errors), []);
   assert.deepEqual(messages(report.warnings).filter((warning) => /cobre a cabeça/.test(warning)), []);
 });
+
+test('a phone photo names a library drawing: an unknown one is an error, in the scene or in a beat', () => {
+  const photo = (drawing: string): StoryScreen => ({ kind: 'phone', status: { battery: 7 }, photo: { drawing, caption: 'Melhor tia do mundo' } });
+  const known = check(stageProject([{ scene: sceneWith(photo('ball'), 'left') }]));
+  assert.deepEqual(messages(known.errors).filter((error) => /biblioteca/.test(error)), []);
+  const unknown = messages(check(stageProject([{ scene: sceneWith(photo('caneca'), 'left') }, { beats: [{ screen: photo('xicara') }] }])).errors);
+  assert.ok(unknown.some((error) => /^1: objeto "caneca" não existe na biblioteca/.test(error)), unknown.join('\n'));
+  assert.ok(unknown.some((error) => /^2: objeto "xicara" não existe na biblioteca/.test(error)), unknown.join('\n'));
+});

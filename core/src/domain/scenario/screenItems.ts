@@ -4,8 +4,10 @@ import { TextFit, type Fit } from '../layout/TextFit.ts';
 
 /** A text inside an item: the lines `TextFit` chose (the video wraps like the `check`) and the room kept around them. */
 export type ItemText = Readonly<{ fit: Fit; font: Font; padding: number }>;
-/** One drawn part of a screen, in video pixels; `role` says which part (the views map it to colours). */
-export type ScreenItem = Readonly<{ role: string; rectangle: Rectangle; text?: ItemText }>;
+/** One drawn part of a screen, in video pixels; `role` says which part (the views map it to colours); `art`: the library drawing it shows. */
+export type ScreenItem = Readonly<{ role: string; rectangle: Rectangle; text?: ItemText; art?: string }>;
+/** The items of one part of a screen, placed from the top edge `y` down. */
+export type ItemsAt = (y: number) => readonly ScreenItem[];
 /** Everything one kind of screen draws, with its origin at the top left of its panel. */
 export type ScreenContent = Readonly<{ items: readonly ScreenItem[]; height: number; inset: number }>;
 
