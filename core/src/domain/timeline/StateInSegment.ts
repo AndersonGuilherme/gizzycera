@@ -40,10 +40,10 @@ function openingAt(segment: SegmentJson, relative: number): number {
   return envelope[relative] ?? 0;
 }
 
-/** Only the speaker moves the mouth, during the line (not in the hold nor in the breather). */
+/** Only the speaker moves the mouth, during the line (not in the hold nor in the breather; never on a silent line). */
 export function mouthInSegment(local: InSegment): MouthState {
   const { segment, relative } = local;
-  if (!line(local) || relative >= segment.lineDuration) return CLOSED_MOUTH;
+  if (!line(local) || segment.silent || relative >= segment.lineDuration) return CLOSED_MOUTH;
   return { speaking: true, viseme: visemeAt(segment, relative), opening: openingAt(segment, relative) };
 }
 

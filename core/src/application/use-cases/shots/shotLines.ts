@@ -35,14 +35,18 @@ function onStageOf(segment: SegmentJson): string[] {
   return scene.characters.map(({ character }) => character).filter((character) => Object.hasOwn(segment.states, character));
 }
 
+// On a silent line no one speaks and nothing is asked: the planner frames no "speaker" (no close-up during an end card).
+const NO_SPEAKER = '';
+const silent = (line: Line): boolean => line.silence() !== undefined;
+
 const shotLineOf = (segment: SegmentJson, line: Line): ShotLine => ({
   start: segment.start,
   spokenEnd: segment.start + segment.lineDuration,
   end: segmentEnd(segment),
   sceneKey: segment.sceneKey,
-  speaker: segment.speaker,
+  speaker: silent(line) ? NO_SPEAKER : segment.speaker,
   onStage: onStageOf(segment),
-  question: line.text().trim().endsWith('?'),
+  question: !silent(line) && line.text().trim().endsWith('?'),
   named: namedShots(segment, line),
 });
 

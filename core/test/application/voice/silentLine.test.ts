@@ -26,6 +26,10 @@ import { CharacterId } from '../../../src/domain/values/CharacterId.ts';
 import { Language } from '../../../src/domain/values/Language.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { recordingWarnings } from '../../../src/infrastructure/disk/voiceChecks.ts';
+import { lineIndexOf, shotLinesOf } from '../../../src/application/use-cases/shots/shotLines.ts';
+import { mouthInSegment } from '../../../src/domain/timeline/StateInSegment.ts';
+import { SceneRuns } from '../../../src/domain/video/SceneRuns.ts';
+import { VideoClock } from '../../../src/domain/video/VideoClock.ts';
 import { FakeAligner } from '../../doubles/FakeAligner.ts';
 import { FakePhonemizer } from '../../doubles/FakePhonemizer.ts';
 import { FakeRigCatalog } from '../../doubles/FakeRigCatalog.ts';
@@ -163,4 +167,20 @@ test('a silent line said by the narrator, with a direction, gets no voice warnin
   );
   const check = new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new FakeRigCatalog(), library: new FakeSceneLibrary() });
   assert.deepEqual(check.run(made).warnings, []);
+});
+
+test('on a silent line no one speaks: the mouth stays shut, no name tag lights, the shots see no speaker nor question', async () => {
+  const made = project([SPOKEN, { ...SILENT, text: 'Qual pipa você escolheria?' }]);
+  const props = await timeline(made);
+  const [said, quiet] = props.segments;
+  assert.equal(quiet!.silent, true);
+  assert.equal('silent' in said!, false, 'a spoken segment keeps its shape');
+  assert.deepEqual(mouthInSegment({ segment: quiet!, id: 'fofo', relative: 10 }), { speaking: false, viseme: 'X', opening: 0 });
+  assert.equal(mouthInSegment({ segment: said!, id: 'fofo', relative: 10 }).speaking, true);
+  const clock = VideoClock.of(props.totalFrames);
+  const runs = SceneRuns.of(props, clock);
+  const run = runs.each().at(-1)!;
+  assert.equal(runs.sceneAt(run, 30).speaker, '', 'no presenter is lit as speaking');
+  const [shotLine] = shotLinesOf(run, lineIndexOf(made.script().lines().each()));
+  assert.deepEqual([shotLine!.speaker, shotLine!.question], ['', false]);
 });

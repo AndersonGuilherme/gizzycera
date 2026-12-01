@@ -93,6 +93,9 @@ function clearOf(segments: readonly SegmentJson[], aspect: AspectRatio | undefin
 type ChangeFinder = (segment: SegmentJson, timelineFrame: number) => number | undefined;
 
 /** The scenes of the video, one after the other: the first takes the lead-in, the last one the tail. */
+// Who says the line on screen: no one on a silent line (no name tag lights up).
+const speakerOf = (segment: SegmentJson): string => (segment.silent ? '' : segment.speaker);
+
 export class SceneRuns {
   readonly #runs: readonly SceneRun[];
   readonly #clock: VideoClock;
@@ -130,7 +133,7 @@ export class SceneRuns {
     const camera = { frame: frame - cameraSet, frames: run.duration - cameraSet };
     const changedAt = this.#changedAt(run, timelineFrame, lastChange);
     const crowd = crowdShiftOf({ segments: run.segments, timelineFrame, runFrame: frame, toRun: (at) => this.#clock.toVideo(at) - run.from });
-    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera, ...stageOf(run, frame), ...crowd, ...(run.crowdClear && { crowdClear: run.crowdClear }) };
+    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: speakerOf(segment), camera, ...stageOf(run, frame), ...crowd, ...(run.crowdClear && { crowdClear: run.crowdClear }) };
   }
 
   // The beats of the run's segments up to the frame; the changes of an earlier segment carry on (its scene was inherited).

@@ -35,6 +35,9 @@ function fromLine(line: Line, voice: LineVoice, context: SegmentContext) {
   return { speaker: speaker.text(), times, words: line.silence() === undefined ? times.toFrames(texts) : [], hold };
 }
 
+// Only a silent line says so: the segments of the other lines keep their shape.
+const silentField = (line: Line): Pick<SegmentJson, 'silent'> => (line.silence() === undefined ? {} : { silent: true });
+
 function chapterOf(line: Line): number {
   const chapter = line.chapter();
   return chapter.number();
@@ -58,7 +61,7 @@ export class LineSegment {
     const json: SegmentJson = {
       lineId: line.id(), speaker, chapter: chapterOf(line), start: context.start, lineDuration: times.frames(), totalDuration: totalDuration(times.frames(), hold, context.pause),
       scene, sceneKey: key, words, beats: beatList, events: stageEventsOf(line, beatList), states: lineStates(line, context.cast, scene),
-      audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}),
+      audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}), ...silentField(line),
     };
     return new LineSegment(json, segmentSoundEffects(line, json, { scene: context.scene, sceneSound: context.sceneSound }));
   }

@@ -48,6 +48,8 @@ export type SegmentJson = {
   envelope?: number[];
   visemes?: string;
   holdAfter?: HoldAfter;
+  /** A silent line (`performedBy.silence`): no one speaks in it (no mouth, no caption); absent on any other line. */
+  silent?: true;
 };
 
 export type CharacterJson = {
