@@ -1,0 +1,53 @@
+{
+  "id": "three-drawings",
+  "names": {
+    "pt-BR": "três desenhos da mesma observação",
+    "en": "three drawings of the same observation"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "desenho",
+      "lente",
+      "observação"
+    ],
+    "en": [
+      "sketch",
+      "lens",
+      "observation"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 205,
+    "y": 190
+  },
+  "cover": {
+    "x": 21,
+    "y": 35,
+    "width": 369,
+    "height": 157
+  },
+  "anchors": {
+    "left": {
+      "x": 79,
+      "y": 110
+    },
+    "middle": {
+      "x": 205,
+      "y": 109
+    },
+    "right": {
+      "x": 331,
+      "y": 109
+    }
+  },
+  "colors": {
+    "page": "#dcc598",
+    "shade": "#62544a",
+    "brass": "#bc9257",
+    "ink": "#393431"
+  },
+  "motions": {},
+  "layer": "front"
+}

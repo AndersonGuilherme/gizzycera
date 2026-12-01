@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -14 394 280">
+  <g id="fiber">
+    <path d="M42 198 C79 161 120 171 147 142 C172 117 184 92 212 76 C246 58 277 68 309 41 L318 56 C285 87 253 77 222 95 C191 112 185 139 160 163 C123 198 88 182 53 211 Z" fill="var(--c-linen)" stroke="var(--c-darkgreen)" stroke-width="3"/>
+    <path d="M49 202 C86 167 116 181 153 148 C177 126 186 101 217 85 C252 67 274 77 309 49" fill="none" stroke="var(--c-pale)" stroke-width="5"/>
+    <path d="M53 205 C97 168 118 187 155 152 C181 128 187 105 222 88 C253 71 279 79 310 53" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M91 178 Q103 169 110 157" fill="none" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M145 147 Q149 136 147 127" fill="none" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M174 116 Q185 110 192 110" fill="none" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M222 86 Q232 73 231 65" fill="none" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M269 75 Q281 77 290 84" fill="none" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M65 192 L65 183" fill="none" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M125 173 Q134 173 143 176" fill="none" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M174 144 Q179 145 186 141" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M244 78 L255 79" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M74 186 L85 179" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  </g>
+</svg>

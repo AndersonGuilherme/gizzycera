@@ -1,0 +1,51 @@
+{
+  "id": "microbe-round",
+  "names": {
+    "pt-BR": "microrganismo arredondado",
+    "en": "rounded microorganism"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "lente",
+      "microrganismo",
+      "cílios"
+    ],
+    "en": [
+      "lens",
+      "microorganism",
+      "cilia"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 155,
+    "y": 251
+  },
+  "cover": {
+    "x": 47,
+    "y": 44,
+    "width": 210,
+    "height": 209
+  },
+  "anchors": {
+    "center": {
+      "x": 155,
+      "y": 155
+    }
+  },
+  "colors": {
+    "darkgreen": "#435f54",
+    "green": "#7f9f83",
+    "pale": "#d4dfb2"
+  },
+  "motions": {
+    "bob": {},
+    "spin": {}
+  },
+  "layer": "front",
+  "pivot": {
+    "x": 155.0,
+    "y": 155.0
+  }
+}

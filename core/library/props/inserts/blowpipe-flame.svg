@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 255">
+  <g id="blowpipe">
+    <path d="M36 171 L168 117 Q199 105 228 98 L237 112 Q206 124 182 133 L47 199 Z" fill="var(--c-brass)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M52 178 L177 126 Q197 118 220 109" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M33 168 L58 158 L73 190 L49 202 Q39 203 35 193 L29 180 Q26 172 33 168 Z" fill="var(--c-wood)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M51 164 L64 193" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M42 170 L55 197" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M222 99 L231 95 L242 112 L231 117 Z" fill="var(--c-iron)" stroke="var(--c-ink)" stroke-width="3"/>
+  </g>
+  <g id="flame">
+    <path d="M236 104 C260 90 278 93 300 82 C318 73 335 69 361 61 C339 78 313 91 291 98 C273 104 259 113 239 113 Z" fill="var(--c-blue)" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <path d="M241 107 C266 101 290 92 319 79 C299 94 271 107 243 111 Z" fill="var(--c-ice)" data-chalk="none"/>
+  </g>
+</svg>

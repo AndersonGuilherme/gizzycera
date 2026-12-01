@@ -1,0 +1,55 @@
+{
+  "id": "microbe-spiral",
+  "names": {
+    "pt-BR": "microrganismo espiralado",
+    "en": "spiraling microorganism"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "lente",
+      "microrganismo",
+      "espiral"
+    ],
+    "en": [
+      "lens",
+      "microorganism",
+      "spiral"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 160,
+    "y": 262
+  },
+  "cover": {
+    "x": 18,
+    "y": 118,
+    "width": 280,
+    "height": 84
+  },
+  "anchors": {
+    "center": {
+      "x": 160,
+      "y": 160
+    },
+    "tip": {
+      "x": 294,
+      "y": 128
+    }
+  },
+  "colors": {
+    "darkgreen": "#435f54",
+    "green": "#7f9f83",
+    "pale": "#d4dfb2"
+  },
+  "motions": {
+    "bob": {},
+    "spin": {}
+  },
+  "layer": "front",
+  "pivot": {
+    "x": 160.0,
+    "y": 160.0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "fiber-focus",
+  "names": {
+    "pt-BR": "fibra em foco",
+    "en": "focused fiber"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "fibra",
+      "lente",
+      "foco"
+    ],
+    "en": [
+      "fiber",
+      "lens",
+      "focus"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 176,
+    "y": 212
+  },
+  "cover": {
+    "x": 38,
+    "y": 39,
+    "width": 283,
+    "height": 175
+  },
+  "anchors": {
+    "center": {
+      "x": 176,
+      "y": 126
+    },
+    "tip": {
+      "x": 309,
+      "y": 49
+    }
+  },
+  "colors": {
+    "linen": "#aeab88",
+    "darkgreen": "#435f54",
+    "pale": "#d4dfb2",
+    "shade": "#62544a",
+    "light": "#ead8ae"
+  },
+  "motions": {},
+  "layer": "front"
+}

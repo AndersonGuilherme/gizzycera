@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 279">
+  <g id="base">
+    <path d="M33 229 L349 214 L388 235 L373 253 L66 263 Z" fill="var(--c-wood)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M66 254 L374 243" fill="none" stroke="var(--c-gold)" stroke-width="3"/>
+    <path d="M49 236 L327 223" fill="none" stroke="var(--c-gold)" stroke-width="3"/>
+  </g>
+  <g id="pin-1">
+    <ellipse cx="90" cy="237" rx="30" ry="8" fill="var(--c-shade)" opacity="0.4" data-chalk="none"/>
+    <path d="M73 145 L107 145 L107 226 Q105 238 90 238 Q75 238 73 226 Z" fill="var(--c-steel)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="90" cy="144" rx="17" ry="7" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M83 159 L84 219" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+  </g>
+  <g id="pin-2">
+    <ellipse cx="210" cy="224" rx="30" ry="8" fill="var(--c-shade)" opacity="0.4" data-chalk="none"/>
+    <path d="M193 132 L227 132 L227 213 Q225 225 210 225 Q195 225 193 213 Z" fill="var(--c-steel)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="210" cy="131" rx="17" ry="7" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M203 146 L204 206" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+  </g>
+  <g id="pin-3">
+    <ellipse cx="329" cy="237" rx="30" ry="8" fill="var(--c-shade)" opacity="0.4" data-chalk="none"/>
+    <path d="M312 145 L346 145 L346 226 Q344 238 329 238 Q314 238 312 226 Z" fill="var(--c-steel)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="329" cy="144" rx="17" ry="7" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M322 159 L323 219" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+  </g>
+  <g id="gauge">
+    <path d="M151 139 C149 100 171 81 195 69 L196 51 Q210 43 225 50 L226 69 C253 81 271 104 269 139 L266 158 L249 158 L249 137 C248 112 232 94 210 89 C188 96 171 112 171 137 L171 158 L153 158 Z" fill="var(--c-brass)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M161 148 L160 136 Q161 94 204 76 L206 55" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M219 77 Q258 99 259 141" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M150 152 L178 152 L177 162 L151 162 Z" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M241 152 L269 152 L270 162 L242 162 Z" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="3"/>
+    <ellipse cx="210" cy="75" rx="7" ry="6" fill="var(--c-shade)" data-chalk="none"/>
+  </g>
+  <g id="sweep">
+    <path d="M71 103 Q92 95 115 98" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M113 91 L124 101 L111 106" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M296 97 Q317 94 341 101" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M339 92 L350 103 L335 109" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+  </g>
+</svg>

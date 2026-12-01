@@ -1505,6 +1505,159 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     }
   },
   {
+    "id": "bead-on-rod",
+    "names": {
+      "pt-BR": "gota de vidro na haste",
+      "en": "glass bead on a rod"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "vidro",
+        "gota",
+        "haste"
+      ],
+      "en": [
+        "glass",
+        "bead",
+        "rod"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 52,
+      "y": 226
+    },
+    "cover": {
+      "x": 29,
+      "y": 42,
+      "width": 313,
+      "height": 186
+    },
+    "anchors": {
+      "grip": {
+        "x": 104,
+        "y": 182
+      },
+      "tip": {
+        "x": 297,
+        "y": 86
+      },
+      "bead": {
+        "x": 297,
+        "y": 86
+      }
+    },
+    "colors": {
+      "iron": "#525a57",
+      "ink": "#393431",
+      "steel": "#88948e",
+      "green": "#a3ac95",
+      "darkgreen": "#56655c",
+      "pale": "#e2e4c6",
+      "ice": "#c2e6e9"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 275
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "rod",
+          "shapes": [
+            {
+              "d": "M37,203 L268,89 L279,103 L48,225 C42,225.67 37.33,223 34,217 C30.67,212.33 31.67,207.67 37,203 Z",
+              "fill": {
+                "slot": "iron"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M48,207 L268,98",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "steel"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "bead",
+          "shapes": [
+            {
+              "d": "M269,105 C249,85 262,58 285,51 C312,41 336,57 338,84 C341,108 322,126 297,124 C287,122.67 277.67,116.33 269,105 Z",
+              "fill": {
+                "slot": "green"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M270,96 C280.67,110 293,115 307,111 C321,106.33 330,98 334,86 C333.33,100.67 327.67,111 317,117 C299.67,124.33 285.33,121.33 274,108 L270,96 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M273,85 C275,70.33 283.67,62 299,60 C306.33,58.67 312.33,60 317,64",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "pale"
+                },
+                "width": 6
+              }
+            },
+            {
+              "d": "M321,95 C321,97.76 317.42,100 313,100 C308.58,100 305,97.76 305,95 C305,92.24 308.58,90 313,90 C317.42,90 321,92.24 321,95 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": false,
+              "opacity": 0.7
+            },
+            {
+              "d": "M285,74 C291.67,71.33 298.33,70.67 305,72",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ice"
+                },
+                "width": 3
+              }
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
     "id": "bench",
     "names": {
       "pt-BR": "banco de praça",
@@ -2123,6 +2276,179 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
                 },
                 "width": 1.2
               }
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "blowpipe-flame",
+    "names": {
+      "pt-BR": "chama azul do maçarico",
+      "en": "blue blowpipe flame"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "vidro",
+        "chama",
+        "maçarico"
+      ],
+      "en": [
+        "glass",
+        "flame",
+        "blowpipe"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 104,
+      "y": 205
+    },
+    "cover": {
+      "x": 24,
+      "y": 58,
+      "width": 339,
+      "height": 149
+    },
+    "anchors": {
+      "grip": {
+        "x": 106,
+        "y": 158
+      },
+      "nozzle": {
+        "x": 231,
+        "y": 108
+      },
+      "tip": {
+        "x": 360,
+        "y": 61
+      }
+    },
+    "colors": {
+      "brass": "#bc9257",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "wood": "#91664a",
+      "shade": "#62544a",
+      "iron": "#525a57",
+      "blue": "#699dc3",
+      "darkgreen": "#435f54",
+      "ice": "#c2e6e9"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 255
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "blowpipe",
+          "shapes": [
+            {
+              "d": "M36,171 L168,117 C188.67,109 208.67,102.67 228,98 L237,112 C216.33,120 198,127 182,133 L47,199 L36,171 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M52,178 L177,126 C190.33,120.67 204.67,115 220,109",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M33,168 L58,158 L73,190 L49,202 C42.33,202.67 37.67,199.67 35,193 L29,180 C27,174.67 28.33,170.67 33,168 Z",
+              "fill": {
+                "slot": "wood"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M51,164 L64,193",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M42,170 L55,197",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M222,99 L231,95 L242,112 L231,117 L222,99 Z",
+              "fill": {
+                "slot": "iron"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "flame",
+          "shapes": [
+            {
+              "d": "M236,104 C260,90 278,93 300,82 C318,73 335,69 361,61 C339,78 313,91 291,98 C273,104 259,113 239,113 L236,104 Z",
+              "fill": {
+                "slot": "blue"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M241,107 C266,101 290,92 319,79 C299,94 271,107 243,111 L241,107 Z",
+              "fill": {
+                "slot": "ice"
+              },
+              "chalk": false
             }
           ],
           "parts": []
@@ -7059,6 +7385,549 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     }
   },
   {
+    "id": "engine-sketch",
+    "names": {
+      "pt-BR": "esboço a carvão da bomba de balancim",
+      "en": "charcoal sketch of a beam pump"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "carvão",
+        "balancim",
+        "bomba"
+      ],
+      "en": [
+        "charcoal",
+        "beam",
+        "pump"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 199,
+      "y": 306
+    },
+    "cover": {
+      "x": 21,
+      "y": 59,
+      "width": 375,
+      "height": 249
+    },
+    "anchors": {
+      "pivot": {
+        "x": 209,
+        "y": 112
+      },
+      "cylinder": {
+        "x": 78,
+        "y": 225
+      },
+      "pump": {
+        "x": 338,
+        "y": 251
+      }
+    },
+    "colors": {
+      "shade": "#5c5145",
+      "ink": "#35322e",
+      "light": "#c5b290",
+      "page": "#c4ae88",
+      "linen": "#ab997c"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 408,
+      "height": 329
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "frame",
+          "shapes": [
+            {
+              "d": "M199,124 L199,281 L217,281 L217,124 L199,124 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M199,205 L160,281",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 7
+              }
+            },
+            {
+              "d": "M217,205 L256,281",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 7
+              }
+            },
+            {
+              "d": "M150,281 L266,281 L266,291 L150,291 L150,281 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M145,284 L264,283",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M25,283 C78.33,285 132.67,284.67 188,282 L274,283 L286,263 L386,261",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M30,292 L191,290",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M297,276 L378,272",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M303,287 L367,283",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "beam",
+          "shapes": [
+            {
+              "d": "M65,130 C99,124 141.67,114.33 193,101 L219,98 C262.33,92 306.33,80.33 351,63 L357,79 C314.33,91.67 270.33,103.67 225,115 C171.67,133.67 120,144 70,146 L65,130 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M81,135 C144.33,119.67 183.33,111.67 198,111",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              },
+              "opacity": 0.7
+            },
+            {
+              "d": "M232,107 C272.67,98.33 308.67,87.67 340,75",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              },
+              "opacity": 0.7
+            },
+            {
+              "d": "M222,112 C222,119.18 215.73,125 208,125 C200.27,125 194,119.18 194,112 C194,104.82 200.27,99 208,99 C215.73,99 222,104.82 222,112 Z",
+              "fill": {
+                "slot": "page"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M213,112 C213,114.76 210.76,117 208,117 C205.24,117 203,114.76 203,112 C203,109.24 205.24,107 208,107 C210.76,107 213,109.24 213,112 Z",
+              "fill": {
+                "slot": "ink"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M74,148 C73.33,166 75.33,183.67 80,201",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M84,144 L89,201",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M340,86 L342,222",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M350,83 L354,221",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M341,146 L352,145",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M343,163 L353,162",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M344,181 L354,180",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "cylinder",
+          "shapes": [
+            {
+              "d": "M45,221 C44.33,213 55.67,208.67 79,208 C103,208.67 115,213.33 115,222 L113,269 C109.67,275.67 98,279.33 78,280 C58.67,280 48,277 46,271 L45,221 Z",
+              "fill": {
+                "slot": "page"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M115,221 C115,227.08 99.33,232 80,232 C60.67,232 45,227.08 45,221 C45,214.92 60.67,210 80,210 C99.33,210 115,214.92 115,221 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M74,198 L74,221 C79.33,225 85,225.33 91,222 L91,198",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M55,233 L55,267",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M61,238 L62,270",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M68,246 L69,270",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M74,254 L75,273",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M98,232 L99,262",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M114,253 L133,251 L132,265 L114,268",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "pump",
+          "shapes": [
+            {
+              "d": "M325,225 C340.33,217 355.33,217.33 370,226 L367,258 L360,303 L338,303 L332,261 L325,225 Z",
+              "fill": {
+                "slot": "page"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M370,225 C370,229.42 360.15,233 348,233 C335.85,233 326,229.42 326,225 C326,220.58 335.85,217 348,217 C360.15,217 370,220.58 370,225 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M343,221 L343,236",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M354,222 L355,236",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M338,249 L345,291",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M360,247 L355,289",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M369,237 L385,237 L385,251 L373,251",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M369,263 C377,259.67 384.67,259.33 392,262",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M300,300 C308,296 316,295.67 324,299",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M371,298 C376.33,294.67 382,294.33 388,297",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
     "id": "festival-ribbon",
     "names": {
       "pt-BR": "fita de festa caída",
@@ -7179,6 +8048,346 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         }
       ],
       "parts": []
+    }
+  },
+  {
+    "id": "fiber-blur",
+    "names": {
+      "pt-BR": "fibra fora de foco",
+      "en": "out-of-focus fiber"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "fibra",
+        "lente",
+        "foco"
+      ],
+      "en": [
+        "fiber",
+        "lens",
+        "focus"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 176,
+      "y": 236
+    },
+    "cover": {
+      "x": 20,
+      "y": 13,
+      "width": 318,
+      "height": 225
+    },
+    "anchors": {
+      "center": {
+        "x": 176,
+        "y": 126
+      },
+      "tip": {
+        "x": 309,
+        "y": 49
+      }
+    },
+    "colors": {
+      "darkgreen": "#435f54",
+      "pale": "#d4dfb2"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": -22,
+      "y": -14,
+      "width": 394,
+      "height": 280
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "fiber",
+          "shapes": [
+            {
+              "d": "M30.3,168 C67.3,133 97.3,147 134.3,114 C158.3,92 167.3,67 198.3,51 C233.3,33 255.3,43 290.3,15 C332.23,22.93 344.7,45.6 327.7,83 C292.7,111 270.7,101 235.7,119 C204.7,135 195.7,160 171.7,182 C134.7,215 104.7,201 67.7,236 C25.77,228.07 13.3,205.4 30.3,168 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false,
+              "opacity": 0.07
+            },
+            {
+              "d": "M33.6,174 C70.6,139 100.6,153 137.6,120 C161.6,98 170.6,73 201.6,57 C236.6,39 258.6,49 293.6,21 C328.13,27.53 338.4,46.2 324.4,77 C289.4,105 267.4,95 232.4,113 C201.4,129 192.4,154 168.4,176 C131.4,209 101.4,195 64.4,230 C29.87,223.47 19.6,204.8 33.6,174 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false,
+              "opacity": 0.08
+            },
+            {
+              "d": "M36.35,179 C73.35,144 103.35,158 140.35,125 C164.35,103 173.35,78 204.35,62 C239.35,44 261.35,54 296.35,26 C324.72,31.37 333.15,46.7 321.65,72 C286.65,100 264.65,90 229.65,108 C198.65,124 189.65,149 165.65,171 C128.65,204 98.65,190 61.65,225 C33.28,219.63 24.85,204.3 36.35,179 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false,
+              "opacity": 0.09
+            },
+            {
+              "d": "M39.1,184 C76.1,149 106.1,163 143.1,130 C167.1,108 176.1,83 207.1,67 C242.1,49 264.1,59 299.1,31 C321.3,35.2 327.9,47.2 318.9,67 C283.9,95 261.9,85 226.9,103 C195.9,119 186.9,144 162.9,166 C125.9,199 95.9,185 58.9,220 C36.7,215.8 30.1,203.8 39.1,184 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false,
+              "opacity": 0.1
+            },
+            {
+              "d": "M41.58,188.5 C78.58,153.5 108.58,167.5 145.57,134.5 C169.57,112.5 178.57,87.5 209.57,71.5 C244.57,53.5 266.57,63.5 301.57,35.5 C318.22,38.65 323.18,47.65 316.43,62.5 C281.43,90.5 259.43,80.5 224.43,98.5 C193.43,114.5 184.43,139.5 160.43,161.5 C123.42,194.5 93.42,180.5 56.42,215.5 C39.77,212.35 34.83,203.35 41.58,188.5 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false,
+              "opacity": 0.12
+            },
+            {
+              "d": "M43.5,192 C80.5,157 110.5,171 147.5,138 C171.5,116 180.5,91 211.5,75 C246.5,57 268.5,67 303.5,39 C315.83,41.33 319.5,48 314.5,59 C279.5,87 257.5,77 222.5,95 C191.5,111 182.5,136 158.5,158 C121.5,191 91.5,177 54.5,212 C42.17,209.67 38.5,203 43.5,192 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false,
+              "opacity": 0.13
+            },
+            {
+              "d": "M45.15,195 C82.15,160 112.15,174 149.15,141 C173.15,119 182.15,94 213.15,78 C248.15,60 270.15,70 305.15,42 C313.78,43.63 316.35,48.3 312.85,56 C277.85,84 255.85,74 220.85,92 C189.85,108 180.85,133 156.85,155 C119.85,188 89.85,174 52.85,209 C44.22,207.37 41.65,202.7 45.15,195 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false,
+              "opacity": 0.12
+            },
+            {
+              "d": "M45.98,196.5 C82.97,161.5 112.97,175.5 149.97,142.5 C173.97,120.5 182.97,95.5 213.97,79.5 C248.97,61.5 270.98,71.5 305.98,43.5 C312.76,44.78 314.77,48.45 312.02,54.5 C277.02,82.5 255.03,72.5 220.03,90.5 C189.03,106.5 180.03,131.5 156.03,153.5 C119.03,186.5 89.03,172.5 52.02,207.5 C45.24,206.22 43.23,202.55 45.98,196.5 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": false,
+              "opacity": 0.22
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "fiber-focus",
+    "names": {
+      "pt-BR": "fibra em foco",
+      "en": "focused fiber"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "fibra",
+        "lente",
+        "foco"
+      ],
+      "en": [
+        "fiber",
+        "lens",
+        "focus"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 176,
+      "y": 212
+    },
+    "cover": {
+      "x": 38,
+      "y": 39,
+      "width": 283,
+      "height": 175
+    },
+    "anchors": {
+      "center": {
+        "x": 176,
+        "y": 126
+      },
+      "tip": {
+        "x": 309,
+        "y": 49
+      }
+    },
+    "colors": {
+      "linen": "#aeab88",
+      "darkgreen": "#435f54",
+      "pale": "#d4dfb2",
+      "shade": "#62544a",
+      "light": "#ead8ae"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": -22,
+      "y": -14,
+      "width": 394,
+      "height": 280
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "fiber",
+          "shapes": [
+            {
+              "d": "M42,198 C79,161 120,171 147,142 C172,117 184,92 212,76 C246,58 277,68 309,41 L318,56 C285,87 253,77 222,95 C191,112 185,139 160,163 C123,198 88,182 53,211 L42,198 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M49,202 C86,167 116,181 153,148 C177,126 186,101 217,85 C252,67 274,77 309,49",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "pale"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M53,205 C97,168 118,187 155,152 C181,128 187,105 222,88 C253,71 279,79 310,53",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M91,178 C99,172 105.33,165 110,157",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M145,147 C147.67,139.67 148.33,133 147,127",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M174,116 C181.33,112 187.33,110 192,110",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M222,86 C228.67,77.33 231.67,70.33 231,65",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M269,75 C277,76.33 284,79.33 290,84",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M65,192 L65,183",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M125,173 C131,173 137,174 143,176",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M174,144 C177.33,144.67 181.33,143.67 186,141",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M244,78 L255,79",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M74,186 L85,179",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 3
+              }
+            }
+          ],
+          "parts": []
+        }
+      ]
     }
   },
   {
@@ -11361,6 +12570,704 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     }
   },
   {
+    "id": "microbe-long",
+    "names": {
+      "pt-BR": "microrganismo alongado",
+      "en": "elongated microorganism"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "lente",
+        "microrganismo",
+        "flagelo"
+      ],
+      "en": [
+        "lens",
+        "microorganism",
+        "flagellum"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 160,
+      "y": 266
+    },
+    "pivot": {
+      "x": 160,
+      "y": 160
+    },
+    "cover": {
+      "x": 39,
+      "y": 36,
+      "width": 233,
+      "height": 232
+    },
+    "anchors": {
+      "center": {
+        "x": 160,
+        "y": 160
+      },
+      "tip": {
+        "x": 267,
+        "y": 43
+      }
+    },
+    "colors": {
+      "darkgreen": "#435f54",
+      "green": "#7f9f83",
+      "pale": "#d4dfb2"
+    },
+    "motions": {
+      "bob": {},
+      "spin": {}
+    },
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "organism",
+          "shapes": [
+            {
+              "d": "M224,106 C252,104 261,79 246,61 C236,48 247,34 267,43",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M93,230 C79,254 58,251 43,263",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M85,231 C74,212 95,179 120,152 C148,122 181,93 210,93 C238,93 244,117 226,142 C209.33,164.67 190.33,183.67 169,199 C141,219 101,251 85,231 Z",
+              "fill": {
+                "slot": "green"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M98,218 C114.67,187.33 137,163.33 165,146 C185,132 200.67,118.67 212,106",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "pale"
+                },
+                "width": 6
+              }
+            },
+            {
+              "d": "M139,208 C163.67,194 185.33,177.67 204,159",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "pale"
+                },
+                "width": 6
+              }
+            },
+            {
+              "d": "M145,177 C139,162 161,147 174,151 C191,159 174,181 158,186 C150.67,188 146.33,185 145,177 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M189,118 C201,110 210,109 216,115 C220,122.33 217,128.67 207,134 C195,136.67 189,131.33 189,118 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M136,195 C136,198.87 131.52,202 126,202 C120.48,202 116,198.87 116,195 C116,191.13 120.48,188 126,188 C131.52,188 136,191.13 136,195 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M188,143 C188,145.21 185.76,147 183,147 C180.24,147 178,145.21 178,143 C178,140.79 180.24,139 183,139 C185.76,139 188,140.79 188,143 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M160,172 C160,174.21 157.76,176 155,176 C152.24,176 150,174.21 150,172 C150,169.79 152.24,168 155,168 C157.76,168 160,169.79 160,172 Z",
+              "fill": {
+                "slot": "green"
+              },
+              "chalk": false
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "microbe-round",
+    "names": {
+      "pt-BR": "microrganismo arredondado",
+      "en": "rounded microorganism"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "lente",
+        "microrganismo",
+        "cílios"
+      ],
+      "en": [
+        "lens",
+        "microorganism",
+        "cilia"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 155,
+      "y": 251
+    },
+    "pivot": {
+      "x": 155,
+      "y": 155
+    },
+    "cover": {
+      "x": 47,
+      "y": 44,
+      "width": 210,
+      "height": 209
+    },
+    "anchors": {
+      "center": {
+        "x": 155,
+        "y": 155
+      }
+    },
+    "colors": {
+      "darkgreen": "#435f54",
+      "green": "#7f9f83",
+      "pale": "#d4dfb2"
+    },
+    "motions": {
+      "bob": {},
+      "spin": {}
+    },
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 310,
+      "height": 310
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "organism",
+          "shapes": [
+            {
+              "d": "M86,94 C79.33,90 74,84.67 70,78",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M103,78 C99.67,70.67 97.67,64.33 97,59",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M124,72 C121.33,65.33 121,59 123,53",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M149,67 C150.33,57.67 152.33,51.33 155,48",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M175,73 C177,65 179.67,59.33 183,56",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M196,82 C202.67,74.67 208.33,70.67 213,70",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M211,98 C222.33,92.67 230.33,90.67 235,92",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M225,119 C235.67,115.67 243.67,115.33 249,118",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M231,142 C241,141.33 248.33,142.67 253,146",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M230,164 C240,166.67 246.67,170.33 250,175",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M223,187 C231.67,192.33 237,198 239,204",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M204,207 C211.33,214.33 215.33,220.67 216,226",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M181,219 C184.33,228.33 184.67,236 182,242",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M155,225 C157,235 156,243 152,249",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M128,223 C125.33,233 122,239 118,241",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M103,210 C99,219.33 94,225.67 88,229",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M84,193 C75.33,197.67 69,199.67 65,199",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M73,171 C63,173 55.67,172.33 51,169",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M73,146 C65,144 59,140.67 55,136",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M78,120 C68.67,118 62.33,114.67 59,110",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M77,123 C85,83 119,69 153,68 C202,66 236,103 231,151 C231,165 227,179 219,193 C194,238 130,238 95,207 C71,185 65,150 77,123 Z",
+              "fill": {
+                "slot": "green"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M89,128 C103,92 140,81 167,86 C183.67,88 197,94.33 207,105",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "pale"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M97,192 C115,209.33 135,215.67 157,211",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "pale"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M133,129 C143,114 168,116 178,134 C186,151 175,171 155,172 C135,173 122,151 133,129 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M160,137 C160,139.76 156.42,142 152,142 C147.58,142 144,139.76 144,137 C144,134.24 147.58,132 152,132 C156.42,132 160,134.24 160,137 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M126,170 C126,175.52 120.63,180 114,180 C107.37,180 102,175.52 102,170 C102,164.48 107.37,160 114,160 C120.63,160 126,164.48 126,170 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M207,178 C207,185.18 200.28,191 192,191 C183.72,191 177,185.18 177,178 C177,170.82 183.72,165 192,165 C200.28,165 207,170.82 207,178 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M203,133 C203,136.31 200.76,139 198,139 C195.24,139 193,136.31 193,133 C193,129.69 195.24,127 198,127 C200.76,127 203,129.69 203,133 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M161,193 C161,195.76 158.31,198 155,198 C151.69,198 149,195.76 149,193 C149,190.24 151.69,188 155,188 C158.31,188 161,190.24 161,193 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "microbe-spiral",
+    "names": {
+      "pt-BR": "microrganismo espiralado",
+      "en": "spiraling microorganism"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "lente",
+        "microrganismo",
+        "espiral"
+      ],
+      "en": [
+        "lens",
+        "microorganism",
+        "spiral"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 160,
+      "y": 262
+    },
+    "pivot": {
+      "x": 160,
+      "y": 160
+    },
+    "cover": {
+      "x": 18,
+      "y": 118,
+      "width": 280,
+      "height": 84
+    },
+    "anchors": {
+      "center": {
+        "x": 160,
+        "y": 160
+      },
+      "tip": {
+        "x": 294,
+        "y": 128
+      }
+    },
+    "colors": {
+      "darkgreen": "#435f54",
+      "green": "#7f9f83",
+      "pale": "#d4dfb2"
+    },
+    "motions": {
+      "bob": {},
+      "spin": {}
+    },
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "organism",
+          "shapes": [
+            {
+              "d": "M50,161 C39.33,172.33 30,184 22,196",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M266,161 C278,153.67 287.33,142.67 294,128",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M50,150 C62,123.33 74,123.33 86,150 C98,176.67 110,176.67 122,150 C134,123.33 146,123.33 158,150 C170,176.67 182,176.67 194,150 C206,123.33 218,123.33 230,150 C242,176.67 254,176.67 266,150 L266,172 C254,198.67 242,198.67 230,172 C218,145.33 206,145.33 194,172 C182,198.67 170,198.67 158,172 C146,145.33 134,145.33 122,172 C110,198.67 98,198.67 86,172 C74,145.33 62,145.33 50,172 L50,150 Z",
+              "fill": {
+                "slot": "green"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M58,161 C64.67,134.33 74,134.33 86,161 C98,187.67 110,187.67 122,161 C134,134.33 146,134.33 158,161 C170,187.67 182,187.67 194,161 C206,134.33 218,134.33 230,161 C242,187.67 251.33,187.67 258,161",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "pale"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M111,180 C111,182.76 107.87,185 104,185 C100.13,185 97,182.76 97,180 C97,177.24 100.13,175 104,175 C107.87,175 111,177.24 111,180 Z",
+              "fill": {
+                "slot": "pale"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "darkgreen"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M184,180 C184,182.76 180.42,185 176,185 C171.58,185 168,182.76 168,180 C168,177.24 171.58,175 176,175 C180.42,175 184,177.24 184,180 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M253,180 C253,182.21 250.76,184 248,184 C245.24,184 243,182.21 243,180 C243,177.79 245.24,176 248,176 C250.76,176 253,177.79 253,180 Z",
+              "fill": {
+                "slot": "darkgreen"
+              },
+              "chalk": false
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
     "id": "mosquito",
     "names": {
       "pt-BR": "mosquito",
@@ -12309,6 +14216,377 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     }
   },
   {
+    "id": "pecia-quire",
+    "names": {
+      "pt-BR": "caderno de pecia entregue à mão",
+      "en": "pecia quire handed over"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "caderno",
+        "pecia",
+        "pergaminho"
+      ],
+      "en": [
+        "quire",
+        "pecia",
+        "parchment"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 230,
+      "y": 282
+    },
+    "cover": {
+      "x": 15,
+      "y": 42,
+      "width": 403,
+      "height": 242
+    },
+    "anchors": {
+      "grip": {
+        "x": 277,
+        "y": 170
+      },
+      "handover": {
+        "x": 147,
+        "y": 211
+      },
+      "fold": {
+        "x": 246,
+        "y": 235
+      }
+    },
+    "colors": {
+      "skin": "#c2896c",
+      "ink": "#393431",
+      "shade": "#62544a",
+      "green": "#7f9f83",
+      "brass": "#bc9257",
+      "light": "#ead8ae",
+      "page": "#dcc598",
+      "copper": "#aa624d",
+      "skinlight": "#dfab83"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 294
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "receiving-hand",
+          "shapes": [
+            {
+              "d": "M30,246 L62,216 L91,202 C103.67,195.33 115.33,195.67 126,203 L155,196 C163,197.33 166,201.33 164,208 L143,224 L179,224 C189,224.67 192.67,229 190,237 L152,250 C128.67,258.67 110,258.67 96,250 L64,275 L30,246 Z",
+              "fill": {
+                "slot": "skin"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M82,225 C96.67,215.67 111.33,215.33 126,224 L148,223",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M98,241 C110,237 120.67,235.33 130,236",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M19,241 L53,221 L80,258 L52,280 L19,241 Z",
+              "fill": {
+                "slot": "green"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "quire",
+          "shapes": [
+            {
+              "d": "M87,87 L248,51 L318,203 L242,242 L110,221 L87,87 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M97,81 L252,46 L310,189 L239,232 L109,212 L97,81 Z",
+              "fill": {
+                "slot": "light"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M97,81 C151,70.33 202.67,58.67 252,46 L301,178 L232,223 C196,215 155,211.33 109,212 L97,81 Z",
+              "fill": {
+                "slot": "page"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M109,212 C145.67,204.67 186.67,208.33 232,223 L218,195 C181.33,189 145.67,189.67 111,197 L109,212 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M222,59 C238.67,93 254,131.33 268,174 L232,223",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M123,101 L194,86",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              },
+              "opacity": 0.6
+            },
+            {
+              "d": "M127,117 L202,103",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              },
+              "opacity": 0.6
+            },
+            {
+              "d": "M131,134 L206,119",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              },
+              "opacity": 0.6
+            },
+            {
+              "d": "M138,151 L211,135",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              },
+              "opacity": 0.6
+            },
+            {
+              "d": "M145,166 L201,155",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              },
+              "opacity": 0.6
+            },
+            {
+              "d": "M229,80 C229,81.66 227.21,83 225,83 C222.79,83 221,81.66 221,80 C221,78.34 222.79,77 225,77 C227.21,77 229,78.34 229,80 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M236,78 C236,79.66 234.21,81 232,81 C229.79,81 228,79.66 228,78 C228,76.34 229.79,75 232,75 C234.21,75 236,76.34 236,78 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M243,76 C243,77.66 241.21,79 239,79 C236.79,79 235,77.66 235,76 C235,74.34 236.79,73 239,73 C241.21,73 243,74.34 243,76 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M235,232 L242,237 L313,196",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M126,218 L225,234",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "passing-hand",
+          "shapes": [
+            {
+              "d": "M392,115 L356,132 L318,142 C310.67,142 303,140.33 295,137 L268,127 C258.67,126.33 253.33,129.67 252,137 C251.33,142.33 254.33,146.33 261,149 L279,158 L267,171 C263.67,177 265,182 271,186 C277.67,189.33 284,189 290,185 C296.67,190.33 303.33,189.67 310,183 C318,184.33 327.67,180.33 339,171 L363,168 L406,150 L392,115 Z",
+              "fill": {
+                "slot": "skinlight"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M279,158 C282.33,165.33 279.67,172 271,178",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M290,185 L303,169",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M310,183 L321,170",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M318,156 C328.67,155.33 338.33,152.67 347,148",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M386,111 L405,104 L415,152 L391,162 L386,111 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
     "id": "pen",
     "names": {
       "pt-BR": "caneta",
@@ -12558,6 +14836,452 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
               },
               "chalk": false,
               "opacity": 0.3
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "phone-beside-pile",
+    "names": {
+      "pt-BR": "celular apagado ao lado da pilha",
+      "en": "dark phone beside the pile"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "celular",
+        "pilha",
+        "discos"
+      ],
+      "en": [
+        "phone",
+        "pile",
+        "discs"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 217,
+      "y": 270
+    },
+    "cover": {
+      "x": 27,
+      "y": 55,
+      "width": 349,
+      "height": 217
+    },
+    "anchors": {
+      "phone": {
+        "x": 110,
+        "y": 183
+      },
+      "pile": {
+        "x": 272,
+        "y": 166
+      },
+      "terminal": {
+        "x": 275,
+        "y": 99
+      }
+    },
+    "colors": {
+      "copper": "#aa624d",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "light": "#ead8ae",
+      "linen": "#aeab88",
+      "shade": "#62544a",
+      "steel": "#88948e",
+      "iron": "#525a57",
+      "slate": "#292d2c"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 413,
+      "height": 305
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "pile",
+          "shapes": [
+            {
+              "d": "M281,211 C283,172 337,155 355,175 C377,204 352,234 371,250",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "copper"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M275,99 C279,71 297,57 321,64 C337.67,67.33 346.33,78.33 347,97",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "copper"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M211,216 C249.67,204 290.33,204 333,216 L333,228 C295,243.33 254.33,243.67 211,229 L211,216 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M333,216 C333,224.84 305.69,232 272,232 C238.31,232 211,224.84 211,216 C211,207.16 238.31,200 272,200 C305.69,200 333,207.16 333,216 Z",
+              "fill": {
+                "slot": "gold"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M218,222 C253.33,233.33 289.33,233.33 326,222",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M226,208 C232,202 242,200.67 256,204 L319,204 L324,213 C287.33,223.67 253,224 221,214 L226,208 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M211,194 C249.67,182 290.33,182 333,194 L333,206 C295,221.33 254.33,221.67 211,207 L211,194 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M333,194 C333,202.84 305.69,210 272,210 C238.31,210 211,202.84 211,194 C211,185.16 238.31,178 272,178 C305.69,178 333,185.16 333,194 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M218,200 C253.33,211.33 289.33,211.33 326,200",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M226,186 C232,180 242,178.67 256,182 L319,182 L324,191 C287.33,201.67 253,202 221,192 L226,186 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M211,172 C249.67,160 290.33,160 333,172 L333,184 C295,199.33 254.33,199.67 211,185 L211,172 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M333,172 C333,180.84 305.69,188 272,188 C238.31,188 211,180.84 211,172 C211,163.16 238.31,156 272,156 C305.69,156 333,163.16 333,172 Z",
+              "fill": {
+                "slot": "gold"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M218,178 C253.33,189.33 289.33,189.33 326,178",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M226,164 C232,158 242,156.67 256,160 L319,160 L324,169 C287.33,179.67 253,180 221,170 L226,164 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M211,150 C249.67,138 290.33,138 333,150 L333,162 C295,177.33 254.33,177.67 211,163 L211,150 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M333,150 C333,158.84 305.69,166 272,166 C238.31,166 211,158.84 211,150 C211,141.16 238.31,134 272,134 C305.69,134 333,141.16 333,150 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M218,156 C253.33,167.33 289.33,167.33 326,156",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M226,142 C232,136 242,134.67 256,138 L319,138 L324,147 C287.33,157.67 253,158 221,148 L226,142 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M211,128 C249.67,116 290.33,116 333,128 L333,140 C295,155.33 254.33,155.67 211,141 L211,128 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M333,128 C333,136.84 305.69,144 272,144 C238.31,144 211,136.84 211,128 C211,119.16 238.31,112 272,112 C305.69,112 333,119.16 333,128 Z",
+              "fill": {
+                "slot": "gold"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M218,134 C253.33,145.33 289.33,145.33 326,134",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M226,120 C232,114 242,112.67 256,116 L319,116 L324,125 C287.33,135.67 253,136 221,126 L226,120 Z",
+              "fill": {
+                "slot": "linen"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M211,106 C249.67,94 290.33,94 333,106 L333,118 C295,133.33 254.33,133.67 211,119 L211,106 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M333,106 C333,114.84 305.69,122 272,122 C238.31,122 211,114.84 211,106 C211,97.16 238.31,90 272,90 C305.69,90 333,97.16 333,106 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M218,112 C253.33,123.33 289.33,123.33 326,112",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M273,102 L275,90 C277.67,86 280.67,85.33 284,88",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "copper"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "phone",
+          "shapes": [
+            {
+              "d": "M82,92 L174,117 C182.67,119.67 185.67,125.67 183,135 L150,255 C148,263 142.33,266.33 133,265 L42,242 C34.67,240.67 32,235 34,225 L65,102 C67,92.67 72.67,89.33 82,92 Z",
+              "fill": {
+                "slot": "iron"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 5
+              }
+            },
+            {
+              "d": "M80,102 L168,125 C174.67,127 176.67,131.33 174,138 L143,249 C141.67,254.33 138,256 132,254 L47,233 C43,232.33 41.67,228.33 43,221 L73,109 C74.33,103.67 76.67,101.33 80,102 Z",
+              "fill": {
+                "slot": "slate"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "steel"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M66,152 L59,182 L124,246 L137,242 L66,152 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": false,
+              "opacity": 0.13
+            },
+            {
+              "d": "M106,112 L130,118",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
             }
           ],
           "parts": []
@@ -12955,6 +15679,316 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
                 "color": "#f3efe2"
               },
               "chalk": true
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "piston-gap",
+    "names": {
+      "pt-BR": "filete de luz na folga do pistão",
+      "en": "sliver of light through the piston gap"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "pistão",
+        "cilindro",
+        "folga"
+      ],
+      "en": [
+        "piston",
+        "cylinder",
+        "gap"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 208,
+      "y": 273
+    },
+    "cover": {
+      "x": 48,
+      "y": 41,
+      "width": 311,
+      "height": 234
+    },
+    "anchors": {
+      "rod": {
+        "x": 198,
+        "y": 63
+      },
+      "grip": {
+        "x": 198,
+        "y": 63
+      },
+      "gap": {
+        "x": 307,
+        "y": 163
+      }
+    },
+    "colors": {
+      "brass": "#bc9257",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "slate": "#292d2c",
+      "shade": "#62544a",
+      "copper": "#aa624d",
+      "light": "#ead8ae",
+      "ice": "#c2e6e9",
+      "wood": "#91664a"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 415,
+      "height": 310
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "bore",
+          "shapes": [
+            {
+              "d": "M54,139 C52.67,114.33 102,100 202,96 C299.33,96 349.67,110.33 353,139 L352,218 C341.33,250.67 291.33,268 202,270 C113.33,266 64,252 54,228 L54,139 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M352,142 C352,167.96 285.29,189 203,189 C120.71,189 54,167.96 54,142 C54,116.04 120.71,95 203,95 C285.29,95 352,116.04 352,142 Z",
+              "fill": {
+                "slot": "gold"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M329,143 C329,161.23 272.59,176 203,176 C133.41,176 77,161.23 77,143 C77,124.77 133.41,110 203,110 C272.59,110 329,124.77 329,143 Z",
+              "fill": {
+                "slot": "slate"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M67,209 C83.67,237 126.33,251.67 195,253 L195,265 C124.33,261.67 80,250 62,230 L67,209 Z",
+              "fill": {
+                "slot": "copper"
+              },
+              "chalk": false
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "gap",
+          "shapes": [
+            {
+              "d": "M296,119 C340,133 345,153 303,166 C288.33,170.67 271.33,173.33 252,174 C295,162 329,141 296,119 Z",
+              "fill": {
+                "slot": "light"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M314,128 C330,136.67 329,146.33 311,157",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ice"
+                },
+                "width": 3
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "piston",
+          "shapes": [
+            {
+              "d": "M82,134 L86,158 C96,175.33 134.67,184.33 202,185 C254.67,183.67 287.67,173.33 301,154 L301,132 L82,134 Z",
+              "fill": {
+                "slot": "wood"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M302,133 C302,149.02 252.75,162 192,162 C131.25,162 82,149.02 82,133 C82,116.98 131.25,104 192,104 C252.75,104 302,116.98 302,133 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M107,133 C135.67,122.33 161.33,118.33 184,121",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M207,148 C244.33,148.67 269.67,145 283,137",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M103,161 C125.67,170.33 151.33,175 180,175",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M183,48 C189,45.33 198.33,46 211,50 L213,130 C203.67,135.33 194,136 184,132 L183,48 Z",
+              "fill": {
+                "slot": "wood"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M191,54 L192,126",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "cut-rim",
+          "shapes": [
+            {
+              "d": "M55,142 C63.67,163.33 92,177.67 140,185 L140,255 C104.67,249 78.67,238 62,222 L55,142 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M354,139 C346.67,159.67 328.33,174 299,182 L297,254 C326.33,246 344.33,234.67 351,220 L354,139 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M64,171 C73.33,185.67 93.67,196.33 125,203",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M67,187 C78.33,202.33 97,213.67 123,221",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M309,198 C323,191.33 333.67,182.67 341,172",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M309,215 C323,209 333,200.67 339,190",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
             }
           ],
           "parts": []
@@ -17298,6 +20332,1032 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         }
       ],
       "parts": []
+    }
+  },
+  {
+    "id": "three-drawings",
+    "names": {
+      "pt-BR": "três desenhos da mesma observação",
+      "en": "three drawings of the same observation"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "desenho",
+        "lente",
+        "observação"
+      ],
+      "en": [
+        "sketch",
+        "lens",
+        "observation"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 205,
+      "y": 190
+    },
+    "cover": {
+      "x": 21,
+      "y": 35,
+      "width": 369,
+      "height": 157
+    },
+    "anchors": {
+      "left": {
+        "x": 79,
+        "y": 110
+      },
+      "middle": {
+        "x": 205,
+        "y": 109
+      },
+      "right": {
+        "x": 331,
+        "y": 109
+      }
+    },
+    "colors": {
+      "page": "#dcc598",
+      "shade": "#62544a",
+      "brass": "#bc9257",
+      "ink": "#393431"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 410,
+      "height": 226
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "sketch-1",
+          "shapes": [
+            {
+              "d": "M25,49 L126,42 L134,180 L39,186 L25,49 Z",
+              "fill": {
+                "slot": "page"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M41,61 L108,56",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "brass"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M52,163 L107,158",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "brass"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M53,124 C42,105 57,86 80,83 C103,80 114,96 111,111 C108,134 69,152 53,124 Z",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M59,88 L55,80",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M75,83 L76,74",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M93,85 L99,78",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M105,94 L115,91",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M108,110 L117,113",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M100,126 L107,133",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M82,133 L81,142",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M64,134 L60,142",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M47,125 L37,129",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M41,109 L31,106",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M84,105 C84,108.31 80.42,111 76,111 C71.58,111 68,108.31 68,105 C68,101.69 71.58,99 76,99 C80.42,99 84,101.69 84,105 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M96,119 C96,122.87 93.31,126 90,126 C86.69,126 84,122.87 84,119 C84,115.13 86.69,112 90,112 C93.31,112 96,115.13 96,119 Z",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M59,124 C67,132 76.33,134.33 87,131",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "sketch-2",
+          "shapes": [
+            {
+              "d": "M151,45 L253,40 L260,177 L162,182 L151,45 Z",
+              "fill": {
+                "slot": "page"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M167,58 L234,53",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "brass"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M178,160 L233,155",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "brass"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M178,115 C173,94 188,82 210,80 C229,79 240,96 236,111 C230,130 188,147 178,115 Z",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M185,85 L181,77",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M201,80 L202,71",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M219,82 L225,75",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M231,91 L241,88",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M234,107 L243,110",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M226,123 L233,130",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M208,130 L207,139",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M190,131 L186,139",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M180,118 C176,122 172.33,124 169,124",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M178,105 C173.33,101 169.67,99.33 167,100",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M211,102 C211,105.31 207.42,108 203,108 C198.58,108 195,105.31 195,102 C195,98.69 198.58,96 203,96 C207.42,96 211,98.69 211,102 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M222,117 C222,120.87 219.31,124 216,124 C212.69,124 210,120.87 210,117 C210,113.13 212.69,110 216,110 C219.31,110 222,113.13 222,117 Z",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M192,124 C199.33,130 208.33,129.67 219,123",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "sketch-3",
+          "shapes": [
+            {
+              "d": "M278,47 L379,44 L386,181 L287,188 L278,47 Z",
+              "fill": {
+                "slot": "page"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M293,62 L360,57",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "brass"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M304,164 L359,159",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "brass"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M306,127 C287,111 306,88 328,85 C348,78 366,91 367,108 C368,133 327,149 306,127 Z",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M311,89 L307,81",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M327,84 L328,75",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M345,86 L351,79",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M357,95 L367,92",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M360,111 L369,114",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M352,127 L359,134",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M334,134 L333,143",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M316,135 L312,143",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M304,125 C296.67,127.67 292.33,130.67 291,134",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M298,108 C292.67,104.67 287.67,104.33 283,107",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M334,106 C334,110.42 330.87,114 327,114 C323.13,114 320,110.42 320,106 C320,101.58 323.13,98 327,98 C330.87,98 334,101.58 334,106 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M353,118 C353,120.76 349.42,123 345,123 C340.58,123 337,120.76 337,118 C337,115.24 340.58,113 345,113 C349.42,113 353,115.24 353,118 Z",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            },
+            {
+              "d": "M317,129 C323,133 330.67,133.33 340,130",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "shade"
+                },
+                "width": 2
+              }
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "three-pins",
+    "names": {
+      "pt-BR": "calibre passando sobre três pinos",
+      "en": "gauge passing over three pins"
+    },
+    "group": "inserts",
+    "tags": {
+      "pt-BR": [
+        "calibre",
+        "pino",
+        "medida"
+      ],
+      "en": [
+        "gauge",
+        "pin",
+        "measure"
+      ]
+    },
+    "size": 0.32,
+    "ground": {
+      "x": 209,
+      "y": 266
+    },
+    "cover": {
+      "x": 29,
+      "y": 41,
+      "width": 361,
+      "height": 227
+    },
+    "anchors": {
+      "grip": {
+        "x": 211,
+        "y": 66
+      },
+      "left": {
+        "x": 90,
+        "y": 145
+      },
+      "middle": {
+        "x": 210,
+        "y": 131
+      },
+      "right": {
+        "x": 329,
+        "y": 145
+      }
+    },
+    "colors": {
+      "wood": "#91664a",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "shade": "#62544a",
+      "steel": "#88948e",
+      "light": "#ead8ae",
+      "brass": "#bc9257"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 279
+    },
+    "art": {
+      "shapes": [],
+      "parts": [
+        {
+          "id": "base",
+          "shapes": [
+            {
+              "d": "M33,229 L349,214 L388,235 L373,253 L66,263 L33,229 Z",
+              "fill": {
+                "slot": "wood"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M66,254 L374,243",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M49,236 L327,223",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 3
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "pin-1",
+          "shapes": [
+            {
+              "d": "M120,237 C120,241.42 106.57,245 90,245 C73.43,245 60,241.42 60,237 C60,232.58 73.43,229 90,229 C106.57,229 120,232.58 120,237 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": false,
+              "opacity": 0.4
+            },
+            {
+              "d": "M73,145 L107,145 L107,226 C105.67,234 100,238 90,238 C80,238 74.33,234 73,226 L73,145 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M107,144 C107,147.87 99.39,151 90,151 C80.61,151 73,147.87 73,144 C73,140.13 80.61,137 90,137 C99.39,137 107,140.13 107,144 Z",
+              "fill": {
+                "slot": "light"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M83,159 L84,219",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "pin-2",
+          "shapes": [
+            {
+              "d": "M240,224 C240,228.42 226.57,232 210,232 C193.43,232 180,228.42 180,224 C180,219.58 193.43,216 210,216 C226.57,216 240,219.58 240,224 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": false,
+              "opacity": 0.4
+            },
+            {
+              "d": "M193,132 L227,132 L227,213 C225.67,221 220,225 210,225 C200,225 194.33,221 193,213 L193,132 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M227,131 C227,134.87 219.39,138 210,138 C200.61,138 193,134.87 193,131 C193,127.13 200.61,124 210,124 C219.39,124 227,127.13 227,131 Z",
+              "fill": {
+                "slot": "light"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M203,146 L204,206",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "pin-3",
+          "shapes": [
+            {
+              "d": "M359,237 C359,241.42 345.57,245 329,245 C312.43,245 299,241.42 299,237 C299,232.58 312.43,229 329,229 C345.57,229 359,232.58 359,237 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": false,
+              "opacity": 0.4
+            },
+            {
+              "d": "M312,145 L346,145 L346,226 C344.67,234 339,238 329,238 C319,238 313.33,234 312,226 L312,145 Z",
+              "fill": {
+                "slot": "steel"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M346,144 C346,147.87 338.39,151 329,151 C319.61,151 312,147.87 312,144 C312,140.13 319.61,137 329,137 C338.39,137 346,140.13 346,144 Z",
+              "fill": {
+                "slot": "light"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M322,159 L323,219",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "light"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "gauge",
+          "shapes": [
+            {
+              "d": "M151,139 C149,100 171,81 195,69 L196,51 C205.33,45.67 215,45.33 225,50 L226,69 C253,81 271,104 269,139 L266,158 L249,158 L249,137 C248,112 232,94 210,89 C188,96 171,112 171,137 L171,158 L153,158 L151,139 Z",
+              "fill": {
+                "slot": "brass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M161,148 L160,136 C160.67,108 175.33,88 204,76 L206,55",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M219,77 C245,91.67 258.33,113 259,141",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M150,152 L178,152 L177,162 L151,162 L150,152 Z",
+              "fill": {
+                "slot": "gold"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M241,152 L269,152 L270,162 L242,162 L241,152 Z",
+              "fill": {
+                "slot": "gold"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M217,75 C217,78.31 213.87,81 210,81 C206.13,81 203,78.31 203,75 C203,71.69 206.13,69 210,69 C213.87,69 217,71.69 217,75 Z",
+              "fill": {
+                "slot": "shade"
+              },
+              "chalk": false
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "sweep",
+          "shapes": [
+            {
+              "d": "M71,103 C85,97.67 99.67,96 115,98",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M113,91 L124,101 L111,106",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M296,97 C310,95 325,96.33 341,101",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M339,92 L350,103 L335,109",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "gold"
+                },
+                "width": 4
+              }
+            }
+          ],
+          "parts": []
+        }
+      ]
     }
   },
   {

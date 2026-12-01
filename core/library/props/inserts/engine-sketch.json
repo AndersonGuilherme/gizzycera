@@ -1,0 +1,54 @@
+{
+  "id": "engine-sketch",
+  "names": {
+    "pt-BR": "esboço a carvão da bomba de balancim",
+    "en": "charcoal sketch of a beam pump"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "carvão",
+      "balancim",
+      "bomba"
+    ],
+    "en": [
+      "charcoal",
+      "beam",
+      "pump"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 199,
+    "y": 306
+  },
+  "cover": {
+    "x": 21,
+    "y": 59,
+    "width": 375,
+    "height": 249
+  },
+  "anchors": {
+    "pivot": {
+      "x": 209,
+      "y": 112
+    },
+    "cylinder": {
+      "x": 78,
+      "y": 225
+    },
+    "pump": {
+      "x": 338,
+      "y": 251
+    }
+  },
+  "colors": {
+    "shade": "#5c5145",
+    "ink": "#35322e",
+    "light": "#c5b290",
+    "page": "#c4ae88",
+    "linen": "#ab997c"
+  },
+  "motions": {},
+  "layer": "front"
+}

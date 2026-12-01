@@ -1,0 +1,58 @@
+{
+  "id": "piston-gap",
+  "names": {
+    "pt-BR": "filete de luz na folga do pistão",
+    "en": "sliver of light through the piston gap"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "pistão",
+      "cilindro",
+      "folga"
+    ],
+    "en": [
+      "piston",
+      "cylinder",
+      "gap"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 208,
+    "y": 273
+  },
+  "cover": {
+    "x": 48,
+    "y": 41,
+    "width": 311,
+    "height": 234
+  },
+  "anchors": {
+    "rod": {
+      "x": 198,
+      "y": 63
+    },
+    "grip": {
+      "x": 198,
+      "y": 63
+    },
+    "gap": {
+      "x": 307,
+      "y": 163
+    }
+  },
+  "colors": {
+    "brass": "#bc9257",
+    "ink": "#393431",
+    "gold": "#deb476",
+    "slate": "#292d2c",
+    "shade": "#62544a",
+    "copper": "#aa624d",
+    "light": "#ead8ae",
+    "ice": "#c2e6e9",
+    "wood": "#91664a"
+  },
+  "motions": {},
+  "layer": "front"
+}

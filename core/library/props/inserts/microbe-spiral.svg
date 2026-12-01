@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <g id="organism">
+    <path d="M50 161 Q34 178 22 196" fill="none" stroke="var(--c-darkgreen)" stroke-width="3"/>
+    <path d="M266 161 Q284 150 294 128" fill="none" stroke="var(--c-darkgreen)" stroke-width="3"/>
+    <path d="M50 150 Q68 110 86 150 Q104 190 122 150 Q140 110 158 150 Q176 190 194 150 Q212 110 230 150 Q248 190 266 150 L266 172 Q248 212 230 172 Q212 132 194 172 Q176 212 158 172 Q140 132 122 172 Q104 212 86 172 Q68 132 50 172 Z" fill="var(--c-green)" stroke="var(--c-darkgreen)" stroke-width="5"/>
+    <path d="M58 161 Q68 121 86 161 Q104 201 122 161 Q140 121 158 161 Q176 201 194 161 Q212 121 230 161 Q248 201 258 161" fill="none" stroke="var(--c-pale)" stroke-width="4"/>
+    <ellipse cx="104" cy="180" rx="7" ry="5" fill="var(--c-pale)" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <ellipse cx="176" cy="180" rx="8" ry="5" fill="var(--c-darkgreen)" data-chalk="none"/>
+    <ellipse cx="248" cy="180" rx="5" ry="4" fill="var(--c-darkgreen)" data-chalk="none"/>
+  </g>
+</svg>

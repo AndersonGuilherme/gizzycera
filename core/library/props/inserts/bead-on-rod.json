@@ -1,0 +1,56 @@
+{
+  "id": "bead-on-rod",
+  "names": {
+    "pt-BR": "gota de vidro na haste",
+    "en": "glass bead on a rod"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "vidro",
+      "gota",
+      "haste"
+    ],
+    "en": [
+      "glass",
+      "bead",
+      "rod"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 52,
+    "y": 226
+  },
+  "cover": {
+    "x": 29,
+    "y": 42,
+    "width": 313,
+    "height": 186
+  },
+  "anchors": {
+    "grip": {
+      "x": 104,
+      "y": 182
+    },
+    "tip": {
+      "x": 297,
+      "y": 86
+    },
+    "bead": {
+      "x": 297,
+      "y": 86
+    }
+  },
+  "colors": {
+    "iron": "#525a57",
+    "ink": "#393431",
+    "steel": "#88948e",
+    "green": "#a3ac95",
+    "darkgreen": "#56655c",
+    "pale": "#e2e4c6",
+    "ice": "#c2e6e9"
+  },
+  "motions": {},
+  "layer": "front"
+}

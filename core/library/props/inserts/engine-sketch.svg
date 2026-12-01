@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 329">
+  <g id="frame">
+    <path d="M199 124 L199 281 L217 281 L217 124 Z" fill="var(--c-shade)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M199 205 L160 281" fill="none" stroke="var(--c-shade)" stroke-width="7"/>
+    <path d="M217 205 L256 281" fill="none" stroke="var(--c-shade)" stroke-width="7"/>
+    <path d="M150 281 L266 281 L266 291 L150 291 Z" fill="var(--c-shade)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M145 284 L264 283" fill="none" stroke="var(--c-ink)" stroke-width="2"/>
+    <path d="M25 283 Q105 286 188 282 L274 283 L286 263 L386 261" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M30 292 L191 290" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M297 276 L378 272" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M303 287 L367 283" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+  </g>
+  <g id="beam">
+    <path d="M65 130 Q116 121 193 101 L219 98 Q284 89 351 63 L357 79 Q293 98 225 115 Q145 143 70 146 Z" fill="var(--c-shade)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M81 135 Q176 112 198 111" fill="none" stroke="var(--c-light)" stroke-width="2" opacity="0.7"/>
+    <path d="M232 107 Q293 94 340 75" fill="none" stroke="var(--c-light)" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="208" cy="112" rx="14" ry="13" fill="var(--c-page)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="208" cy="112" rx="5" ry="5" fill="var(--c-ink)" data-chalk="none"/>
+    <path d="M74 148 Q73 175 80 201" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M84 144 L89 201" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M340 86 L342 222" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M350 83 L354 221" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M341 146 L352 145" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M343 163 L353 162" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M344 181 L354 180" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+  <g id="cylinder">
+    <path d="M45 221 Q44 209 79 208 Q115 209 115 222 L113 269 Q108 279 78 280 Q49 280 46 271 Z" fill="var(--c-page)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="80" cy="221" rx="35" ry="11" fill="var(--c-linen)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M74 198 L74 221 Q82 227 91 222 L91 198" fill="none" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M55 233 L55 267" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M61 238 L62 270" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M68 246 L69 270" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M74 254 L75 273" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M98 232 L99 262" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M114 253 L133 251 L132 265 L114 268" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+  </g>
+  <g id="pump">
+    <path d="M325 225 Q348 213 370 226 L367 258 L360 303 L338 303 L332 261 Z" fill="var(--c-page)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="348" cy="225" rx="22" ry="8" fill="var(--c-linen)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M343 221 L343 236" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M354 222 L355 236" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M338 249 L345 291" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M360 247 L355 289" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M369 237 L385 237 L385 251 L373 251" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M369 263 Q381 258 392 262" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M300 300 Q312 294 324 299" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M371 298 Q379 293 388 297" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+</svg>

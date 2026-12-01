@@ -1,0 +1,58 @@
+{
+  "id": "phone-beside-pile",
+  "names": {
+    "pt-BR": "celular apagado ao lado da pilha",
+    "en": "dark phone beside the pile"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "celular",
+      "pilha",
+      "discos"
+    ],
+    "en": [
+      "phone",
+      "pile",
+      "discs"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 217,
+    "y": 270
+  },
+  "cover": {
+    "x": 27,
+    "y": 55,
+    "width": 349,
+    "height": 217
+  },
+  "anchors": {
+    "phone": {
+      "x": 110,
+      "y": 183
+    },
+    "pile": {
+      "x": 272,
+      "y": 166
+    },
+    "terminal": {
+      "x": 275,
+      "y": 99
+    }
+  },
+  "colors": {
+    "copper": "#aa624d",
+    "ink": "#393431",
+    "gold": "#deb476",
+    "light": "#ead8ae",
+    "linen": "#aeab88",
+    "shade": "#62544a",
+    "steel": "#88948e",
+    "iron": "#525a57",
+    "slate": "#292d2c"
+  },
+  "motions": {},
+  "layer": "front"
+}

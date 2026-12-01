@@ -1,0 +1,58 @@
+{
+  "id": "pecia-quire",
+  "names": {
+    "pt-BR": "caderno de pecia entregue à mão",
+    "en": "pecia quire handed over"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "caderno",
+      "pecia",
+      "pergaminho"
+    ],
+    "en": [
+      "quire",
+      "pecia",
+      "parchment"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 230,
+    "y": 282
+  },
+  "cover": {
+    "x": 15,
+    "y": 42,
+    "width": 403,
+    "height": 242
+  },
+  "anchors": {
+    "grip": {
+      "x": 277,
+      "y": 170
+    },
+    "handover": {
+      "x": 147,
+      "y": 211
+    },
+    "fold": {
+      "x": 246,
+      "y": 235
+    }
+  },
+  "colors": {
+    "skin": "#c2896c",
+    "ink": "#393431",
+    "shade": "#62544a",
+    "green": "#7f9f83",
+    "brass": "#bc9257",
+    "light": "#ead8ae",
+    "page": "#dcc598",
+    "copper": "#aa624d",
+    "skinlight": "#dfab83"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <g id="organism">
+    <path d="M224 106 C252 104 261 79 246 61 C236 48 247 34 267 43" fill="none" stroke="var(--c-darkgreen)" stroke-width="4"/>
+    <path d="M93 230 C79 254 58 251 43 263" fill="none" stroke="var(--c-darkgreen)" stroke-width="3"/>
+    <path d="M85 231 C74 212 95 179 120 152 C148 122 181 93 210 93 C238 93 244 117 226 142 Q201 176 169 199 C141 219 101 251 85 231 Z" fill="var(--c-green)" stroke="var(--c-darkgreen)" stroke-width="5"/>
+    <path d="M98 218 Q123 172 165 146 Q195 125 212 106" fill="none" stroke="var(--c-pale)" stroke-width="6"/>
+    <path d="M139 208 Q176 187 204 159" fill="none" stroke="var(--c-pale)" stroke-width="6"/>
+    <path d="M145 177 C139 162 161 147 174 151 C191 159 174 181 158 186 Q147 189 145 177 Z" fill="var(--c-darkgreen)" data-chalk="none"/>
+    <path d="M189 118 Q207 106 216 115 Q222 126 207 134 Q189 138 189 118 Z" fill="var(--c-pale)" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <ellipse cx="126" cy="195" rx="10" ry="7" fill="var(--c-pale)" stroke="var(--c-darkgreen)" stroke-width="2"/>
+    <ellipse cx="183" cy="143" rx="5" ry="4" fill="var(--c-pale)" data-chalk="none"/>
+    <ellipse cx="155" cy="172" rx="5" ry="4" fill="var(--c-green)" data-chalk="none"/>
+  </g>
+</svg>

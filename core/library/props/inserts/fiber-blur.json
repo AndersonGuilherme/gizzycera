@@ -1,0 +1,47 @@
+{
+  "id": "fiber-blur",
+  "names": {
+    "pt-BR": "fibra fora de foco",
+    "en": "out-of-focus fiber"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "fibra",
+      "lente",
+      "foco"
+    ],
+    "en": [
+      "fiber",
+      "lens",
+      "focus"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 176,
+    "y": 236
+  },
+  "cover": {
+    "x": 20,
+    "y": 13,
+    "width": 318,
+    "height": 225
+  },
+  "anchors": {
+    "center": {
+      "x": 176,
+      "y": 126
+    },
+    "tip": {
+      "x": 309,
+      "y": 49
+    }
+  },
+  "colors": {
+    "darkgreen": "#435f54",
+    "pale": "#d4dfb2"
+  },
+  "motions": {},
+  "layer": "front"
+}

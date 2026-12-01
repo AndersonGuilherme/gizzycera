@@ -1,0 +1,58 @@
+{
+  "id": "blowpipe-flame",
+  "names": {
+    "pt-BR": "chama azul do maçarico",
+    "en": "blue blowpipe flame"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "vidro",
+      "chama",
+      "maçarico"
+    ],
+    "en": [
+      "glass",
+      "flame",
+      "blowpipe"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 104,
+    "y": 205
+  },
+  "cover": {
+    "x": 24,
+    "y": 58,
+    "width": 339,
+    "height": 149
+  },
+  "anchors": {
+    "grip": {
+      "x": 106,
+      "y": 158
+    },
+    "nozzle": {
+      "x": 231,
+      "y": 108
+    },
+    "tip": {
+      "x": 360,
+      "y": 61
+    }
+  },
+  "colors": {
+    "brass": "#bc9257",
+    "ink": "#393431",
+    "gold": "#deb476",
+    "wood": "#91664a",
+    "shade": "#62544a",
+    "iron": "#525a57",
+    "blue": "#699dc3",
+    "darkgreen": "#435f54",
+    "ice": "#c2e6e9"
+  },
+  "motions": {},
+  "layer": "front"
+}

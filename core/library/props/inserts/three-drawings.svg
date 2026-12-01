@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 226">
+  <g id="sketch-1">
+    <path d="M25 49 L126 42 L134 180 L39 186 Z" fill="var(--c-page)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M41 61 L108 56" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+    <path d="M52 163 L107 158" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+    <path d="M53 124 C42 105 57 86 80 83 C103 80 114 96 111 111 C108 134 69 152 53 124 Z" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M59 88 L55 80" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M75 83 L76 74" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M93 85 L99 78" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M105 94 L115 91" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M108 110 L117 113" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M100 126 L107 133" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M82 133 L81 142" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M64 134 L60 142" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M47 125 L37 129" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M41 109 L31 106" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <ellipse cx="76" cy="105" rx="8" ry="6" fill="var(--c-shade)" data-chalk="none"/>
+    <ellipse cx="90" cy="119" rx="6" ry="7" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M59 124 Q71 136 87 131" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+  <g id="sketch-2">
+    <path d="M151 45 L253 40 L260 177 L162 182 Z" fill="var(--c-page)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M167 58 L234 53" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+    <path d="M178 160 L233 155" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+    <path d="M178 115 C173 94 188 82 210 80 C229 79 240 96 236 111 C230 130 188 147 178 115 Z" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M185 85 L181 77" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M201 80 L202 71" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M219 82 L225 75" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M231 91 L241 88" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M234 107 L243 110" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M226 123 L233 130" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M208 130 L207 139" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M190 131 L186 139" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M180 118 Q174 124 169 124" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M178 105 Q171 99 167 100" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <ellipse cx="203" cy="102" rx="8" ry="6" fill="var(--c-shade)" data-chalk="none"/>
+    <ellipse cx="216" cy="117" rx="6" ry="7" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M192 124 Q203 133 219 123" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+  <g id="sketch-3">
+    <path d="M278 47 L379 44 L386 181 L287 188 Z" fill="var(--c-page)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M293 62 L360 57" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+    <path d="M304 164 L359 159" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+    <path d="M306 127 C287 111 306 88 328 85 C348 78 366 91 367 108 C368 133 327 149 306 127 Z" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M311 89 L307 81" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M327 84 L328 75" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M345 86 L351 79" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M357 95 L367 92" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M360 111 L369 114" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M352 127 L359 134" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M334 134 L333 143" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M316 135 L312 143" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M304 125 Q293 129 291 134" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M298 108 Q290 103 283 107" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <ellipse cx="327" cy="106" rx="7" ry="8" fill="var(--c-shade)" data-chalk="none"/>
+    <ellipse cx="345" cy="118" rx="8" ry="5" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M317 129 Q326 135 340 130" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+</svg>

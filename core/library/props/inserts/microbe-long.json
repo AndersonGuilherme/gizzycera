@@ -1,0 +1,55 @@
+{
+  "id": "microbe-long",
+  "names": {
+    "pt-BR": "microrganismo alongado",
+    "en": "elongated microorganism"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "lente",
+      "microrganismo",
+      "flagelo"
+    ],
+    "en": [
+      "lens",
+      "microorganism",
+      "flagellum"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 160,
+    "y": 266
+  },
+  "cover": {
+    "x": 39,
+    "y": 36,
+    "width": 233,
+    "height": 232
+  },
+  "anchors": {
+    "center": {
+      "x": 160,
+      "y": 160
+    },
+    "tip": {
+      "x": 267,
+      "y": 43
+    }
+  },
+  "colors": {
+    "darkgreen": "#435f54",
+    "green": "#7f9f83",
+    "pale": "#d4dfb2"
+  },
+  "motions": {
+    "bob": {},
+    "spin": {}
+  },
+  "layer": "front",
+  "pivot": {
+    "x": 160.0,
+    "y": 160.0
+  }
+}

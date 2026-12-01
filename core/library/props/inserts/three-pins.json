@@ -1,0 +1,60 @@
+{
+  "id": "three-pins",
+  "names": {
+    "pt-BR": "calibre passando sobre três pinos",
+    "en": "gauge passing over three pins"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "calibre",
+      "pino",
+      "medida"
+    ],
+    "en": [
+      "gauge",
+      "pin",
+      "measure"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 209,
+    "y": 266
+  },
+  "cover": {
+    "x": 29,
+    "y": 41,
+    "width": 361,
+    "height": 227
+  },
+  "anchors": {
+    "grip": {
+      "x": 211,
+      "y": 66
+    },
+    "left": {
+      "x": 90,
+      "y": 145
+    },
+    "middle": {
+      "x": 210,
+      "y": 131
+    },
+    "right": {
+      "x": 329,
+      "y": 145
+    }
+  },
+  "colors": {
+    "wood": "#91664a",
+    "ink": "#393431",
+    "gold": "#deb476",
+    "shade": "#62544a",
+    "steel": "#88948e",
+    "light": "#ead8ae",
+    "brass": "#bc9257"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 310">
+  <g id="bore">
+    <path d="M54 139 Q52 102 202 96 Q348 96 353 139 L352 218 Q336 267 202 270 Q69 264 54 228 Z" fill="var(--c-brass)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="203" cy="142" rx="149" ry="47" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="203" cy="143" rx="126" ry="33" fill="var(--c-slate)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M67 209 Q92 251 195 253 L195 265 Q89 260 62 230 Z" fill="var(--c-copper)" data-chalk="none"/>
+  </g>
+  <g id="gap">
+    <path d="M296 119 C340 133 345 153 303 166 Q281 173 252 174 C295 162 329 141 296 119 Z" fill="var(--c-light)" data-chalk="none"/>
+    <path d="M314 128 Q338 141 311 157" fill="none" stroke="var(--c-ice)" stroke-width="3"/>
+  </g>
+  <g id="piston">
+    <path d="M82 134 L86 158 Q101 184 202 185 Q281 183 301 154 L301 132 Z" fill="var(--c-wood)" stroke="var(--c-ink)" stroke-width="4"/>
+    <ellipse cx="192" cy="133" rx="110" ry="29" fill="var(--c-brass)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M107 133 Q150 117 184 121" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M207 148 Q263 149 283 137" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M103 161 Q137 175 180 175" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M183 48 Q192 44 211 50 L213 130 Q199 138 184 132 Z" fill="var(--c-wood)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M191 54 L192 126" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+  </g>
+  <g id="cut-rim">
+    <path d="M55 142 Q68 174 140 185 L140 255 Q87 246 62 222 Z" fill="var(--c-brass)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M354 139 Q343 170 299 182 L297 254 Q341 242 351 220 Z" fill="var(--c-brass)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M64 171 Q78 193 125 203" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M67 187 Q84 210 123 221" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M309 198 Q330 188 341 172" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+    <path d="M309 215 Q330 206 339 190" fill="none" stroke="var(--c-gold)" stroke-width="4"/>
+  </g>
+</svg>

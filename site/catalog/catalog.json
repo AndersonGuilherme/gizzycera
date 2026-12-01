@@ -3981,6 +3981,102 @@
   },
   {
     "kind": "prop",
+    "id": "bead-on-rod",
+    "names": {
+      "pt-BR": "gota de vidro na haste",
+      "en": "glass bead on a rod"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "vidro",
+        "gota",
+        "haste"
+      ],
+      "en": [
+        "glass",
+        "bead",
+        "rod"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "iron",
+      "ink",
+      "steel",
+      "green",
+      "darkgreen",
+      "pale",
+      "ice"
+    ],
+    "palette": {
+      "iron": "#525a57",
+      "ink": "#393431",
+      "steel": "#88948e",
+      "green": "#a3ac95",
+      "darkgreen": "#56655c",
+      "pale": "#e2e4c6",
+      "ice": "#c2e6e9"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/bead-on-rod.webp?v=d1b3bea3c2"
+  },
+  {
+    "kind": "prop",
+    "id": "blowpipe-flame",
+    "names": {
+      "pt-BR": "chama azul do maçarico",
+      "en": "blue blowpipe flame"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "vidro",
+        "chama",
+        "maçarico"
+      ],
+      "en": [
+        "glass",
+        "flame",
+        "blowpipe"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "brass",
+      "ink",
+      "gold",
+      "wood",
+      "shade",
+      "iron",
+      "blue",
+      "darkgreen",
+      "ice"
+    ],
+    "palette": {
+      "brass": "#bc9257",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "wood": "#91664a",
+      "shade": "#62544a",
+      "iron": "#525a57",
+      "blue": "#699dc3",
+      "darkgreen": "#435f54",
+      "ice": "#c2e6e9"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/blowpipe-flame.webp?v=fc70ed9ce9"
+  },
+  {
+    "kind": "prop",
     "id": "demons-sketch",
     "names": {
       "pt-BR": "esboço dos pontos e bastonetes",
@@ -4079,6 +4175,126 @@
   },
   {
     "kind": "prop",
+    "id": "engine-sketch",
+    "names": {
+      "pt-BR": "esboço a carvão da bomba de balancim",
+      "en": "charcoal sketch of a beam pump"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "carvão",
+        "balancim",
+        "bomba"
+      ],
+      "en": [
+        "charcoal",
+        "beam",
+        "pump"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "shade",
+      "ink",
+      "light",
+      "page",
+      "linen"
+    ],
+    "palette": {
+      "shade": "#5c5145",
+      "ink": "#35322e",
+      "light": "#c5b290",
+      "page": "#c4ae88",
+      "linen": "#ab997c"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/engine-sketch.webp?v=fdeaf018f7"
+  },
+  {
+    "kind": "prop",
+    "id": "fiber-blur",
+    "names": {
+      "pt-BR": "fibra fora de foco",
+      "en": "out-of-focus fiber"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "fibra",
+        "lente",
+        "foco"
+      ],
+      "en": [
+        "fiber",
+        "lens",
+        "focus"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "darkgreen",
+      "pale"
+    ],
+    "palette": {
+      "darkgreen": "#435f54",
+      "pale": "#d4dfb2"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/fiber-blur.webp?v=581c869b03"
+  },
+  {
+    "kind": "prop",
+    "id": "fiber-focus",
+    "names": {
+      "pt-BR": "fibra em foco",
+      "en": "focused fiber"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "fibra",
+        "lente",
+        "foco"
+      ],
+      "en": [
+        "fiber",
+        "lens",
+        "focus"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "linen",
+      "darkgreen",
+      "pale",
+      "shade",
+      "light"
+    ],
+    "palette": {
+      "linen": "#aeab88",
+      "darkgreen": "#435f54",
+      "pale": "#d4dfb2",
+      "shade": "#62544a",
+      "light": "#ead8ae"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/fiber-focus.webp?v=04f30dbf8c"
+  },
+  {
+    "kind": "prop",
     "id": "foot-on-floor",
     "names": {
       "pt-BR": "pé apoiado no chão",
@@ -4171,6 +4387,129 @@
   },
   {
     "kind": "prop",
+    "id": "microbe-long",
+    "names": {
+      "pt-BR": "microrganismo alongado",
+      "en": "elongated microorganism"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "lente",
+        "microrganismo",
+        "flagelo"
+      ],
+      "en": [
+        "lens",
+        "microorganism",
+        "flagellum"
+      ]
+    },
+    "motions": [
+      "bob",
+      "spin"
+    ],
+    "colors": [
+      "darkgreen",
+      "green",
+      "pale"
+    ],
+    "palette": {
+      "darkgreen": "#435f54",
+      "green": "#7f9f83",
+      "pale": "#d4dfb2"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/microbe-long.webp?v=2b974f70a6"
+  },
+  {
+    "kind": "prop",
+    "id": "microbe-round",
+    "names": {
+      "pt-BR": "microrganismo arredondado",
+      "en": "rounded microorganism"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "lente",
+        "microrganismo",
+        "cílios"
+      ],
+      "en": [
+        "lens",
+        "microorganism",
+        "cilia"
+      ]
+    },
+    "motions": [
+      "bob",
+      "spin"
+    ],
+    "colors": [
+      "darkgreen",
+      "green",
+      "pale"
+    ],
+    "palette": {
+      "darkgreen": "#435f54",
+      "green": "#7f9f83",
+      "pale": "#d4dfb2"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/microbe-round.webp?v=2c319709e1"
+  },
+  {
+    "kind": "prop",
+    "id": "microbe-spiral",
+    "names": {
+      "pt-BR": "microrganismo espiralado",
+      "en": "spiraling microorganism"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "lente",
+        "microrganismo",
+        "espiral"
+      ],
+      "en": [
+        "lens",
+        "microorganism",
+        "spiral"
+      ]
+    },
+    "motions": [
+      "bob",
+      "spin"
+    ],
+    "colors": [
+      "darkgreen",
+      "green",
+      "pale"
+    ],
+    "palette": {
+      "darkgreen": "#435f54",
+      "green": "#7f9f83",
+      "pale": "#d4dfb2"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/microbe-spiral.webp?v=34c0b58f50"
+  },
+  {
+    "kind": "prop",
     "id": "mud-map",
     "names": {
       "pt-BR": "mapa de Colino na lama",
@@ -4212,6 +4551,156 @@
     },
     "size": 0.5,
     "thumb": "thumbs/prop/mud-map.webp?v=ed183a0e37"
+  },
+  {
+    "kind": "prop",
+    "id": "pecia-quire",
+    "names": {
+      "pt-BR": "caderno de pecia entregue à mão",
+      "en": "pecia quire handed over"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "caderno",
+        "pecia",
+        "pergaminho"
+      ],
+      "en": [
+        "quire",
+        "pecia",
+        "parchment"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "skin",
+      "ink",
+      "shade",
+      "green",
+      "brass",
+      "light",
+      "page",
+      "copper",
+      "skinlight"
+    ],
+    "palette": {
+      "skin": "#c2896c",
+      "ink": "#393431",
+      "shade": "#62544a",
+      "green": "#7f9f83",
+      "brass": "#bc9257",
+      "light": "#ead8ae",
+      "page": "#dcc598",
+      "copper": "#aa624d",
+      "skinlight": "#dfab83"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/pecia-quire.webp?v=d6b843f61e"
+  },
+  {
+    "kind": "prop",
+    "id": "phone-beside-pile",
+    "names": {
+      "pt-BR": "celular apagado ao lado da pilha",
+      "en": "dark phone beside the pile"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "celular",
+        "pilha",
+        "discos"
+      ],
+      "en": [
+        "phone",
+        "pile",
+        "discs"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "copper",
+      "ink",
+      "gold",
+      "light",
+      "linen",
+      "shade",
+      "steel",
+      "iron",
+      "slate"
+    ],
+    "palette": {
+      "copper": "#aa624d",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "light": "#ead8ae",
+      "linen": "#aeab88",
+      "shade": "#62544a",
+      "steel": "#88948e",
+      "iron": "#525a57",
+      "slate": "#292d2c"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/phone-beside-pile.webp?v=783eff4219"
+  },
+  {
+    "kind": "prop",
+    "id": "piston-gap",
+    "names": {
+      "pt-BR": "filete de luz na folga do pistão",
+      "en": "sliver of light through the piston gap"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "pistão",
+        "cilindro",
+        "folga"
+      ],
+      "en": [
+        "piston",
+        "cylinder",
+        "gap"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "brass",
+      "ink",
+      "gold",
+      "slate",
+      "shade",
+      "copper",
+      "light",
+      "ice",
+      "wood"
+    ],
+    "palette": {
+      "brass": "#bc9257",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "slate": "#292d2c",
+      "shade": "#62544a",
+      "copper": "#aa624d",
+      "light": "#ead8ae",
+      "ice": "#c2e6e9",
+      "wood": "#91664a"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/piston-gap.webp?v=3f597d6b32"
   },
   {
     "kind": "prop",
@@ -4354,6 +4843,92 @@
     },
     "size": 0.36,
     "thumb": "thumbs/prop/straw-basket.webp?v=aeecc9f274"
+  },
+  {
+    "kind": "prop",
+    "id": "three-drawings",
+    "names": {
+      "pt-BR": "três desenhos da mesma observação",
+      "en": "three drawings of the same observation"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "desenho",
+        "lente",
+        "observação"
+      ],
+      "en": [
+        "sketch",
+        "lens",
+        "observation"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "page",
+      "shade",
+      "brass",
+      "ink"
+    ],
+    "palette": {
+      "page": "#dcc598",
+      "shade": "#62544a",
+      "brass": "#bc9257",
+      "ink": "#393431"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/three-drawings.webp?v=9b0418e3c2"
+  },
+  {
+    "kind": "prop",
+    "id": "three-pins",
+    "names": {
+      "pt-BR": "calibre passando sobre três pinos",
+      "en": "gauge passing over three pins"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "calibre",
+        "pino",
+        "medida"
+      ],
+      "en": [
+        "gauge",
+        "pin",
+        "measure"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "ink",
+      "gold",
+      "shade",
+      "steel",
+      "light",
+      "brass"
+    ],
+    "palette": {
+      "wood": "#91664a",
+      "ink": "#393431",
+      "gold": "#deb476",
+      "shade": "#62544a",
+      "steel": "#88948e",
+      "light": "#ead8ae",
+      "brass": "#bc9257"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/three-pins.webp?v=5504e013a5"
   },
   {
     "kind": "prop",

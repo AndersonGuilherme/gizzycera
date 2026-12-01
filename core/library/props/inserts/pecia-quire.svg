@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 294">
+  <g id="receiving-hand">
+    <path d="M30 246 L62 216 L91 202 Q110 192 126 203 L155 196 Q167 198 164 208 L143 224 L179 224 Q194 225 190 237 L152 250 Q117 263 96 250 L64 275 Z" fill="var(--c-skin)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M82 225 Q104 211 126 224 L148 223" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M98 241 Q116 235 130 236" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M19 241 L53 221 L80 258 L52 280 Z" fill="var(--c-green)" stroke="var(--c-ink)" stroke-width="4"/>
+  </g>
+  <g id="quire">
+    <path d="M87 87 L248 51 L318 203 L242 242 L110 221 Z" fill="var(--c-brass)" stroke="var(--c-shade)" stroke-width="4"/>
+    <path d="M97 81 L252 46 L310 189 L239 232 L109 212 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M97 81 Q178 65 252 46 L301 178 L232 223 Q178 211 109 212 Z" fill="var(--c-page)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M109 212 Q164 201 232 223 L218 195 Q163 186 111 197 Z" fill="var(--c-brass)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M222 59 Q247 110 268 174 L232 223" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M123 101 L194 86" fill="none" stroke="var(--c-shade)" stroke-width="3" opacity="0.6"/>
+    <path d="M127 117 L202 103" fill="none" stroke="var(--c-shade)" stroke-width="3" opacity="0.6"/>
+    <path d="M131 134 L206 119" fill="none" stroke="var(--c-shade)" stroke-width="3" opacity="0.6"/>
+    <path d="M138 151 L211 135" fill="none" stroke="var(--c-shade)" stroke-width="3" opacity="0.6"/>
+    <path d="M145 166 L201 155" fill="none" stroke="var(--c-shade)" stroke-width="3" opacity="0.6"/>
+    <ellipse cx="225" cy="80" rx="4" ry="3" fill="var(--c-copper)" data-chalk="none"/>
+    <ellipse cx="232" cy="78" rx="4" ry="3" fill="var(--c-copper)" data-chalk="none"/>
+    <ellipse cx="239" cy="76" rx="4" ry="3" fill="var(--c-copper)" data-chalk="none"/>
+    <path d="M235 232 L242 237 L313 196" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M126 218 L225 234" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+  <g id="passing-hand">
+    <path d="M392 115 L356 132 L318 142 Q307 142 295 137 L268 127 Q254 126 252 137 Q251 145 261 149 L279 158 L267 171 Q262 180 271 186 Q281 191 290 185 Q300 193 310 183 Q322 185 339 171 L363 168 L406 150 Z" fill="var(--c-skinlight)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M279 158 Q284 169 271 178" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M290 185 L303 169" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M310 183 L321 170" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M318 156 Q334 155 347 148" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M386 111 L405 104 L415 152 L391 162 Z" fill="var(--c-copper)" stroke="var(--c-ink)" stroke-width="4"/>
+  </g>
+</svg>

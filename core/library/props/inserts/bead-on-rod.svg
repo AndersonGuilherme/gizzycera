@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 275">
+  <g id="rod">
+    <path d="M37 203 L268 89 L279 103 L48 225 Q39 226 34 217 Q29 210 37 203 Z" fill="var(--c-iron)" stroke="var(--c-ink)" stroke-width="4"/>
+    <path d="M48 207 L268 98" fill="none" stroke="var(--c-steel)" stroke-width="4"/>
+  </g>
+  <g id="bead">
+    <path d="M269 105 C249 85 262 58 285 51 C312 41 336 57 338 84 C341 108 322 126 297 124 Q282 122 269 105 Z" fill="var(--c-green)" stroke="var(--c-darkgreen)" stroke-width="4"/>
+    <path d="M270 96 Q286 117 307 111 Q328 104 334 86 Q333 108 317 117 Q291 128 274 108 Z" fill="var(--c-darkgreen)" data-chalk="none"/>
+    <path d="M273 85 Q276 63 299 60 Q310 58 317 64" fill="none" stroke="var(--c-pale)" stroke-width="6"/>
+    <ellipse cx="313" cy="95" rx="8" ry="5" fill="var(--c-pale)" opacity="0.7" data-chalk="none"/>
+    <path d="M285 74 Q295 70 305 72" fill="none" stroke="var(--c-ice)" stroke-width="3"/>
+  </g>
+</svg>
