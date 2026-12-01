@@ -18,7 +18,12 @@ export type ShotRegion = Readonly<{
   region: (who: readonly string[], geometry: ShotGeometry) => Rectangle | undefined;
 }>;
 
-const HEADROOM = 0.1;
+/**
+ * How far a head's drawing reaches past its box, a share of it per side: fur, ears, hair, a ponytail (about 0.2), a hat
+ * and the outline. No frame edge may cut a head as drawn, so a close-up's headroom is this reach too.
+ */
+export const DRAWN_HEAD = 0.3;
+const HEADROOM = DRAWN_HEAD;
 const SHOULDERS = 0.45;
 const CHEST = 0.55;
 /** An insert sees its element with this share of its size free on each side (a hand holding it shows). */
@@ -35,7 +40,7 @@ function unionOf(list: readonly Rectangle[]): Rectangle | undefined {
   return { x: left, y: top, width: right - left, height: bottom - top };
 }
 
-/** Head and shoulders: the head, from 0.1 head height above it to 0.45 head height below. */
+/** Head and shoulders: the head, from its drawn reach (0.3 head height) above it to 0.45 head height below. */
 const face = ({ head }: Figure): Rectangle => ({
   x: head.x,
   y: head.y - HEADROOM * head.height,
@@ -74,7 +79,7 @@ const withProps = (base: ShotRegion['region']): ShotRegion['region'] => (who, ge
 const elementRegion: ShotRegion['region'] = (who, geometry) =>
   unionOf(geometry.elements.filter((element) => element.id === who[0]).map((element) => padded(element.box)));
 
-/** Head and shoulders, the head about 0.56 of the frame height (0.87 / 1.55). */
+/** Head and shoulders, the head about 0.5 of the frame height (0.87 / 1.75). */
 const closeUp: ShotRegion = { fill: { height: 0.87 }, region: figuresRegion(1, face) };
 
 /** A region per shot type; `wide` has none (it is the neutral framing). */

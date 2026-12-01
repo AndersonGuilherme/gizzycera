@@ -4,7 +4,7 @@ import type { AspectRatio } from '../values/AspectRatio.ts';
 import type { PlannedShot } from './ShotInput.ts';
 import type { ShotType } from './ShotType.ts';
 import { isClear, shiftedClear, type Clearance, type ShotScene } from './shotClearance.ts';
-import { SHOT_REGIONS, type RegionFill, type ShotGeometry } from './shotRegions.ts';
+import { DRAWN_HEAD, SHOT_REGIONS, type RegionFill, type ShotGeometry } from './shotRegions.ts';
 
 export type { ShotGeometry } from './shotRegions.ts';
 export type { ShotScene } from './shotClearance.ts';
@@ -105,20 +105,24 @@ const subjectOf = (who: readonly string[], geometry: ShotGeometry): Box[] => joi
 /** One of each box (a still stage gives the same box at every sample). */
 const distinct = (boxes: readonly Box[]): Box[] => [...new Map(boxes.map((box) => [`${box.x} ${box.y} ${box.width} ${box.height}`, box])).values()];
 
-/** A head as it is drawn: its outline, glow, ears and hair reach this share of its box past each side. */
-const DRAWN_HEAD = 0.15;
-const drawn = (head: Box): Box => Box.of(head.label, {
-  x: head.x - DRAWN_HEAD * head.width, y: head.y - DRAWN_HEAD * head.height, width: head.width * (1 + 2 * DRAWN_HEAD), height: head.height * (1 + 2 * DRAWN_HEAD),
-});
+/**
+ * A head as drawn (`DRAWN_HEAD` past its box on each side), within the stage: no framing shows past the stage, so a head
+ * the stage edge already cuts (a character at the edge, as the wide shows it) asks no more than the stage has.
+ */
+function drawn(head: Box, aspect: AspectRatio): Box {
+  const [left, top] = [Math.max(0, head.x - DRAWN_HEAD * head.width), Math.max(0, head.y - DRAWN_HEAD * head.height)];
+  const [right, bottom] = [Math.min(aspect.width(), head.x + head.width * (1 + DRAWN_HEAD)), Math.min(aspect.height(), head.y + head.height * (1 + DRAWN_HEAD))];
+  return right > left && bottom > top ? Box.of(head.label, { x: left, y: top, width: right - left, height: bottom - top }) : head;
+}
 
 /**
  * The heads no frame edge may cut, as drawn, at each sample (a walk in or out crosses an edge between them): every cast
  * member's, and in a shot on a prop (an insert, or a medium on its holder) every animal's too.
  */
-function wholeOf(who: readonly string[], geometry: ShotGeometry): Box[] {
+function wholeOf(who: readonly string[], geometry: ShotGeometry, aspect: AspectRatio): Box[] {
   const onProp = geometry.elements.some(({ id }) => who.includes(id));
   const animals = onProp ? geometry.elements.flatMap(({ head }) => (head ? [head] : [])) : [];
-  return distinct([...geometry.figures.map(({ head }) => head), ...animals]).map(drawn);
+  return distinct([...geometry.figures.map(({ head }) => head), ...animals]).map((head) => drawn(head, aspect));
 }
 
 const capOf = (shot: CappedShot, scene: ShotScene): number =>
@@ -136,7 +140,7 @@ export function frameShot(shot: CappedShot, geometry: ShotGeometry, scene: ShotS
   if (!rule) return WIDE;
   const region = rule.region(shot.who, geometry);
   if (!region) return FELL;
-  const plan: Plan = { region, faces: facesOf(geometry), subject: subjectOf(shot.who, geometry), scene, whole: wholeOf(shot.who, geometry) };
+  const plan: Plan = { region, faces: facesOf(geometry), subject: subjectOf(shot.who, geometry), scene, whole: wholeOf(shot.who, geometry, scene.aspect) };
   const zoom = Math.max(1, Math.min(capOf(shot, scene), zoomFor(region, rule.fill, scene.aspect)));
   const asked = fitAt(zoom, plan);
   return asked ? { framing: asked, fell: false } : zoomedOut(zoom, plan);

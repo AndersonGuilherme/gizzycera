@@ -46,7 +46,8 @@ test('16:9 and 9:16 cut at the same frames to the same types (or the wide, where
   assert.notDeepEqual(tall.map(({ framing }) => framing), wide.map(({ framing }) => framing));
 });
 
-const LOW: ScenarioScene = { ...PAIR, characters: [{ character: 'a', position: { x: 0.3, y: 0.78 } }, { character: 'b', position: { x: 0.7, y: 0.6 } }] };
+// Far apart: in 9:16 a close on one then leaves the other's drawn head wholly out of the frame.
+const LOW: ScenarioScene = { ...PAIR, characters: [{ character: 'a', position: { x: 0.15, y: 0.78 } }, { character: 'b', position: { x: 0.85, y: 0.6 } }] };
 
 // A framed head only: the W2 rule is about faces, and a head out of the frame shows no face.
 const framedHeads = (figures: readonly Figure[], framing: Framing, aspect: AspectRatio): Figure[] =>

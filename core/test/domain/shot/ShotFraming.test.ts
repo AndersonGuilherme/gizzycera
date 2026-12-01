@@ -30,16 +30,16 @@ const inFrame = (box: Box, aspect: AspectRatio) =>
   box.x >= -1e-6 && box.y >= -1e-6 && box.x + box.width <= aspect.width() + 1e-6 && box.y + box.height <= aspect.height() + 1e-6;
 const isWide = (framing: Framing) => framing.zoom === 1 && framing.x === 0 && framing.y === 0;
 
-test('a close frames head and shoulders: the head about 0.56 of the frame height, across the middle', () => {
+test('a close frames head and shoulders: the head about 0.5 of the frame height, its drawing in frame, across the middle', () => {
   const a: Figure = { id: 'a', head: Box.of('cabeça de a', { x: 900, y: 200, width: 260, height: 300 }), body: Box.of('a', { x: 880, y: 200, width: 300, height: 800 }) };
   const fit = frameShot(shotOf('close'), geometryOf([a]), { aspect: H16, keepOut: Boxes.empty() });
   const head = framedBox(a.head, fit.framing, H16);
   const [x] = centreOf(head);
   assert.equal(fit.fell, false);
-  assert.ok(Math.abs(head.height / 1080 - 0.87 / 1.55) < 0.005, `head share ${head.height / 1080}`);
+  assert.ok(Math.abs(head.height / 1080 - 0.87 / 1.75) < 0.005, `head share ${head.height / 1080}`);
   assert.ok(Math.abs(x - 960) <= 2, `head centre x ${x}`);
-  // The region (0.1 head above, 0.45 head below) is centred: the head top sits half the frame's free height plus 0.1 head down.
-  assert.ok(Math.abs(head.y - ((1080 - 1.55 * head.height) / 2 + 0.1 * head.height)) <= 2, `head top ${head.y}`);
+  // The region (the head's drawn reach, 0.3 head, above; 0.45 head below) is centred: the head top sits half the free height plus 0.3 head down.
+  assert.ok(Math.abs(head.y - ((1080 - 1.75 * head.height) / 2 + 0.3 * head.height)) <= 2, `head top ${head.y}`);
 });
 
 test('a small head is closed at most 2.2', () => {
@@ -245,4 +245,13 @@ test('W2: an insert on a cat walking across the caption line keeps its face off 
     assert.ok(!head.overlaps(screen) || caption16.overlapping(head).length === 0, `head from y ${y} at ${head.y} (zoom ${fit.framing.zoom})`);
   }
   assert.ok(fit.framing.zoom > 1, 'still an insert');
+});
+
+test('a head whose drawing passes the stage edge (a character standing at the edge) still gets its close: no frame shows past the stage', () => {
+  // b's head ends 10 px from the right edge of the 9:16 stage: its drawn reach (0.3 a side) passes the edge; a stands far left.
+  const b: Figure = { id: 'b', head: Box.of('cabeça de b', { x: 830, y: 650, width: 240, height: 200 }), body: Box.of('b', { x: 830, y: 650, width: 240, height: 440 }) };
+  const a: Figure = { id: 'a', head: Box.of('cabeça de a', { x: 20, y: 950, width: 300, height: 250 }), body: Box.of('a', { x: 20, y: 950, width: 300, height: 550 }) };
+  const fit = frameShot({ type: 'close', who: ['b'] }, { figures: [a, b], elements: [] }, { aspect: V9, keepOut: Boxes.empty() });
+  assert.equal(fit.fell, false, `zoom ${fit.framing.zoom}`);
+  assert.ok(fit.framing.zoom >= 1.8, `zoom ${fit.framing.zoom}`);
 });

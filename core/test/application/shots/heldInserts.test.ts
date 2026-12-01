@@ -28,8 +28,12 @@ async function shotsOf(project: Project): Promise<{ props: VideoProps; shots: Sh
 
 const brief = (shots: readonly ShotJson[]): string => shots.map(({ type, who, from, framing }) => `${type} ${(who ?? []).join('+')}@${from} z${framing.zoom}`).join(', ');
 
-/** Every head of the shot's figures, framed, every 3rd frame of its span. */
-function framedHeads(project: Project, { props, shots }: Readonly<{ props: VideoProps; shots: readonly ShotJson[] }>, index: number): Box[] {
+/** How far a head's drawing (fur, ears, hair, a ponytail, a hat, the outline) reaches past its box, a share of it per side. */
+const DRAWN = 0.3;
+type Built = Readonly<{ props: VideoProps; shots: readonly ShotJson[]; reach?: number }>;
+
+/** Every head of the shot's figures (grown by `reach` a side, as drawn), framed, every 3rd frame of its span. */
+function framedHeads(project: Project, { props, shots, reach = 0 }: Built, index: number): Box[] {
   const shot = shots[index]!;
   const clock = VideoClock.of(props.totalFrames);
   const run = SceneRuns.of(props, clock).each().find((each) => each.key === shot.sceneKey)!;
@@ -37,7 +41,9 @@ function framedHeads(project: Project, { props, shots }: Readonly<{ props: Video
   const to = shots[index + 1]?.sceneKey === shot.sceneKey ? shots[index + 1]!.from : stage.to;
   const frames = Array.from({ length: Math.ceil((to - shot.from) / 3) }, (_unused, step) => shot.from + 3 * step);
   const framing = Framing.of({ ...shot.framing, rotation: 0 });
-  return geometryOf(realFacts(), stage, frames).figures.map(({ id, head }) => framedBox(Box.of(id, { x: head.x, y: head.y, width: head.width, height: head.height }), framing, project.aspect()));
+  return geometryOf(realFacts(), stage, frames).figures.map(({ id, head }) => framedBox(Box.of(id, {
+    x: head.x - reach * head.width, y: head.y - reach * head.height, width: head.width * (1 + 2 * reach), height: head.height * (1 + 2 * reach),
+  }), framing, project.aspect()));
 }
 
 const insideOf = (project: Project) => (box: Box): boolean => {
@@ -50,15 +56,18 @@ const offScreen = (project: Project) => (box: Box): boolean =>
 
 type Held = Readonly<{ holder: string; other: string; placed: Placed }>;
 
-/** Lines: the scene, a line, then the holder picks the prop up (as Fofo picks up the apple), then talk. */
+/**
+ * Lines: the scene, then the holder picks the prop up (as Fofo picks up the apple) while the other one talks. The holder
+ * never speaks, so no close on the holder bounds its medium (a medium frames at most 0.75 × a close on the same subject).
+ */
 const heldLines = ({ holder, other, placed }: Held, shot?: ShotTestLine['shot']): ShotTestLine[] => [
-  { speaker: other, scene: field([placed], holder === 'fofo' ? other : holder) }, { speaker: 'fofo' },
-  { speaker: holder, hold: { character: holder, prop: placed.id }, ...(shot ? { shot } : {}) }, { speaker: other }, { speaker: 'fofo' }, { speaker: other },
+  { speaker: other, scene: field([placed], holder === 'fofo' ? other : holder) }, { speaker: other },
+  { speaker: other, hold: { character: holder, prop: placed.id }, ...(shot ? { shot } : {}) }, { speaker: other }, { speaker: other }, { speaker: other },
 ];
 
 // Pino's medium reads as a wide beside his close (his head box holds the hat), so the book is Nina's here.
 const HELD: readonly Held[] = [
-  { holder: 'fofo', other: 'pino', placed: { prop: 'apple', id: 'apple-1', position: { x: 0.4, y: 0.78 } } },
+  { holder: 'fofo', other: 'nina', placed: { prop: 'apple', id: 'apple-1', position: { x: 0.4, y: 0.78 } } },
   { holder: 'nina', other: 'fofo', placed: { prop: 'book', id: 'escudo', position: { x: 0.62, y: 0.78 } } },
 ];
 
@@ -104,14 +113,24 @@ test('an automatic insert on a tiny prop in the sky falls back to the wide', asy
   assert.ok(shots.every(({ type, who }) => type !== 'insert' && !(who ?? []).includes(SKY.id)), brief(shots));
 });
 
-// Any shot, any cast member: a head is wholly in the frame or wholly out of it, never cut by an edge.
-test('in a trio talking at tv pace, no shot cuts a cast member\'s head with a frame edge', async () => {
+// Any shot, any cast member: a head, as drawn (fur, ears, hair, a ponytail, a hat), is wholly in the frame or wholly out of it.
+const cutHeads = (project: Project, built: Built): string[] => [...new Set(built.shots.flatMap((shot, index) => framedHeads(project, { ...built, reach: DRAWN }, index)
+  .filter((head) => !insideOf(project)(head) && !offScreen(project)(head)).map(({ label }) => `${shot.type}@${shot.from}: ${label}`)))];
+
+test('in a trio talking at tv pace, no shot cuts a cast member\'s drawn head with a frame edge', async () => {
   const scene: ScenarioScene = { ...field([]), characters: [{ character: 'fofo', position: 'left' }, { character: 'nina', position: 'center' }, { character: 'pino', position: 'right' }] };
   const speakers = ['nina', 'pino', 'fofo', 'nina', 'fofo', 'pino', 'nina', 'fofo'];
   const project = realProject(speakers.map((speaker, index) => ({ speaker, ...(index === 0 ? { scene } : {}) })), { pacing: 'tv' });
   const { props, shots } = await shotsOf(project);
   assert.ok(shots.filter(({ type }) => type !== 'wide').length >= 3, brief(shots));
-  const cut = shots.flatMap((shot, index) => framedHeads(project, { props, shots }, index)
-    .filter((head) => !insideOf(project)(head) && !offScreen(project)(head)).map(({ label }) => `${shot.type}@${shot.from}: ${label}`));
-  assert.deepEqual([...new Set(cut)], [], brief(shots));
+  assert.deepEqual(cutHeads(project, { props, shots }), [], brief(shots));
+});
+
+// As at 2:46 of the v2 animatic: Fofo and Nina side by side, a two and closes; no hair, ear or ponytail at an edge.
+test('a pair side by side (named two, then closes and mediums): no drawn head grazes a frame edge', async () => {
+  const scene: ScenarioScene = { ...field([]), characters: [{ character: 'fofo', position: 'left' }, { character: 'nina', position: 'right' }] };
+  const lines: ShotTestLine[] = [{ speaker: 'nina', scene }, { speaker: 'fofo', shot: { type: 'two', who: ['fofo', 'nina'] } }, { speaker: 'nina' }, { speaker: 'fofo' }, { speaker: 'nina' }, { speaker: 'fofo' }];
+  const project = realProject(lines, { pacing: 'tv' });
+  const { props, shots } = await shotsOf(project);
+  assert.deepEqual(cutHeads(project, { props, shots }), [], brief(shots));
 });

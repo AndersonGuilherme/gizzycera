@@ -45,14 +45,17 @@ function headShare(project: Project, props: VideoProps, shot: ShotJson): number 
 }
 
 for (const who of REAL_CHARACTERS) {
-  test(`${who}: a close fills about 0.56 of the frame with the head (at least 1.8 at a trio spot, 1.6 alone); a medium sits between`, async () => {
-    for (const [scene, least] of [[field(trioAround(who)), 1.8], [field([{ character: who, position: 'center' }]), 1.6]] as const) {
+  // The close's headroom is the head's drawn reach (0.3 head), so no hair, ear or hat meets the top edge: about 0.89 of the old zooms.
+  test(`${who}: a close fills about 0.5 of the frame with the head (at least 1.6 at a trio spot, 1.42 alone); a medium sits between`, async () => {
+    for (const [scene, least] of [[field(trioAround(who)), 1.6], [field([{ character: who, position: 'center' }]), 1.42]] as const) {
       const project = realProject(closeThenMedium(who, scene));
       const { props, shots } = await shotsOf(project);
       const close = shots.find(({ type }) => type === 'close')!;
       const label = shots.map(({ type, framing }) => `${type} ${framing.zoom}`).join(', ');
       assert.ok(close.framing.zoom >= least, label);
-      assert.ok(close.framing.zoom === 2.2 || Math.abs(headShare(project, props, close) - 0.87 / 1.55) < 0.01, `${label}: head share ${headShare(project, props, close)}`);
+      // At most the region's share (the drawn head always fits); less when the search zooms out to keep a neighbour's head whole.
+      const share = headShare(project, props, close);
+      assert.ok(share <= 0.87 / 1.75 + 0.01 && share >= 0.4, `${label}: head share ${share}`);
       const medium = shots.find(({ type }) => type === 'medium');
       assert.ok(medium ? medium.framing.zoom >= 1.3 && medium.framing.zoom <= 0.8 * close.framing.zoom : 0.75 * close.framing.zoom < 1.3, label);
     }
