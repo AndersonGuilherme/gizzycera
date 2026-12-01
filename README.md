@@ -23,6 +23,11 @@ terminal, o mesmo motor também roda pela linha de comando (`npx gizzy`).
 > Exemplo completo no repositório: o curso **SOLID** (24 aulas) em [`courses/solid`](courses/solid), e os projetos de
 > exemplo de [`core/examples`](core/examples).
 
+## Veja o Gizzycera em ação
+
+Episódio completo feito no Gizzycera (5:30, vozes sintéticas): [O Atchim do Fofo no YouTube](https://youtu.be/XgJny-bO3bQ).
+Siga o projeto: [YouTube](https://www.youtube.com/@Gizzycera) · [Instagram](https://www.instagram.com/gizzycera/) · [TikTok](https://www.tiktok.com/@gizzycera) · [Site](https://gizzycera.com/).
+
 ## Preciso pagar alguma IA?
 
 **Não: tudo grátis e local é possível.** Sem conta, sem chave de API e sem internet depois de instalar. As IAs pagas

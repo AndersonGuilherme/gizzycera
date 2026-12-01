@@ -290,6 +290,7 @@ a { color: inherit; }
 .video-toggle-overlay { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; }
 .video-caption { font-size: 0.92rem; color: var(--chalk-dim); max-width: 60ch; }
 .video-caption b { color: var(--chalk); }
+.video-yt { align-self: flex-start; }
 .transcript { font-size: 0.9rem; color: var(--chalk-dim); }
 .transcript summary {
   cursor: pointer; width: fit-content; font-weight: 800; color: var(--chalk);

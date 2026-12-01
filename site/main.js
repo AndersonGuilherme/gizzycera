@@ -32,6 +32,8 @@ const EN = {
   'video.title': 'A cartoon made with Gizzycera',
   'video.caption': 'Made with Gizzycera: <b>“Fofo’s Big Sneeze”</b>, a 96-second cartoon with three characters, voices and word-by-word captions.',
   'video.transcript': 'Read the video’s script',
+  'video.yt': 'Gizzycera on YouTube',
+  'video.yt.href': 'https://www.youtube.com/@Gizzycera',
   'video.lines': '<li><b>Narrator:</b> This is Fofo. He has a secret.</li><li><b>Fofo:</b> Shhh! My sneezes knock everything over!</li><li><b>Narrator:</b> At the market, one sneeze sent the apples flying!</li><li><b>Fofo:</b> So now I hold them all in. Every single one!</li><li><b>Narrator:</b> Today is Kite Day. There’s just one problem.</li><li><b>Pino:</b> Wind: zero. No kite is going up.</li><li><b>Nina:</b> Zero? I worked on my kite all week!</li><li><b>Fofo:</b> I could help. But what if I knock everything over?</li><li><b>Nina:</b> Fofo, what if your sneeze is a superpower?</li><li><b>Narrator:</b> Nina tickled his nose with a little flower.</li><li><b>Fofo:</b> Oh no, oh no! Here it comes!</li><li><b>Fofo:</b> ACHOOO!</li><li><b>Narrator:</b> Then came a huge gust! Every kite flew up at once!</li><li><b>Pino:</b> Wiiind! Sooo much wind! A new record!</li><li><b>Nina:</b> See, Fofo? Nobody sneezes like you!</li><li><b>Narrator:</b> That night, the kites were still dancing near the stars.</li><li><b>Nina:</b> Will you play with us again tomorrow?</li><li><b>Fofo:</b> Sure! But first, can somebody lend me a tissue?</li>',
   'flow.title': 'From script to video',
   'flow.sub': 'Six steps along the top bar. Every change is checked and saved on its own, and the animation follows the audio: nothing is timed by hand.',
