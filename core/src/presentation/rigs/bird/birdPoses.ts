@@ -24,6 +24,7 @@ const POSES: Readonly<Record<Pose, BirdPose>> = {
   'hands-on-mouth': still(-160, 8, { tail: -12, crouch: 4 }),
   // A sneeze into the wing: the wing to the beak, the head bowed into it.
   'sneeze-elbow': still(-150, 8, { tail: 10, crouch: 4 }),
+  'hands-in-pocket': still(0, 0),
 };
 
 /** The pose as it is held, without the gait on top (where a touch lands on a perched bird). */

@@ -1,6 +1,6 @@
 export const POSES = [
   'neutral', 'explain', 'point', 'wave', 'raise', 'think', 'shrug', 'celebrate', 'hand-on-head', 'hands-on-mouth',
-  'sneeze-elbow',
+  'sneeze-elbow', 'hands-in-pocket',
 ] as const;
 export type Pose = (typeof POSES)[number];
 

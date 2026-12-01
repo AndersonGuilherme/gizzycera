@@ -46,6 +46,8 @@ const ARM_POSES: Readonly<Record<Pose, ArmPose>> = {
   // A sneeze into the elbow: the facing arm comes up across the chest, the crook of the elbow in front of the nose and
   // the mouth and the forearm across to the far cheek; the head turns and dips a little into it, the eyes over the arm.
   'sneeze-elbow': { left: HANGING, right: arm(215, 82, { foreshortening: 0.97, hand: 'fist', inFront: true }), headTilt: 4, headDip: 24, buriesFace: true },
+  // Shy: both hands tucked into the belly pocket (a rig with a pocket hides them in it), the head a little down.
+  'hands-in-pocket': { left: arm(-8, -78, { foreshortening: 0.9, hand: 'fist' }), right: arm(-8, -78, { foreshortening: 0.9, hand: 'fist' }), headTilt: 4 },
 };
 
 export class ArmGeometry {

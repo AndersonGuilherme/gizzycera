@@ -27,6 +27,7 @@ const POSES: Readonly<Record<Pose, SwimmerPose>> = {
   'hand-on-head': still(124, 6, { tail: -6, rise: 2 }),
   'hands-on-mouth': still(-176, 6, { tail: -10, rise: 3 }),
   'sneeze-elbow': still(-168, 6, { tail: 8, rise: 3 }),
+  'hands-in-pocket': still(0, 0),
 };
 
 /** The pose as it is held, without the swim on top. */

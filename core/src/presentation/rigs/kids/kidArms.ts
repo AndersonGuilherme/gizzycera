@@ -2,8 +2,8 @@ import type { Arm, Hand } from '../../../domain/character/ArmGeometry.ts';
 import type { ArmChain } from '../../../domain/character/HandReach.ts';
 import { ellipse, group, line, shape, type Art } from './svgArt.ts';
 
-/** How a kid's arm is dressed: a long sleeve (with its cuff) or a short one over the bare arm, and the hand's colour. */
-export type ArmStyle = Readonly<{ sleeve: string; long: boolean; cuff?: string; skin: string; thickness: number; paw?: boolean }>;
+/** How a kid's arm is dressed: a long sleeve (with its cuff) or a short one over the bare arm, the hand's colour; `tucked`: the hand is in a pocket. */
+export type ArmStyle = Readonly<{ sleeve: string; long: boolean; cuff?: string; skin: string; thickness: number; paw?: boolean; tucked?: boolean }>;
 
 type Drawn = Readonly<{ arm: Arm; chain: ArmChain; style: ArmStyle }>;
 
@@ -28,7 +28,7 @@ function hand(arm: Arm, style: ArmStyle): Art {
 function forearm({ arm, chain, style }: Drawn, side: -1 | 1): Art {
   const length = chain.fore - style.thickness * 0.5;
   const cuff = style.long && style.cuff ? group(`translate(0 ${length - style.thickness * 0.5})`, shape(`M${-style.thickness * 0.55} 0 h${style.thickness * 1.1} v${style.thickness * 0.45} h${-style.thickness * 1.1} Z`, style.cuff, 4)) : '';
-  const hanging = group(`translate(0 ${chain.fore}) rotate(${-side * arm.wrist})`, hand(arm, style));
+  const hanging = style.tucked ? '' : group(`translate(0 ${chain.fore}) rotate(${-side * arm.wrist})`, hand(arm, style));
   return group(`translate(0 ${chain.upper * arm.foreshortening}) rotate(${-side * arm.elbow})`, limb(length, style.thickness * 0.92, style.long ? style.sleeve : style.skin) + cuff + hanging);
 }
 

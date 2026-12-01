@@ -22,8 +22,15 @@ function drawnPose(design: KidDesign, props: RigProps): ArmPose {
 
 type Layers = Readonly<{ design: KidDesign; pose: ArmPose; look: KidLook }>;
 
-const arm = ({ design, pose }: Layers, side: ArmSide): Art =>
-  kidArm({ arm: pose[side], chain: kidChains(design.measures)[side], style: { ...design.arms, thickness: design.arms.thickness * design.measures.height } }, SIDES[side]);
+// Hands in the pocket are hidden in it (unless the stage moved that arm).
+const tucked = ({ look }: Layers, side: ArmSide): boolean =>
+  look.state.pose() === 'hands-in-pocket' && !look.state.armOverrides().some((override) => override.arm === side);
+
+const arm = (layers: Layers, side: ArmSide): Art => {
+  const { design, pose } = layers;
+  const style = { ...design.arms, thickness: design.arms.thickness * design.measures.height, tucked: tucked(layers, side) };
+  return kidArm({ arm: pose[side], chain: kidChains(design.measures)[side], style }, SIDES[side]);
+};
 
 // What turns with the head at the neck (and sinks by the pose's dip).
 function turnedHead({ design, pose }: Layers, art: Art): Art {
