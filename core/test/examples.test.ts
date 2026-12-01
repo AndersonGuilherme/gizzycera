@@ -115,10 +115,11 @@ test('internet-story with a nine-word big text still has no errors, in 9:16 and 
   await rm(folder, { recursive: true, force: true });
 });
 
-// The examples have no stage yet: a copy of sneeze-kite gets a ball that rolls on line 06 and a hold on line 07.
+// The short sneeze-kite of before the episode (a frozen copy): it gets a ball that rolls on line 06 and a hold on line 07.
+const SHORT_SNEEZE_KITE = fileURLToPath(new URL('./fixtures/sneeze-kite-before-stage', import.meta.url));
 async function stagedSneezeKite(holder: string, prop = 'ball') {
   const folder = await mkdtemp(join(tmpdir(), 'gizzy-palco-'));
-  await cp(folderOf('sneeze-kite/pt-BR'), folder, { recursive: true });
+  await cp(SHORT_SNEEZE_KITE, folder, { recursive: true });
   const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
   const byId = (id: string) => script.lines.find((line: { id: string }) => line.id === id);
   byId('06').scene.props = [{ prop, id: 'bola', position: { x: 0.62, y: 0.8 } }];
@@ -147,10 +148,10 @@ test('a gift box held over the face still warns: it has no cover, so its whole d
   assert.deepEqual(raised.warnings, [{ line: '07', message: 'objeto bola cobre a cabeça de nina na pose "hand-on-head": segure o objeto com outra pose' }]);
 });
 
-// A copy of sneeze-kite where Pino holds `prop` (the umbrella) in `pose` while he listens (05, 07) and speaks (06); none: neutral.
+// A copy of the short sneeze-kite where Pino holds `prop` (the umbrella) in `pose` while he listens (05, 07) and speaks (06); none: neutral.
 async function sneezeKiteWithUmbrella(pose?: string, prop = 'umbrella') {
   const folder = await mkdtemp(join(tmpdir(), 'gizzy-palco-'));
-  await cp(folderOf('sneeze-kite/pt-BR'), folder, { recursive: true });
+  await cp(SHORT_SNEEZE_KITE, folder, { recursive: true });
   const script = JSON.parse(await readFile(join(folder, 'script.json'), 'utf8'));
   const byId = (id: string) => script.lines.find((line: { id: string }) => line.id === id);
   byId('05').scene.props = [{ prop, id: 'chuva', at: { of: 'pino' } }];

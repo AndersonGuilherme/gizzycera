@@ -59,12 +59,13 @@ test('an invalid series file reports its problems under its path', async () => {
   assert.equal(error.problems[0]?.path, 'name');
 });
 
-test('an example without series keeps its audience, pacing and music', async () => {
+test('the Fofo example loads its series and keeps its own audience, pacing and music', async () => {
   const project = await new DiskProjectRepository({ catalog: new RigCatalogFromRegistry(rigRegistry) }).load(EXAMPLE);
-  assert.equal(project.series(), undefined);
+  assert.equal(project.series()?.name(), 'Fofo e a Turma');
+  assert.deepEqual(project.series()?.gauges().map(({ id }) => id), ['vento', 'pipas']);
   assert.equal(project.audience(), 'kids');
-  assert.equal(project.pacing(), 'calm');
-  assert.equal(project.music(), undefined);
+  assert.equal(project.pacing(), 'lively');
+  assert.deepEqual(project.music(), { track: 'hopping-chick' });
 });
 
 test('a series symlink that leaves the project parent is refused without reading it', async () => {

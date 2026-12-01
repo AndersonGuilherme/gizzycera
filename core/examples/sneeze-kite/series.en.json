@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Fofo and Friends",
+  "look": {
+    "background": "#2a9d8f",
+    "accent": "#ffd166",
+    "text": "#ffffff",
+    "emblem": "kite"
+  },
+  "audience": "kids",
+  "pacing": "lively",
+  "music": {
+    "track": "hopping-chick"
+  },
+  "cast": [
+    "narrator",
+    "fofo",
+    "nina",
+    "pino"
+  ],
+  "gauges": [
+    {
+      "id": "vento",
+      "kind": "meter",
+      "label": "Wind",
+      "max": 100,
+      "emblem": "wave"
+    },
+    {
+      "id": "pipas",
+      "kind": "counter",
+      "label": "Kites free",
+      "emblem": "kite"
+    }
+  ]
+}

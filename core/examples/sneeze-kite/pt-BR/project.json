@@ -5,6 +5,7 @@
   "language": "pt-BR",
   "aspect": "16:9",
   "captionStyle": "words",
+  "series": "../series.pt-BR.json",
   "cast": [
     "narrator",
     "fofo",
@@ -12,7 +13,10 @@
     "pino"
   ],
   "audience": "kids",
-  "pacing": "calm",
+  "pacing": "lively",
+  "music": {
+    "track": "hopping-chick"
+  },
   "voice": {
     "provider": "qwen",
     "model": "1.7b"

@@ -1,84 +1,127 @@
 {
   "chapters": [
-    "The secret",
-    "Kite Day",
+    "A sneeze at the market",
+    "The invitation",
+    "Zero wind",
     "The big sneeze",
-    "Kites at night"
+    "Kite night",
+    "Protect the hats"
   ],
   "lines": [
     {
-      "id": "01",
-      "chapter": 1,
-      "speaker": "narrator",
-      "text": "This is Fofo. He has a secret.",
-      "sfx": "whoosh",
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "room"
-        },
-        "characters": [
-          {
-            "character": "fofo",
-            "position": "center"
-          }
-        ],
-        "camera": {
-          "type": "zoom-in"
-        },
-        "effects": [
-          {
-            "type": "vignette",
-            "intensity": 0.5
-          }
-        ],
-        "highlight": {
-          "text": "FOFO'S BIG SECRET",
-          "color": "#ffd166",
-          "entrance": "pop"
-        }
-      }
-    },
-    {
-      "id": "02",
+      "id": "h01",
       "chapter": 1,
       "speaker": "fofo",
-      "text": "Shhh! My sneezes knock everything over!",
-      "pose": "hands-on-mouth",
-      "expression": "worried",
+      "text": "Oh, look! A butterfly, right up close!",
+      "direction": "delighted, hushed so as not to scare the butterfly",
+      "pose": "point",
+      "expression": "happy",
       "look": "camera",
+      "reaction": {
+        "expression": "happy"
+      },
       "scene": {
         "type": "scenario",
         "background": {
-          "vector": "room"
+          "vector": "village"
         },
         "characters": [
           {
             "character": "fofo",
-            "position": "center"
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
           }
         ],
-        "camera": {
-          "type": "follow",
-          "target": "fofo"
-        },
-        "effects": [
+        "props": [
           {
-            "type": "vignette",
-            "intensity": 0.4
+            "prop": "table",
+            "id": "stall",
+            "position": "center"
+          },
+          {
+            "prop": "apple",
+            "id": "apple-1",
+            "position": {
+              "x": 0.45,
+              "y": 0.56
+            }
+          },
+          {
+            "prop": "apple",
+            "id": "apple-2",
+            "position": {
+              "x": 0.5,
+              "y": 0.56
+            }
+          },
+          {
+            "prop": "apple",
+            "id": "apple-3",
+            "position": {
+              "x": 0.55,
+              "y": 0.56
+            }
+          }
+        ],
+        "extras": [
+          {
+            "animal": "butterfly",
+            "id": "borboleta",
+            "position": {
+              "x": 0.05,
+              "y": 0.22
+            },
+            "motion": "flutter",
+            "scale": 0.25
           }
         ]
+      },
+      "moves": [
+        {
+          "who": "borboleta",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.08,
+              "y": 0.3
+            },
+            {
+              "x": 0.12,
+              "y": 0.42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "chapter": 1,
+      "speaker": "fofo",
+      "text": "Ah! Ah! No, no, no!",
+      "direction": "the sneeze breath building, flustered, trying to warn everyone",
+      "pose": "raise",
+      "expression": "worried",
+      "look": "camera",
+      "reaction": {
+        "expression": "surprised",
+        "pose": "hands-on-mouth"
       }
     },
     {
-      "id": "03",
+      "id": "h03",
       "chapter": 1,
-      "speaker": "narrator",
-      "text": "At the market, one sneeze sent the apples flying!",
-      "pronunciation": "At the market, one sneeze [sent the apples flying!]",
-      "sfx": "pop",
+      "speaker": "fofo",
+      "text": "ACHOO!",
+      "performedBy": {
+        "sfx": "sneeze-big"
+      },
+      "pose": "sneeze-elbow",
+      "expression": "surprised",
       "reaction": {
-        "expression": "scared",
+        "expression": "surprised",
         "pose": "hand-on-head"
       },
       "scene": {
@@ -89,135 +132,651 @@
         "characters": [
           {
             "character": "fofo",
-            "position": "center"
-          }
-        ],
-        "camera": {
-          "type": "shake",
-          "intensity": 0.8
-        },
-        "effects": [
-          {
-            "type": "particles",
-            "intensity": 1.2
+            "position": "left"
           },
           {
-            "type": "tint",
-            "color": "#f2b134",
-            "intensity": 0.25
-          },
-          {
-            "type": "vignette",
-            "intensity": 0.6
+            "character": "pino",
+            "position": "right"
           }
         ],
         "props": [
           {
             "prop": "table",
             "id": "stall",
-            "position": {
-              "x": 0.27,
-              "y": 0.76
-            }
+            "position": "center"
           },
           {
             "prop": "apple",
             "id": "apple-1",
             "position": {
-              "x": 0.2,
-              "y": 0.545
+              "x": 0.45,
+              "y": 0.56
             }
           },
           {
             "prop": "apple",
             "id": "apple-2",
             "position": {
-              "x": 0.245,
-              "y": 0.545
+              "x": 0.5,
+              "y": 0.56
             }
           },
           {
             "prop": "apple",
             "id": "apple-3",
             "position": {
-              "x": 0.29,
-              "y": 0.545
+              "x": 0.55,
+              "y": 0.56
+            }
+          }
+        ],
+        "extras": [
+          {
+            "animal": "butterfly",
+            "id": "borboleta",
+            "position": {
+              "x": 0.12,
+              "y": 0.42
+            },
+            "motion": "flutter",
+            "scale": 0.25
+          }
+        ],
+        "camera": {
+          "type": "shake",
+          "intensity": 0.6
+        },
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 1.5,
+            "color": "#5aa05a"
+          }
+        ],
+        "wind": {
+          "strength": 1,
+          "from": "left"
+        }
+      },
+      "moves": [
+        {
+          "who": "apple-1",
+          "path": "arc",
+          "to": "far-right"
+        },
+        {
+          "who": "apple-2",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.6,
+              "y": 0.35
+            },
+            {
+              "x": 0.85,
+              "y": 0.3
+            }
+          ]
+        },
+        {
+          "who": "apple-3",
+          "path": "exit-right"
+        },
+        {
+          "who": "borboleta",
+          "path": "exit-left"
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "chapter": 1,
+      "speaker": "pino",
+      "text": "Beep! Gigantic problem!",
+      "direction": "serious and dry, like reading out a report",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera",
+      "reaction": {
+        "expression": "worried",
+        "pose": "hands-on-mouth"
+      }
+    },
+    {
+      "id": "h05",
+      "chapter": 1,
+      "speaker": "fofo",
+      "text": "Oh no! Not again?",
+      "direction": "embarrassed, hiding his face, almost a nervous laugh",
+      "pose": "hand-on-head",
+      "expression": "worried",
+      "look": "camera"
+    },
+    {
+      "id": "t01",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "What can one achoo do?",
+      "direction": "curious and a little mysterious, a smile in the voice",
+      "expression": "happy",
+      "scene": {
+        "type": "series-title",
+        "question": "What can one achoo do?",
+        "background": {
+          "vector": "field"
+        },
+        "cast": [
+          "fofo",
+          "nina",
+          "pino"
+        ]
+      }
+    },
+    {
+      "id": "p1-01",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "There, Pino. The last apple is back.",
+      "direction": "sheepish, wanting to make things right",
+      "pose": "explain",
+      "expression": "worried",
+      "look": "other",
+      "reaction": {
+        "expression": "neutral"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "village"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "table",
+            "id": "stall",
+            "position": "center"
+          },
+          {
+            "prop": "apple",
+            "id": "apple-2",
+            "position": {
+              "x": 0.5,
+              "y": 0.56
             }
           },
           {
             "prop": "apple",
-            "id": "apple-4",
+            "id": "apple-3",
             "position": {
-              "x": 0.335,
-              "y": 0.545
+              "x": 0.55,
+              "y": 0.56
             }
+          },
+          {
+            "prop": "apple",
+            "id": "apple-1",
+            "position": "far-left"
           }
         ]
       },
-      "beats": [
+      "hold": {
+        "character": "fofo",
+        "prop": "apple-1"
+      }
+    },
+    {
+      "id": "p1-02",
+      "chapter": 2,
+      "speaker": "pino",
+      "text": "Beep! Stall restored. Thank you, Fofo.",
+      "direction": "serious, with a sincere thank-you at the end",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      },
+      "moves": [
         {
-          "moves": [
+          "who": "apple-1",
+          "path": "points",
+          "points": [
             {
-              "who": "apple-1",
-              "path": "arc",
-              "to": "far-left"
+              "x": 0.4,
+              "y": 0.54
             },
             {
-              "who": "apple-2",
-              "path": "points",
-              "points": [
-                {
-                  "x": 0.16,
-                  "y": 0.3
-                },
-                {
-                  "x": 0.05,
-                  "y": 0.45
-                }
-              ]
-            },
-            {
-              "who": "apple-3",
-              "path": "exit-left"
-            },
-            {
-              "who": "apple-4",
-              "path": "points",
-              "points": [
-                {
-                  "x": 0.22,
-                  "y": 0.25
-                },
-                {
-                  "x": 0.12,
-                  "y": 0.4
-                },
-                {
-                  "x": 0.04,
-                  "y": 0.7
-                }
-              ]
+              "x": 0.45,
+              "y": 0.56
             }
           ]
         }
       ]
     },
     {
-      "id": "04",
-      "chapter": 1,
+      "id": "p1-03",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "That afternoon, Fofo walked home very, very quietly.",
+      "direction": "warm and gentle",
+      "expression": "happy",
+      "reaction": {
+        "expression": "worried"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "room"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p1-04",
+      "chapter": 2,
       "speaker": "fofo",
-      "text": "So now I hold them all in. Every single one!",
+      "text": "Today I knocked over the whole market.",
+      "direction": "downcast, talking more to himself than to anyone",
       "pose": "shrug",
-      "expression": "thinking",
+      "expression": "worried",
       "look": "camera"
     },
     {
-      "id": "05",
+      "id": "p1-05",
       "chapter": 2,
-      "speaker": "narrator",
-      "text": "Today is Kite Day. There's just one problem.",
+      "speaker": "nina",
+      "text": "Fofo! It's Kite Festival day! Come on!",
+      "direction": "bursting in, out of breath with excitement",
+      "pose": "wave",
+      "expression": "excited",
+      "look": "other",
+      "sfx": "tick",
+      "reaction": {
+        "expression": "surprised"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "room"
+        },
+        "characters": [
+          {
+            "character": "nina",
+            "position": "left"
+          },
+          {
+            "character": "fofo",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "door",
+            "id": "door",
+            "position": "far-left",
+            "open": true
+          }
+        ]
+      },
+      "moves": [
+        {
+          "who": "nina",
+          "path": "enter-left"
+        }
+      ]
+    },
+    {
+      "id": "p1-06",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "I think I'd better stay home.",
+      "direction": "discouraged, not looking at Nina; a small pause before",
+      "pose": "shrug",
+      "expression": "worried",
+      "look": "other",
+      "reaction": {
+        "expression": "surprised"
+      }
+    },
+    {
+      "id": "p1-07",
+      "chapter": 2,
+      "speaker": "nina",
+      "text": "But you love kites!",
+      "direction": "truly surprised, almost indignant",
+      "pose": "raise",
+      "expression": "surprised",
+      "look": "other"
+    },
+    {
+      "id": "p1-08",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "I do. I just don't want to ruin anyone's festival.",
+      "direction": "honest and fragile, his voice almost fading at the end",
+      "pose": "hands-on-mouth",
+      "expression": "worried",
+      "look": "other",
+      "reaction": {
+        "expression": "thinking"
+      }
+    },
+    {
+      "id": "p1-09",
+      "chapter": 2,
+      "speaker": "nina",
+      "text": "I want you to come because you're my friend.",
+      "direction": "steady and warm, looking him in the eye",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other",
+      "reaction": {
+        "expression": "surprised"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "room"
+        },
+        "characters": [
+          {
+            "character": "nina",
+            "position": "left"
+          },
+          {
+            "character": "fofo",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "door",
+            "id": "door",
+            "position": "far-left",
+            "open": true
+          }
+        ]
+      },
+      "touch": {
+        "by": "nina",
+        "target": "fofo",
+        "kind": "pat",
+        "at": "shoulder-right"
+      }
+    },
+    {
+      "id": "p1-10",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "Even if I sneeze right in the middle of it?",
+      "direction": "unsure, but starting to find some hope",
+      "pose": "think",
+      "expression": "surprised",
+      "look": "other"
+    },
+    {
+      "id": "p1-11",
+      "chapter": 2,
+      "speaker": "nina",
+      "text": "Even if you sneeze a thousand times!",
+      "direction": "exaggerating on purpose, laughing, arms wide open",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      }
+    },
+    {
+      "id": "p1-12",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "Okay, then! I'm coming with you!",
+      "direction": "a shy smile that turns into real joy",
+      "pose": "celebrate",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-13",
+      "chapter": 2,
+      "speaker": "nina",
+      "text": "My kite is orange, just like the sun!",
+      "direction": "proud, skipping as she walks",
+      "expression": "excited",
+      "look": "other",
       "reaction": {
         "expression": "happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "street"
+        },
+        "characters": [
+          {
+            "character": "nina",
+            "position": "left"
+          },
+          {
+            "character": "fofo",
+            "position": "right"
+          }
+        ]
+      },
+      "holdHands": {
+        "between": [
+          "nina",
+          "fofo"
+        ]
+      }
+    },
+    {
+      "id": "p1-14",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "Mine is blue, just like the sky.",
+      "direction": "more relaxed, dreamy",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-15",
+      "chapter": 2,
+      "speaker": "pino",
+      "text": "Welcome to the Kite Festival. I am the judge.",
+      "direction": "formal and ceremonious, like an official speech",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera",
+      "reaction": {
+        "expression": "surprised"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite",
+            "id": "fofo-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
+          },
+          {
+            "prop": "festival-ribbon",
+            "id": "fita",
+            "position": "center"
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          }
+        ],
+        "crowd": {
+          "preset": "festival",
+          "mood": "calm"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      }
+    },
+    {
+      "id": "p1-16",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "Sorry about the market, Pino. It was an accident.",
+      "direction": "shy, the words coming out carefully",
+      "pose": "hands-on-mouth",
+      "expression": "worried",
+      "look": "other",
+      "reaction": {
+        "expression": "neutral",
+        "pose": "explain"
+      }
+    },
+    {
+      "id": "p1-17",
+      "chapter": 2,
+      "speaker": "pino",
+      "text": "Apology accepted. Shield stays up.",
+      "direction": "dry and dead serious, not lowering the book",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "other"
+    },
+    {
+      "id": "p1-18",
+      "chapter": 2,
+      "speaker": "fofo",
+      "text": "Pino, that's just a book.",
+      "direction": "puzzled, holding back a giggle",
+      "pose": "point",
+      "expression": "confused",
+      "look": "other",
+      "reaction": {
+        "expression": "neutral",
+        "pose": "explain"
+      }
+    },
+    {
+      "id": "p1-19",
+      "chapter": 2,
+      "speaker": "pino",
+      "text": "Anti-sneeze shield. I use it just in case.",
+      "direction": "dead serious, as if explaining the obvious",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera",
+      "reaction": {
+        "expression": "squint-happy"
+      }
+    },
+    {
+      "id": "p1-20",
+      "chapter": 2,
+      "speaker": "pino",
+      "text": "Beep! Where is the wind?",
+      "direction": "puzzled, looking from the ribbon to the sky",
+      "pose": "explain",
+      "expression": "confused",
+      "look": "other",
+      "sfx": "notify",
+      "reaction": {
+        "expression": "confused"
+      }
+    },
+    {
+      "id": "p2-01",
+      "chapter": 3,
+      "speaker": "pino",
+      "text": "Beep! Zero wind!",
+      "direction": "alarmed, reading the screen out loud",
+      "pose": "explain",
+      "expression": "worried",
+      "look": "camera",
+      "sfx": "error",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "pino",
+            "position": "left"
+          }
+        ],
+        "props": [
+          {
+            "prop": "phone",
+            "id": "phone",
+            "position": "far-left"
+          }
+        ],
+        "screen": {
+          "kind": "phone",
+          "owner": "Pino",
+          "notification": {
+            "app": "Weather",
+            "text": "Wind today: none"
+          },
+          "side": "right"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "phone"
+      }
+    },
+    {
+      "id": "p2-02",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "Zero? I spent all week making my kite!",
+      "direction": "can't believe it, hugging her kite to her chest",
+      "pose": "hand-on-head",
+      "expression": "worried",
+      "look": "camera",
+      "gauges": {
+        "vento": 0,
+        "pipas": 0
+      },
+      "reaction": {
+        "expression": "worried"
       },
       "scene": {
         "type": "scenario",
@@ -230,37 +789,161 @@
             "position": "left"
           },
           {
-            "character": "pino",
-            "position": "center"
+            "character": "fofo",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite",
+            "id": "fofo-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
+          },
+          {
+            "prop": "kite",
+            "id": "nina-kite",
+            "position": "far-right",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            }
+          }
+        ],
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      }
+    },
+    {
+      "id": "p2-03",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "I know! Plan A: run suuuper fast!",
+      "direction": "the idea arriving before the thinking, already moving",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "worried"
+      }
+    },
+    {
+      "id": "p2-04",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "Here I go, faster than the wind! Wheee!",
+      "direction": "whooping with joy as she dashes off",
+      "pose": "point",
+      "expression": "excited",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "nina",
+            "position": "left"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite",
+            "id": "nina-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            }
+          },
+          {
+            "prop": "kite-reel",
+            "id": "carretel",
+            "position": "left"
+          }
+        ]
+      },
+      "hold": {
+        "character": "nina",
+        "prop": "carretel"
+      },
+      "moves": [
+        {
+          "who": "nina",
+          "path": "exit-right"
+        }
+      ]
+    },
+    {
+      "id": "p2-05",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      },
+      "moves": [
+        {
+          "who": "nina-kite",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.1,
+              "y": 0.7
+            },
+            {
+              "x": 0.2,
+              "y": 0.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2-06",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "Oops! I ran right past my own kite!",
+      "direction": "stopping short, looking back, laughing at herself",
+      "pose": "hand-on-head",
+      "expression": "surprised",
+      "look": "camera",
+      "reaction": {
+        "expression": "squint-happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "nina",
+            "position": "left"
           },
           {
             "character": "fofo",
             "position": "right"
           }
         ],
-        "camera": {
-          "type": "pan"
-        },
-        "hud": {
-          "fields": [
-            {
-              "label": "WIND",
-              "value": "0"
-            }
-          ],
-          "bar": {
-            "label": "kites up",
-            "value": 0
-          }
-        },
         "props": [
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": {
-              "x": 0.12,
-              "y": 0.76
-            },
+            "position": "far-left",
+            "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
@@ -269,41 +952,44 @@
           },
           {
             "prop": "kite",
-            "id": "pino-kite",
-            "at": {
-              "of": "pino"
-            }
-          },
-          {
-            "prop": "flower",
-            "id": "flower",
+            "id": "fofo-kite",
             "position": "far-right",
-            "layer": "behind"
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
           }
         ],
-        "extras": [
-          {
-            "animal": "cat",
-            "id": "cat",
-            "position": {
-              "x": 0.37,
-              "y": 0.76
-            },
-            "direction": "left",
-            "motion": "idle"
-          }
-        ]
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
       }
     },
     {
-      "id": "06",
-      "chapter": 2,
-      "speaker": "pino",
-      "text": "Wind: zero. No kite is going up.",
-      "pose": "explain",
-      "expression": "neutral",
+      "id": "p2-07",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "No problem. That was part of the plan.",
+      "direction": "faking seriousness, with all the confidence in the world",
+      "pose": "shrug",
+      "expression": "squint-happy",
       "look": "camera",
-      "sfx": "error",
+      "reaction": {
+        "expression": "confused"
+      }
+    },
+    {
+      "id": "p2-08",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "Plan B: fan the kites with Pino's book!",
+      "direction": "determined, already grabbing the book",
+      "pose": "explain",
+      "expression": "excited",
+      "look": "other",
       "reaction": {
         "expression": "surprised"
       },
@@ -319,37 +1005,15 @@
           },
           {
             "character": "pino",
-            "position": "center"
-          },
-          {
-            "character": "fofo",
             "position": "right"
           }
         ],
-        "camera": {
-          "type": "follow",
-          "target": "pino"
-        },
-        "hud": {
-          "fields": [
-            {
-              "label": "WIND",
-              "value": "0"
-            }
-          ],
-          "bar": {
-            "label": "kites up",
-            "value": 0
-          }
-        },
         "props": [
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": {
-              "x": 0.12,
-              "y": 0.76
-            },
+            "position": "far-left",
+            "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
@@ -357,53 +1021,261 @@
             }
           },
           {
+            "prop": "book",
+            "id": "escudo",
+            "position": "center"
+          },
+          {
+            "prop": "letter",
+            "id": "pagina",
+            "position": {
+              "x": 0.55,
+              "y": 0.6
+            }
+          }
+        ],
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "hold": {
+        "character": "nina",
+        "prop": "escudo"
+      }
+    },
+    {
+      "id": "p2-09",
+      "chapter": 3,
+      "speaker": "pino",
+      "text": "Hey! That's my anti-sneeze shield!",
+      "direction": "outraged, but still formal",
+      "pose": "raise",
+      "expression": "surprised",
+      "look": "other"
+    },
+    {
+      "id": "p2-10",
+      "chapter": 3,
+      "speaker": "pino",
+      "text": "Come back here, rule number 27!",
+      "pronunciation": "Come back here, rule number twenty-seven!",
+      "direction": "running and calling, serious as if the page could hear",
+      "pose": "raise",
+      "expression": "worried",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      },
+      "moves": [
+        {
+          "who": "pagina",
+          "path": "exit-right"
+        },
+        {
+          "who": "pino",
+          "path": "exit-right"
+        }
+      ]
+    },
+    {
+      "id": "p2-11",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "Well, at least something flew!",
+      "direction": "optimistic, shrugging at the camera",
+      "pose": "shrug",
+      "expression": "squint-happy",
+      "look": "camera"
+    },
+    {
+      "id": "p2-12",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "Plan C: everybody blow together!",
+      "direction": "like a coach before the big game",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "nina",
+            "position": "left"
+          },
+          {
+            "character": "fofo",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
             "prop": "kite",
-            "id": "pino-kite",
-            "at": {
-              "of": "pino"
+            "id": "fofo-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
             }
           },
           {
-            "prop": "flower",
-            "id": "flower",
+            "prop": "kite",
+            "id": "nina-kite",
             "position": "far-right",
-            "layer": "behind"
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            }
           }
         ],
-        "extras": [
-          {
-            "animal": "cat",
-            "id": "cat",
-            "position": {
-              "x": 0.37,
-              "y": 0.76
-            },
-            "direction": "left",
-            "motion": "idle"
-          }
-        ]
+        "crowd": {
+          "preset": "festival",
+          "mood": "calm"
+        }
       }
     },
     {
-      "id": "07",
-      "chapter": 2,
-      "speaker": "nina",
-      "text": "Zero? I worked on my kite all week!",
-      "pose": "hand-on-head",
-      "expression": "worried",
+      "id": "p2-13",
+      "chapter": 3,
+      "speaker": "fofo",
+      "text": "Whoo! I blew as hard as I could!",
+      "direction": "puffed cheeks, then out of breath and proud",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera"
+    },
+    {
+      "id": "p2-14",
+      "chapter": 3,
+      "speaker": "pino",
+      "text": "Beep! Movement detected! The page went up!",
+      "direction": "thrilled, as if it were a world record",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "camera",
+      "sfx": "ding",
+      "gauges": {
+        "vento": 1
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite",
+            "id": "fofo-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "center"
+          },
+          {
+            "prop": "letter",
+            "id": "pagina",
+            "position": {
+              "x": 0.22,
+              "y": 0.64
+            },
+            "scale": 0.5
+          }
+        ],
+        "crowd": {
+          "preset": "festival",
+          "mood": "calm"
+        }
+      },
+      "moves": [
+        {
+          "who": "pagina",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.22,
+              "y": 0.6
+            },
+            {
+              "x": 0.23,
+              "y": 0.56
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2-15",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.2
+      },
+      "gauges": {
+        "vento": 0
+      },
+      "moves": [
+        {
+          "who": "pagina",
+          "path": "fall"
+        }
+      ]
+    },
+    {
+      "id": "p2-16",
+      "chapter": 3,
+      "speaker": "pino",
+      "text": "Correction: the page came back down.",
+      "direction": "flat, correcting the record",
+      "pose": "explain",
+      "expression": "neutral",
       "look": "camera",
       "reaction": {
         "expression": "worried"
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
       }
     },
     {
-      "id": "08",
-      "chapter": 2,
-      "speaker": "fofo",
-      "text": "I could help. But what if I knock everything over?",
-      "pose": "think",
+      "id": "p2-17",
+      "chapter": 3,
+      "speaker": "nina",
+      "text": "I'm out of plans. Not one kite went up.",
+      "direction": "out of ideas for once, sitting down on the grass",
+      "pose": "shrug",
       "expression": "worried",
-      "look": "camera",
+      "look": "other",
       "reaction": {
         "expression": "thinking"
       },
@@ -422,83 +1294,81 @@
             "position": "right"
           }
         ],
-        "camera": {
-          "type": "follow",
-          "target": "fofo"
-        },
-        "hud": {
-          "fields": [
-            {
-              "label": "WIND",
-              "value": "0"
-            }
-          ],
-          "bar": {
-            "label": "kites up",
-            "value": 0
-          }
-        },
         "props": [
           {
             "prop": "kite",
+            "id": "fofo-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
+          },
+          {
+            "prop": "kite",
             "id": "nina-kite",
-            "position": {
-              "x": 0.12,
-              "y": 0.76
-            },
+            "position": "far-right",
+            "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
             }
-          },
-          {
-            "prop": "kite",
-            "id": "pino-kite",
-            "position": "far-left"
-          },
-          {
-            "prop": "flower",
-            "id": "flower",
-            "position": "far-right",
-            "layer": "behind"
           }
         ],
-        "extras": [
-          {
-            "animal": "cat",
-            "id": "cat",
-            "position": {
-              "x": 0.5,
-              "y": 0.76
-            },
-            "direction": "left",
-            "motion": "idle"
-          }
-        ]
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
       }
     },
     {
-      "id": "09",
-      "chapter": 2,
+      "id": "p2-18",
+      "chapter": 3,
+      "speaker": "fofo",
+      "text": "Wait. Wind? I know how to make wind.",
+      "direction": "thinking out loud, the idea slowly lighting up",
+      "pose": "think",
+      "expression": "thinking",
+      "look": "other"
+    },
+    {
+      "id": "p2-19",
+      "chapter": 3,
       "speaker": "nina",
-      "text": "Fofo, what if your sneeze is a superpower?",
-      "pose": "point",
-      "expression": "excited",
-      "look": "other",
+      "text": "You? Make wind? How would you do that?",
+      "direction": "curious, tilting her head",
+      "pose": "shrug",
+      "expression": "confused",
+      "look": "other"
+    },
+    {
+      "id": "p2-20",
+      "chapter": 3,
+      "speaker": "fofo",
+      "text": "What if my sneeze could help?",
+      "direction": "shy, like telling a secret, with a spark of hope",
+      "pose": "hands-on-mouth",
+      "expression": "worried",
+      "look": "camera",
       "sfx": "ding",
       "reaction": {
         "expression": "surprised"
       }
     },
     {
-      "id": "10",
-      "chapter": 3,
-      "speaker": "narrator",
-      "text": "Nina tickled his nose with a little flower.",
-      "pronunciation": "Nina [tickled his nose] with a little flower.",
+      "id": "p3-01",
+      "chapter": 4,
+      "speaker": "nina",
+      "text": "Your sneeze? That big gust at the market?",
+      "direction": "curious, putting it together, already excited",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
       "reaction": {
-        "expression": "surprised"
+        "expression": "thinking"
       },
       "scene": {
         "type": "scenario",
@@ -507,135 +1377,256 @@
         },
         "characters": [
           {
-            "character": "nina",
+            "character": "fofo",
             "position": "left"
           },
           {
-            "character": "fofo",
+            "character": "nina",
             "position": "right"
           }
         ],
-        "camera": {
-          "type": "zoom-in",
-          "to": {
-            "zoom": 1.12,
-            "x": 0,
-            "y": 0.06
-          },
-          "easing": "smooth"
-        },
-        "effects": [
-          {
-            "type": "particles",
-            "intensity": 0.8,
-            "color": "#fff1c1"
-          },
-          {
-            "type": "glow",
-            "color": "#fff1c1",
-            "intensity": 0.3
-          }
-        ],
-        "hud": {
-          "fields": [
-            {
-              "label": "WIND",
-              "value": "0"
-            }
-          ],
-          "bar": {
-            "label": "kites up",
-            "value": 0
-          }
-        },
         "props": [
           {
             "prop": "kite",
+            "id": "fofo-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
+          },
+          {
+            "prop": "kite",
             "id": "nina-kite",
-            "position": {
-              "x": 0.18,
-              "y": 0.76
-            },
+            "position": "far-right",
+            "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            },
-            "layer": "behind"
+            }
           },
+          {
+            "prop": "dandelion",
+            "id": "dente-de-leao",
+            "position": "center"
+          }
+        ],
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      }
+    },
+    {
+      "id": "p3-02",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "Yes! If it made the apples fly,",
+      "direction": "the idea growing, talking faster",
+      "pose": "explain",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p3-03",
+      "chapter": 4,
+      "speaker": "nina",
+      "text": "It can make the kites fly too!",
+      "direction": "finishing his sentence, bursting with joy",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "excited"
+      }
+    },
+    {
+      "id": "p3-04",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "I want to try!",
+      "direction": "starts hesitant and ends determined",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera"
+    },
+    {
+      "id": "p3-05",
+      "chapter": 4,
+      "speaker": "nina",
+      "text": "Then I'll get the kites ready! Quick!",
+      "direction": "rushing everywhere, super excited",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p3-06",
+      "chapter": 4,
+      "speaker": "pino",
+      "text": "Attention, everyone! The judge is clearing the field.",
+      "direction": "solemn, spreading his arms to move people back",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera",
+      "reaction": {
+        "expression": "happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
           {
             "prop": "kite",
-            "id": "pino-kite",
+            "id": "fofo-kite",
             "position": "far-left",
-            "layer": "behind"
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
           },
           {
-            "prop": "flower",
-            "id": "flower",
-            "position": {
-              "x": 0.42,
-              "y": 0.76
-            },
-            "layer": "behind"
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          }
+        ],
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      }
+    },
+    {
+      "id": "p3-07",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "Thanks, Pino! But stand way back, okay?",
+      "direction": "grateful and careful, thinking of the others",
+      "pose": "wave",
+      "expression": "squint-happy",
+      "look": "other",
+      "reaction": {
+        "expression": "neutral",
+        "pose": "explain"
+      }
+    },
+    {
+      "id": "p3-08",
+      "chapter": 4,
+      "speaker": "pino",
+      "text": "My shield is up. The field is clear!",
+      "direction": "dead serious, hiding behind the book",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "other"
+    },
+    {
+      "id": "p3-09",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "Hey! The little butterfly from the market is back!",
+      "direction": "surprised and fond, recognizing a friend",
+      "pose": "point",
+      "expression": "happy",
+      "look": "camera",
+      "shot": {
+        "type": "insert",
+        "who": "borboleta"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "center"
+          }
+        ],
+        "props": [
+          {
+            "prop": "dandelion",
+            "id": "dente-de-leao",
+            "position": "far-right"
           }
         ],
         "extras": [
           {
-            "animal": "cat",
-            "id": "cat",
+            "animal": "butterfly",
+            "id": "borboleta",
             "position": {
-              "x": 0.5,
-              "y": 0.76
+              "x": 0.2,
+              "y": 0.3
             },
-            "direction": "left",
-            "motion": "idle"
+            "motion": "flutter",
+            "scale": 0.25
           }
-        ]
-      },
-      "hold": {
-        "character": "nina",
-        "prop": "flower"
-      },
-      "beats": [
-        {
-          "touch": {
-            "by": "nina",
-            "target": "fofo",
-            "kind": "tickle",
-            "at": "nose",
-            "with": "flower"
-          }
+        ],
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
         }
-      ]
-    },
-    {
-      "id": "11",
-      "chapter": 3,
-      "speaker": "fofo",
-      "text": "Oh no, oh no! Here it comes!",
-      "pose": "raise",
-      "expression": "surprised",
-      "look": "camera",
-      "reaction": {
-        "expression": "excited"
-      },
-      "touch": {
-        "by": "nina",
-        "target": "fofo",
-        "kind": "tickle",
-        "at": "nose",
-        "with": "flower"
       }
     },
     {
-      "id": "12",
-      "chapter": 3,
+      "id": "p3-10",
+      "chapter": 4,
       "speaker": "fofo",
-      "text": "ACHOOO!",
-      "pronunciation": "Ah-choo!",
-      "pose": "hands-on-mouth",
+      "text": "Ah! Ah! Here it comes! I'll aim at the sky!",
+      "direction": "feeling the sneeze coming on its own; not scared this time, deciding",
+      "pose": "raise",
       "expression": "surprised",
-      "sfx": "whoosh",
+      "look": "camera"
+    },
+    {
+      "id": "p3-11",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "Everybody, stand back!",
+      "direction": "a firm, kind warning",
+      "pose": "explain",
+      "expression": "surprised",
+      "look": "camera"
+    },
+    {
+      "id": "p3-12",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "ACHOOOO!",
+      "performedBy": {
+        "sfx": "sneeze-big"
+      },
+      "pose": "sneeze-elbow",
+      "expression": "surprised",
+      "music": {
+        "track": "off-to-adventure"
+      },
+      "gauges": {
+        "vento": 100
+      },
       "reaction": {
         "expression": "surprised",
         "pose": "hand-on-head"
@@ -647,106 +1638,1640 @@
         },
         "characters": [
           {
-            "character": "nina",
-            "position": {
-              "x": 0.62,
-              "y": 0.76
-            },
-            "direction": "right"
+            "character": "fofo",
+            "position": "left"
           },
           {
-            "character": "fofo",
-            "position": {
-              "x": 0.87,
-              "y": 0.76
-            },
-            "direction": "left"
+            "character": "nina",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite",
+            "id": "fofo-kite",
+            "position": "far-left",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            }
+          },
+          {
+            "prop": "kite",
+            "id": "nina-kite",
+            "position": "far-right",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            }
+          },
+          {
+            "prop": "kite",
+            "id": "kite-3",
+            "position": "center",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            }
+          },
+          {
+            "prop": "dandelion",
+            "id": "dente-de-leao",
+            "position": "center"
           }
         ],
         "camera": {
           "type": "shake",
-          "intensity": 1
+          "intensity": 0.6
         },
         "effects": [
           {
             "type": "particles",
-            "intensity": 3
+            "intensity": 1.2,
+            "color": "#dff6ff"
+          },
+          {
+            "type": "particles",
+            "intensity": 0.3,
+            "color": "#f4efdb"
           }
         ],
-        "highlight": {
-          "text": "ACHOOO!",
-          "color": "#7ee0ff",
-          "entrance": "pop"
+        "wind": {
+          "strength": 1,
+          "from": "left"
         },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "props": [
+        {
+          "id": "dente-de-leao",
+          "remove": true
+        }
+      ],
+      "moves": [
+        {
+          "who": "fofo-kite",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.16,
+              "y": 0.55
+            },
+            {
+              "x": 0.44,
+              "y": 0.3
+            }
+          ]
+        },
+        {
+          "who": "nina-kite",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.84,
+              "y": 0.58
+            },
+            {
+              "x": 0.52,
+              "y": 0.34
+            }
+          ]
+        },
+        {
+          "who": "kite-3",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.5,
+              "y": 0.55
+            },
+            {
+              "x": 0.48,
+              "y": 0.26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3-13",
+      "chapter": 4,
+      "speaker": "nina",
+      "text": "Wow! All the kites went up at once!",
+      "pronunciation": "[Wow!] All the kites went up at once!",
+      "direction": "amazed, mouth wide open",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "camera",
+      "shot": {
+        "type": "reaction",
+        "who": "nina"
+      },
+      "beats": [
+        {
+          "crowd": {
+            "mood": "cheering"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3-14",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "Was that me? Did I really do that?",
+      "direction": "can't believe it, half startled, half proud",
+      "pose": "point",
+      "expression": "surprised",
+      "look": "camera"
+    },
+    {
+      "id": "p3-15",
+      "chapter": 4,
+      "speaker": "pino",
+      "text": "Windooo! Sooo much wind! It's a record!",
+      "direction": "losing his judge composure for the first time",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "camera",
+      "sfx": "dings",
+      "reaction": {
+        "expression": "happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
         "props": [
           {
-            "prop": "kite",
+            "prop": "kite-line",
             "id": "nina-kite",
             "position": {
-              "x": 0.42,
-              "y": 0.76
+              "x": 0.36,
+              "y": 0.19
             },
+            "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
             },
-            "layer": "behind"
+            "motion": "flutter",
+            "scale": 0.4
           },
           {
-            "prop": "kite",
-            "id": "pino-kite",
+            "prop": "kite-line",
+            "id": "fofo-kite",
             "position": {
-              "x": 0.27,
-              "y": 0.76
+              "x": 0.52,
+              "y": 0.19
             },
-            "layer": "behind"
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.4
           },
           {
-            "prop": "flower",
-            "id": "flower",
+            "prop": "kite-line",
+            "id": "kite-3",
             "position": {
-              "x": 0.75,
-              "y": 0.76
+              "x": 0.44,
+              "y": 0.28
             },
-            "layer": "behind"
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.6,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.44,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.6,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.44,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.6,
+              "y": 0.33
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "position": {
+              "x": 0.36,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "position": {
+              "x": 0.52,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "position": {
+              "x": 0.36,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "position": {
+              "x": 0.52,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "motion": "flutter",
+            "scale": 0.4
           }
         ],
-        "extras": [
+        "effects": [
           {
-            "animal": "cat",
-            "id": "cat",
-            "position": {
-              "x": 0.12,
-              "y": 0.76
-            },
-            "direction": "left",
-            "motion": "idle"
+            "type": "particles",
+            "intensity": 1.2,
+            "color": "#dff6ff"
           }
         ],
         "wind": {
           "strength": 1,
-          "from": "right"
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "cheering"
         }
+      }
+    },
+    {
+      "id": "p3-16",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      }
+    },
+    {
+      "id": "p3-17",
+      "chapter": 4,
+      "speaker": "pino",
+      "text": "Wait. The strings are tying into a knot!",
+      "pronunciation": "Wait. [The strings are tying into a knot!]",
+      "direction": "stopping the celebration, squinting at the sky",
+      "pose": "point",
+      "expression": "confused",
+      "look": "other",
+      "reaction": {
+        "expression": "worried"
+      },
+      "beats": [
+        {
+          "crowd": {
+            "mood": "sad"
+          },
+          "moves": [
+            {
+              "who": "nina-kite",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.36,
+                  "y": 0.19
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "fofo-kite",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.52,
+                  "y": 0.19
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-3",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.44,
+                  "y": 0.28
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-4",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.6,
+                  "y": 0.28
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-5",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.44,
+                  "y": 0.1
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-6",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.6,
+                  "y": 0.1
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-7",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.44,
+                  "y": 0.19
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-8",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.6,
+                  "y": 0.33
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-9",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.36,
+                  "y": 0.28
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-10",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.52,
+                  "y": 0.28
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-11",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.36,
+                  "y": 0.1
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            },
+            {
+              "who": "kite-12",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.52,
+                  "y": 0.1
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3-18",
+      "chapter": 4,
+      "speaker": "pino",
+      "text": "Beep! No kites free.",
+      "direction": "checking the board, dry",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera",
+      "gauges": {
+        "pipas": 0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          }
+        ],
+        "wind": {
+          "strength": 0.6,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      }
+    },
+    {
+      "id": "p3-19",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "Oh no! I ruined everything again!",
+      "direction": "heart sinking, his voice shaking",
+      "pose": "hand-on-head",
+      "expression": "worried",
+      "look": "camera",
+      "reaction": {
+        "expression": "worried"
+      }
+    },
+    {
+      "id": "p3-20",
+      "chapter": 4,
+      "speaker": "nina",
+      "text": "Fofo, wait! Where are you going?",
+      "direction": "afraid of losing her friend, running after him",
+      "pose": "raise",
+      "expression": "worried",
+      "look": "other",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "nina",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          }
+        ],
+        "wind": {
+          "strength": 0.6,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      }
+    },
+    {
+      "id": "p3-21",
+      "chapter": 4,
+      "speaker": "fofo",
+      "text": "Home. I just get in everybody's way.",
+      "direction": "low voice, sad, almost giving up",
+      "pose": "shrug",
+      "expression": "worried",
+      "look": "other",
+      "reaction": {
+        "expression": "worried"
       },
       "moves": [
         {
-          "who": "cat",
+          "who": "fofo",
           "path": "exit-left"
         }
       ]
     },
     {
-      "id": "13",
-      "chapter": 3,
-      "speaker": "narrator",
-      "text": "Then came a huge gust! Every kite flew up at once!",
-      "pronunciation": "Then came a huge gust! [Every kite flew up at once!]",
-      "sfx": "success",
+      "id": "p4-01",
+      "chapter": 5,
+      "speaker": "nina",
+      "text": "Fofo, you're not in the way. You're my friend.",
+      "direction": "catching up with him, firm and sweet at once",
+      "expression": "happy",
+      "look": "other",
       "reaction": {
-        "expression": "excited",
-        "pose": "celebrate"
+        "expression": "surprised"
       },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "nina",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          }
+        ],
+        "wind": {
+          "strength": 0.6,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "holdHands": {
+        "between": [
+          "nina",
+          "fofo"
+        ]
+      }
+    },
+    {
+      "id": "p4-02",
+      "chapter": 5,
+      "speaker": "pino",
+      "text": "Beep! When it comes, try a breeze.",
+      "direction": "technical, like a coach giving a tip",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "other",
+      "reaction": {
+        "expression": "thinking"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          }
+        ],
+        "wind": {
+          "strength": 0.6,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      }
+    },
+    {
+      "id": "p4-03",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "But I can't sneeze whenever I want.",
+      "direction": "honest, a little frustrated",
+      "pose": "shrug",
+      "expression": "worried",
+      "look": "other"
+    },
+    {
+      "id": "p4-04",
+      "chapter": 5,
+      "speaker": "nina",
+      "text": "Then we'll wait for the next one!",
+      "direction": "bursting with impatience, but choosing to wait",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "nina",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          }
+        ],
+        "wind": {
+          "strength": 0.6,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      }
+    },
+    {
+      "id": "p4-05",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "Oh! The little butterfly again! Here it comes!",
+      "direction": "surprised, already pointing his nose at the knot",
+      "pose": "point",
+      "expression": "surprised",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          },
+          {
+            "prop": "dandelion",
+            "id": "dente-de-leao",
+            "position": "far-left"
+          }
+        ],
+        "extras": [
+          {
+            "animal": "butterfly",
+            "id": "borboleta",
+            "position": {
+              "x": 0.05,
+              "y": 0.3
+            },
+            "motion": "flutter",
+            "scale": 0.25
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 0.3,
+            "color": "#f4efdb"
+          }
+        ],
+        "wind": {
+          "strength": 0.6,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      },
+      "moves": [
+        {
+          "who": "borboleta",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.08,
+              "y": 0.34
+            },
+            {
+              "x": 0.12,
+              "y": 0.42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4-06",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "Achoo-ee!",
+      "performedBy": {
+        "sfx": "sneeze-tiny"
+      },
+      "pose": "sneeze-elbow",
+      "expression": "surprised",
+      "gauges": {
+        "vento": 10
+      },
+      "reaction": {
+        "expression": "thinking"
+      },
+      "moves": [
+        {
+          "who": "borboleta",
+          "path": "exit-left"
+        }
+      ],
+      "wind": {
+        "strength": 0.2,
+        "from": "left"
+      }
+    },
+    {
+      "id": "p4-07",
+      "chapter": 5,
+      "speaker": "pino",
+      "text": "Beep! Ant-sized power.",
+      "direction": "dry, noting it down",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera"
+    },
+    {
+      "id": "p4-08",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "Whoa! All that flower fluff! Here comes another!",
+      "direction": "caught off guard, the sneeze coming on too fast",
+      "pose": "raise",
+      "expression": "surprised",
+      "look": "camera"
+    },
+    {
+      "id": "p4-09",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "ACHOO!",
+      "performedBy": {
+        "sfx": "sneeze-big"
+      },
+      "pose": "sneeze-elbow",
+      "expression": "surprised",
+      "gauges": {
+        "vento": 100
+      },
+      "reaction": {
+        "expression": "scared",
+        "pose": "explain"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 1.2,
+            "color": "#dff6ff"
+          }
+        ],
+        "wind": {
+          "strength": 1,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      }
+    },
+    {
+      "id": "p4-10",
+      "chapter": 5,
+      "speaker": "pino",
+      "text": "Less elephant, more ant!",
+      "direction": "clutching the book, urgent but still composed",
+      "pose": "explain",
+      "expression": "scared",
+      "look": "other"
+    },
+    {
+      "id": "p4-11",
+      "chapter": 5,
+      "speaker": "pino",
+      "text": "Beep! The middle! Right here!",
+      "direction": "pointing to the middle of his wind meter, like a teacher",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "camera"
+    },
+    {
+      "id": "p4-12",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "Easy. I'll wait for the next one.",
+      "direction": "taking a deep breath, calm and confident for the first time",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "camera",
+      "gauges": {
+        "vento": 0
+      }
+    },
+    {
+      "id": "p4-13",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "Ah! Ah! Here it comes! The middle!",
+      "direction": "feeling the sneeze coming, focused, remembering Pino's tip",
+      "pose": "raise",
+      "expression": "happy",
+      "look": "camera"
+    },
+    {
+      "id": "p4-14",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "Achoo!",
+      "performedBy": {
+        "sfx": "sneeze-small"
+      },
+      "pose": "sneeze-elbow",
+      "expression": "surprised",
+      "gauges": {
+        "vento": 50
+      },
+      "reaction": {
+        "expression": "excited"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "nina",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 1.2,
+            "color": "#dff6ff"
+          }
+        ],
+        "wind": {
+          "strength": 0.4,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      }
+    },
+    {
+      "id": "p4-15",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "I did it!",
+      "direction": "bursting with joy, jumping",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "camera",
+      "sfx": "kite-note-1",
+      "gauges": {
+        "pipas": 1
+      },
+      "props": [
+        {
+          "prop": "kite-line",
+          "id": "nina-kite",
+          "position": {
+            "x": 0.5,
+            "y": 0.3
+          },
+          "layer": "behind",
+          "colors": {
+            "main": "#f28c28",
+            "accent": "#fff1c1",
+            "tail": "#3d9be0"
+          },
+          "motion": "flutter",
+          "scale": 0.4
+        }
+      ],
+      "moves": [
+        {
+          "who": "nina-kite",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.5,
+              "y": 0.3
+            },
+            {
+              "x": 0.36,
+              "y": 0.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4-16",
+      "chapter": 5,
+      "speaker": "nina",
+      "text": "One, two, three, four!",
+      "pronunciation": "[One,] [two,] [three,] [four!]",
+      "direction": "counting with the audience, each number louder",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "nina",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "position": {
+              "x": 0.36,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 1.2,
+            "color": "#dff6ff"
+          }
+        ],
+        "wind": {
+          "strength": 0.5,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "cheering"
+        }
+      },
+      "beats": [
+        {
+          "expression": "excited"
+        },
+        {
+          "sfx": "kite-note-2",
+          "gauges": {
+            "pipas": 2
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "fofo-kite",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#3d9be0",
+                "accent": "#f6e7c8",
+                "tail": "#f2b134"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "fofo-kite",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.52,
+                  "y": 0.19
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-3",
+          "gauges": {
+            "pipas": 3
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-3",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#5aa05a",
+                "accent": "#f6e7c8",
+                "tail": "#ef6f8a"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-3",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.44,
+                  "y": 0.28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-4",
+          "gauges": {
+            "pipas": 4
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-4",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#ef6f8a",
+                "accent": "#fff1c1",
+                "tail": "#5aa05a"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-4",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.6,
+                  "y": 0.28
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4-17",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "Five, six, seven, eight!",
+      "pronunciation": "[Five,] [six,] [seven,] [eight!]",
+      "direction": "singing the numbers along with the notes",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "camera",
+      "beats": [
+        {
+          "sfx": "kite-note-5",
+          "gauges": {
+            "pipas": 5
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-5",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#7a5cc7",
+                "accent": "#f6e7c8",
+                "tail": "#e8553f"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-5",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.44,
+                  "y": 0.1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-6",
+          "gauges": {
+            "pipas": 6
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-6",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#f2b134",
+                "accent": "#fff1c1",
+                "tail": "#3d9be0"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-6",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.6,
+                  "y": 0.1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-7",
+          "gauges": {
+            "pipas": 7
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-7",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#e8553f",
+                "accent": "#fff1c1",
+                "tail": "#7a5cc7"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-7",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.44,
+                  "y": 0.19
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-8",
+          "gauges": {
+            "pipas": 8
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-8",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#2a9d8f",
+                "accent": "#fff1c1",
+                "tail": "#f2b134"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-8",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.6,
+                  "y": 0.33
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4-18",
+      "chapter": 5,
+      "speaker": "pino",
+      "text": "Nine, ten, eleven, twelve!",
+      "pronunciation": "[Nine,] [ten,] [eleven,] [twelve!]",
+      "direction": "counting precisely, getting more and more excited",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera",
       "scene": {
         "type": "scenario",
         "background": {
@@ -759,177 +3284,325 @@
           },
           {
             "character": "pino",
-            "position": "center"
-          },
-          {
-            "character": "fofo",
             "position": "right"
           }
         ],
-        "camera": {
-          "type": "zoom-out",
-          "from": {
-            "x": 0,
-            "y": 0,
-            "zoom": 1.12
-          },
-          "easing": "smooth"
-        },
-        "effects": [
-          {
-            "type": "particles",
-            "intensity": 2.5
-          },
-          {
-            "type": "glow",
-            "color": "#fff1c1",
-            "intensity": 0.3
-          }
-        ],
-        "hud": {
-          "fields": [
-            {
-              "label": "WIND",
-              "value": "99"
-            }
-          ],
-          "bar": {
-            "label": "kites up",
-            "value": 100
-          }
-        },
         "props": [
           {
-            "prop": "kite",
-            "id": "kite-3",
-            "position": {
-              "x": 0.1,
-              "y": 0.76
-            },
-            "layer": "behind",
-            "colors": {
-              "main": "#3d9be0",
-              "accent": "#f6e7c8",
-              "tail": "#f2b134"
-            }
-          },
-          {
-            "prop": "kite",
+            "prop": "kite-line",
             "id": "nina-kite",
             "position": {
-              "x": 0.37,
-              "y": 0.76
+              "x": 0.36,
+              "y": 0.19
             },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
-          },
-          {
-            "prop": "kite",
-            "id": "pino-kite",
-            "position": {
-              "x": 0.65,
-              "y": 0.76
             },
-            "layer": "behind"
+            "motion": "flutter",
+            "scale": 0.4
           },
           {
-            "prop": "kite",
-            "id": "kite-4",
+            "prop": "kite-line",
+            "id": "fofo-kite",
             "position": {
-              "x": 0.9,
-              "y": 0.76
+              "x": 0.52,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
-            }
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.6,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.44,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.6,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.44,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.6,
+              "y": 0.33
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-strings-knot",
+            "id": "no",
+            "position": {
+              "x": 0.5,
+              "y": 0.42
+            },
+            "motion": "sway",
+            "scale": 0.6
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 1.2,
+            "color": "#dff6ff"
           }
         ],
         "wind": {
-          "strength": 1,
-          "from": "right"
+          "strength": 0.5,
+          "from": "left"
         },
-        "extras": [
-          {
-            "animal": "bird",
-            "id": "bird",
-            "position": {
-              "x": 0.85,
-              "y": 0.66
-            },
-            "direction": "left",
-            "motion": "fly"
-          }
-        ]
-      },
-      "moves": [
-        {
-          "who": "bird",
-          "path": "fly-across"
+        "crowd": {
+          "preset": "festival",
+          "mood": "cheering"
         }
-      ],
+      },
       "beats": [
         {
+          "sfx": "kite-note-9",
+          "gauges": {
+            "pipas": 9
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-9",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#ffd166",
+                "accent": "#3d6fb0",
+                "tail": "#ef6f8a"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
           "moves": [
             {
-              "who": "kite-3",
+              "who": "kite-9",
               "path": "points",
               "points": [
                 {
-                  "x": 0.13,
-                  "y": 0.56
-                },
-                {
-                  "x": 0.09,
-                  "y": 0.46
-                }
-              ]
-            },
-            {
-              "who": "nina-kite",
-              "path": "points",
-              "points": [
-                {
-                  "x": 0.4,
-                  "y": 0.56
-                },
-                {
-                  "x": 0.35,
-                  "y": 0.43
-                }
-              ]
-            },
-            {
-              "who": "pino-kite",
-              "path": "points",
-              "points": [
-                {
-                  "x": 0.68,
-                  "y": 0.56
-                },
-                {
-                  "x": 0.63,
+                  "x": 0.5,
                   "y": 0.3
+                },
+                {
+                  "x": 0.36,
+                  "y": 0.28
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-10",
+          "gauges": {
+            "pipas": 10
+          },
+          "props": [
             {
-              "who": "kite-4",
+              "prop": "kite-line",
+              "id": "kite-10",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#8fd3f0",
+                "accent": "#3f4a55",
+                "tail": "#f28c28"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-10",
               "path": "points",
               "points": [
                 {
-                  "x": 0.93,
-                  "y": 0.56
+                  "x": 0.5,
+                  "y": 0.3
                 },
                 {
-                  "x": 0.9,
-                  "y": 0.32
+                  "x": 0.52,
+                  "y": 0.28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-11",
+          "gauges": {
+            "pipas": 11
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-11",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#c58a4f",
+                "accent": "#f6e7c8",
+                "tail": "#5aa05a"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-11",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.36,
+                  "y": 0.1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sfx": "kite-note-12",
+          "gauges": {
+            "pipas": 12
+          },
+          "props": [
+            {
+              "prop": "kite-line",
+              "id": "kite-12",
+              "position": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "layer": "behind",
+              "colors": {
+                "main": "#b06fd0",
+                "accent": "#fff1c1",
+                "tail": "#2a9d8f"
+              },
+              "motion": "flutter",
+              "scale": 0.4
+            },
+            {
+              "id": "no",
+              "remove": true
+            }
+          ],
+          "moves": [
+            {
+              "who": "kite-12",
+              "path": "points",
+              "points": [
+                {
+                  "x": 0.5,
+                  "y": 0.3
+                },
+                {
+                  "x": 0.52,
+                  "y": 0.1
                 }
               ]
             }
@@ -938,163 +3611,286 @@
       ]
     },
     {
-      "id": "14",
-      "chapter": 3,
+      "id": "p4-19",
+      "chapter": 5,
       "speaker": "pino",
-      "text": "Wiiind! Sooo much wind! A new record!",
-      "pronunciation": "Wiind! Soo much wind! A new record!",
+      "text": "Twelve kites! A world record for our village!",
+      "direction": "announcing it like in a stadium",
       "pose": "celebrate",
       "expression": "excited",
       "look": "camera",
       "sfx": "dings",
       "reaction": {
-        "expression": "happy"
+        "expression": "squint-happy"
       }
     },
     {
-      "id": "15",
-      "chapter": 3,
+      "id": "p4-20",
+      "chapter": 5,
       "speaker": "nina",
-      "text": "See, Fofo? Nobody sneezes like you!",
-      "pose": "explain",
-      "expression": "happy",
-      "look": "other",
-      "reaction": {
-        "expression": "happy",
-        "look": "other"
-      }
+      "text": "Is there a world record for one village?",
+      "direction": "skeptical, holding back a laugh",
+      "pose": "shrug",
+      "expression": "skeptical",
+      "look": "other"
     },
     {
-      "id": "16",
-      "chapter": 4,
-      "speaker": "narrator",
-      "text": "That night, the kites were still dancing near the stars.",
+      "id": "p4-21",
+      "chapter": 5,
+      "speaker": "pino",
+      "text": "There is now.",
+      "direction": "dead serious, without blinking",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera",
       "reaction": {
-        "expression": "happy"
+        "expression": "squint-happy"
       },
       "scene": {
         "type": "scenario",
         "background": {
-          "vector": "night-sky"
+          "vector": "field"
         },
         "characters": [
           {
-            "character": "nina",
+            "character": "fofo",
             "position": "left"
           },
           {
-            "character": "fofo",
+            "character": "pino",
             "position": "right"
-          }
-        ],
-        "camera": {
-          "type": "zoom-out",
-          "easing": "smooth"
-        },
-        "effects": [
-          {
-            "type": "fire",
-            "intensity": 0.8
-          },
-          {
-            "type": "particles",
-            "intensity": 0.6,
-            "color": "#fff1a8"
-          },
-          {
-            "type": "vignette",
-            "intensity": 0.5
           }
         ],
         "props": [
           {
-            "prop": "kite",
+            "prop": "kite-line",
             "id": "nina-kite",
             "position": {
-              "x": 0.4,
-              "y": 0.24
+              "x": 0.36,
+              "y": 0.19
             },
-            "motion": "flutter",
-            "scale": 0.6,
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
-          },
-          {
-            "prop": "kite",
-            "id": "pino-kite",
-            "position": {
-              "x": 0.5,
-              "y": 0.34
             },
             "motion": "flutter",
-            "scale": 0.6,
-            "layer": "behind"
+            "scale": 0.4
           },
           {
-            "prop": "kite",
-            "id": "kite-3",
+            "prop": "kite-line",
+            "id": "fofo-kite",
             "position": {
-              "x": 0.6,
-              "y": 0.22
+              "x": 0.52,
+              "y": 0.19
             },
-            "motion": "flutter",
-            "scale": 0.6,
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "position": {
+              "x": 0.44,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.6,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.44,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.6,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.44,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.6,
+              "y": 0.33
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "position": {
+              "x": 0.36,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "position": {
+              "x": 0.52,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "position": {
+              "x": 0.36,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "position": {
+              "x": 0.52,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "motion": "flutter",
+            "scale": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 1.2,
+            "color": "#dff6ff"
           }
         ],
         "wind": {
-          "strength": 0.4,
+          "strength": 0.5,
           "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "cheering"
         }
       },
-      "holdHands": {
+      "highFive": {
         "between": [
-          "nina",
+          "pino",
           "fofo"
         ]
       }
     },
     {
-      "id": "17",
-      "chapter": 4,
-      "speaker": "nina",
-      "text": "Will you play with us again tomorrow?",
-      "pronunciation": "[Will you play with us again tomorrow?]",
-      "expression": "happy",
-      "look": "other",
-      "reaction": {
-        "expression": "happy",
-        "look": "other"
+      "id": "p4-22",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
       },
-      "beats": [
-        {
-          "camera": {
-            "type": "follow",
-            "target": "nina"
-          }
-        }
-      ]
-    },
-    {
-      "id": "18",
-      "chapter": 4,
-      "speaker": "fofo",
-      "text": "Sure! But first, can somebody lend me a tissue?",
-      "pose": "shrug",
-      "expression": "excited",
-      "look": "camera",
-      "sfx": "pop",
-      "reaction": {
-        "expression": "excited"
+      "music": {
+        "track": "big-bunny-pal"
+      },
+      "gauges": {
+        "vento": null
       },
       "scene": {
         "type": "scenario",
@@ -1103,23 +3899,209 @@
         },
         "characters": [
           {
-            "character": "nina",
+            "character": "fofo",
             "position": "left"
           },
           {
-            "character": "fofo",
+            "character": "nina",
             "position": "right"
           }
         ],
-        "camera": {
-          "type": "follow",
-          "target": "fofo"
-        },
-        "effects": [
+        "props": [
           {
-            "type": "fire",
-            "intensity": 0.8
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "position": {
+              "x": 0.36,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
           },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "position": {
+              "x": 0.52,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "position": {
+              "x": 0.44,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.6,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.44,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.6,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.44,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.6,
+              "y": 0.33
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "position": {
+              "x": 0.36,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "position": {
+              "x": 0.52,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "position": {
+              "x": 0.36,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "position": {
+              "x": 0.52,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          }
+        ],
+        "effects": [
           {
             "type": "particles",
             "intensity": 0.6,
@@ -1127,57 +4109,1097 @@
           },
           {
             "type": "vignette",
-            "intensity": 0.5
+            "intensity": 0.4
+          }
+        ],
+        "wind": {
+          "strength": 0.2,
+          "from": "left"
+        }
+      }
+    },
+    {
+      "id": "p4-23",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "That night, all twelve kites danced with the stars.",
+      "direction": "soft and enchanted",
+      "expression": "happy",
+      "reaction": {
+        "expression": "happy"
+      }
+    },
+    {
+      "id": "p4-24",
+      "chapter": 5,
+      "speaker": "fofo",
+      "text": "You know what, Nina? I won't hide my sneezes anymore.",
+      "direction": "calm and thoughtful, with a small smile",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other",
+      "reaction": {
+        "expression": "happy"
+      }
+    },
+    {
+      "id": "p4-25",
+      "chapter": 5,
+      "speaker": "nina",
+      "text": "Good! I like you just the way you are.",
+      "direction": "tender, soft and sincere",
+      "expression": "happy",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      },
+      "shot": {
+        "type": "two",
+        "who": [
+          "fofo",
+          "nina"
+        ]
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "night-sky"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "nina",
+            "position": "right"
           }
         ],
         "props": [
           {
-            "prop": "kite",
+            "prop": "kite-line",
             "id": "nina-kite",
             "position": {
-              "x": 0.4,
-              "y": 0.24
+              "x": 0.36,
+              "y": 0.19
             },
-            "motion": "flutter",
-            "scale": 0.6,
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
-          },
-          {
-            "prop": "kite",
-            "id": "pino-kite",
-            "position": {
-              "x": 0.5,
-              "y": 0.34
             },
             "motion": "flutter",
-            "scale": 0.6,
-            "layer": "behind"
+            "scale": 0.35
           },
           {
-            "prop": "kite",
-            "id": "kite-3",
+            "prop": "kite-line",
+            "id": "fofo-kite",
             "position": {
-              "x": 0.6,
-              "y": 0.22
+              "x": 0.52,
+              "y": 0.19
             },
-            "motion": "flutter",
-            "scale": 0.6,
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "position": {
+              "x": 0.44,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.6,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.44,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.6,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.44,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.6,
+              "y": 0.33
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "position": {
+              "x": 0.36,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "position": {
+              "x": 0.52,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "position": {
+              "x": 0.36,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "position": {
+              "x": 0.52,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 0.6,
+            "color": "#fff1a8"
+          },
+          {
+            "type": "vignette",
+            "intensity": 0.4
           }
         ],
         "wind": {
-          "strength": 0.4,
+          "strength": 0.2,
           "from": "left"
+        }
+      },
+      "hug": {
+        "between": [
+          "fofo",
+          "nina"
+        ]
+      }
+    },
+    {
+      "id": "c01",
+      "chapter": 6,
+      "speaker": "pino",
+      "text": "Beep! Group hug detected!",
+      "direction": "announcing with robot glee, already joining the hug",
+      "expression": "excited",
+      "look": "camera",
+      "reaction": {
+        "expression": "squint-happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "night-sky"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "position": {
+              "x": 0.36,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "position": {
+              "x": 0.52,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "position": {
+              "x": 0.44,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.6,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.44,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.6,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.44,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.6,
+              "y": 0.33
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "position": {
+              "x": 0.36,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "position": {
+              "x": 0.52,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "position": {
+              "x": 0.36,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "position": {
+              "x": 0.52,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          }
+        ],
+        "extras": [
+          {
+            "animal": "butterfly",
+            "id": "borboleta",
+            "position": {
+              "x": 0.04,
+              "y": 0.3
+            },
+            "motion": "flutter",
+            "scale": 0.25
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 0.6,
+            "color": "#fff1a8"
+          },
+          {
+            "type": "vignette",
+            "intensity": 0.4
+          }
+        ],
+        "wind": {
+          "strength": 0.2,
+          "from": "left"
+        }
+      },
+      "hug": {
+        "between": [
+          "pino",
+          "fofo"
+        ]
+      }
+    },
+    {
+      "id": "c02",
+      "chapter": 6,
+      "speaker": "fofo",
+      "text": "Ah! Ah! Ah!",
+      "direction": "the sneeze breath building, eyes wide",
+      "pose": "raise",
+      "expression": "surprised",
+      "look": "camera",
+      "reaction": {
+        "expression": "scared"
+      },
+      "moves": [
+        {
+          "who": "borboleta",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.05,
+              "y": 0.4
+            },
+            {
+              "x": 0.07,
+              "y": 0.46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "chapter": 6,
+      "speaker": "pino",
+      "text": "PROTECT THE HATS!",
+      "pronunciation": "Protect the hats!",
+      "direction": "dramatic, funny alarm, raising his shield",
+      "pose": "explain",
+      "expression": "scared",
+      "look": "camera",
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      }
+    },
+    {
+      "id": "c04",
+      "chapter": 6,
+      "speaker": "fofo",
+      "text": "ACHOO!",
+      "performedBy": {
+        "sfx": "sneeze-big"
+      },
+      "pose": "sneeze-elbow",
+      "expression": "surprised",
+      "reaction": {
+        "expression": "surprised"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "night-sky"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "position": {
+              "x": 0.36,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "position": {
+              "x": 0.52,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "position": {
+              "x": 0.44,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.6,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.44,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.6,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.44,
+              "y": 0.19
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.6,
+              "y": 0.33
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "position": {
+              "x": 0.36,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "position": {
+              "x": 0.52,
+              "y": 0.28
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "position": {
+              "x": 0.36,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "position": {
+              "x": 0.52,
+              "y": 0.1
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 0.6,
+            "color": "#fff1a8"
+          },
+          {
+            "type": "vignette",
+            "intensity": 0.4
+          }
+        ],
+        "wind": {
+          "strength": 0.8,
+          "from": "left"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      },
+      "moves": [
+        {
+          "who": "escudo",
+          "path": "exit-right"
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "chapter": 6,
+      "speaker": "fofo",
+      "text": "Oops! Sorry, Pino!",
+      "direction": "his usual \"sorry\", but laughing this time",
+      "pose": "shrug",
+      "expression": "squint-happy",
+      "look": "other"
+    },
+    {
+      "id": "c06",
+      "chapter": 6,
+      "speaker": "pino",
+      "text": "Beep! Shield lost. It was totally worth it.",
+      "direction": "dry, then a smile slips out at the end",
+      "pose": "shrug",
+      "expression": "squint-happy",
+      "look": "camera"
+    },
+    {
+      "id": "c07",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.5
+      },
+      "gauges": {
+        "pipas": null
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "night-sky"
+        },
+        "characters": [],
+        "props": [
+          {
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "position": {
+              "x": 0.66,
+              "y": 0.3
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "position": {
+              "x": 0.74,
+              "y": 0.3
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "position": {
+              "x": 0.82,
+              "y": 0.3
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "position": {
+              "x": 0.9,
+              "y": 0.3
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "position": {
+              "x": 0.66,
+              "y": 0.42
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "position": {
+              "x": 0.74,
+              "y": 0.42
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "position": {
+              "x": 0.82,
+              "y": 0.42
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "position": {
+              "x": 0.9,
+              "y": 0.42
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "position": {
+              "x": 0.66,
+              "y": 0.54
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "position": {
+              "x": 0.74,
+              "y": 0.54
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "position": {
+              "x": 0.82,
+              "y": 0.54
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "position": {
+              "x": 0.9,
+              "y": 0.54
+            },
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "motion": "flutter",
+            "scale": 0.35
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 0.6,
+            "color": "#fff1a8"
+          },
+          {
+            "type": "vignette",
+            "intensity": 0.4
+          }
+        ],
+        "wind": {
+          "strength": 0.2,
+          "from": "left"
+        },
+        "highlight": {
+          "text": "Which kite would you pick?",
+          "color": "#ffd166",
+          "entrance": "pop"
         }
       }
     }
