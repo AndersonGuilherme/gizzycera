@@ -44,11 +44,13 @@ const ANGLES: Readonly<Record<Pose, Angles>> = {
   'hand-on-head': [4, -10, -122, -40, -5, 0],
   // Both upper arms cross the chest and the forearms stand up, the two hands meeting over the mouth.
   'hands-on-mouth': [-92, -92, 92, 92, 0, 0],
+  // A sneeze into the elbow: the facing arm rises across the face and folds, the forearm over the nose and the mouth.
+  'sneeze-elbow': [4, -10, 168, -84, 5, 1],
 };
 
 const IN_FRONT: Readonly<Record<'left' | 'right', readonly Pose[]>> = {
   left: ['celebrate', 'hands-on-mouth'],
-  right: ['wave', 'raise', 'think', 'celebrate', 'hand-on-head', 'hands-on-mouth'],
+  right: ['wave', 'raise', 'think', 'celebrate', 'hand-on-head', 'hands-on-mouth', 'sneeze-elbow'],
 };
 
 type Quad = readonly [number, number, number, number];

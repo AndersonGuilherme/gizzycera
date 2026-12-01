@@ -30,6 +30,8 @@ const GESTURES: Readonly<Record<Pose, Gesture>> = {
   shrug: (since) => ({ y: -once(since, 0.4) * 3 }),
   'hand-on-head': (since) => ({ rotation: once(since, 0.5) * 1.5 }),
   'hands-on-mouth': (since) => ({ y: -once(since, 0.3) * 2 }),
+  // The sneeze jolts down and forward into the arm, then the body stays a little bowed over it.
+  'sneeze-elbow': (since) => ({ y: 3 + once(since, 0.35) * 6, rotation: 1.5 + once(since, 0.35) * 3 }),
 };
 
 const BREATH_IN_PIXELS = 2;

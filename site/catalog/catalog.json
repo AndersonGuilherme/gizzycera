@@ -5425,6 +5425,31 @@
   },
   {
     "kind": "interaction",
+    "id": "sneeze-elbow",
+    "names": {
+      "pt-BR": "espirro no braço",
+      "en": "sneeze into the elbow"
+    },
+    "group": "gesture",
+    "groupNames": {
+      "pt-BR": "gestos",
+      "en": "gestures"
+    },
+    "tags": {
+      "pt-BR": [
+        "espirro",
+        "gestos"
+      ],
+      "en": [
+        "sneeze",
+        "gestures"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/interaction/sneeze-elbow.webp?v=b003d14fb1"
+  },
+  {
+    "kind": "interaction",
     "id": "high-five",
     "names": {
       "pt-BR": "toca aqui",

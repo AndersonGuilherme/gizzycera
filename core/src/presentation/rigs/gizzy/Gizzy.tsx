@@ -18,8 +18,10 @@ import { SpeciesBehind, SpeciesBody, SpeciesHead } from './species/SpeciesParts.
 
 type BodyProps = Readonly<{ state: CharacterState; look: Look }>;
 
-const Tilted: FC<Readonly<{ tilt: number; children: ReactNode }>> = ({ tilt, children }) => (
-  <g transform={`rotate(${tilt} ${NECK.x} ${NECK.y})`}>{children}</g>
+// The head turned at the neck, then sunk by its dip (a pose may lower it into the shoulders); without a dip the markup is as it was.
+const headTransform = (tilt: number, dip: number): string => `${dip === 0 ? '' : `translate(0 ${dip}) `}rotate(${tilt} ${NECK.x} ${NECK.y})`;
+const Tilted: FC<Readonly<{ tilt: number; dip?: number; children: ReactNode }>> = ({ tilt, dip = 0, children }) => (
+  <g transform={headTransform(tilt, dip)}>{children}</g>
 );
 
 // The head with the species' features, its beard, hair and headwear, the face, then see-through headwear over the face.
@@ -59,10 +61,10 @@ const ArmsOf: FC<Readonly<{ pose: ArmPose; look: Look; inFront: boolean; without
 );
 
 // What is drawn behind the head and the body: a cape, then hair, headwear and species features (long hair falls down the back).
-const Behind: FC<Readonly<{ look: Look; tilt: number }>> = ({ look, tilt }) => (
+const Behind: FC<Readonly<{ look: Look; tilt: number; dip?: number }>> = ({ look, tilt, dip }) => (
   <>
     <SpeciesBehind look={look} />
-    <Tilted tilt={tilt}>
+    <Tilted tilt={tilt} dip={dip}>
       <Hair look={look} layer="back" />
       <Headwear look={look} layer="back" />
       <SpeciesHead look={look} layer="back" />
@@ -74,11 +76,11 @@ const Behind: FC<Readonly<{ look: Look; tilt: number }>> = ({ look, tilt }) => (
 // body over them, arms behind the head, the head, arms in front of it (without a split's own arm).
 const Whole: FC<BodyProps & Readonly<{ pose: ArmPose; split?: RigSplit }>> = ({ state, look, pose, split }) => (
   <g>
-    {split?.part !== 'ahead' && <Behind look={look} tilt={pose.headTilt} />}
+    {split?.part !== 'ahead' && <Behind look={look} tilt={pose.headTilt} dip={pose.headDip} />}
     <Outfit look={look} />
     <SpeciesBody look={look} />
     <ArmsOf pose={pose} look={look} inFront={false} without={splitArm(split)} />
-    <Tilted tilt={pose.headTilt}><HeadAndFace state={state} look={look} /></Tilted>
+    <Tilted tilt={pose.headTilt} dip={pose.headDip}><HeadAndFace state={state} look={look} /></Tilted>
     <ArmsOf pose={pose} look={look} inFront without={splitArm(split)} />
   </g>
 );
@@ -87,7 +89,7 @@ const Whole: FC<BodyProps & Readonly<{ pose: ArmPose; split?: RigSplit }>> = ({ 
 const Body: FC<BodyProps & Readonly<{ frame: RigFrame }> & Split> = ({ state, look, frame, split }) => {
   if (split?.part === 'arm') return <ArmAlone state={state} look={look} frame={frame} arm={split.arm} />;
   const pose = drawnPose(state, frame);
-  if (split?.part === 'behind') return <g><Behind look={look} tilt={pose.headTilt} /></g>;
+  if (split?.part === 'behind') return <g><Behind look={look} tilt={pose.headTilt} dip={pose.headDip} /></g>;
   return <Whole state={state} look={look} pose={pose} split={split} />;
 };
 

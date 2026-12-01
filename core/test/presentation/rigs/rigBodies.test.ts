@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ArmGeometry } from '../../../src/domain/character/ArmGeometry.ts';
 import assert from 'node:assert/strict';
 import { POSES } from '../../../src/domain/cast/PoseAndExpression.ts';
 import { ANIMAL_ANCHORS, sided, type RigBody } from '../../../src/domain/character/BodyAnchors.ts';
@@ -53,7 +54,9 @@ for (const rig of PEOPLE) {
     POSES.forEach((pose) => {
       const anchors = bodyOf(rig).anchors(pose);
       ['nose', 'cheek-left', 'cheek-right'].forEach((name) => inside(anchors[name as 'nose'], head, `${rig.id} ${pose} ${name}`));
-      assert.ok(Math.abs(anchors['head-top']!.y - head!.y) <= 2, `${rig.id} ${pose} head-top ${anchors['head-top']!.y} vs ${head!.y}`);
+      // A pose that dips the head (the gizzy sneeze) lowers its top by that much.
+      const dip = rig.id === 'gizzy' ? (ArmGeometry.for(pose).headDip ?? 0) : 0;
+      assert.ok(Math.abs(anchors['head-top']!.y - head!.y - dip) <= 2, `${rig.id} ${pose} head-top ${anchors['head-top']!.y} vs ${head!.y} + ${dip}`);
       assert.ok(anchors['shoulder-left']!.x < anchors['shoulder-right']!.x, `${rig.id} ${pose} shoulders`);
     });
     assert.ok(bodyOf(rig).width > 0);

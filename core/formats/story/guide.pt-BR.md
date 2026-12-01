@@ -64,6 +64,8 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 - Movimento contido: gesto forte (`celebrate`, `hand-on-head`, `hands-on-mouth`) só no pico de emoção. No resto,
   `explain`, `point`, `think` ou `neutral`, com `happy`, `neutral` ou `thinking`. A mesma expressão no máximo 3 falas
   seguidas.
+- Espirro: a pose `sneeze-elbow` (espirra no cotovelo: o braço cobre o nariz e a boca, os olhos ficam à vista), nunca
+  `hands-on-mouth`. Só personagens com rig `gizzy` ou `lia-style`.
 - Quem escuta reage: preencha `reaction` nas falas importantes. Use `look` com intenção (`camera` quando fala com
   quem assiste, `other` com o colega).
 

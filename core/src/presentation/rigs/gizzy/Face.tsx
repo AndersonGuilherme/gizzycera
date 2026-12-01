@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { ArmGeometry } from '../../../domain/character/ArmGeometry.ts';
 import type { CharacterState } from '../../../domain/character/CharacterState.ts';
 import { FaceGeometry } from '../../../domain/character/FaceGeometry.ts';
 import { Species } from '../../../domain/character/species/Species.ts';
@@ -39,7 +40,7 @@ const Details: FC<Readonly<{ look: Look; noseLift: number }>> = ({ look, noseLif
   );
 };
 
-/** Eyes, brows and mouth from the domain geometry of the state's expression, plus the nose and cheeks. */
+/** Eyes, brows and mouth from the domain geometry of the state's expression, plus the nose and cheeks (no mouth when the pose hides it). */
 export const Face: FC<Readonly<{ state: CharacterState; look: Look }>> = ({ state, look }) => {
   const face = FaceGeometry.for(state.expression());
   const eyes = Species.eyes(look.species, FaceGeometry.eyes(state.expression(), state.gaze(), state.eyeClosure()));
@@ -49,7 +50,7 @@ export const Face: FC<Readonly<{ state: CharacterState; look: Look }>> = ({ stat
       <Eyes eyes={eyes} look={look} />
       {look.glasses && <Glasses look={look} />}
       <Brows pair={face.brows} look={look} />
-      <Mouth state={state} look={look} />
+      {!ArmGeometry.for(state.pose()).hidesMouth && <Mouth state={state} look={look} />}
       {face.sweat && <Sweat />}
     </g>
   );

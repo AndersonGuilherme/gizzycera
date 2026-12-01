@@ -41,9 +41,15 @@ function armAngles(pose: Pose, side: ArmSide): JointAngles {
 /** Where the palm of one arm is in this pose. */
 export const gizzyHand = (pose: Pose, side: ArmSide): Point => HandReach.of(armAngles(pose, side), GIZZY_ARMS[side]);
 
+// A face point as drawn: turned with the head at the neck, then sunk by the pose's dip.
+function facePoint(point: Point, pose: Pose): Point {
+  const { headTilt, headDip = 0 } = ArmGeometry.for(pose);
+  const tilted = turned(point, NECK, headTilt);
+  return headDip === 0 ? tilted : { x: tilted.x, y: tilted.y + headDip };
+}
+
 function anchors(pose: Pose): Partial<Record<BodyAnchor, Point>> {
-  const tilt = ArmGeometry.for(pose).headTilt;
-  const face = Object.fromEntries(Object.entries(FACE_POINTS).map(([name, point]) => [name, turned(point, NECK, tilt)]));
+  const face = Object.fromEntries(Object.entries(FACE_POINTS).map(([name, point]) => [name, facePoint(point, pose)]));
   const hands = Object.fromEntries((['left', 'right'] as const).map((side) => [sided('hand', side), gizzyHand(pose, side)]));
   return { ...face, ...TRUNK, ...hands };
 }

@@ -65,6 +65,8 @@ Split the target duration into these parts (the times are proportional):
 - Restrained motion: a strong gesture (`celebrate`, `hand-on-head`, `hands-on-mouth`) only at an emotional peak.
   Otherwise `explain`, `point`, `think` or `neutral`, with `happy`, `neutral` or `thinking`. The same expression for
   at most 3 lines in a row.
+- Sneeze: the `sneeze-elbow` pose (into the elbow: the arm covers the nose and the mouth, the eyes stay in sight),
+  never `hands-on-mouth`. Only characters with the `gizzy` or `lia-style` rig.
 - Listeners react: fill `reaction` on the important lines. Use `look` on purpose (`camera` when talking to the
   viewer, `other` when talking to the other character).
 

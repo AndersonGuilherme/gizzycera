@@ -21,6 +21,8 @@ const POSES: Readonly<Record<Pose, QuadrupedPose>> = {
   'celebrate': { legs: [22, 22, -22, -22], bodyY: -12, tail: 20, headTilt: -6 },
   'hand-on-head': still(14, -8, { crouch: 2, paw: -124 }),
   'hands-on-mouth': still(8, -14, { crouch: 5, paw: -142 }),
+  // A sneeze into the paw: the head bowed, a front paw up to the muzzle.
+  'sneeze-elbow': still(8, 10, { crouch: 5, paw: -120 }),
 };
 
 /** The pose as it is held, without the gait on top (where a touch lands on a standing animal). */

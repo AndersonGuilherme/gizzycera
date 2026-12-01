@@ -30,6 +30,7 @@ const POSES: Readonly<Record<Pose, Gesture>> = {
   'celebrate': still(34, -6, { antennae: 22, rise: -10 }),
   'hand-on-head': still(16, 10, { antennae: -14, rise: 2 }),
   'hands-on-mouth': still(-8, 8, { antennae: -8, rise: 3 }),
+  'sneeze-elbow': still(-4, 8, { antennae: 10, rise: 3 }),
 };
 
 /** The pose's gesture as it is held, without the gait on top. */

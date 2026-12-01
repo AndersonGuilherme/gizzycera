@@ -10,8 +10,11 @@ export type Hand = 'open' | 'fist' | 'index';
  */
 export type Arm = Readonly<{ shoulder: number; elbow: number; foreshortening: number; hand: Hand; inFront: boolean; wrist: number }>;
 
-/** `right` is the arm on the side the character faces; `headTilt` in degrees. */
-export type ArmPose = Readonly<{ left: Arm; right: Arm; headTilt: number }>;
+/**
+ * `right` is the arm on the side the character faces; `headTilt` in degrees; `headDip`: how far the head sinks (rig
+ * units); `hidesMouth`: the face is pressed into the arm, so its mouth is not drawn (it would peek out under it).
+ */
+export type ArmPose = Readonly<{ left: Arm; right: Arm; headTilt: number; headDip?: number; hidesMouth?: boolean }>;
 
 type Extras = Partial<Pick<Arm, 'foreshortening' | 'hand' | 'inFront' | 'wrist'>>;
 
@@ -40,6 +43,9 @@ const ARM_POSES: Readonly<Record<Pose, ArmPose>> = {
     right: arm(0, -160, { foreshortening: 0.15, inFront: true }),
     headTilt: 0,
   },
+  // A sneeze into the elbow: the facing arm comes up across the chest, the crook of the elbow in front of the nose and
+  // the mouth and the forearm across to the far cheek; the head turns and dips a little into it, the eyes over the arm.
+  'sneeze-elbow': { left: HANGING, right: arm(216, 62, { foreshortening: 0.98, hand: 'fist', inFront: true }), headTilt: 7, headDip: 20, hidesMouth: true },
 };
 
 export class ArmGeometry {

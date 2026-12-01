@@ -24,3 +24,8 @@ test('the story guides say a sneeze is a line performed by a sneeze effect, and 
   for (const language of LANGUAGES) assert.match(await materials.guide('story', language), /"performedBy": \{ "sfx": "sneeze-big" \}/, language.code());
   assert.match(materials.answerReference(), /"performedBy":\{"type":"object","properties":\{"sfx":\{"\$ref":"#\/\$defs\/sfx"\}\}/);
 });
+
+test('the story guides teach the sneeze-elbow pose for every sneeze, and the reference lists it', async () => {
+  for (const language of LANGUAGES) assert.match(await materials.guide('story', language), /`sneeze-elbow`/, language.code());
+  assert.match(materials.answerReference(), /"sneeze-elbow"/);
+});

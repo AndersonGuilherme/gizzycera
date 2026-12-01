@@ -414,7 +414,7 @@ test('an idea without an episode: no episode.json, and the request is byte-ident
     // only the story guide and the answer reference grown since (each line's voice `direction` and `performedBy`, the episode sounds, the
     // crowd, and the pose, expression and sound lists written once under "$defs"; the guide's crowd bullet).
     const digest = createHash('sha256').update(JSON.stringify(text.requests[0])).digest('hex');
-    assert.equal(digest, '38d20924ec38c9302e144762cec3e57dd32a2face9555da8c1ae1ce608d1bbaa');
+    assert.equal(digest, '6bdf74ef8cf4a7689b19a4790e657f9000c1febb3504c95caba4bc77d924cced');
   });
 });
 

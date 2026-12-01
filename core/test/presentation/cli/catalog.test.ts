@@ -32,12 +32,12 @@ test('the catalog lists every id of every registry, each kind exactly once', asy
   assert.deepEqual(idsOf('prop'), sorted(PROP_ASSETS.map(({ id }) => id)));
   assert.deepEqual(idsOf('background'), sorted(VECTOR_BACKGROUNDS));
   assert.deepEqual(idsOf('scene'), sorted(await jsonIds('presets/scenes')));
-  assert.equal(idsOf('interaction').length, 7);
+  assert.equal(idsOf('interaction').length, 8);
   assert.deepEqual(idsOf('effect'), sorted(EFFECT_TYPES));
   assert.deepEqual(idsOf('sound'), sorted(SOUND_EFFECTS));
   assert.deepEqual(idsOf('music'), sorted(await musicIds()));
   assert.equal(items.length, eras.flat().length + (await jsonIds('casts/presets/creatures')).length + ANIMAL_LIBRARY.length
-    + PROP_ASSETS.length + VECTOR_BACKGROUNDS.length + (await jsonIds('presets/scenes')).length + 7 + EFFECT_TYPES.length
+    + PROP_ASSETS.length + VECTOR_BACKGROUNDS.length + (await jsonIds('presets/scenes')).length + 8 + EFFECT_TYPES.length
     + SOUND_EFFECTS.length + (await musicIds()).length);
 });
 
@@ -100,7 +100,9 @@ test('the site catalog page knows every kind, and every listed preview and thumb
 
 test('every interaction kind has an entry with pt-BR and English names and a look that carries its fixture', async () => {
   const items = (await catalogSource().items()).filter((item) => item.kind === 'interaction');
-  assert.deepEqual(items.map(({ id }) => id), ['tickle', 'poke', 'touch', 'pat', 'high-five', 'hold-hands', 'hug']);
+  assert.deepEqual(items.map(({ id }) => id), ['tickle', 'poke', 'touch', 'pat', 'high-five', 'hold-hands', 'hug', 'sneeze-elbow']);
   assert.ok(items.every((item) => item.names['pt-BR'] && item.names.en && 'look' in item && typeof item.look.frame === 'number'));
   assert.deepEqual(items.find(({ id }) => id === 'hug')!.names, { 'pt-BR': 'abraço', en: 'hug' });
+  const sneeze = items.find(({ id }) => id === 'sneeze-elbow')!;
+  assert.deepEqual([sneeze.group, sneeze.groupNames], ['gesture', { 'pt-BR': 'gestos', en: 'gestures' }]);
 });
