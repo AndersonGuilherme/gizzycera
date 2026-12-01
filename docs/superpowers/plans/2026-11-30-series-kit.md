@@ -31,7 +31,7 @@
 - "Run to the end": the ≥5-minute Fofo episode.
 
 ## Global Constraints
-- Work directly on `main` in `~/dev/tchr/aulas` (no worktree). Commit with `git add <new files>` + `git commit -m … -- <paths>`. Never a bare `git commit`, never `git add -A`. Do not push: the controller pushes after the user's OK.
+- Work directly on `main` in `the repository root` (no worktree). Commit with `git add <new files>` + `git commit -m … -- <paths>`. Never a bare `git commit`, never `git add -A`. Do not push: the controller pushes after the user's OK.
 - English code. Files ≤150 lines, functions ≤20 lines, max-depth 1, no `else`, at most 3 parameters, complexity ≤6 (ESLint calisthenics). Layered (domain → application → infrastructure/presentation), checked by depcruise. Registries, not switches.
   - Core: `cd core && npm run verify` (tests + typecheck + lint + depcruise) must stay clean.
   - Studio: `cd studio && npm run verify` and `npm run smoke`.
@@ -281,7 +281,7 @@ The title card is said by a line (usually the narrator saying the episode questi
   - The markup test, at frames 0 and 20 in both aspects, contains the name, the question and an `<svg>` for the emblem. The style at frame 20 has no `opacity` below 1 on the background (no fade-to-black flash).
 - [ ] **Step 2: Run** the three test files. Expected: FAIL.
 - [ ] **Step 3: Implement.**
-- [ ] **Step 4: Run** them, then `npm run verify`. Expected: PASS. Render a still for the eye: `npx remotion still src/presentation/remotion/index.ts ScenePreview --props='{"scene":{"type":"series-title","question":"Um espirro pode salvar a festa?","name":"Fofo e a Turma"}}' /tmp/claude-1000/-home-kraoolyh-dev-tchr/70b3beae-f592-4e9a-8ef4-f62b29e415e3/scratchpad/title.png` (16:9 and `"aspect":"9:16"`).
+- [ ] **Step 4: Run** them, then `npm run verify`. Expected: PASS. Render a still for the eye: `npx remotion still src/presentation/remotion/index.ts ScenePreview --props='{"scene":{"type":"series-title","question":"Um espirro pode salvar a festa?","name":"Fofo e a Turma"}}' <scratchpad>/title.png` (16:9 and `"aspect":"9:16"`).
 - [ ] **Step 5: Commit** `feat: the series title card in our style`.
 
 ### Task 5: In-story screens (phone, message, news)
@@ -878,7 +878,7 @@ uso: gizzy episode status <pasta>
   - `gizzy episode full <folder>`.
 
   Copy the mp4s to `~/giz/galeria/episodio-fofo/{pt-BR,en}/`. Run `gizzy qa flashes` on each mp4. Expected: "sem flashes acima do limite".
-- [ ] **Step 5: Watch it with the skill.** Use `GIZZY_FFMPEG=~/dev/tchr/aulas/core/node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg` and `GIZZY_CORE=~/dev/tchr/aulas/core`. Run `~/.claude/skills/assistir-video/scripts/frames.sh <full.mp4> <out> 0.5`, then `node ~/.claude/skills/assistir-video/scripts/folhas.mjs <out> 0.5`, on the pt-BR full episode and on part 3 (9:16).
+- [ ] **Step 5: Watch it with the skill.** Use `GIZZY_FFMPEG=the repository root/core/node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg` and `GIZZY_CORE=the repository root/core`. Run `~/.claude/skills/assistir-video/scripts/frames.sh <full.mp4> <out> 0.5`, then `node ~/.claude/skills/assistir-video/scripts/folhas.mjs <out> 0.5`, on the pt-BR full episode and on part 3 (9:16).
   - **cuts/min:** expected 11–18 (`lively`), both measured and planned.
   - **Contact sheets:** copy them to `~/giz/galeria/episodio-fofo/`. Check by eye:
     - the title card in our look;

@@ -11,7 +11,7 @@
 **Spec:** `docs/superpowers/specs/2026-11-29-character-interactions-design.md` (all sections, including "Settled after the builder check"; this plan follows those calls).
 
 ## Global Constraints
-- Work directly on `main` in `~/dev/tchr/aulas` (no worktree). Commit with `git add <new files>` + `git commit -m … -- <paths>`. Never a bare `git commit`, never `git add -A`. Do not push: the controller pushes after the user's OK.
+- Work directly on `main` in `the repository root` (no worktree). Commit with `git add <new files>` + `git commit -m … -- <paths>`. Never a bare `git commit`, never `git add -A`. Do not push: the controller pushes after the user's OK.
 - English code. Files ≤150 lines, functions ≤20 lines, max-depth 1, no `else`, at most 3 parameters (ESLint calisthenics). Layered (domain → application → infrastructure/presentation). Registries, not switches. `cd core && npm test && npm run lint` (eslint + depcruise) clean. Studio: `cd studio && npm run verify` and `npm run smoke`.
 - Files already near the limit must be split, not stretched: `stageLayout.ts` (146 lines), `StageState.ts` (140), `stageMoves.ts` (140), `elementCoverRules.ts` (142), `ElementsSection.tsx` (141). New logic goes in new files, and the old file gets at most a one-line call.
 - **W5 motion limits:** every wiggle on a body is ≤ **2 Hz**. Travel is ≤ **0.6 frame-widths/s**, eased. No whole-frame or whole-character shake. Nothing jumps when a reach, a response or a pose starts or ends: every change eases in over **0.4 s** (reach), or is built continuous at its ends.

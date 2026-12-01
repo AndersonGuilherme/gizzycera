@@ -30,7 +30,7 @@ The house rules come from `docs/superpowers/plans/2026-11-30-series-kit.md` (epi
 
 ## Global Constraints
 
-- Work directly on `main` in `~/dev/tchr/aulas` (no worktree). Commit with `git add <paths> && git commit -m "<subject>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- <paths>`. Never a bare `git commit` or `git add -A`. Do not push: the controller pushes after the user's OK.
+- Work directly on `main` in `the repository root` (no worktree). Commit with `git add <paths> && git commit -m "<subject>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- <paths>`. Never a bare `git commit` or `git add -A`. Do not push: the controller pushes after the user's OK.
 - **Codex never commits.** Each Codex task:
   1. starts from a brief in pt-BR, `.superpowers/idade-media/codex-tarefa-<batch>.md`, written by the Claude controller in the style of `codex-tarefa-cenarios.md`;
   2. ends with a report, `.superpowers/idade-media/codex-relatorio-<batch>.md`;
@@ -78,7 +78,7 @@ The house rules come from `docs/superpowers/plans/2026-11-30-series-kit.md` (epi
     - motion limits from `core/src/domain/safety/ElementMotion.ts`, cycles ≤1 Hz for crowds and ≤2 Hz for anything else;
     - every final video passes `gizzy qa flashes`.
 - **Gallery:** contact sheets and stills go to `~/giz/galeria/copia-1250/` (outside the repository, never committed). Each review adds its paths under "## copia-1250/" in `~/giz/galeria/LEIA-ME.md`.
-- No personal data and no "tchr" brand in anything committed. Text people see in core stays pt-BR (check messages, CLI).
+- No personal data and no outside brand in anything committed. Text people see in core stays pt-BR (check messages, CLI).
 
 ### Shared and generated files (who may touch them)
 

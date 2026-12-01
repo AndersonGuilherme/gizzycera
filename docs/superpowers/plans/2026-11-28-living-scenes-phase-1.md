@@ -28,7 +28,7 @@ Props are SVG files plus JSON sidecars in `core/library/props/`. A build step (`
 - Backward compatible: every new field is optional. A script or `output/props.json` from before this phase renders as before.
 - Originality: all art is drawn in-house in the chalk style, and nothing may resemble known characters, brands or designs. The chalk wobble is applied at render time (`ChalkLine`, seeded per instance), never baked into the files.
 - Aspect is `9:16` (1080×1920) or `16:9` (1920×1080). FPS = 30. Language is `pt-BR` or `en`.
-- Do not touch `motor/` or `courses/`. No "tchr" brand and no personal data in anything committed.
+- Do not touch `motor/` or `courses/`. No outside brand and no personal data in anything committed.
 - Every example (`core/test/examples.test.ts`) still passes `check` with **zero errors and zero warnings**.
 - Gate: `npm run verify` in `core/`, and also in `studio/` when a task touches it. Install with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install`. Commands run in `core/` unless a step says otherwise.
 - Commits are local, on branch `estudio/fase-1`. **Never push.** Other agents work in the same tree, so never run a bare `git commit`. Run from the repository root:

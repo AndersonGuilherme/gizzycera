@@ -17,7 +17,7 @@
 
 ## Global Constraints
 
-- Work directly on `main` in `~/dev/tchr/aulas`, with no worktree. Run from the repository root: `git add <paths> && git commit -m "<subject>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- <paths>`.
+- Work directly on `main` in `the repository root`, with no worktree. Run from the repository root: `git add <paths> && git commit -m "<subject>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- <paths>`.
   - Never run a bare `git commit` or `git add -A`. Another plan commits in the same tree.
   - Do not push. The controller pushes after the user's OK.
 - **Parallel plan: TV cuts (`docs/superpowers/plans/2026-11-30-tv-cuts.md`) is running on `main`.** Tasks 1–20 must not edit any of the following:
@@ -42,7 +42,7 @@
 - **User approval does not block.** The user approved all batches up front. Each art task renders its contact sheets to `~/giz/galeria/biblioteca/`, adds them to `~/giz/galeria/LEIA-ME.md` under "## biblioteca/", reports the paths to the controller and **continues**. Changes the user asks for later become fix rounds on that task's files. `~/giz/galeria/` is outside the repository and is never committed.
 - **Motion limits:** §7 and `core/src/domain/safety/ElementMotion.ts` apply. Gaits and cycles stay ≤ `GAIT_LIMITS.hertz` (2 Hz). The ambient limits are in Task 4.
 - **Backward compatible:** every new field is optional. A project without `audience`, `ambient` and `crowd` renders byte-identical: the TV cuts markup baseline `core/test/fixtures/render/calm-scenario.html` does not change.
-- Aspects `9:16` and `16:9`, 30 fps. Do not touch `motor/` or `courses/`. No personal data and no "tchr" brand in anything committed.
+- Aspects `9:16` and `16:9`, 30 fps. Do not touch `motor/` or `courses/`. No personal data and no outside brand in anything committed.
 
 ## Review Focus
 
@@ -775,7 +775,7 @@ Sheets: `criaturas.png` (all 8 now) and four fichas, plus `criaturas-fada-varinh
 - [ ] **Step 3: Implement the core wiring.** Run `npm run verify` in `core/` → PASS, and confirm `calm-scenario.html` is unchanged (`git status`). Commit 1: `stage: ambient life and crowds in the scenario (on by default in projects with an audience)`.
 - [ ] **Step 4: Implement the guides, the reference line, the vocabulary and the Studio controls.** Run `npm run verify` in `core/` and `studio/`, and `SMOKE_HEADLESS=1 npm run smoke` in `studio/` → PASS. Commit 2: `ai, studio: the guides and the Studio know the daily-life backgrounds, creatures, scene life and crowds`.
 - [ ] **Step 5: Acceptance (a scratch long-episode sample).**
-  - Copy `core/examples/sneeze-kite/pt-BR` to `/tmp/claude-1000/-home-kraoolyh-dev-tchr/70b3beae-f592-4e9a-8ef4-f62b29e415e3/scratchpad/fase2/`.
+  - Copy `core/examples/sneeze-kite/pt-BR` to `<scratchpad>/fase2/`.
   - Keep lines 01–04, and stage them across `bus-interior` (crowd `bus`), `classroom` (crowd `classroom`), `stadium-stands` (crowd `audience`, `confetti` ambient) and `town-square` at night with the fairy holding the wand.
   - Run `gizzy check` (zero errors and warnings), `gizzy build`, a 16:9 render, then `gizzy qa flashes`. Expected: no second over the limits.
   - Repeat with `motion: "gentle"`. Expected: no flapping and no twinkling.

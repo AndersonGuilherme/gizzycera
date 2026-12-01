@@ -10,7 +10,7 @@ Data: 2026-11-29 · Tipo: pesquisa (só leitura) · Vídeo de partida: <https://
 >
 > A legenda automática existe (`pt`, ASR), mas não consegui baixá-la: o YouTube devolveu o arquivo vazio e os sites de transcrição bloquearam. Comentários não foram lidos. O `yt-dlp` não está instalado e não foi instalado; nenhum vídeo foi baixado.
 >
-> Arquivos de referência (fora do repositório): `/tmp/claude-1000/-home-kraoolyh-dev-tchr/70b3beae-f592-4e9a-8ef4-f62b29e415e3/scratchpad/yt-ref/` (capas `th_*.jpg`, Shorts `short_*.jpg`, folhas `sb/L2_M*.jpg` e `sb/L3_M*.jpg`).
+> Arquivos de referência (fora do repositório): `<scratchpad>/yt-ref/` (capas `th_*.jpg`, Shorts `short_*.jpg`, folhas `sb/L2_M*.jpg` e `sb/L3_M*.jpg`).
 >
 > **Segunda rodada (mesmo dia), com o yt-dlp.**
 > - **O que foi feito:**
