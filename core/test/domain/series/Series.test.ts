@@ -47,3 +47,11 @@ test('gauges are found by id and a meter defaults its max to 100', () => {
   assert.deepEqual(s.defaultCast(), ['fofo']);
   assert.equal(series.gauges().length, 0);
 });
+
+test('a series draws in chalk unless its look asks for crayon, and the chalk look gains no key', () => {
+  const look = { background: '#112233', accent: '#ffb703', text: '#ffffff' };
+  assert.equal(series.drawing(), 'chalk');
+  assert.deepEqual(series.look(), DEFAULT_LOOK);
+  assert.equal(Series.of({ version: 1, name: 'G', look: { ...look, drawing: 'crayon' } }).drawing(), 'crayon');
+  assert.equal(Series.of({ version: 1, name: 'G', look: { ...look, drawing: 'chalk' } }).drawing(), 'chalk');
+});

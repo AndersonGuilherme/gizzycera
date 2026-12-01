@@ -5,9 +5,16 @@ import type { Pacing } from '../shot/Pacing.ts';
 export const EMBLEMS = ['star', 'kite', 'cloud', 'leaf', 'bolt', 'heart', 'moon', 'wave'] as const;
 export type Emblem = (typeof EMBLEMS)[number];
 
-/** Hex colours and a simple emblem shape: the look of the series' title card, screens and gauges. */
-export type SeriesLook = Readonly<{ background: string; accent: string; text: string; emblem?: Emblem }>;
-export const DEFAULT_LOOK: Required<SeriesLook> = { background: '#1d3557', accent: '#ffb703', text: '#ffffff', emblem: 'star' };
+export const DRAWINGS = ['chalk', 'crayon'] as const;
+/** How the whole video is drawn: the house chalk on a dark board, or wax crayon on cream paper (opt-in, per series). */
+export type Drawing = (typeof DRAWINGS)[number];
+
+/**
+ * Hex colours and a simple emblem shape: the look of the series' title card, screens and gauges; `drawing` (absent:
+ * chalk) is how every scene of its episodes is drawn.
+ */
+export type SeriesLook = Readonly<{ background: string; accent: string; text: string; emblem?: Emblem; drawing?: Drawing }>;
+export const DEFAULT_LOOK: Required<Omit<SeriesLook, 'drawing'>> = { background: '#1d3557', accent: '#ffb703', text: '#ffffff', emblem: 'star' };
 
 export const GAUGE_KINDS = ['counter', 'meter', 'day', 'tag'] as const;
 export type GaugeKind = (typeof GAUGE_KINDS)[number];
@@ -48,6 +55,11 @@ export class Series {
 
   look(): SeriesLook {
     return { ...DEFAULT_LOOK, ...this.#json.look };
+  }
+
+  /** Chalk unless the look asks for crayon. */
+  drawing(): Drawing {
+    return this.#json.look?.drawing ?? 'chalk';
   }
 
   gauges(): readonly GaugeDefinition[] {

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { AUDIENCES } from '../../domain/project/Audience.ts';
 import { PACINGS } from '../../domain/shot/Pacing.ts';
-import { EMBLEMS, GAUGE_KINDS } from '../../domain/series/Series.ts';
+import { DRAWINGS, EMBLEMS, GAUGE_KINDS } from '../../domain/series/Series.ts';
 import { characterIdSchema, colorSchema, nonEmptyText } from './refinements.ts';
 import { musicChoiceSchema } from './musicChoiceSchema.ts';
 
@@ -18,6 +18,9 @@ export const seriesPathSchema = z.string().refine(isSeriesPath, { message: PATH_
 export const seriesLookSchema = z
   .object({ background: colorSchema, accent: colorSchema, text: colorSchema, emblem: z.enum(EMBLEMS).optional() })
   .strict();
+
+/** The series' own look also says how its episodes are drawn (a title card's look does not). */
+const seriesFileLookSchema = seriesLookSchema.extend({ drawing: z.enum(DRAWINGS).optional() }).strict();
 
 const gauge = z
   .object({
@@ -36,7 +39,7 @@ export const seriesSchema = z
   .object({
     version: z.literal(1),
     name: nonEmptyText.max(60),
-    look: seriesLookSchema.optional(),
+    look: seriesFileLookSchema.optional(),
     audience: z.enum(AUDIENCES).optional(),
     pacing: z.enum(PACINGS).optional(),
     music: musicChoiceSchema.optional(),

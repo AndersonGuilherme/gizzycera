@@ -44,6 +44,9 @@ function profileToJson(project: Project) {
   };
 }
 
+// Only a crayon series writes the drawing: every other video keeps the props it had.
+const drawingOf = (project: Project): Pick<VideoProps, 'drawing'> => (project.series()?.drawing() === 'crayon' ? { drawing: 'crayon' } : {});
+
 /** Builds the video props: each line becomes a segment, one after the other, with the voice already saved; the music bed under them. */
 export class BuildTimeline {
   readonly #dependencies: Dependencies;
@@ -59,7 +62,7 @@ export class BuildTimeline {
     const cast = project.cast();
     const assembly = buildSegments(lines, voices, project);
     const music = timelineMusic(project, assembly, this.#dependencies.music);
-    return { ...profileToJson(project), ...assembly, cast: cast.each().map(characterToJson), music, ...shotsOf(project, assembly, this.#dependencies.shots), ...gaugesOf(project, assembly) };
+    return { ...profileToJson(project), ...assembly, cast: cast.each().map(characterToJson), music, ...shotsOf(project, assembly, this.#dependencies.shots), ...gaugesOf(project, assembly), ...drawingOf(project) };
   }
 
   #rejectLinesWithoutAudio(lines: readonly Line[]): void {

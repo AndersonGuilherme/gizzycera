@@ -12,6 +12,7 @@ import type { ShotJson } from '../shot/ShotType.ts';
 import type { GaugeJson } from '../series/GaugeTrack.ts';
 import type { CutJson } from '../episode/cutCards.ts';
 import type { InsertJson } from '../script/Insert.ts';
+import type { Drawing } from '../series/Series.ts';
 
 /** What Remotion receives: JSON only (no class instances nor Float32Array). Frames at 30 fps. */
 
@@ -93,4 +94,6 @@ export type VideoProps = {
   gauges?: GaugeJson;
   /** The cards of an episode part cut (its lead-in and tail hold them); absent in any other video. */
   cut?: CutJson;
+  /** How the scenes are drawn: only a crayon series sets it; absent (chalk) in every other video. */
+  drawing?: Exclude<Drawing, 'chalk'>;
 };

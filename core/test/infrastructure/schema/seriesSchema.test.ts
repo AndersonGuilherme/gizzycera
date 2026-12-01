@@ -28,3 +28,10 @@ test('series paths', () => {
   for (const good of ['../series/fofo.json', 'series.json']) assert.ok(seriesPathSchema.safeParse(good).success, good);
   for (const bad of ['/tmp/s.json', '../../s.json', 'a/../../s.json', 'C:\\s.json', '../s.txt']) assert.ok(!seriesPathSchema.safeParse(bad).success, bad);
 });
+
+test('the look may ask for the crayon drawing (or the chalk one) and nothing else', () => {
+  const look = { background: '#112233', accent: '#ffb703', text: '#ffffff' };
+  assert.ok(ok({ ...base, look: { ...look, drawing: 'crayon' } }));
+  assert.ok(ok({ ...base, look: { ...look, drawing: 'chalk' } }));
+  assert.ok(!ok({ ...base, look: { ...look, drawing: 'pastel' } }));
+});

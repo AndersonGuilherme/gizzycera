@@ -37,3 +37,12 @@ test('a gauge set on line 3 changes at the start of segment 3, with the series d
   assert.deepEqual(props.gauges?.changes, [{ frame: props.segments[2]!.start, values: { vento: 30 } }]);
   assert.deepEqual(props.gauges?.definitions, [{ id: 'vento', kind: 'meter', label: 'Vento', max: 100 }]);
 });
+
+test('only a crayon series puts the drawing in the props', async () => {
+  const look = { background: '#112233', accent: '#ffb703', text: '#ffffff' };
+  const chalk = Series.of({ version: 1, name: 'Turma', look: { ...look, drawing: 'chalk' } });
+  const crayon = Series.of({ version: 1, name: 'Turma', look: { ...look, drawing: 'crayon' } });
+  assert.equal('drawing' in (await build(stageProject(lines({})))), false);
+  assert.equal('drawing' in (await build(stageProject(lines({}), { series: chalk }))), false);
+  assert.equal((await build(stageProject(lines({}), { series: crayon }))).drawing, 'crayon');
+});
