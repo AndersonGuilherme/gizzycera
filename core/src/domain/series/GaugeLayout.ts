@@ -9,8 +9,8 @@ import { CARD_FRAMES, dayText, HORIZONTAL_GAUGES, TAG_KINDS, typed, VERTICAL_GAU
 import type { GaugeSurroundings } from './gaugeSurroundings.ts';
 import type { GaugeState } from './GaugeTrack.ts';
 
-/** A tag: `bar` for a meter (the fill is `value / max` of the track), `emblem` where the series draws its shape. */
-export type GaugeTag = Typed & Readonly<{ state: GaugeState; rectangle: Rectangle; emblem?: Rectangle; bar?: Readonly<{ track: Rectangle; fill: Rectangle }> }>;
+/** A tag: `bar` for a meter (the fill is `value / max` of the track), `emblem` where the series draws its shape, `centred` words (a `tag` gauge). */
+export type GaugeTag = Typed & Readonly<{ state: GaugeState; rectangle: Rectangle; emblem?: Rectangle; bar?: Readonly<{ track: Rectangle; fill: Rectangle }>; centred?: boolean }>;
 /** `sinceChange`: frames since the day changed (the card scales in from there); `clear`: it keeps above the heads. */
 export type DayCard = Typed & Readonly<{ rectangle: Rectangle; sinceChange: number; clear: boolean }>;
 /** Everything the gauges draw, in video pixels. `tags` are all of them (the video hides them while the card shows). `boxes()`: what shows at once; `allBoxes()`: the card and the tags (what the faces and objects must stay clear of). */
@@ -40,7 +40,7 @@ function tagAt(state: GaugeState, rectangle: Rectangle, parts: Parts): GaugeTag 
   const top = rectangle.y + (rectangle.height - font.maximumHeight() - (kind.bar ? BAR_GAP + barHeight : 0)) / 2;
   const text = typed(kind.text(state, parts.language), { x: left, y: top, width }, font);
   const track = { x: left, y: top + font.maximumHeight() + BAR_GAP, width, height: barHeight };
-  return { state, rectangle, emblem, ...text, ...(kind.bar ? { bar: barOf(state, track) } : {}) };
+  return { state, rectangle, emblem, ...text, ...(kind.bar ? { bar: barOf(state, track) } : {}), ...(kind.centred ? { centred: true } : {}) };
 }
 
 // Top right of the safe area; in 9:16 under the tallest HUD when the scene has one (it is as wide as the area).

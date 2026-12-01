@@ -9,10 +9,10 @@ export type Emblem = (typeof EMBLEMS)[number];
 export type SeriesLook = Readonly<{ background: string; accent: string; text: string; emblem?: Emblem }>;
 export const DEFAULT_LOOK: Required<SeriesLook> = { background: '#1d3557', accent: '#ffb703', text: '#ffffff', emblem: 'star' };
 
-export const GAUGE_KINDS = ['counter', 'meter', 'day'] as const;
+export const GAUGE_KINDS = ['counter', 'meter', 'day', 'tag'] as const;
 export type GaugeKind = (typeof GAUGE_KINDS)[number];
 
-/** A number the story keeps on screen; `max` is for a `meter` only (100 when absent). */
+/** A number the story keeps on screen, or a `tag` (a fixed label, no value); `max` is for a `meter` only (100 when absent). */
 export type GaugeDefinition = Readonly<{ id: string; kind: GaugeKind; label: string; max?: number; emblem?: Emblem }>;
 
 export type SeriesJson = Readonly<{

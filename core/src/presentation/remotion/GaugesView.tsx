@@ -33,7 +33,7 @@ const Tag: FC<Readonly<{ tag: GaugeTag; look: SeriesLook }>> = ({ tag, look }) =
     {tag.emblem && tag.state.definition.emblem && (
       <div style={at(tag.emblem)}><EmblemDrawing emblem={tag.state.definition.emblem} color={look.accent} size={tag.emblem.width} /></div>
     )}
-    <Words block={tag} look={look} />
+    <Words block={tag} look={look} centred={tag.centred} />
     {tag.bar && <div style={{ ...at(tag.bar.track), background: 'rgba(255, 255, 255, 0.25)', borderRadius: tag.bar.track.height }} />}
     {tag.bar && <div style={{ ...at(tag.bar.fill), background: look.accent, borderRadius: tag.bar.track.height }} />}
   </>
@@ -55,7 +55,7 @@ const Card: FC<Readonly<{ card: DayCard; look: SeriesLook }>> = ({ card, look })
 const sceneAt = (plan: VideoPlan, frame: number): Scene | undefined =>
   plan.props.segments.filter((segment) => segment.start <= frame).at(-1)?.scene;
 
-/** The series gauges, on the glass above the scenes (no camera plane moves them): the tags, or the day card for 2 s after a day change. */
+/** The series gauges, on the glass above the scenes (no camera plane moves them): the tags (a `tag` gauge is its label, static), or the day card for 2 s after a day change. */
 export const GaugesView: FC<Readonly<{ plan: VideoPlan }>> = ({ plan }) => {
   const frame = plan.clock.toTimeline(useCurrentFrame());
   const states = plan.gauges.at(frame);

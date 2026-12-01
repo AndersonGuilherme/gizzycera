@@ -1,22 +1,23 @@
 import type { GaugeDefinition, SeriesLook } from './Series.ts';
 
-/** What a line sets: the value of each gauge it names (`null` hides the gauge). */
-export type GaugeValues = Readonly<Record<string, number | null>>;
+/** What a line sets: the value of each gauge it names (`true` shows a tag, `null` hides the gauge). */
+export type GaugeValues = Readonly<Record<string, number | true | null>>;
 /** `look` is the series look the gauges are drawn in; frames are timeline frames. */
 export type GaugeJson = Readonly<{
   definitions: readonly GaugeDefinition[];
   changes: readonly Readonly<{ frame: number; values: GaugeValues }>[];
   look?: SeriesLook;
 }>;
-/** A gauge on screen: its definition, its value and the frame its value was last set at. */
+/** A gauge on screen: its definition, its value (1 for a tag shown with `true`) and the frame its value was last set at. */
 export type GaugeState = Readonly<{ definition: GaugeDefinition; value: number; changedAt: number }>;
 
 type Snapshot = Readonly<{ frame: number; states: readonly GaugeState[] }>;
 type Held = ReadonlyMap<string, Readonly<{ value: number | null; changedAt: number }>>;
+const SHOWN_TAG = 1;
 
 function applied(held: Held, frame: number, values: GaugeValues): Held {
   const next = new Map(held);
-  Object.entries(values).forEach(([id, value]) => next.set(id, { value, changedAt: frame }));
+  Object.entries(values).forEach(([id, value]) => next.set(id, { value: value === true ? SHOWN_TAG : value, changedAt: frame }));
   return next;
 }
 

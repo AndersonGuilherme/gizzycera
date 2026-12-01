@@ -31,12 +31,13 @@ export const CARD_GAP = 16;
 export const dayText = (state: GaugeState, language: Language): string => fixedTexts(language).day.replace('{n}', String(state.value));
 
 type TagMeasures = GaugeMeasures['tag'];
-/** How each kind of gauge draws its tag: the words, the font, whether it has a bar, and whether a change announces it with the card. */
-type TagKind = Readonly<{ text: (state: GaugeState, language: Language) => string; font: (tag: TagMeasures) => Font; bar: boolean; card: boolean }>;
+/** How each kind of gauge draws its tag: the words, the font, whether it has a bar, whether a change announces it with the card, and whether the words are centred. */
+type TagKind = Readonly<{ text: (state: GaugeState, language: Language) => string; font: (tag: TagMeasures) => Font; bar: boolean; card: boolean; centred?: boolean }>;
 export const TAG_KINDS: Readonly<Record<GaugeKind, TagKind>> = {
   counter: { text: ({ definition, value }) => `${definition.label} ${value}`, font: (tag) => tag.text, bar: false, card: false },
   meter: { text: ({ definition }) => definition.label, font: (tag) => tag.label, bar: true, card: false },
   day: { text: dayText, font: (tag) => tag.text, bar: false, card: true },
+  tag: { text: ({ definition }) => definition.label, font: (tag) => tag.text, bar: false, card: false, centred: true },
 };
 
 /** A text with its area, the lines `TextFit` chose and the font. */

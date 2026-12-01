@@ -69,3 +69,20 @@ test('a beat\'s gauges without a series with gauges is an error too', () => {
   const errors = messages(run([{ scene: solo('left'), text: '[Um].', beats: [{ gauges: { vento: 1 } }] }], {}).errors);
   assert.ok(errors.includes('1: beat 1: "gauges" precisa de uma série com medidores (project.json "series")'), errors.join('\n'));
 });
+
+const TAGGED = Series.of({ version: 1, name: 'Turma', gauges: [{ id: 'hipotese', kind: 'tag', label: 'HIPÓTESE' }, { id: 'moedas', kind: 'counter', label: 'Moedas' }] });
+
+test('a tag shows with true; a number on a tag or a true on a counter is an error', () => {
+  assert.deepEqual(messages(run([{ scene: solo('left'), gauges: { hipotese: true } }, { gauges: { hipotese: null } }], { series: TAGGED }).errors), []);
+  const errors = messages(run([{ scene: solo('left'), gauges: { hipotese: 2, moedas: true } }], { series: TAGGED }).errors);
+  assert.ok(errors.includes('1: medidor "hipotese" é um rótulo: use true para mostrar e null para esconder'), errors.join('\n'));
+  assert.ok(errors.includes('1: medidor "moedas" precisa de um número (true só vale para um rótulo, tag)'), errors.join('\n'));
+});
+
+test('9:16: a head under a tag warns about that character (the tag keeps faces clear like any gauge)', () => {
+  const tags = ['a', 'b', 'c'].map((id) => ({ id, kind: 'tag' as const, label: id.toUpperCase() }));
+  const series = Series.of({ version: 1, name: 'Turma', gauges: [...tags, { id: 'd', kind: 'counter', label: 'D' }] });
+  const gauges = { a: true, b: true, c: true, d: 4 } as const;
+  const warnings = messages(run([{ scene: { ...solo('right'), hud: { fields: [{ label: 'DIA', value: '1' }] } }, gauges }], { series, aspect: '9:16' }).warnings);
+  assert.ok(warnings.some((warning) => /^1: medidor .* cobre a cabeça de nina$/.test(warning)), warnings.join('\n'));
+});
