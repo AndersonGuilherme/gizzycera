@@ -7,8 +7,8 @@ import type { Audience } from './projects.ts';
 /** Core's EMBLEMS: the simple shapes of a series' title card, screens and gauges. */
 export const EMBLEMS = ['star', 'kite', 'cloud', 'leaf', 'bolt', 'heart', 'moon', 'wave'] as const;
 export type Emblem = (typeof EMBLEMS)[number];
-/** Core's GAUGE_KINDS: a count, a meter (up to its `max`) or the day of the story. */
-export const GAUGE_KINDS = ['counter', 'meter', 'day'] as const;
+/** Core's GAUGE_KINDS: a count, a meter (up to its `max`), the day of the story or a tag (a fixed label, no value). */
+export const GAUGE_KINDS = ['counter', 'meter', 'day', 'tag'] as const;
 export type GaugeKind = (typeof GAUGE_KINDS)[number];
 /** Core's EPISODE_MODES: the whole script first, or part by part following the audience. */
 export const EPISODE_MODES = ['whole', 'following'] as const;

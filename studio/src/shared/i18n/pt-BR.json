@@ -175,6 +175,7 @@
   "series.gaugeKind.counter": "contador",
   "series.gaugeKind.meter": "medidor",
   "series.gaugeKind.day": "dia",
+  "series.gaugeKind.tag": "rótulo",
   "series.gaugeLabel": "Nome",
   "series.gaugeMax": "Máximo",
   "series.save": "Salvar série",

@@ -31,7 +31,7 @@ function GaugeRow(props: RowProps) {
   );
 }
 
-/** Up to three numbers the story keeps on screen: a counter, a meter (with its maximum) or the day. */
+/** Up to three gauges the story keeps on screen: a counter, a meter (with its maximum), the day or a tag (a fixed label). */
 export function SeriesGaugeFields({ series, onChange }: Props) {
   const translate = useTranslate();
   const gauges = series.gauges ?? [];

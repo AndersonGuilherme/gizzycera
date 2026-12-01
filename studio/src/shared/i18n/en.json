@@ -175,6 +175,7 @@
   "series.gaugeKind.counter": "counter",
   "series.gaugeKind.meter": "meter",
   "series.gaugeKind.day": "day",
+  "series.gaugeKind.tag": "tag",
   "series.gaugeLabel": "Name",
   "series.gaugeMax": "Max",
   "series.save": "Save series",
