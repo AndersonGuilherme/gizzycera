@@ -3,6 +3,10 @@ import { Img } from 'remotion';
 import type { Framing } from '../../../domain/camera/Framing.ts';
 import { BackdropLayout } from '../../../domain/scenario/BackdropLayout.ts';
 import { BackgroundPalette } from '../../../domain/scenario/BackgroundPalette.ts';
+import { crayonPalette } from '../../../domain/drawing/CrayonPalette.ts';
+import { useCrayon } from '../../drawing/crayon/DrawingStyle.tsx';
+import { CrayonCanvas } from './backgrounds/CrayonCanvas.tsx';
+import { Paper } from '../../drawing/crayon/Paper.tsx';
 import type { BackgroundChoice } from '../../../domain/scenario/BackgroundSource.ts';
 import { Parallax, type Layer } from '../../../domain/scenario/Parallax.ts';
 import type { ImageCropJson } from '../../../domain/scenario/ImageCrop.ts';
@@ -47,30 +51,58 @@ const ImageBackground: FC<ImageProps> = ({ image, crop, camera, onImageError }) 
 const planesOf = (part: BackgroundPart, underlay: boolean): (readonly [Layer, Layer])[] =>
   [...(underlay && part === 'behind' ? UNDERLAY : []), ...PART_LAYERS[part].map((layer) => [layer, layer] as const)];
 
-function layerPropsFor(choice: Extract<BackgroundChoice, { kind: 'vector' }>, aspect: AspectRatio, sway: number): LayerProps {
-  const [width, height] = [aspect.width(), aspect.height()];
+type VectorChoice = Extract<BackgroundChoice, { kind: 'vector' }>;
+type Drawn = Readonly<{ aspect: AspectRatio; sway: number; crayon: boolean }>;
+
+// The background's palette with the scene's colours on top; in crayon, all of it warmed for the wax.
+function colorsOf(choice: VectorChoice, crayon: boolean) {
   const colors = BackgroundPalette.with(choice.vector, choice.colors);
-  const backdrop = BackdropLayout.for(aspect);
-  return { colors, width, height, ground: backdrop.ground, unit: backdrop.unit, backdrop, sway };
+  return crayon ? crayonPalette(choice.vector, colors, choice.colors) : colors;
 }
 
-/** The scenario background: an image (behind only) or the layers of a vector background, each with its parallax. */
-export const BackgroundView: FC<ViewProps> = ({ choice, camera, aspect, part, onImageError, sway = 0, underlay = false }) => {
-  if (choice.kind === 'image') return part === 'behind' ? <ImageBackground image={choice.image} crop={choice.crop} camera={camera} onImageError={onImageError} /> : null;
+// A crayon scenery is baked once, so it does not lean in the wind (sway 0).
+function layerPropsFor(choice: VectorChoice, { aspect, sway, crayon }: Drawn): LayerProps {
+  const [width, height] = [aspect.width(), aspect.height()];
+  const colors = colorsOf(choice, crayon);
+  const backdrop = BackdropLayout.for(aspect);
+  return { colors, width, height, ground: backdrop.ground, unit: backdrop.unit, backdrop, sway: crayon ? 0 : sway };
+}
+
+// What a crayon layer draws: the background, the layer, the frame size and the colours (a crayon layer is drawn calm).
+const crayonKey = (name: string, layer: Layer, { width, height, colors }: LayerProps): string => `${name}/${layer}/${width}x${height}/${JSON.stringify(colors)}`;
+
+type PlaneProps = Readonly<{ name: string; layer: Layer; moved: Layer; Drawing: FC<LayerProps>; props: LayerProps; camera: Framing; crayon: boolean }>;
+
+// One layer moved by its parallax: on its canvas, or in crayon on a crayon canvas.
+const Plane: FC<PlaneProps> = ({ name, layer, moved, Drawing, props, camera, crayon }) => (
+  <CameraPlane framing={Parallax.offset(moved, camera)}>
+    {crayon
+      ? <CrayonCanvas width={props.width} height={props.height} name={name} layer={layer} cacheKey={crayonKey(name, layer, props)}><Drawing {...props} /></CrayonCanvas>
+      : <LayerCanvas width={props.width} height={props.height}><Drawing {...props} /></LayerCanvas>}
+  </CameraPlane>
+);
+
+type VectorProps = Omit<ViewProps, 'choice' | 'onImageError'> & Readonly<{ choice: VectorChoice }>;
+
+// The layers of the part, each with its parallax; in crayon, the paper under the back ones.
+const VectorLayers: FC<VectorProps> = ({ choice, camera, aspect, part, sway = 0, underlay = false }) => {
   // The layers get the full palette of this same background (`BackgroundPalette.with`), so they may be widened to any palette.
+  const crayon = useCrayon();
   const model = backgroundRegistry[choice.vector] as VectorBackgroundModel;
-  const props = layerPropsFor(choice, aspect, sway);
-  const planes = planesOf(part, underlay);
+  const props = layerPropsFor(choice, { aspect, sway, crayon });
   return (
     <>
-      {planes.map(([layer, moved]) => {
-        const Drawing = model.layers[layer];
-        return (
-          <CameraPlane key={`${layer}-${moved}`} framing={Parallax.offset(moved, camera)}>
-            <LayerCanvas width={props.width} height={props.height}><Drawing {...props} /></LayerCanvas>
-          </CameraPlane>
-        );
-      })}
+      {crayon && part === 'behind' && <Paper width={props.width} height={props.height} />}
+      {planesOf(part, underlay).map(([layer, moved]) => (
+        <Plane key={`${layer}-${moved}`} name={choice.vector} layer={layer} moved={moved} Drawing={model.layers[layer]} props={props} camera={camera} crayon={crayon} />
+      ))}
     </>
   );
+};
+
+/** The scenario background: an image (behind only) or the layers of a vector background, each with its parallax (in crayon, on paper). */
+export const BackgroundView: FC<ViewProps> = (props) => {
+  const { choice, camera, part, onImageError } = props;
+  if (choice.kind === 'image') return part === 'behind' ? <ImageBackground image={choice.image} crop={choice.crop} camera={camera} onImageError={onImageError} /> : null;
+  return <VectorLayers {...props} choice={choice} />;
 };

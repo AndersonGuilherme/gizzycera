@@ -16,6 +16,7 @@ import { FEET, NECK, VIEW_BOX } from './measures.ts';
 import { lookOf, type Look } from './parameters.ts';
 import { Outfit } from './Outfit.tsx';
 import { SpeciesBehind, SpeciesBody, SpeciesHead } from './species/SpeciesParts.tsx';
+import { useCrayon } from '../../drawing/crayon/DrawingStyle.tsx';
 
 type BodyProps = Readonly<{ state: CharacterState; look: Look }>;
 
@@ -101,13 +102,14 @@ const Body: FC<BodyProps & Readonly<{ frame: RigFrame }> & Split> = ({ state, lo
  */
 export const Gizzy: FC<RigProps> = ({ state, parameters, height, side, id, split }) => {
   const look = lookOf(parameters, id);
+  const crayon = useCrayon();
   const lift = Species.lift(look.species, state.videoSeconds());
   const { y, rotation, scale } = state.bodyOffset();
   const width = (height * VIEW_BOX.width) / VIEW_BOX.height;
   const body = `translate(0 ${y + lift.y}) translate(200 ${FEET.y}) rotate(${rotation + leanOf(look)}) scale(${scale}) translate(-200 -${FEET.y})`;
   return (
     <svg viewBox={`${VIEW_BOX.x} ${VIEW_BOX.y} ${VIEW_BOX.width} ${VIEW_BOX.height}`} width={width} height={height} style={{ overflow: 'visible' }}>
-      {drawsShadow(split) && <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />}
+      {drawsShadow(split, crayon) && <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />}
       <g transform={side < 0 ? 'translate(400 0) scale(-1 1)' : undefined}>
         <g transform={body} opacity={Species.opacity(look.species)}>
           <Body state={state} look={look} frame={{ feet: { x: 200, y: FEET.y }, unit: height / VIEW_BOX.height, side }} split={split} />

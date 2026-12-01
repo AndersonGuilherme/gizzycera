@@ -8,6 +8,8 @@ import { PropView } from '../../../props/PropView.tsx';
 import { glowingProps } from './glowPass.ts';
 import { propMoment, type StageClock } from '../../../../domain/stage/propMoment.ts';
 import { propPlacing } from './propPlacing.ts';
+import { useCrayon } from '../../../drawing/crayon/DrawingStyle.tsx';
+import { CrayonFigure } from '../../../drawing/crayon/CrayonFigure.tsx';
 import type { BodyFollow, Holder } from './stageFigures.ts';
 
 /** `figureHeight`: a character drawn alone (px), what unheld props take their chalk from; `holders`: who holds by id. */
@@ -27,6 +29,15 @@ const IN_LAYER: Readonly<Record<PropLayer, (prop: PlacedProp, stage: Stage) => b
 const Held: FC<Readonly<{ follow?: BodyFollow; children: ReactNode }>> = ({ follow, children }) =>
   follow === undefined ? <>{children}</> : <AbsoluteFill style={follow}>{children}</AbsoluteFill>;
 
+type CrayonedProps = Readonly<{ id: string; size: Readonly<{ width: number; height: number }>; off: boolean; children: ReactNode }>;
+
+// In a crayon drawing, a prop in its own crayon filter (its glow halos stay soft light); in chalk, as it is.
+const Crayoned: FC<CrayonedProps> = ({ id, size, off, children }) => {
+  const crayon = useCrayon();
+  if (off || !crayon) return <>{children}</>;
+  return <CrayonFigure id={`prop-${id}`} name={`prop/${id}`} size={size}>{children}</CrayonFigure>;
+};
+
 // `halos`: only its soft halos (its light over the night).
 const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage; halos?: boolean }>> = ({ prop, props, halos }) => {
   const asset = propAsset(prop.prop);
@@ -37,7 +48,9 @@ const OnStage: FC<Readonly<{ prop: PlacedProp; props: Stage; halos?: boolean }>>
   return (
     <Held follow={holder?.follow}>
       <div style={{ position: 'absolute', left: corner.x, top: corner.y }}>
-        <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} halos={halos} tilt={prop.tilt} label={prop.label} />
+        <Crayoned id={prop.id} size={{ width: (prop.height * asset.viewBox.width) / asset.viewBox.height, height: prop.height }} off={halos === true}>
+          <PropView asset={asset} height={prop.height} seed={prop.id} chalk={chalk} colors={prop.colors} poses={poses} side={side} halos={halos} tilt={prop.tilt} label={prop.label} />
+        </Crayoned>
       </div>
     </Held>
   );

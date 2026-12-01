@@ -11,6 +11,7 @@ import { PALETTE } from './palette.ts';
 import { lookOf, type Look } from './parameters.ts';
 import type { ArmSide } from '../../../domain/character/BodyAnchors.ts';
 import { Outfit } from './Outfit.tsx';
+import { useCrayon } from '../../drawing/crayon/DrawingStyle.tsx';
 
 // Each shoulder's rest angle, which the pose's arm angles sit on top of.
 const REST = { left: SHOULDERS.left.rest, right: SHOULDERS.right.rest } as const;
@@ -55,7 +56,7 @@ const Part: FC<Readonly<{ pose: LiaPose; look: Look; state: CharacterState; side
 // The shadow and the mirrored body, or (a split's arm layer) the arm alone.
 const Drawn: FC<Readonly<{ pose: LiaPose; look: Look; state: CharacterState; side: -1 | 1; split?: RigSplit; body: string }>> = ({ pose, look, state, side, split, body }) => (
   <>
-    {drawsShadow(split) && <ellipse cx={FEET.x} cy={585} rx={108} ry={10} fill={PALETTE.shadow} opacity={0.12} />}
+    {drawsShadow(split, useCrayon()) && <ellipse cx={FEET.x} cy={585} rx={108} ry={10} fill={PALETTE.shadow} opacity={0.12} />}
     <g transform={side < 0 ? 'translate(400 0) scale(-1 1)' : undefined}>
       <g transform={body}>
         <Part pose={pose} look={look} state={state} side={side} split={split} />

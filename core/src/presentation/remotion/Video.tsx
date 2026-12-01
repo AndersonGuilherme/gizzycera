@@ -16,6 +16,7 @@ import { Segment } from './Segment.tsx';
 import { Sounds } from './Sounds.tsx';
 import { useBundledFonts } from './bundledFonts.ts';
 import { videoPlan, type VideoPlan } from './videoPlan.ts';
+import { DrawingStyle } from '../drawing/crayon/DrawingStyle.tsx';
 
 /** Size, fps and length come from the props: the timeline plus the lead-in and the tail of `VideoClock`. */
 export const videoMetadata: CalculateMetadataFunction<VideoProps> = ({ props }) => {
@@ -45,17 +46,19 @@ export const Video: FC<VideoProps> = (props) => {
   useBundledFonts();
   const plan = useMemo(() => videoPlan(props), [props]);
   return (
-    <AbsoluteFill style={{ background: '#000' }}>
-      {plan.runs.each().map((run) => (
-        <Sequence key={run.key} from={run.from} durationInFrames={run.duration} name={`cena ${run.key}`}>
-          <SceneOnScreenView run={run} plan={plan} />
-        </Sequence>
-      ))}
-      <GaugesView plan={plan} />
-      {props.segments.map((segment) => <Segment key={segment.lineId} segment={segment} plan={plan} />)}
-      <CutCards plan={plan} />
-      <Sounds cues={[...plan.sounds.voices(), ...plan.sounds.effects()]} />
-      <MusicBed cues={plan.sounds.music()} />
-    </AbsoluteFill>
+    <DrawingStyle.Provider value={props.drawing ?? 'chalk'}>
+      <AbsoluteFill style={{ background: '#000' }}>
+        {plan.runs.each().map((run) => (
+          <Sequence key={run.key} from={run.from} durationInFrames={run.duration} name={`cena ${run.key}`}>
+            <SceneOnScreenView run={run} plan={plan} />
+          </Sequence>
+        ))}
+        <GaugesView plan={plan} />
+        {props.segments.map((segment) => <Segment key={segment.lineId} segment={segment} plan={plan} />)}
+        <CutCards plan={plan} />
+        <Sounds cues={[...plan.sounds.voices(), ...plan.sounds.effects()]} />
+        <MusicBed cues={plan.sounds.music()} />
+      </AbsoluteFill>
+    </DrawingStyle.Provider>
   );
 };

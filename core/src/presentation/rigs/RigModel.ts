@@ -35,8 +35,11 @@ export type RigSplit = Readonly<{ arm: ArmSide; part: 'body' | 'arm' }> | Readon
 /** The arm a split draws apart (none: a split by depth, or no split). */
 export const splitArm = (split: RigSplit | undefined): ArmSide | undefined => (split !== undefined && 'arm' in split ? split.arm : undefined);
 
-/** Whether a split draws the figure's shadow: the whole figure and its body do, an arm alone or what is behind the head do not. */
-export const drawsShadow = (split: RigSplit | undefined): boolean => split?.part !== 'arm' && split?.part !== 'behind';
+/**
+ * Whether a split draws the figure's shadow: the whole figure and its body do, an arm alone or what is behind the head do
+ * not; `crayon`: in a crayon drawing the stage draws the shadow (in crayon) under the figure instead.
+ */
+export const drawsShadow = (split: RigSplit | undefined, crayon = false): boolean => !crayon && split?.part !== 'arm' && split?.part !== 'behind';
 
 /**
  * How a rig moves its whole drawn body in a frame, in rig units facing right: lifted by `y`, turned `rotation` degrees and

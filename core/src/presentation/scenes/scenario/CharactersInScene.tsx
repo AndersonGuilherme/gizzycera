@@ -6,6 +6,8 @@ import type { RigSplit } from '../../rigs/RigModel.ts';
 import type { CastMember } from '../SceneRegistry.ts';
 import type { Badge } from '../../../domain/stage/ObjectLabel.ts';
 import { BadgeOnChest } from './BadgeOnChest.tsx';
+import { useCrayon } from '../../drawing/crayon/DrawingStyle.tsx';
+import { CrayonOnSpot } from './stage/CrayonOnSpot.tsx';
 import { ExtraFigure } from './stage/ExtrasInScene.tsx';
 import { HeldProps, type PropsLayerProps } from './stage/PropsLayer.tsx';
 import type { DrawnFigure } from './stage/stageFigures.ts';
@@ -24,12 +26,13 @@ type Air = Readonly<{ ground: number; gentle: boolean }>;
 const OnSpot: FC<Readonly<{ figure: DrawnFigure; member: CastMember; air: Air; split?: RigSplit }>> = ({ figure: { spot, state, moving }, member, air, split }) => {
   const model = rigModels.get(member.rig ?? '');
   const rectangle = Stance.of(model.stance).rectangleFor(spot);
-  return (
-    <div style={{ position: 'absolute', left: rectangle.x, top: rectangle.y, filter: AMBIENT_LIGHT }}>
-      <model.Component state={state} parameters={member.parameters} height={spot.height} side={spot.side} id={member.id} moving={moving}
-        aloft={ElementPlacement.aloft(spot, air.ground)} gentle={air.gentle} split={split} />
-    </div>
+  const aloft = ElementPlacement.aloft(spot, air.ground);
+  const drawing = (
+    <model.Component state={state} parameters={member.parameters} height={spot.height} side={spot.side} id={member.id} moving={moving}
+      aloft={aloft} gentle={air.gentle} split={split} />
   );
+  if (useCrayon()) return <CrayonOnSpot drawing={drawing} rectangle={rectangle} stance={model.stance} name={member.id} split={split} grounded={!aloft} />;
+  return <div style={{ position: 'absolute', left: rectangle.x, top: rectangle.y, filter: AMBIENT_LIGHT }}>{drawing}</div>;
 };
 
 const airOf = ({ stage, ground }: CharactersProps): Air => ({ ground, gentle: stage.clock.mode === 'gentle' });

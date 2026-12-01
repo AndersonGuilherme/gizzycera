@@ -9,9 +9,11 @@ import { Frame } from '../../src/domain/values/Time.ts';
 import { previewState } from '../../src/presentation/remotion/previewState.ts';
 import type { CastMember } from '../../src/presentation/scenes/SceneRegistry.ts';
 import { ScenarioView } from '../../src/presentation/scenes/scenario/ScenarioView.tsx';
+import type { Drawing } from '../../src/domain/series/Series.ts';
+import { DrawingStyle } from '../../src/presentation/drawing/crayon/DrawingStyle.tsx';
 
-/** A scenario as it is on screen in one frame: its scene (with the beats up to then), the camera's clock, the frame and the shot (if any). */
-export type ScenarioOnScreen = Readonly<{ scene: ScenarioScene; cast: readonly CastMember[]; aspect: string; frame: number; camera: CameraClock; shot?: FramingData }>;
+/** A scenario as it is on screen in one frame: its scene (with the beats up to then), the camera's clock, the frame, the shot (if any) and the drawing (absent: chalk). */
+export type ScenarioOnScreen = Readonly<{ scene: ScenarioScene; cast: readonly CastMember[]; aspect: string; frame: number; camera: CameraClock; shot?: FramingData; drawing?: Drawing }>;
 
 // Remotion's hooks (useCurrentFrame) outside a composition: allowed, on a timeline with no composition (frame 0).
 const TIMELINE = { frame: {}, isPlaying: () => false, isInsideFreeze: false, audioAndVideoTags: { current: [] } };
@@ -31,7 +33,9 @@ export const scenarioMarkup = (view: ScenarioOnScreen): string =>
   renderToStaticMarkup(
     <Internals.CanUseRemotionHooksProvider>
       <Internals.TimelineContext.Provider value={TIMELINE}>
-        <Scenario view={view} />
+        <DrawingStyle.Provider value={view.drawing ?? 'chalk'}>
+          <Scenario view={view} />
+        </DrawingStyle.Provider>
       </Internals.TimelineContext.Provider>
     </Internals.CanUseRemotionHooksProvider>,
   );
