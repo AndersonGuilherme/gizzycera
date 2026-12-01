@@ -3,7 +3,7 @@
 import { defaultVoiceStyle } from '../cast/voiceStyles.ts';
 import type { Expression, Pose } from '../cast/PoseAndExpression.ts';
 import type { Language } from '../values/Language.ts';
-import { hintsBeside, type Hint } from './directionAxes.ts';
+import { hintsBeside, type Hint, type PunctuationHint } from './directionAxes.ts';
 
 type Code = ReturnType<Language['code']>;
 type Spoken = Readonly<{ text(): string; expression(): Expression | undefined; pose(): Pose | undefined; direction?(): string | undefined }>;
@@ -12,7 +12,8 @@ type Spoken = Readonly<{ text(): string; expression(): Expression | undefined; p
  * also asks it for a lively pace.
  */
 export type Speaker = Readonly<{ style?: string; personality?: string; paced?: boolean }>;
-type Words = Readonly<{ expressions: Partial<Record<Expression, string>>; poses: Partial<Record<Pose, string>>; question: string; exclamation: string; hesitation: string; lead: string; also: string; like: string; paced: string }>;
+type Words = Readonly<{ expressions: Partial<Record<Expression, string>>; poses: Partial<Record<Pose, string>>; lead: string; also: string; like: string; paced: string }> &
+  Readonly<Record<PunctuationHint, string>>;
 
 const WORDS: Readonly<Record<Code, Words>> = {
   'pt-BR': {
@@ -43,18 +44,19 @@ function punctuationHints(text: string, words: Words, paced: boolean): Hint[] {
   const trimmed = text.trim();
   if (trimmed.endsWith('?')) return [{ source: 'question', text: words.question }];
   const hesitates = !paced && /\.\.\.|…/.test(trimmed);
-  const hints = [/!/.test(trimmed) && { source: 'exclamation', text: words.exclamation }, hesitates && { source: 'hesitation', text: words.hesitation }];
-  return hints.filter((hint): hint is Hint => Boolean(hint));
+  const hints: Hint[] = [{ source: 'exclamation', text: /!/.test(trimmed) ? words.exclamation : '' }, { source: 'hesitation', text: hesitates ? words.hesitation : '' }];
+  return hints.filter((hint) => hint.text !== '');
 }
 
 // The hint a table gives an expression or a pose, if any.
-function felt(source: string | undefined, table: Readonly<Partial<Record<string, string>>>): Hint[] {
+const felt = (source: string | undefined, table: Readonly<Partial<Record<string, string>>>): string[] => {
   const text = source === undefined ? undefined : table[source];
-  return source !== undefined && text ? [{ source, text }] : [];
-}
+  return text ? [text] : [];
+};
 
-function hintsOf(line: Spoken, words: Words, paced: boolean): Hint[] {
-  return [...felt(line.expression(), words.expressions), ...felt(line.pose(), words.poses), ...punctuationHints(line.text(), words, paced)];
+function hintsOf(line: Spoken, words: Words, paced: boolean): string[] {
+  const punctuation = punctuationHints(line.text(), words, paced).map((hint) => hint.text);
+  return [...felt(line.expression(), words.expressions), ...felt(line.pose(), words.poses), ...punctuation];
 }
 
 function baseStyle(speaker: Speaker, language: Language, words: Words): string {
@@ -65,25 +67,28 @@ function baseStyle(speaker: Speaker, language: Language, words: Words): string {
 
 const trimmed = (style: string): string => style.replace(/[.\s]+$/u, '');
 
-// With a direction, it leads; the line's own hints that do not speak to the same sides follow it.
-function directed(base: string, direction: string, { words, hints, language }: Readonly<{ words: Words; hints: readonly Hint[]; language: Language }>): string {
-  const beside = hintsBeside(hints, direction, language).map((hint) => hint.text);
-  const also = beside.length ? ` ${words.also} ${beside.join(', ')}.` : '';
-  return `${trimmed(base)}. ${words.lead} ${trimmed(direction)}.${also}`;
+type Directed = Readonly<{ line: Spoken; direction: string; words: Words; language: Language }>;
+
+// With a direction, it leads right after the character's own style (no lively-pace phrase: the direction sets the pace,
+// and a paced project's pace target still speeds the line); only a rising question it says nothing about follows it.
+function directed(character: string, { line, direction, words, language }: Directed): string {
+  const question = hintsBeside(punctuationHints(line.text(), words, false), direction, language).map((hint) => hint.text);
+  const also = question.length ? ` ${words.also} ${question.join(', ')}.` : '';
+  return `${trimmed(character)}. ${words.lead} ${trimmed(direction)}.${also}`;
 }
 
 /**
- * The style instruction of a line: the character's, with the line's direction (when it has one) and its hints after
- * it. A paced speaker's style also asks for a lively pace; unpaced and undirected, the style is exactly as it always was.
+ * The style instruction of a line: the character's, then the line's direction when it has one, or else its hints. A
+ * paced speaker's undirected style also asks for a lively pace; unpaced and undirected, it is exactly as it always was.
  */
 export function deliveryStyle(line: Spoken, speaker: Speaker, language: Language): string {
   const words = WORDS[language.code()];
   const character = baseStyle(speaker, language, words);
+  const direction = line.direction?.();
+  if (direction !== undefined) return directed(character, { line, direction, words, language });
   const base = speaker.paced === true ? `${trimmed(character)}, ${words.paced}` : character;
   const hints = hintsOf(line, words, speaker.paced === true);
-  const direction = line.direction?.();
-  if (direction !== undefined) return directed(base, direction, { words, hints, language });
-  return hints.length ? `${trimmed(base)}. ${words.lead} ${hints.map((hint) => hint.text).join(', ')}.` : base;
+  return hints.length ? `${trimmed(base)}. ${words.lead} ${hints.join(', ')}.` : base;
 }
 
 const FASTER: ReadonlySet<Expression | undefined> = new Set(['excited', 'angry', 'scared', 'surprised']);

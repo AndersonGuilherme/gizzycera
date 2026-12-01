@@ -24,8 +24,8 @@ const SIDES = [-1, 1] as const;
 // Face units (head radius 100) in rig units.
 const FACE_UNIT = HEAD.radius / 100;
 
-/** A small nose dot (raised by `noseLift`, face units), the optional cheeks and freckles. */
-const Details: FC<Readonly<{ look: Look; noseLift: number }>> = ({ look, noseLift }) => {
+/** A small nose dot (raised by `noseLift`, face units; none when the face is buried in an arm), the optional cheeks and freckles. */
+const Details: FC<Readonly<{ look: Look; noseLift: number; buried?: boolean }>> = ({ look, noseLift, buried }) => {
   const skin = skinOf(look);
   return (
     <g>
@@ -35,22 +35,23 @@ const Details: FC<Readonly<{ look: Look; noseLift: number }>> = ({ look, noseLif
       {look.freckles && SIDES.flatMap((side) => FRECKLES.map(([x, y]) => (
         <circle key={`${side}${x}${y}`} cx={HEAD.x + side * (CHEEKS.x + x)} cy={CHEEKS.y + y} r={2.6} fill={skin.line} opacity={0.45} />
       )))}
-      <ellipse cx={HEAD.x} cy={NOSE.y + noseLift * FACE_UNIT} rx={NOSE.radiusX} ry={NOSE.radiusY} fill={skin.line} opacity={0.55} />
+      {!buried && <ellipse cx={HEAD.x} cy={NOSE.y + noseLift * FACE_UNIT} rx={NOSE.radiusX} ry={NOSE.radiusY} fill={skin.line} opacity={0.55} />}
     </g>
   );
 };
 
-/** Eyes, brows and mouth from the domain geometry of the state's expression, plus the nose and cheeks (no mouth when the pose hides it). */
+/** Eyes, brows and mouth from the domain geometry of the state's expression, plus the nose and cheeks (no mouth or nose when the pose buries the face in an arm). */
 export const Face: FC<Readonly<{ state: CharacterState; look: Look }>> = ({ state, look }) => {
   const face = FaceGeometry.for(state.expression());
+  const buried = ArmGeometry.for(state.pose()).buriesFace === true;
   const eyes = Species.eyes(look.species, FaceGeometry.eyes(state.expression(), state.gaze(), state.eyeClosure()));
   return (
     <g>
-      <Details look={look} noseLift={face.noseLift ?? 0} />
+      <Details look={look} noseLift={face.noseLift ?? 0} buried={buried} />
       <Eyes eyes={eyes} look={look} />
       {look.glasses && <Glasses look={look} />}
       <Brows pair={face.brows} look={look} />
-      {!ArmGeometry.for(state.pose()).hidesMouth && <Mouth state={state} look={look} />}
+      {!buried && <Mouth state={state} look={look} />}
       {face.sweat && <Sweat />}
     </g>
   );

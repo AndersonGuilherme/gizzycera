@@ -13,7 +13,7 @@ test('a direction is the primary instruction of the line, right after the charac
   assert.equal(style, 'Fale em português do Brasil, com voz doce e tímida. Nesta fala: desanimado, evitando olhar para a Nina; pequena pausa antes.');
 });
 
-test('the expression and pose hints a direction does not speak to are added after it', () => {
+test('after a direction only the rising question of a line ending in "?" follows; the pose hint does not', () => {
   const style = deliveryStyle(line('Mesmo se eu espirrar?', { direction: 'inseguro, mas começando a recuperar a esperança', pose: 'shrug' }), fofo, Language.PORTUGUESE);
   assert.equal(style, 'Fale em português do Brasil, com voz doce e tímida. Nesta fala: inseguro, mas começando a recuperar a esperança. Também: perguntando, com curiosidade, subindo o tom no fim.');
 });
@@ -32,4 +32,21 @@ test('a hint never contradicts the direction: no "baixinho" when the direction i
 test('without a direction the style is exactly as before', () => {
   assert.equal(deliveryStyle(line('Psiu! O meu espirro derruba tudo.', { pose: 'hands-on-mouth', expression: 'worried' }), fofo, Language.PORTUGUESE),
     'Fale em português do Brasil, com voz doce e tímida. Nesta fala: com preocupação, baixinho, como quem conta um segredo, com ênfase.');
+});
+
+test('a paced speaker with a direction gets no lively-pace phrase: the direction sets the pace (the pace target still speeds it)', () => {
+  const style = deliveryStyle(line('Eu só atrapalho todo mundo.', { direction: 'voz baixa, triste, quase desistindo' }), { ...fofo, paced: true }, Language.PORTUGUESE);
+  assert.equal(style, 'Fale em português do Brasil, com voz doce e tímida. Nesta fala: voz baixa, triste, quase desistindo.');
+  assert.doesNotMatch(deliveryStyle(line('Fine.', { direction: 'deflated' }), { paced: true }, Language.ENGLISH), /lively/);
+});
+
+test('under a direction no expression or pose hint is added, nor the emphasis; only the rising question, unless the direction speaks of it', () => {
+  const happy = line('Ainda bem! Eu gosto de você!', { expression: 'excited', pose: 'celebrate', direction: 'carinhosa, suave e sincera' });
+  assert.equal(deliveryStyle(happy, fofo, Language.PORTUGUESE), 'Fale em português do Brasil, com voz doce e tímida. Nesta fala: carinhosa, suave e sincera.');
+  const looking = line('Olha ali!', { expression: 'happy', pose: 'hands-on-mouth', direction: 'olhando para a Nina' });
+  assert.equal(deliveryStyle(looking, fofo, Language.PORTUGUESE), 'Fale em português do Brasil, com voz doce e tímida. Nesta fala: olhando para a Nina.');
+  const asked = line('Você vem?', { direction: 'perguntando baixinho, sem subir o tom' });
+  assert.doesNotMatch(deliveryStyle(asked, fofo, Language.PORTUGUESE), /subindo o tom no fim/);
+  const plain = line('Você vem?', { expression: 'worried', direction: 'esperançoso' });
+  assert.equal(deliveryStyle(plain, fofo, Language.PORTUGUESE), 'Fale em português do Brasil, com voz doce e tímida. Nesta fala: esperançoso. Também: perguntando, com curiosidade, subindo o tom no fim.');
 });

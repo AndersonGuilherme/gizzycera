@@ -23,6 +23,7 @@ import { contactRule, contactWarningRule } from './check/contactRules.ts';
 import { contactTimingErrors, contactTimingWarnings } from './check/contactTimingRules.ts';
 import { contactTextCoverRule } from './check/contactFaceRules.ts';
 import { gaugeRule } from './check/gaugeRules.ts';
+import { performedLineRule } from './check/performedLineRules.ts';
 import { episodeBlocksRule, outsideLinesRule, partChangedRule, partLengthRule, partStartRule } from './check/episodeRules.ts';
 import { cutsOffWarningRule, shotErrorRule, shotWarningRule } from './check/shotRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
@@ -73,7 +74,7 @@ export class CheckProject {
         handlingBeforeEntranceRule, cutsOffWarningRule, ...musicRules.warnings, contactWarningRule, contactTimingWarnings(stage),
         partLengthRule, partChangedRule, episodeBlocksRule, outsideLinesRule, crowdBeatRule,
       ],
-      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies)],
+      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies), performedLineRule],
     };
   }
 

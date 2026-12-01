@@ -28,7 +28,7 @@ const Tilted: FC<Readonly<{ tilt: number; dip?: number; children: ReactNode }>> 
 const HeadAndFace: FC<BodyProps> = ({ state, look }) => (
   <g>
     <Head look={look} />
-    <SpeciesHead look={look} layer="front" />
+    <SpeciesHead look={look} layer="front" buried={ArmGeometry.for(state.pose()).buriesFace} />
     <FacialHair look={look} />
     <Hair look={look} layer="front" />
     <Headwear look={look} layer="front" />

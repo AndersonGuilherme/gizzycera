@@ -6,11 +6,14 @@ import { skinOf, type Look } from '../parameters.ts';
 import { SPECIES_OVERLAYS } from './speciesOverlays.ts';
 import type { OverlayProps } from './SpeciesOverlay.ts';
 
-/** The species' features on one layer of the head (ears, stitches, bandages, antennae…), painted by the species. */
-export const SpeciesHead: FC<Readonly<{ look: Look; layer: HeadLayer }>> = ({ look, layer }) => {
+/**
+ * The species' features on one layer of the head (ears, stitches, bandages, antennae…), painted by the species; a face
+ * buried in an arm leaves its nose out.
+ */
+export const SpeciesHead: FC<Readonly<{ look: Look; layer: HeadLayer; buried?: boolean }>> = ({ look, layer, buried }) => {
   const paints = SPECIES_OVERLAYS[look.species].paints?.(look) ?? {};
   const fallback: Paint = { fill: skinOf(look).base };
-  const parts = Species.parts(look.species, look.headShape);
+  const parts = Species.parts(look.species, look.headShape).filter(({ role }) => !buried || role !== 'nose');
   return <HeadParts parts={parts} layer={layer} look={look} paint={(role) => paints[role] ?? fallback} group="species" />;
 };
 
