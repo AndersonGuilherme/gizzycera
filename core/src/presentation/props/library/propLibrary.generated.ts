@@ -4730,6 +4730,177 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     }
   },
   {
+    "id": "string-tangle",
+    "names": {
+      "pt-BR": "linhas emboladas",
+      "en": "tangled strings"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "linha",
+        "nó",
+        "emaranhado",
+        "pipa"
+      ],
+      "en": [
+        "string",
+        "knot",
+        "tangle",
+        "kite"
+      ]
+    },
+    "size": 0.55,
+    "ground": {
+      "x": 105,
+      "y": 134
+    },
+    "pivot": {
+      "x": 105,
+      "y": 80
+    },
+    "cover": {
+      "x": 91,
+      "y": 72,
+      "width": 28,
+      "height": 17
+    },
+    "anchors": {
+      "knot": {
+        "x": 105,
+        "y": 80
+      }
+    },
+    "colors": {
+      "string": "#e7d9be"
+    },
+    "motions": {
+      "sway": {}
+    },
+    "layer": "behind",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 210,
+      "height": 138
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M5,37 C37,44 66,48 88,75 C105,96 132,86 120,72 C108,59 88,76 101,87 C116,100 140,103 149,127",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M20,17 C42,41 60,62 91,78 C112,90 132,79 116,69 C103,61 82,72 92,85 C98,94 112,102 108,134",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M41,8 C50,37 79,50 96,75 C111,95 134,93 131,79 C127,65 108,69 100,81 C91,95 68,103 65,123",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M68,15 C72,41 89,55 104,76 C119,97 90,100 81,85 C71,67 94,61 108,72 C119,81 115,96 128,113",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M89,5 C86,30 91,50 109,76 C122,93 102,97 96,86 C87,70 113,66 126,75 C139,84 151,68 157,52 C164,33 179,23 191,17",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M108,4 C103,27 113,45 106,65 C100,88 77,92 80,77 C83,61 111,74 116,87 C122,104 89,109 87,131",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M129,11 C123,34 121,54 115,73 C109,94 84,96 87,82 C90,70 113,68 123,79 C133,89 141,98 154,94",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M151,6 C146,31 133,48 118,64 C99,84 115,99 127,87 C137,78 124,68 110,73 C91,80 68,88 54,79",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M172,10 C160,30 146,43 132,63 C122,78 110,92 97,88 C85,85 91,69 105,70",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        },
+        {
+          "d": "M205,38 C181,41 154,59 137,70 C120,81 106,72 99,77 C92,83 103,94 114,91",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2.4
+          }
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
     "id": "table",
     "names": {
       "pt-BR": "mesa",

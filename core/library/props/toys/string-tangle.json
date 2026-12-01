@@ -1,0 +1,40 @@
+{
+  "id": "string-tangle",
+  "names": {
+    "pt-BR": "linhas emboladas",
+    "en": "tangled strings"
+  },
+  "group": "toys",
+  "tags": {
+    "pt-BR": ["linha", "nó", "emaranhado", "pipa"],
+    "en": ["string", "knot", "tangle", "kite"]
+  },
+  "size": 0.55,
+  "ground": {
+    "x": 105,
+    "y": 134
+  },
+  "cover": {
+    "x": 91,
+    "y": 72,
+    "width": 28,
+    "height": 17
+  },
+  "anchors": {
+    "knot": {
+      "x": 105,
+      "y": 80
+    }
+  },
+  "colors": {
+    "string": "#e7d9be"
+  },
+  "motions": {
+    "sway": {}
+  },
+  "layer": "behind",
+  "pivot": {
+    "x": 105,
+    "y": 80
+  }
+}
