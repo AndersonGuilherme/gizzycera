@@ -10,8 +10,11 @@ export type EpisodeSaves = Readonly<{
   script: Pick<GizzyApi['script'], 'save' | 'check'>;
   episode: Pick<GizzyApi['episode'], 'save'>;
 }>;
-/** A script and the episode that goes with it (none for the kinds that write no episode). */
-export type LandedEpisode = Readonly<{ script: ScriptJson; episode?: unknown }>;
+/**
+ * A script and the episode that goes with it (none for the kinds that write no episode); without the script, only the
+ * episode is written (the script on disk is the autosave's, newer).
+ */
+export type LandedEpisode = Readonly<{ script?: ScriptJson; episode?: unknown }>;
 /** `failure`: why the episode was not saved, in one line; `report`: the check made after it was. */
 export type EpisodeSaved = Readonly<{ failure: string | null; report: EditorReport | null }>;
 
@@ -21,7 +24,7 @@ const failed = (failure: string): EpisodeSaved => ({ failure, report: null });
 /** Saves the script, then its episode, then checks the project again. */
 export async function savedEpisode(api: EpisodeSaves, folder: string, landed: LandedEpisode): Promise<EpisodeSaved> {
   if (landed.episode === undefined) return NOTHING;
-  await api.script.save(folder, landed.script);
+  if (landed.script) await api.script.save(folder, landed.script);
   const episode = await api.episode.save(folder, landed.episode);
   if (!episode.ok) return failed([episode.failure.message, ...episode.failure.details].join(' '));
   const report = await api.script.check(folder);

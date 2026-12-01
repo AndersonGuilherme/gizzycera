@@ -67,6 +67,7 @@
   "scriptAi.applied.blocks.other": "The AI wrote the hook, the title card and the closing ({count} lines).",
   "scriptAi.episodeSaveFailed": "episode.json was not saved: {reason}",
   "scriptAi.episodeUnread": "Could not read episode.json: {reason}. The AI checks the episode again before writing.",
+  "scriptAi.episodeBeforeUnread": "Could not keep the episode.json from before ({reason}): undoing this step brings the script back, not the episode.",
   "scriptAi.undo": "Undo",
   "scriptAi.dismiss": "Close the notice",
   "scriptAi.tryAgain": "Change the request",

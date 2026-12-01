@@ -1,11 +1,10 @@
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import type { ScriptEstimate } from '../../shared/projects.ts';
 import type { ScriptJson } from '../../shared/script.ts';
 import { EPISODE_KINDS, type RevisedScript, type RevisionRequest } from '../../shared/scriptAi.ts';
 import { GenerationFailure, type RevisionJob, type TextProviderName } from '../ports/ScriptCore.ts';
 import { translate } from '../text.ts';
 import { coreCost, coreGeneration, coreRevision, coreScript, coreText } from './coreModules.ts';
+import { episodeBeforeOf, type EpisodeBefore } from './episodeBefore.ts';
 import { RehearsalTextProvider } from './rehearsal/RehearsalTextProvider.ts';
 import { singleKey } from './singleKey.ts';
 
@@ -33,14 +32,11 @@ export async function revisionEstimate(request: RevisionRequest, provider: TextP
   return { provider, model, firstCall: firstCall.dollars() ?? null, maximum: maximum.dollars() ?? null, calls: repairs + 1, repairs };
 }
 
-// episode.json as it is on disk before a part or the blocks (the window writes it back when that step is undone).
-async function episodeOnDisk(request: RevisionRequest): Promise<unknown> {
-  if (!EPISODE_KINDS.includes(request.revision.kind)) return undefined;
-  return readFile(join(request.folder, 'episode.json'), 'utf8').then((text): unknown => JSON.parse(text)).catch(() => undefined);
-}
+// episode.json before a part or the blocks (the window writes it back when that step is undone), or why it was not kept.
+const episodeOnDisk = (request: RevisionRequest): Promise<EpisodeBefore> => (EPISODE_KINDS.includes(request.revision.kind) ? episodeBeforeOf(request.folder) : Promise.resolve({}));
 
-// The new episode of a part or the blocks, with the one before it when there was one.
-const episodeEntry = (episode: unknown, before: unknown) => (episode === undefined ? {} : { episode, ...(before === undefined ? {} : { episodeBefore: before }) });
+// The new episode of a part or the blocks, with the one before it (or why there is none).
+const episodeEntry = (episode: unknown, before: EpisodeBefore) => (episode === undefined ? {} : { episode, ...before });
 
 const isGenerationError = (error: unknown): error is Error & { problems: readonly string[]; draft: string } =>
   error instanceof Error && error.name === 'ScriptGenerationError';

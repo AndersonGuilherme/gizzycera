@@ -67,6 +67,7 @@
   "scriptAi.applied.blocks.other": "A IA escreveu o gancho, a abertura e o fecho ({count} falas).",
   "scriptAi.episodeSaveFailed": "O episode.json não foi salvo: {reason}",
   "scriptAi.episodeUnread": "Não deu para ler o episode.json: {reason}. A IA confere o episódio de novo antes de escrever.",
+  "scriptAi.episodeBeforeUnread": "Não deu para guardar o episode.json de antes ({reason}): desfazer este passo volta o roteiro, mas não o episódio.",
   "scriptAi.undo": "Desfazer",
   "scriptAi.dismiss": "Fechar o aviso",
   "scriptAi.tryAgain": "Mudar o pedido",

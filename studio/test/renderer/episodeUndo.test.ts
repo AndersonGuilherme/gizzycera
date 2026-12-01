@@ -68,3 +68,63 @@ test('nothing landed: following the script saves nothing; a step without the epi
   await undo.follow(BEFORE);
   assert.deepEqual(saved, [PART.after.episode]);
 });
+
+// Steps one after another: each one's "before" is the script and the episode.json the one before it left.
+const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
+const BLOCKS_AFTER_PART = {
+  before: clone(PART.after),
+  after: {
+    script: { ...BEFORE, lines: [line('05'), line('06'), ...PART.after.script.lines, line('07')] },
+    episode: { ...PART.after.episode, blocks: { hook: { from: '05', to: '05' }, title: { from: '06', to: '06' }, closing: { from: '07', to: '07' } } },
+  },
+};
+const SECOND_PART = {
+  before: clone(PART.after),
+  after: {
+    script: { ...BEFORE, lines: [...PART.after.script.lines, line('08'), line('09')] },
+    episode: { ...PART.after.episode, parts: [...PART.after.episode.parts, { id: 'part-3', from: '08', to: '09', status: 'draft' }] },
+  },
+};
+
+for (const [name, second] of [['a part, then the blocks', BLOCKS_AFTER_PART], ['two parts in a row', SECOND_PART]] as const) {
+  test(`${name}: undo, undo writes the first episode back; redo, redo the last one (every step, not only the last)`, async () => {
+    const { undo, saved } = setup();
+    await undo.land(PART);
+    await undo.follow(copy(PART.after.script));
+    await undo.land(second);
+    await undo.follow(copy(second.after.script));
+    await undo.follow(copy(second.before.script));
+    assert.deepEqual(saved.at(-1), PART.after.episode, 'first undo: the episode of the first step');
+    await undo.follow(copy(PART.before.script));
+    assert.deepEqual(saved.at(-1), PART.before.episode, 'second undo: the episode before both steps');
+    await undo.follow(copy(PART.after.script));
+    assert.deepEqual(saved.at(-1), PART.after.episode, 'first redo');
+    await undo.follow(copy(second.after.script));
+    assert.deepEqual(saved.at(-1), second.after.episode, 'second redo: the last episode');
+    assert.equal(saved.length, 6, 'one write per change of episode');
+  });
+}
+
+test('a save waiting in the queue never writes its script over newer typing (only its episode)', async () => {
+  const scripts: number[] = [];
+  const episodes: unknown[] = [];
+  let open: () => void = () => undefined;
+  const gate = new Promise<void>((done) => (open = done));
+  const report = { ok: true as const, value: { errors: [], warnings: [], stages: [] } };
+  const api = {
+    script: { save: async (_folder: string, script: ScriptJson) => (scripts.push(script.lines.length), await gate, report), check: async () => report },
+    episode: { save: async (_folder: string, episode: unknown) => (episodes.push(episode), { ok: true as const, value: true as const }) },
+  };
+  const undo = new EpisodeUndo(api, '/p', () => undefined);
+  const landing = undo.land(PART);
+  void undo.follow(copy(PART.after.script));
+  await new Promise((done) => setImmediate(done));
+  assert.deepEqual(scripts, [PART.after.script.lines.length], 'the landing is saving its script (slowly)');
+  void undo.follow(copy(PART.before.script));
+  const typed = { ...BEFORE, lines: [{ ...line('01'), text: 'digitado depois de desfazer' }, line('02')] };
+  const settled = undo.follow(typed);
+  open();
+  await Promise.all([landing, settled]);
+  assert.deepEqual(scripts, [PART.after.script.lines.length], 'the undo\'s script is not written: the autosave owns the newer one');
+  assert.deepEqual(episodes, [PART.after.episode, PART.before.episode], 'its episode still is (it matches the lines either way)');
+});

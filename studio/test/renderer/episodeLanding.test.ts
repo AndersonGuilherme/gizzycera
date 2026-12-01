@@ -35,3 +35,10 @@ test('undo: the script saved without the part does not load against the old epis
   assert.deepEqual(calls, ['script.save /p 2', 'episode.save /p', 'script.check /p']);
   assert.deepEqual(saved, [EPISODE]);
 });
+
+test('an episode without its script (its script is no longer the editor\'s): only the episode is written, then checked', async () => {
+  const { api, calls, saved } = fakeApi();
+  assert.deepEqual(await savedEpisode(api, '/p', { episode: EPISODE }), { failure: null, report: FRESH });
+  assert.deepEqual(calls, ['episode.save /p', 'script.check /p']);
+  assert.deepEqual(saved, [EPISODE]);
+});

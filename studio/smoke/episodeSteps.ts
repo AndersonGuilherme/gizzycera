@@ -6,6 +6,7 @@
 // keep it from running), the rehearsal AI writes the part and episode.json gets a new draft part.
 import { cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
 import { openLine, replace, type Context } from './scriptSteps.ts';
@@ -17,7 +18,7 @@ const EPISODE = {
   parts: [{ id: 'part-1', from: '003', to: '005', status: 'draft' }, { id: 'part-2', from: '006', to: '009', status: 'draft' }],
 };
 
-type EpisodeFile = { parts: { id: string; from: string; to: string; status: string }[] };
+type EpisodeFile = { parts: { id: string; from: string; to: string; status: string }[]; blocks?: Record<string, unknown> };
 const episodeOf = async (folder: string) => JSON.parse(await readFile(join(folder, 'episode.json'), 'utf8')) as EpisodeFile;
 const scriptIds = async (folder: string) => (JSON.parse(await readFile(join(folder, 'script.json'), 'utf8')) as { lines: { id: string }[] }).lines.map(({ id }) => id);
 const until = async (check: () => Promise<boolean>, what: string, deadline = Date.now() + 60_000): Promise<void> => {
@@ -126,22 +127,46 @@ async function nextPartWithAi({ page, shoot }: Context, folder: string): Promise
   assert.deepEqual((await episodeOf(folder)).parts[2], { id: 'part-3', from: added[0], to: added[1], status: 'draft' });
   assert.equal(await page.evaluate(`document.querySelector('[data-testid="ai-episode-failed"]') === null`), true);
   await shoot(page, 't14-02-parte-escrita');
-  await undoAndRedoThePart(page, folder, { episode: episodeBefore, lines: before.length });
+  await undoAndRedoBothSteps(page, folder, { episode: episodeBefore, lines: before.length });
 }
 
-/** Undo takes the part's lines out and writes episode.json back as it was; redo brings both again. */
-async function undoAndRedoThePart(page: Page, folder: string, before: { episode: EpisodeFile; lines: number }): Promise<void> {
-  const written = await episodeOf(folder);
-  await page.click('[data-testid="undo"]');
-  await until(async () => (await episodeOf(folder)).parts.length === before.episode.parts.length, 'undo: episode.json without the part').catch(async (error: Error) => {
+// Waits until episode.json is `expected` (any key order); else says what the window showed.
+async function untilEpisode(page: Page, folder: string, [expected, what]: readonly [EpisodeFile, string]): Promise<void> {
+  await until(async () => isDeepStrictEqual(await episodeOf(folder), expected), what).catch(async (error: Error) => {
     const shown = await page.evaluate(`document.querySelector('[data-testid="ai-episode-failed"]')?.textContent ?? 'no failure shown'`);
     throw new Error(`${error.message} (${String(shown)}; script lines: ${(await scriptIds(folder)).length})`);
   });
-  assert.deepEqual(await episodeOf(folder), before.episode, 'undo: episode.json as it was before the part');
-  assert.equal((await scriptIds(folder)).length, before.lines, 'undo: the script without the part (saved before its episode)');
+}
+
+/** "Gancho, abertura e fecho" after the part: the blocks are replaced, the closing written. */
+async function blocksAfterThePart(page: Page, folder: string): Promise<EpisodeFile> {
+  await page.click('[data-testid="ai-open"]');
+  await page.until('[data-testid="ai-dialog"] [data-testid="ai-form"]');
+  await page.click('[data-testid="ai-kinds"] [data-kind="blocks"] input');
+  await page.click('[data-testid="ai-estimate"]');
+  await page.until('[data-testid="generate-estimate"] [data-testid="worst-case"]');
+  await page.click('[data-testid="generate-confirm"]');
+  await page.untilText('[data-testid="ai-applied"]', /A IA escreveu o gancho, a abertura e o fecho/);
+  await until(async () => (await episodeOf(folder)).blocks?.closing !== undefined, 'episode.json with the closing');
+  return episodeOf(folder);
+}
+
+/**
+ * Two AI steps (the part, then the blocks), each undone and redone: undo, undo writes back the episode.json from before
+ * both, with the script it went with; redo, redo the blocks' one.
+ */
+async function undoAndRedoBothSteps(page: Page, folder: string, original: { episode: EpisodeFile; lines: number }): Promise<void> {
+  const afterPart = await episodeOf(folder);
+  const afterBlocks = await blocksAfterThePart(page, folder);
+  await page.click('[data-testid="undo"]');
+  await untilEpisode(page, folder, [afterPart, 'undo: the episode of the part']);
+  await page.click('[data-testid="undo"]');
+  await untilEpisode(page, folder, [original.episode, 'undo, undo: episode.json as it was before both steps']);
+  await until(async () => (await scriptIds(folder)).length === original.lines, 'undo, undo: the script without the part');
   await page.click('[data-testid="redo"]');
-  await until(async () => (await episodeOf(folder)).parts.length === 3, 'redo: episode.json with the part again');
-  assert.deepEqual(await episodeOf(folder), written);
+  await untilEpisode(page, folder, [afterPart, 'redo: the part again']);
+  await page.click('[data-testid="redo"]');
+  await untilEpisode(page, folder, [afterBlocks, 'redo, redo: the blocks again']);
   assert.equal(await page.evaluate(`document.querySelector('[data-testid="ai-episode-failed"]') === null`), true);
 }
 

@@ -48,3 +48,10 @@ test('the kinds without an episode never save one', () => {
     assert.equal(applied.length, 1);
   }
 });
+
+test('when the episode before could not be kept, the step has no undo side and the notice says so', () => {
+  const { steps, applied } = run({ kind: 'part' }, { script: LONGER, episode: AFTER, episodeBeforeProblem: 'Não deu para guardar o episode.json de antes', repairs: 0, calls: 1 });
+  assert.deepEqual(steps, [{ after: { script: LONGER, episode: AFTER } }]);
+  assert.equal(applied[0]!.warning, 'Não deu para guardar o episode.json de antes');
+  assert.equal(run({ kind: 'continue', count: 1 }, { script: LONGER, repairs: 0, calls: 1 }).applied[0]!.warning, undefined);
+});
