@@ -1,7 +1,7 @@
 import type { CatalogItem, CatalogNames } from '../../application/ports/Catalog.ts';
 import type { Mood, MusicTrack } from '../../domain/music/MusicTrack.ts';
 import type { SoundEffect } from '../../domain/script/Line.ts';
-import { KITE_NOTES, type KiteNote } from '../../domain/sound/SoundEffectIds.ts';
+import { BELL_SOUNDS, FOLEY_SOUNDS, KITE_NOTES, type KiteNote } from '../../domain/sound/SoundEffectIds.ts';
 import { nameOr } from './catalogNames.ts';
 
 // The catalog's names of the sounds and the music moods, in both languages. The typed tables do not compile when a
@@ -17,13 +17,20 @@ const SOUND_NAMES: Readonly<Record<SoundEffect, CatalogNames>> = {
   'gong': names('gongo', 'gong'), 'rimshot': names('ba-dum-tss', 'ba-dum-tss'), 'drumroll': names('rufar de tambor', 'drum roll'),
   'sneeze-tiny': names('espirro pequenininho', 'tiny sneeze'), 'sneeze-small': names('espirro pequeno', 'small sneeze'),
   'sneeze-big': names('espirro enorme', 'big sneeze'), 'whoosh-gust': names('rajada de vento', 'gust of wind'), ...KITE_NOTE_NAMES,
+  'bell-near': names('sino perto', 'near bell'), 'bell-far': names('sino ao longe', 'far bell'),
+  'bell-prime': names('sino da prima (amanhecer)', 'prime bell (dawn)'), 'bell-sext': names('sino da sexta (meio-dia)', 'sext bell (noon)'),
+  'plastic-crackle': names('plástico amassando', 'plastic crackle'), 'laughter-offscreen': names('risadas ao longe', 'laughter offscreen'),
+  'flame-blow': names('sopro na chama', 'blowing on a flame'), 'press-creak': names('ranger da prensa', 'press creak'),
+  'air-whistle': names('assobio de ar', 'air whistle'), 'door-knock': names('batidas na porta', 'door knocks'),
 };
 // The group of each sound that is not a cue.
 const GROUPS: Readonly<Partial<Record<SoundEffect, string>>> = {
   ...Object.fromEntries(['boing', 'coin', 'notify', 'gong', 'rimshot', 'drumroll', 'sneeze-tiny', 'sneeze-small', 'sneeze-big'].map((sound) => [sound, 'comedy'])),
   ...Object.fromEntries(KITE_NOTES.map((sound) => [sound, 'notes'])), 'whoosh-gust': 'nature',
+  ...Object.fromEntries(BELL_SOUNDS.map((sound) => [sound, 'bells'])), ...Object.fromEntries(FOLEY_SOUNDS.map((sound) => [sound, 'foley'])),
 };
-const SOUND_GROUP_NAMES = { cues: names('sinais', 'cues'), comedy: names('comédia', 'comedy'), notes: names('notas', 'notes'), nature: names('natureza', 'nature') };
+const SOUND_GROUP_NAMES = { cues: names('sinais', 'cues'), comedy: names('comédia', 'comedy'), notes: names('notas', 'notes'), nature: names('natureza', 'nature'),
+  bells: names('sinos', 'bells'), foley: names('ambiente e objetos', 'foley') };
 
 const MOOD_NAMES: Readonly<Record<Mood, CatalogNames>> = {
   happy: names('alegre', 'happy'), playful: names('brincalhona', 'playful'), curious: names('curiosa', 'curious'),

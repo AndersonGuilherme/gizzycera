@@ -6414,6 +6414,122 @@
   },
   {
     "kind": "sound",
+    "id": "bell-far",
+    "names": {
+      "pt-BR": "sino ao longe",
+      "en": "far bell"
+    },
+    "group": "bells",
+    "groupNames": {
+      "pt-BR": "sinos",
+      "en": "bells"
+    },
+    "tags": {
+      "pt-BR": [
+        "sino ao longe",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "far bell",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/bell-far.mp3?v=dc90420a86"
+  },
+  {
+    "kind": "sound",
+    "id": "bell-near",
+    "names": {
+      "pt-BR": "sino perto",
+      "en": "near bell"
+    },
+    "group": "bells",
+    "groupNames": {
+      "pt-BR": "sinos",
+      "en": "bells"
+    },
+    "tags": {
+      "pt-BR": [
+        "sino perto",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "near bell",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/bell-near.mp3?v=1ab1edea75"
+  },
+  {
+    "kind": "sound",
+    "id": "bell-prime",
+    "names": {
+      "pt-BR": "sino da prima (amanhecer)",
+      "en": "prime bell (dawn)"
+    },
+    "group": "bells",
+    "groupNames": {
+      "pt-BR": "sinos",
+      "en": "bells"
+    },
+    "tags": {
+      "pt-BR": [
+        "sino da prima (amanhecer)",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "prime bell (dawn)",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/bell-prime.mp3?v=3cb2579c9d"
+  },
+  {
+    "kind": "sound",
+    "id": "bell-sext",
+    "names": {
+      "pt-BR": "sino da sexta (meio-dia)",
+      "en": "sext bell (noon)"
+    },
+    "group": "bells",
+    "groupNames": {
+      "pt-BR": "sinos",
+      "en": "bells"
+    },
+    "tags": {
+      "pt-BR": [
+        "sino da sexta (meio-dia)",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "sext bell (noon)",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/bell-sext.mp3?v=9f228c3be9"
+  },
+  {
+    "kind": "sound",
     "id": "boing",
     "names": {
       "pt-BR": "boing de mola",
@@ -6875,6 +6991,180 @@
     "licence": "own",
     "source": "Gizzycera",
     "audio": "audio/whoosh.mp3?v=28ab749648"
+  },
+  {
+    "kind": "sound",
+    "id": "air-whistle",
+    "names": {
+      "pt-BR": "assobio de ar",
+      "en": "air whistle"
+    },
+    "group": "foley",
+    "groupNames": {
+      "pt-BR": "ambiente e objetos",
+      "en": "foley"
+    },
+    "tags": {
+      "pt-BR": [
+        "assobio de ar",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "air whistle",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/air-whistle.mp3?v=4e9f06fca8"
+  },
+  {
+    "kind": "sound",
+    "id": "door-knock",
+    "names": {
+      "pt-BR": "batidas na porta",
+      "en": "door knocks"
+    },
+    "group": "foley",
+    "groupNames": {
+      "pt-BR": "ambiente e objetos",
+      "en": "foley"
+    },
+    "tags": {
+      "pt-BR": [
+        "batidas na porta",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "door knocks",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/door-knock.mp3?v=411e2fc10c"
+  },
+  {
+    "kind": "sound",
+    "id": "flame-blow",
+    "names": {
+      "pt-BR": "sopro na chama",
+      "en": "blowing on a flame"
+    },
+    "group": "foley",
+    "groupNames": {
+      "pt-BR": "ambiente e objetos",
+      "en": "foley"
+    },
+    "tags": {
+      "pt-BR": [
+        "sopro na chama",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "blowing on a flame",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/flame-blow.mp3?v=bcb557afc3"
+  },
+  {
+    "kind": "sound",
+    "id": "laughter-offscreen",
+    "names": {
+      "pt-BR": "risadas ao longe",
+      "en": "laughter offscreen"
+    },
+    "group": "foley",
+    "groupNames": {
+      "pt-BR": "ambiente e objetos",
+      "en": "foley"
+    },
+    "tags": {
+      "pt-BR": [
+        "risadas ao longe",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "laughter offscreen",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/laughter-offscreen.mp3?v=baa1506238"
+  },
+  {
+    "kind": "sound",
+    "id": "plastic-crackle",
+    "names": {
+      "pt-BR": "plástico amassando",
+      "en": "plastic crackle"
+    },
+    "group": "foley",
+    "groupNames": {
+      "pt-BR": "ambiente e objetos",
+      "en": "foley"
+    },
+    "tags": {
+      "pt-BR": [
+        "plástico amassando",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "plastic crackle",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/plastic-crackle.mp3?v=159a386fb1"
+  },
+  {
+    "kind": "sound",
+    "id": "press-creak",
+    "names": {
+      "pt-BR": "ranger da prensa",
+      "en": "press creak"
+    },
+    "group": "foley",
+    "groupNames": {
+      "pt-BR": "ambiente e objetos",
+      "en": "foley"
+    },
+    "tags": {
+      "pt-BR": [
+        "ranger da prensa",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "press creak",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/press-creak.mp3?v=1d481cecbb"
   },
   {
     "kind": "sound",

@@ -202,6 +202,76 @@
       "source": "synthesized by gizzy sounds (core/src/domain/sound/windSounds.ts)",
       "licence": "own",
       "sha256": "48d1cd681e7a644ffd58aaf9f60dcf41d9201fef94c3bc7d7547e7d9535e62e9"
+    },
+    {
+      "id": "bell-near",
+      "file": "bell-near.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/bellSounds.ts)",
+      "licence": "own",
+      "sha256": "41c8c55c770bf29366b2bf1d3b6bb8f5d48f16b8f5e4bba08703182c56d2f01e"
+    },
+    {
+      "id": "bell-far",
+      "file": "bell-far.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/bellSounds.ts)",
+      "licence": "own",
+      "sha256": "7b873e77003879ec89ac4e26343d355cccb953544891f50527187383c529d7ae"
+    },
+    {
+      "id": "bell-prime",
+      "file": "bell-prime.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/bellSounds.ts)",
+      "licence": "own",
+      "sha256": "127e0fb1acb88137929d120ac7d973b1ce3c9c2b1184bfbc55070c0bf85b99d3"
+    },
+    {
+      "id": "bell-sext",
+      "file": "bell-sext.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/bellSounds.ts)",
+      "licence": "own",
+      "sha256": "48be9d26dc185d974a790e47fd8c028804d8b39de403b02a5f6e1111823fbade"
+    },
+    {
+      "id": "plastic-crackle",
+      "file": "plastic-crackle.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/foleySounds.ts)",
+      "licence": "own",
+      "sha256": "0fe5c312f4b890c0dbc13fb53832ae7f5e7371fe740a68c5403d65b050f67c00"
+    },
+    {
+      "id": "laughter-offscreen",
+      "file": "laughter-offscreen.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/laughterSounds.ts)",
+      "licence": "own",
+      "sha256": "6296baa2af1a857c57022a718ddf1b09acb7b18a39f80ce47134aa184e38a6ee"
+    },
+    {
+      "id": "flame-blow",
+      "file": "flame-blow.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/foleySounds.ts)",
+      "licence": "own",
+      "sha256": "44c4b1ba1643997cb04704c7a0f7898e1b18587127f28855e60944ed7f800e7b"
+    },
+    {
+      "id": "press-creak",
+      "file": "press-creak.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/foleySounds.ts)",
+      "licence": "own",
+      "sha256": "3276ba0a12eff7f2d715c55626a6e9ff6143a62f759347fcee54314fdc95c42c"
+    },
+    {
+      "id": "air-whistle",
+      "file": "air-whistle.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/foleySounds.ts)",
+      "licence": "own",
+      "sha256": "f3086e14db3ec56da7e464f41ea5115af1cc6c9ea99b12091aa7a022efb0b3c0"
+    },
+    {
+      "id": "door-knock",
+      "file": "door-knock.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/foleySounds.ts)",
+      "licence": "own",
+      "sha256": "4f25ef44d83f3a000ea8f7f5735480f652aedea0d22cb1834f2c9d1b1e799cbe"
     }
   ]
 }
