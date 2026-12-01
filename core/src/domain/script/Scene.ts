@@ -1,3 +1,4 @@
+import type { Badge } from '../stage/ObjectLabel.ts';
 import type { LessonScene } from './LessonScenes.ts';
 import type { StoryScreen } from './StoryScreens.ts';
 import type { SeriesTitleScene } from '../series/SeriesTitleScene.ts';
@@ -15,6 +16,8 @@ export type CharacterInScene = Readonly<{
   position: (typeof NAMED_POSITIONS)[number] | Point;
   scale?: number;
   direction?: (typeof DIRECTIONS)[number];
+  /** A name badge on the chest (a short text); absent: none. */
+  badge?: Badge;
 }>;
 
 /** Two characters in an interaction (a touch, a high-five, holding hands or a hug). */

@@ -14,6 +14,9 @@ const propPoint = (moment: Moment, where: Where, prop: PropInScene): Point | und
 
 const travelOf = (moment: Moment, flight: Flight | undefined): number => (flight === undefined ? 0 : (moment.frame - flight.move.start) / FPS);
 
+// Its label, only when it has one (a placed prop keeps its shape otherwise).
+const labelOf = (prop: PropInScene): Pick<PlacedProp, 'label'> => (prop.label === undefined ? {} : { label: prop.label });
+
 /** Everything about a drawn prop but where it is. */
 export function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): Omit<PlacedProp, 'ground' | 'height'> {
   const id = propIdOf(prop);
@@ -24,7 +27,7 @@ export function propLook(moment: Moment, prop: PropInScene, facts: PropFacts): O
   const held = holder === undefined ? {} : { heldBy: holder };
   const motion = prop.motion && { motion: prop.motion };
   const [open, lit] = [openAt(moment.ramps, moment.frame, prop), litAt(moment.ramps, moment.frame, prop)];
-  return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving, travelSeconds };
+  return { id, prop: prop.prop, layer: prop.layer ?? facts.layer, ...held, colors: { ...facts.colors, ...prop.colors }, ...motion, open, lit, moving, travelSeconds, ...labelOf(prop) };
 }
 
 /** A prop of the library as drawn now; one the library does not know is not drawn (the check reports it). */

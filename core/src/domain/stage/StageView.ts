@@ -1,3 +1,4 @@
+import type { ObjectLabel } from './ObjectLabel.ts';
 import type { MotionMode } from '../camera/MotionMode.ts';
 import type { ArmSide, BodyAnchor } from '../character/BodyAnchors.ts';
 import type { Spot } from '../scenario/Placement.ts';
@@ -49,6 +50,8 @@ export type PlacedProp = Readonly<{
   travelSeconds: number;
   /** Degrees it turns clockwise around its grip, held in a touch toward what it touches (absent: upright). */
   tilt?: number;
+  /** Short text drawn on it; absent: none. */
+  label?: ObjectLabel;
 }>;
 export type PlacedExtra = Readonly<{ id: string; animal: string; spot: Spot; motion?: AnimalMotion; colors: Readonly<Record<string, string>>; moving: boolean }>;
 /** A character whose feet are not where the base scene puts them (moving, moved or gone off screen). */

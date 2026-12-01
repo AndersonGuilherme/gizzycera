@@ -1,11 +1,18 @@
 import { useMemo } from 'react';
 import { Placement } from '../../../../domain/scenario/Placement.ts';
-import type { ScenarioScene } from '../../../../domain/script/Scene.ts';
+import type { CharacterInScene, ScenarioScene } from '../../../../domain/script/Scene.ts';
+import type { Badge } from '../../../../domain/stage/ObjectLabel.ts';
 import type { SceneProps } from '../../SceneRegistry.ts';
 import { scenerySway, type StageClock } from '../../../../domain/stage/propMoment.ts';
 import { reachedProps } from './reachedProps.ts';
 import { drawnFigures, holdersOf } from './stageFigures.ts';
 import { useStage } from './useStage.ts';
+
+// The name badges of the scene's characters, by id; none (no field) when no one wears one.
+const badgesOf = (characters: readonly CharacterInScene[]): Readonly<{ badges?: ReadonlyMap<string, Badge> }> => {
+  const worn = characters.flatMap(({ character, badge }) => (badge ? [[character, badge] as const] : []));
+  return worn.length === 0 ? {} : { badges: new Map(worn) };
+};
 
 const clockOf = (props: SceneProps<ScenarioScene>): StageClock => ({ frame: props.stage?.frame ?? 0, mode: props.motion ?? 'standard' });
 
@@ -23,5 +30,5 @@ export function useStageWorld(props: SceneProps<ScenarioScene>) {
   const clock = clockOf(props);
   const stage = { view, clock, figureHeight: Placement.soloHeightOf(props.aspect), holders: holdersOf(figures, view) };
   const ground = Placement.groundOf(props.aspect);
-  return { spots, view, sway: scenerySway(view, clock), characters: { figures, stage, ground }, props: stage };
+  return { spots, view, sway: scenerySway(view, clock), characters: { figures, stage, ground, ...badgesOf(characters) }, props: stage };
 }

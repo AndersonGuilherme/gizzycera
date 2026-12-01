@@ -15,6 +15,7 @@ import { screenSchema } from './screenSchema.ts';
 import { crowdSchema } from './crowdSchema.ts';
 import { extraInSceneSchema, lightsSchema, propInSceneSchema, windSchema } from './stageSchemas.ts';
 import { characterIdSchema, nonEmptyText } from './refinements.ts';
+import { badgeSchema } from './labelSchema.ts';
 
 export { backgroundSchema } from './backgroundSchema.ts';
 
@@ -24,6 +25,7 @@ const characterInSceneSchema = z
     position: z.union([z.enum(NAMED_POSITIONS), pointSchema]),
     scale: z.number().positive().optional(),
     direction: z.enum(DIRECTIONS).optional(),
+    badge: badgeSchema.optional(),
   })
   .strict();
 

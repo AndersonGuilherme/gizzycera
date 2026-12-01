@@ -4,6 +4,8 @@ import { ElementPlacement } from '../../../domain/stage/ElementPlacement.ts';
 import { rigModels } from '../../rigs/rigModels.ts';
 import type { RigSplit } from '../../rigs/RigModel.ts';
 import type { CastMember } from '../SceneRegistry.ts';
+import type { Badge } from '../../../domain/stage/ObjectLabel.ts';
+import { BadgeOnChest } from './BadgeOnChest.tsx';
 import { ExtraFigure } from './stage/ExtrasInScene.tsx';
 import { HeldProps, type PropsLayerProps } from './stage/PropsLayer.tsx';
 import type { DrawnFigure } from './stage/stageFigures.ts';
@@ -14,9 +16,9 @@ const AMBIENT_LIGHT = 'drop-shadow(0 0 14px rgba(255, 150, 70, 0.28))';
 
 /**
  * `figures`: the characters as the stage draws them this frame (`drawnFigures`); `stage`: its animals, props and clock;
- * `ground`: the ground line (px), above which a figure is up in the sky.
+ * `ground`: the ground line (px), above which a figure is up in the sky; `badges`: the name badges by character id.
  */
-type CharactersProps = Readonly<{ figures: readonly DrawnFigure[]; stage: Omit<PropsLayerProps, 'layer'>; ground: number }>;
+type CharactersProps = Readonly<{ figures: readonly DrawnFigure[]; stage: Omit<PropsLayerProps, 'layer'>; ground: number; badges?: ReadonlyMap<string, Badge> }>;
 type Air = Readonly<{ ground: number; gentle: boolean }>;
 
 const OnSpot: FC<Readonly<{ figure: DrawnFigure; member: CastMember; air: Air; split?: RigSplit }>> = ({ figure: { spot, state, moving }, member, air, split }) => {
@@ -42,15 +44,22 @@ const solid = ({ member, rig }: DrawnFigure): boolean => member !== undefined &&
 const splitsBehind = (props: CharactersProps, figure: DrawnFigure): boolean =>
   solid(figure) && figure.overArm === undefined && props.stage.view.front.some(({ front }) => front === figure.member?.id);
 
+// Its name badge on the chest, when the scene gives it one.
+function badgeOf(props: CharactersProps, figure: DrawnFigure, member: CastMember): ReactNode {
+  const badge = props.badges?.get(member.id);
+  return badge && <BadgeOnChest badge={badge} spot={figure.spot} stance={rigModels.get(member.rig ?? '').stance} />;
+}
+
 // A whole character with what it holds (a solid hug's front one without what is behind its head, drawn apart behind the
 // one it hugs); one that touches someone in the run: its body, and what its reaching hand does not hold (its arm and that
 // hand's props are drawn over its target).
 function figureNode(props: CharactersProps, figure: DrawnFigure, member: CastMember): ReactNode {
   const { overArm, touches } = figure;
   const whole = splitsBehind(props, figure) ? AHEAD : undefined;
-  if (overArm === undefined) return <><OnSpot figure={figure} member={member} air={airOf(props)} split={whole} /><HeldProps holder={member.id} stage={props.stage} /></>;
+  const badge = badgeOf(props, figure, member);
+  if (overArm === undefined) return <><OnSpot figure={figure} member={member} air={airOf(props)} split={whole} />{badge}<HeldProps holder={member.id} stage={props.stage} /></>;
   const body = <OnSpot figure={figure} member={member} air={airOf(props)} split={{ arm: overArm, part: 'body' }} />;
-  return <>{body}<HeldProps holder={member.id} stage={props.stage} only={(id) => !touches?.hand.includes(id)} /></>;
+  return <>{body}{badge}<HeldProps holder={member.id} stage={props.stage} only={(id) => !touches?.hand.includes(id)} /></>;
 }
 
 function charactersOf(props: CharactersProps): Standing[] {

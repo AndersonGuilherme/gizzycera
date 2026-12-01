@@ -67,10 +67,10 @@ test('the answer reference is the JSON schema of the real schemas, compact', () 
   assert.ok(reference.includes('"hands-on-mouth"'), 'the poses come from the domain');
   assert.ok(reference.includes('"holdAfter"'), 'the line fields come from the script schema');
   assert.doesNotMatch(reference, /\$schema|9007199254740991/);
-  // Measured 19 554 with the crowd's look. 19 460 with the phone's status, photo and sheet (18 918 before them, with the inserts and the rig's elder, tonsure and veil).
+  // Measured 20 768 with a prop's label and a character's badge (text on objects), and the phone's large. 19 554 with the crowd's look. 19 460 with the phone's status, photo and sheet (18 918 before them, with the inserts and the rig's elder, tonsure and veil).
   // 18 733 with a line's silence (`performedBy.silence`; its text no longer `minLength`). 18 712 with a beat's gauges (the gauge values shared under "$defs"; 18 750 written twice). 18 642 with a beat's crowd change (only the fields that change, about 190). 18 322 with the 16 episode sounds, the line direction and the crowd, once the pose, expression and sound lists
   // went under "$defs" (19 348 before). 18 210 with the in-story screens (about 1 200 for the "screen" def); 16 984 with the series title card (its background shares the "background" def) (16 427 with the shot shared under "$defs"; 16 638 before sharing it, 16 092 before the shot existed).
-  assert.ok(reference.length < 19_700, `${reference.length}`);
+  assert.ok(reference.length < 20_900, `${reference.length}`);
   assert.ok(reference.includes('"tickle"') && reference.includes('"between"'), 'the touch and pair fields are in the reference');
   // What a line, a scene and a beat share is written once and referred to by name.
   assert.deepEqual(Object.keys(schema.$defs).sort(), ['background', 'camera', 'crowd', 'expression', 'extraChange', 'gauges', 'highFive', 'move', 'pair', 'place', 'point', 'pose', 'propChange', 'screen', 'sfx', 'shot', 'target', 'touch', 'wind']);

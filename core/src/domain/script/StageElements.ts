@@ -1,3 +1,4 @@
+import type { ObjectLabel } from '../stage/ObjectLabel.ts';
 import type { BodyAnchor } from '../character/BodyAnchors.ts';
 import type { Expression } from '../cast/PoseAndExpression.ts';
 import type { Point } from './SceneElements.ts';
@@ -47,6 +48,8 @@ export type PropInScene = Readonly<{
   open?: boolean;
   /** Its own light (a lamp, a screen), on unless `false`: the room lights going off never switch it off. */
   lit?: boolean;
+  /** Short text drawn on it (a number on a stake, a year on a sack); absent: none. */
+  label?: ObjectLabel;
 }>;
 
 export type ExtraInScene = Readonly<{

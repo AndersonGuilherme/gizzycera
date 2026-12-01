@@ -5,17 +5,19 @@ import { GRIP } from '../../domain/stage/ElementFacts.ts';
 import { PropFrame } from '../../domain/stage/PropFrame.ts';
 import { CHALK, ChalkLine } from '../drawing/ChalkLine.tsx';
 import type { PropAsset, PropPart, PropShape } from './PropArt.ts';
+import { labelLayout, type ObjectLabel } from '../../domain/stage/ObjectLabel.ts';
+import { ObjectLabelView } from './ObjectLabelView.tsx';
 import { colorOf, paletteOf, type Palette } from './propPaint.ts';
 
 /**
  * `height` in px of the whole view box; `chalk` is the chalk line width in px; `seed` keeps this instance's wobble
  * apart from another's; `colors` override the slot defaults; `poses` move the parts ('' is the whole item); `halos`
  * draws only its soft halos (`glow` shapes), posed as ever: a lamp's light over a dark room. `tilt` turns it clockwise
- * around its grip (a held prop leaning toward what it touches).
+ * around its grip (a held prop leaning toward what it touches). `label`: short text drawn on it, never mirrored.
  */
 export type PropViewProps = Readonly<{
   asset: PropAsset; height: number; seed: string; chalk: number; colors?: Readonly<Record<string, string>>; poses?: PartPoses; side?: -1 | 1;
-  halos?: boolean; tilt?: number;
+  halos?: boolean; tilt?: number; label?: ObjectLabel;
 }>;
 
 type Drawing = Readonly<{ palette: Palette; chalk: number; seed: string; poses: PartPoses; ground: Point; halos?: boolean }>;
@@ -70,7 +72,7 @@ function facingTransform(asset: PropAsset, side: -1 | 1, tilt: number | undefine
 }
 
 /** A library item drawn in chalk: an `<svg>` `height` px tall (sized by its view box, overflow visible); place it with `PropFrame`. */
-export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors, poses = {}, side = 1, halos, tilt }) => {
+export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors, poses = {}, side = 1, halos, tilt, label }) => {
   const { viewBox, ground, art } = asset;
   const drawing: Drawing = { palette: paletteOf(asset.colors, colors), chalk: (chalk * viewBox.height) / height, seed, poses, ground, halos };
   return (
@@ -81,6 +83,7 @@ export const PropView: FC<PropViewProps> = ({ asset, height, seed, chalk, colors
           {art.parts.map((part) => <PartView key={part.id} part={part} drawing={drawing} />)}
         </Posed>
       </g>
+      {label && !halos && <ObjectLabelView layout={labelLayout(label, asset.cover ?? asset.viewBox, { side, ground: asset.ground.x })} color={label.color} card={label.card} />}
     </svg>
   );
 };

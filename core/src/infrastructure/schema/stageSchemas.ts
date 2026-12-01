@@ -5,6 +5,7 @@ import {
 import { highFiveSchema, pairSchema, releaseSchema, touchSchema } from './contactSchemas.ts';
 import { pointSchema } from './sceneElementSchemas.ts';
 import { characterIdSchema, nonEmptyText } from './refinements.ts';
+import { labelSchema } from './labelSchema.ts';
 
 export const placeSchema = z.union([z.enum(ELEMENT_POSITIONS), pointSchema]);
 // A string that is not a position name is an element id.
@@ -26,6 +27,7 @@ const propFields = {
   layer: z.enum(PROP_LAYERS).optional(),
   open: z.boolean().optional(),
   lit: z.boolean().optional(),
+  label: labelSchema.optional(),
 };
 
 const extraFields = {
