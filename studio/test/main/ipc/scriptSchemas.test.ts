@@ -41,3 +41,14 @@ test('a revision within core limits passes; an unknown kind, a count out of rang
   assert.equal(valid({ kind: 'whole', model: 'other' }), false);
   assert.equal(REVISION_REQUEST.safeParse({ folder: '/p', script, revision: { kind: 'whole' }, key: 'sk' }).success, false);
 });
+
+test('a part takes the pasted suggestions, up to 2 000 characters; past that it is refused before core', () => {
+  const script = { chapters: ['A'], lines: [{ id: '01', chapter: 1, speaker: 'bia', text: 'Oi.' }] };
+  const parsed = (revision: unknown) => REVISION_REQUEST.safeParse({ folder: '/p', script, revision });
+  assert.equal(parsed({ kind: 'part', suggestions: 'x'.repeat(2000), instruction: 'curto' }).success, true);
+  assert.equal(parsed({ kind: 'blocks' }).success, true);
+  const long = parsed({ kind: 'part', suggestions: 'x'.repeat(2001) });
+  assert.equal(long.success, false);
+  assert.match(long.error!.issues[0]!.message, /2000/);
+  assert.equal(parsed({ kind: 'part', suggestions: 3 }).success, false);
+});

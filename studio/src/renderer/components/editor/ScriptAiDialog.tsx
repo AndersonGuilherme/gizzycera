@@ -58,7 +58,7 @@ export function ScriptAiDialog({ ai }: Readonly<{ ai: ScriptAi }>) {
   return <Modal title={translate('scriptAi.title')} testId="ai-dialog">{step(ai.generation, ai, ai.choice)}</Modal>;
 }
 
-/** After the AI's script lands: what it changed, and undo at hand. */
+/** After the AI's script lands: what it changed, undo at hand, and why a part's episode.json was not saved, if so. */
 export function ScriptAiNotice({ ai, onUndo }: Readonly<{ ai: ScriptAi; onUndo: () => void }>) {
   const translate = useTranslate();
   if (!ai.applied) return null;
@@ -67,6 +67,7 @@ export function ScriptAiNotice({ ai, onUndo }: Readonly<{ ai: ScriptAi; onUndo: 
       <Icon name="sparkle" /> <span>{translate(ai.applied.key, { count: ai.applied.count })}{ai.applied.whole && ai.applied.changed && <> {translate('scriptAi.changedDuringRun')}</>}</span>
       <button type="button" className="chalk-button small" data-testid="ai-undo" onClick={() => [onUndo(), ai.dismiss()]}><Icon name="undo" /> {translate('scriptAi.undo')}</button>
       <button type="button" className="chalk-button small quiet" aria-label={translate('scriptAi.dismiss')} onClick={ai.dismiss}>✕</button>
+      {ai.episodeFailure && <p className="warning-text" role="alert" data-testid="ai-episode-failed">{translate('scriptAi.episodeSaveFailed', { reason: ai.episodeFailure })}</p>}
     </div>
   );
 }

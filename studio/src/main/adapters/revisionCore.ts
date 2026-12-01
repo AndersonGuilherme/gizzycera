@@ -39,8 +39,8 @@ export async function revisedScript(request: RevisionRequest, job: RevisionJob, 
   const { revise } = await reviserOf(request, job.provider, { key: job.key, rehearsal });
   const target = { ...targetOf(request), onCall: job.onCall, signal: job.signal, ...(job.draftNear ? { draftNear: job.draftNear } : {}) };
   try {
-    const { script, repairs, usage } = await revise.run(await revisionOf(request), target);
-    return { script: script as unknown as ScriptJson, repairs, calls: usage.calls };
+    const { script, episode, repairs, usage } = await revise.run(await revisionOf(request), target);
+    return { script: script as unknown as ScriptJson, ...(episode ? { episode } : {}), repairs, calls: usage.calls };
   } catch (error) {
     throw isGenerationError(error) ? new GenerationFailure(error.problems, error.draft) : error;
   }

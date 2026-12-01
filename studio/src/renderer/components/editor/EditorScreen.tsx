@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
 import { useTranslate } from '../../i18n.ts';
+import { openingOf } from '../../editor/scriptAiChoice.ts';
 import { useMusicCatalog, type CatalogState } from '../../state/useMusicCatalog.ts';
 import { useEditor, type Editor } from '../../state/useEditor.ts';
 import { useTour, type TourControl } from '../../state/useTour.ts';
@@ -68,12 +69,13 @@ function Title({ tools, tour }: Readonly<{ tools: EditorTools; tour: TourControl
   );
 }
 
-function Board({ editor, tools, tour }: Readonly<{ editor: Editor; tools: EditorTools; tour: TourControl }>) {
+// `focus`: a line to show, or the AI dialog to open on a kind (the episode panel's next part).
+function Board({ editor, tools, tour, focus }: Readonly<{ editor: Editor; tools: EditorTools; tour: TourControl; focus?: string }>) {
   return (
     <>
       <main className="editor" data-testid="editor">
         <div className="editor-head"><Title tools={tools} tour={tour} /><StageBar stages={editor.report?.stages ?? []} /></div>
-        <EditorToolbar editor={editor} />
+        <EditorToolbar editor={editor} opening={openingOf(focus)} />
         <Body editor={editor} />
       </main>
       <TourOverlay control={tour} />
@@ -98,7 +100,7 @@ export function EditorScreen({ api, folder, focus }: Props) {
   if (!tools) return <p className="hint">{translate('editor.loading')}</p>;
   return (
     <EditorContext.Provider value={tools}>
-      <FoldingContext.Provider value={folding}><PlacerCastProvider api={api} folder={folder} cast={tools.document.cast}><Board editor={editor} tools={tools} tour={tour} /></PlacerCastProvider></FoldingContext.Provider>
+      <FoldingContext.Provider value={folding}><PlacerCastProvider api={api} folder={folder} cast={tools.document.cast}><Board editor={editor} tools={tools} tour={tour} focus={focus} /></PlacerCastProvider></FoldingContext.Provider>
     </EditorContext.Provider>
   );
 }

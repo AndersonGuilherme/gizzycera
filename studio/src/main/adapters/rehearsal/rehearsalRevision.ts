@@ -1,13 +1,26 @@
 import type { LineJson, ScriptJson } from '../../../shared/script.ts';
 import type { RevisionFields, RevisionKind } from '../../../shared/scriptAi.ts';
+import { blockLines, blocksAnswer, partAnswer, partLines, type EpisodeTexts } from './rehearsalEpisode.ts';
 
 type Line = Readonly<Record<string, unknown>>;
-type Texts = Readonly<{ added: string; rewritten: string; whole: readonly string[]; chapter: string }>;
+type Texts = Readonly<{ added: string; rewritten: string; whole: readonly string[]; chapter: string; episode: EpisodeTexts }>;
 
 // The rehearsal answers' texts, in the language the request asks for.
 const TEXTS: Readonly<Record<'pt-BR' | 'en', Texts>> = {
-  'pt-BR': { added: 'E a história continua, fala {number}.', rewritten: 'Fala reescrita, mais curta.', whole: ['Tudo recomeça aqui.', 'E agora a história é outra.'], chapter: 'De novo' },
-  en: { added: 'And the story goes on, line {number}.', rewritten: 'A rewritten, shorter line.', whole: ['It all starts again here.', 'And now the story is a new one.'], chapter: 'Again' },
+  'pt-BR': {
+    added: 'E a história continua, fala {number}.', rewritten: 'Fala reescrita, mais curta.', whole: ['Tudo recomeça aqui.', 'E agora a história é outra.'], chapter: 'De novo',
+    episode: {
+      part: ['E então veio uma ideia do público.', 'Ninguém esperava o que aconteceu depois.'], summary: 'A história seguiu com uma ideia do público.',
+      hook: 'Você não vai acreditar no que aconteceu!', question: 'O que vai acontecer agora?', closing: 'E você, o que faria? Conta pra gente!',
+    },
+  },
+  en: {
+    added: 'And the story goes on, line {number}.', rewritten: 'A rewritten, shorter line.', whole: ['It all starts again here.', 'And now the story is a new one.'], chapter: 'Again',
+    episode: {
+      part: ['And then came an idea from the audience.', 'Nobody expected what happened next.'], summary: 'The story went on with an idea from the audience.',
+      hook: 'You will not believe what happened!', question: 'What happens now?', closing: 'And you, what would you do? Tell us!',
+    },
+  },
 };
 
 // The fields that need [brackets] in the text: a new text has none, so they go with it.
@@ -40,6 +53,18 @@ const ANSWERS: Readonly<Record<RevisionKind, (script: ScriptJson, revision: Revi
   continue: continued,
   rewrite: (script, revision, texts) => chosen(script, revision).map((line) => ({ ...withoutBeats(line), text: texts.rewritten })),
   stage: (script, revision) => chosen(script, revision).map(staged),
+  part: (script, _revision, texts) => partLines(script, texts.episode),
+  blocks: (script, _revision, texts) => blockLines(script, texts.episode),
+};
+
+// The answer around the lines: a new script has its chapters, a part its story so far, the blocks their names.
+const SHAPES: Readonly<Record<RevisionKind, (lines: readonly Line[], texts: Texts) => unknown>> = {
+  whole: (lines, texts) => ({ chapters: [texts.chapter], lines }),
+  continue: (lines) => ({ lines }),
+  rewrite: (lines) => ({ lines }),
+  stage: (lines) => ({ lines }),
+  part: (lines, texts) => partAnswer(lines, texts.episode),
+  blocks: blocksAnswer,
 };
 
 /**
@@ -50,5 +75,5 @@ export function rehearsalRevision(script: ScriptJson, revision: RevisionFields, 
   const texts = TEXTS[options.english ? 'en' : 'pt-BR'];
   const lines = ANSWERS[revision.kind](script, revision, texts);
   const answered = options.broken ? lines.map((line, index) => (index === 0 ? { ...line, pose: 'dance' } : line)) : lines;
-  return revision.kind === 'whole' ? { chapters: [texts.chapter], lines: answered } : { lines: answered };
+  return SHAPES[revision.kind](answered, texts);
 }

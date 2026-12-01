@@ -3,6 +3,7 @@ import type { Aspect, RenderCut } from '../../../shared/contract.ts';
 import { cutAspect, type EpisodeDocument } from '../../../shared/episode.ts';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
 import type { VideoDocument } from '../../../shared/video.ts';
+import { NEXT_PART_FOCUS } from '../../editor/scriptAiChoice.ts';
 import { useTranslate } from '../../i18n.ts';
 import type { Named, RenderJobState } from '../../state/renderJob.ts';
 import { useEpisodeDocument } from '../../state/useEpisodeDocument.ts';
@@ -28,7 +29,8 @@ function Blocks({ episode }: Readonly<{ episode: EpisodeDocument }>) {
   return <p className="muted small" data-testid="episode-blocks">{text}</p>;
 }
 
-// The full episode (16:9): disabled while a block is missing, naming it; watched once rendered; then the AI's next part.
+// The full episode (16:9): disabled while a block is missing, naming it; watched once rendered; then the AI's next part
+// (the Script stage, its AI dialog open on "Escrever a próxima parte").
 function Footer({ episode, actions }: Readonly<{ episode: EpisodeDocument; actions: Actions }>) {
   const translate = useTranslate();
   const full = fullRenderOf(episode.blocks);
@@ -40,7 +42,7 @@ function Footer({ episode, actions }: Readonly<{ episode: EpisodeDocument; actio
         {url && <button type="button" className="chalk-button small" data-testid="episode-watch-full" onClick={() => actions.watch(url, '16:9')}>{translate('episode.watch')}</button>}
       </div>
       {full.disabled && <p className="muted small" data-testid="episode-full-missing">{translate('episode.missingBlocks', { blocks: full.missing.map((key) => translate(key)).join(', ') })}</p>}
-      <button type="button" className="chalk-button small quiet" data-testid="episode-next-part" onClick={() => actions.onStage('script')}>{translate('episode.nextPart')}</button>
+      <button type="button" className="chalk-button small quiet" data-testid="episode-next-part" onClick={() => actions.onStage('script', NEXT_PART_FOCUS)}>{translate('episode.nextPart')}</button>
     </div>
   );
 }

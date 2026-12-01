@@ -19,7 +19,7 @@ const until = async (check: () => Promise<boolean>, what: string, deadline = Dat
 };
 
 /** Replaces the whole value of a text box, as typing would (React sees an input event). */
-async function replace(page: Page, selector: string, text: string): Promise<void> {
+export async function replace(page: Page, selector: string, text: string): Promise<void> {
   await page.until(selector);
   await page.evaluate(`(() => { const box = document.querySelector(${JSON.stringify(selector)}); box.focus(); box.select(); })()`);
   await page.send('Input.insertText', { text });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { appliedSummary, choiceOf, choiceProblem, revisionOf, withKind, withLine } from '../../src/renderer/editor/scriptAiChoice.ts';
+import { appliedSummary, choiceOf, choiceProblem, kindsOffered, revisionOf, suggestionsLength, withKind, withLine } from '../../src/renderer/editor/scriptAiChoice.ts';
 import type { ScriptJson } from '../../src/shared/script.ts';
 
 const SCRIPT: ScriptJson = {
@@ -10,7 +10,7 @@ const SCRIPT: ScriptJson = {
 const EMPTY: ScriptJson = { chapters: ['A'], lines: [] };
 
 test('the dialog opens on "continue" with the line selected in the editor already chosen', () => {
-  assert.deepEqual(choiceOf(SCRIPT, 1), { kind: 'continue', count: 3, lineIds: ['02'], instruction: '' });
+  assert.deepEqual(choiceOf(SCRIPT, 1), { kind: 'continue', count: 3, lineIds: ['02'], instruction: '', suggestions: '' });
   assert.deepEqual(choiceOf(SCRIPT, null).lineIds, []);
   assert.equal(choiceOf(EMPTY, null).kind, 'whole', 'an empty script is written from the idea');
 });
@@ -59,4 +59,35 @@ test('after it lands: what changed, said in one line', () => {
   const rewritten = { ...SCRIPT, lines: SCRIPT.lines.map((line, index) => (index === 1 ? { ...line, text: 'Ei.' } : line)) };
   assert.deepEqual(appliedSummary('rewrite', SCRIPT, rewritten), { key: 'scriptAi.applied.rewrite', count: 1 });
   assert.deepEqual(appliedSummary('whole', SCRIPT, { chapters: ['B'], lines: [SCRIPT.lines[0]!] }), { key: 'scriptAi.applied.whole', count: 1 });
+});
+
+test('the episode kinds (the next part, the blocks) are offered only in a project with an episode', () => {
+  assert.deepEqual([...kindsOffered(false)], ['whole', 'continue', 'rewrite', 'stage']);
+  assert.deepEqual([...kindsOffered(true)], ['whole', 'continue', 'rewrite', 'stage', 'part', 'blocks']);
+});
+
+test('the pasted suggestions go in their own field, trimmed, never in the instruction', () => {
+  const choice = { ...withKind(choiceOf(SCRIPT, null), 'part'), suggestions: '  o gato voa\nele acha um mapa  ', instruction: ' curto ' };
+  assert.deepEqual(revisionOf(choice, SCRIPT), { kind: 'part', suggestions: 'o gato voa\nele acha um mapa', instruction: 'curto' });
+  assert.deepEqual(revisionOf({ ...choice, suggestions: '   ', instruction: '' }, SCRIPT), { kind: 'part' });
+  assert.deepEqual(revisionOf({ ...choice, kind: 'blocks' }, SCRIPT), { kind: 'blocks', instruction: 'curto' }, 'only a part takes suggestions');
+  assert.deepEqual(revisionOf({ ...choice, kind: 'continue' }, SCRIPT), { kind: 'continue', count: 3, instruction: 'curto' });
+});
+
+test('more than 2 000 characters of suggestions (after trimming) keep the AI from being asked', () => {
+  const part = withKind(choiceOf(SCRIPT, null), 'part');
+  assert.equal(choiceOf(SCRIPT, null).suggestions, '');
+  assert.equal(choiceProblem({ ...part, suggestions: 'x'.repeat(2001) }, SCRIPT), 'scriptAi.suggestionsLong');
+  assert.equal(choiceProblem({ ...part, suggestions: ` ${'x'.repeat(2000)}\n` }, SCRIPT), null);
+  assert.equal(choiceProblem({ ...part, kind: 'continue', suggestions: 'x'.repeat(2001) }, SCRIPT), null, 'a kind that sends none');
+  assert.equal(choiceProblem(withKind(choiceOf(SCRIPT, null), 'blocks'), SCRIPT), null);
+  assert.equal(choiceProblem(withKind(choiceOf(EMPTY, null), 'part'), EMPTY), 'scriptAi.noLines');
+  assert.equal(suggestionsLength({ ...part, suggestions: '  abc ' }), 3);
+});
+
+test('after a part or the blocks land: how many lines are new', () => {
+  const longer = { ...SCRIPT, lines: [...SCRIPT.lines, { id: '04', chapter: 1, speaker: 'bia', text: 'Mais.' }, { id: '05', chapter: 1, speaker: 'bia', text: 'E mais.' }] };
+  assert.deepEqual(appliedSummary('part', SCRIPT, longer), { key: 'scriptAi.applied.part', count: 2 });
+  const blocks = { ...SCRIPT, lines: [{ id: '04', chapter: 1, speaker: 'bia', text: 'Gancho.' }, ...SCRIPT.lines] };
+  assert.deepEqual(appliedSummary('blocks', SCRIPT, blocks), { key: 'scriptAi.applied.blocks', count: 1 });
 });

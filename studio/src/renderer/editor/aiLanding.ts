@@ -1,7 +1,7 @@
 // How the AI's script lands on the script being edited: on the CURRENT one (a scenario image linked during the run, or
 // any other change, is kept), taking from the answer only what the revision asked for. Pure, tested under Node.
 import type { LineJson, ScriptJson } from '../../shared/script.ts';
-import type { RevisionFields } from '../../shared/scriptAi.ts';
+import type { RevisionFields, RevisionKind } from '../../shared/scriptAi.ts';
 import { nextLineId } from './scriptEdits.ts';
 
 type Scene = Readonly<{ type?: unknown; background?: Readonly<Record<string, unknown>> }>;
@@ -39,10 +39,17 @@ function whole(landing: Landing): ScriptJson {
   return { ...landing.revised, lines: landing.revised.lines.map((line) => withLink(line, landing.current)) };
 }
 
+// A part goes in before the closing and the blocks replace the old ones (their episode.json matches the AI's script):
+// like a new script, they land whole.
+const WHOLE_KINDS: readonly RevisionKind[] = ['whole', 'part', 'blocks'];
+
+/** Whether the AI's script replaces the current one whole (what changed meanwhile, but the image links, is not kept). */
+export const landsWhole = (kind: RevisionKind): boolean => WHOLE_KINDS.includes(kind);
+
 /** The AI's answer put on the current script: new lines appended, chosen lines replaced by id, or a new script whole. */
 export function landedScript(revision: RevisionFields, landing: Landing): Landed {
   const changed = JSON.stringify(landing.current) !== JSON.stringify(landing.sent);
   if (revision.kind === 'continue') return { script: appended(landing), changed };
-  if (revision.kind === 'whole') return { script: whole(landing), changed };
+  if (landsWhole(revision.kind)) return { script: whole(landing), changed };
   return { script: replaced(landing, revision.lineIds ?? []), changed };
 }

@@ -16,8 +16,12 @@
 .ai-line input { accent-color: var(--chalk-yellow); }
 .ai-line b { color: var(--chalk-yellow); font-weight: 700; }
 .ai-instruction { display: grid; gap: 6px; }
-.ai-applied { flex-basis: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; border: 1.5px dashed var(--chalk-yellow); color: var(--chalk-yellow); font-size: 14px; }
+.ai-suggestions { display: grid; gap: 4px; }
+.ai-suggestions textarea { min-height: 96px; }
+.ai-suggestions p { margin: 0; text-align: right; }
+.ai-applied { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; border: 1.5px dashed var(--chalk-yellow); color: var(--chalk-yellow); font-size: 14px; }
 .ai-applied span { margin-right: auto; }
+.ai-applied .warning-text { flex-basis: 100%; margin: 0; }
 .drafts { display: grid; gap: 10px; padding: 16px 18px; border-radius: 16px; border: 2px dashed var(--line-strong); }
 .drafts h3 { margin: 0; font-size: 17px; }
 .drafts > p { margin: 0; color: var(--chalk-dim); font-size: 14px; line-height: 1.5; }

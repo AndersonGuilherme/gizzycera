@@ -97,3 +97,11 @@ test('a failure after the repairs answers `failed` with the problems and the dra
     return true;
   });
 });
+
+test('a part answers the new episode with the script (the window saves it after the script)', async () => {
+  const { core, service } = setup();
+  const episode = { version: 1, parts: [{ id: 'part-1', from: '01', to: '01', status: 'draft' }] };
+  core.reviser = async (request) => ({ script: request.script, episode, repairs: 0, calls: 1 });
+  const request: RevisionRequest = { ...REQUEST, revision: { kind: 'part', suggestions: 'o gato voa' } };
+  assert.deepEqual(await service.run(request), { script: SCRIPT, episode, repairs: 0, calls: 1 });
+});

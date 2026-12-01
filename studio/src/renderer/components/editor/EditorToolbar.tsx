@@ -1,10 +1,11 @@
 import { Icon } from '../common/Icon.tsx';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { RevisionKind } from '../../../shared/scriptAi.ts';
 import { useTranslate } from '../../i18n.ts';
 import type { Editor } from '../../state/useEditor.ts';
 import { addLine } from '../../editor/scriptEdits.ts';
 import { ChaptersPanel } from './ChaptersPanel.tsx';
-import { useEditorTools } from './EditorContext.ts';
+import { useEditorTools, type EditorTools } from './EditorContext.ts';
 import { useFolding } from './FoldingContext.ts';
 import { useScriptAi, type ScriptAi } from '../../state/useScriptAi.ts';
 import { ScriptAiDialog, ScriptAiNotice } from './ScriptAiDialog.tsx';
@@ -27,18 +28,32 @@ function Writing({ ai }: Readonly<{ ai: ScriptAi }>) {
   const { edit } = useEditorTools();
   return (
     <div className="row">
-      <button type="button" className="chalk-button small ai-button" data-testid="ai-open" data-tour="generate" title={translate('scriptAi.openTitle')} onClick={ai.open}><Icon name="sparkle" /> {translate('scriptAi.open')}</button>
+      <button type="button" className="chalk-button small ai-button" data-testid="ai-open" data-tour="generate" title={translate('scriptAi.openTitle')} onClick={() => ai.open()}><Icon name="sparkle" /> {translate('scriptAi.open')}</button>
       <button type="button" className="chalk-button small primary" data-testid="add-line" data-tour="add-line" onClick={() => edit((current) => addLine(current, current.lines.length - 1, translate('editor.newLineText')))}><Icon name="plus" /> {translate('editor.addLine')}</button>
     </div>
   );
 }
 
-/** Undo, redo, the chapters, open or fold every line, the text AI, and a new line at the end. */
-export function EditorToolbar({ editor }: Readonly<{ editor: Editor }>) {
+// The text AI; reached from another stage to write with it (the episode panel's next part), its dialog opens on that
+// kind once, as soon as the project is known to have an episode.
+function useOpenedAi(tools: EditorTools, opening: RevisionKind | undefined): ScriptAi {
+  const ai = useScriptAi(tools);
+  const opened = useRef(false);
+  const { episode, openKind } = ai;
+  useEffect(() => {
+    if (opened.current || !opening || !episode) return;
+    opened.current = true;
+    openKind(opening);
+  }, [opening, episode, openKind]);
+  return ai;
+}
+
+/** Undo, redo, the chapters, open or fold every line, the text AI (`opening`: open on that kind), and a new line at the end. */
+export function EditorToolbar({ editor, opening }: Readonly<{ editor: Editor; opening?: RevisionKind }>) {
   const translate = useTranslate();
   const tools = useEditorTools();
   const [chapters, setChapters] = useState(false);
-  const [ai, history] = [useScriptAi(tools), editor.history];
+  const [ai, history] = [useOpenedAi(tools, opening), editor.history];
   return (
     <div className="editor-toolbar">
       <div className="row">

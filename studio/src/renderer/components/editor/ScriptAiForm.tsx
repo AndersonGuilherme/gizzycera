@@ -1,6 +1,6 @@
 import type { ScriptJson } from '../../../shared/script.ts';
-import { REVISION_KINDS, REVISION_LIMITS, type RevisionKind } from '../../../shared/scriptAi.ts';
-import { choiceProblem, withKind, withLine, type AiChoice } from '../../editor/scriptAiChoice.ts';
+import { REVISION_LIMITS, type RevisionKind } from '../../../shared/scriptAi.ts';
+import { choiceProblem, kindsOffered, suggestionsLength, withKind, withLine, type AiChoice } from '../../editor/scriptAiChoice.ts';
 import { excerptOf } from '../../editor/lineSummary.ts';
 import { useTranslate } from '../../i18n.ts';
 import type { ScriptAi } from '../../state/useScriptAi.ts';
@@ -15,14 +15,17 @@ const IDEAS: Readonly<Record<RevisionKind, readonly string[]>> = {
   continue: ['twist', 'funnier', 'calm'],
   rewrite: ['shorter', 'funnier', 'kids', 'serious'],
   stage: ['expressive', 'calm'],
+  part: ['funnier', 'twist', 'kids'],
+  blocks: ['funnier', 'calm'],
 };
 
-function Kinds({ choice, change }: Part) {
+// The next part and the blocks only in a project with an episode.
+function Kinds({ choice, change, episode }: Part & Readonly<{ episode: boolean }>) {
   const translate = useTranslate();
   return (
     <fieldset className="ai-kinds" data-testid="ai-kinds">
       <legend className="field-label">{translate('scriptAi.kind')}</legend>
-      {REVISION_KINDS.map((kind) => (
+      {kindsOffered(episode).map((kind) => (
         <label key={kind} className={`ai-kind${choice.kind === kind ? ' on' : ''}`} data-kind={kind}>
           <input type="radio" name="ai-kind" checked={choice.kind === kind} onChange={() => change(withKind(choice, kind))} />
           <span><strong>{translate(`scriptAi.kind.${kind}`)}</strong><small>{translate(`scriptAi.kind.${kind}.hint`)}</small></span>
@@ -60,13 +63,26 @@ function Lines({ choice, change, script }: Part & Readonly<{ script: ScriptJson 
   );
 }
 
+// The audience's comments, pasted as they came: their own field (core sends them as data), counted as sent.
+function Suggestions({ choice, change }: Part) {
+  const translate = useTranslate();
+  const [length, most] = [suggestionsLength(choice), REVISION_LIMITS.suggestions];
+  return (
+    <div className="ai-suggestions">
+      <TextField label={translate('scriptAi.suggestions')} value={choice.suggestions} multiline testId="ai-suggestions" hint={translate('scriptAi.suggestionsHint')} invalid={length > most} onChange={(suggestions) => change({ ...choice, suggestions })} />
+      <p className="muted small" data-testid="ai-suggestions-count">{`${length}/${most}`}</p>
+    </div>
+  );
+}
+
 function Instruction({ choice, change }: Part) {
   const translate = useTranslate();
   const said = (idea: string) => translate(`scriptAi.idea.${idea}` as Parameters<typeof translate>[0]);
   const add = (idea: string) => change({ ...choice, instruction: choice.instruction.trim() ? `${choice.instruction.trim()}, ${said(idea)}` : said(idea) });
   return (
     <div className="ai-instruction">
-      <TextField label={translate('scriptAi.instruction')} value={choice.instruction} multiline testId="ai-instruction" placeholder={translate(`scriptAi.instructionExample.${choice.kind}`)} onChange={(instruction) => change({ ...choice, instruction })} />
+      <TextField label={translate('scriptAi.instruction')} value={choice.instruction} multiline testId="ai-instruction" placeholder={translate(`scriptAi.instructionExample.${choice.kind}`)}
+        hint={choice.kind === 'part' ? translate('scriptAi.instructionPartHint') : undefined} onChange={(instruction) => change({ ...choice, instruction })} />
       <div className="chips small-chips" aria-label={translate('scriptAi.ideas')}>
         {IDEAS[choice.kind].map((idea) => <button key={idea} type="button" className="chip-button" data-idea={idea} onClick={() => add(idea)}>+ {said(idea)}</button>)}
       </div>
@@ -74,7 +90,7 @@ function Instruction({ choice, change }: Part) {
   );
 }
 
-const PROBLEM_VALUES = { min: REVISION_LIMITS.count.min, max: REVISION_LIMITS.count.max, most: REVISION_LIMITS.instruction, lines: REVISION_LIMITS.lines };
+const PROBLEM_VALUES = { min: REVISION_LIMITS.count.min, max: REVISION_LIMITS.count.max, most: REVISION_LIMITS.instruction, lines: REVISION_LIMITS.lines, limit: REVISION_LIMITS.suggestions };
 
 /** What the AI should do: the kind, then its count or lines, and a request in the person's words. */
 export function ScriptAiForm({ ai, choice }: Readonly<{ ai: ScriptAi; choice: AiChoice }>) {
@@ -84,9 +100,10 @@ export function ScriptAiForm({ ai, choice }: Readonly<{ ai: ScriptAi; choice: Ai
   return (
     <div className="ai-form" data-testid="ai-form">
       <p className="muted small">{translate('scriptAi.intro')}</p>
-      <Kinds choice={choice} change={ai.change} />
+      <Kinds choice={choice} change={ai.change} episode={ai.episode} />
       {choice.kind === 'continue' && <Count choice={choice} change={ai.change} />}
       {(choice.kind === 'rewrite' || choice.kind === 'stage') && <Lines choice={choice} change={ai.change} script={script} />}
+      {choice.kind === 'part' && <Suggestions choice={choice} change={ai.change} />}
       <Instruction choice={choice} change={ai.change} />
       {problem && <p className="warning-text" data-testid="ai-problem">{translate(problem, PROBLEM_VALUES)}</p>}
       <div className="dialog-actions">

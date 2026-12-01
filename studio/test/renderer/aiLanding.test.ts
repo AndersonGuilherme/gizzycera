@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { landedScript } from '../../src/renderer/editor/aiLanding.ts';
+import { landedScript, landsWhole } from '../../src/renderer/editor/aiLanding.ts';
 import { withImageOnDisk } from '../../src/renderer/editor/linkedImages.ts';
 import type { LineJson, ScriptJson } from '../../src/shared/script.ts';
 
@@ -48,4 +48,16 @@ test('whole: the new script, keeping the image links of the current scenes; it s
   assert.equal(imageOf(script, '01'), undefined);
   assert.equal(changed, true);
   assert.equal(landedScript({ kind: 'whole' }, { sent: SENT, current: SENT, revised }).changed, false);
+});
+
+test('a part or the blocks: the AI script lands whole (lines go in before the closing, blocks are replaced), links kept', () => {
+  const revised: ScriptJson = { ...SENT, lines: [line('00', { scene: scenario('hook') }), ...SENT.lines, line('04', { scene: scenario('park') })] };
+  for (const kind of ['part', 'blocks'] as const) {
+    const { script, changed } = landedScript({ kind }, { sent: SENT, current: RELINKED, revised });
+    assert.deepEqual(script.lines.map(({ id }) => id), ['00', '01', '02', '03', '04']);
+    assert.equal(imageOf(script, '02'), 'scenes/02.png');
+    assert.equal(changed, true);
+    assert.equal(landsWhole(kind), true);
+  }
+  assert.deepEqual([landsWhole('whole'), landsWhole('continue'), landsWhole('rewrite')], [true, false, false]);
 });

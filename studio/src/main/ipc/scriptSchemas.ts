@@ -37,7 +37,7 @@ export const SCRIPT_REQUEST = script as unknown as z.ZodType<ScriptJson>;
 /** One scene checked alone (the scene editor, as the person types). */
 export const SCENE_REQUEST = z.object({ scene: z.unknown() }).strict();
 
-const { count, lines, instruction } = REVISION_LIMITS;
+const { count, lines, instruction, suggestions } = REVISION_LIMITS;
 const lineId = z.string().min(1).max(64);
 
 /** A revision of the script in the editor: the same limits as core's ScriptRevision (which checks it again). */
@@ -49,5 +49,7 @@ export const REVISION_REQUEST = z.object({
     lineIds: z.array(lineId).max(lines).optional(),
     count: z.number().int().min(count.min).max(count.max).optional(),
     instruction: z.string().max(instruction).optional(),
+    // The audience's comments, pasted: data, capped as core caps them (never put in the instruction).
+    suggestions: z.string().max(suggestions, { error: () => translate('scriptAi.suggestionsLong', { limit: suggestions }) }).optional(),
   }).strict(),
 }).strict() as unknown as z.ZodType<RevisionRequest>;

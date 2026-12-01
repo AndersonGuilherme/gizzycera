@@ -1,12 +1,14 @@
 // The series-kit part of the smoke test: the episode panel of the Video stage on a copy of core's coupon lesson split
 // into two parts (episode.json written here: hook and title before them, no closing yet). Part 1 is marked published,
 // one of its lines is edited in the Script stage (the badge shows back on the Video stage), and part 1's 9:16 render
-// starts (rehearsal mode renders the whole cut: its progress is seen, then it is cancelled).
+// starts (rehearsal mode renders the whole cut: its progress is seen, then it is cancelled). Then "Escrever a próxima
+// parte com IA": the Script stage opens with the AI dialog on the next part, two suggestions are pasted (2 001 characters
+// keep it from running), the rehearsal AI writes the part and episode.json gets a new draft part.
 import { cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
-import { openLine, type Context } from './scriptSteps.ts';
+import { openLine, replace, type Context } from './scriptSteps.ts';
 
 const SLUG = 'cupom-em-partes';
 const EPISODE = {
@@ -15,7 +17,15 @@ const EPISODE = {
   parts: [{ id: 'part-1', from: '003', to: '005', status: 'draft' }, { id: 'part-2', from: '006', to: '009', status: 'draft' }],
 };
 
-const episodeOf = async (folder: string) => JSON.parse(await readFile(join(folder, 'episode.json'), 'utf8')) as { parts: { status: string }[] };
+type EpisodeFile = { parts: { id: string; from: string; to: string; status: string }[] };
+const episodeOf = async (folder: string) => JSON.parse(await readFile(join(folder, 'episode.json'), 'utf8')) as EpisodeFile;
+const scriptIds = async (folder: string) => (JSON.parse(await readFile(join(folder, 'script.json'), 'utf8')) as { lines: { id: string }[] }).lines.map(({ id }) => id);
+const until = async (check: () => Promise<boolean>, what: string, deadline = Date.now() + 60_000): Promise<void> => {
+  if (await check()) return;
+  if (Date.now() > deadline) throw new Error(`timed out waiting for: ${what}`);
+  await new Promise((done) => setTimeout(done, 200));
+  return until(check, what, deadline);
+};
 const disabled = (page: Page, selector: string) => page.evaluate(`document.querySelector(${JSON.stringify(selector)})?.disabled`) as Promise<boolean>;
 
 /** A copy of the coupon lesson in the projects folder (without its output), with its episode.json. */
@@ -90,7 +100,35 @@ async function renderPart({ page, shoot }: Context, folder: string): Promise<voi
   await page.untilText('[data-testid="episode-render"]', /Render cancelado/);
 }
 
-/** The episode panel, from the parts to a part's render. */
+const SUGGESTIONS = 'O cupom some da carteira do Teo\nA Lia descobre quem inventou o cupom';
+
+/** Two suggestions pasted, 2 001 characters refused before any call; the part lands, saved with its episode.json. */
+async function nextPartWithAi({ page, shoot }: Context, folder: string): Promise<void> {
+  const before = await scriptIds(folder);
+  await page.click('[data-testid="episode-next-part"]');
+  await page.until('[data-testid="ai-dialog"] [data-testid="ai-kinds"] [data-kind="part"].on');
+  await replace(page, '[data-testid="ai-suggestions"]', 'x'.repeat(2001));
+  await page.untilText('[data-testid="ai-suggestions-count"]', /^2001\/2000$/);
+  await page.untilText('[data-testid="ai-problem"]', /As sugestões podem ter até 2000 caracteres/);
+  assert.equal(await disabled(page, '[data-testid="ai-estimate"]'), true, 'too many characters: nothing is asked');
+  await replace(page, '[data-testid="ai-suggestions"]', SUGGESTIONS);
+  await page.untilText('[data-testid="ai-suggestions-count"]', new RegExp(`^${SUGGESTIONS.length}/2000$`));
+  assert.equal(await disabled(page, '[data-testid="ai-estimate"]'), false);
+  await shoot(page, 't14-01-proxima-parte-sugestoes');
+  await page.click('[data-testid="ai-estimate"]');
+  await page.until('[data-testid="generate-estimate"] [data-testid="worst-case"]');
+  await page.click('[data-testid="generate-confirm"]');
+  await page.untilText('[data-testid="ai-applied"]', /A IA escreveu a próxima parte, com 2 falas novas\. Se a história mudou, reescreva gancho\/abertura\/fecho\./);
+  await page.until(`[data-testid="line-${before.length + 1}"]`);
+  await until(async () => (await episodeOf(folder)).parts.length === 3, 'episode.json with the new part');
+  const added = (await scriptIds(folder)).filter((id) => !before.includes(id));
+  assert.equal(added.length, 2);
+  assert.deepEqual((await episodeOf(folder)).parts[2], { id: 'part-3', from: added[0], to: added[1], status: 'draft' });
+  assert.equal(await page.evaluate(`document.querySelector('[data-testid="ai-episode-failed"]') === null`), true);
+  await shoot(page, 't14-02-parte-escrita');
+}
+
+/** The episode panel, from the parts to a part's render, and the AI's next part. */
 export async function episodeStage(context: Context, coupon: string): Promise<void> {
   const folder = await episodeCopy(context.home, coupon);
   await openVideoStage(context.page);
@@ -98,6 +136,6 @@ export async function episodeStage(context: Context, coupon: string): Promise<vo
   await publish(context, folder);
   await changeAfterPublishing(context);
   await renderPart(context, folder);
-  await context.page.click('[data-testid="tab-script"]');
+  await nextPartWithAi(context, folder);
   await context.page.until('[data-testid="check-report"]');
 }
