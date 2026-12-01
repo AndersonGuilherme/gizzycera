@@ -43,3 +43,9 @@ test('labels and badges: short text, an optional colour; nothing else', () => {
   assert.equal(badgeSchema.safeParse({ text: 'Helena · Depósito · Estoque' }).success, true);
   assert.equal(badgeSchema.safeParse({ text: 'Helena', size: 3 }).success, false);
 });
+
+test('a badge too long for two lines at 60 % shrinks further rather than drop a word', () => {
+  const { text } = badgeLayout({ text: 'Ottavio · Comissão da Água' });
+  assert.equal(text.lines.join(' '), 'Ottavio · Comissão da Água');
+  assert.ok(text.lines.length <= 2);
+});
