@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 70">
+  <!-- A medieval trestle bench: a thick plank on two splayed trestles, tied by a low stretcher. -->
+  <path d="M13 66 L22 30 L32 30 L23 66 Z" fill="var(--c-wood)"/>
+  <path d="M45 66 L36 30 L26 30 L35 66 Z" fill="var(--c-shade)"/>
+  <path d="M115 66 L124 30 L134 30 L125 66 Z" fill="var(--c-shade)"/>
+  <path d="M147 66 L138 30 L128 30 L137 66 Z" fill="var(--c-wood)"/>
+  <path d="M30 41 L130 41 L130 50 L30 50 Z" fill="var(--c-shade)"/>
+  <path d="M5 17 Q80 14 155 17 L155 31 Q80 33 5 31 Z" fill="var(--c-wood)"/>
+  <path d="M7 27 Q80 29 153 27 L153 31 Q80 33 7 31 Z" fill="var(--c-shade)" data-chalk="none"/>
+  <path d="M12 20.5 Q60 18.5 110 20" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M120 22 Q135 21.5 148 22" fill="none" stroke="var(--c-light)" stroke-width="1.6"/>
+</svg>

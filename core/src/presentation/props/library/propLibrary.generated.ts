@@ -1872,6 +1872,123 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     }
   },
   {
+    "id": "bench-trestle",
+    "names": {
+      "pt-BR": "banco de cavaletes",
+      "en": "trestle bench"
+    },
+    "group": "eras",
+    "tags": {
+      "pt-BR": [
+        "banco",
+        "oficina",
+        "escola",
+        "sentar"
+      ],
+      "en": [
+        "bench",
+        "workshop",
+        "school",
+        "seat"
+      ]
+    },
+    "size": 0.4,
+    "ground": {
+      "x": 80,
+      "y": 66
+    },
+    "anchors": {},
+    "colors": {
+      "wood": "#8a5f3c",
+      "shade": "#5e3f28",
+      "light": "#b08257"
+    },
+    "motions": {},
+    "layer": "behind",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 70
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M13,66 L22,30 L32,30 L23,66 L13,66 Z",
+          "fill": {
+            "slot": "wood"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M45,66 L36,30 L26,30 L35,66 L45,66 Z",
+          "fill": {
+            "slot": "shade"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M115,66 L124,30 L134,30 L125,66 L115,66 Z",
+          "fill": {
+            "slot": "shade"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M147,66 L138,30 L128,30 L137,66 L147,66 Z",
+          "fill": {
+            "slot": "wood"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M30,41 L130,41 L130,50 L30,50 L30,41 Z",
+          "fill": {
+            "slot": "shade"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M5,17 C55,15 105,15 155,17 L155,31 C105,32.33 55,32.33 5,31 L5,17 Z",
+          "fill": {
+            "slot": "wood"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M7,27 C55.67,28.33 104.33,28.33 153,27 L153,31 C104.33,32.33 55.67,32.33 7,31 L7,27 Z",
+          "fill": {
+            "slot": "shade"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M12,20.5 C44,19.17 76.67,19 110,20",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "light"
+            },
+            "width": 2
+          }
+        },
+        {
+          "d": "M120,22 C130,21.67 139.33,21.67 148,22",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "light"
+            },
+            "width": 1.6
+          }
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
     "id": "bicycle",
     "names": {
       "pt-BR": "bicicleta",

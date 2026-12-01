@@ -1,0 +1,35 @@
+{
+  "id": "bench-trestle",
+  "names": {
+    "pt-BR": "banco de cavaletes",
+    "en": "trestle bench"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "banco",
+      "oficina",
+      "escola",
+      "sentar"
+    ],
+    "en": [
+      "bench",
+      "workshop",
+      "school",
+      "seat"
+    ]
+  },
+  "size": 0.4,
+  "ground": {
+    "x": 80,
+    "y": 66
+  },
+  "anchors": {},
+  "colors": {
+    "wood": "#8a5f3c",
+    "shade": "#5e3f28",
+    "light": "#b08257"
+  },
+  "motions": {},
+  "layer": "behind"
+}

@@ -1757,6 +1757,46 @@
   },
   {
     "kind": "prop",
+    "id": "bench-trestle",
+    "names": {
+      "pt-BR": "banco de cavaletes",
+      "en": "trestle bench"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "banco",
+        "oficina",
+        "escola",
+        "sentar"
+      ],
+      "en": [
+        "bench",
+        "workshop",
+        "school",
+        "seat"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "shade",
+      "light"
+    ],
+    "palette": {
+      "wood": "#8a5f3c",
+      "shade": "#5e3f28",
+      "light": "#b08257"
+    },
+    "size": 0.4,
+    "thumb": "thumbs/prop/bench-trestle.webp?v=3564c68fe8"
+  },
+  {
+    "kind": "prop",
     "id": "bookseller-stall",
     "names": {
       "pt-BR": "banca de livreiros",
@@ -2037,7 +2077,7 @@
       "ferrule": "#605d52"
     },
     "size": 0.21,
-    "thumb": "thumbs/prop/cane.webp?v=e11dcfb6fb"
+    "thumb": "thumbs/prop/cane.webp?v=90f8b6a86b"
   },
   {
     "kind": "prop",
@@ -2495,7 +2535,7 @@
       "shade": "#a27340"
     },
     "size": 0.063,
-    "thumb": "thumbs/prop/florin.webp?v=e37872c79c"
+    "thumb": "thumbs/prop/florin.webp?v=4d95e8c6ac"
   },
   {
     "kind": "prop",
@@ -3447,12 +3487,16 @@
     "colors": [
       "wood",
       "metal",
-      "gold"
+      "gold",
+      "gem",
+      "gem-edge"
     ],
     "palette": {
       "wood": "#9a6236",
       "metal": "#5a6470",
-      "gold": "#f2b134"
+      "gold": "#f2b134",
+      "gem": "#e8553f",
+      "gem-edge": "#8f2a1f"
     },
     "size": 0.4,
     "thumb": "thumbs/prop/treasure-chest.webp?v=917fb2a03b"
@@ -10510,7 +10554,7 @@
       ]
     },
     "colors": [],
-    "thumb": "thumbs/scene/lab-dawn.webp?v=78604406c6"
+    "thumb": "thumbs/scene/lab-dawn.webp?v=b91cd476ec"
   },
   {
     "kind": "scene",
@@ -11112,7 +11156,7 @@
       ]
     },
     "colors": [],
-    "thumb": "thumbs/scene/school-1280-day.webp?v=6181678fa3"
+    "thumb": "thumbs/scene/school-1280-day.webp?v=b8132c8c28"
   },
   {
     "kind": "scene",
@@ -11136,7 +11180,7 @@
       ]
     },
     "colors": [],
-    "thumb": "thumbs/scene/school-1280-night.webp?v=3981916e61"
+    "thumb": "thumbs/scene/school-1280-night.webp?v=8f0fb306b1"
   },
   {
     "kind": "interaction",

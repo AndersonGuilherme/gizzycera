@@ -14,7 +14,7 @@
     "characters": [],
     "props": [
       {
-        "prop": "bench",
+        "prop": "bench-trestle",
         "position": {
           "x": 0.15,
           "y": 0.7
@@ -23,7 +23,8 @@
         "layer": "behind",
         "colors": {
           "wood": "#946848",
-          "iron": "#5c514b"
+          "shade": "#6a4a33",
+          "light": "#b48a62"
         }
       },
       {
