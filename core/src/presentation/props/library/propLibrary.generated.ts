@@ -2350,7 +2350,7 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         "decoration"
       ]
     },
-    "size": 0.1,
+    "size": 0.18,
     "ground": {
       "x": 57,
       "y": 33
@@ -2997,7 +2997,7 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
             "paint": {
               "slot": "string"
             },
-            "width": 1.6
+            "width": 2.6
           }
         },
         {
