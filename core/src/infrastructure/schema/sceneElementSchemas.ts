@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  TEXT_ALIGNS,
   TEXT_ENTRANCES,
   EASINGS,
   EFFECT_TYPES,
@@ -42,5 +43,5 @@ export const hudSchema = z
   .strict();
 
 export const bigTextSchema = z
-  .object({ text: nonEmptyText, color: colorSchema.optional(), entrance: z.enum(TEXT_ENTRANCES).optional() })
+  .object({ text: nonEmptyText, color: colorSchema.optional(), entrance: z.enum(TEXT_ENTRANCES).optional(), align: z.enum(TEXT_ALIGNS).optional() })
   .strict();

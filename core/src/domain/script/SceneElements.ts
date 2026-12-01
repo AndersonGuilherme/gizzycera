@@ -36,4 +36,9 @@ export type Hud = Readonly<{
 
 export const TEXT_ENTRANCES = ['pop', 'rise'] as const;
 
-export type BigText = Readonly<{ text: string; color?: string; entrance?: (typeof TEXT_ENTRANCES)[number] }>;
+/** How the big text lines up: `center` puts it in the middle of the frame when no head is there (absent: its corner). */
+export const TEXT_ALIGNS = ['center'] as const;
+
+export type BigText = Readonly<{
+  text: string; color?: string; entrance?: (typeof TEXT_ENTRANCES)[number]; align?: (typeof TEXT_ALIGNS)[number];
+}>;

@@ -13,7 +13,8 @@ import { Stance } from './Stance.ts';
 /** Where the big text goes, at which size and in which lines; `boxes()` is what the `check` sees. */
 export type BigTextDrawing = Readonly<{ rectangle: Rectangle; fit: Fit; font: Font; boxes: () => Boxes }>;
 
-type Slot = Omit<Rectangle, 'height'> & Readonly<{ font: Font }>;
+// `middle`: `y` is where the middle of the text goes (a centred text), not its top.
+type Slot = Omit<Rectangle, 'height'> & Readonly<{ font: Font; middle?: boolean }>;
 type Place = Readonly<{ rectangle: Rectangle; font: Font; fit: Fit }>;
 
 const display = (size: number, maximumLines: number): Font => Font.of({ family: 'display', size, lineHeight: 1.05, maximumLines });
@@ -33,13 +34,26 @@ const HORIZONTAL: readonly Slot[] = [
   { x: 96, y: 260, width: 1080, font: WIDE }, { x: 744, y: 260, width: 1080, font: WIDE }, { x: 96, y: 260, width: 680, font: WIDE_TALL },
   { x: 1144, y: 260, width: 680, font: WIDE_TALL }, { x: 96, y: 552, width: 1728, font: WIDE },
 ];
+// A centred text (`align: center`): across the whole safe width, its middle on the middle of the frame; where a head is
+// in the way, it takes the usual places after these.
+const CENTERED_VERTICAL: readonly Slot[] = [{ x: 86, y: 960, width: 908, font: SHORT, middle: true }, { x: 86, y: 960, width: 908, font: TALL, middle: true }];
+const CENTERED_HORIZONTAL: readonly Slot[] = [
+  { x: 96, y: 540, width: 1728, font: WIDE, middle: true }, { x: 96, y: 540, width: 1728, font: WIDE_TALL, middle: true },
+];
+
+function slotsFor(bigText: BigText, aspect: AspectRatio): readonly Slot[] {
+  const usual = aspect.vertical() ? VERTICAL : HORIZONTAL;
+  if (bigText.align !== 'center') return usual;
+  return [...(aspect.vertical() ? CENTERED_VERTICAL : CENTERED_HORIZONTAL), ...usual];
+}
 
 function placeOf(slot: Slot, text: string): Place {
   // Fitted narrower than the box by the pop overshoot, so the peak of the entrance still stays inside it.
   const fit = TextFit.measure(text, slot.font, slot.width / Entrance.peakScale());
   const lines = Math.min(fit.lines.length, slot.font.maximumLines());
   const height = Math.ceil(lines * fit.size * slot.font.lineHeight());
-  return { rectangle: { x: slot.x, y: slot.y, width: slot.width, height }, font: slot.font, fit };
+  const y = slot.middle ? Math.round(slot.y - height / 2) : slot.y;
+  return { rectangle: { x: slot.x, y, width: slot.width, height }, font: slot.font, fit };
 }
 
 /** What the big text keeps clear of: other `texts` (the HUD: covering them is an error) and `heads` (a warning). */
@@ -56,8 +70,7 @@ function chosen(places: readonly Place[], obstacles: Obstacles): Place {
 
 export class BigTextLayout {
   static for(bigText: BigText, aspect: AspectRatio, obstacles: Obstacles = {}): BigTextDrawing {
-    const slots = aspect.vertical() ? VERTICAL : HORIZONTAL;
-    const { rectangle, font, fit } = chosen(slots.map((slot) => placeOf(slot, bigText.text)), obstacles);
+    const { rectangle, font, fit } = chosen(slotsFor(bigText, aspect).map((slot) => placeOf(slot, bigText.text)), obstacles);
     return { rectangle, fit, font, boxes: () => Boxes.of([Box.withText('destaque', rectangle, { text: bigText.text, font })]) };
   }
 
