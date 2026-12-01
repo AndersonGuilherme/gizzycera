@@ -1,6 +1,6 @@
 import { musicCues, type MusicCueJson } from '../../domain/music/MusicPlan.ts';
 import { recutChanges, type PartMusic } from '../../domain/music/recutMusic.ts';
-import type { MusicChange, MusicChoice } from '../../domain/music/MusicSettings.ts';
+import type { MusicChange, MusicChoice, SpeechSpan } from '../../domain/music/MusicSettings.ts';
 import type { MusicTrack } from '../../domain/music/MusicTrack.ts';
 import type { Project } from '../../domain/project/Project.ts';
 import type { SegmentJson } from '../../domain/timeline/VideoProps.ts';
@@ -68,9 +68,23 @@ function framesToVideoEnd(timelineFrames: number): number {
   return clock.toTimeline(clock.durationInFrames());
 }
 
+const spanOf = (segment: SegmentJson): SpeechSpan => ({ from: segment.start, to: segment.start + segment.lineDuration });
+
+// The segments of the lines nothing says (a silence, a sound effect): the bed is not ducked under them.
+function unvoicedSegments(project: Project, segments: readonly SegmentJson[]): SegmentJson[] {
+  const lines = project.script().lines().each();
+  return segments.filter((_segment, index) => lines[index]?.performedBy() !== undefined);
+}
+
+// The speech the bed ducks under: every line a voice says (a project without silent or sound-effect lines: all of them).
+function speechOf(project: Project, segments: readonly SegmentJson[]): SpeechSpan[] {
+  const unvoiced = new Set(unvoicedSegments(project, segments));
+  return segments.filter((segment) => !unvoiced.has(segment)).map(spanOf);
+}
+
 /** The music cues of the video: none for a project without audience nor music (as before the option). */
 export function timelineMusic(project: Project, timed: Timed, library?: MusicLibrary): MusicCueJson[] {
-  const speech = timed.segments.map((segment) => ({ from: segment.start, to: segment.start + segment.lineDuration }));
+  const speech = speechOf(project, timed.segments);
   const input = { changes: changesOf(project, timed.segments), speech, totalFrames: framesToVideoEnd(timed.totalFrames), fps: Fps.DEFAULT.value() };
   return musicCues({ ...input, audience: project.audience(), resolve: resolverOf(project, library) });
 }
@@ -81,7 +95,9 @@ export function timelineMusic(project: Project, timed: Timed, library?: MusicLib
  */
 export function partMusic(project: Project, timed: Timed, library?: MusicLibrary): PartMusic {
   const changes = changesOf(project, timed.segments);
+  // The cut's speech is its segments rebased to the part start: the unvoiced ones are left out there too.
+  const unvoiced = new Set(unvoicedSegments(project, timed.segments).map((segment) => segment.start));
   return (range, speech) => musicCues({
-    changes: recutChanges(changes, range), speech, totalFrames: range.cutEnd, fps: Fps.DEFAULT.value(), audience: project.audience(), resolve: resolverOf(project, library),
+    changes: recutChanges(changes, range), speech: speech.filter((span) => !unvoiced.has(span.from + range.from)), totalFrames: range.cutEnd, fps: Fps.DEFAULT.value(), audience: project.audience(), resolve: resolverOf(project, library),
   });
 }
