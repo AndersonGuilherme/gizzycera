@@ -12,6 +12,7 @@ import { afterCut, MAX_REPAIRS, worstCalls } from './repairRounds.ts';
 import { draftErrors, type Reviewers } from './draftReview.ts';
 import { episodeGuideOf } from './episodeDraft.ts';
 import { keptPublished } from './keptPublished.ts';
+import { withSeries } from './seriesEntry.ts';
 import { checkIdeaChoices } from './ideaChoices.ts';
 import { libraryReference } from './libraryReference.ts';
 import { musicProblems, musicReference, offeredTracks } from './musicReference.ts';
@@ -28,10 +29,10 @@ type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: Script
 /**
  * `onCall(call, most)` is told before each call to the AI (1 of 4, then 2 of 4 for a repair...); an aborted `signal`
  * stops before the next call and before anything is saved (the answer of a call already made is then thrown away).
- * `audience`: who watches, when the person chose it (written to project.json); `kept`: the settings a regenerated
- * project keeps from its project.json.
+ * `audience`: who watches, when the person chose it (written to project.json); `series`: its series file's path (in the
+ * saved project.json only); `kept`: the settings a regenerated project keeps from its project.json.
  */
-export type ScriptTarget = Readonly<{ folder: string; voice?: ProjectVoice; audience?: Audience; kept?: KeptSettings; onCall?: (call: number, most: number) => void; signal?: AbortSignal }>;
+export type ScriptTarget = Readonly<{ folder: string; voice?: ProjectVoice; audience?: Audience; series?: string; kept?: KeptSettings; onCall?: (call: number, most: number) => void; signal?: AbortSignal }>;
 export type ScriptUsage = Readonly<{ calls: number; inputTokens: number; outputTokens: number }>;
 export type ScriptResult = Readonly<{ files: ProjectFiles; repairs: number; usage: ScriptUsage }>;
 /** Before calling: the first call, and the most it can cost with every repair round (each resends the answer). */
@@ -113,7 +114,7 @@ export class GenerateScript {
   }
 
   async #saved(target: ScriptTarget, result: ScriptResult): Promise<ScriptResult> {
-    const files = await keptPublished(this.#dependencies.folder, target.folder, result.files);
+    const files = withSeries(await keptPublished(this.#dependencies.folder, target.folder, result.files), target.series);
     target.signal?.throwIfAborted();
     await this.#dependencies.folder.save(target.folder, files);
     return { ...result, files };

@@ -7,10 +7,12 @@ import type { ScriptMaterials } from '../../ports/ScriptMaterials.ts';
 import { checkIdeaChoices } from './ideaChoices.ts';
 import { draftOf } from './scriptDraft.ts';
 import { starterAnswer } from './starterAnswer.ts';
+import { starterFiles, withoutEpisode } from './starterEpisode.ts';
+import { withSeries } from './seriesEntry.ts';
 
 type Dependencies = Readonly<{ materials: ScriptMaterials; folder: ProjectFolder }>;
-/** `audience`: who watches, when the person chose it (written to project.json). */
-export type StarterTarget = Readonly<{ folder: string; voice?: ProjectVoice; audience?: Audience }>;
+/** `audience`: who watches, when the person chose it; `series`: the path of its series file (both written to project.json). */
+export type StarterTarget = Readonly<{ folder: string; voice?: ProjectVoice; audience?: Audience; series?: string }>;
 
 const DEFAULT_VOICE: ProjectVoice = { provider: 'qwen' };
 
@@ -26,9 +28,10 @@ export class StartScript {
     const { materials, folder } = this.#dependencies;
     const [cast, scenes] = await Promise.all([materials.castPresets(), materials.scenePresets()]);
     checkIdeaChoices(idea, { cast, scenes });
-    const draft = draftOf(JSON.stringify(starterAnswer(idea, { cast, scenes })), { idea, presets: cast, voice: target.voice ?? DEFAULT_VOICE, audience: target.audience });
+    const draft = draftOf(JSON.stringify(starterAnswer(idea, { cast, scenes })), { idea: withoutEpisode(idea), presets: cast, voice: target.voice ?? DEFAULT_VOICE, audience: target.audience });
     if (!draft.files) throw new DomainError(draft.problems.join('\n'));
-    await folder.save(target.folder, draft.files);
-    return draft.files;
+    const files = withSeries(starterFiles(draft.files, idea), target.series);
+    await folder.save(target.folder, files);
+    return files;
   }
 }
