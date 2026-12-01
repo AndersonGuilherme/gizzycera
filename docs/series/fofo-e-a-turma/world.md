@@ -22,15 +22,15 @@ parecido serve com objetos e cores ajustados; "não existe", que o lugar pede um
 
 | Lugar | Possibilidades narrativas | Cenário na biblioteca |
 |---|---|---|
-| **Oficina do Pino** | Invenções, consertos, medições, máquinas que dão errado | Parcial: `lab` |
-| **Casa da Nina** | Planos desenhados na parede, festas do pijama, a família da Nina | Parcial: `room` ou `kitchen` com outras cores |
-| **Horta comunitária** | Plantar e esperar, insetos, chuva, dividir a colheita | Parcial: `field` com `flower`, `bush` e `tree` |
-| **Praça central** | Festas da vila, encontros, apresentações, o relógio da praça | Já existe: `town-square` (cenas `town-square-evening` e `town-square-night`) |
-| **Laguinho** | Peixes, barquinhos de papel, o que boia e o que afunda | Não existe (há o animal `fish`, falta o fundo com água) |
-| **Bosque** | Trilhas, folhas, sons da natureza, esconde-esconde | Não existe (o `field` com várias `tree` serve de rascunho) |
-| **Padaria** | Cheiros, receitas, esperar o forno, dividir o bolo | Parcial: `kitchen` com `cake` e `table` |
-| **Biblioteca** | Histórias, silêncio, o livro perdido, aventuras imaginadas | Parcial: `classroom` ou `office` com `book` |
-| **Moinho** | O vento da vila, alturas, o lugar preferido do Fofo para ventar | Parcial: o moinho aparece ao fundo do `village`; falta um fundo de perto |
+| **Oficina do Pino** | Máquinas, invenções, experiências | Parcial: `lab` |
+| **Casa da Nina** | Brinquedos, pinturas, projetos e planos | Parcial: `room` ou `kitchen` com outras cores |
+| **Horta comunitária** | Plantas, paciência, natureza | Parcial: `field` com `flower`, `bush` e `tree` |
+| **Praça central** | Festas, jogos e encontros | Já existe: `town-square` (cenas `town-square-evening` e `town-square-night`) |
+| **Laguinho** | Reflexos, animais e descobertas | Não existe (há o animal `fish`, falta o fundo com água) |
+| **Bosque** | Folhas, sons, cores e pequenas explorações | Não existe (o `field` com várias `tree` serve de rascunho) |
+| **Padaria** | Receitas e comédias de erros | Parcial: `kitchen` com `cake` e `table` |
+| **Biblioteca** | Histórias, imaginação e curiosidade | Parcial: `classroom` ou `office` com `book` |
+| **Moinho** | Vento, movimentos e mecanismos | Parcial: o moinho aparece ao fundo do `village`; falta um fundo de perto |
 
 Quando um episódio precisa de um lugar que "não existe", o fundo novo entra na biblioteca e o lugar passa para "já
 existe" nesta tabela.

@@ -16,29 +16,30 @@ Cada episódio parte de um motor: o tipo de situação que move a história.
 
 | Motor | O que move a história | Exemplo de título |
 |---|---|---|
-| **Descoberta** | Algo novo aparece na vila e a turma quer entender | "A Semente Misteriosa" |
-| **Invenção** | Alguém constrói algo para resolver um problema | "A Máquina de Fazer Chuva do Pino" |
-| **Comédia de erros** | Um mal-entendido cresce até virar confusão | "O Bolo Que Sumiu" |
-| **Emocional** | Um sentimento é o problema (ciúme, saudade, vergonha, medo do novo) | "A Nina Não Quer Perder" |
-| **Inversão de papéis** | Um personagem precisa agir como o outro | "Hoje Quem Manda é o Fofo" |
-| **Aventura fantástica** | Uma brincadeira vira um mundo imaginado | "A Expedição ao Fundo do Laguinho" |
+| **Comédia de erros** | Pequenas decisões provocam consequências engraçadas e inesperadas | "O Bolo Torto" |
+| **Descoberta** | A turma encontra algo desconhecido e tenta compreender como funciona | "A Semente Misteriosa" |
+| **Invenção** | Tentam construir algo e descobrem que as ideias precisam melhorar | "A Máquina de Fazer Bolhas" |
+| **Emocional** | Um personagem enfrenta um sentimento que ainda não compreende | "Hoje o Fofo Quer Ficar Quietinho" |
+| **Aventura fantástica** | O poder do Fofo ou algo extraordinário cria uma situação inesperada | "A Nuvem de Bolhas" |
+| **Inversão de papéis** | Um personagem precisa agir de um jeito diferente do costume | "O Dia em que Pino Quebrou uma Regra" |
 
-**Mistura sugerida (orientação editorial, não cota):** descoberta 25%, invenção 20%, comédia de erros 20%,
-emocional 15%, inversão de papéis 10%, aventura fantástica 10%.
+**Mistura experimental (orientação editorial, não cota):** comédia de erros 25%, descoberta 20%, invenção 20%,
+emocional 15%, aventura fantástica 10%, inversão de papéis 10%. Antes de escrever, olhe os motores dos últimos
+episódios em `episodes-index.md`.
 
 ## Rodízio de protagonista
 
 O protagonista é **quem mais precisa aprender, decidir ou mudar** naquele episódio. O piloto é do Fofo; a Nina e o
 Pino têm episódios próprios.
 
-| Protagonista | Exemplo de título | Conflito |
+| Episódio | Protagonista | Conflito |
 |---|---|---|
-| Nina | "A Nina Não Quer Perder" | Perde uma corrida e aprende a comemorar a vitória do amigo |
-| Nina | "O Plano Z" | Os planos dela acabam e ela precisa ouvir a ideia do Pino |
-| Nina | "Esperando a Semente Crescer" | A impaciência dela contra uma planta que leva dias |
-| Pino | "O Dia Sem Regras" | O livro de regras some e ele precisa improvisar |
-| Pino | "O Recorde Que Não Dava Para Medir" | Algo importante não cabe em nenhum medidor |
-| Pino | "O Pino Erra a Conta" | O robô que mede tudo erra e precisa aceitar o erro |
+| O Atchim do Fofo | Fofo | Medo de atrapalhar |
+| O Plano que Não Tinha Plano | Nina | Dificuldade de improvisar |
+| A Regra Número 101 | Pino | Excesso de regras |
+| O Presente Invisível | Fofo | Insegurança |
+| Nina Quer Ser a Primeira | Nina | Impaciência |
+| O Aniversário Surpresa do Pino | Pino | Aceitar o inesperado |
 
 ## Regras contra a repetição
 

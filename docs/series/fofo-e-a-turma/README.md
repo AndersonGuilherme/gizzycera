@@ -34,3 +34,37 @@ O piloto é "O Atchim do Fofo" (`core/examples/sneeze-kite/`).
 3. Escreva seguindo `story-guide.md` e `characters.md`, e passe pelos portões de `quality-gates.md` em ordem.
 4. Quando o episódio for aprovado, acrescente o registro dele em `episodes-index.md` e os fatos novos em
    `continuity.md`.
+
+## Maturidade da bíblia
+
+O checklist da revisão editorial e onde cada item está:
+
+| Item | Situação | Onde |
+|---|---|---|
+| Personalidades dos personagens principais | Feito | `characters.md` |
+| Regras fundamentais do poder | Feito | `world.md` |
+| Limites de comportamento infantil | Feito | `safety-guide.md` |
+| Identidade visual inicial | Feito | `visual-guide.md` |
+| Identidade sonora inicial | Feito | `audio-guide.md` |
+| Estrutura básica dos episódios | Feito | `story-guide.md` |
+| Essência e promessa da série | Feito | `series-bible.md` |
+| Motores narrativos variados | Feito | `story-guide.md` |
+| Limites adicionais do poder | Feito | `world.md` |
+| Protagonismo alternado | Feito | `story-guide.md`, `season-1.md` |
+| Matriz educacional | Feito | `educational-guide.md` |
+| Geografia da vila expandida | Feito | `world.md` |
+| Comportamentos proibidos por personagem | Feito | `characters.md` |
+| Catálogo de continuidade | Feito | `continuity.md`, `episodes-index.md` |
+| Regras contra repetição narrativa | Feito | `story-guide.md`, `episodes-index.md` |
+| Regras criativas separadas das limitações técnicas | Feito | `production-guide.md`, hierarquia em `series-bible.md` |
+| Composição horizontal e vertical | Feito (regras); falta o quadro de referência desenhado | `production-guide.md`, `visual-guide.md` |
+| Gates de qualidade | Feito | `quality-gates.md` |
+| Fichas visuais e sonoras dos personagens | Feito (fichas em texto); faltam as folhas de modelo desenhadas | `characters.md`, `audio-guide.md` |
+| Primeira temporada planejada | Feito (títulos, protagonistas e temas); os episódios ainda não foram escritos | `season-1.md` |
+
+**Em aberto:**
+
+- as folhas de modelo desenhadas de cada personagem (poses, expressões, giro), geradas com `gizzy sheet`;
+- quadros de referência de composição 16:9 e 9:16 (um par de imagens por tipo de cena);
+- os guias genéricos do formato em `core/formats/story/` ainda citam o piloto; torná-los neutros é uma tarefa
+  separada da plataforma.
