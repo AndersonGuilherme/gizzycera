@@ -71,11 +71,11 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.05,
-              "y": 0.22
+              "x": 0.04,
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.25
+            "scale": 0.9
           }
         ]
       },
@@ -89,12 +89,16 @@
               "y": 0.3
             },
             {
-              "x": 0.12,
-              "y": 0.42
+              "x": 0.18,
+              "y": 0.23
             }
           ]
         }
-      ]
+      ],
+      "point": {
+        "character": "fofo",
+        "at": "borboleta"
+      }
     },
     {
       "id": "h02",
@@ -175,11 +179,11 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.12,
-              "y": 0.42
+              "x": 0.18,
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.25
+            "scale": 0.9
           }
         ],
         "camera": {
@@ -487,6 +491,13 @@
       "reaction": {
         "expression": "surprised"
       },
+      "shot": {
+        "type": "two",
+        "who": [
+          "nina",
+          "fofo"
+        ]
+      },
       "scene": {
         "type": "scenario",
         "background": {
@@ -576,6 +587,36 @@
             "character": "fofo",
             "position": "right"
           }
+        ],
+        "props": [
+          {
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "at": {
+              "of": "nina"
+            },
+            "scale": 0.6
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "at": {
+              "of": "fofo"
+            },
+            "scale": 0.6
+          }
         ]
       },
       "holdHands": {
@@ -623,15 +664,18 @@
         ],
         "props": [
           {
-            "prop": "kite",
+            "prop": "kite-line",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "at": {
+              "of": "fofo"
+            },
+            "scale": 0.6
           },
           {
             "prop": "festival-ribbon",
@@ -660,7 +704,7 @@
       "speaker": "fofo",
       "text": "Sorry about the market, Pino. It was an accident.",
       "direction": "shy, the words coming out carefully",
-      "pose": "hands-on-mouth",
+      "pose": "shrug",
       "expression": "worried",
       "look": "other",
       "reaction": {
@@ -797,24 +841,24 @@
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-right",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-right"
           }
         ],
         "crowd": {
@@ -860,13 +904,13 @@
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "kite-reel",
@@ -942,24 +986,24 @@
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-right",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-right"
           }
         ],
         "crowd": {
@@ -1012,13 +1056,13 @@
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "book",
@@ -1119,24 +1163,24 @@
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-right",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-right"
           }
         ],
         "crowd": {
@@ -1187,13 +1231,13 @@
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "book",
@@ -1298,24 +1342,24 @@
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-right",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-right"
           }
         ],
         "crowd": {
@@ -1389,24 +1433,24 @@
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-right",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-right"
           },
           {
             "prop": "dandelion",
@@ -1494,13 +1538,13 @@
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "book",
@@ -1551,10 +1595,6 @@
       "pose": "point",
       "expression": "happy",
       "look": "camera",
-      "shot": {
-        "type": "insert",
-        "who": "borboleta"
-      },
       "scene": {
         "type": "scenario",
         "background": {
@@ -1582,7 +1622,7 @@
               "y": 0.3
             },
             "motion": "flutter",
-            "scale": 0.25
+            "scale": 0.9
           }
         ],
         "crowd": {
@@ -1650,35 +1690,35 @@
           {
             "prop": "kite",
             "id": "fofo-kite",
-            "position": "far-left",
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
-            }
+            },
+            "position": "far-left"
           },
           {
             "prop": "kite",
             "id": "nina-kite",
-            "position": "far-right",
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
-            }
+            },
+            "position": "far-right"
           },
           {
             "prop": "kite",
             "id": "kite-3",
-            "position": "center",
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
-            }
+            },
+            "position": "center"
           },
           {
             "prop": "dandelion",
@@ -1826,15 +1866,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1842,15 +1882,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.52,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1858,15 +1898,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.44,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1874,15 +1914,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.6,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1890,15 +1930,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.44,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1906,15 +1946,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.6,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1922,15 +1962,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.44,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1938,15 +1978,15 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.6,
-              "y": 0.33
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.33
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1954,15 +1994,15 @@
           {
             "prop": "kite-line",
             "id": "kite-9",
-            "position": {
-              "x": 0.36,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ffd166",
               "accent": "#3d6fb0",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1970,15 +2010,15 @@
           {
             "prop": "kite-line",
             "id": "kite-10",
-            "position": {
-              "x": 0.52,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#8fd3f0",
               "accent": "#3f4a55",
               "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -1986,15 +2026,15 @@
           {
             "prop": "kite-line",
             "id": "kite-11",
-            "position": {
-              "x": 0.36,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#c58a4f",
               "accent": "#f6e7c8",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -2002,15 +2042,15 @@
           {
             "prop": "kite-line",
             "id": "kite-12",
-            "position": {
-              "x": 0.52,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#b06fd0",
               "accent": "#fff1c1",
               "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -2070,8 +2110,8 @@
                   "y": 0.19
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.455,
+                  "y": 0.33
                 }
               ]
             },
@@ -2084,8 +2124,8 @@
                   "y": 0.19
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.485,
+                  "y": 0.33
                 }
               ]
             },
@@ -2098,8 +2138,8 @@
                   "y": 0.28
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.515,
+                  "y": 0.33
                 }
               ]
             },
@@ -2108,12 +2148,12 @@
               "path": "points",
               "points": [
                 {
-                  "x": 0.6,
+                  "x": 0.58,
                   "y": 0.28
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.545,
+                  "y": 0.33
                 }
               ]
             },
@@ -2126,8 +2166,8 @@
                   "y": 0.1
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.455,
+                  "y": 0.36
                 }
               ]
             },
@@ -2136,12 +2176,12 @@
               "path": "points",
               "points": [
                 {
-                  "x": 0.6,
+                  "x": 0.58,
                   "y": 0.1
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.485,
+                  "y": 0.36
                 }
               ]
             },
@@ -2154,8 +2194,8 @@
                   "y": 0.19
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.515,
+                  "y": 0.36
                 }
               ]
             },
@@ -2164,12 +2204,12 @@
               "path": "points",
               "points": [
                 {
-                  "x": 0.6,
+                  "x": 0.58,
                   "y": 0.33
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.545,
+                  "y": 0.36
                 }
               ]
             },
@@ -2182,8 +2222,8 @@
                   "y": 0.28
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.455,
+                  "y": 0.39
                 }
               ]
             },
@@ -2196,8 +2236,8 @@
                   "y": 0.28
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.485,
+                  "y": 0.39
                 }
               ]
             },
@@ -2210,8 +2250,8 @@
                   "y": 0.1
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.515,
+                  "y": 0.39
                 }
               ]
             },
@@ -2224,8 +2264,8 @@
                   "y": 0.1
                 },
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.545,
+                  "y": 0.39
                 }
               ]
             }
@@ -2262,14 +2302,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           }
         ],
         "wind": {
@@ -2321,14 +2553,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           }
         ],
         "wind": {
@@ -2388,14 +2812,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           }
         ],
         "wind": {
@@ -2443,14 +3059,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           },
           {
             "prop": "book",
@@ -2511,14 +3319,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           }
         ],
         "wind": {
@@ -2557,14 +3557,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           },
           {
             "prop": "book",
@@ -2582,11 +3774,11 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.05,
-              "y": 0.3
+              "x": 0.04,
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.25
+            "scale": 0.9
           }
         ],
         "effects": [
@@ -2616,11 +3808,11 @@
           "points": [
             {
               "x": 0.08,
-              "y": 0.34
+              "y": 0.3
             },
             {
-              "x": 0.12,
-              "y": 0.42
+              "x": 0.18,
+              "y": 0.23
             }
           ]
         }
@@ -2707,14 +3899,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           },
           {
             "prop": "book",
@@ -2819,14 +4203,206 @@
         ],
         "props": [
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           }
         ],
         "effects": [
@@ -2859,32 +4435,14 @@
       "gauges": {
         "pipas": 1
       },
-      "props": [
-        {
-          "prop": "kite-line",
-          "id": "nina-kite",
-          "position": {
-            "x": 0.5,
-            "y": 0.3
-          },
-          "layer": "behind",
-          "colors": {
-            "main": "#f28c28",
-            "accent": "#fff1c1",
-            "tail": "#3d9be0"
-          },
-          "motion": "flutter",
-          "scale": 0.4
-        }
-      ],
       "moves": [
         {
           "who": "nina-kite",
           "path": "points",
           "points": [
             {
-              "x": 0.5,
-              "y": 0.3
+              "x": 0.455,
+              "y": 0.33
             },
             {
               "x": 0.36,
@@ -2923,28 +4481,204 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
             },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
+            },
             "motion": "flutter",
             "scale": 0.4
           },
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.485,
+              "y": 0.33
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.33
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           }
         ],
         "effects": [
@@ -2972,32 +4706,14 @@
           "gauges": {
             "pipas": 2
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "fofo-kite",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#3d9be0",
-                "accent": "#f6e7c8",
-                "tail": "#f2b134"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "fofo-kite",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.485,
+                  "y": 0.33
                 },
                 {
                   "x": 0.52,
@@ -3012,32 +4728,14 @@
           "gauges": {
             "pipas": 3
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-3",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#5aa05a",
-                "accent": "#f6e7c8",
-                "tail": "#ef6f8a"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-3",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.515,
+                  "y": 0.33
                 },
                 {
                   "x": 0.44,
@@ -3052,35 +4750,17 @@
           "gauges": {
             "pipas": 4
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-4",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#ef6f8a",
-                "accent": "#fff1c1",
-                "tail": "#5aa05a"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-4",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.545,
+                  "y": 0.33
                 },
                 {
-                  "x": 0.6,
+                  "x": 0.58,
                   "y": 0.28
                 }
               ]
@@ -3105,32 +4785,14 @@
           "gauges": {
             "pipas": 5
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-5",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#7a5cc7",
-                "accent": "#f6e7c8",
-                "tail": "#e8553f"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-5",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.455,
+                  "y": 0.36
                 },
                 {
                   "x": 0.44,
@@ -3145,35 +4807,17 @@
           "gauges": {
             "pipas": 6
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-6",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#f2b134",
-                "accent": "#fff1c1",
-                "tail": "#3d9be0"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-6",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.485,
+                  "y": 0.36
                 },
                 {
-                  "x": 0.6,
+                  "x": 0.58,
                   "y": 0.1
                 }
               ]
@@ -3185,32 +4829,14 @@
           "gauges": {
             "pipas": 7
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-7",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#e8553f",
-                "accent": "#fff1c1",
-                "tail": "#7a5cc7"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-7",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.515,
+                  "y": 0.36
                 },
                 {
                   "x": 0.44,
@@ -3225,35 +4851,17 @@
           "gauges": {
             "pipas": 8
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-8",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#2a9d8f",
-                "accent": "#fff1c1",
-                "tail": "#f2b134"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-8",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.545,
+                  "y": 0.36
                 },
                 {
-                  "x": 0.6,
+                  "x": 0.58,
                   "y": 0.33
                 }
               ]
@@ -3291,15 +4899,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3307,15 +4915,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.52,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3323,15 +4931,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.44,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3339,15 +4947,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.6,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3355,15 +4963,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.44,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3371,15 +4979,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.6,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3387,15 +4995,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.44,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3403,28 +5011,92 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.6,
-              "y": 0.33
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
             },
+            "position": {
+              "x": 0.58,
+              "y": 0.33
+            },
             "motion": "flutter",
             "scale": 0.4
           },
           {
-            "prop": "kite-strings-knot",
-            "id": "no",
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
             "position": {
-              "x": 0.5,
-              "y": 0.42
+              "x": 0.455,
+              "y": 0.39
             },
             "motion": "sway",
-            "scale": 0.6
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.39
+            },
+            "motion": "sway",
+            "scale": 0.4
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.44
+            },
+            "motion": "sway",
+            "scale": 0.7
           }
         ],
         "effects": [
@@ -3449,32 +5121,14 @@
           "gauges": {
             "pipas": 9
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-9",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#ffd166",
-                "accent": "#3d6fb0",
-                "tail": "#ef6f8a"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-9",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.455,
+                  "y": 0.39
                 },
                 {
                   "x": 0.36,
@@ -3489,32 +5143,14 @@
           "gauges": {
             "pipas": 10
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-10",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#8fd3f0",
-                "accent": "#3f4a55",
-                "tail": "#f28c28"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-10",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.485,
+                  "y": 0.39
                 },
                 {
                   "x": 0.52,
@@ -3529,32 +5165,14 @@
           "gauges": {
             "pipas": 11
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-11",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#c58a4f",
-                "accent": "#f6e7c8",
-                "tail": "#5aa05a"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            }
-          ],
           "moves": [
             {
               "who": "kite-11",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.515,
+                  "y": 0.39
                 },
                 {
                   "x": 0.36,
@@ -3569,42 +5187,24 @@
           "gauges": {
             "pipas": 12
           },
-          "props": [
-            {
-              "prop": "kite-line",
-              "id": "kite-12",
-              "position": {
-                "x": 0.5,
-                "y": 0.3
-              },
-              "layer": "behind",
-              "colors": {
-                "main": "#b06fd0",
-                "accent": "#fff1c1",
-                "tail": "#2a9d8f"
-              },
-              "motion": "flutter",
-              "scale": 0.4
-            },
-            {
-              "id": "no",
-              "remove": true
-            }
-          ],
           "moves": [
             {
               "who": "kite-12",
               "path": "points",
               "points": [
                 {
-                  "x": 0.5,
-                  "y": 0.3
+                  "x": 0.545,
+                  "y": 0.39
                 },
                 {
                   "x": 0.52,
                   "y": 0.1
                 }
               ]
+            },
+            {
+              "who": "emaranhado",
+              "path": "fall"
             }
           ]
         }
@@ -3665,15 +5265,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3681,15 +5281,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.52,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3697,15 +5297,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.44,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3713,15 +5313,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.6,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3729,15 +5329,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.44,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3745,15 +5345,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.6,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3761,15 +5361,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.44,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3777,15 +5377,15 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.6,
-              "y": 0.33
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.33
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3793,15 +5393,15 @@
           {
             "prop": "kite-line",
             "id": "kite-9",
-            "position": {
-              "x": 0.36,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ffd166",
               "accent": "#3d6fb0",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3809,15 +5409,15 @@
           {
             "prop": "kite-line",
             "id": "kite-10",
-            "position": {
-              "x": 0.52,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#8fd3f0",
               "accent": "#3f4a55",
               "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3825,15 +5425,15 @@
           {
             "prop": "kite-line",
             "id": "kite-11",
-            "position": {
-              "x": 0.36,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#c58a4f",
               "accent": "#f6e7c8",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3841,15 +5441,15 @@
           {
             "prop": "kite-line",
             "id": "kite-12",
-            "position": {
-              "x": 0.52,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#b06fd0",
               "accent": "#fff1c1",
               "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.4
@@ -3911,15 +5511,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -3927,15 +5527,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.52,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -3943,15 +5543,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.44,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -3959,15 +5559,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.6,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -3975,15 +5575,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.44,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -3991,15 +5591,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.6,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4007,15 +5607,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.44,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4023,15 +5623,15 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.6,
-              "y": 0.33
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.33
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4039,15 +5639,15 @@
           {
             "prop": "kite-line",
             "id": "kite-9",
-            "position": {
-              "x": 0.36,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ffd166",
               "accent": "#3d6fb0",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4055,15 +5655,15 @@
           {
             "prop": "kite-line",
             "id": "kite-10",
-            "position": {
-              "x": 0.52,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#8fd3f0",
               "accent": "#3f4a55",
               "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4071,15 +5671,15 @@
           {
             "prop": "kite-line",
             "id": "kite-11",
-            "position": {
-              "x": 0.36,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#c58a4f",
               "accent": "#f6e7c8",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4087,15 +5687,15 @@
           {
             "prop": "kite-line",
             "id": "kite-12",
-            "position": {
-              "x": 0.52,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#b06fd0",
               "accent": "#fff1c1",
               "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4179,15 +5779,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4195,15 +5795,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.52,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4211,15 +5811,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.44,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4227,15 +5827,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.6,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4243,15 +5843,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.44,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4259,15 +5859,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.6,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4275,15 +5875,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.44,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4291,15 +5891,15 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.6,
-              "y": 0.33
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.33
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4307,15 +5907,15 @@
           {
             "prop": "kite-line",
             "id": "kite-9",
-            "position": {
-              "x": 0.36,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ffd166",
               "accent": "#3d6fb0",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4323,15 +5923,15 @@
           {
             "prop": "kite-line",
             "id": "kite-10",
-            "position": {
-              "x": 0.52,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#8fd3f0",
               "accent": "#3f4a55",
               "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4339,15 +5939,15 @@
           {
             "prop": "kite-line",
             "id": "kite-11",
-            "position": {
-              "x": 0.36,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#c58a4f",
               "accent": "#f6e7c8",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4355,15 +5955,15 @@
           {
             "prop": "kite-line",
             "id": "kite-12",
-            "position": {
-              "x": 0.52,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#b06fd0",
               "accent": "#fff1c1",
               "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4403,6 +6003,13 @@
       "reaction": {
         "expression": "squint-happy"
       },
+      "shot": {
+        "type": "two",
+        "who": [
+          "fofo",
+          "pino"
+        ]
+      },
       "scene": {
         "type": "scenario",
         "background": {
@@ -4422,15 +6029,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4438,15 +6045,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.52,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4454,15 +6061,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.44,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4470,15 +6077,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.6,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4486,15 +6093,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.44,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4502,15 +6109,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.6,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4518,15 +6125,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.44,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4534,15 +6141,15 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.6,
-              "y": 0.33
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.33
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4550,15 +6157,15 @@
           {
             "prop": "kite-line",
             "id": "kite-9",
-            "position": {
-              "x": 0.36,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ffd166",
               "accent": "#3d6fb0",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4566,15 +6173,15 @@
           {
             "prop": "kite-line",
             "id": "kite-10",
-            "position": {
-              "x": 0.52,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#8fd3f0",
               "accent": "#3f4a55",
               "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4582,15 +6189,15 @@
           {
             "prop": "kite-line",
             "id": "kite-11",
-            "position": {
-              "x": 0.36,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#c58a4f",
               "accent": "#f6e7c8",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4598,15 +6205,15 @@
           {
             "prop": "kite-line",
             "id": "kite-12",
-            "position": {
-              "x": 0.52,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#b06fd0",
               "accent": "#fff1c1",
               "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4623,10 +6230,10 @@
             "id": "borboleta",
             "position": {
               "x": 0.04,
-              "y": 0.3
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.25
+            "scale": 0.9
           }
         ],
         "effects": [
@@ -4664,18 +6271,25 @@
       "reaction": {
         "expression": "scared"
       },
+      "shot": {
+        "type": "two",
+        "who": [
+          "fofo",
+          "pino"
+        ]
+      },
       "moves": [
         {
           "who": "borboleta",
           "path": "points",
           "points": [
             {
-              "x": 0.05,
-              "y": 0.4
+              "x": 0.08,
+              "y": 0.3
             },
             {
-              "x": 0.07,
-              "y": 0.46
+              "x": 0.18,
+              "y": 0.23
             }
           ]
         }
@@ -4728,15 +6342,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.36,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4744,15 +6358,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.52,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4760,15 +6374,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.44,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4776,15 +6390,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.6,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4792,15 +6406,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.44,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4808,15 +6422,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.6,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4824,15 +6438,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.44,
-              "y": 0.19
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.44,
+              "y": 0.19
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4840,15 +6454,15 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.6,
-              "y": 0.33
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.58,
+              "y": 0.33
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4856,15 +6470,15 @@
           {
             "prop": "kite-line",
             "id": "kite-9",
-            "position": {
-              "x": 0.36,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#ffd166",
               "accent": "#3d6fb0",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4872,15 +6486,15 @@
           {
             "prop": "kite-line",
             "id": "kite-10",
-            "position": {
-              "x": 0.52,
-              "y": 0.28
-            },
             "layer": "behind",
             "colors": {
               "main": "#8fd3f0",
               "accent": "#3f4a55",
               "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.28
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4888,15 +6502,15 @@
           {
             "prop": "kite-line",
             "id": "kite-11",
-            "position": {
-              "x": 0.36,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#c58a4f",
               "accent": "#f6e7c8",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.36,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4904,15 +6518,15 @@
           {
             "prop": "kite-line",
             "id": "kite-12",
-            "position": {
-              "x": 0.52,
-              "y": 0.1
-            },
             "layer": "behind",
             "colors": {
               "main": "#b06fd0",
               "accent": "#fff1c1",
               "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.52,
+              "y": 0.1
             },
             "motion": "flutter",
             "scale": 0.35
@@ -4991,15 +6605,15 @@
           {
             "prop": "kite-line",
             "id": "nina-kite",
-            "position": {
-              "x": 0.66,
-              "y": 0.3
-            },
             "layer": "behind",
             "colors": {
               "main": "#f28c28",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.66,
+              "y": 0.3
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5007,15 +6621,15 @@
           {
             "prop": "kite-line",
             "id": "fofo-kite",
-            "position": {
-              "x": 0.74,
-              "y": 0.3
-            },
             "layer": "behind",
             "colors": {
               "main": "#3d9be0",
               "accent": "#f6e7c8",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.74,
+              "y": 0.3
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5023,15 +6637,15 @@
           {
             "prop": "kite-line",
             "id": "kite-3",
-            "position": {
-              "x": 0.82,
-              "y": 0.3
-            },
             "layer": "behind",
             "colors": {
               "main": "#5aa05a",
               "accent": "#f6e7c8",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.82,
+              "y": 0.3
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5039,15 +6653,15 @@
           {
             "prop": "kite-line",
             "id": "kite-4",
-            "position": {
-              "x": 0.9,
-              "y": 0.3
-            },
             "layer": "behind",
             "colors": {
               "main": "#ef6f8a",
               "accent": "#fff1c1",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.9,
+              "y": 0.3
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5055,15 +6669,15 @@
           {
             "prop": "kite-line",
             "id": "kite-5",
-            "position": {
-              "x": 0.66,
-              "y": 0.42
-            },
             "layer": "behind",
             "colors": {
               "main": "#7a5cc7",
               "accent": "#f6e7c8",
               "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.66,
+              "y": 0.42
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5071,15 +6685,15 @@
           {
             "prop": "kite-line",
             "id": "kite-6",
-            "position": {
-              "x": 0.74,
-              "y": 0.42
-            },
             "layer": "behind",
             "colors": {
               "main": "#f2b134",
               "accent": "#fff1c1",
               "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.74,
+              "y": 0.42
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5087,15 +6701,15 @@
           {
             "prop": "kite-line",
             "id": "kite-7",
-            "position": {
-              "x": 0.82,
-              "y": 0.42
-            },
             "layer": "behind",
             "colors": {
               "main": "#e8553f",
               "accent": "#fff1c1",
               "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.82,
+              "y": 0.42
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5103,15 +6717,15 @@
           {
             "prop": "kite-line",
             "id": "kite-8",
-            "position": {
-              "x": 0.9,
-              "y": 0.42
-            },
             "layer": "behind",
             "colors": {
               "main": "#2a9d8f",
               "accent": "#fff1c1",
               "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.9,
+              "y": 0.42
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5119,15 +6733,15 @@
           {
             "prop": "kite-line",
             "id": "kite-9",
-            "position": {
-              "x": 0.66,
-              "y": 0.54
-            },
             "layer": "behind",
             "colors": {
               "main": "#ffd166",
               "accent": "#3d6fb0",
               "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.66,
+              "y": 0.54
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5135,15 +6749,15 @@
           {
             "prop": "kite-line",
             "id": "kite-10",
-            "position": {
-              "x": 0.74,
-              "y": 0.54
-            },
             "layer": "behind",
             "colors": {
               "main": "#8fd3f0",
               "accent": "#3f4a55",
               "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.74,
+              "y": 0.54
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5151,15 +6765,15 @@
           {
             "prop": "kite-line",
             "id": "kite-11",
-            "position": {
-              "x": 0.82,
-              "y": 0.54
-            },
             "layer": "behind",
             "colors": {
               "main": "#c58a4f",
               "accent": "#f6e7c8",
               "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.82,
+              "y": 0.54
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5167,15 +6781,15 @@
           {
             "prop": "kite-line",
             "id": "kite-12",
-            "position": {
-              "x": 0.9,
-              "y": 0.54
-            },
             "layer": "behind",
             "colors": {
               "main": "#b06fd0",
               "accent": "#fff1c1",
               "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.9,
+              "y": 0.54
             },
             "motion": "flutter",
             "scale": 0.35
