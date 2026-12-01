@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 126">
+  <path d="M12 118 Q17 93 24 76 L31 52 L32 36 L43 20 L48 7 Q50 3 52 7 L49 24 L40 39 L39 55 L30 79 L25 99 L18 120 Q15 123 12 118 Z" fill="var(--c-bark)"/>
+  <path d="M31 58 L23 49 L20 36 Q19 33 22 32 L28 45 L34 50 Z" fill="var(--c-bark)"/>
+  <path d="M16 116 Q22 99 24 88" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+  <path d="M28 79 L35 57 L36 39 L45 25" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+  <path d="M22 97 L25 93" fill="none" stroke="var(--c-knot)" stroke-width="2"/>
+  <path d="M34 65 L38 61" fill="none" stroke="var(--c-knot)" stroke-width="2"/>
+  <path d="M40 35 L42 30" fill="none" stroke="var(--c-knot)" stroke-width="2"/>
+</svg>

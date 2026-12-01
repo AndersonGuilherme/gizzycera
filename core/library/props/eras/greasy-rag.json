@@ -1,0 +1,41 @@
+{
+  "id": "greasy-rag",
+  "names": {
+    "pt-BR": "trapo engordurado",
+    "en": "greasy rag"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "tecido"
+    ],
+    "en": [
+      "cloth"
+    ]
+  },
+  "size": 0.15,
+  "ground": {
+    "x": 67,
+    "y": 67
+  },
+  "cover": {
+    "x": 6,
+    "y": 7,
+    "width": 99,
+    "height": 60
+  },
+  "anchors": {
+    "grip": {
+      "x": 29,
+      "y": 17
+    }
+  },
+  "colors": {
+    "cloth": "#b1a089",
+    "fold": "#807363",
+    "stain": "#655243",
+    "light": "#c7b79c"
+  },
+  "motions": {},
+  "layer": "front"
+}

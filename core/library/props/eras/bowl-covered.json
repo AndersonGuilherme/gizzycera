@@ -1,0 +1,44 @@
+{
+  "id": "bowl-covered",
+  "names": {
+    "pt-BR": "tigela coberta",
+    "en": "covered bowl"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "louça"
+    ],
+    "en": [
+      "tableware"
+    ]
+  },
+  "size": 0.13,
+  "ground": {
+    "x": 53,
+    "y": 65
+  },
+  "cover": {
+    "x": 5,
+    "y": 10,
+    "width": 98,
+    "height": 56
+  },
+  "anchors": {
+    "grip": {
+      "x": 20,
+      "y": 36
+    }
+  },
+  "colors": {
+    "clay": "#a16e52",
+    "edge": "#d5a77e",
+    "inside": "#624636",
+    "light": "#ebba8c",
+    "cloth": "#c8bc91",
+    "fold": "#9e905e",
+    "linen": "#e2d7ac"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "soap-bar",
+  "names": {
+    "pt-BR": "barra de sabão",
+    "en": "soap bar"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "lavagem"
+    ],
+    "en": [
+      "washing"
+    ]
+  },
+  "size": 0.09,
+  "ground": {
+    "x": 43,
+    "y": 52
+  },
+  "cover": {
+    "x": 5,
+    "y": 5,
+    "width": 76,
+    "height": 47
+  },
+  "anchors": {
+    "grip": {
+      "x": 43,
+      "y": 27
+    }
+  },
+  "colors": {
+    "soap": "#c5bb84",
+    "shade": "#8e8354",
+    "light": "#dfd3a0",
+    "speck": "#a59766"
+  },
+  "motions": {},
+  "layer": "front"
+}

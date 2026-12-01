@@ -1,0 +1,41 @@
+{
+  "id": "charcoal",
+  "names": {
+    "pt-BR": "carvão de escrever",
+    "en": "writing charcoal"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "registro"
+    ],
+    "en": [
+      "record"
+    ]
+  },
+  "size": 0.08,
+  "ground": {
+    "x": 43,
+    "y": 37
+  },
+  "cover": {
+    "x": 7,
+    "y": 5,
+    "width": 70,
+    "height": 32
+  },
+  "anchors": {
+    "grip": {
+      "x": 33,
+      "y": 21
+    }
+  },
+  "colors": {
+    "coal": "#49443e",
+    "face": "#635b51",
+    "vein": "#82746a",
+    "dark": "#363430"
+  },
+  "motions": {},
+  "layer": "front"
+}

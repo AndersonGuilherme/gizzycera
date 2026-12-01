@@ -1,0 +1,45 @@
+{
+  "id": "cane",
+  "names": {
+    "pt-BR": "bengala",
+    "en": "walking cane"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "apoio"
+    ],
+    "en": [
+      "walking aid"
+    ]
+  },
+  "size": 0.21,
+  "ground": {
+    "x": 33,
+    "y": 146
+  },
+  "cover": {
+    "x": 12,
+    "y": 4,
+    "width": 45,
+    "height": 35
+  },
+  "anchors": {
+    "grip": {
+      "x": 34,
+      "y": 11
+    },
+    "tip": {
+      "x": 32,
+      "y": 144
+    }
+  },
+  "colors": {
+    "wood": "#996a4d",
+    "shade": "#644838",
+    "light": "#c29067",
+    "ferrule": "#605d52"
+  },
+  "motions": {},
+  "layer": "front"
+}

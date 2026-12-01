@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 96">
+  <path d="M45 26 Q37 20 30 11 Q28 6 35 6 Q48 8 54 19 Q61 8 73 7 Q81 7 77 14 Q71 23 64 26 Q91 39 101 56 Q117 81 91 88 Q62 94 32 89 Q7 88 6 74 Q5 60 20 43 Z" fill="var(--c-cloth)"/>
+  <path d="M65 26 Q85 44 88 63 Q92 80 72 90 Q97 91 104 80 Q117 68 92 45 Z" fill="var(--c-fold)"/>
+  <path d="M47 29 Q28 51 31 76 Q27 81 19 80 Q16 52 47 29 Z" fill="var(--c-fold)"/>
+  <path d="M48 32 Q42 48 45 58" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M62 32 Q68 40 72 52" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M18 82 Q26 85 37 86" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M45 22 Q54 17 67 22 L66 30 Q57 33 45 29 Z" fill="var(--c-tie)"/>
+  <path d="M49 25 Q56 24 64 25" fill="none" stroke="var(--c-fold)" stroke-width="1.5"/>
+</svg>

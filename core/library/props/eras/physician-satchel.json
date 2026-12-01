@@ -1,0 +1,42 @@
+{
+  "id": "physician-satchel",
+  "names": {
+    "pt-BR": "bolsa de médico",
+    "en": "physician satchel"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "medicina"
+    ],
+    "en": [
+      "medicine"
+    ]
+  },
+  "size": 0.23,
+  "ground": {
+    "x": 63,
+    "y": 101
+  },
+  "cover": {
+    "x": 7,
+    "y": 34,
+    "width": 112,
+    "height": 68
+  },
+  "anchors": {
+    "grip": {
+      "x": 63,
+      "y": 10
+    }
+  },
+  "colors": {
+    "leather": "#98674b",
+    "shade": "#634837",
+    "flap": "#ae7c56",
+    "seam": "#cc9b68",
+    "metal": "#cfb484"
+  },
+  "motions": {},
+  "layer": "front"
+}

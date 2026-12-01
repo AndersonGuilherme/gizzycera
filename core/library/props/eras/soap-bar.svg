@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56">
+  <path d="M5 22 L18 10 L70 7 Q79 9 81 19 L78 38 Q76 46 65 48 L21 52 Q10 50 7 42 Z" fill="var(--c-shade)"/>
+  <path d="M5 22 Q7 12 20 8 L67 5 Q77 5 80 14 Q84 23 70 29 L21 35 Q8 34 5 29 Z" fill="var(--c-soap)"/>
+  <path d="M14 20 Q17 14 27 13 L65 10" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M28 22 L30 21" fill="none" stroke="var(--c-speck)" stroke-width="1.6"/>
+  <path d="M49 17 L50 18" fill="none" stroke="var(--c-speck)" stroke-width="1.6"/>
+  <path d="M61 21 L64 20" fill="none" stroke="var(--c-speck)" stroke-width="1.6"/>
+  <path d="M39 26 L42 25" fill="none" stroke="var(--c-speck)" stroke-width="1.6"/>
+</svg>

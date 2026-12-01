@@ -1,0 +1,41 @@
+{
+  "id": "ladle",
+  "names": {
+    "pt-BR": "concha de madeira",
+    "en": "wooden ladle"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "cozinha"
+    ],
+    "en": [
+      "kitchen"
+    ]
+  },
+  "size": 0.22,
+  "ground": {
+    "x": 75,
+    "y": 96
+  },
+  "cover": {
+    "x": 58,
+    "y": 66,
+    "width": 39,
+    "height": 30
+  },
+  "anchors": {
+    "grip": {
+      "x": 17,
+      "y": 20
+    }
+  },
+  "colors": {
+    "wood": "#bf8859",
+    "shade": "#825438",
+    "rim": "#dba773",
+    "inner": "#a36c47"
+  },
+  "motions": {},
+  "layer": "front"
+}

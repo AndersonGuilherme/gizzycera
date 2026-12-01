@@ -1,0 +1,43 @@
+{
+  "id": "firewood-bundle",
+  "names": {
+    "pt-BR": "feixe de lenha",
+    "en": "firewood bundle"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "lenha"
+    ],
+    "en": [
+      "firewood"
+    ]
+  },
+  "size": 0.26,
+  "ground": {
+    "x": 66,
+    "y": 78
+  },
+  "cover": {
+    "x": 7,
+    "y": 5,
+    "width": 117,
+    "height": 73
+  },
+  "anchors": {
+    "grip": {
+      "x": 72,
+      "y": 21
+    }
+  },
+  "colors": {
+    "bark": "#936446",
+    "shadow": "#664837",
+    "end": "#cc9a6c",
+    "grain": "#a16e4e",
+    "rope": "#cfb780",
+    "binding": "#8a7049"
+  },
+  "motions": {},
+  "layer": "front"
+}

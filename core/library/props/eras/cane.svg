@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 150">
+  <path d="M27 141 Q24 102 26 67 L27 32 Q25 23 32 17 Q39 11 45 18 Q49 24 43 30 Q41 35 46 38 Q52 39 56 30 Q61 13 48 6 Q36 1 23 8 Q13 13 12 22 Q12 27 16 28 Q22 29 23 23 Q24 19 28 18 Q17 28 18 36 L18 68 Q16 111 26 141 Z" fill="var(--c-wood)"/>
+  <path d="M26 43 Q26 91 31 140 L27 141 Q21 113 22 72 L23 42 Z" fill="var(--c-shade)"/>
+  <path d="M18 20 Q24 9 37 9 Q47 9 51 17" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M20 81 Q20 102 23 116" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M24 136 Q28 137 32 135 L37 144 Q35 148 27 146 Z" fill="var(--c-ferrule)"/>
+</svg>

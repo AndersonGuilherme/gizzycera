@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 106">
+  <path d="M41 41 C43 -1 83 -1 85 41" fill="none" stroke="var(--c-shade)" stroke-width="7"/>
+  <path d="M49 17 Q62 5 75 17" fill="none" stroke="var(--c-seam)" stroke-width="1.8"/>
+  <path d="M13 39 Q60 29 112 38 Q119 59 118 90 Q114 101 97 101 L26 101 Q9 101 7 88 Q7 61 13 39 Z" fill="var(--c-leather)"/>
+  <path d="M95 42 L112 38 Q119 59 118 90 Q115 100 101 101 L89 101 Q102 91 100 77 Z" fill="var(--c-shade)"/>
+  <path d="M13 39 Q60 27 111 38 L105 60 Q102 68 87 68 L37 68 Q16 66 11 55 Z" fill="var(--c-flap)"/>
+  <path d="M17 49 Q19 63 39 63 L83 63 Q96 63 101 56" fill="none" stroke="var(--c-seam)" stroke-width="1.5"/>
+  <path d="M19 82 L22 93 Q25 96 39 96" fill="none" stroke="var(--c-seam)" stroke-width="1.5"/>
+  <path d="M51 41 Q57 38 64 41 L63 81 Q58 87 51 81 Z" fill="var(--c-shade)"/>
+  <path d="M49 65 L66 65 L66 77 L49 77 Z" fill="var(--c-metal)"/>
+  <path d="M52 68 L63 68 L63 74 L52 74 Z" fill="var(--c-shade)"/>
+  <path d="M53 71 L60 71" fill="none" stroke="var(--c-metal)" stroke-width="1.6"/>
+</svg>

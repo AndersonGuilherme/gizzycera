@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 42">
+  <path d="M7 21 L17 13 L33 11 L61 5 L77 13 L73 25 L48 33 L28 34 L17 37 L8 31 Z" fill="var(--c-coal)"/>
+  <path d="M7 21 L17 13 L33 11 L61 5 L69 13 L47 21 L30 23 L17 28 Z" fill="var(--c-face)"/>
+  <path d="M17 28 L30 23 L48 22 L73 14 L77 13 L73 25 L48 33 L28 34 L17 37 Z" fill="var(--c-dark)"/>
+  <path d="M24 17 L31 19 L44 16" fill="none" stroke="var(--c-vein)" stroke-width="1.45"/>
+  <path d="M50 11 L61 9" fill="none" stroke="var(--c-vein)" stroke-width="1.45"/>
+  <path d="M27 30 L39 27" fill="none" stroke="var(--c-vein)" stroke-width="1.45"/>
+</svg>

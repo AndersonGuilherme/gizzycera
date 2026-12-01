@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 137">
+  <path d="M8 56 Q26 52 55 57 L55 102 Q34 110 8 106 Q13 91 8 79 Q5 65 8 56 Z" fill="var(--c-paper)"/>
+  <path d="M8 101 Q28 106 55 99 L55 104 Q34 111 8 106 Z" fill="var(--c-shade)"/>
+  <path d="M15 64 Q31 62 47 65" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <g id="scroll" data-pivot="55 79">
+    <path d="M11 53 Q31 50 54 54 Q57 78 55 103 Q34 111 11 104 Q5 100 7 91 L7 65 Q5 56 11 53 Z" fill="var(--c-roll)"/>
+    <path d="M15 55 Q31 52 54 55 L54 98 Q35 103 14 100 Q18 84 15 55 Z" fill="var(--c-paper)"/>
+    <path d="M12 53 Q22 55 21 80 Q21 102 13 106 Q4 104 7 91 L7 66 Q5 56 12 53 Z" fill="var(--c-shade)"/>
+    <path d="M11 60 Q16 74 12 93" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  </g>
+</svg>

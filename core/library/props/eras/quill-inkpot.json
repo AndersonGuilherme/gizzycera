@@ -1,0 +1,43 @@
+{
+  "id": "quill-inkpot",
+  "names": {
+    "pt-BR": "pena e tinteiro",
+    "en": "quill and inkpot"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "registro"
+    ],
+    "en": [
+      "record"
+    ]
+  },
+  "size": 0.19,
+  "ground": {
+    "x": 39,
+    "y": 106
+  },
+  "cover": {
+    "x": 8,
+    "y": 59,
+    "width": 61,
+    "height": 48
+  },
+  "anchors": {
+    "grip": {
+      "x": 57,
+      "y": 39
+    }
+  },
+  "colors": {
+    "pot": "#797269",
+    "shade": "#4e4b45",
+    "rim": "#a49880",
+    "ink": "#333431",
+    "feather": "#e0d4b4",
+    "quill": "#a48d71"
+  },
+  "motions": {},
+  "layer": "front"
+}

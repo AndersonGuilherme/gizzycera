@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 118">
+  <path d="M18 51 C17 -7 91 -7 92 51" fill="none" stroke="var(--c-iron)" stroke-width="5"/>
+  <path d="M41 9 Q54 4 70 9" fill="none" stroke="var(--c-light)" stroke-width="1.6"/>
+  <path d="M9 51 Q54 40 101 51 L90 103 Q84 113 55 113 Q25 113 19 104 Z" fill="var(--c-wood)"/>
+  <path d="M16 59 L33 65 L38 109 L26 106 Z" fill="var(--c-light)"/>
+  <path d="M49 66 L65 66 L63 113 L50 113 Z" fill="var(--c-light)"/>
+  <path d="M80 63 L95 57 L86 106 L75 110 Z" fill="var(--c-light)"/>
+  <path d="M31 64 L37 108" fill="none" stroke="var(--c-dark)" stroke-width="1.8"/>
+  <path d="M48 66 L50 111" fill="none" stroke="var(--c-dark)" stroke-width="1.8"/>
+  <path d="M66 66 L63 111" fill="none" stroke="var(--c-dark)" stroke-width="1.8"/>
+  <path d="M82 64 L75 108" fill="none" stroke="var(--c-dark)" stroke-width="1.8"/>
+  <path d="M9 68 Q54 86 99 69 L97 76 Q54 93 11 76 Z" fill="var(--c-dark)"/>
+  <path d="M15 91 Q56 106 94 91 L92 98 Q54 111 17 98 Z" fill="var(--c-dark)"/>
+  <path d="M8 52 C7 35 102 35 102 51 C102 70 8 69 8 52 Z" fill="var(--c-light)"/>
+  <path d="M14 51 C17 40 96 39 96 51 C94 62 20 63 14 51 Z" fill="var(--c-inside)"/>
+</svg>

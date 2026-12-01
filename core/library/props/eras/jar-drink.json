@@ -1,0 +1,41 @@
+{
+  "id": "jar-drink",
+  "names": {
+    "pt-BR": "jarro de beber",
+    "en": "drinking-water jar"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "bebida"
+    ],
+    "en": [
+      "drinking"
+    ]
+  },
+  "size": 0.29,
+  "ground": {
+    "x": 48,
+    "y": 103
+  },
+  "cover": {
+    "x": 11,
+    "y": 8,
+    "width": 86,
+    "height": 96
+  },
+  "anchors": {
+    "grip": {
+      "x": 91,
+      "y": 53
+    }
+  },
+  "colors": {
+    "clay": "#ba795f",
+    "shade": "#8d5649",
+    "light": "#db9c75",
+    "mark": "#493e36"
+  },
+  "motions": {},
+  "layer": "front"
+}

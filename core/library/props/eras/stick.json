@@ -1,0 +1,44 @@
+{
+  "id": "stick",
+  "names": {
+    "pt-BR": "graveto",
+    "en": "stick"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "madeira"
+    ],
+    "en": [
+      "wood"
+    ]
+  },
+  "size": 0.28,
+  "ground": {
+    "x": 15,
+    "y": 119
+  },
+  "cover": {
+    "x": 12,
+    "y": 6,
+    "width": 40,
+    "height": 115
+  },
+  "anchors": {
+    "grip": {
+      "x": 21,
+      "y": 99
+    },
+    "tip": {
+      "x": 50,
+      "y": 9
+    }
+  },
+  "colors": {
+    "bark": "#886345",
+    "wood": "#bd8a5c",
+    "knot": "#654837"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 102">
+  <path d="M66 81 Q37 53 9 18 Q5 12 10 8 Q15 4 20 11 Q45 47 76 73 Z" fill="var(--c-shade)"/>
+  <path d="M64 76 Q38 51 11 14 Q10 8 15 9 Q47 49 73 73 Z" fill="var(--c-wood)"/>
+  <path d="M58 76 Q68 62 88 67 Q98 70 96 81 Q94 94 78 96 Q63 95 58 86 Z" fill="var(--c-shade)"/>
+  <path d="M58 76 Q66 62 88 67 Q101 71 95 80 Q78 89 61 85 Q56 83 58 76 Z" fill="var(--c-rim)"/>
+  <path d="M62 77 Q68 67 85 70 Q95 72 91 77 Q79 84 65 82 Z" fill="var(--c-inner)"/>
+</svg>

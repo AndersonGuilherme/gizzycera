@@ -1,0 +1,42 @@
+{
+  "id": "shovel",
+  "names": {
+    "pt-BR": "pá de escavação",
+    "en": "digging shovel"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "ferramenta"
+    ],
+    "en": [
+      "tool"
+    ]
+  },
+  "size": 0.5,
+  "ground": {
+    "x": 24,
+    "y": 157
+  },
+  "cover": {
+    "x": 7,
+    "y": 114,
+    "width": 40,
+    "height": 44
+  },
+  "anchors": {
+    "grip": {
+      "x": 48,
+      "y": 95
+    }
+  },
+  "colors": {
+    "wood": "#a7754d",
+    "light": "#ce9d69",
+    "iron": "#686962",
+    "shadow": "#484942",
+    "edge": "#a3a195"
+  },
+  "motions": {},
+  "layer": "front"
+}

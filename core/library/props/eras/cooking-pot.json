@@ -1,0 +1,41 @@
+{
+  "id": "cooking-pot",
+  "names": {
+    "pt-BR": "panela de ferro",
+    "en": "iron cooking pot"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "cozinha"
+    ],
+    "en": [
+      "kitchen"
+    ]
+  },
+  "size": 0.35,
+  "ground": {
+    "x": 67,
+    "y": 112
+  },
+  "cover": {
+    "x": 5,
+    "y": 32,
+    "width": 124,
+    "height": 81
+  },
+  "anchors": {
+    "grip": {
+      "x": 67,
+      "y": 8
+    }
+  },
+  "colors": {
+    "iron": "#706b60",
+    "dark": "#413e38",
+    "rim": "#969083",
+    "glint": "#b5a894"
+  },
+  "motions": {},
+  "layer": "front"
+}

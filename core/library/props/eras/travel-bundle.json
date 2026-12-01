@@ -1,0 +1,41 @@
+{
+  "id": "travel-bundle",
+  "names": {
+    "pt-BR": "trouxa de viagem",
+    "en": "travel bundle"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "viagem"
+    ],
+    "en": [
+      "travel"
+    ]
+  },
+  "size": 0.26,
+  "ground": {
+    "x": 56,
+    "y": 90
+  },
+  "cover": {
+    "x": 6,
+    "y": 6,
+    "width": 101,
+    "height": 85
+  },
+  "anchors": {
+    "grip": {
+      "x": 55,
+      "y": 18
+    }
+  },
+  "colors": {
+    "cloth": "#a59470",
+    "light": "#c4b48d",
+    "fold": "#76694f",
+    "tie": "#d0bb86"
+  },
+  "motions": {},
+  "layer": "front"
+}

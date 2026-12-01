@@ -1,0 +1,42 @@
+{
+  "id": "bucket",
+  "names": {
+    "pt-BR": "balde de aduelas",
+    "en": "stave bucket"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "madeira"
+    ],
+    "en": [
+      "wood"
+    ]
+  },
+  "size": 0.27,
+  "ground": {
+    "x": 55,
+    "y": 113
+  },
+  "cover": {
+    "x": 8,
+    "y": 45,
+    "width": 94,
+    "height": 69
+  },
+  "anchors": {
+    "grip": {
+      "x": 55,
+      "y": 9
+    }
+  },
+  "colors": {
+    "wood": "#ae7853",
+    "dark": "#6d4c3b",
+    "light": "#ce9b6d",
+    "iron": "#625f55",
+    "inside": "#49382e"
+  },
+  "motions": {},
+  "layer": "front"
+}

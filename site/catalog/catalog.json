@@ -1665,6 +1665,674 @@
   },
   {
     "kind": "prop",
+    "id": "bowl-covered",
+    "names": {
+      "pt-BR": "tigela coberta",
+      "en": "covered bowl"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "louça"
+      ],
+      "en": [
+        "tableware"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "clay",
+      "edge",
+      "inside",
+      "light",
+      "cloth",
+      "fold",
+      "linen"
+    ],
+    "palette": {
+      "clay": "#a16e52",
+      "edge": "#d5a77e",
+      "inside": "#624636",
+      "light": "#ebba8c",
+      "cloth": "#c8bc91",
+      "fold": "#9e905e",
+      "linen": "#e2d7ac"
+    },
+    "size": 0.13,
+    "thumb": "thumbs/prop/bowl-covered.webp?v=d48963b49f"
+  },
+  {
+    "kind": "prop",
+    "id": "bowl-empty",
+    "names": {
+      "pt-BR": "tigela vazia",
+      "en": "empty bowl"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "louça"
+      ],
+      "en": [
+        "tableware"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "clay",
+      "edge",
+      "inside",
+      "light"
+    ],
+    "palette": {
+      "clay": "#a16e52",
+      "edge": "#d5a77e",
+      "inside": "#624636",
+      "light": "#ebba8c"
+    },
+    "size": 0.13,
+    "thumb": "thumbs/prop/bowl-empty.webp?v=da6417f5db"
+  },
+  {
+    "kind": "prop",
+    "id": "bucket",
+    "names": {
+      "pt-BR": "balde de aduelas",
+      "en": "stave bucket"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "madeira"
+      ],
+      "en": [
+        "wood"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "dark",
+      "light",
+      "iron",
+      "inside"
+    ],
+    "palette": {
+      "wood": "#ae7853",
+      "dark": "#6d4c3b",
+      "light": "#ce9b6d",
+      "iron": "#625f55",
+      "inside": "#49382e"
+    },
+    "size": 0.27,
+    "thumb": "thumbs/prop/bucket.webp?v=bd899699a9"
+  },
+  {
+    "kind": "prop",
+    "id": "cane",
+    "names": {
+      "pt-BR": "bengala",
+      "en": "walking cane"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "apoio"
+      ],
+      "en": [
+        "walking aid"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "shade",
+      "light",
+      "ferrule"
+    ],
+    "palette": {
+      "wood": "#996a4d",
+      "shade": "#644838",
+      "light": "#c29067",
+      "ferrule": "#605d52"
+    },
+    "size": 0.21,
+    "thumb": "thumbs/prop/cane.webp?v=e11dcfb6fb"
+  },
+  {
+    "kind": "prop",
+    "id": "charcoal",
+    "names": {
+      "pt-BR": "carvão de escrever",
+      "en": "writing charcoal"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "registro"
+      ],
+      "en": [
+        "record"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "coal",
+      "face",
+      "vein",
+      "dark"
+    ],
+    "palette": {
+      "coal": "#49443e",
+      "face": "#635b51",
+      "vein": "#82746a",
+      "dark": "#363430"
+    },
+    "size": 0.08,
+    "thumb": "thumbs/prop/charcoal.webp?v=e61cf9d94a"
+  },
+  {
+    "kind": "prop",
+    "id": "cooking-pot",
+    "names": {
+      "pt-BR": "panela de ferro",
+      "en": "iron cooking pot"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "cozinha"
+      ],
+      "en": [
+        "kitchen"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "iron",
+      "dark",
+      "rim",
+      "glint"
+    ],
+    "palette": {
+      "iron": "#706b60",
+      "dark": "#413e38",
+      "rim": "#969083",
+      "glint": "#b5a894"
+    },
+    "size": 0.35,
+    "thumb": "thumbs/prop/cooking-pot.webp?v=f9f0d29c74"
+  },
+  {
+    "kind": "prop",
+    "id": "firewood-bundle",
+    "names": {
+      "pt-BR": "feixe de lenha",
+      "en": "firewood bundle"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "lenha"
+      ],
+      "en": [
+        "firewood"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "bark",
+      "shadow",
+      "end",
+      "grain",
+      "rope",
+      "binding"
+    ],
+    "palette": {
+      "bark": "#936446",
+      "shadow": "#664837",
+      "end": "#cc9a6c",
+      "grain": "#a16e4e",
+      "rope": "#cfb780",
+      "binding": "#8a7049"
+    },
+    "size": 0.26,
+    "thumb": "thumbs/prop/firewood-bundle.webp?v=2f28a0c8e7"
+  },
+  {
+    "kind": "prop",
+    "id": "greasy-rag",
+    "names": {
+      "pt-BR": "trapo engordurado",
+      "en": "greasy rag"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "tecido"
+      ],
+      "en": [
+        "cloth"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "cloth",
+      "fold",
+      "stain",
+      "light"
+    ],
+    "palette": {
+      "cloth": "#b1a089",
+      "fold": "#807363",
+      "stain": "#655243",
+      "light": "#c7b79c"
+    },
+    "size": 0.15,
+    "thumb": "thumbs/prop/greasy-rag.webp?v=71761d7b84"
+  },
+  {
+    "kind": "prop",
+    "id": "jar-drink",
+    "names": {
+      "pt-BR": "jarro de beber",
+      "en": "drinking-water jar"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "bebida"
+      ],
+      "en": [
+        "drinking"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "clay",
+      "shade",
+      "light",
+      "mark"
+    ],
+    "palette": {
+      "clay": "#ba795f",
+      "shade": "#8d5649",
+      "light": "#db9c75",
+      "mark": "#493e36"
+    },
+    "size": 0.29,
+    "thumb": "thumbs/prop/jar-drink.webp?v=2db40534a6"
+  },
+  {
+    "kind": "prop",
+    "id": "jar-wash",
+    "names": {
+      "pt-BR": "jarro de lavar",
+      "en": "washing-water jar"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "lavagem"
+      ],
+      "en": [
+        "washing"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "clay",
+      "shade",
+      "light",
+      "mark"
+    ],
+    "palette": {
+      "clay": "#ba795f",
+      "shade": "#8d5649",
+      "light": "#db9c75",
+      "mark": "#493e36"
+    },
+    "size": 0.29,
+    "thumb": "thumbs/prop/jar-wash.webp?v=56c9a84bea"
+  },
+  {
+    "kind": "prop",
+    "id": "ladle",
+    "names": {
+      "pt-BR": "concha de madeira",
+      "en": "wooden ladle"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "cozinha"
+      ],
+      "en": [
+        "kitchen"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "shade",
+      "rim",
+      "inner"
+    ],
+    "palette": {
+      "wood": "#bf8859",
+      "shade": "#825438",
+      "rim": "#dba773",
+      "inner": "#a36c47"
+    },
+    "size": 0.22,
+    "thumb": "thumbs/prop/ladle.webp?v=108577789e"
+  },
+  {
+    "kind": "prop",
+    "id": "parchment",
+    "names": {
+      "pt-BR": "pergaminho",
+      "en": "parchment"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "registro"
+      ],
+      "en": [
+        "record"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "paper",
+      "shade",
+      "roll",
+      "glint"
+    ],
+    "palette": {
+      "paper": "#ead5a3",
+      "shade": "#b88d5e",
+      "roll": "#d0ad7d",
+      "glint": "#f5e3b7"
+    },
+    "size": 0.25,
+    "thumb": "thumbs/prop/parchment.webp?v=1e598a9f58"
+  },
+  {
+    "kind": "prop",
+    "id": "physician-satchel",
+    "names": {
+      "pt-BR": "bolsa de médico",
+      "en": "physician satchel"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "medicina"
+      ],
+      "en": [
+        "medicine"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "leather",
+      "shade",
+      "flap",
+      "seam",
+      "metal"
+    ],
+    "palette": {
+      "leather": "#98674b",
+      "shade": "#634837",
+      "flap": "#ae7c56",
+      "seam": "#cc9b68",
+      "metal": "#cfb484"
+    },
+    "size": 0.23,
+    "thumb": "thumbs/prop/physician-satchel.webp?v=f67874532d"
+  },
+  {
+    "kind": "prop",
+    "id": "quill-inkpot",
+    "names": {
+      "pt-BR": "pena e tinteiro",
+      "en": "quill and inkpot"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "registro"
+      ],
+      "en": [
+        "record"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "pot",
+      "shade",
+      "rim",
+      "ink",
+      "feather",
+      "quill"
+    ],
+    "palette": {
+      "pot": "#797269",
+      "shade": "#4e4b45",
+      "rim": "#a49880",
+      "ink": "#333431",
+      "feather": "#e0d4b4",
+      "quill": "#a48d71"
+    },
+    "size": 0.19,
+    "thumb": "thumbs/prop/quill-inkpot.webp?v=cd2f458dce"
+  },
+  {
+    "kind": "prop",
+    "id": "shovel",
+    "names": {
+      "pt-BR": "pá de escavação",
+      "en": "digging shovel"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "ferramenta"
+      ],
+      "en": [
+        "tool"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "light",
+      "iron",
+      "shadow",
+      "edge"
+    ],
+    "palette": {
+      "wood": "#a7754d",
+      "light": "#ce9d69",
+      "iron": "#686962",
+      "shadow": "#484942",
+      "edge": "#a3a195"
+    },
+    "size": 0.5,
+    "thumb": "thumbs/prop/shovel.webp?v=eb585e8cca"
+  },
+  {
+    "kind": "prop",
+    "id": "soap-bar",
+    "names": {
+      "pt-BR": "barra de sabão",
+      "en": "soap bar"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "lavagem"
+      ],
+      "en": [
+        "washing"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "soap",
+      "shade",
+      "light",
+      "speck"
+    ],
+    "palette": {
+      "soap": "#c5bb84",
+      "shade": "#8e8354",
+      "light": "#dfd3a0",
+      "speck": "#a59766"
+    },
+    "size": 0.09,
+    "thumb": "thumbs/prop/soap-bar.webp?v=faf0dc7aaa"
+  },
+  {
+    "kind": "prop",
+    "id": "stick",
+    "names": {
+      "pt-BR": "graveto",
+      "en": "stick"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "madeira"
+      ],
+      "en": [
+        "wood"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "bark",
+      "wood",
+      "knot"
+    ],
+    "palette": {
+      "bark": "#886345",
+      "wood": "#bd8a5c",
+      "knot": "#654837"
+    },
+    "size": 0.28,
+    "thumb": "thumbs/prop/stick.webp?v=a34f316916"
+  },
+  {
+    "kind": "prop",
+    "id": "travel-bundle",
+    "names": {
+      "pt-BR": "trouxa de viagem",
+      "en": "travel bundle"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "viagem"
+      ],
+      "en": [
+        "travel"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "cloth",
+      "light",
+      "fold",
+      "tie"
+    ],
+    "palette": {
+      "cloth": "#a59470",
+      "light": "#c4b48d",
+      "fold": "#76694f",
+      "tie": "#d0bb86"
+    },
+    "size": 0.26,
+    "thumb": "thumbs/prop/travel-bundle.webp?v=81fd096178"
+  },
+  {
+    "kind": "prop",
     "id": "treasure-chest",
     "names": {
       "pt-BR": "baú do tesouro",
@@ -1988,6 +2656,42 @@
     },
     "size": 0.7,
     "thumb": "thumbs/prop/lamp.webp?v=16490a6866"
+  },
+  {
+    "kind": "prop",
+    "id": "plastic-bottle",
+    "names": {
+      "pt-BR": "garrafa plástica amassada",
+      "en": "crushed plastic bottle"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "água"
+      ],
+      "en": [
+        "water"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "plastic",
+      "shade",
+      "shine",
+      "cap"
+    ],
+    "palette": {
+      "plastic": "#91b5b6",
+      "shade": "#59878f",
+      "shine": "#cfdfd6",
+      "cap": "#486e78"
+    },
+    "size": 0.17,
+    "thumb": "thumbs/prop/plastic-bottle.webp?v=74b693fe9b"
   },
   {
     "kind": "prop",

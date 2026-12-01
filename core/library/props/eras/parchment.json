@@ -1,0 +1,48 @@
+{
+  "id": "parchment",
+  "names": {
+    "pt-BR": "pergaminho",
+    "en": "parchment"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "registro"
+    ],
+    "en": [
+      "record"
+    ]
+  },
+  "size": 0.25,
+  "ground": {
+    "x": 37,
+    "y": 108
+  },
+  "cover": {
+    "x": 5,
+    "y": 50,
+    "width": 101,
+    "height": 85
+  },
+  "anchors": {
+    "grip": {
+      "x": 23,
+      "y": 66
+    }
+  },
+  "colors": {
+    "paper": "#ead5a3",
+    "shade": "#b88d5e",
+    "roll": "#d0ad7d",
+    "glint": "#f5e3b7"
+  },
+  "motions": {
+    "open": {
+      "parts": [
+        "scroll"
+      ],
+      "angle": -180
+    }
+  },
+  "layer": "front"
+}

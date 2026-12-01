@@ -1,0 +1,41 @@
+{
+  "id": "plastic-bottle",
+  "names": {
+    "pt-BR": "garrafa plástica amassada",
+    "en": "crushed plastic bottle"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "água"
+    ],
+    "en": [
+      "water"
+    ]
+  },
+  "size": 0.17,
+  "ground": {
+    "x": 27,
+    "y": 99
+  },
+  "cover": {
+    "x": 8,
+    "y": 6,
+    "width": 39,
+    "height": 93
+  },
+  "anchors": {
+    "grip": {
+      "x": 27,
+      "y": 59
+    }
+  },
+  "colors": {
+    "plastic": "#91b5b6",
+    "shade": "#59878f",
+    "shine": "#cfdfd6",
+    "cap": "#486e78"
+  },
+  "motions": {},
+  "layer": "front"
+}
