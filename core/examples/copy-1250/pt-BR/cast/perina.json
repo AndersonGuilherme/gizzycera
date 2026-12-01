@@ -1,0 +1,22 @@
+{
+  "id": "perina",
+  "name": "Perina",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "medium",
+    "headShape": "soft-square",
+    "hair": "bun",
+    "hairColor": "#4a3a30",
+    "outfit": "commoner",
+    "outfitColor": "#6e5d4c",
+    "accessoryColor": "#e6dcc6",
+    "headwear": "scarf",
+    "headwearColor": "#f1ece0"
+  },
+  "voice": {
+    "id": "sohee",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz de mulher madura, seca e prática, que não perde tempo e tem humor de quem já viu tudo"
+  },
+  "personality": "cuidadora que conhece as famílias, as rotinas e as dívidas",
+  "defaultExpression": "neutral"
+}

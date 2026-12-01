@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "title": "A cópia de 1250",
+  "format": "story",
+  "language": "pt-BR",
+  "aspect": "16:9",
+  "captionStyle": "words",
+  "series": "../series.pt-BR.json",
+  "cast": [
+    "narrator",
+    "helena-1250",
+    "helena",
+    "helena-62",
+    "perina",
+    "perina-75",
+    "ivo",
+    "ivo-68",
+    "martino",
+    "agnese",
+    "colino-11",
+    "colino-17",
+    "colino-21",
+    "colino-41",
+    "tebaldo",
+    "raffaella",
+    "ottavio"
+  ],
+  "audience": "general",
+  "pacing": "calm",
+  "music": {
+    "track": "everyday-life"
+  },
+  "voice": {
+    "provider": "qwen",
+    "model": "1.7b"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "martino",
+  "name": "Martino",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "light",
+    "headShape": "oval",
+    "hair": "short",
+    "hairColor": "#6a6460",
+    "facialHair": "beard",
+    "outfit": "commoner",
+    "outfitColor": "#2f3347"
+  },
+  "voice": {
+    "id": "uncle_fu",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz grave de homem de quase cinquenta anos, cortês, calma e precisa, com ironia discreta",
+    "pitch": -1
+  },
+  "personality": "médico galênico coerente, que pede o que se pode conferir hoje",
+  "defaultExpression": "neutral"
+}

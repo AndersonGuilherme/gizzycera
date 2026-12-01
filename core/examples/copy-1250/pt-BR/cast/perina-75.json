@@ -1,0 +1,24 @@
+{
+  "id": "perina-75",
+  "name": "Perina",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "medium",
+    "headShape": "soft-square",
+    "hair": "bun",
+    "hairColor": "#d8d2c8",
+    "outfit": "commoner",
+    "outfitColor": "#5a4e44",
+    "accessoryColor": "#e6dcc6",
+    "headwear": "scarf",
+    "headwearColor": "#f1ece0"
+  },
+  "voice": {
+    "id": "sohee",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz de mulher idosa, seca e prática, que não perde tempo e tem humor de quem já viu tudo",
+    "pitch": -1,
+    "paceScale": 0.9
+  },
+  "personality": "a mesma Perina aos 75, de bengala",
+  "defaultExpression": "neutral"
+}

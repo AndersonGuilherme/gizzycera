@@ -1,0 +1,19 @@
+{
+  "id": "raffaella",
+  "name": "Raffaella",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "medium",
+    "headShape": "bean",
+    "hair": "short",
+    "hairColor": "#2a1a12",
+    "outfit": "lab-coat"
+  },
+  "voice": {
+    "id": "ono_anna",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz de mulher de trinta anos, baixa, seca e segura",
+    "pitch": -1
+  },
+  "personality": "técnica de laboratório da comissão da água; não arredonda um número",
+  "defaultExpression": "neutral"
+}

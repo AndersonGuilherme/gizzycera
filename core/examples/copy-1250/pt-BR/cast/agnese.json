@@ -1,0 +1,20 @@
+{
+  "id": "agnese",
+  "name": "Agnese",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "fair",
+    "headShape": "soft-square",
+    "hair": "bun",
+    "outfit": "commoner",
+    "outfitColor": "#7a5a3c",
+    "headwear": "scarf",
+    "headwearColor": "#b08452"
+  },
+  "voice": {
+    "id": "ono_anna",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz de mulher de trinta e poucos anos, curta e seca, de quem mede antes de falar"
+  },
+  "personality": "latoeira viúva do mestre, com a última palavra sobre o material",
+  "defaultExpression": "neutral"
+}

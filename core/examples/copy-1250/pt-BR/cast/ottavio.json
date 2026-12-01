@@ -1,0 +1,21 @@
+{
+  "id": "ottavio",
+  "name": "Ottavio",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "light",
+    "headShape": "soft-square",
+    "hair": "short",
+    "hairColor": "#8a8580",
+    "facialHair": "stubble",
+    "outfit": "casual",
+    "glasses": true
+  },
+  "voice": {
+    "id": "ryan",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz de homem de cinquenta anos, apressada e conciliadora",
+    "pitch": -2
+  },
+  "personality": "coordenador da comissão que quer entregar no prazo",
+  "defaultExpression": "neutral"
+}

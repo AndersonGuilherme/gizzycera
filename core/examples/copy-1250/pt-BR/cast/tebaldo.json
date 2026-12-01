@@ -1,0 +1,21 @@
+{
+  "id": "tebaldo",
+  "name": "Frei Tebaldo",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "fair",
+    "headShape": "oval",
+    "hair": "short",
+    "hairColor": "#6a5a4a",
+    "outfit": "commoner",
+    "outfitColor": "#efe9dc"
+  },
+  "voice": {
+    "id": "aiden",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz serena de homem maduro, educada e firme",
+    "pitch": -3,
+    "paceScale": 0.9
+  },
+  "personality": "dominicano sereno; só a questão de doutrina",
+  "defaultExpression": "neutral"
+}

@@ -1,0 +1,6154 @@
+{
+  "chapters": [
+    "Uma noite, um pão",
+    "O custo de uma panela",
+    "Quem pode pôr o selo",
+    "A oficina",
+    "A máquina e o contrato",
+    "A prova viaja",
+    "Outro 2026"
+  ],
+  "lines": [
+    {
+      "id": "h01",
+      "chapter": 1,
+      "speaker": "colino-41",
+      "text": "Voltou de Pádua. Com uma linha riscada.",
+      "direction": "contido, como quem traz notícia ruim",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h02",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "h03",
+      "chapter": 1,
+      "speaker": "helena-62",
+      "text": "Essa ficha é minha. Eu desenhei esse teste.",
+      "direction": "reconhecendo a ficha, seca"
+    },
+    {
+      "id": "h04",
+      "chapter": 1,
+      "speaker": "colino-41",
+      "text": "Mesmo sorteio. Mesma conta. Outra colheita.",
+      "direction": "pondo as folhas lado a lado"
+    },
+    {
+      "id": "h05",
+      "chapter": 1,
+      "speaker": "helena-62",
+      "text": "Ou eles erraram. Ou a gente. Ou os dois.",
+      "direction": "um meio sorriso, quase orgulho"
+    },
+    {
+      "id": "h06",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "notify",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "effects": [
+          {
+            "type": "rain",
+            "intensity": 0.68
+          }
+        ],
+        "characters": [
+          {
+            "character": "helena-1250",
+            "position": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h07",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Cinco por cento. Onde é que eu estou?",
+      "direction": "32 anos, ofegante, encharcada"
+    },
+    {
+      "id": "t01",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "Quanto do futuro cabe num bolso?",
+      "direction": "curioso, um sorriso na voz",
+      "scene": {
+        "type": "series-title",
+        "question": "Quanto do futuro cabe num bolso?",
+        "background": {
+          "vector": "bologna-street"
+        }
+      }
+    },
+    {
+      "id": "p01-01",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Tá. Respira. Eu dormi no ônibus. Só isso.",
+      "direction": "falando sozinha, tentando se acalmar",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "effects": [
+          {
+            "type": "rain",
+            "intensity": 0.68
+          }
+        ],
+        "characters": [
+          {
+            "character": "helena-1250",
+            "position": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p01-02",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p01-03",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Uma, duas, seis, dez. Quem constrói dez torres numa rua só?",
+      "direction": "incrédula, contando com o dedo"
+    },
+    {
+      "id": "p01-04",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "gong"
+    },
+    {
+      "id": "p01-05",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Sem relógio. Sem sinal. Ótimo.",
+      "direction": "olha o pulso vazio por reflexo, depois o celular"
+    },
+    {
+      "id": "p01-06",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p01-07",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Chi sei?",
+      "pronunciation": "qui sêi?",
+      "direction": "desconfiada, medindo o moletom de cima a baixo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "effects": [
+          {
+            "type": "rain",
+            "intensity": 0.68
+          }
+        ],
+        "characters": [
+          {
+            "character": "helena-1250",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p01-08",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Oi! Graças a Deus! Eu me perdi.",
+      "direction": "aliviada de ver gente, falando rápido demais"
+    },
+    {
+      "id": "p01-09",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Non capisco.",
+      "pronunciation": "non capísco",
+      "direction": "sem entender nada, firme"
+    },
+    {
+      "id": "p01-10",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Eu. Estou. Perdida.",
+      "direction": "devagar e alto, como se o volume traduzisse"
+    },
+    {
+      "id": "p01-11",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Non. Capisco.",
+      "pronunciation": "non. capísco",
+      "direction": "seca, imitando o volume dela"
+    },
+    {
+      "id": "p01-12",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Justo. Gritar não traduz nada.",
+      "direction": "rindo de nervoso, desistindo"
+    },
+    {
+      "id": "p01-13",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Água. Eu preciso de água.",
+      "direction": "fazendo o gesto de beber com a garrafa vazia"
+    },
+    {
+      "id": "p01-14",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Acqua?",
+      "pronunciation": "ácua?",
+      "direction": "franzindo a testa, reconhecendo o som"
+    },
+    {
+      "id": "p01-15",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Isso! Acqua! Água! A gente fala quase igual!",
+      "direction": "animada, quase pulando"
+    },
+    {
+      "id": "p01-16",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "pop"
+    },
+    {
+      "id": "p01-17",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Che cos'è? Non è vetro.",
+      "pronunciation": "quê cós é? non é vétro",
+      "direction": "espantada, apertando de novo"
+    },
+    {
+      "id": "p01-18",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Calma. Ela só faz barulho.",
+      "direction": "sem graça, pegando a garrafa de volta"
+    },
+    {
+      "id": "p01-19",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p01-20",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Olha. Caneca cheia. Garrafa vazia.",
+      "direction": "apontando a caneca na tela, depois a garrafa"
+    },
+    {
+      "id": "p01-21",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Madonna. Una finestra piccola.",
+      "pronunciation": "madôna. una finéstra pícola",
+      "direction": "recua diante da tela acesa, depois chega perto"
+    },
+    {
+      "id": "p01-22",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Melhor não mostrar isso pra todo mundo.",
+      "direction": "guardando a tela depressa"
+    },
+    {
+      "id": "p01-23",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Bevi.",
+      "pronunciation": "bêvi",
+      "direction": "destampando o jarro, enchendo a garrafa"
+    },
+    {
+      "id": "p01-24",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p01-25",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Obrigada. É grazie, né? Grazie!",
+      "pronunciation": "obrigada. é grátsie, né? grátsie!",
+      "direction": "de olhos fechados, grata"
+    },
+    {
+      "id": "p01-26",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Helena.",
+      "direction": "apontando para o próprio peito"
+    },
+    {
+      "id": "p01-27",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Perina. Pane?",
+      "pronunciation": "perina. pâne?",
+      "direction": "um sorriso curto, o primeiro; apontando para si, depois para a cesta"
+    },
+    {
+      "id": "p01-28",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Pão. Sim. Pane. Eu juro que pago.",
+      "direction": "a voz falhando de alívio"
+    },
+    {
+      "id": "p01-29",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "notify"
+    },
+    {
+      "id": "p01-30",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Cinco por cento. Não. Ainda não.",
+      "direction": "o susto voltando, olhando a tela"
+    },
+    {
+      "id": "p01-31",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Desliga. Você só acende quando valer a pena.",
+      "direction": "decidindo, segurando o botão até a tela apagar"
+    },
+    {
+      "id": "p01-32",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p02-01",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Due cesti pieni! Pagati pieni!",
+      "pronunciation": "dúe tchésti piéni! pagáti piéni!",
+      "direction": "furioso, para um fornecedor fora do quadro",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena-1250",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-02",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Aquele cesto está leve demais.",
+      "direction": "baixinho, com olho de conferente"
+    },
+    {
+      "id": "p02-03",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Andiamo.",
+      "pronunciation": "andiámo",
+      "direction": "puxando o braço dela",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena-1250",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-04",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Ehi! Che fai?",
+      "pronunciation": "ei! quê fái?",
+      "direction": "indignado, as mãos no ar",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena-1250",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-05",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 4.0
+      }
+    },
+    {
+      "id": "p02-06",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Paglia! Ladro!",
+      "pronunciation": "pálha! ládro!",
+      "direction": "entendendo, furioso para fora do quadro"
+    },
+    {
+      "id": "p02-07",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      }
+    },
+    {
+      "id": "p02-08",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Lui paga. Mangiare.",
+      "pronunciation": "lúi paga. mandjáre",
+      "direction": "cochichando, prática",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena-1250",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-09",
+      "chapter": 1,
+      "speaker": "helena-1250",
+      "text": "Mangiare? Eu? Sim!",
+      "pronunciation": "mandjáre? eu? sim!",
+      "direction": "reconhecendo a palavra, apontando para si"
+    },
+    {
+      "id": "p02-10",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-11",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Per te. E per lei.",
+      "pronunciation": "per tê. e per lêi",
+      "direction": "ainda bufando, mas pagando direito"
+    },
+    {
+      "id": "p02-12",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Dorme da me.",
+      "pronunciation": "dórme da mê",
+      "direction": "firme, apontando Helena e depois a própria rua"
+    },
+    {
+      "id": "p02-13",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "Dois meses depois, as palavras começaram a bastar.",
+      "direction": "calmo, marcando a passagem"
+    },
+    {
+      "id": "p02-14",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [],
+        "highlight": {
+          "text": "Dois meses depois",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
+      }
+    },
+    {
+      "id": "p02-15",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Quarenta e oito dúzias, a três dinheiros a dúzia?",
+      "direction": "sem tirar os olhos da balança, testando",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-16",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Cento e quarenta e quatro dinheiros. Doze soldos.",
+      "direction": "sem papel, rápida"
+    },
+    {
+      "id": "p02-17",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Doze soldos. Como você faz sem pedrinhas?",
+      "direction": "conferindo nos dedos, desconfiado e impressionado"
+    },
+    {
+      "id": "p02-18",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Escola. Seis anos de tabuada.",
+      "direction": "dando de ombros"
+    },
+    {
+      "id": "p02-19",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p02-20",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Ali dentro tem um rei. Preso desde o ano passado.",
+      "direction": "baixando a voz, como quem conta fofoca"
+    },
+    {
+      "id": "p02-21",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Um rei preso no meio da praça?",
+      "direction": "olhando o palácio, sem acreditar"
+    },
+    {
+      "id": "p02-22",
+      "chapter": 1,
+      "speaker": "ivo",
+      "text": "Enzo, rei da Sardenha, filho do imperador. Come melhor que nós dois.",
+      "direction": "irônico"
+    },
+    {
+      "id": "p02-23",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Uma gaiola de ouro, então.",
+      "direction": "meio rindo"
+    },
+    {
+      "id": "p02-24",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Amanhã cedo é dia de água. Você vem comigo.",
+      "direction": "prática, já andando",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02-25",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Água de onde?",
+      "direction": "pegando o balde"
+    },
+    {
+      "id": "p02-26",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Do poço. Pertinho do canal dos curtumes.",
+      "direction": "por cima do ombro, como se fosse óbvio"
+    },
+    {
+      "id": "p02-27",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p03-01",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "gong",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p03-02",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Sino de Prima. Se atrasar, a fila dobra.",
+      "direction": "puxando a corda, sem olhar"
+    },
+    {
+      "id": "p03-03",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Perina, de onde vem aquela água escura?",
+      "direction": "olhando o canal"
+    },
+    {
+      "id": "p03-04",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Do curtume. O canal leva embora.",
+      "direction": "sem dar importância"
+    },
+    {
+      "id": "p03-05",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "E o poço fica a dez passos do canal.",
+      "direction": "medindo com os olhos"
+    },
+    {
+      "id": "p03-06",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "Esse poço é bom. Minha avó bebia dele.",
+      "direction": "seca, defendendo o poço"
+    },
+    {
+      "id": "p03-07",
+      "chapter": 1,
+      "speaker": "colino-11",
+      "text": "Por baixo! A água da fossa passa por baixo!",
+      "direction": "sem fôlego, metendo-se na conversa",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-11",
+            "position": "left",
+            "scale": 0.75
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p03-08",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Por baixo de onde?",
+      "direction": "surpresa"
+    },
+    {
+      "id": "p03-09",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p03-10",
+      "chapter": 1,
+      "speaker": "colino-11",
+      "text": "A vala da fossa corre aqui. Rente ao poço.",
+      "direction": "orgulhoso, batendo o graveto no desenho"
+    },
+    {
+      "id": "p03-11",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Você sabe o caminho da água?",
+      "direction": "impressionada"
+    },
+    {
+      "id": "p03-12",
+      "chapter": 1,
+      "speaker": "colino-11",
+      "text": "Eu faço entrega. Sei o caminho de tudo.",
+      "direction": "como se fosse óbvio"
+    },
+    {
+      "id": "p03-13",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Data. O que aconteceu. Quantos.",
+      "direction": "escrevendo de memória, quase cantando"
+    },
+    {
+      "id": "p03-14",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Tinha mais uma coluna. Qual era?",
+      "direction": "parando, a mão no ar"
+    },
+    {
+      "id": "p03-15",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p03-16",
+      "chapter": 1,
+      "speaker": "colino-11",
+      "text": "As letras brilham!",
+      "direction": "espiando a tela, maravilhado"
+    },
+    {
+      "id": "p03-17",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Quem conferiu. Era essa.",
+      "direction": "lendo, aliviada"
+    },
+    {
+      "id": "p03-18",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Quem bebe deste poço?",
+      "direction": "escrevendo, depressa"
+    },
+    {
+      "id": "p03-19",
+      "chapter": 1,
+      "speaker": "colino-11",
+      "text": "A Perina, o sapateiro, as duas irmãs, o padeiro.",
+      "direction": "contando nos dedos, rápido"
+    },
+    {
+      "id": "p03-20",
+      "chapter": 1,
+      "speaker": "colino-11",
+      "text": "Essa ficou vazia.",
+      "direction": "apontando a coluna vazia"
+    },
+    {
+      "id": "p03-21",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Essa é pra outra pessoa preencher. Não sou eu.",
+      "direction": "olhando a coluna"
+    },
+    {
+      "id": "p03-22",
+      "chapter": 1,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p03-23",
+      "chapter": 1,
+      "speaker": "colino-11",
+      "text": "Morreu?",
+      "direction": "decepcionado"
+    },
+    {
+      "id": "p03-24",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Morreu. Agora a gente tem isto.",
+      "direction": "sem drama, erguendo o pergaminho"
+    },
+    {
+      "id": "p03-25",
+      "chapter": 1,
+      "speaker": "perina",
+      "text": "E quem cava uma vala nova? Você?",
+      "direction": "cruzando os braços, já pensando no trabalho",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p03-26",
+      "chapter": 1,
+      "speaker": "helena",
+      "text": "Boa pergunta.",
+      "direction": "olhando a pá encostada no muro, depois as próprias mãos"
+    },
+    {
+      "id": "p04-01",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "Primeiro inverno. Helena dorme em cima da cozinha da Perina.",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p04-02",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Dois jarros. Pra quê dois jarros?",
+      "direction": "de braços cruzados",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p04-03",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Este é de beber. Água fervida, sempre tampada.",
+      "direction": "batendo no jarro da gota"
+    },
+    {
+      "id": "p04-04",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Este é de lavar. Ninguém bebe daqui.",
+      "direction": "batendo no outro"
+    },
+    {
+      "id": "p04-05",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "E a concha?",
+      "direction": "pegando a concha, testando"
+    },
+    {
+      "id": "p04-06",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "A concha mora aqui.",
+      "direction": "pendurando a concha num prego, acima do jarro da gota"
+    },
+    {
+      "id": "p04-07",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Agora até a concha tem casa.",
+      "direction": "meio divertida"
+    },
+    {
+      "id": "p04-08",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "E amanhã eu te ensino a fazer sabão.",
+      "direction": "orgulhosa, mostrando um pano com gordura e cinza"
+    },
+    {
+      "id": "p04-09",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p04-10",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Sabão de azeite. Da banca do Ivo.",
+      "direction": "seca, mostrando o tablete"
+    },
+    {
+      "id": "p04-11",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Tá. Esse eu não inventei.",
+      "direction": "envergonhada, enrolando o pano"
+    },
+    {
+      "id": "p04-12",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "A gente se lava, Helena. Ninguém aqui é porco.",
+      "direction": "sem maldade, guardando o sabão"
+    },
+    {
+      "id": "p04-13",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "E ferver todo dia é lenha todo dia.",
+      "direction": "fazendo conta nos dedos"
+    },
+    {
+      "id": "p04-14",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Lenha de carvalho. Oito dinheiros o feixe.",
+      "direction": "largando o feixe, já cobrando",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p04-15",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Oito! No inverno passado eram seis!",
+      "direction": "escandalizada"
+    },
+    {
+      "id": "p04-16",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "No inverno passado ninguém fervia água pra beber.",
+      "direction": "sem se abalar"
+    },
+    {
+      "id": "p04-17",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "E se a gente ferver uma vez só, pra três casas?",
+      "direction": "pensando rápido",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p04-18",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Uma panela grande. Um fogo só.",
+      "direction": "avaliando"
+    },
+    {
+      "id": "p04-19",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Cada casa traz lenha. Eu cuido do fogo.",
+      "direction": "fechando o acordo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p04-20",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "E eu vendo a panela.",
+      "direction": "estendendo a mão"
+    },
+    {
+      "id": "p04-21",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-11",
+            "position": "left",
+            "scale": 0.75
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p04-22",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Colino. Essa caneca estava onde?",
+      "direction": "devagar, perigosa"
+    },
+    {
+      "id": "p04-23",
+      "chapter": 2,
+      "speaker": "colino-11",
+      "text": "No chão. Por quê?",
+      "direction": "inocente, bebendo"
+    },
+    {
+      "id": "p05-01",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Faca de curtume. Fundo, mas limpo.",
+      "direction": "examinando o corte, concentrada",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p05-02",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Esses panos foram lavados com que água?",
+      "direction": "olhando a bancada"
+    },
+    {
+      "id": "p05-03",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Com que outra? Do poço do canal.",
+      "direction": "parando, entendendo aonde ela quer chegar"
+    },
+    {
+      "id": "p05-04",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Com esta. Fervida. E os panos também.",
+      "direction": "erguendo a panela da manhã"
+    },
+    {
+      "id": "p05-05",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "E a faca?",
+      "direction": "cética, sem perder tempo"
+    },
+    {
+      "id": "p05-06",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "A faca, a agulha. Tudo.",
+      "direction": "pondo a faca na panela"
+    },
+    {
+      "id": "p05-07",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p05-08",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Sujo pra cá. Fervido pra lá. A mão no meio.",
+      "direction": "repassando o caminho das mãos, em voz baixa"
+    },
+    {
+      "id": "p05-09",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "E a mão, com sabão, antes de tocar.",
+      "direction": "estendendo o sabão"
+    },
+    {
+      "id": "p05-10",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Com o sabão que você não inventou.",
+      "direction": "lavando as mãos, irônica"
+    },
+    {
+      "id": "p05-11",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Mestre Martino. Ensina medicina.",
+      "direction": "baixinho, de lado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p05-12",
+      "chapter": 2,
+      "speaker": "martino",
+      "text": "A família pediu sangria. O sangue esquentou.",
+      "direction": "cortês, seguro, sem pressa"
+    },
+    {
+      "id": "p05-13",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Sangrar vai deixar ele mais fraco!",
+      "direction": "impulsiva, um passo à frente",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p05-14",
+      "chapter": 2,
+      "speaker": "martino",
+      "text": "Segundo quem? Galeno e Avicena dizem o contrário.",
+      "direction": "sem se ofender, curioso"
+    },
+    {
+      "id": "p05-15",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Segundo ninguém que o senhor conheça.",
+      "direction": "travando, sem resposta pronta"
+    },
+    {
+      "id": "p05-16",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Mestre, ele ainda não tem febre. Espera dois dias?",
+      "direction": "prática",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p05-17",
+      "chapter": 2,
+      "speaker": "martino",
+      "text": "Volto em dois dias. Se piorar, me chamem.",
+      "direction": "pesando"
+    },
+    {
+      "id": "p05-18",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p05-19",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Ontem ele não conseguia.",
+      "direction": "baixinho, contente"
+    },
+    {
+      "id": "p05-20",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "A mãe dele diz que foi a vela pra são Próculo.",
+      "direction": "apontando a vela, divertida"
+    },
+    {
+      "id": "p05-21",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "A água. O descanso. A vela.",
+      "direction": "contando nos dedos"
+    },
+    {
+      "id": "p05-22",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "E eu não tenho como separar uma coisa da outra.",
+      "direction": "frustrada"
+    },
+    {
+      "id": "p06-01",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Três casas com febre. Todas nesta rua.",
+      "direction": "cansada, abanando-se",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p06-02",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Três coisas de cada casa.",
+      "direction": "abrindo o pergaminho no joelho"
+    },
+    {
+      "id": "p06-03",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "De que poço bebem. Quem entrou. E se têm picada.",
+      "direction": "apontando as colunas"
+    },
+    {
+      "id": "p06-04",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Picada? Todo mundo tem.",
+      "direction": "rindo sem humor"
+    },
+    {
+      "id": "p06-05",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Por isso mesmo. Eu desconfio desse aqui.",
+      "direction": "espantando o mosquito com o pergaminho"
+    },
+    {
+      "id": "p06-06",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "De um bicho desse tamanho?",
+      "direction": "cética"
+    },
+    {
+      "id": "p06-07",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Por isso é uma coluna, não uma certeza.",
+      "direction": "honesta"
+    },
+    {
+      "id": "p06-08",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Hoje só eu entro. A comida fica na porta.",
+      "direction": "para dentro da casa, firme"
+    },
+    {
+      "id": "p06-09",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Vocês já separam o doente?",
+      "direction": "surpresa"
+    },
+    {
+      "id": "p06-10",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Leproso mora fora do muro desde antes da minha avó.",
+      "direction": "como se fosse óbvio"
+    },
+    {
+      "id": "p06-11",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Achei que isso era coisa de onde eu venho.",
+      "direction": "revendo o que achava"
+    },
+    {
+      "id": "p06-12",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "E de onde você vem, ninguém tem avó?",
+      "direction": "seca"
+    },
+    {
+      "id": "p06-13",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Quantos anos você tem, Perina?",
+      "direction": "reparando no cansaço dela"
+    },
+    {
+      "id": "p06-14",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Quarenta e seis. Minha mãe chegou aos setenta.",
+      "direction": "sem drama"
+    },
+    {
+      "id": "p06-15",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Eu achava que aqui todo mundo morria aos trinta.",
+      "direction": "sem jeito"
+    },
+    {
+      "id": "p06-16",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Dois dos meus irmãos nem chegaram aos cinco.",
+      "direction": "séria de repente, olhando a rua"
+    },
+    {
+      "id": "p06-17",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p06-18",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Os doentes bebem do poço do canal.",
+      "direction": "apontando uma coluna"
+    },
+    {
+      "id": "p06-19",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "E moram perto da vala.",
+      "direction": "apontando outra"
+    },
+    {
+      "id": "p06-20",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "E todos visitaram a mesma viúva.",
+      "direction": "cruzando os braços"
+    },
+    {
+      "id": "p06-21",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Três colunas, três suspeitos. Nenhum confessou.",
+      "direction": "rindo de si mesma"
+    },
+    {
+      "id": "p06-22",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p06-23",
+      "chapter": 2,
+      "speaker": "perina",
+      "text": "Comeu tudo.",
+      "direction": "um sorriso pequeno"
+    },
+    {
+      "id": "p07-01",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Meu sócio voltou de Veneza. Seda e pimenta do Oriente.",
+      "direction": "animado, contando moedas",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p07-02",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Navio do Oriente. Depois a Sicília. Depois a Itália inteira.",
+      "direction": "o rosto mudando, lembrando de algo"
+    },
+    {
+      "id": "p07-03",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "1347. Ou 48.",
+      "pronunciation": "mil trezentos e quarenta e sete. ou quarenta e oito",
+      "direction": "escrevendo, sem certeza"
+    },
+    {
+      "id": "p07-04",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Isso é um ano?",
+      "direction": "lendo os algarismos com esforço"
+    },
+    {
+      "id": "p07-05",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Uma doença vem nos navios. Mata um em cada três.",
+      "direction": "séria"
+    },
+    {
+      "id": "p07-06",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Daqui a noventa e seis anos?",
+      "direction": "fazendo a conta nos dedos, sem acreditar"
+    },
+    {
+      "id": "p07-07",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Ninguém aqui vai estar vivo. Nem eu.",
+      "direction": "percebendo o problema enquanto fala"
+    },
+    {
+      "id": "p07-08",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Então o aviso é pra quem?",
+      "direction": "prático"
+    },
+    {
+      "id": "p07-09",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Pra gente que ainda nem nasceu.",
+      "direction": "olhando o papel"
+    },
+    {
+      "id": "p07-10",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p07-11",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "E o aviso diz o quê?",
+      "direction": "cético, mas interessado"
+    },
+    {
+      "id": "p07-12",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Navio com doente espera fora. Quarenta dias. Ou trinta. Não lembro.",
+      "direction": "pensando alto"
+    },
+    {
+      "id": "p07-13",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Um mês de carga parada?",
+      "direction": "indignado, de comerciante"
+    },
+    {
+      "id": "p07-14",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "Quero que sobre gente pra comprar a sua carga.",
+      "direction": "firme"
+    },
+    {
+      "id": "p07-15",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "E se ninguém parecer doente quando atracar?",
+      "direction": "contra-atacando"
+    },
+    {
+      "id": "p07-16",
+      "chapter": 2,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p07-17",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "De onde veio? Quem adoeceu a bordo?",
+      "direction": "escrevendo, falando o que escreve"
+    },
+    {
+      "id": "p07-18",
+      "chapter": 2,
+      "speaker": "helena",
+      "text": "E as pulgas dos ratos. Eu acho.",
+      "direction": "mais baixo, sem certeza"
+    },
+    {
+      "id": "p07-19",
+      "chapter": 2,
+      "speaker": "ivo",
+      "text": "Vou mostrar ao meu sócio.",
+      "direction": "dando de ombros"
+    },
+    {
+      "id": "p07-20",
+      "chapter": 2,
+      "speaker": "martino",
+      "text": "Futuro eu não posso conferir.",
+      "direction": "sério, educado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p07-21",
+      "chapter": 2,
+      "speaker": "martino",
+      "text": "Me mostre uma coisa que eu possa conferir hoje.",
+      "direction": "desafiando, com interesse real"
+    },
+    {
+      "id": "p08-01",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "Ano 2. Martino aceitou um teste.",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p08-02",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "A conta da feira. Meu aluno fez com fichas.",
+      "direction": "empurrando a tábua com fichas",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p08-03",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "E eu fiz com algarismos. Sem fichas.",
+      "direction": "abrindo o pergaminho"
+    },
+    {
+      "id": "p08-04",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p08-05",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Batem. Leonardo de Pisa ensina isso faz cinquenta anos.",
+      "direction": "conferindo, sem espanto"
+    },
+    {
+      "id": "p08-06",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Então isso também não é novidade.",
+      "direction": "murchando um pouco"
+    },
+    {
+      "id": "p08-07",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Em Pisa, não. Em Bolonha, ainda é moda.",
+      "direction": "seco, com humor"
+    },
+    {
+      "id": "p08-08",
+      "chapter": 3,
+      "speaker": "ivo",
+      "text": "Esse redondinho vazio me preocupa.",
+      "direction": "desconfiado, apontando o zero",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p08-09",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "É o zero. É ele que faz tudo funcionar.",
+      "direction": "defendendo"
+    },
+    {
+      "id": "p08-10",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      }
+    },
+    {
+      "id": "p08-11",
+      "chapter": 3,
+      "speaker": "ivo",
+      "text": "Um risquinho, e vira seis. Viu?",
+      "direction": "satisfeito"
+    },
+    {
+      "id": "p08-12",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Então escreve o total também por extenso.",
+      "direction": "cedendo, com uma ideia"
+    },
+    {
+      "id": "p08-13",
+      "chapter": 3,
+      "speaker": "ivo",
+      "text": "Assim eu durmo.",
+      "direction": "gostando"
+    },
+    {
+      "id": "p08-14",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Mestre, eu sei outra coisa. A Terra é redonda.",
+      "direction": "tentando impressionar",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p08-15",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Redonda. Já viu a sombra dela num eclipse?",
+      "direction": "sem levantar os olhos"
+    },
+    {
+      "id": "p08-16",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Isto vocês não sabem. Doença vem de bichos invisíveis.",
+      "direction": "jogando a carta alta"
+    },
+    {
+      "id": "p08-17",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Invisíveis. Como a senhora sabe que existem?",
+      "direction": "largando a pena, interessado de verdade"
+    },
+    {
+      "id": "p08-18",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Eu vi. Onde eu venho, tem lente que mostra.",
+      "direction": "sem saída, honesta"
+    },
+    {
+      "id": "p08-19",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Então desenhe o que espera ver.",
+      "direction": "empurrando um pergaminho em branco"
+    },
+    {
+      "id": "p08-20",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p08-21",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Isso parece demônio miúdo.",
+      "direction": "olhando o desenho, seco"
+    },
+    {
+      "id": "p08-22",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Juro que não é.",
+      "direction": "rindo sem graça"
+    },
+    {
+      "id": "p08-23",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Então um dia mostre. Até lá, é só um desenho.",
+      "direction": "guardando o desenho numa pasta"
+    },
+    {
+      "id": "p09-01",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Por aqui. Longe do poço. Eu respondo.",
+      "direction": "decidida, para os vizinhos fora do quadro",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "helena",
+            "position": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p09-02",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p09-03",
+      "chapter": 3,
+      "speaker": "ivo",
+      "text": "A água correu. Meu muro abriu.",
+      "direction": "contrariado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p09-04",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Eu pedi que cavassem. Vem ver por onde passou.",
+      "direction": "assumindo, sem recuar"
+    },
+    {
+      "id": "p09-05",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Dizem que a senhora envenenou o poço.",
+      "direction": "apressado, baixando a voz",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p09-06",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Eu cavei uma vala!",
+      "direction": "incrédula"
+    },
+    {
+      "id": "p09-07",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Feitiço, o Decreto chama de ilusão. \"Envenenou o poço\" vai pro podestà.",
+      "direction": "sério, preciso"
+    },
+    {
+      "id": "p09-08",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "E dizem que a senhora teve uma revelação. Isso é com os frades.",
+      "direction": "mais baixo"
+    },
+    {
+      "id": "p09-09",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Ouvi o que disse na feira. Vou junto.",
+      "direction": "decidido"
+    },
+    {
+      "id": "p09-10",
+      "chapter": 3,
+      "speaker": "tebaldo",
+      "text": "A senhora anunciou uma peste. Por qual revelação?",
+      "direction": "sereno, sem pressa",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "tebaldo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p09-11",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Nenhuma. Navio traz doença. Qualquer porto sabe.",
+      "direction": "escolhendo cada palavra"
+    },
+    {
+      "id": "p09-12",
+      "chapter": 3,
+      "speaker": "tebaldo",
+      "text": "A senhora diz que a doença não vem de Deus?",
+      "direction": "direto ao ponto"
+    },
+    {
+      "id": "p09-13",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      }
+    },
+    {
+      "id": "p09-14",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Digo que água suja piora o doente. O resto, não sei.",
+      "direction": "devagar, com cuidado"
+    },
+    {
+      "id": "p09-15",
+      "chapter": 3,
+      "speaker": "tebaldo",
+      "text": "Contar doentes não é heresia. Por mim, acabou.",
+      "direction": "fechando o livro"
+    },
+    {
+      "id": "p09-16",
+      "chapter": 3,
+      "speaker": "ivo",
+      "text": "Ela paga o muro. A comuna deixa a vala um ano.",
+      "direction": "prático, contando nos dedos",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "martino",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p09-17",
+      "chapter": 3,
+      "speaker": "ivo",
+      "text": "Contamos os doentes das duas ruas. O notário anota.",
+      "direction": "seguindo"
+    },
+    {
+      "id": "p09-18",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Sou doutor e cidadão desta cidade. Dou fiança pela senhora.",
+      "direction": "formal, para o notário"
+    },
+    {
+      "id": "p09-19",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p10-01",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "Um ano depois.",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-11",
+            "position": "left",
+            "scale": 0.85
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10-02",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-11",
+            "position": "left",
+            "scale": 0.85
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10-03",
+      "chapter": 3,
+      "speaker": "colino-11",
+      "text": "Rua nova: quarenta pessoas, quatro doentes.",
+      "direction": "13 anos, empolgado"
+    },
+    {
+      "id": "p10-04",
+      "chapter": 3,
+      "speaker": "colino-11",
+      "text": "Rua velha: sessenta pessoas, onze doentes!",
+      "direction": "batendo na outra coluna"
+    },
+    {
+      "id": "p10-05",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Um em dez, contra quase um em cinco.",
+      "direction": "contendo a euforia"
+    },
+    {
+      "id": "p10-06",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Em que rua moram os ourives? E os curtidores?",
+      "direction": "lendo, calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "colino-11",
+            "position": "right",
+            "scale": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10-07",
+      "chapter": 3,
+      "speaker": "colino-11",
+      "text": "Ourives na nova. Curtidores na velha.",
+      "direction": "rápido, e depois menos rápido"
+    },
+    {
+      "id": "p10-08",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Ourives comem melhor. E dormem no seco.",
+      "direction": "sem malícia",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10-09",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Então tem menos doente porque é a rua mais rica.",
+      "direction": "o entusiasmo murchando"
+    },
+    {
+      "id": "p10-10",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Ou a vala. Ou as duas. Este papel não separa.",
+      "direction": "justo"
+    },
+    {
+      "id": "p10-11",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p10-12",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Comparei rico com pobre e chamei de experimento.",
+      "direction": "rindo de si mesma"
+    },
+    {
+      "id": "p10-13",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Nem Avicena compara grupos iguais.",
+      "direction": "batendo no volume de Avicena na estante, honesto"
+    },
+    {
+      "id": "p10-14",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Da próxima vez, casas iguais.",
+      "direction": "recompondo-se"
+    },
+    {
+      "id": "p10-15",
+      "chapter": 3,
+      "speaker": "colino-11",
+      "text": "Já fiz a cópia pra comuna. Letra bonita!",
+      "direction": "orgulhoso, mostrando outra folha",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-11",
+            "position": "left",
+            "scale": 0.85
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10-16",
+      "chapter": 3,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p10-17",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "Colino. Cadê a linha dos ofícios?",
+      "direction": "lendo devagar"
+    },
+    {
+      "id": "p10-18",
+      "chapter": 3,
+      "speaker": "colino-11",
+      "text": "Achei que não importava.",
+      "direction": "sem jeito"
+    },
+    {
+      "id": "p10-19",
+      "chapter": 3,
+      "speaker": "helena",
+      "text": "É a linha que derruba o meu resultado.",
+      "direction": "sem bronca"
+    },
+    {
+      "id": "p10-20",
+      "chapter": 3,
+      "speaker": "colino-11",
+      "text": "Copio de novo. Tudo. Até o que derruba você.",
+      "direction": "pegando uma folha nova, decidido"
+    },
+    {
+      "id": "p10-21",
+      "chapter": 3,
+      "speaker": "martino",
+      "text": "Viu isto numa lente? Aqui ninguém faz lente.",
+      "direction": "desafiando",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10-22",
+      "chapter": 3,
+      "speaker": "colino-11",
+      "text": "Eu conheço a Agnese, do latão. Ela odeia visita.",
+      "direction": "levantando a mão",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-11",
+            "position": "left",
+            "scale": 0.85
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p11-01",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "Ano 5. Lente número cento e doze.",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p11-02",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Dois dias polindo. Olha através.",
+      "direction": "seca, estendendo um disco de vidro esverdeado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p11-03",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Tudo verde. Torto. Com bolha.",
+      "direction": "olhando pelo disco, decepcionada"
+    },
+    {
+      "id": "p11-04",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Deste lote, nenhuma saiu limpa.",
+      "direction": "jogando o disco numa pilha de outros iguais"
+    },
+    {
+      "id": "p11-05",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Tem que ser minúscula.",
+      "direction": "pensando alto"
+    },
+    {
+      "id": "p11-06",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Vi numa feira de ciências. Fio de vidro na chama vira bolinha.",
+      "direction": "puxando a memória, fazendo o gesto"
+    },
+    {
+      "id": "p11-07",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Fio de vidro eu puxo. Mas essa chama não basta.",
+      "direction": "cética, já pegando a pinça"
+    },
+    {
+      "id": "p11-08",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p11-09",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "whoosh"
+    },
+    {
+      "id": "p11-10",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Caiu. De novo.",
+      "direction": "tentando, a gota caindo nas brasas"
+    },
+    {
+      "id": "p11-11",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Você segura como quem segura vela. Me dá.",
+      "direction": "tomando a vareta sem pedir"
+    },
+    {
+      "id": "p11-12",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p11-13",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Bolha, nenhuma. Cor, quase nada.",
+      "direction": "contra a luz, satisfeita sem sorrir"
+    },
+    {
+      "id": "p11-14",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Plaquinha com furo. Bolinha no furo. Olho colado.",
+      "direction": "desenhando no ar"
+    },
+    {
+      "id": "p11-15",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Plaquinha eu faço. Meio dia de trabalho.",
+      "direction": "de ofício"
+    },
+    {
+      "id": "p11-16",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Quanto custa meio dia seu?",
+      "direction": "adiantando-se"
+    },
+    {
+      "id": "p11-17",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Mais do que você tem. A oficina era do meu marido. As dívidas também.",
+      "direction": "sem pestanejar"
+    },
+    {
+      "id": "p11-18",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Pago com trabalho. Eu sei contar estoque.",
+      "direction": "abrindo as mãos, honesta"
+    },
+    {
+      "id": "p11-19",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Meu estoque é uma vergonha. Fechado.",
+      "direction": "olhando a bagunça da própria oficina"
+    },
+    {
+      "id": "p11-20",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p11-21",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Borrão.",
+      "direction": "decepcionada"
+    },
+    {
+      "id": "p11-22",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Aproxima. Devagar.",
+      "direction": "girando o parafuso do suporte"
+    },
+    {
+      "id": "p11-23",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p11-24",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Uma fibra de pano. Grossa como corda!",
+      "direction": "sem fôlego"
+    },
+    {
+      "id": "p11-25",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Agora mostra uma coisa que valha.",
+      "direction": "seca, mas olhando também"
+    },
+    {
+      "id": "p11-26",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Gota do poço. Amanhã, na Sexta.",
+      "direction": "já saindo, decidida"
+    },
+    {
+      "id": "p12-01",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "gong",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p12-02",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Sexta. Sol a pino.",
+      "direction": "impaciente, de braços cruzados"
+    },
+    {
+      "id": "p12-03",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Uma gota. Sem tremer. Sem tremer.",
+      "direction": "pondo uma gota na bolinha com o alfinete, as mãos tremendo"
+    },
+    {
+      "id": "p12-04",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p12-05",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Nada. Só claro.",
+      "direction": "frustrada"
+    },
+    {
+      "id": "p12-06",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Mais perto. Um fio de cabelo.",
+      "direction": "girando o parafuso, minúsculo"
+    },
+    {
+      "id": "p12-07",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p12-08",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Ali.",
+      "direction": "num fio de voz"
+    },
+    {
+      "id": "p12-09",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Ali o quê?",
+      "direction": "sem paciência"
+    },
+    {
+      "id": "p12-10",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Eles se mexem! Agnese!",
+      "direction": "rindo e quase chorando"
+    },
+    {
+      "id": "p12-11",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p12-12",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Tem coisa nadando. Na água que eu bebo.",
+      "direction": "devagar, a voz baixa pela primeira vez"
+    },
+    {
+      "id": "p12-13",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Desenha. Sem olhar o meu.",
+      "direction": "virando o próprio desenho para baixo"
+    },
+    {
+      "id": "p12-14",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Uns redondos que nadam. Uns compridos. Um que gira.",
+      "direction": "desenhando, concentrada"
+    },
+    {
+      "id": "p12-15",
+      "chapter": 4,
+      "speaker": "martino",
+      "text": "Disseram que vocês viram o invisível.",
+      "direction": "ofegante, cético",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p12-16",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Olhe a gota e desenhe.",
+      "direction": "virando o desenho de Agnese para baixo também"
+    },
+    {
+      "id": "p12-17",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p12-18",
+      "chapter": 4,
+      "speaker": "martino",
+      "text": "Vivo. Está vivo.",
+      "direction": "quase sussurrando"
+    },
+    {
+      "id": "p12-19",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Na fervida, nada nada. Só treme.",
+      "direction": "olhando, seca",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "martino",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p12-20",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Então isso causa a febre!",
+      "direction": "eufórica",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "martino",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p12-21",
+      "chapter": 4,
+      "speaker": "martino",
+      "text": "Eu assino o desenho. A febre fica em aberto.",
+      "direction": "freando, honesto"
+    },
+    {
+      "id": "p12-22",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Onde eu venho, um médico mandou lavar as mãos antes de examinar mães.",
+      "direction": "baixando a guarda"
+    },
+    {
+      "id": "p12-23",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Morreram menos mães. Ele morreu antes de a maioria acreditar.",
+      "direction": "direta"
+    },
+    {
+      "id": "p12-24",
+      "chapter": 4,
+      "speaker": "martino",
+      "text": "Eu também teria duvidado. Número sem causa parece sorte.",
+      "direction": "sincero, depois de uma pausa"
+    },
+    {
+      "id": "p12-25",
+      "chapter": 4,
+      "speaker": "martino",
+      "text": "Quero isto em Pádua e em Paris.",
+      "direction": "já pensando longe"
+    },
+    {
+      "id": "p12-26",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "À mão? Uma cópia por semana.",
+      "direction": "seca",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "martino",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p13-01",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "Ano 6.",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p13-02",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Pecia. O exemplar é conferido. Cada aluno aluga um caderno.",
+      "pronunciation": "pétchia. o exemplar é conferido. cada aluno aluga um caderno",
+      "direction": "orgulhoso da cidade",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p13-03",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Vocês inventaram o xerox de couro.",
+      "direction": "rindo"
+    },
+    {
+      "id": "p13-04",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "O quê de couro?",
+      "direction": "sem entender"
+    },
+    {
+      "id": "p13-05",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Nada. Quanto custa um livro inteiro?",
+      "direction": "desconversando"
+    },
+    {
+      "id": "p13-06",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Inteiro? Por isso alugam aos pedaços.",
+      "direction": "sério"
+    },
+    {
+      "id": "p13-07",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Vinte e três letras. Cada face gravada ao contrário, como selo.",
+      "direction": "mostrando a bandeja de tipos, orgulhosa e exausta",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p13-08",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Deixa que eu monto a linha.",
+      "direction": "pegando os tipos"
+    },
+    {
+      "id": "p13-09",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p13-10",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      }
+    },
+    {
+      "id": "p13-11",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Primeira folha impressa de Bolonha!",
+      "direction": "erguendo a folha, triunfante"
+    },
+    {
+      "id": "p13-12",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      }
+    },
+    {
+      "id": "p13-13",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "As letras estão certas. A ordem, não.",
+      "direction": "impassível"
+    },
+    {
+      "id": "p13-14",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Eu montei como se lê.",
+      "direction": "virando a folha, entendendo"
+    },
+    {
+      "id": "p13-15",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Monta como no espelho.",
+      "direction": "já desmontando a linha"
+    },
+    {
+      "id": "p13-16",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p13-17",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Duas iguais. Sem copista.",
+      "direction": "pondo as duas lado a lado"
+    },
+    {
+      "id": "p13-18",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Um frade que voltou dos tártaros contou de Catai.",
+      "direction": "sem querer parecer impressionado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p13-19",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Lá o dinheiro é papel. Carimbado, como selo.",
+      "direction": "baixando a voz"
+    },
+    {
+      "id": "p13-20",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Se carimbam dinheiro, carimbam o resto.",
+      "direction": "surpresa"
+    },
+    {
+      "id": "p13-21",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Lá, é velho. Aqui, é novo. Novo aqui é o que vende.",
+      "direction": "prático"
+    },
+    {
+      "id": "p13-22",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [],
+        "highlight": {
+          "text": "Na China, tipos móveis de barro",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
+      }
+    },
+    {
+      "id": "p13-22-2",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [],
+        "highlight": {
+          "text": "existiam desde c. 1040.",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
+      }
+    },
+    {
+      "id": "p13-22-3",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [],
+        "highlight": {
+          "text": "Ninguém em Bolonha sabia.",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
+      }
+    },
+    {
+      "id": "p13-23",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Eu pago o papel da primeira tiragem. E vendo essa.",
+      "direction": "estendendo a mão",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p13-24",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "E os livreiros?",
+      "direction": "desconfiada"
+    },
+    {
+      "id": "p13-25",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Os livreiros vão querer me matar.",
+      "direction": "sorriso largo"
+    },
+    {
+      "id": "p14-01",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "As duas iguais. Pano molhado nas duas.",
+      "direction": "apontando",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-17",
+            "position": "left",
+            "scale": 0.95
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p14-02",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Numa, água com sal. Na outra, só água.",
+      "direction": "baixando a voz"
+    },
+    {
+      "id": "p14-03",
+      "chapter": 4,
+      "speaker": "colino-17",
+      "text": "E só eu sei qual é qual.",
+      "direction": "17 anos, voz de adolescente, cobrindo as pilhas com um pano"
+    },
+    {
+      "id": "p14-04",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "colino-17",
+            "position": "right",
+            "scale": 0.95
+          }
+        ]
+      }
+    },
+    {
+      "id": "p14-05",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Na primeira, formiga. Na segunda, quase nada.",
+      "direction": "devagar"
+    },
+    {
+      "id": "p14-06",
+      "chapter": 4,
+      "speaker": "colino-17",
+      "text": "A primeira tem sal.",
+      "direction": "levantando o pano"
+    },
+    {
+      "id": "p14-07",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Uma vez não conta. Embaralha.",
+      "direction": "sem se impressionar"
+    },
+    {
+      "id": "p14-08",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p14-09",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Agora, a segunda.",
+      "direction": "devagar"
+    },
+    {
+      "id": "p14-10",
+      "chapter": 4,
+      "speaker": "colino-17",
+      "text": "A segunda tem sal.",
+      "direction": "conferindo"
+    },
+    {
+      "id": "p14-11",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Duas vezes ainda é pouco. Amanhã, mais dez.",
+      "direction": "seca"
+    },
+    {
+      "id": "p14-12",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "E pra que serve uma formiga na língua?",
+      "direction": "seca",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "agnese",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p14-13",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Pra isto. Um dia.",
+      "direction": "pondo o celular ao lado da pilha"
+    },
+    {
+      "id": "p14-14",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p14-15",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "E por que a formiga é tão fraca?",
+      "direction": "pragmática"
+    },
+    {
+      "id": "p14-16",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Eu lembrava do zinco. Com ferro, foi só isso que conseguimos.",
+      "direction": "honesta"
+    },
+    {
+      "id": "p14-17",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Latão eu faço. Cobre e calamina, no cadinho.",
+      "direction": "ferida no ofício"
+    },
+    {
+      "id": "p14-18",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "O zinco está dentro da calamina!",
+      "direction": "animada"
+    },
+    {
+      "id": "p14-19",
+      "chapter": 4,
+      "speaker": "agnese",
+      "text": "Dentro ele entra. Sozinho, nunca vi sair.",
+      "direction": "seca"
+    },
+    {
+      "id": "p14-20",
+      "chapter": 4,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "coin",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p14-21",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Mágica nova? Quanto isso rende?",
+      "direction": "esperançoso"
+    },
+    {
+      "id": "p14-22",
+      "chapter": 4,
+      "speaker": "helena",
+      "text": "Nada. Por enquanto, dá formiga na língua.",
+      "direction": "honesta"
+    },
+    {
+      "id": "p14-23",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Quatro semanas de Agnese. Por uma formiga.",
+      "direction": "fazendo conta"
+    },
+    {
+      "id": "p14-24",
+      "chapter": 4,
+      "speaker": "ivo",
+      "text": "Eu pago o que dá dinheiro. O resto, quem paga?",
+      "direction": "sério"
+    },
+    {
+      "id": "p15-01",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "Ano 10. A oficina tem três aprendizes, uma prensa e uma dívida.",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "helena",
+            "position": "left"
+          },
+          {
+            "character": "agnese",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p15-02",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Eu lembro do desenho. Quando o vapor esfria, o ar empurra.",
+      "direction": "olhando o desenho",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "helena",
+            "position": "left"
+          },
+          {
+            "character": "agnese",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p15-03",
+      "chapter": 5,
+      "speaker": "agnese",
+      "text": "O ar empurra.",
+      "direction": "cética"
+    },
+    {
+      "id": "p15-04",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "O ar pesa. Ninguém aqui sabe medir quanto.",
+      "direction": "buscando as palavras"
+    },
+    {
+      "id": "p15-05",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "E aqui eu não consegui fazer descer.",
+      "direction": "frustrada, batendo no pistão"
+    },
+    {
+      "id": "p15-06",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "whoosh"
+    },
+    {
+      "id": "p15-07",
+      "chapter": 5,
+      "speaker": "agnese",
+      "text": "Ouviu? Seu ar pesado foge por aqui.",
+      "direction": "mostrando a folga contra a luz"
+    },
+    {
+      "id": "p15-08",
+      "chapter": 5,
+      "speaker": "agnese",
+      "text": "Sino eu sei fundir. Mas sino não precisa vedar. Isto precisa.",
+      "direction": "técnica"
+    },
+    {
+      "id": "p15-09",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "E essa máquina faz o quê?",
+      "direction": "olhando o desenho de lado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p15-10",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Tira água. Sem cavalo.",
+      "direction": "animada"
+    },
+    {
+      "id": "p15-11",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Tirar água de onde? Bolonha tem canal e moinho sobrando.",
+      "direction": "sem entender a urgência"
+    },
+    {
+      "id": "p15-12",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Onde eu vi, era pra mina de carvão alagada.",
+      "direction": "murchando, lembrando"
+    },
+    {
+      "id": "p15-13",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Me traga uma mina alagada e um dono desesperado.",
+      "direction": "irônico"
+    },
+    {
+      "id": "p15-14",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p15-15",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Então a máquina espera. A folga, não.",
+      "direction": "decidindo"
+    },
+    {
+      "id": "p15-16",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Peça que sai diferente não encaixa. O crédito vai pra medir.",
+      "direction": "apontando os gabaritos tortos na parede"
+    },
+    {
+      "id": "p15-17",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Meu dinheiro, pra fazer régua?",
+      "direction": "incrédulo"
+    },
+    {
+      "id": "p15-18",
+      "chapter": 5,
+      "speaker": "agnese",
+      "text": "Régua boa vale mais que máquina ruim.",
+      "direction": "cortando a objeção",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-workshop",
+          "colors": {
+            "ember": "#f39d60",
+            "glow": "#ffa860"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "agnese",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p15-19",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p15-20",
+      "chapter": 5,
+      "speaker": "agnese",
+      "text": "Três pinos, três encaixes. Primeira vez.",
+      "direction": "quase sorrindo"
+    },
+    {
+      "id": "p15-21",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Eu pago. Da próxima vez, contrato com notário.",
+      "direction": "cedendo, mas avisando"
+    },
+    {
+      "id": "p16-01",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "A primeira tiragem vendeu. Agora, proposta.",
+      "direction": "abrindo os braços",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "bologna-street",
+          "colors": {
+            "skyTop": "#b6ccd0",
+            "skyBottom": "#f7deb4"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p16-02",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Eu pago papel, chumbo, oficina e três aprendizes.",
+      "direction": "contando nos dedos"
+    },
+    {
+      "id": "p16-03",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Em troca de quê?",
+      "direction": "desconfiada"
+    },
+    {
+      "id": "p16-04",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Toda folha, só eu vendo. E os cadernos ficam comigo.",
+      "direction": "simples"
+    },
+    {
+      "id": "p16-05",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Os cadernos, não.",
+      "direction": "direta"
+    },
+    {
+      "id": "p16-06",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Sem os cadernos, eu vendo o quê?",
+      "direction": "surpreso"
+    },
+    {
+      "id": "p16-07",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Todo o resto. Os cadernos ficam abertos. Qualquer um lê e repete.",
+      "direction": "firme"
+    },
+    {
+      "id": "p16-08",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Dar de graça o que custou dez anos?",
+      "direction": "incrédulo"
+    },
+    {
+      "id": "p16-09",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Se ninguém repete, ninguém confere. Aí é só a minha palavra.",
+      "direction": "sem levantar a voz"
+    },
+    {
+      "id": "p16-10",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p16-11",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Sabe por que todo mundo aceita este florim?",
+      "direction": "pensando, a moeda girando"
+    },
+    {
+      "id": "p16-12",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Por quê?",
+      "direction": "curiosa"
+    },
+    {
+      "id": "p16-13",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Porque qualquer cambista pode pesar.",
+      "direction": "sorrindo de lado"
+    },
+    {
+      "id": "p16-14",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Então você entendeu os cadernos.",
+      "direction": "sorrindo também"
+    },
+    {
+      "id": "p16-15",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Cadernos abertos. Mas toda encomenda paga passa por mim.",
+      "direction": "negociando de verdade"
+    },
+    {
+      "id": "p16-16",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Fechado. E uma sala pra ensinar.",
+      "direction": "aceitando"
+    },
+    {
+      "id": "p16-17",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p16-18",
+      "chapter": 5,
+      "speaker": "ivo",
+      "text": "Ele escreveu \"Helena forense\". Quer dizer estrangeira.",
+      "direction": "lendo por cima"
+    },
+    {
+      "id": "p16-19",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Dez anos aqui, e continuo estrangeira.",
+      "direction": "sorrindo torto"
+    },
+    {
+      "id": "p16-20",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-21",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p16-21",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Primeiro banco. Quem senta aqui?",
+      "direction": "largando o banco"
+    },
+    {
+      "id": "p16-22",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Gente que, daqui a dez anos, me corrija.",
+      "direction": "olhando a sala vazia"
+    },
+    {
+      "id": "p16-23",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "E você vai gostar disso?",
+      "direction": "desconfiado e divertido"
+    },
+    {
+      "id": "p16-24",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Nem um pouco.",
+      "direction": "rindo"
+    },
+    {
+      "id": "p17-01",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "\"Comida que dura um ano?\" Um pote fechado, fervendo.",
+      "direction": "lendo, intrigado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-21",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p17-02",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p17-03",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Esse fica no papel.",
+      "direction": "fechando o caderno, firme"
+    },
+    {
+      "id": "p17-04",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Eu lembro do pote. O resto eu não sei fazer.",
+      "direction": "honesta"
+    },
+    {
+      "id": "p17-05",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "E se der errado?",
+      "direction": "insistindo"
+    },
+    {
+      "id": "p17-06",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Adoece quem comer. Por isso fica no papel.",
+      "direction": "seca"
+    },
+    {
+      "id": "p17-07",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Esta aqui: \"Pilha: cobre e zinco.\"",
+      "direction": "abrindo noutra página"
+    },
+    {
+      "id": "p17-08",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p17-09",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "\"Cobre e ferro: formiga fraca. Conferido: Agnese.\"",
+      "direction": "escrevendo, lendo o que escreve"
+    },
+    {
+      "id": "p17-10",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Assim está melhor que o meu.",
+      "direction": "lendo por cima do ombro dele"
+    },
+    {
+      "id": "p17-11",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "E este? O sangue passando pelo pulmão.",
+      "direction": "virando: um coração com setas para os pulmões"
+    },
+    {
+      "id": "p17-12",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "O sócio do Ivo ouviu em Acre, na briga com os genoveses.",
+      "direction": "lembrando"
+    },
+    {
+      "id": "p17-13",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Diz que um médico do Cairo escreveu isso.",
+      "direction": "continuando"
+    },
+    {
+      "id": "p17-14",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Então alguém já sabe. Só não está aqui.",
+      "direction": "surpresa, quase feliz"
+    },
+    {
+      "id": "p17-15",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Ou é boato de porto.",
+      "direction": "seco"
+    },
+    {
+      "id": "p17-16",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Ou é boato de porto. Escreve as duas coisas.",
+      "direction": "assentindo"
+    },
+    {
+      "id": "p17-17",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 4.5
+      }
+    },
+    {
+      "id": "p17-18",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "tick"
+    },
+    {
+      "id": "p17-19",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "A comuna. Quer saber quanto rendem as terras dos libertos.",
+      "direction": "lendo a carta"
+    },
+    {
+      "id": "p17-20",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Isso dá pra medir. Isso a gente consegue.",
+      "direction": "interessada"
+    },
+    {
+      "id": "p17-21",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Começa em março. E você vai estar em Veneza.",
+      "direction": "lendo o fim, preocupado"
+    },
+    {
+      "id": "p18-01",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "Helena passa um ano em Veneza.",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "colino-21",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p18-02",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.25
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [],
+        "highlight": {
+          "text": "Fava na primavera. Trigo no outono.",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
+      }
+    },
+    {
+      "id": "p18-02-2",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.25
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [],
+        "highlight": {
+          "text": "Colheita no verão seguinte.",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
+      }
+    },
+    {
+      "id": "p18-03",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Oito canteiros. Quatro com fava.",
+      "direction": "apontando os canteiros",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "colino-21",
+            "position": "left"
+          },
+          {
+            "character": "perina",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p18-04",
+      "chapter": 5,
+      "speaker": "perina",
+      "text": "Fava antes do trigo, meu avô já fazia. Você quer é contar.",
+      "direction": "56 anos, braços cruzados"
+    },
+    {
+      "id": "p18-05",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Contar e pesar. Os dados escolhem a fava.",
+      "direction": "tirando dois dados do bolso"
+    },
+    {
+      "id": "p18-06",
+      "chapter": 5,
+      "speaker": "perina",
+      "text": "O dado também sabe onde empoça?",
+      "direction": "achando graça"
+    },
+    {
+      "id": "p18-07",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Não. O pedaço que alaga fica fora.",
+      "direction": "sério"
+    },
+    {
+      "id": "p18-08",
+      "chapter": 5,
+      "speaker": "perina",
+      "text": "Aqui é barro pesado. Segura água até agosto.",
+      "direction": "esfarelando um torrão"
+    },
+    {
+      "id": "p18-09",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Barro. Todo mundo sabe.",
+      "direction": "sem dar importância, de olho nas estacas"
+    },
+    {
+      "id": "p18-10",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Pietro pesa o grão. Ghita conta os feixes. Tomè mede o arado.",
+      "direction": "distribuindo, apontando para fora do quadro"
+    },
+    {
+      "id": "p18-11",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 1.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-house",
+          "colors": {
+            "light": "#edbc80",
+            "wallTop": "#c4ae93",
+            "wall": "#e2cfb2"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-21",
+            "position": "left"
+          },
+          {
+            "character": "helena",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p18-12",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Com fava, um quarto a mais.",
+      "direction": "orgulhoso"
+    },
+    {
+      "id": "p18-13",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Que semente de trigo foi pra cada um?",
+      "direction": "de olho nos sacos, a tábua na mão"
+    },
+    {
+      "id": "p18-14",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "A mesma. Do mesmo celeiro.",
+      "direction": "estranhando a pergunta"
+    },
+    {
+      "id": "p18-15",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p18-16",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Lotes diferentes. Este é do ano passado.",
+      "direction": "com olho de conferente"
+    },
+    {
+      "id": "p18-17",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "E o novo foi pros canteiros com fava.",
+      "direction": "empalidecendo"
+    },
+    {
+      "id": "p18-18",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "Pode ser a fava. Pode ser a semente.",
+      "direction": "sem bronca"
+    },
+    {
+      "id": "p18-19",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "Um ano e meio. Erro no galpão.",
+      "direction": "sentando no saco, derrotado"
+    },
+    {
+      "id": "p18-20",
+      "chapter": 5,
+      "speaker": "helena",
+      "text": "No depósito, mesmo celeiro nunca quis dizer mesmo lote.",
+      "direction": "rindo de leve"
+    },
+    {
+      "id": "p18-21",
+      "chapter": 5,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p18-22",
+      "chapter": 5,
+      "speaker": "colino-21",
+      "text": "De novo, um lote só. E a ficha vai longe.",
+      "direction": "levantando, decidido"
+    },
+    {
+      "id": "p19-01",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "Ano 30. 1280.",
+      "pronunciation": "ano trinta. mil duzentos e oitenta",
+      "direction": "calmo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p19-02",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Voltou de Pádua. Com uma linha riscada.",
+      "direction": "contido, como quem traz notícia ruim",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p19-03",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Mesmo sorteio. Mesma conta. Outra colheita.",
+      "direction": "pondo as folhas lado a lado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p19-04",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Aqui, a fava deu mais trigo. Em Pádua, nada.",
+      "direction": "lendo, sem drama"
+    },
+    {
+      "id": "p19-05",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Pádua errou. Monge não sabe medir colheita.",
+      "direction": "contrariado"
+    },
+    {
+      "id": "p19-06",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Ou a gente errou. Ou falta coisa na ficha.",
+      "direction": "calma"
+    },
+    {
+      "id": "p19-07",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Então a gente imprime as duas, lado a lado.",
+      "direction": "decidindo"
+    },
+    {
+      "id": "p19-08",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Imprimir que não funcionou?",
+      "direction": "escandalizado"
+    },
+    {
+      "id": "p19-09",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Imprimir que deu diferente. Alguém vai querer saber por quê.",
+      "direction": "firme, sem sermão"
+    },
+    {
+      "id": "p19-10",
+      "chapter": 6,
+      "speaker": "perina-75",
+      "text": "Ainda brigando por causa de fava?",
+      "direction": "a mesma secura de sempre",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina-75",
+            "position": "left"
+          },
+          {
+            "character": "colino-41",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p19-11",
+      "chapter": 6,
+      "speaker": "perina-75",
+      "text": "E que terra eles têm lá?",
+      "direction": "sentando, curiosa"
+    },
+    {
+      "id": "p19-12",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p19-13",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "A terra. Eu não escrevi a terra.",
+      "direction": "devagar"
+    },
+    {
+      "id": "p19-14",
+      "chapter": 6,
+      "speaker": "perina-75",
+      "text": "Aqui é barro. Segura água até agosto.",
+      "direction": "simples"
+    },
+    {
+      "id": "p19-15",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "O monge escreveu: \"chão de areia\".",
+      "direction": "folheando a carta de Pádua"
+    },
+    {
+      "id": "p19-16",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Areia não segura água. Talvez seja isso. Talvez não.",
+      "direction": "pensando alto, com cuidado",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p19-17",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Coluna nova: terra. Barro, areia, pedra.",
+      "direction": "já pegando a pena"
+    },
+    {
+      "id": "p19-18",
+      "chapter": 6,
+      "speaker": "perina-75",
+      "text": "Setenta e cinco anos, e ainda confiro o chão.",
+      "direction": "orgulhosa, apoiada na bengala",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "perina-75",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p19-19",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "gong"
+    },
+    {
+      "id": "p19-20",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "O rei da gaiola morreu faz oito anos.",
+      "direction": "olhando o palácio"
+    },
+    {
+      "id": "p19-21",
+      "chapter": 6,
+      "speaker": "perina-75",
+      "text": "E o palácio continua lá.",
+      "direction": "seca"
+    },
+    {
+      "id": "p19-22",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Vou escrever a Pádua. Mesma ficha, com a terra anotada.",
+      "direction": "enrolando as folhas, decidido",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p20-01",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Tomè, nas forjas de Bréscia. \"Meu gabarito erra menos que o seu.\"",
+      "direction": "lendo",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p20-02",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Erra menos que o meu. Ótimo.",
+      "direction": "satisfeita"
+    },
+    {
+      "id": "p20-03",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Ghita, em Veneza. Lentes pra ler, pra gente velha.",
+      "direction": "outra carta"
+    },
+    {
+      "id": "p20-04",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Pra gente velha. Manda ela me guardar uma.",
+      "direction": "tocando o canto dos olhos"
+    },
+    {
+      "id": "p20-05",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Pietro, numa mina de cobre alagada. Querem a bomba.",
+      "direction": "outra carta"
+    },
+    {
+      "id": "p20-06",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Finalmente um dono desesperado.",
+      "direction": "endireitando-se"
+    },
+    {
+      "id": "p20-07",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Eu escrevi: metal, máquina, eletricidade, química, transistor, computador.",
+      "direction": "lendo a própria letra"
+    },
+    {
+      "id": "p20-08",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "E em cada seta: \"precisa de quê?\"",
+      "direction": "apontando as margens"
+    },
+    {
+      "id": "p20-09",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "\"Se houver zinco.\" \"Se houver vidro limpo.\" \"Se alguém pagar.\"",
+      "direction": "lendo as margens"
+    },
+    {
+      "id": "p20-10",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "E \"décadas\", do lado de cada uma.",
+      "direction": "seco"
+    },
+    {
+      "id": "p20-11",
+      "chapter": 6,
+      "speaker": "ivo-68",
+      "text": "Registro dos notários. Olha a margem.",
+      "direction": "68 anos, divertido, abrindo o livro",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "ivo-68",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p20-12",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Um poema de amor. No meio de um contrato.",
+      "direction": "lendo"
+    },
+    {
+      "id": "p20-13",
+      "chapter": 6,
+      "speaker": "ivo-68",
+      "text": "O notário tinha espaço sobrando. E coração também.",
+      "direction": "encantado"
+    },
+    {
+      "id": "p20-14",
+      "chapter": 6,
+      "speaker": "ivo-68",
+      "text": "Agora, o sério. Os Geremei querem as réguas. Só pra eles.",
+      "direction": "mudando de tom"
+    },
+    {
+      "id": "p20-15",
+      "chapter": 6,
+      "speaker": "ivo-68",
+      "text": "Balestra boa precisa de medida boa. Pagam o dobro.",
+      "direction": "baixo"
+    },
+    {
+      "id": "p20-16",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Régua vende pra todo mundo. Ou pra ninguém.",
+      "direction": "firme"
+    },
+    {
+      "id": "p20-17",
+      "chapter": 6,
+      "speaker": "ivo-68",
+      "text": "Então a gente perde a encomenda.",
+      "direction": "avisando"
+    },
+    {
+      "id": "p20-18",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Perde.",
+      "direction": "sem hesitar"
+    },
+    {
+      "id": "p20-19",
+      "chapter": 6,
+      "speaker": "ivo-68",
+      "text": "E os Lambertazzi compram as mesmas réguas.",
+      "direction": "devagar"
+    },
+    {
+      "id": "p20-20",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Então os dois lados vão medir igual.",
+      "direction": "olhando a régua na mão"
+    },
+    {
+      "id": "p21-01",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p21-02",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Estas você nunca mostrou pra ninguém.",
+      "direction": "abrindo as últimas páginas",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p21-03",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 5.0
+      }
+    },
+    {
+      "id": "p21-04",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p21-05",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "E a Lua. Com uma bandeira em cima?",
+      "direction": "parando numa página"
+    },
+    {
+      "id": "p21-06",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Gente pisou lá. Antes de eu nascer.",
+      "direction": "sorrindo"
+    },
+    {
+      "id": "p21-07",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "E você consegue mostrar?",
+      "direction": "desafiando, gentil"
+    },
+    {
+      "id": "p21-08",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Nenhuma destas. São só desenhos.",
+      "direction": "calma"
+    },
+    {
+      "id": "p21-09",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "O mestre Martino dizia isso. \"Até lá, é só um desenho.\"",
+      "direction": "lembrando"
+    },
+    {
+      "id": "p21-10",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Ele ia discordar de metade deste caderno. Com razão.",
+      "direction": "com saudade"
+    },
+    {
+      "id": "p21-11",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p21-12",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "O notário arquiva uma folha nossa. Qual vai?",
+      "direction": "prático"
+    },
+    {
+      "id": "p21-13",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "A da Lua dá mais vontade.",
+      "direction": "apontando o caderno"
+    },
+    {
+      "id": "p21-14",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Esta. A da fava, com a divergência de Pádua junto.",
+      "direction": "erguendo a ficha da fava"
+    },
+    {
+      "id": "p21-15",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "A que deu errado?",
+      "direction": "surpresa"
+    },
+    {
+      "id": "p21-16",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "A que diz como repetir. E onde a gente errou.",
+      "direction": "firme"
+    },
+    {
+      "id": "p21-17",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Você ia ser um ótimo conferente de estoque.",
+      "direction": "orgulho contido"
+    },
+    {
+      "id": "p21-18",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Eu sou. Só que de trigo.",
+      "direction": "rindo"
+    },
+    {
+      "id": "p21-19",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p21-20",
+      "chapter": 6,
+      "speaker": "helena-62",
+      "text": "Quanto tempo dura uma folha?",
+      "direction": "olhando a arca fechada"
+    },
+    {
+      "id": "p21-21",
+      "chapter": 6,
+      "speaker": "colino-41",
+      "text": "Mais que a gente. Se alguém copiar.",
+      "direction": "simples"
+    },
+    {
+      "id": "p21-22",
+      "chapter": 6,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p22-01",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "Isto não aconteceu. É um 2026 possível, numa Bolonha inventada.",
+      "direction": "calmo, deixando claro",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "office",
+          "colors": {
+            "glassTop": "#f2a86b",
+            "glassBottom": "#ffe3b8",
+            "city": "#b07a6a"
+          }
+        },
+        "camera": {
+          "type": "zoom-in",
+          "to": {
+            "x": 0,
+            "y": 0,
+            "zoom": 1.08
+          },
+          "easing": "smooth"
+        },
+        "effects": [
+          {
+            "type": "tint",
+            "color": "#ff9a4a",
+            "intensity": 0.35
+          }
+        ],
+        "characters": [
+          {
+            "character": "ottavio",
+            "position": "left"
+          },
+          {
+            "character": "raffaella",
+            "position": "right"
+          }
+        ]
+      },
+      "gauges": {
+        "hipotese": true
+      }
+    },
+    {
+      "id": "p22-02",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "A comissão quer a série histórica da água. Pra sexta.",
+      "direction": "apressado, de crachá",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "office",
+          "colors": {
+            "glassTop": "#f2a86b",
+            "glassBottom": "#ffe3b8",
+            "city": "#b07a6a"
+          }
+        },
+        "camera": {
+          "type": "zoom-in",
+          "to": {
+            "x": 0,
+            "y": 0,
+            "zoom": 1.08
+          },
+          "easing": "smooth"
+        },
+        "effects": [
+          {
+            "type": "tint",
+            "color": "#ff9a4a",
+            "intensity": 0.35
+          }
+        ],
+        "characters": [
+          {
+            "character": "ottavio",
+            "position": "left"
+          },
+          {
+            "character": "raffaella",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p22-03",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "A série começa aqui. 1280. Uma ficha de fava.",
+      "pronunciation": "a série começa aqui. mil duzentos e oitenta. uma ficha de fava",
+      "direction": "tirando uma folha frágil de uma caixa"
+    },
+    {
+      "id": "p22-04",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Fava? Eu pedi água.",
+      "direction": "impaciente"
+    },
+    {
+      "id": "p22-05",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Olha o cabeçalho.",
+      "direction": "virando a folha para ele"
+    },
+    {
+      "id": "p22-06",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Data. O que aconteceu. Quantos. Quem conferiu.",
+      "direction": "lendo"
+    },
+    {
+      "id": "p22-07",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "É o cabeçalho dos nossos formulários.",
+      "direction": "reconhecendo"
+    },
+    {
+      "id": "p22-08",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Ninguém nunca mudou. Dava trabalho, e funcionava.",
+      "direction": "seca"
+    },
+    {
+      "id": "p22-09",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p22-10",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Mortes antes dos cinco anos, por mil nascidos. Olha onde começa a cair.",
+      "direction": "apontando a curva"
+    },
+    {
+      "id": "p22-11",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Na escola: uma oficina, uma lente, e a cidade salva.",
+      "direction": "repetindo o que aprendeu"
+    },
+    {
+      "id": "p22-12",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Os papéis: valas, sabão, parteiras, água fervida, contas.",
+      "direction": "espalhando folhas na mesa"
+    },
+    {
+      "id": "p22-13",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Vinte coisas pequenas. Nenhuma sozinha.",
+      "direction": "sem romance"
+    },
+    {
+      "id": "p22-14",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "E a peste? Em 1348 ela veio?",
+      "pronunciation": "e a peste? em mil trezentos e quarenta e oito ela veio?",
+      "direction": "mostrando o tablet"
+    },
+    {
+      "id": "p22-15",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Alguns portos adiaram a entrada dos navios. Aqui, a peste chegou.",
+      "direction": "honesta"
+    },
+    {
+      "id": "p22-16",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p22-17",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "E aquilo ali?",
+      "direction": "olhando as chaminés"
+    },
+    {
+      "id": "p22-18",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Encomenda da fundição, 1410. Canos de bombarda.",
+      "pronunciation": "encomenda da fundição, mil quatrocentos e dez. canos de bombarda",
+      "direction": "pondo outra folha ao lado da ficha"
+    },
+    {
+      "id": "p22-19",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Na mesma caixa que a série da água?",
+      "direction": "estranhando"
+    },
+    {
+      "id": "p22-20",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Mesma cidade. Mesmo arquivo.",
+      "direction": "fechando a caixa"
+    },
+    {
+      "id": "p23-01",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 4.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "office",
+          "colors": {
+            "glassTop": "#f2a86b",
+            "glassBottom": "#ffe3b8",
+            "city": "#b07a6a"
+          }
+        },
+        "camera": {
+          "type": "zoom-in",
+          "to": {
+            "x": 0,
+            "y": 0,
+            "zoom": 1.08
+          },
+          "easing": "smooth"
+        },
+        "effects": [
+          {
+            "type": "tint",
+            "color": "#ff9a4a",
+            "intensity": 0.35
+          }
+        ],
+        "characters": [
+          {
+            "character": "ottavio",
+            "position": "left"
+          },
+          {
+            "character": "raffaella",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p23-01-2",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 4.5
+      }
+    },
+    {
+      "id": "p23-02",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Petição de 1480. Peixe morto no canal do Reno.",
+      "pronunciation": "petição de mil quatrocentos e oitenta. peixe morto no canal do reno",
+      "direction": "pondo uma folha amarelada ao lado de um laudo impresso"
+    },
+    {
+      "id": "p23-03",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p23-04",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "E esse aí?",
+      "direction": "apontando o laudo"
+    },
+    {
+      "id": "p23-05",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "O laudo de ontem. Mesmo canal. Chumbo acima do limite.",
+      "direction": "seca"
+    },
+    {
+      "id": "p23-06",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.5
+      }
+    },
+    {
+      "id": "p23-07",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Num ponto só?",
+      "direction": "aliviado depressa"
+    },
+    {
+      "id": "p23-08",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "No ponto sete. Perto do cano novo da fundição.",
+      "direction": "apontando no mapa"
+    },
+    {
+      "id": "p23-09",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "A fundição paga metade deste arquivo.",
+      "direction": "tenso"
+    },
+    {
+      "id": "p23-10",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Eu sei. Por isso mediram ontem.",
+      "direction": "calma"
+    },
+    {
+      "id": "p23-11",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Um ponto em doze pode ser erro de coleta.",
+      "direction": "pragmático"
+    },
+    {
+      "id": "p23-12",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Pode. Ou pode ser o cano novo.",
+      "direction": "firme"
+    },
+    {
+      "id": "p23-13",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Quem reclamou em 1480?",
+      "pronunciation": "quem reclamou em mil quatrocentos e oitenta?",
+      "direction": "curioso, mudando de assunto"
+    },
+    {
+      "id": "p23-14",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Pescadores. Com nome e data. A comuna mandou fechar uma chaminé.",
+      "direction": "lendo a petição"
+    },
+    {
+      "id": "p23-15",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "E fecharam?",
+      "direction": "interessado"
+    },
+    {
+      "id": "p23-16",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Por dois anos. Depois, abriram de novo.",
+      "direction": "seca"
+    },
+    {
+      "id": "p23-17",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.5
+      }
+    },
+    {
+      "id": "p23-18",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Se fechar pela média, entrego hoje.",
+      "direction": "decidindo"
+    },
+    {
+      "id": "p23-19",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Você consegue confirmar o ponto sete?",
+      "direction": "olhando para ela"
+    },
+    {
+      "id": "p23-20",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Amanhã cedo. Mesmo lugar, mesma hora.",
+      "direction": "já pegando o casaco"
+    },
+    {
+      "id": "p23-21",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p24-01",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 4.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "lab"
+        },
+        "characters": [
+          {
+            "character": "raffaella",
+            "position": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p24-02",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 2.0
+      }
+    },
+    {
+      "id": "p24-03",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Segunda coleta. Acima do limite. De novo.",
+      "direction": "baixinho, lendo o aparelho"
+    },
+    {
+      "id": "p24-04",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "A média dos doze pontos dá dentro do limite.",
+      "direction": "cansado, conciliador",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "lab"
+        },
+        "characters": [
+          {
+            "character": "ottavio",
+            "position": "left"
+          },
+          {
+            "character": "raffaella",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p24-05",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "O ponto sete deu fora duas vezes. Coletas separadas.",
+      "direction": "mostrando a tela"
+    },
+    {
+      "id": "p24-06",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "A média está dentro. O ponto sete, não. As duas coisas são verdade.",
+      "direction": "sem levantar a voz"
+    },
+    {
+      "id": "p24-07",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Se você anexar, a fundição contesta e o relatório atrasa.",
+      "direction": "preocupado"
+    },
+    {
+      "id": "p24-08",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Que conteste. Contestar é refazer a medida.",
+      "direction": "prática"
+    },
+    {
+      "id": "p24-09",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "E quem refaz?",
+      "direction": "cedendo um pouco"
+    },
+    {
+      "id": "p24-10",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "O laboratório de Pádua. Recebe só o código.",
+      "direction": "erguendo o frasco lacrado"
+    },
+    {
+      "id": "p24-11",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "A-417. E a chave?",
+      "pronunciation": "a quatrocentos e dezessete. e a chave?",
+      "direction": "lendo a etiqueta"
+    },
+    {
+      "id": "p24-12",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Fica com a comissão. Com você.",
+      "direction": "entregando o envelope selado"
+    },
+    {
+      "id": "p24-13",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Às cegas. Isso é velho.",
+      "direction": "quase rindo, apesar de tudo"
+    },
+    {
+      "id": "p24-14",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Velho e funciona.",
+      "direction": "seca"
+    },
+    {
+      "id": "p24-15",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.5
+      }
+    },
+    {
+      "id": "p24-16",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Você deixou o último campo vazio.",
+      "direction": "apontando"
+    },
+    {
+      "id": "p24-17",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Esse é pra Pádua preencher. Não sou eu.",
+      "direction": "grampeando a cópia"
+    },
+    {
+      "id": "p24-18",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      }
+    },
+    {
+      "id": "p24-19",
+      "chapter": 7,
+      "speaker": "ottavio",
+      "text": "Eu assino a remessa. O atraso é meu.",
+      "direction": "assinando"
+    },
+    {
+      "id": "p24-20",
+      "chapter": 7,
+      "speaker": "raffaella",
+      "text": "Diz à comissão que o número não arredonda.",
+      "direction": "fechando a caixa"
+    },
+    {
+      "id": "p24-21",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 4.0
+      }
+    },
+    {
+      "id": "c01",
+      "chapter": 7,
+      "speaker": "colino-41",
+      "text": "Previsão, antes de plantar. No barro, a fava dá mais trigo.",
+      "direction": "escrevendo e lendo o que escreve",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "center"
+          }
+        ]
+      },
+      "gauges": {
+        "hipotese": null
+      }
+    },
+    {
+      "id": "c02",
+      "chapter": 7,
+      "speaker": "colino-41",
+      "text": "Na areia, não sei. Pádua faz o par da areia.",
+      "direction": "continuando"
+    },
+    {
+      "id": "c03",
+      "chapter": 7,
+      "speaker": "colino-41",
+      "text": "Vai a corrigida e a limpa. Com espaço pro resultado deles.",
+      "direction": "fechando a carta",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [
+          {
+            "character": "colino-41",
+            "position": "left"
+          },
+          {
+            "character": "helena-62",
+            "position": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c04",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 4.0
+      }
+    },
+    {
+      "id": "c05",
+      "chapter": 7,
+      "speaker": "helena-62",
+      "text": "Martino. Agnese. Colino.",
+      "direction": "lendo baixinho, a voz falhando um pouco"
+    },
+    {
+      "id": "c06",
+      "chapter": 7,
+      "speaker": "colino-41",
+      "text": "Ainda tem linha sobrando.",
+      "direction": "simples"
+    },
+    {
+      "id": "c07",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.5
+      }
+    },
+    {
+      "id": "c08",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.5
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "medieval-study",
+          "colors": {
+            "wall": "#e5dfca"
+          }
+        },
+        "characters": [],
+        "highlight": {
+          "text": "E você, o que saberia provar?",
+          "color": "#e2b24a",
+          "entrance": "pop"
+        }
+      }
+    }
+  ]
+}

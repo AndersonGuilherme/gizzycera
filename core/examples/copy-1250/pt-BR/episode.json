@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "mode": "whole",
+  "blocks": {
+    "hook": {
+      "from": "h01",
+      "to": "h07"
+    },
+    "title": {
+      "from": "t01",
+      "to": "t01"
+    },
+    "closing": {
+      "from": "c01",
+      "to": "c08"
+    }
+  },
+  "parts": [
+    {
+      "id": "parte-1",
+      "from": "p01-01",
+      "to": "p01-32",
+      "status": "draft"
+    },
+    {
+      "id": "parte-2",
+      "from": "p02-01",
+      "to": "p02-27",
+      "status": "draft"
+    },
+    {
+      "id": "parte-3",
+      "from": "p03-01",
+      "to": "p03-26",
+      "status": "draft"
+    },
+    {
+      "id": "parte-4",
+      "from": "p04-01",
+      "to": "p04-23",
+      "status": "draft"
+    },
+    {
+      "id": "parte-5",
+      "from": "p05-01",
+      "to": "p05-22",
+      "status": "draft"
+    },
+    {
+      "id": "parte-6",
+      "from": "p06-01",
+      "to": "p06-23",
+      "status": "draft"
+    },
+    {
+      "id": "parte-7",
+      "from": "p07-01",
+      "to": "p07-21",
+      "status": "draft"
+    },
+    {
+      "id": "parte-8",
+      "from": "p08-01",
+      "to": "p08-23",
+      "status": "draft"
+    },
+    {
+      "id": "parte-9",
+      "from": "p09-01",
+      "to": "p09-19",
+      "status": "draft"
+    },
+    {
+      "id": "parte-10",
+      "from": "p10-01",
+      "to": "p10-22",
+      "status": "draft"
+    },
+    {
+      "id": "parte-11",
+      "from": "p11-01",
+      "to": "p11-26",
+      "status": "draft"
+    },
+    {
+      "id": "parte-12",
+      "from": "p12-01",
+      "to": "p12-26",
+      "status": "draft"
+    },
+    {
+      "id": "parte-13",
+      "from": "p13-01",
+      "to": "p13-25",
+      "status": "draft"
+    },
+    {
+      "id": "parte-14",
+      "from": "p14-01",
+      "to": "p14-24",
+      "status": "draft"
+    },
+    {
+      "id": "parte-15",
+      "from": "p15-01",
+      "to": "p15-21",
+      "status": "draft"
+    },
+    {
+      "id": "parte-16",
+      "from": "p16-01",
+      "to": "p16-24",
+      "status": "draft"
+    },
+    {
+      "id": "parte-17",
+      "from": "p17-01",
+      "to": "p17-21",
+      "status": "draft"
+    },
+    {
+      "id": "parte-18",
+      "from": "p18-01",
+      "to": "p18-22",
+      "status": "draft"
+    },
+    {
+      "id": "parte-19",
+      "from": "p19-01",
+      "to": "p19-22",
+      "status": "draft"
+    },
+    {
+      "id": "parte-20",
+      "from": "p20-01",
+      "to": "p20-20",
+      "status": "draft"
+    },
+    {
+      "id": "parte-21",
+      "from": "p21-01",
+      "to": "p21-22",
+      "status": "draft"
+    },
+    {
+      "id": "parte-22",
+      "from": "p22-01",
+      "to": "p22-20",
+      "status": "draft"
+    },
+    {
+      "id": "parte-23",
+      "from": "p23-01",
+      "to": "p23-21",
+      "status": "draft"
+    },
+    {
+      "id": "parte-24",
+      "from": "p24-01",
+      "to": "p24-21",
+      "status": "draft"
+    }
+  ]
+}

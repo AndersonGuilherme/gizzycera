@@ -1,0 +1,20 @@
+{
+  "id": "colino-21",
+  "name": "Colino",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "brown",
+    "headShape": "round",
+    "hair": "curly",
+    "hairColor": "#3a2418",
+    "eyeScale": 1,
+    "outfit": "commoner",
+    "outfitColor": "#6b5a44"
+  },
+  "voice": {
+    "id": "aiden",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz esperta, rápida e um pouco teimosa, voz de homem jovem, decidido"
+  },
+  "personality": "menino de entregas que sabe o caminho de tudo na cidade e vira o guardião das fichas",
+  "defaultExpression": "neutral"
+}

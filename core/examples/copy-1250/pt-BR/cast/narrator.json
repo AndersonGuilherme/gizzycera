@@ -1,0 +1,11 @@
+{
+  "id": "narrator",
+  "name": "Narrador",
+  "voice": {
+    "id": "uncle_fu",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz calma de adulto, sem dramatizar",
+    "pitch": 1
+  },
+  "personality": "narrador sem corpo: só a pergunta da abertura, as pontes de tempo e o aviso de hipótese",
+  "defaultExpression": "neutral"
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Bolso do Futuro",
+  "look": {
+    "background": "#3b2f2a",
+    "accent": "#e2b24a",
+    "text": "#f6e7c8"
+  },
+  "audience": "general",
+  "gauges": [
+    {
+      "id": "hipotese",
+      "kind": "tag",
+      "label": "HIPÓTESE"
+    }
+  ]
+}

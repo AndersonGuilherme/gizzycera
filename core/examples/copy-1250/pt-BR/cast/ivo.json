@@ -1,0 +1,21 @@
+{
+  "id": "ivo",
+  "name": "Ivo",
+  "rig": "gizzy",
+  "parameters": {
+    "skin": "tan",
+    "headShape": "round",
+    "hair": "short",
+    "hairColor": "#3a2418",
+    "facialHair": "beard",
+    "outfit": "commoner",
+    "outfitColor": "#b5452f",
+    "accessoryColor": "#d9b34a"
+  },
+  "voice": {
+    "id": "ryan",
+    "style": "Fale em português do Brasil, com sotaque brasileiro, voz de homem de quarenta anos, alta, rápida, de feirante que negocia rindo"
+  },
+  "personality": "mercador de praça que pergunta sempre quem paga",
+  "defaultExpression": "neutral"
+}
