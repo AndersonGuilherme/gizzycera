@@ -71,11 +71,11 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.04,
-              "y": 0.32
+              "x": 0.03,
+              "y": 0.66
             },
             "motion": "flutter",
-            "scale": 0.9
+            "scale": 1.5
           }
         ]
       },
@@ -85,12 +85,12 @@
           "path": "points",
           "points": [
             {
-              "x": 0.08,
-              "y": 0.3
+              "x": 0.03,
+              "y": 0.64
             },
             {
-              "x": 0.18,
-              "y": 0.23
+              "x": 0.08,
+              "y": 0.62
             }
           ]
         }
@@ -179,11 +179,11 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.18,
-              "y": 0.23
+              "x": 0.08,
+              "y": 0.62
             },
             "motion": "flutter",
-            "scale": 0.9
+            "scale": 1.5
           }
         ],
         "camera": {
@@ -577,10 +577,13 @@
       "reaction": {
         "expression": "happy"
       },
+      "shot": {
+        "type": "wide"
+      },
       "scene": {
         "type": "scenario",
         "background": {
-          "vector": "street"
+          "vector": "village"
         },
         "characters": [
           {
@@ -605,7 +608,7 @@
             "at": {
               "of": "nina"
             },
-            "scale": 0.6
+            "scale": 0.8
           },
           {
             "prop": "kite-line",
@@ -619,7 +622,7 @@
             "at": {
               "of": "fofo"
             },
-            "scale": 0.6
+            "scale": 0.8
           }
         ]
       },
@@ -637,7 +640,10 @@
       "text": "A minha é azul, igual ao céu.",
       "direction": "mais solto, sonhador",
       "expression": "happy",
-      "look": "other"
+      "look": "other",
+      "shot": {
+        "type": "wide"
+      }
     },
     {
       "id": "p1-15",
@@ -897,6 +903,9 @@
       "pose": "point",
       "expression": "excited",
       "look": "camera",
+      "shot": {
+        "type": "wide"
+      },
       "scene": {
         "type": "scenario",
         "background": {
@@ -946,6 +955,9 @@
       "performedBy": {
         "silence": 1.5
       },
+      "shot": {
+        "type": "wide"
+      },
       "moves": [
         {
           "who": "nina-kite",
@@ -974,6 +986,9 @@
       "look": "camera",
       "reaction": {
         "expression": "squint-happy"
+      },
+      "shot": {
+        "type": "wide"
       },
       "scene": {
         "type": "scenario",
@@ -1613,7 +1628,7 @@
         "characters": [
           {
             "character": "fofo",
-            "position": "center"
+            "position": "left"
           }
         ],
         "props": [
@@ -1628,18 +1643,34 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.2,
-              "y": 0.3
+              "x": 0.03,
+              "y": 0.66
             },
             "motion": "flutter",
-            "scale": 0.9
+            "scale": 1.5
           }
         ],
         "crowd": {
           "preset": "festival",
           "mood": "sad"
         }
-      }
+      },
+      "moves": [
+        {
+          "who": "borboleta",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.03,
+              "y": 0.64
+            },
+            {
+              "x": 0.08,
+              "y": 0.62
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "p3-10",
@@ -1885,10 +1916,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -1901,10 +1932,10 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -1917,10 +1948,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -1933,10 +1964,10 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -1949,10 +1980,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -1965,10 +1996,10 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -1981,10 +2012,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -1996,11 +2027,11 @@
               "tail": "#f2b134"
             },
             "position": {
-              "x": 0.58,
-              "y": 0.33
+              "x": 0.62,
+              "y": 0.36
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2013,10 +2044,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2029,10 +2060,10 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2045,10 +2076,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2061,10 +2092,10 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           }
         ],
         "effects": [
@@ -2118,11 +2149,11 @@
               "points": [
                 {
                   "x": 0.36,
-                  "y": 0.19
+                  "y": 0.23
                 },
                 {
                   "x": 0.455,
-                  "y": 0.33
+                  "y": 0.36
                 }
               ]
             },
@@ -2132,11 +2163,11 @@
               "points": [
                 {
                   "x": 0.52,
-                  "y": 0.19
+                  "y": 0.23
                 },
                 {
                   "x": 0.485,
-                  "y": 0.33
+                  "y": 0.36
                 }
               ]
             },
@@ -2146,11 +2177,11 @@
               "points": [
                 {
                   "x": 0.44,
-                  "y": 0.28
+                  "y": 0.32
                 },
                 {
                   "x": 0.515,
-                  "y": 0.33
+                  "y": 0.36
                 }
               ]
             },
@@ -2160,11 +2191,11 @@
               "points": [
                 {
                   "x": 0.58,
-                  "y": 0.28
+                  "y": 0.32
                 },
                 {
                   "x": 0.545,
-                  "y": 0.33
+                  "y": 0.36
                 }
               ]
             },
@@ -2174,11 +2205,11 @@
               "points": [
                 {
                   "x": 0.44,
-                  "y": 0.1
+                  "y": 0.14
                 },
                 {
                   "x": 0.455,
-                  "y": 0.36
+                  "y": 0.388
                 }
               ]
             },
@@ -2188,11 +2219,11 @@
               "points": [
                 {
                   "x": 0.58,
-                  "y": 0.1
+                  "y": 0.14
                 },
                 {
                   "x": 0.485,
-                  "y": 0.36
+                  "y": 0.388
                 }
               ]
             },
@@ -2202,11 +2233,11 @@
               "points": [
                 {
                   "x": 0.44,
-                  "y": 0.19
+                  "y": 0.23
                 },
                 {
                   "x": 0.515,
-                  "y": 0.36
+                  "y": 0.388
                 }
               ]
             },
@@ -2215,12 +2246,12 @@
               "path": "points",
               "points": [
                 {
-                  "x": 0.58,
-                  "y": 0.33
+                  "x": 0.62,
+                  "y": 0.36
                 },
                 {
                   "x": 0.545,
-                  "y": 0.36
+                  "y": 0.388
                 }
               ]
             },
@@ -2230,11 +2261,11 @@
               "points": [
                 {
                   "x": 0.36,
-                  "y": 0.28
+                  "y": 0.32
                 },
                 {
                   "x": 0.455,
-                  "y": 0.39
+                  "y": 0.416
                 }
               ]
             },
@@ -2244,11 +2275,11 @@
               "points": [
                 {
                   "x": 0.52,
-                  "y": 0.28
+                  "y": 0.32
                 },
                 {
                   "x": 0.485,
-                  "y": 0.39
+                  "y": 0.416
                 }
               ]
             },
@@ -2258,11 +2289,11 @@
               "points": [
                 {
                   "x": 0.36,
-                  "y": 0.1
+                  "y": 0.14
                 },
                 {
                   "x": 0.515,
-                  "y": 0.39
+                  "y": 0.416
                 }
               ]
             },
@@ -2272,11 +2303,11 @@
               "points": [
                 {
                   "x": 0.52,
-                  "y": 0.1
+                  "y": 0.14
                 },
                 {
                   "x": 0.545,
-                  "y": 0.39
+                  "y": 0.416
                 }
               ]
             }
@@ -2324,10 +2355,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2340,10 +2371,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2356,10 +2387,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2372,10 +2403,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2388,10 +2419,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2404,10 +2435,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2420,10 +2451,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2436,10 +2467,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2452,10 +2483,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2468,10 +2499,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2484,10 +2515,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2500,17 +2531,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -2576,10 +2607,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2592,10 +2623,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2608,10 +2639,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2624,10 +2655,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2640,10 +2671,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2656,10 +2687,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2672,10 +2703,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2688,10 +2719,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2704,10 +2735,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2720,10 +2751,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2736,10 +2767,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2752,17 +2783,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -2836,10 +2867,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2852,10 +2883,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2868,10 +2899,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2884,10 +2915,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2900,10 +2931,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2916,10 +2947,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2932,10 +2963,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2948,10 +2979,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2964,10 +2995,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2980,10 +3011,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -2996,10 +3027,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3012,17 +3043,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -3084,10 +3115,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3100,10 +3131,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3116,10 +3147,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3132,10 +3163,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3148,10 +3179,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3164,10 +3195,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3180,10 +3211,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3196,10 +3227,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3212,10 +3243,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3228,10 +3259,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3244,10 +3275,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3260,17 +3291,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -3344,10 +3375,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3360,10 +3391,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3376,10 +3407,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3392,10 +3423,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3408,10 +3439,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3424,10 +3455,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3440,10 +3471,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3456,10 +3487,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3472,10 +3503,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3488,10 +3519,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3504,10 +3535,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3520,17 +3551,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -3582,10 +3613,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3598,10 +3629,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3614,10 +3645,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3630,10 +3661,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3646,10 +3677,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3662,10 +3693,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3678,10 +3709,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3694,10 +3725,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3710,10 +3741,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3726,10 +3757,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3742,10 +3773,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3758,17 +3789,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -3789,11 +3820,11 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.04,
-              "y": 0.32
+              "x": 0.03,
+              "y": 0.66
             },
             "motion": "flutter",
-            "scale": 0.9
+            "scale": 1.5
           }
         ],
         "effects": [
@@ -3822,12 +3853,12 @@
           "path": "points",
           "points": [
             {
-              "x": 0.08,
-              "y": 0.3
+              "x": 0.03,
+              "y": 0.64
             },
             {
-              "x": 0.18,
-              "y": 0.23
+              "x": 0.08,
+              "y": 0.62
             }
           ]
         }
@@ -3879,7 +3910,256 @@
       "direction": "pego de surpresa, o espirro chegando rápido demais",
       "pose": "raise",
       "expression": "surprised",
-      "look": "camera"
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "field"
+        },
+        "characters": [
+          {
+            "character": "fofo",
+            "position": "left"
+          },
+          {
+            "character": "pino",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "kite-line",
+            "id": "nina-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#f28c28",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "fofo-kite",
+            "layer": "behind",
+            "colors": {
+              "main": "#3d9be0",
+              "accent": "#f6e7c8",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-3",
+            "layer": "behind",
+            "colors": {
+              "main": "#5aa05a",
+              "accent": "#f6e7c8",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-4",
+            "layer": "behind",
+            "colors": {
+              "main": "#ef6f8a",
+              "accent": "#fff1c1",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.36
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-5",
+            "layer": "behind",
+            "colors": {
+              "main": "#7a5cc7",
+              "accent": "#f6e7c8",
+              "tail": "#e8553f"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.388
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-6",
+            "layer": "behind",
+            "colors": {
+              "main": "#f2b134",
+              "accent": "#fff1c1",
+              "tail": "#3d9be0"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.388
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-7",
+            "layer": "behind",
+            "colors": {
+              "main": "#e8553f",
+              "accent": "#fff1c1",
+              "tail": "#7a5cc7"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.388
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-8",
+            "layer": "behind",
+            "colors": {
+              "main": "#2a9d8f",
+              "accent": "#fff1c1",
+              "tail": "#f2b134"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.388
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-9",
+            "layer": "behind",
+            "colors": {
+              "main": "#ffd166",
+              "accent": "#3d6fb0",
+              "tail": "#ef6f8a"
+            },
+            "position": {
+              "x": 0.455,
+              "y": 0.416
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-10",
+            "layer": "behind",
+            "colors": {
+              "main": "#8fd3f0",
+              "accent": "#3f4a55",
+              "tail": "#f28c28"
+            },
+            "position": {
+              "x": 0.485,
+              "y": 0.416
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-11",
+            "layer": "behind",
+            "colors": {
+              "main": "#c58a4f",
+              "accent": "#f6e7c8",
+              "tail": "#5aa05a"
+            },
+            "position": {
+              "x": 0.515,
+              "y": 0.416
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "kite-line",
+            "id": "kite-12",
+            "layer": "behind",
+            "colors": {
+              "main": "#b06fd0",
+              "accent": "#fff1c1",
+              "tail": "#2a9d8f"
+            },
+            "position": {
+              "x": 0.545,
+              "y": 0.416
+            },
+            "motion": "sway",
+            "scale": 0.48
+          },
+          {
+            "prop": "string-tangle",
+            "id": "emaranhado",
+            "position": {
+              "x": 0.5,
+              "y": 0.47
+            },
+            "motion": "sway",
+            "scale": 0.7
+          },
+          {
+            "prop": "book",
+            "id": "escudo",
+            "position": "far-right"
+          },
+          {
+            "prop": "dandelion",
+            "id": "dente-de-leao",
+            "position": "far-left"
+          }
+        ],
+        "effects": [
+          {
+            "type": "particles",
+            "intensity": 0.9,
+            "color": "#f4efdb"
+          }
+        ],
+        "wind": {
+          "strength": 0.3,
+          "from": "left"
+        },
+        "crowd": {
+          "preset": "festival",
+          "mood": "sad"
+        }
+      },
+      "hold": {
+        "character": "pino",
+        "prop": "escudo"
+      }
     },
     {
       "id": "p4-09",
@@ -3925,10 +4205,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3941,10 +4221,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3957,10 +4237,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3973,10 +4253,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -3989,10 +4269,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4005,10 +4285,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4021,10 +4301,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4037,10 +4317,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4053,10 +4333,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4069,10 +4349,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4085,10 +4365,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4101,17 +4381,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -4230,10 +4510,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4246,10 +4526,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4262,10 +4542,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4278,10 +4558,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4294,10 +4574,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4310,10 +4590,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4326,10 +4606,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4342,10 +4622,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4358,10 +4638,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4374,10 +4654,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4390,10 +4670,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4406,17 +4686,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -4452,6 +4732,9 @@
       "gauges": {
         "pipas": 1
       },
+      "shot": {
+        "type": "wide"
+      },
       "moves": [
         {
           "who": "nina-kite",
@@ -4459,11 +4742,11 @@
           "points": [
             {
               "x": 0.455,
-              "y": 0.33
+              "y": 0.36
             },
             {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             }
           ]
         }
@@ -4479,6 +4762,9 @@
       "pose": "raise",
       "expression": "excited",
       "look": "camera",
+      "shot": {
+        "type": "wide"
+      },
       "scene": {
         "type": "scenario",
         "background": {
@@ -4506,10 +4792,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4522,10 +4808,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4538,10 +4824,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4554,10 +4840,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.33
+              "y": 0.36
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4570,10 +4856,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4586,10 +4872,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4602,10 +4888,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4618,10 +4904,10 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.36
+              "y": 0.388
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4634,10 +4920,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4650,10 +4936,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4666,10 +4952,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4682,17 +4968,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -4730,11 +5016,11 @@
               "points": [
                 {
                   "x": 0.485,
-                  "y": 0.33
+                  "y": 0.36
                 },
                 {
                   "x": 0.52,
-                  "y": 0.19
+                  "y": 0.23
                 }
               ]
             }
@@ -4752,11 +5038,11 @@
               "points": [
                 {
                   "x": 0.515,
-                  "y": 0.33
+                  "y": 0.36
                 },
                 {
                   "x": 0.44,
-                  "y": 0.28
+                  "y": 0.32
                 }
               ]
             }
@@ -4774,11 +5060,11 @@
               "points": [
                 {
                   "x": 0.545,
-                  "y": 0.33
+                  "y": 0.36
                 },
                 {
                   "x": 0.58,
-                  "y": 0.28
+                  "y": 0.32
                 }
               ]
             }
@@ -4796,6 +5082,9 @@
       "pose": "celebrate",
       "expression": "excited",
       "look": "camera",
+      "shot": {
+        "type": "wide"
+      },
       "beats": [
         {
           "sfx": "kite-note-5",
@@ -4809,11 +5098,11 @@
               "points": [
                 {
                   "x": 0.455,
-                  "y": 0.36
+                  "y": 0.388
                 },
                 {
                   "x": 0.44,
-                  "y": 0.1
+                  "y": 0.14
                 }
               ]
             }
@@ -4831,11 +5120,11 @@
               "points": [
                 {
                   "x": 0.485,
-                  "y": 0.36
+                  "y": 0.388
                 },
                 {
                   "x": 0.58,
-                  "y": 0.1
+                  "y": 0.14
                 }
               ]
             }
@@ -4853,11 +5142,11 @@
               "points": [
                 {
                   "x": 0.515,
-                  "y": 0.36
+                  "y": 0.388
                 },
                 {
                   "x": 0.44,
-                  "y": 0.19
+                  "y": 0.23
                 }
               ]
             }
@@ -4875,11 +5164,11 @@
               "points": [
                 {
                   "x": 0.545,
-                  "y": 0.36
+                  "y": 0.388
                 },
                 {
-                  "x": 0.58,
-                  "y": 0.33
+                  "x": 0.62,
+                  "y": 0.36
                 }
               ]
             }
@@ -4897,6 +5186,9 @@
       "pose": "raise",
       "expression": "excited",
       "look": "camera",
+      "shot": {
+        "type": "wide"
+      },
       "scene": {
         "type": "scenario",
         "background": {
@@ -4924,10 +5216,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4940,10 +5232,10 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4956,10 +5248,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4972,10 +5264,10 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -4988,10 +5280,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5004,10 +5296,10 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5020,10 +5312,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5035,11 +5327,11 @@
               "tail": "#f2b134"
             },
             "position": {
-              "x": 0.58,
-              "y": 0.33
+              "x": 0.62,
+              "y": 0.36
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5052,10 +5344,10 @@
             },
             "position": {
               "x": 0.455,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5068,10 +5360,10 @@
             },
             "position": {
               "x": 0.485,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5084,10 +5376,10 @@
             },
             "position": {
               "x": 0.515,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5100,17 +5392,17 @@
             },
             "position": {
               "x": 0.545,
-              "y": 0.39
+              "y": 0.416
             },
             "motion": "sway",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "string-tangle",
             "id": "emaranhado",
             "position": {
               "x": 0.5,
-              "y": 0.44
+              "y": 0.47
             },
             "motion": "sway",
             "scale": 0.7
@@ -5145,11 +5437,11 @@
               "points": [
                 {
                   "x": 0.455,
-                  "y": 0.39
+                  "y": 0.416
                 },
                 {
                   "x": 0.36,
-                  "y": 0.28
+                  "y": 0.32
                 }
               ]
             }
@@ -5167,11 +5459,11 @@
               "points": [
                 {
                   "x": 0.485,
-                  "y": 0.39
+                  "y": 0.416
                 },
                 {
                   "x": 0.52,
-                  "y": 0.28
+                  "y": 0.32
                 }
               ]
             }
@@ -5189,11 +5481,11 @@
               "points": [
                 {
                   "x": 0.515,
-                  "y": 0.39
+                  "y": 0.416
                 },
                 {
                   "x": 0.36,
-                  "y": 0.1
+                  "y": 0.14
                 }
               ]
             }
@@ -5211,11 +5503,11 @@
               "points": [
                 {
                   "x": 0.545,
-                  "y": 0.39
+                  "y": 0.416
                 },
                 {
                   "x": 0.52,
-                  "y": 0.1
+                  "y": 0.14
                 }
               ]
             },
@@ -5239,6 +5531,9 @@
       "sfx": "dings",
       "reaction": {
         "expression": "squint-happy"
+      },
+      "shot": {
+        "type": "wide"
       }
     },
     {
@@ -5249,7 +5544,10 @@
       "direction": "desconfiada, segurando o riso",
       "pose": "shrug",
       "expression": "skeptical",
-      "look": "other"
+      "look": "other",
+      "shot": {
+        "type": "wide"
+      }
     },
     {
       "id": "p4-21",
@@ -5290,10 +5588,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5306,10 +5604,10 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5322,10 +5620,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5338,10 +5636,10 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5354,10 +5652,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5370,10 +5668,10 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5386,10 +5684,10 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5401,11 +5699,11 @@
               "tail": "#f2b134"
             },
             "position": {
-              "x": 0.58,
-              "y": 0.33
+              "x": 0.62,
+              "y": 0.36
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5418,10 +5716,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5434,10 +5732,10 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5450,10 +5748,10 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           },
           {
             "prop": "kite-line",
@@ -5466,10 +5764,10 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
-            "scale": 0.4
+            "scale": 0.48
           }
         ],
         "effects": [
@@ -5536,7 +5834,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5552,7 +5850,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5568,7 +5866,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5584,7 +5882,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5600,7 +5898,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5616,7 +5914,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5632,7 +5930,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5647,8 +5945,8 @@
               "tail": "#f2b134"
             },
             "position": {
-              "x": 0.58,
-              "y": 0.33
+              "x": 0.62,
+              "y": 0.36
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5664,7 +5962,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5680,7 +5978,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5696,7 +5994,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5712,7 +6010,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5804,7 +6102,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5820,7 +6118,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5836,7 +6134,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5852,7 +6150,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5868,7 +6166,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5884,7 +6182,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5900,7 +6198,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5915,8 +6213,8 @@
               "tail": "#f2b134"
             },
             "position": {
-              "x": 0.58,
-              "y": 0.33
+              "x": 0.62,
+              "y": 0.36
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5932,7 +6230,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5948,7 +6246,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5964,7 +6262,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -5980,7 +6278,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6055,7 +6353,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6071,7 +6369,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6087,7 +6385,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6103,7 +6401,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6119,7 +6417,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6135,7 +6433,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6151,7 +6449,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6166,8 +6464,8 @@
               "tail": "#f2b134"
             },
             "position": {
-              "x": 0.58,
-              "y": 0.33
+              "x": 0.62,
+              "y": 0.36
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6183,7 +6481,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6199,7 +6497,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6215,7 +6513,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6231,7 +6529,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6247,11 +6545,11 @@
             "animal": "butterfly",
             "id": "borboleta",
             "position": {
-              "x": 0.04,
-              "y": 0.32
+              "x": 0.03,
+              "y": 0.66
             },
             "motion": "flutter",
-            "scale": 0.9
+            "scale": 1.5
           }
         ],
         "effects": [
@@ -6302,12 +6600,12 @@
           "path": "points",
           "points": [
             {
-              "x": 0.08,
-              "y": 0.3
+              "x": 0.03,
+              "y": 0.64
             },
             {
-              "x": 0.18,
-              "y": 0.23
+              "x": 0.08,
+              "y": 0.62
             }
           ]
         }
@@ -6368,7 +6666,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6384,7 +6682,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6400,7 +6698,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6416,7 +6714,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6432,7 +6730,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6448,7 +6746,7 @@
             },
             "position": {
               "x": 0.58,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6464,7 +6762,7 @@
             },
             "position": {
               "x": 0.44,
-              "y": 0.19
+              "y": 0.23
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6479,8 +6777,8 @@
               "tail": "#f2b134"
             },
             "position": {
-              "x": 0.58,
-              "y": 0.33
+              "x": 0.62,
+              "y": 0.36
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6496,7 +6794,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6512,7 +6810,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.28
+              "y": 0.32
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6528,7 +6826,7 @@
             },
             "position": {
               "x": 0.36,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
@@ -6544,7 +6842,7 @@
             },
             "position": {
               "x": 0.52,
-              "y": 0.1
+              "y": 0.14
             },
             "motion": "flutter",
             "scale": 0.35
