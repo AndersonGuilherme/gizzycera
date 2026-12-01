@@ -3981,6 +3981,478 @@
   },
   {
     "kind": "prop",
+    "id": "demons-sketch",
+    "names": {
+      "pt-BR": "esboço dos pontos e bastonetes",
+      "en": "sketch of dots and rods"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "esboço",
+        "pasta",
+        "bastonetes"
+      ],
+      "en": [
+        "sketch",
+        "folder",
+        "rods"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "leather",
+      "rim",
+      "shadow",
+      "page",
+      "fold",
+      "charcoal",
+      "thread"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "leather": "#926950",
+      "rim": "#b88864",
+      "shadow": "#745142",
+      "page": "#e2d0aa",
+      "fold": "#b9a47b",
+      "charcoal": "#5d4a3c",
+      "thread": "#d3ae80"
+    },
+    "size": 0.34,
+    "thumb": "thumbs/prop/demons-sketch.webp?v=4e304cdfef"
+  },
+  {
+    "kind": "prop",
+    "id": "ditch-new-course",
+    "names": {
+      "pt-BR": "novo curso da vala",
+      "en": "ditch diverted from the well"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "vala",
+        "desvio",
+        "poço"
+      ],
+      "en": [
+        "ditch",
+        "diversion",
+        "well"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "earth",
+      "bank",
+      "water",
+      "ripple",
+      "stone",
+      "brick",
+      "mortar",
+      "dry"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "earth": "#a68c68",
+      "bank": "#745b47",
+      "water": "#668985",
+      "ripple": "#bcd2bd",
+      "stone": "#ad9b80",
+      "brick": "#af7c64",
+      "mortar": "#77584c",
+      "dry": "#cdb28b"
+    },
+    "size": 0.62,
+    "thumb": "thumbs/prop/ditch-new-course.webp?v=a832432a31"
+  },
+  {
+    "kind": "prop",
+    "id": "foot-on-floor",
+    "names": {
+      "pt-BR": "pé apoiado no chão",
+      "en": "foot planted on the floor"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "pé",
+        "apoio",
+        "recuperação"
+      ],
+      "en": [
+        "foot",
+        "weight",
+        "recovery"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "skin",
+      "shade",
+      "cloth",
+      "fold",
+      "stone",
+      "seam"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "skin": "#bf8a67",
+      "shade": "#9d694f",
+      "cloth": "#e5d6b6",
+      "fold": "#a88e6c",
+      "stone": "#8f8070",
+      "seam": "#61554d"
+    },
+    "size": 0.42,
+    "thumb": "thumbs/prop/foot-on-floor.webp?v=015c50ed29"
+  },
+  {
+    "kind": "prop",
+    "id": "leg-bandaged",
+    "names": {
+      "pt-BR": "perna em repouso com curativo",
+      "en": "resting leg with a bandage"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "perna",
+        "curativo",
+        "pano"
+      ],
+      "en": [
+        "leg",
+        "bandage",
+        "cloth"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "skin",
+      "shade",
+      "cloth",
+      "fold",
+      "tunic",
+      "hem"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "skin": "#bf8a67",
+      "shade": "#9d694f",
+      "cloth": "#e5d6b6",
+      "fold": "#a88e6c",
+      "tunic": "#746953",
+      "hem": "#a99872"
+    },
+    "size": 0.55,
+    "thumb": "thumbs/prop/leg-bandaged.webp?v=3cdc4da800"
+  },
+  {
+    "kind": "prop",
+    "id": "mud-map",
+    "names": {
+      "pt-BR": "mapa de Colino na lama",
+      "en": "Colino’s map in the mud"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "curtume",
+        "fossa",
+        "vala",
+        "poço"
+      ],
+      "en": [
+        "tannery",
+        "cesspit",
+        "ditch",
+        "well"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "mud",
+      "light",
+      "groove",
+      "stick"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "mud": "#8c6d52",
+      "light": "#ecc99a",
+      "groove": "#5b4637",
+      "stick": "#b98b5c"
+    },
+    "size": 0.5,
+    "thumb": "thumbs/prop/mud-map.webp?v=ed183a0e37"
+  },
+  {
+    "kind": "prop",
+    "id": "pot-knife-needle",
+    "names": {
+      "pt-BR": "panela, faca e agulha",
+      "en": "pot, knife and needle"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "panela",
+        "faca",
+        "agulha",
+        "fervura"
+      ],
+      "en": [
+        "pot",
+        "knife",
+        "needle",
+        "boiling"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "copper",
+      "rim",
+      "iron",
+      "wood",
+      "water",
+      "steam",
+      "rag"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "copper": "#a46c50",
+      "rim": "#c49770",
+      "iron": "#c2c4b3",
+      "wood": "#754c37",
+      "water": "#778d88",
+      "steam": "#f1dec0",
+      "rag": "#d5be99"
+    },
+    "size": 0.42,
+    "thumb": "thumbs/prop/pot-knife-needle.webp?v=7133996d6e"
+  },
+  {
+    "kind": "prop",
+    "id": "pouch-folded-sheet",
+    "names": {
+      "pt-BR": "folha dobrada na bolsa de Ivo",
+      "en": "folded sheet in Ivo’s pouch"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "bolsa",
+        "couro",
+        "folha"
+      ],
+      "en": [
+        "pouch",
+        "leather",
+        "sheet"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "leather",
+      "shadow",
+      "seam",
+      "page",
+      "fold"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "leather": "#a27152",
+      "shadow": "#6b4b3c",
+      "seam": "#dfaa78",
+      "page": "#e3d3aa",
+      "fold": "#b9a277"
+    },
+    "size": 0.25,
+    "thumb": "thumbs/prop/pouch-folded-sheet.webp?v=dc21d41135"
+  },
+  {
+    "kind": "prop",
+    "id": "straw-basket",
+    "names": {
+      "pt-BR": "cesto com palha socada",
+      "en": "basket packed with straw"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "cesto",
+        "palha",
+        "maçã"
+      ],
+      "en": [
+        "basket",
+        "straw",
+        "apple"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "wicker",
+      "wood",
+      "straw",
+      "chaff",
+      "apple",
+      "light",
+      "leaf"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "wicker": "#a6794f",
+      "wood": "#754e39",
+      "straw": "#dfb968",
+      "chaff": "#f1d388",
+      "apple": "#ae5448",
+      "light": "#c76d53",
+      "leaf": "#667650"
+    },
+    "size": 0.36,
+    "thumb": "thumbs/prop/straw-basket.webp?v=aeecc9f274"
+  },
+  {
+    "kind": "prop",
+    "id": "wall-crack",
+    "names": {
+      "pt-BR": "rachadura no muro de Ivo",
+      "en": "crack in Ivo’s wall"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "muro",
+        "tijolo",
+        "rachadura"
+      ],
+      "en": [
+        "wall",
+        "brick",
+        "crack"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "brick",
+      "mortar",
+      "rim",
+      "earth",
+      "bank",
+      "stone"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "brick": "#af7c64",
+      "mortar": "#77584c",
+      "rim": "#e2af8c",
+      "earth": "#a68c68",
+      "bank": "#745b47",
+      "stone": "#c8a284"
+    },
+    "size": 0.7,
+    "thumb": "thumbs/prop/wall-crack.webp?v=cb9a86f254"
+  },
+  {
+    "kind": "prop",
+    "id": "window-candle",
+    "names": {
+      "pt-BR": "vela votiva na janela",
+      "en": "votive candle at the window"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "vela",
+        "janela",
+        "devoção"
+      ],
+      "en": [
+        "candle",
+        "window",
+        "devotion"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "stone",
+      "shade",
+      "sky",
+      "dusk",
+      "edge",
+      "wax",
+      "fire",
+      "light"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "stone": "#a48f73",
+      "shade": "#766756",
+      "sky": "#777f7c",
+      "dusk": "#a5a29b",
+      "edge": "#c0a17a",
+      "wax": "#e1c79b",
+      "fire": "#e6a753",
+      "light": "#f1d899"
+    },
+    "size": 0.44,
+    "thumb": "thumbs/prop/window-candle.webp?v=df58834121"
+  },
+  {
+    "kind": "prop",
     "id": "bush",
     "names": {
       "pt-BR": "arbusto",
