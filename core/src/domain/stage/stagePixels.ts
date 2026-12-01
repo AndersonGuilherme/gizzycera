@@ -1,4 +1,5 @@
 import type { Pose } from '../cast/PoseAndExpression.ts';
+import type { ArmSide } from '../character/BodyAnchors.ts';
 import type { Point } from '../script/SceneElements.ts';
 import { CHARACTER_ANCHORS, isPosition, type Attachment, type CharacterAnchor, type PropInScene, type Target } from '../script/StageElements.ts';
 import { GRIP, type PropFacts } from './ElementFacts.ts';
@@ -14,11 +15,11 @@ import type { StageContext } from './StageView.ts';
  * gone keep their base place), so the ones who stay keep their spots when another walks off. `shiftOf` is how far a
  * character's feet are from its spot in the base scene, where `anchorOf` finds its anchors: a held prop follows its
  * holder's walk. `postureOf` is a character's posture with the arms its contacts reach with (worked out once a frame);
- * `poseOf` only its pose, for what needs no reach.
+ * `poseOf` only its pose, for what needs no reach; `carryOf` the arm whose hand holds what it holds in its hand now.
  */
 export type Where = Readonly<{
   stage: StageScene; cast: StageScene; context: StageContext; shiftOf: (character: string) => Point;
-  postureOf: (character: string) => Posture; poseOf: (character: string) => Pose;
+  postureOf: (character: string) => Posture; poseOf: (character: string) => Pose; carryOf: (character: string) => ArmSide;
 }>;
 
 /** `stage` with the characters of `base` that have left put back in their base place, for laying out the others. */
@@ -58,8 +59,24 @@ function propAnchor(where: Where, attachment: Attachment, depth: number): Point 
   return PropFrame.of(found.facts).pointFor(ground, propHeight(where, found.holder, found.facts), local);
 }
 
+type HandAt = (where: Where, character: string, posture: Posture) => Point | undefined;
+const facingHand: HandAt = (where, character, posture) => where.context.anchorOf(character, 'hand', posture);
+
+// The hand a held prop is in: the facing one (the `hand` anchor), or the far one while the facing one holds hands.
+const CARRYING: Readonly<Record<ArmSide, HandAt>> = {
+  right: facingHand,
+  left: (where, character, posture) => where.context.bodyOf?.(character, posture)?.anchor('hand-left') ?? facingHand(where, character, posture),
+};
+
+/** A character's anchor in its posture now (px, on its base spot); its hand, the one that holds what it holds now. */
+function anchorNow(where: Where, attachment: Attachment): Point | undefined {
+  const [name, posture] = [anchorName(attachment.anchor), where.postureOf(attachment.of)];
+  if (name === 'hand') return CARRYING[where.carryOf(attachment.of)](where, attachment.of, posture);
+  return where.context.anchorOf(attachment.of, name, posture);
+}
+
 function characterAnchor(where: Where, attachment: Attachment): Point | undefined {
-  const anchor = where.context.anchorOf(attachment.of, anchorName(attachment.anchor), where.postureOf(attachment.of));
+  const anchor = anchorNow(where, attachment);
   if (anchor === undefined) return characterFeet(where, attachment.of);
   const shift = where.shiftOf(attachment.of);
   return { x: anchor.x + shift.x, y: anchor.y + shift.y };

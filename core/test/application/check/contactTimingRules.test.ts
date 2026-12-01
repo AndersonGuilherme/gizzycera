@@ -93,10 +93,28 @@ test('a touch going on over a short next line is not short: the hand stays on', 
   assert.ok(!listed(warnings).some((warning) => /sobra menos/.test(warning)), listed(warnings).join('\n'));
 });
 
-test('a hand already holding a prop cannot reach or take hands', () => {
+test('a hand already holding a prop cannot reach', () => {
   const scene = sceneOf(['nina', 'pino'], { props: [{ prop: 'ball', at: { of: 'nina' } }] });
   has(listed(run(stageProject([{ scene, touch: { by: 'nina', target: 'pino', kind: 'tickle' } }])).errors), '1: nina já está segurando "ball" com essa mão');
-  has(listed(run(stageProject([{ scene, holdHands: { between: ['nina', 'pino'] } }])).errors), '1: nina já está segurando "ball" com essa mão');
+});
+
+// Free hand: holding hands takes the hand on the partner's side, so the one prop a character holds goes to the other.
+const KITES = sceneOf(['nina', 'fofo'], { props: [{ prop: 'kite', id: 'nina-kite', at: { of: 'nina' } }, { prop: 'kite', id: 'fofo-kite', at: { of: 'fofo' } }] });
+const busy = (errors: readonly { line: string; message: string }[]) => listed(errors).filter((error) => /já está segurando/.test(error));
+
+for (const aspect of ['16:9', '9:16']) {
+  test(`holding hands while each holds a kite passes: the kite goes to the free hand (${aspect})`, () => {
+    assert.deepEqual(busy(real([{ scene: KITES, holdHands: { between: ['nina', 'fofo'] } }, {}], aspect).errors), []);
+    const walking = { moves: [{ who: 'nina', path: 'points' as const, points: [{ x: 0.6, y: 0.76 }] }] };
+    assert.deepEqual(busy(real([{ scene: KITES, holdHands: { between: ['nina', 'fofo'] } }, walking, { release: ['nina', 'fofo'] as const }], aspect).errors), []);
+  });
+}
+
+test('two held props and a hold of hands are still refused: the free hand takes only one', () => {
+  const scene = sceneOf(['nina', 'pino'], { props: [{ prop: 'ball', at: { of: 'nina' } }, { prop: 'kite', at: { of: 'nina' } }] });
+  const { errors } = run(stageProject([{ scene, holdHands: { between: ['nina', 'pino'] } }]));
+  has(listed(errors), '1: nina já está segurando "ball" com essa mão');
+  has(listed(errors), '1: nina já está segurando "kite" com essa mão');
 });
 
 test('a touch while hugging is an error', () => {

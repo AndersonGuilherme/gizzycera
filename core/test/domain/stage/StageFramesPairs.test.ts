@@ -432,3 +432,36 @@ test('hugging the one you hold hands with: only Nina walks in (Fofo is not dragg
   // A hug between the two partners keeps their hands held (Task 9): the hold lasts to the run's last end.
   assert.ok(frames.contacts().filter(({ kind }) => kind === 'hold-hands').every(({ end }) => end > HUG_END));
 });
+
+// Free hand: each of the pair holds a kite. Holding hands takes the hand on the partner's side, so while they hold hands
+// the kite is in the other one (the fake hands hang 60 px either side of the feet; facing each other, Fofo faces left);
+// once the arm has eased back it is in the facing hand again, as it is in a run without the hold (both face right).
+const KITES: ScenarioScene = { ...NEAR, props: [{ prop: 'kite', id: 'nina-kite', at: { of: 'nina' } }, { prop: 'kite', id: 'fofo-kite', at: { of: 'fofo' } }] };
+
+/** How far each kite's grip is from its holder's feet along x at `frame` (px; the fake kite's grip is over its ground). */
+function kiteOffsets(frames: StageFrames, frame: number): Readonly<Record<string, number>> {
+  const [props, feet] = [frames.at(frame).props, frames.feet(frame)];
+  return Object.fromEntries(['nina', 'fofo'].map((id) => [id, Math.round(props.find((prop) => prop.id === `${id}-kite`)!.ground.x - feet.get(id)!.x)]));
+}
+
+test('free hand: holding hands, each kite is in the hand away from the partner, still and walking side by side', () => {
+  const frames = holdingFrames(KITES);
+  const unheld = StageFrames.of({ base: KITES, events: [], ends: [100, 200, 300] }, contextOf(KITES));
+  assert.deepEqual(kiteOffsets(unheld, 30), { nina: 60, fofo: 60 }, 'no hold: the facing hand, as before (both face right)');
+  assert.deepEqual(kiteOffsets(frames, 0), { nina: -60, fofo: 60 }, 'from the event on, in the far hand');
+  assert.deepEqual(kiteOffsets(frames, 30), { nina: -60, fofo: 60 });
+  // Walking right Fofo faces the walk and holds with his left hand: his kite stays in his right, still away from Nina.
+  assert.deepEqual(kiteOffsets(frames, 41), { nina: -60, fofo: 60 });
+});
+
+test('free hand: the kite is not drawn with the arm that holds hands', () => {
+  const fronts = holdingFrames(KITES).at(30).fronts;
+  assert.deepEqual(fronts.map(({ character, arm, hand }) => [character, arm, hand]), [['nina', 'right', []], ['fofo', 'right', []]]);
+});
+
+test('free hand: once the hands are let go and the arm has eased back, the kite is back in the facing hand', () => {
+  const frames = holdingFrames(KITES);
+  assert.deepEqual(kiteOffsets(frames, RELEASE + 11), { nina: -60, fofo: 60 }, 'still easing back');
+  assert.deepEqual(kiteOffsets(frames, RELEASE + 12), { nina: 60, fofo: 60 }, 'facing their own way again');
+  assert.deepEqual(frames.at(RELEASE + 12).fronts.find(({ character }) => character === 'nina')?.hand, ['nina-kite']);
+});

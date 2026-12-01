@@ -1,3 +1,4 @@
+import { carryingArm } from './carryingArm.ts';
 import { REACH_FRAMES } from './contactMotion.ts';
 import type { ContactWindow } from './contactWindows.ts';
 import { phased } from './holdWindows.ts';
@@ -22,14 +23,16 @@ function currentOf(windows: readonly ContactWindow[], frame: number): ContactWin
 
 /**
  * The run's touching characters, one each (the arm and target of its contact at this frame: `currentOf`, as it is then),
- * with what their reaching hand holds (`stage` and `props` as drawn now). A hug is layered apart (`StageView.front`):
- * both its arms go with the body.
+ * with what their reaching hand holds (`stage` and `props` as drawn now): nothing while what they hold is in the far
+ * hand (the facing one holds hands). A hug is layered apart (`StageView.front`): both its arms go with the body.
  */
 export function frontsOf(contacts: readonly ContactWindow[], frame: number, drawn: Readonly<{ stage: StageScene; props: readonly PlacedProp[] }>): FrontArm[] {
   const reaching = contacts.filter(({ hug }) => hug === undefined);
+  const shown = contacts.filter((window) => active(window, frame)).map((window) => phased(window, frame));
   const actors = [...new Set(reaching.map(({ actor }) => actor))];
   return actors.map((actor) => {
     const { arm, target } = phased(currentOf(reaching.filter((window) => window.actor === actor), frame), frame);
-    return { character: actor, arm, target, hand: inHand(drawn.stage, drawn.props, actor) };
+    const carry = carryingArm(shown, actor);
+    return { character: actor, arm, target, hand: carry === 'right' || carry === arm ? inHand(drawn.stage, drawn.props, actor) : [] };
   });
 }

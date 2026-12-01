@@ -1,5 +1,6 @@
 import type { Project } from '../../../domain/project/Project.ts';
 import { TOUCH_KINDS, type StageChanges } from '../../../domain/script/StageElements.ts';
+import type { ContactKind, ContactWindow } from '../../../domain/stage/contactWindows.ts';
 import { FPS } from '../../../domain/stage/stageFlight.ts';
 import type { Problem, ProjectRule } from './CheckRule.ts';
 import type { StageFacts } from './checkAnchors.ts';
@@ -17,11 +18,18 @@ export const problemAt = (contact: ContactRun, frame: number, message: string): 
 
 const unreached: RunProblems = (contact, facts) => shortTouches(contact, facts).errors.map((touching) => problemAt(contact, touching.window.start, unreachedMessage(contact, touching)));
 
-/** A reach or a hold with the facing hand while it holds a prop (other than the one it touches with). */
-const busyHands: RunProblems = (contact) => contact.frames.contacts().filter((window) => window.arm === 'right' && window.hug === undefined).flatMap((window) => {
+// How many held props a contact with the facing hand leaves room for: holding hands, one goes to the far hand.
+const SPARE: Readonly<Partial<Record<ContactKind, number>>> = { 'hold-hands': 1 };
+
+/** The props the actor holds when the window starts (but the one it touches with), when they do not fit in its free hand. */
+function crowding(contact: ContactRun, window: ContactWindow): string[] {
   const held = contact.frames.at(window.start).props.filter((prop) => prop.heldBy === window.actor && prop.id !== window.with);
-  return held.map((prop) => problemAt(contact, window.start, `${window.actor} já está segurando "${prop.id}" com essa mão`));
-});
+  return held.length > (SPARE[window.kind] ?? 0) ? held.map(({ id }) => id) : [];
+}
+
+/** A reach or a hold with the facing hand while it holds a prop (other than the one it touches with; holding hands, more than one). */
+const busyHands: RunProblems = (contact) => contact.frames.contacts().filter((window) => window.arm === 'right' && window.hug === undefined).flatMap((window) =>
+  crowding(contact, window).map((id) => problemAt(contact, window.start, `${window.actor} já está segurando "${id}" com essa mão`)));
 
 /** A contact that starts while its actor hugs. */
 const hugging: RunProblems = (contact) => {

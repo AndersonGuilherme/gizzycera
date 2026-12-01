@@ -1,5 +1,6 @@
 import type { Point } from '../script/SceneElements.ts';
 import type { ExtraInScene, PropInScene } from '../script/StageElements.ts';
+import { carryingArm } from './carryingArm.ts';
 import { contactPosture } from './contactFrames.ts';
 import type { CharacterShift } from './StageView.ts';
 import { extraIn, kindIn, propIn, type StageScene } from './elementList.ts';
@@ -72,7 +73,9 @@ export function momentOf(scope: Scope): Moment {
   const shiftOf = (character: string): Point => shiftFrom(spotPoint(scope.replay.base, character), feet.get(character)?.feet);
   const postureOf = once((character: string) => contactPosture(moment, scope.replay.postures, character));
   const poseOf = (character: string) => scope.replay.postures.at(character, scope.frame).pose;
-  const moment: Moment = { ...timing, feet, ramps: scope.ramps, where: { ...placing, context: scope.replay.context, shiftOf, postureOf, poseOf } };
+  const carryOf = once((character: string) => carryingArm(scope.replay.postures.contactsAt(scope.frame), character));
+  const where = { ...placing, context: scope.replay.context, shiftOf, postureOf, poseOf, carryOf };
+  const moment: Moment = { ...timing, feet, ramps: scope.ramps, where };
   return moment;
 }
 
