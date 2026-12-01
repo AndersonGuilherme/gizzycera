@@ -24,12 +24,15 @@ const PHONE_STATUS = '## Phone status (screen of kind "phone"): "status": {"batt
 const PHONE_CONTENT = '## Phone photo or sheet (one at a time, alone on the glass): "photo": {"drawing": a prop id, "caption"} or "sheet": {"columns": up to 4 heads, "highlight": a column index}';
 const TAG_GAUGE = '## Tag gauge (a series gauge of kind "tag"): a fixed label with no value; a line\'s "gauges" shows it with true and hides it with null';
 
+// The full-frame insert drawings are not stage props: the AI writes no inserts, so they stay out of its reference.
+const stagePropsOf = (library: SceneLibrary) => library.props().filter((prop) => prop.group !== 'inserts');
+
 /** The props and animals a script may place, the positions and paths they take, the crowds, the phone's extras and the tag gauge: what the AI may use. */
 export function libraryReference(library: SceneLibrary, language: Language): string {
   return [
     '# Scene elements library (use only these ids)',
     '## Props: id (name; group; motions: …; can be held | cannot be held)',
-    ...library.props().map((prop) => propLine(prop, language)),
+    ...stagePropsOf(library).map((prop) => propLine(prop, language)),
     '## Animals (scene "extras"; an animal that talks must be a cast member with an animal rig)',
     ...library.animals().map((animal) => animalLine(animal, language)),
     `## Positions: ${ELEMENT_POSITIONS.join(', ')}, or {"x","y"} fractions`,

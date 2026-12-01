@@ -36,8 +36,10 @@ test('the real library stays a short listing (it goes into every script prompt)'
   const text = libraryReference(SCENE_LIBRARY, Language.PORTUGUESE);
   assert.match(text, /- kite \(pipa; toys; motions: flutter, sway; can be held\)/);
   assert.match(text, /- butterfly \(borboleta; insect; motions: flutter, idle\)/);
-  // Measured 5 142 with the crowd looks, the phone's extras and the tag gauge (4 645 with the Bologna props before them).
-  assert.ok(text.length < 5_400, `${text.length}`);
+  // Measured 7 026 with the press, pile, field, school and 2026 props of A cópia de 1250 (the insert drawings stay out);
+  // 5 142 before them, with the crowd looks, the phone's extras and the tag gauge (4 645 with the first Bologna props).
+  assert.ok(text.length < 7_300, `${text.length}`);
+  assert.doesNotMatch(text, /- mud-map /, 'the insert drawings are not stage props');
 });
 
 test('the reference names the crowd presets, moods and looks, as a scene field that is never cast', () => {
