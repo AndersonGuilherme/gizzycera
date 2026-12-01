@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 148">
+  <path d="M18 25 H104 L101 125 Q100 142 61 143 Q23 142 21 125 Z" fill="var(--c-bronze)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M82 34 L104 26 L101 124 Q99 136 78 139 Z" fill="var(--c-shade)"/>
+  <path d="M34 48 L35 116" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  <path d="M42 49 L43 100" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  <path d="M12 115 Q60 132 110 114 L111 128 Q108 141 62 143 Q21 144 12 131 Z" fill="var(--c-gold)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <path d="M14 127 Q53 144 107 125" fill="none" stroke="var(--c-light)" stroke-width="2.4"/>
+  <path d="M8 22 H114 V33 Q111 48 61 49 Q14 48 8 34 Z" fill="var(--c-gold)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <ellipse cx="61" cy="23" rx="53" ry="15" fill="var(--c-light)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <ellipse cx="61" cy="23" rx="41" ry="10" fill="var(--c-bore)" stroke="var(--c-shade)" stroke-width="2"/>
+  <path d="M25 25 Q54 12 97 23 Q83 18 61 19 Q40 19 25 25 Z" fill="var(--c-reflected)"/>
+  <path d="M12 31 Q32 43 60 43" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+</svg>

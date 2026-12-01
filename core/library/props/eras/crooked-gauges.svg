@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 103">
+  <path d="M8 10 L178 7 L181 33 L7 36 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M13 15 L61 14" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <path d="M119 15 L171 13" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <path d="M12 29 L62 28" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <path d="M72 27 L160 25" fill="none" stroke="var(--c-grain)" stroke-width="2"/>
+  <ellipse cx="15" cy="21" rx="3" ry="3" fill="var(--c-edge)"/>
+  <ellipse cx="170" cy="19" rx="3" ry="3" fill="var(--c-edge)"/>
+  <path d="M39 23 Q17 35 20 54 L25 78 L34 81 L30 55 Q28 40 43 33 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="2.3"/>
+  <path d="M43 23 Q57 28 61 47 L65 67 L56 71 L49 49 Q46 40 40 33 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="2.3"/>
+  <path d="M94 21 Q72 33 75 62 L78 95 L88 97 L85 62 Q84 38 99 32 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2.3"/>
+  <path d="M99 21 Q115 30 113 50 L105 77 L96 76 L102 51 Q105 37 95 31 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2.3"/>
+  <path d="M139 23 Q124 36 128 55 L131 72 L141 75 L137 54 Q134 42 145 31 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="2.3"/>
+  <path d="M144 22 Q165 25 168 49 L164 89 L153 85 L157 50 Q156 38 141 32 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="2.3"/>
+  <path d="M25 55 Q23 44 30 37" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M56 60 L52 48" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M80 65 Q77 49 84 39" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M107 53 L109 45" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M134 65 L131 53" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M162 53 Q163 43 157 36" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <ellipse cx="41" cy="28" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="96" cy="27" rx="5" ry="5" fill="var(--c-glint)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="142" cy="27" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-edge)" stroke-width="2"/>
+</svg>

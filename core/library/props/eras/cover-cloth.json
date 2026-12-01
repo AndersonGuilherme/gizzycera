@@ -1,0 +1,44 @@
+{
+  "id": "cover-cloth",
+  "names": {
+    "pt-BR": "pano de cobertura",
+    "en": "cover cloth"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "tecido",
+      "oficina"
+    ],
+    "en": [
+      "cloth",
+      "workshop"
+    ]
+  },
+  "size": 0.23,
+  "ground": {
+    "x": 127,
+    "y": 119
+  },
+  "cover": {
+    "x": 4,
+    "y": 7,
+    "width": 246,
+    "height": 115
+  },
+  "anchors": {
+    "grip": {
+      "x": 130,
+      "y": 27
+    }
+  },
+  "colors": {
+    "edge": "#5d4c3e",
+    "linen": "#bcb18d",
+    "shade": "#8e8265",
+    "fold": "#d9c9a0",
+    "seam": "#6e624c"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "metal-pile",
+  "names": {
+    "pt-BR": "pilha de discos metálicos",
+    "en": "metal-disc pile"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "cobre",
+      "ferro",
+      "pilha"
+    ],
+    "en": [
+      "copper",
+      "iron",
+      "battery"
+    ]
+  },
+  "size": 0.2,
+  "ground": {
+    "x": 65,
+    "y": 120
+  },
+  "cover": {
+    "x": 4,
+    "y": 12,
+    "width": 112,
+    "height": 109
+  },
+  "anchors": {
+    "grip": {
+      "x": 64,
+      "y": 100
+    },
+    "top-terminal": {
+      "x": 79,
+      "y": 21
+    },
+    "bottom-terminal": {
+      "x": 30,
+      "y": 108
+    }
+  },
+  "colors": {
+    "edge": "#503e36",
+    "iron": "#777b77",
+    "copper": "#bb7957",
+    "glint": "#d8b99a",
+    "cloth": "#9d9b74",
+    "wet": "#566e63",
+    "wire": "#d79a64"
+  },
+  "motions": {},
+  "layer": "front"
+}

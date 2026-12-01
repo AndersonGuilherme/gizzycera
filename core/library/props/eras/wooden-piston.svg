@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 139">
+  <path d="M40 10 Q50 3 60 10 L62 108 Q51 113 37 107 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <path d="M53 9 Q60 9 60 12 L62 108 L53 109 Z" fill="var(--c-shade)"/>
+  <path d="M44 34 L43 98" fill="none" stroke="var(--c-light)" stroke-width="2.3"/>
+  <path d="M37 16 Q48 12 62 16 L62 28 Q51 33 37 28 Z" fill="var(--c-band)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="49" cy="22" rx="4" ry="3" fill="var(--c-pin)"/>
+  <path d="M9 112 H91 V123 Q88 134 50 133 Q13 133 9 123 Z" fill="var(--c-shade)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <ellipse cx="50" cy="112" rx="41" ry="12" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <path d="M17 112 Q30 104 46 104" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M27 116 Q53 121 77 113" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M19 124 Q48 133 79 125" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M32 109 Q42 105 49 106 Q58 104 66 108 Q63 114 51 115 Q37 114 32 109 Z" fill="var(--c-shade)"/>
+</svg>

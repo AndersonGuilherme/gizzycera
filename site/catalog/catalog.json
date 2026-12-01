@@ -1835,6 +1835,92 @@
   },
   {
     "kind": "prop",
+    "id": "brass-gauge",
+    "names": {
+      "pt-BR": "calibre de latão",
+      "en": "brass caliper gauge"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "latão",
+        "calibre",
+        "medição"
+      ],
+      "en": [
+        "brass",
+        "caliper",
+        "measuring"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "brass",
+      "light",
+      "shade"
+    ],
+    "palette": {
+      "edge": "#544337",
+      "brass": "#b89459",
+      "light": "#e0be7d",
+      "shade": "#8a6847"
+    },
+    "size": 0.17,
+    "thumb": "thumbs/prop/brass-gauge.webp?v=14172358ed"
+  },
+  {
+    "kind": "prop",
+    "id": "bronze-cylinder",
+    "names": {
+      "pt-BR": "cilindro de bronze",
+      "en": "bronze cylinder"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "bronze",
+        "máquina",
+        "oficina"
+      ],
+      "en": [
+        "bronze",
+        "engine",
+        "workshop"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "bronze",
+      "shade",
+      "light",
+      "gold",
+      "bore",
+      "reflected"
+    ],
+    "palette": {
+      "edge": "#504038",
+      "bronze": "#a9784e",
+      "shade": "#805b44",
+      "light": "#d4a868",
+      "gold": "#bd905c",
+      "bore": "#483b34",
+      "reflected": "#795541"
+    },
+    "size": 0.3,
+    "thumb": "thumbs/prop/bronze-cylinder.webp?v=6895038096"
+  },
+  {
+    "kind": "prop",
     "id": "bucket",
     "names": {
       "pt-BR": "balde de aduelas",
@@ -2116,6 +2202,92 @@
     },
     "size": 0.23,
     "thumb": "thumbs/prop/counting-board.webp?v=00aea51ccd"
+  },
+  {
+    "kind": "prop",
+    "id": "cover-cloth",
+    "names": {
+      "pt-BR": "pano de cobertura",
+      "en": "cover cloth"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "tecido",
+        "oficina"
+      ],
+      "en": [
+        "cloth",
+        "workshop"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "linen",
+      "shade",
+      "fold",
+      "seam"
+    ],
+    "palette": {
+      "edge": "#5d4c3e",
+      "linen": "#bcb18d",
+      "shade": "#8e8265",
+      "fold": "#d9c9a0",
+      "seam": "#6e624c"
+    },
+    "size": 0.23,
+    "thumb": "thumbs/prop/cover-cloth.webp?v=7395d56c80"
+  },
+  {
+    "kind": "prop",
+    "id": "crooked-gauges",
+    "names": {
+      "pt-BR": "calibres tortos",
+      "en": "crooked caliper gauges"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "calibres",
+        "parede",
+        "oficina"
+      ],
+      "en": [
+        "calipers",
+        "wall",
+        "workshop"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "wood",
+      "grain",
+      "brass",
+      "light",
+      "iron",
+      "glint"
+    ],
+    "palette": {
+      "edge": "#483a33",
+      "wood": "#8d634a",
+      "grain": "#b7875d",
+      "brass": "#b89459",
+      "light": "#dbb779",
+      "iron": "#89908a",
+      "glint": "#b3b0a0"
+    },
+    "size": 0.19,
+    "thumb": "thumbs/prop/crooked-gauges.webp?v=48fa1f90ef"
   },
   {
     "kind": "prop",
@@ -2479,6 +2651,52 @@
   },
   {
     "kind": "prop",
+    "id": "metal-pile",
+    "names": {
+      "pt-BR": "pilha de discos metálicos",
+      "en": "metal-disc pile"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "cobre",
+        "ferro",
+        "pilha"
+      ],
+      "en": [
+        "copper",
+        "iron",
+        "battery"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "iron",
+      "copper",
+      "glint",
+      "cloth",
+      "wet",
+      "wire"
+    ],
+    "palette": {
+      "edge": "#503e36",
+      "iron": "#777b77",
+      "copper": "#bb7957",
+      "glint": "#d8b99a",
+      "cloth": "#9d9b74",
+      "wet": "#566e63",
+      "wire": "#d79a64"
+    },
+    "size": 0.2,
+    "thumb": "thumbs/prop/metal-pile.webp?v=b24c3ad291"
+  },
+  {
+    "kind": "prop",
     "id": "parchment",
     "names": {
       "pt-BR": "pergaminho",
@@ -2555,6 +2773,46 @@
   },
   {
     "kind": "prop",
+    "id": "printed-sheet",
+    "names": {
+      "pt-BR": "folha impressa",
+      "en": "printed sheet"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "papel",
+        "impressão"
+      ],
+      "en": [
+        "paper",
+        "printing"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "paper",
+      "fold",
+      "ink",
+      "light"
+    ],
+    "palette": {
+      "edge": "#796047",
+      "paper": "#e9d4a5",
+      "fold": "#d1b383",
+      "ink": "#8d7962",
+      "light": "#f5e2b9"
+    },
+    "size": 0.24,
+    "thumb": "thumbs/prop/printed-sheet.webp?v=008f194779"
+  },
+  {
+    "kind": "prop",
     "id": "quill-inkpot",
     "names": {
       "pt-BR": "pena e tinteiro",
@@ -2592,6 +2850,98 @@
     },
     "size": 0.19,
     "thumb": "thumbs/prop/quill-inkpot.webp?v=cd2f458dce"
+  },
+  {
+    "kind": "prop",
+    "id": "ruler",
+    "names": {
+      "pt-BR": "régua de madeira",
+      "en": "wooden ruler"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "régua",
+        "madeira",
+        "medição"
+      ],
+      "en": [
+        "ruler",
+        "wood",
+        "measuring"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "wood",
+      "light",
+      "shade",
+      "marks",
+      "brass"
+    ],
+    "palette": {
+      "edge": "#5e4737",
+      "wood": "#cb9c65",
+      "light": "#e3bd83",
+      "shade": "#9d724e",
+      "marks": "#745139",
+      "brass": "#c6a46d"
+    },
+    "size": 0.065,
+    "thumb": "thumbs/prop/ruler.webp?v=eba996a388"
+  },
+  {
+    "kind": "prop",
+    "id": "screw-press",
+    "names": {
+      "pt-BR": "prensa de parafuso",
+      "en": "screw press"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "impressão",
+        "madeira",
+        "oficina"
+      ],
+      "en": [
+        "printing",
+        "wood",
+        "workshop"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "edge",
+      "wood",
+      "shade",
+      "light",
+      "iron",
+      "steel",
+      "paper"
+    ],
+    "palette": {
+      "edge": "#49342e",
+      "wood": "#9a6447",
+      "shade": "#694738",
+      "light": "#c58e60",
+      "iron": "#554b42",
+      "steel": "#ae9780",
+      "paper": "#dfc8a0"
+    },
+    "size": 0.78,
+    "thumb": "thumbs/prop/screw-press.webp?v=edf724dd1a"
   },
   {
     "kind": "prop",
@@ -2778,6 +3128,92 @@
     },
     "size": 0.4,
     "thumb": "thumbs/prop/treasure-chest.webp?v=917fb2a03b"
+  },
+  {
+    "kind": "prop",
+    "id": "type-tray",
+    "names": {
+      "pt-BR": "bandeja de tipos móveis",
+      "en": "movable type tray"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "tipos móveis",
+        "impressão"
+      ],
+      "en": [
+        "movable type",
+        "printing"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "wood",
+      "light",
+      "shade",
+      "type",
+      "ink"
+    ],
+    "palette": {
+      "edge": "#4b3932",
+      "wood": "#976747",
+      "light": "#c29262",
+      "shade": "#74503e",
+      "type": "#aaa294",
+      "ink": "#5c5048"
+    },
+    "size": 0.15,
+    "thumb": "thumbs/prop/type-tray.webp?v=5a8db58d06"
+  },
+  {
+    "kind": "prop",
+    "id": "wooden-piston",
+    "names": {
+      "pt-BR": "pistão de madeira",
+      "en": "wooden piston"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "madeira",
+        "êmbolo",
+        "máquina"
+      ],
+      "en": [
+        "wood",
+        "piston",
+        "engine"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "wood",
+      "shade",
+      "light",
+      "band",
+      "pin"
+    ],
+    "palette": {
+      "edge": "#543d31",
+      "wood": "#bb885b",
+      "shade": "#906044",
+      "light": "#ddb17a",
+      "band": "#6a5646",
+      "pin": "#b19469"
+    },
+    "size": 0.26,
+    "thumb": "thumbs/prop/wooden-piston.webp?v=f57f83fa23"
   },
   {
     "kind": "prop",

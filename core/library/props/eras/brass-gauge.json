@@ -1,0 +1,53 @@
+{
+  "id": "brass-gauge",
+  "names": {
+    "pt-BR": "calibre de latão",
+    "en": "brass caliper gauge"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "latão",
+      "calibre",
+      "medição"
+    ],
+    "en": [
+      "brass",
+      "caliper",
+      "measuring"
+    ]
+  },
+  "size": 0.17,
+  "ground": {
+    "x": 56,
+    "y": 111
+  },
+  "cover": {
+    "x": 15,
+    "y": 5,
+    "width": 83,
+    "height": 107
+  },
+  "anchors": {
+    "grip": {
+      "x": 55,
+      "y": 25
+    },
+    "tip": {
+      "x": 34,
+      "y": 106
+    },
+    "jaw": {
+      "x": 79,
+      "y": 106
+    }
+  },
+  "colors": {
+    "edge": "#544337",
+    "brass": "#b89459",
+    "light": "#e0be7d",
+    "shade": "#8a6847"
+  },
+  "motions": {},
+  "layer": "front"
+}

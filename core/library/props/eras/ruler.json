@@ -1,0 +1,51 @@
+{
+  "id": "ruler",
+  "names": {
+    "pt-BR": "régua de madeira",
+    "en": "wooden ruler"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "régua",
+      "madeira",
+      "medição"
+    ],
+    "en": [
+      "ruler",
+      "wood",
+      "measuring"
+    ]
+  },
+  "size": 0.065,
+  "ground": {
+    "x": 92,
+    "y": 36
+  },
+  "cover": {
+    "x": 4,
+    "y": 5,
+    "width": 176,
+    "height": 33
+  },
+  "anchors": {
+    "grip": {
+      "x": 29,
+      "y": 26
+    },
+    "tip": {
+      "x": 176,
+      "y": 19
+    }
+  },
+  "colors": {
+    "edge": "#5e4737",
+    "wood": "#cb9c65",
+    "light": "#e3bd83",
+    "shade": "#9d724e",
+    "marks": "#745139",
+    "brass": "#c6a46d"
+  },
+  "motions": {},
+  "layer": "front"
+}

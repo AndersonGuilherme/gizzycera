@@ -1,0 +1,48 @@
+{
+  "id": "crooked-gauges",
+  "names": {
+    "pt-BR": "calibres tortos",
+    "en": "crooked caliper gauges"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "calibres",
+      "parede",
+      "oficina"
+    ],
+    "en": [
+      "calipers",
+      "wall",
+      "workshop"
+    ]
+  },
+  "size": 0.19,
+  "ground": {
+    "x": 94,
+    "y": 98
+  },
+  "cover": {
+    "x": 5,
+    "y": 6,
+    "width": 178,
+    "height": 93
+  },
+  "anchors": {
+    "mount": {
+      "x": 94,
+      "y": 18
+    }
+  },
+  "colors": {
+    "edge": "#483a33",
+    "wood": "#8d634a",
+    "grain": "#b7875d",
+    "brass": "#b89459",
+    "light": "#dbb779",
+    "iron": "#89908a",
+    "glint": "#b3b0a0"
+  },
+  "motions": {},
+  "layer": "behind"
+}

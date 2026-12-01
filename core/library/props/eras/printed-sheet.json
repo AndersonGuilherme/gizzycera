@@ -1,0 +1,48 @@
+{
+  "id": "printed-sheet",
+  "names": {
+    "pt-BR": "folha impressa",
+    "en": "printed sheet"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "papel",
+      "impressão"
+    ],
+    "en": [
+      "paper",
+      "printing"
+    ]
+  },
+  "size": 0.24,
+  "ground": {
+    "x": 45,
+    "y": 113
+  },
+  "cover": {
+    "x": 4,
+    "y": 5,
+    "width": 91,
+    "height": 110
+  },
+  "anchors": {
+    "grip": {
+      "x": 14,
+      "y": 98
+    },
+    "tip": {
+      "x": 90,
+      "y": 22
+    }
+  },
+  "colors": {
+    "edge": "#796047",
+    "paper": "#e9d4a5",
+    "fold": "#d1b383",
+    "ink": "#8d7962",
+    "light": "#f5e2b9"
+  },
+  "motions": {},
+  "layer": "front"
+}

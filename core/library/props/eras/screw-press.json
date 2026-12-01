@@ -1,0 +1,59 @@
+{
+  "id": "screw-press",
+  "names": {
+    "pt-BR": "prensa de parafuso",
+    "en": "screw press"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "impressão",
+      "madeira",
+      "oficina"
+    ],
+    "en": [
+      "printing",
+      "wood",
+      "workshop"
+    ]
+  },
+  "size": 0.78,
+  "ground": {
+    "x": 121,
+    "y": 250
+  },
+  "cover": {
+    "x": 5,
+    "y": 13,
+    "width": 234,
+    "height": 238
+  },
+  "anchors": {
+    "handle": {
+      "x": 187,
+      "y": 23
+    },
+    "bed": {
+      "x": 123,
+      "y": 189
+    }
+  },
+  "colors": {
+    "edge": "#49342e",
+    "wood": "#9a6447",
+    "shade": "#694738",
+    "light": "#c58e60",
+    "iron": "#554b42",
+    "steel": "#ae9780",
+    "paper": "#dfc8a0"
+  },
+  "motions": {
+    "open": {
+      "parts": [
+        "platen"
+      ],
+      "angle": 2.25
+    }
+  },
+  "layer": "behind"
+}

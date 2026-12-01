@@ -1,0 +1,51 @@
+{
+  "id": "wooden-piston",
+  "names": {
+    "pt-BR": "pistão de madeira",
+    "en": "wooden piston"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "madeira",
+      "êmbolo",
+      "máquina"
+    ],
+    "en": [
+      "wood",
+      "piston",
+      "engine"
+    ]
+  },
+  "size": 0.26,
+  "ground": {
+    "x": 50,
+    "y": 133
+  },
+  "cover": {
+    "x": 7,
+    "y": 4,
+    "width": 86,
+    "height": 131
+  },
+  "anchors": {
+    "grip": {
+      "x": 50,
+      "y": 46
+    },
+    "tip": {
+      "x": 50,
+      "y": 132
+    }
+  },
+  "colors": {
+    "edge": "#543d31",
+    "wood": "#bb885b",
+    "shade": "#906044",
+    "light": "#ddb17a",
+    "band": "#6a5646",
+    "pin": "#b19469"
+  },
+  "motions": {},
+  "layer": "front"
+}

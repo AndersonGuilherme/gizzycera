@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 126">
+  <path d="M28 103 H102 V110 C102 123 28 123 28 110 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="65" cy="103" rx="37" ry="10" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M36 104 Q63 110 94 104" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M32 92 Q50 89 99 93 L103 101 L94 104 L83 102 L60 105 L45 102 L29 104 Z" fill="var(--c-cloth)" stroke="var(--c-edge)" stroke-width="1.6"/>
+  <path d="M36 100 Q62 102 94 99" fill="none" stroke="var(--c-wet)" stroke-width="2"/>
+  <path d="M28 83 H102 V90 C102 103 28 103 28 90 Z" fill="var(--c-copper)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="65" cy="83" rx="37" ry="10" fill="var(--c-copper)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M36 84 Q63 90 94 84" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M32 72 Q50 69 99 73 L103 81 L94 84 L83 82 L60 85 L45 82 L29 84 Z" fill="var(--c-cloth)" stroke="var(--c-edge)" stroke-width="1.6"/>
+  <path d="M36 80 Q62 82 94 79" fill="none" stroke="var(--c-wet)" stroke-width="2"/>
+  <path d="M28 63 H102 V70 C102 83 28 83 28 70 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="65" cy="63" rx="37" ry="10" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M36 64 Q63 70 94 64" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M32 52 Q50 49 99 53 L103 61 L94 64 L83 62 L60 65 L45 62 L29 64 Z" fill="var(--c-cloth)" stroke="var(--c-edge)" stroke-width="1.6"/>
+  <path d="M36 60 Q62 62 94 59" fill="none" stroke="var(--c-wet)" stroke-width="2"/>
+  <path d="M28 43 H102 V50 C102 63 28 63 28 50 Z" fill="var(--c-copper)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="65" cy="43" rx="37" ry="10" fill="var(--c-copper)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M36 44 Q63 50 94 44" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M32 32 Q50 29 99 33 L103 41 L94 44 L83 42 L60 45 L45 42 L29 44 Z" fill="var(--c-cloth)" stroke="var(--c-edge)" stroke-width="1.6"/>
+  <path d="M36 40 Q62 42 94 39" fill="none" stroke="var(--c-wet)" stroke-width="2"/>
+  <path d="M28 23 H102 V30 C102 43 28 43 28 30 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+  <ellipse cx="65" cy="23" rx="37" ry="10" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M36 24 Q63 30 94 24" fill="none" stroke="var(--c-glint)" stroke-width="2"/>
+  <path d="M30 108 C13 112 5 103 8 93 Q10 84 20 84" fill="none" stroke="var(--c-edge)" stroke-width="5"/>
+  <path d="M79 21 C91 13 100 16 105 24 C111 31 114 43 109 48" fill="none" stroke="var(--c-edge)" stroke-width="5"/>
+  <path d="M30 108 C13 112 5 103 8 93 Q10 84 20 84" fill="none" stroke="var(--c-wire)" stroke-width="2.5"/>
+  <path d="M79 21 C91 13 100 16 105 24 C111 31 114 43 109 48" fill="none" stroke="var(--c-wire)" stroke-width="2.5"/>
+  <ellipse cx="79" cy="21" rx="5" ry="3" fill="var(--c-wire)" stroke="var(--c-edge)" stroke-width="1"/>
+</svg>

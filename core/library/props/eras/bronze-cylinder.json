@@ -1,0 +1,52 @@
+{
+  "id": "bronze-cylinder",
+  "names": {
+    "pt-BR": "cilindro de bronze",
+    "en": "bronze cylinder"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "bronze",
+      "máquina",
+      "oficina"
+    ],
+    "en": [
+      "bronze",
+      "engine",
+      "workshop"
+    ]
+  },
+  "size": 0.3,
+  "ground": {
+    "x": 60,
+    "y": 143
+  },
+  "cover": {
+    "x": 6,
+    "y": 6,
+    "width": 111,
+    "height": 139
+  },
+  "anchors": {
+    "bore": {
+      "x": 61,
+      "y": 23
+    },
+    "base": {
+      "x": 61,
+      "y": 137
+    }
+  },
+  "colors": {
+    "edge": "#504038",
+    "bronze": "#a9784e",
+    "shade": "#805b44",
+    "light": "#d4a868",
+    "gold": "#bd905c",
+    "bore": "#483b34",
+    "reflected": "#795541"
+  },
+  "motions": {},
+  "layer": "front"
+}

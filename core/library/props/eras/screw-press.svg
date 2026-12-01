@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 260">
+  <path d="M22 66 L49 61 L51 240 L17 240 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M194 61 L222 67 L228 239 L192 239 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M38 70 L49 64 L51 240 L36 241 Z" fill="var(--c-shade)"/>
+  <path d="M209 69 L222 67 L228 239 L213 240 Z" fill="var(--c-shade)"/>
+  <path d="M28 78 L25 165" fill="none" stroke="var(--c-light)" stroke-width="2.5"/>
+  <path d="M199 84 L199 157" fill="none" stroke="var(--c-light)" stroke-width="2.5"/>
+  <path d="M28 207 L26 226" fill="none" stroke="var(--c-light)" stroke-width="2.5"/>
+  <path d="M203 207 L205 226" fill="none" stroke="var(--c-light)" stroke-width="2.5"/>
+  <path d="M43 69 L84 70 L47 104 Z" fill="var(--c-shade)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M160 70 L200 69 L195 104 Z" fill="var(--c-shade)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M12 228 L57 228 L63 247 L6 250 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M183 229 L232 227 L237 249 L178 249 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M28 187 L209 187 L222 195 L219 211 L21 211 L21 197 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M21 198 L219 198 L219 211 L21 211 Z" fill="var(--c-shade)"/>
+  <path d="M65 183 L174 183 L187 190 L176 195 L56 195 Z" fill="var(--c-paper)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M115 20 H137 V63 H111 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="3"/>
+  <path d="M63 25 L186 17 Q199 18 197 25 L65 34 Q55 33 56 28 Z" fill="var(--c-light)" stroke="var(--c-edge)" stroke-width="2.5"/>
+  <ellipse cx="125" cy="24" rx="7" ry="9" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+  <g id="platen" data-pivot="-625 126">
+    <path d="M110 43 L137 43 L136 141 L109 141 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="3"/>
+    <path d="M111 77 L136 69" fill="none" stroke="var(--c-steel)" stroke-width="3"/>
+    <path d="M111 88 L136 80" fill="none" stroke="var(--c-steel)" stroke-width="3"/>
+    <path d="M111 99 L136 91" fill="none" stroke="var(--c-steel)" stroke-width="3"/>
+    <path d="M110 110 L135 102" fill="none" stroke="var(--c-steel)" stroke-width="3"/>
+    <path d="M110 121 L135 113" fill="none" stroke="var(--c-steel)" stroke-width="3"/>
+    <path d="M110 132 L135 124" fill="none" stroke="var(--c-steel)" stroke-width="3"/>
+    <path d="M69 137 L174 137 L185 144 L185 154 L63 154 L63 145 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+    <path d="M64 146 L184 146 L184 153 L64 153 Z" fill="var(--c-shade)"/>
+    <path d="M71 144 L174 144" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  </g>
+  <g id="crossbeam">
+    <path d="M11 44 L226 41 L234 49 L231 72 L10 75 L7 65 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="3"/>
+    <path d="M11 64 L231 62 L231 72 L10 75 Z" fill="var(--c-shade)"/>
+    <path d="M16 50 L103 48" fill="none" stroke="var(--c-light)" stroke-width="2.5"/>
+    <path d="M147 48 L218 46" fill="none" stroke="var(--c-light)" stroke-width="2.5"/>
+    <path d="M103 45 H145 V73 H102 Z" fill="var(--c-iron)" stroke="var(--c-edge)" stroke-width="2"/>
+    <ellipse cx="112" cy="59" rx="3" ry="3" fill="var(--c-steel)"/>
+    <ellipse cx="136" cy="58" rx="3" ry="3" fill="var(--c-steel)"/>
+  </g>
+</svg>

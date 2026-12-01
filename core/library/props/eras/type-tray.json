@@ -1,0 +1,45 @@
+{
+  "id": "type-tray",
+  "names": {
+    "pt-BR": "bandeja de tipos móveis",
+    "en": "movable type tray"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "tipos móveis",
+      "impressão"
+    ],
+    "en": [
+      "movable type",
+      "printing"
+    ]
+  },
+  "size": 0.15,
+  "ground": {
+    "x": 83,
+    "y": 68
+  },
+  "cover": {
+    "x": 4,
+    "y": 9,
+    "width": 153,
+    "height": 60
+  },
+  "anchors": {
+    "grip": {
+      "x": 42,
+      "y": 57
+    }
+  },
+  "colors": {
+    "edge": "#4b3932",
+    "wood": "#976747",
+    "light": "#c29262",
+    "shade": "#74503e",
+    "type": "#aaa294",
+    "ink": "#5c5048"
+  },
+  "motions": {},
+  "layer": "front"
+}
