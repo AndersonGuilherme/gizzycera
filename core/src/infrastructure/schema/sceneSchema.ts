@@ -12,6 +12,7 @@ import {
   hudSchema,
 } from './sceneElementSchemas.ts';
 import { screenSchema } from './screenSchema.ts';
+import { crowdSchema } from './crowdSchema.ts';
 import { extraInSceneSchema, lightsSchema, propInSceneSchema, windSchema } from './stageSchemas.ts';
 import { characterIdSchema, nonEmptyText } from './refinements.ts';
 
@@ -48,6 +49,7 @@ const scenarioSchema = z
     lights: lightsSchema.optional(),
     wind: windSchema.optional(),
     screen: screenSchema.optional(),
+    crowd: crowdSchema.optional(),
   })
   .strict();
 

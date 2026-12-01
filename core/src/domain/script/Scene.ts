@@ -3,6 +3,7 @@ import type { StoryScreen } from './StoryScreens.ts';
 import type { SeriesTitleScene } from '../series/SeriesTitleScene.ts';
 import type { ImageStyle } from '../scenario/ImageStyle.ts';
 import type { ImageCropJson } from '../scenario/ImageCrop.ts';
+import type { CrowdJson } from '../crowd/CrowdPresets.ts';
 import type { ExtraInScene, PropInScene, StageLight, WindJson } from './StageElements.ts';
 import type { Effect, Hud, CameraMoveJson, Point, BigText } from './SceneElements.ts';
 
@@ -48,6 +49,8 @@ export type ScenarioScene = Readonly<{
   together?: readonly Pair[];
   /** A phone, a message or a news card over the scene, clear of the faces, the HUD and the caption. */
   screen?: StoryScreen;
+  /** Background extras behind the cast (no voices, no names); a beat may change it, e.g. its mood. */
+  crowd?: CrowdJson;
 }>;
 
 export type Scene = ScenarioScene | LessonScene | SeriesTitleScene;
