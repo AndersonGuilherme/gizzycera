@@ -1,12 +1,15 @@
-import { useEffect, useLayoutEffect, useState, type CSSProperties, type FC, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FC, type ReactNode } from 'react';
 import { cancelRender, continueRender, delayRender, Img } from 'remotion';
 import { bake, bakedNow, type BakeSize } from './bakedImages.ts';
 
 /**
- * `cacheKey`: what the drawing is (the same key, the same image); `markup`: the standalone SVG of the drawing; `style`:
- * where the image goes; `children`: the drawing itself, drawn as it is where there is nothing to bake it with.
+ * `cacheKey`: what the drawing is (the same key, the same image); `style`: where the image goes; `children`: the drawing
+ * itself, one `<svg>` (drawn hidden until it is baked, and as it is where there is nothing to bake it with).
  */
-type BakedProps = Readonly<{ cacheKey: string; markup: () => string; size: BakeSize; style: CSSProperties; children: ReactNode }>;
+type BakedProps = Readonly<{ cacheKey: string; size: BakeSize; style: CSSProperties; children: ReactNode }>;
+
+// The standalone SVG document of the drawing drawn (hidden) in `holder`.
+const serialized = (holder: HTMLElement | null): string => new XMLSerializer().serializeToString(holder?.firstElementChild ?? document.createElement('svg'));
 
 // Server-side markup (the tests) has no canvas: the drawing is kept as it is.
 export const canBake = (): boolean => typeof document !== 'undefined';
@@ -24,9 +27,10 @@ export function useBakedUrl(cacheKey: string, markup: () => string, size: BakeSi
   return url;
 }
 
-const Baked: FC<BakedProps> = ({ cacheKey, markup, size, style, children }) => {
-  const url = useBakedUrl(cacheKey, markup, size);
-  if (url === undefined) return <div style={{ ...style, visibility: 'hidden' }}>{children}</div>;
+const Baked: FC<BakedProps> = ({ cacheKey, size, style, children }) => {
+  const live = useRef<HTMLDivElement>(null);
+  const url = useBakedUrl(cacheKey, () => serialized(live.current), size);
+  if (url === undefined) return <div ref={live} style={{ ...style, visibility: 'hidden' }}>{children}</div>;
   return <Img src={url} style={{ ...style, width: size.width, height: size.height }} />;
 };
 

@@ -1,11 +1,9 @@
 import type { FC, ReactNode } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { CRAYON_STRENGTH, crayonSeed } from '../../../../domain/drawing/Crayon.ts';
 import type { Layer } from '../../../../domain/scenario/Parallax.ts';
 import { BakedDrawing } from '../../../drawing/crayon/BakedDrawing.tsx';
 import { CrayonFilter } from '../../../drawing/crayon/CrayonFilter.tsx';
 import { CrayonLayer } from '../../../drawing/crayon/CrayonLayer.tsx';
-import { DrawingStyle } from '../../../drawing/crayon/DrawingStyle.tsx';
 
 // Each layer is drawn 6% past every edge, as `LayerCanvas` does.
 const BLEED = 0.06;
@@ -37,7 +35,7 @@ export const CrayonCanvas: FC<CanvasProps> = (props) => {
   const size = { width: width * (1 + 2 * BLEED), height: height * (1 + 2 * BLEED), scale: BAKE_SCALE };
   const style = { position: 'absolute', left: -width * BLEED, top: -height * BLEED } as const;
   return (
-    <BakedDrawing cacheKey={`layer/${cacheKey}`} markup={() => renderToStaticMarkup(<DrawingStyle.Provider value="crayon"><CrayonSvg {...props} /></DrawingStyle.Provider>)} size={size} style={style}>
+    <BakedDrawing cacheKey={`layer/${cacheKey}`} size={size} style={style}>
       <CrayonSvg {...props} />
     </BakedDrawing>
   );

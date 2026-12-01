@@ -4,7 +4,7 @@ import type { Point } from '../../../domain/script/SceneElements.ts';
 import { canBake } from './BakedDrawing.tsx';
 import { CrayonFilter } from './CrayonFilter.tsx';
 import { CrayonLayer } from './CrayonLayer.tsx';
-import { TILE, useCrayonTexture } from './noiseTiles.tsx';
+import { TILE, useCrayonTexture } from './noiseTiles.ts';
 
 /**
  * `id`: unique in the frame; `name`: whose texture it is (the same name, the same texture, so a figure drawn in parts

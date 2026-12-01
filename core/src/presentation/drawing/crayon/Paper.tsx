@@ -1,5 +1,4 @@
 import type { FC } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { AbsoluteFill } from 'remotion';
 import { BakedDrawing } from './BakedDrawing.tsx';
 import { PAPER } from '../../../domain/drawing/Crayon.ts';
@@ -37,7 +36,7 @@ const PaperSvg: FC<Size> = ({ width, height }) => (
 /** The warm cream paper of a crayon video, with its fibres and a faint vignette, under the whole frame (baked once). */
 export const Paper: FC<Size> = ({ width, height }) => (
   <AbsoluteFill>
-    <BakedDrawing cacheKey={`paper/${width}x${height}`} markup={() => renderToStaticMarkup(<PaperSvg width={width} height={height} />)} size={{ width, height, scale: 1 }} style={{ position: 'absolute', left: 0, top: 0 }}>
+    <BakedDrawing cacheKey={`paper/${width}x${height}`} size={{ width, height, scale: 1 }} style={{ position: 'absolute', left: 0, top: 0 }}>
       <PaperSvg width={width} height={height} />
     </BakedDrawing>
   </AbsoluteFill>
