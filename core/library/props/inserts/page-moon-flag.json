@@ -1,0 +1,53 @@
+{
+  "id": "page-moon-flag",
+  "names": {
+    "pt-BR": "esboço da Lua com bandeira lisa",
+    "en": "moon sketch with a plain flag"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "caderno"
+    ],
+    "en": [
+      "insert",
+      "notebook"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 130,
+    "y": 294
+  },
+  "cover": {
+    "x": 4,
+    "y": 4,
+    "width": 252,
+    "height": 294
+  },
+  "anchors": {
+    "grip": {
+      "x": 34,
+      "y": 247
+    },
+    "tip": {
+      "x": 113,
+      "y": 67
+    },
+    "flag": {
+      "x": 150,
+      "y": 96
+    }
+  },
+  "colors": {
+    "edge": "#b79a70",
+    "shade": "#765a4a",
+    "paper": "#dfc99e",
+    "ink": "#403632",
+    "light": "#f1dfb9",
+    "rust": "#a75043"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "grain-palm",
+  "names": {
+    "pt-BR": "dois lotes de grãos na palma",
+    "en": "two lots of grain in a palm"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "semente"
+    ],
+    "en": [
+      "insert",
+      "seed"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 175,
+    "y": 256
+  },
+  "cover": {
+    "x": 20,
+    "y": 37,
+    "width": 309,
+    "height": 221
+  },
+  "anchors": {
+    "grip": {
+      "x": 153,
+      "y": 182
+    },
+    "tip": {
+      "x": 284,
+      "y": 51
+    },
+    "beans": {
+      "x": 148,
+      "y": 147
+    },
+    "wheat": {
+      "x": 215,
+      "y": 166
+    }
+  },
+  "colors": {
+    "skin": "#dfa682",
+    "ink": "#403632",
+    "shade": "#765a4a",
+    "green": "#647e71",
+    "sky": "#b6c9c4",
+    "moss": "#889565",
+    "light": "#f1dfb9",
+    "gold": "#c99955"
+  },
+  "motions": {},
+  "layer": "front"
+}

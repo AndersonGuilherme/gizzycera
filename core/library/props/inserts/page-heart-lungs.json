@@ -1,0 +1,50 @@
+{
+  "id": "page-heart-lungs",
+  "names": {
+    "pt-BR": "estudo do coração e dos pulmões",
+    "en": "heart and lungs study"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "caderno"
+    ],
+    "en": [
+      "insert",
+      "notebook"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 130,
+    "y": 294
+  },
+  "cover": {
+    "x": 4,
+    "y": 4,
+    "width": 252,
+    "height": 294
+  },
+  "anchors": {
+    "grip": {
+      "x": 34,
+      "y": 247
+    },
+    "heart": {
+      "x": 137,
+      "y": 173
+    }
+  },
+  "colors": {
+    "edge": "#b79a70",
+    "shade": "#765a4a",
+    "paper": "#dfc99e",
+    "ink": "#403632",
+    "light": "#f1dfb9",
+    "pink": "#d28b7b",
+    "rust": "#a75043"
+  },
+  "motions": {},
+  "layer": "front"
+}

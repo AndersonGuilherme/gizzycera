@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 302">
+  <g id="leaf">
+    <path d="M22 27 Q130 12 232 22 L246 275 Q130 287 24 288 L15 49 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M20 22 Q130 9 235 17 L243 248 L213 279 Q130 287 24 281 L15 46 Z" fill="var(--c-paper)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M213 279 L211 252 L243 248 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M33 38 Q28 151 36 260" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M51 263 Q130 269 190 262" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+  </g>
+  <g id="canopy">
+    <path d="M55 124 Q38 106 54 93 Q49 76 75 74 Q77 54 100 65 Q113 45 134 54 Q149 41 163 57 Q189 49 194 73 Q216 72 209 96 Q226 111 207 126 Q218 143 196 154 Q178 170 164 153 Q150 168 135 157 Q119 174 104 160 Q79 173 72 150 Q51 146 55 124 Z" fill="var(--c-moss)" stroke="var(--c-green)" stroke-width="3"/>
+  </g>
+  <g id="trunk">
+    <path d="M112 242 Q125 216 123 182 L106 155 L79 137 L67 112 L71 110 L86 131 L107 142 L108 120 L95 91 L100 89 L114 117 L121 147 L133 161 L143 137 L139 110 L144 84 L150 85 L146 110 L151 129 L171 116 L183 91 L188 94 L182 119 L166 136 L194 135 L195 140 L160 145 L140 176 Q131 213 148 241 L163 250 L138 248 L130 254 L120 247 L95 250 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M127 233 Q129 216 127 204" fill="none" stroke="var(--c-gold)" stroke-width="3"/>
+    <path d="M137 231 L134 215" fill="none" stroke="var(--c-gold)" stroke-width="3"/>
+  </g>
+  <g id="leaves">
+    <path d="M65 101 Q73 91 80 94" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M115 83 Q123 73 129 76" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M159 71 Q169 64 175 69" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M188 109 Q196 104 200 109" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M84 115 Q91 110 95 116" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M169 149 Q178 144 184 150" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  </g>
+</svg>

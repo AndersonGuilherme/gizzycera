@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 270">
+  <g id="blocks">
+    <path d="M39 90 L74 105 L85 126 L69 145 L37 130 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M100 122 L124 137 L112 165 L85 153 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M155 122 L191 109 L205 137 L168 155 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M230 116 L267 140 L249 161 L220 143 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M62 170 L112 182 L110 213 L53 211 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M128 176 L169 170 L178 200 L139 218 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M194 161 L221 169 L213 189 L184 197 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M213 40 L253 49 L246 68 L208 60 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M278 44 L320 62 L310 77 L272 62 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M32 158 Q70 151 117 175 L146 165 L186 155" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M113 128 L135 111" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M103 53 L122 24 L153 30" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M210 28 L252 34" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M300 219 L325 215" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+  <g id="waterway">
+    <path d="M22 53 C53 42 77 58 108 78 C139 98 158 100 185 86 C212 72 234 82 260 104 C286 126 308 126 309 155 C310 184 302 181 273 191 C244 201 225 212 194 245" fill="none" stroke="var(--c-shade)" stroke-width="23"/>
+    <path d="M22 53 C53 42 77 58 108 78 C139 98 158 100 185 86 C212 72 234 82 260 104 C286 126 308 126 309 155 C310 184 302 181 273 191 C244 201 225 212 194 245" fill="none" stroke="var(--c-blue)" stroke-width="18"/>
+    <path d="M22 53 C53 42 77 58 108 78 C139 98 158 100 185 86 C212 72 234 82 260 104 C286 126 308 126 309 155 C310 184 302 181 273 191 C244 201 225 212 194 245" fill="none" stroke="var(--c-sky)" stroke-width="3"/>
+  </g>
+  <g id="outfall">
+    <path d="M268 74 L299 84 L286 104 L268 98 Z" fill="var(--c-brick)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M279 90 L270 99" fill="none" stroke="var(--c-ink)" stroke-width="5"/>
+  </g>
+  <g id="sampling-points">
+    <ellipse cx="38" cy="55" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="76" cy="64" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="111" cy="83" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="149" cy="95" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="188" cy="83" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="226" cy="86" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="262" cy="107" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="297" cy="131" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="306" cy="171" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="275" cy="191" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="239" cy="208" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="207" cy="234" rx="5" ry="5" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="2"/>
+    <ellipse cx="262" cy="107" rx="11" ry="11" fill="none" stroke="var(--c-rust)" stroke-width="4"/>
+  </g>
+</svg>

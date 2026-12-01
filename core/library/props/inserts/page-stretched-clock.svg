@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 252">
+  <g id="leaf">
+    <path d="M22 27 Q168 12 308 22 L322 225 Q168 237 24 238 L15 49 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M20 22 Q168 9 311 17 L319 198 L289 229 Q168 237 24 231 L15 46 Z" fill="var(--c-paper)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M289 229 L287 202 L319 198 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M33 38 Q28 126 36 210" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M51 213 Q168 219 266 212" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+  </g>
+  <g id="ruler">
+    <path d="M38 175 L300 174 L303 203 L39 206 Z" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M46 197 L296 194" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M53 176 V193" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M71 176 V185" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M89 176 V189" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M107 176 V185" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M125 176 V193" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 176 V185" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M161 176 V189" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M179 176 V185" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M197 176 V193" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M215 176 V185" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M233 176 V189" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M251 176 V185" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M269 176 V193" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M287 176 V185" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+  <g id="pocket-watch">
+    <ellipse cx="49" cy="118" rx="12" ry="15" fill="none" stroke="var(--c-shade)" stroke-width="4"/>
+    <path d="M58 110 L75 107 L77 128 L58 127 Z" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M69 114 Q77 73 151 69 Q226 64 271 95 Q300 117 268 142 Q226 170 149 165 Q78 163 69 126 Z" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M81 116 Q97 80 153 80 Q223 74 263 104 Q283 120 260 136 Q216 157 149 154 Q97 151 81 124 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M163 83 L164 92" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M163 143 V151" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M91 120 L103 119" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M251 118 H266" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M112 96 L118 101" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M225 95 L218 101" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M114 140 L120 135" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M229 138 L222 133" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M132 100 L163 120 L224 111" fill="none" stroke="var(--c-ink)" stroke-width="5"/>
+    <ellipse cx="163" cy="120" rx="5" ry="5" fill="var(--c-rust)" stroke="var(--c-ink)" stroke-width="2"/>
+  </g>
+</svg>

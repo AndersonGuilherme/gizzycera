@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 302">
+  <g id="leaf">
+    <path d="M22 27 Q130 12 232 22 L246 275 Q130 287 24 288 L15 49 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M20 22 Q130 9 235 17 L243 248 L213 279 Q130 287 24 281 L15 46 Z" fill="var(--c-paper)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M213 279 L211 252 L243 248 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M33 38 Q28 151 36 260" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M51 263 Q130 269 190 262" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+  </g>
+  <g id="lungs">
+    <path d="M119 82 Q96 68 74 110 Q54 144 54 192 Q52 227 75 237 Q94 241 114 219 L128 155 Z" fill="var(--c-pink)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M142 82 Q164 69 184 105 Q206 142 211 183 Q216 215 194 231 Q176 239 156 222 L133 151 Z" fill="var(--c-pink)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M131 53 L130 106 L92 149 L76 186" fill="none" stroke="var(--c-shade)" stroke-width="5"/>
+    <path d="M92 149 L85 119" fill="none" stroke="var(--c-shade)" stroke-width="5"/>
+    <path d="M92 149 L103 176" fill="none" stroke="var(--c-shade)" stroke-width="5"/>
+    <path d="M130 106 L168 140 L195 169" fill="none" stroke="var(--c-shade)" stroke-width="5"/>
+    <path d="M168 140 L173 112" fill="none" stroke="var(--c-shade)" stroke-width="5"/>
+    <path d="M168 140 L161 175" fill="none" stroke="var(--c-shade)" stroke-width="5"/>
+    <path d="M130 54 V104 L99 138" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M131 105 L161 131" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  </g>
+  <g id="heart">
+    <path d="M124 151 Q117 133 126 125 L139 128 Q140 137 146 148 Q168 142 175 164 Q185 190 154 222 Q135 208 118 183 Q102 161 124 151 Z" fill="var(--c-rust)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M128 165 Q142 163 147 175 Q149 188 160 190" fill="none" stroke="var(--c-pink)" stroke-width="3"/>
+  </g>
+</svg>

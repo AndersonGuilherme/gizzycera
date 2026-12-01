@@ -1,0 +1,49 @@
+{
+  "id": "mortality-curve",
+  "names": {
+    "pt-BR": "curva decrescente de mortalidade infantil",
+    "en": "falling child mortality curve"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "gráfico"
+    ],
+    "en": [
+      "insert",
+      "chart"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 180,
+    "y": 237
+  },
+  "cover": {
+    "x": 31,
+    "y": 25,
+    "width": 305,
+    "height": 214
+  },
+  "anchors": {
+    "origin": {
+      "x": 43,
+      "y": 225
+    },
+    "start": {
+      "x": 65,
+      "y": 62
+    },
+    "end": {
+      "x": 311,
+      "y": 199
+    }
+  },
+  "colors": {
+    "light": "#f1dfb9",
+    "rust": "#a75043"
+  },
+  "motions": {},
+  "layer": "front"
+}

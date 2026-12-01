@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 338">
+  <g id="glass-case">
+    <path d="M197 194 L228 172 H393 V220 L365 242 H197 Z" fill="var(--c-slate)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M197 194 L365 194 L393 172" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M365 194 V241" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M212 220 H351" fill="none" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M194 68 L223 44 H393 L365 68 V191 H194 Z" fill="var(--c-sky)" stroke="var(--c-slate)" stroke-width="4"/>
+    <path d="M365 68 L393 44 V169 L365 191 Z" fill="var(--c-blue)" stroke="var(--c-slate)" stroke-width="3"/>
+    <path d="M211 174 L245 158 H350 L337 181 H213 Z" fill="var(--c-blue)" stroke="none" stroke-width="3"/>
+    <path d="M275 176 L284 164 H311 L322 176 Z" fill="var(--c-slate)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M294 153 H303 V169 H294 Z" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M274 124 L321 121 Q329 121 329 128 V157 Q328 164 321 164 L275 166 Q268 166 268 159 V132 Q268 126 274 124 Z" fill="var(--c-gold)" stroke="var(--c-ink)" stroke-width="3"/>
+    <ellipse cx="295" cy="145" rx="12" ry="12" fill="var(--c-blue)" stroke="var(--c-ink)" stroke-width="2"/>
+    <path d="M290 146 Q291 139 298 138" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M317 118 V146" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M312 118 H322" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M207 103 L241 79" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M208 120 L232 103" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M340 168 L355 154" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  </g>
+  <g id="dispatch">
+    <path d="M39 230 L73 204 L226 211 L266 250 L218 282 L39 264 Z" fill="var(--c-edge)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M39 246 L218 261 L266 235 V270 L219 304 L39 286 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M39 246 L218 261 L266 235 L228 213 L73 210 Z" fill="var(--c-paper)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M218 261 V303" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M51 262 L108 268" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M228 279 L253 261" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M68 231 L91 196 L177 201 L195 244 L110 246 Z" fill="var(--c-light)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M91 196 L129 224 L177 201" fill="none" stroke="var(--c-edge)" stroke-width="2.5"/>
+    <path d="M68 231 L113 214" fill="none" stroke="var(--c-edge)" stroke-width="2.5"/>
+    <path d="M195 244 L149 214" fill="none" stroke="var(--c-edge)" stroke-width="2.5"/>
+    <ellipse cx="129" cy="224" rx="9" ry="7" fill="var(--c-rust)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M181 227 L232 218 L246 234 L199 253 Z" fill="var(--c-sky)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M206 235 L228 227" fill="none" stroke="var(--c-slate)" stroke-width="2"/>
+    <path d="M210 241 L233 232" fill="none" stroke="var(--c-slate)" stroke-width="2"/>
+  </g>
+  <g id="sample-and-form">
+    <path d="M136 205 L143 178 L199 185 L211 213 L176 223 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M148 187 L177 192" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M148 194 L187 201" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M147 202 L177 208" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M111 197 L116 165 Q120 160 127 160 L130 147 L146 150 L145 163 Q152 166 151 175 L147 203 Q133 211 111 197 Z" fill="var(--c-sky)" stroke="var(--c-slate)" stroke-width="3"/>
+    <path d="M115 186 Q131 193 149 185 L147 201 Q129 205 112 197 Z" fill="var(--c-blue)" stroke="none" stroke-width="3"/>
+    <path d="M129 148 L129 141 L148 144 L147 152 Z" fill="var(--c-rust)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M118 174 L149 179 L148 191 L116 186 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M124 180 L129 181" fill="none" stroke="var(--c-slate)" stroke-width="2"/>
+    <path d="M133 181 L137 182" fill="none" stroke="var(--c-slate)" stroke-width="2"/>
+    <path d="M120 190 L119 195" fill="none" stroke="var(--c-slate)" stroke-width="2"/>
+  </g>
+  <g id="passing-motion">
+    <path d="M20 264 L30 265" fill="none" stroke="var(--c-edge)" stroke-width="3"/>
+    <path d="M18 277 L28 279" fill="none" stroke="var(--c-edge)" stroke-width="3"/>
+    <path d="M60 307 L98 310" fill="none" stroke="var(--c-edge)" stroke-width="3"/>
+  </g>
+</svg>

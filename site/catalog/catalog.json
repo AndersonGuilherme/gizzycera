@@ -4077,6 +4077,96 @@
   },
   {
     "kind": "prop",
+    "id": "canal-map",
+    "names": {
+      "pt-BR": "mapa do canal com doze pontos",
+      "en": "canal map with twelve points"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "mapa"
+      ],
+      "en": [
+        "insert",
+        "map"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "blue",
+      "sky",
+      "brick",
+      "ink",
+      "light",
+      "rust"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "blue": "#517f89",
+      "sky": "#b6c9c4",
+      "brick": "#ab6752",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "rust": "#a75043"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/canal-map.webp?v=04f21baab8"
+  },
+  {
+    "kind": "prop",
+    "id": "chimney-quarter",
+    "names": {
+      "pt-BR": "quarteirão de chaminés",
+      "en": "chimney quarter"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "fundição"
+      ],
+      "en": [
+        "insert",
+        "foundry"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "smoke",
+      "sky",
+      "brick",
+      "ink",
+      "brown",
+      "shade",
+      "slate"
+    ],
+    "palette": {
+      "smoke": "#777971",
+      "sky": "#b6c9c4",
+      "brick": "#ab6752",
+      "ink": "#403632",
+      "brown": "#956648",
+      "shade": "#765a4a",
+      "slate": "#5c686c"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/chimney-quarter.webp?v=b47645e77d"
+  },
+  {
+    "kind": "prop",
     "id": "demons-sketch",
     "names": {
       "pt-BR": "esboço dos pontos e bastonetes",
@@ -4217,6 +4307,58 @@
   },
   {
     "kind": "prop",
+    "id": "envelope-past-showcase",
+    "names": {
+      "pt-BR": "remessa lacrada diante da vitrine",
+      "en": "sealed shipment passing the showcase"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "laboratório"
+      ],
+      "en": [
+        "insert",
+        "laboratory"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "slate",
+      "ink",
+      "sky",
+      "blue",
+      "gold",
+      "light",
+      "edge",
+      "brown",
+      "paper",
+      "shade",
+      "rust"
+    ],
+    "palette": {
+      "slate": "#5c686c",
+      "ink": "#403632",
+      "sky": "#b6c9c4",
+      "blue": "#517f89",
+      "gold": "#c99955",
+      "light": "#f1dfb9",
+      "edge": "#b79a70",
+      "brown": "#956648",
+      "paper": "#dfc99e",
+      "shade": "#765a4a",
+      "rust": "#a75043"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/envelope-past-showcase.webp?v=3c3ede63a3"
+  },
+  {
+    "kind": "prop",
     "id": "fiber-blur",
     "names": {
       "pt-BR": "fibra fora de foco",
@@ -4338,6 +4480,196 @@
     },
     "size": 0.42,
     "thumb": "thumbs/prop/foot-on-floor.webp?v=015c50ed29"
+  },
+  {
+    "kind": "prop",
+    "id": "foundry-facade-1370",
+    "names": {
+      "pt-BR": "fachada da fundição em 1370",
+      "en": "foundry facade in 1370"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "fundição"
+      ],
+      "en": [
+        "insert",
+        "foundry"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "brick",
+      "ink",
+      "slate",
+      "brown",
+      "edge",
+      "shade",
+      "sky",
+      "gold",
+      "light"
+    ],
+    "palette": {
+      "brick": "#ab6752",
+      "ink": "#403632",
+      "slate": "#5c686c",
+      "brown": "#956648",
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "sky": "#b6c9c4",
+      "gold": "#c99955",
+      "light": "#f1dfb9"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/foundry-facade-1370.webp?v=1c8f53056e"
+  },
+  {
+    "kind": "prop",
+    "id": "foundry-facade-1480",
+    "names": {
+      "pt-BR": "fachada da fundição em 1480",
+      "en": "foundry facade in 1480"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "fundição"
+      ],
+      "en": [
+        "insert",
+        "foundry"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "brick",
+      "ink",
+      "slate",
+      "brown",
+      "edge",
+      "shade",
+      "gold",
+      "sky",
+      "light"
+    ],
+    "palette": {
+      "brick": "#ab6752",
+      "ink": "#403632",
+      "slate": "#5c686c",
+      "brown": "#956648",
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "gold": "#c99955",
+      "sky": "#b6c9c4",
+      "light": "#f1dfb9"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/foundry-facade-1480.webp?v=f5c3cc2a33"
+  },
+  {
+    "kind": "prop",
+    "id": "foundry-facade-1600",
+    "names": {
+      "pt-BR": "fachada da fundição em 1600",
+      "en": "foundry facade in 1600"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "fundição"
+      ],
+      "en": [
+        "insert",
+        "foundry"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "brick",
+      "ink",
+      "slate",
+      "brown",
+      "edge",
+      "shade",
+      "gold",
+      "sky",
+      "light"
+    ],
+    "palette": {
+      "brick": "#ab6752",
+      "ink": "#403632",
+      "slate": "#5c686c",
+      "brown": "#956648",
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "gold": "#c99955",
+      "sky": "#b6c9c4",
+      "light": "#f1dfb9"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/foundry-facade-1600.webp?v=e5fffdce1a"
+  },
+  {
+    "kind": "prop",
+    "id": "grain-palm",
+    "names": {
+      "pt-BR": "dois lotes de grãos na palma",
+      "en": "two lots of grain in a palm"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "semente"
+      ],
+      "en": [
+        "insert",
+        "seed"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "skin",
+      "ink",
+      "shade",
+      "green",
+      "sky",
+      "moss",
+      "light",
+      "gold"
+    ],
+    "palette": {
+      "skin": "#dfa682",
+      "ink": "#403632",
+      "shade": "#765a4a",
+      "green": "#647e71",
+      "sky": "#b6c9c4",
+      "moss": "#889565",
+      "light": "#f1dfb9",
+      "gold": "#c99955"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/grain-palm.webp?v=92ce9cf5a2"
   },
   {
     "kind": "prop",
@@ -4510,6 +4842,40 @@
   },
   {
     "kind": "prop",
+    "id": "mortality-curve",
+    "names": {
+      "pt-BR": "curva decrescente de mortalidade infantil",
+      "en": "falling child mortality curve"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "gráfico"
+      ],
+      "en": [
+        "insert",
+        "chart"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "light",
+      "rust"
+    ],
+    "palette": {
+      "light": "#f1dfb9",
+      "rust": "#a75043"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/mortality-curve.webp?v=bb0ea8b504"
+  },
+  {
+    "kind": "prop",
     "id": "mud-map",
     "names": {
       "pt-BR": "mapa de Colino na lama",
@@ -4551,6 +4917,372 @@
     },
     "size": 0.5,
     "thumb": "thumbs/prop/mud-map.webp?v=ed183a0e37"
+  },
+  {
+    "kind": "prop",
+    "id": "page-apple",
+    "names": {
+      "pt-BR": "estudo de uma maçã",
+      "en": "apple study"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "rust",
+      "pink",
+      "green"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "rust": "#a75043",
+      "pink": "#d28b7b",
+      "green": "#647e71"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-apple.webp?v=3ec902ed79"
+  },
+  {
+    "kind": "prop",
+    "id": "page-blood-drops",
+    "names": {
+      "pt-BR": "estudo de gotas de sangue",
+      "en": "blood drop study"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "rust",
+      "pink"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "rust": "#a75043",
+      "pink": "#d28b7b"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-blood-drops.webp?v=5a96c6344e"
+  },
+  {
+    "kind": "prop",
+    "id": "page-branching-tree",
+    "names": {
+      "pt-BR": "esboço de árvore ramificada",
+      "en": "branching tree sketch"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "moss",
+      "green",
+      "brown",
+      "gold"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "moss": "#889565",
+      "green": "#647e71",
+      "brown": "#956648",
+      "gold": "#c99955"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-branching-tree.webp?v=c148f1fb9e"
+  },
+  {
+    "kind": "prop",
+    "id": "page-heart-lungs",
+    "names": {
+      "pt-BR": "estudo do coração e dos pulmões",
+      "en": "heart and lungs study"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "pink",
+      "rust"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "pink": "#d28b7b",
+      "rust": "#a75043"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-heart-lungs.webp?v=d62dcdfa5b"
+  },
+  {
+    "kind": "prop",
+    "id": "page-moldy-bread",
+    "names": {
+      "pt-BR": "estudo de pão embolorado",
+      "en": "moldy bread study"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "brown",
+      "gold",
+      "moss",
+      "green",
+      "sky"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "brown": "#956648",
+      "gold": "#c99955",
+      "moss": "#889565",
+      "green": "#647e71",
+      "sky": "#b6c9c4"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-moldy-bread.webp?v=9df9cd8652"
+  },
+  {
+    "kind": "prop",
+    "id": "page-moon-flag",
+    "names": {
+      "pt-BR": "esboço da Lua com bandeira lisa",
+      "en": "moon sketch with a plain flag"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "rust"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "rust": "#a75043"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-moon-flag.webp?v=a977bd8870"
+  },
+  {
+    "kind": "prop",
+    "id": "page-stretched-clock",
+    "names": {
+      "pt-BR": "relógio de bolso esticado sobre uma régua",
+      "en": "pocket watch stretched over a ruler"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "gold",
+      "rust"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "gold": "#c99955",
+      "rust": "#a75043"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-stretched-clock.webp?v=0d944aeca6"
+  },
+  {
+    "kind": "prop",
+    "id": "page-twisted-ladder",
+    "names": {
+      "pt-BR": "esboço de escada torcida",
+      "en": "twisted ladder sketch"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "insert",
+        "caderno"
+      ],
+      "en": [
+        "insert",
+        "notebook"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "shade",
+      "paper",
+      "ink",
+      "light",
+      "gold",
+      "moss",
+      "rust",
+      "brown"
+    ],
+    "palette": {
+      "edge": "#b79a70",
+      "shade": "#765a4a",
+      "paper": "#dfc99e",
+      "ink": "#403632",
+      "light": "#f1dfb9",
+      "gold": "#c99955",
+      "moss": "#889565",
+      "rust": "#a75043",
+      "brown": "#956648"
+    },
+    "size": 0.32,
+    "thumb": "thumbs/prop/page-twisted-ladder.webp?v=63e05640f4"
   },
   {
     "kind": "prop",

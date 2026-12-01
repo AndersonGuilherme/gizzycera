@@ -1,0 +1,53 @@
+{
+  "id": "page-moldy-bread",
+  "names": {
+    "pt-BR": "estudo de pão embolorado",
+    "en": "moldy bread study"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "caderno"
+    ],
+    "en": [
+      "insert",
+      "notebook"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 130,
+    "y": 294
+  },
+  "cover": {
+    "x": 4,
+    "y": 4,
+    "width": 252,
+    "height": 294
+  },
+  "anchors": {
+    "grip": {
+      "x": 34,
+      "y": 247
+    },
+    "mold": {
+      "x": 150,
+      "y": 160
+    }
+  },
+  "colors": {
+    "edge": "#b79a70",
+    "shade": "#765a4a",
+    "paper": "#dfc99e",
+    "ink": "#403632",
+    "light": "#f1dfb9",
+    "brown": "#956648",
+    "gold": "#c99955",
+    "moss": "#889565",
+    "green": "#647e71",
+    "sky": "#b6c9c4"
+  },
+  "motions": {},
+  "layer": "front"
+}

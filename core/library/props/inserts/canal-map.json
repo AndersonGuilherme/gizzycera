@@ -1,0 +1,51 @@
+{
+  "id": "canal-map",
+  "names": {
+    "pt-BR": "mapa do canal com doze pontos",
+    "en": "canal map with twelve points"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "mapa"
+    ],
+    "en": [
+      "insert",
+      "map"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 175,
+    "y": 262
+  },
+  "cover": {
+    "x": 9,
+    "y": 21,
+    "width": 320,
+    "height": 243
+  },
+  "anchors": {
+    "point-seven": {
+      "x": 262,
+      "y": 107
+    },
+    "outfall": {
+      "x": 277,
+      "y": 94
+    }
+  },
+  "colors": {
+    "edge": "#b79a70",
+    "shade": "#765a4a",
+    "blue": "#517f89",
+    "sky": "#b6c9c4",
+    "brick": "#ab6752",
+    "ink": "#403632",
+    "light": "#f1dfb9",
+    "rust": "#a75043"
+  },
+  "motions": {},
+  "layer": "front"
+}

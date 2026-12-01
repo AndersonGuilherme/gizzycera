@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 264">
+  <g id="axes">
+    <path d="M43 29 V225 H332" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M35 42 L43 29 L51 42" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M319 217 L332 225 L319 233" fill="none" stroke="var(--c-light)" stroke-width="4"/>
+    <path d="M37 66 H43" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M37 105 H43" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M37 144 H43" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M37 183 H43" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M83 225 V232" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M132 225 V232" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M181 225 V232" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M230 225 V232" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+    <path d="M279 225 V232" fill="none" stroke="var(--c-light)" stroke-width="3"/>
+  </g>
+  <g id="curve">
+    <path d="M65 62 C88 69 105 96 127 117 C150 140 163 144 183 155 C203 166 216 174 238 180 Q275 195 311 199" fill="none" stroke="var(--c-light)" stroke-width="9"/>
+    <path d="M65 62 C88 69 105 96 127 117 C150 140 163 144 183 155 C203 166 216 174 238 180 Q275 195 311 199" fill="none" stroke="var(--c-rust)" stroke-width="5"/>
+  </g>
+</svg>

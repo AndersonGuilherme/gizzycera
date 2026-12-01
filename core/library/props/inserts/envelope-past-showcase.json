@@ -1,0 +1,62 @@
+{
+  "id": "envelope-past-showcase",
+  "names": {
+    "pt-BR": "remessa lacrada diante da vitrine",
+    "en": "sealed shipment passing the showcase"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "laboratório"
+    ],
+    "en": [
+      "insert",
+      "laboratory"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 215,
+    "y": 312
+  },
+  "cover": {
+    "x": 14,
+    "y": 38,
+    "width": 384,
+    "height": 276
+  },
+  "anchors": {
+    "grip": {
+      "x": 133,
+      "y": 248
+    },
+    "seal": {
+      "x": 129,
+      "y": 224
+    },
+    "lens": {
+      "x": 295,
+      "y": 146
+    },
+    "parcel": {
+      "x": 179,
+      "y": 278
+    }
+  },
+  "colors": {
+    "slate": "#5c686c",
+    "ink": "#403632",
+    "sky": "#b6c9c4",
+    "blue": "#517f89",
+    "gold": "#c99955",
+    "light": "#f1dfb9",
+    "edge": "#b79a70",
+    "brown": "#956648",
+    "paper": "#dfc99e",
+    "shade": "#765a4a",
+    "rust": "#a75043"
+  },
+  "motions": {},
+  "layer": "front"
+}

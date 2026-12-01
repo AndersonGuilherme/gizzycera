@@ -1,0 +1,52 @@
+{
+  "id": "foundry-facade-1480",
+  "names": {
+    "pt-BR": "fachada da fundição em 1480",
+    "en": "foundry facade in 1480"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "fundição"
+    ],
+    "en": [
+      "insert",
+      "foundry"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 205,
+    "y": 273
+  },
+  "cover": {
+    "x": 23,
+    "y": 29,
+    "width": 363,
+    "height": 246
+  },
+  "anchors": {
+    "sign": {
+      "x": 205,
+      "y": 153
+    },
+    "door": {
+      "x": 205,
+      "y": 247
+    }
+  },
+  "colors": {
+    "brick": "#ab6752",
+    "ink": "#403632",
+    "slate": "#5c686c",
+    "brown": "#956648",
+    "edge": "#b79a70",
+    "shade": "#765a4a",
+    "gold": "#c99955",
+    "sky": "#b6c9c4",
+    "light": "#f1dfb9"
+  },
+  "motions": {},
+  "layer": "front"
+}

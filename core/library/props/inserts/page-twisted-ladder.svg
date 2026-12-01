@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 302">
+  <g id="leaf">
+    <path d="M22 27 Q130 12 232 22 L246 275 Q130 287 24 288 L15 49 Z" fill="var(--c-edge)" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M20 22 Q130 9 235 17 L243 248 L213 279 Q130 287 24 281 L15 46 Z" fill="var(--c-paper)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M213 279 L211 252 L243 248 Z" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M33 38 Q28 151 36 260" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M51 263 Q130 269 190 262" fill="none" stroke="var(--c-edge)" stroke-width="2"/>
+  </g>
+  <g id="rungs">
+    <path d="M91 75 Q133 75 176 69" fill="none" stroke="var(--c-gold)" stroke-width="5"/>
+    <path d="M90 101 Q126 101 163 96" fill="none" stroke="var(--c-moss)" stroke-width="5"/>
+    <path d="M105 124 Q127 124 149 119" fill="none" stroke="var(--c-rust)" stroke-width="5"/>
+    <path d="M149 157 Q130 160 111 157" fill="none" stroke="var(--c-gold)" stroke-width="5"/>
+    <path d="M174 184 Q131 186 88 182" fill="none" stroke="var(--c-moss)" stroke-width="5"/>
+    <path d="M177 212 Q132 213 88 209" fill="none" stroke="var(--c-rust)" stroke-width="5"/>
+    <path d="M161 239 Q131 241 102 238" fill="none" stroke="var(--c-gold)" stroke-width="5"/>
+  </g>
+  <g id="rails">
+    <path d="M92 63 C76 99 96 126 135 147 C173 168 197 192 159 247" fill="none" stroke="var(--c-brown)" stroke-width="8"/>
+    <path d="M179 65 C168 101 157 122 125 145 C97 166 69 193 104 245" fill="none" stroke="var(--c-ink)" stroke-width="8"/>
+    <path d="M91 66 C77 100 100 128 135 145" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M171 176 Q193 201 163 241" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M176 70 Q160 116 137 134" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M98 170 Q78 200 102 239" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  </g>
+</svg>

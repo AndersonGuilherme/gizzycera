@@ -1,0 +1,50 @@
+{
+  "id": "chimney-quarter",
+  "names": {
+    "pt-BR": "quarteirão de chaminés",
+    "en": "chimney quarter"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "fundição"
+    ],
+    "en": [
+      "insert",
+      "foundry"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 180,
+    "y": 251
+  },
+  "cover": {
+    "x": 20,
+    "y": 21,
+    "width": 320,
+    "height": 232
+  },
+  "anchors": {
+    "stack": {
+      "x": 140,
+      "y": 63
+    },
+    "smoke": {
+      "x": 120,
+      "y": 43
+    }
+  },
+  "colors": {
+    "smoke": "#777971",
+    "sky": "#b6c9c4",
+    "brick": "#ab6752",
+    "ink": "#403632",
+    "brown": "#956648",
+    "shade": "#765a4a",
+    "slate": "#5c686c"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "page-apple",
+  "names": {
+    "pt-BR": "estudo de uma maçã",
+    "en": "apple study"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "caderno"
+    ],
+    "en": [
+      "insert",
+      "notebook"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 130,
+    "y": 294
+  },
+  "cover": {
+    "x": 4,
+    "y": 4,
+    "width": 252,
+    "height": 294
+  },
+  "anchors": {
+    "grip": {
+      "x": 34,
+      "y": 247
+    },
+    "tip": {
+      "x": 138,
+      "y": 78
+    },
+    "fruit": {
+      "x": 129,
+      "y": 169
+    }
+  },
+  "colors": {
+    "edge": "#b79a70",
+    "shade": "#765a4a",
+    "paper": "#dfc99e",
+    "ink": "#403632",
+    "light": "#f1dfb9",
+    "rust": "#a75043",
+    "pink": "#d28b7b",
+    "green": "#647e71"
+  },
+  "motions": {},
+  "layer": "front"
+}

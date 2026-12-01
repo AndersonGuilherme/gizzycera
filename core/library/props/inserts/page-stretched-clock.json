@@ -1,0 +1,58 @@
+{
+  "id": "page-stretched-clock",
+  "names": {
+    "pt-BR": "relógio de bolso esticado sobre uma régua",
+    "en": "pocket watch stretched over a ruler"
+  },
+  "group": "inserts",
+  "tags": {
+    "pt-BR": [
+      "insert",
+      "caderno"
+    ],
+    "en": [
+      "insert",
+      "notebook"
+    ]
+  },
+  "size": 0.32,
+  "ground": {
+    "x": 168,
+    "y": 244
+  },
+  "cover": {
+    "x": 4,
+    "y": 4,
+    "width": 328,
+    "height": 244
+  },
+  "anchors": {
+    "grip": {
+      "x": 34,
+      "y": 197
+    },
+    "tip": {
+      "x": 303,
+      "y": 187
+    },
+    "crown": {
+      "x": 49,
+      "y": 118
+    },
+    "watch": {
+      "x": 163,
+      "y": 120
+    }
+  },
+  "colors": {
+    "edge": "#b79a70",
+    "shade": "#765a4a",
+    "paper": "#dfc99e",
+    "ink": "#403632",
+    "light": "#f1dfb9",
+    "gold": "#c99955",
+    "rust": "#a75043"
+  },
+  "motions": {},
+  "layer": "front"
+}

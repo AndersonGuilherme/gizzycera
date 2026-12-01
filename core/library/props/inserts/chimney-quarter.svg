@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270">
+  <g id="smoke">
+    <path d="M136 61 Q132 48 112 48 Q83 48 82 39 Q82 28 61 32 Q68 20 87 25 Q95 28 104 34 Q118 39 135 39 Q155 40 151 60 Z" fill="var(--c-smoke)" stroke="none" stroke-width="3"/>
+    <path d="M285 75 Q287 59 261 57 Q237 56 230 44 Q227 39 213 37 Q241 29 248 43 Q259 46 277 46 Q303 49 303 74 Z" fill="var(--c-smoke)" stroke="none" stroke-width="3"/>
+    <path d="M141 55 Q133 45 113 43" fill="none" stroke="var(--c-sky)" stroke-width="2"/>
+    <path d="M292 69 Q288 56 272 52" fill="none" stroke="var(--c-sky)" stroke-width="2"/>
+  </g>
+  <g id="chimneys">
+    <path d="M57 171 L60 94 H85 L89 171 Z" fill="var(--c-brick)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M56 91 L89 90 V99 H56 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M60 109 H87" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M74 109 V118" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M60 121 H87" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M74 121 V130" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M60 133 H87" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M74 133 V142" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M60 145 H87" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M74 145 V154" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M60 157 H87" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M74 157 V166" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M124 171 L127 65 H157 L161 171 Z" fill="var(--c-brick)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M123 62 L161 61 V70 H123 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M127 80 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 80 V89" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M127 92 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 92 V101" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M127 104 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 104 V113" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M127 116 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 116 V125" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M127 128 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 128 V137" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M127 140 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 140 V149" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M127 152 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 152 V161" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M127 164 H159" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 164 V173" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M202 171 L205 105 H226 L230 171 Z" fill="var(--c-brick)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M201 102 L230 101 V110 H201 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M205 120 H228" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M217 120 V129" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M205 132 H228" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M217 132 V141" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M205 144 H228" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M217 144 V153" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M205 156 H228" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M217 156 V165" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M271 171 L274 79 H306 L310 171 Z" fill="var(--c-brick)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M270 76 L310 75 V84 H270 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M274 94 H308" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M291 94 V103" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M274 106 H308" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M291 106 V115" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M274 118 H308" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M291 118 V127" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M274 130 H308" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M291 130 V139" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M274 142 H308" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M291 142 V151" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M274 154 H308" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M291 154 V163" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+  </g>
+  <g id="roofline">
+    <path d="M25 173 L69 145 L116 173 L151 147 L187 170 L223 143 L261 168 L293 142 L335 171 V248 H25 Z" fill="var(--c-brick)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M25 173 L69 145 L116 173 L151 147 L187 170 L223 143 L261 168 L293 142 L335 171 L317 181 L286 158 L262 183 L219 157 L185 185 L151 163 L114 184 L66 159 L32 185 Z" fill="var(--c-slate)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M31 226 H330" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M31 239 H330" fill="none" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M43 220 V203 Q52 191 61 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M73 220 V203 Q82 191 91 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M128 220 V203 Q137 191 146 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M153 220 V203 Q162 191 171 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M202 220 V203 Q211 191 220 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M227 220 V203 Q236 191 245 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M280 220 V203 Q289 191 298 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M305 220 V203 Q314 191 323 203 V220 Z" fill="var(--c-brown)" stroke="var(--c-ink)" stroke-width="3"/>
+  </g>
+</svg>

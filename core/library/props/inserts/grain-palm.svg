@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 270">
+  <g id="palm">
+    <path d="M30 224 L84 169 Q97 139 103 123 Q107 106 120 108 Q129 110 125 126 L121 151 Q150 144 174 128 L274 46 Q287 36 295 46 Q302 54 291 66 L237 124 L300 79 Q314 70 320 80 Q326 89 313 100 L251 152 L306 126 Q318 120 324 130 Q328 139 316 148 L261 181 L307 163 Q318 158 323 167 Q326 175 314 182 L245 207 Q209 227 155 227 L103 251 Z" fill="var(--c-skin)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M111 173 Q145 161 169 177 Q183 188 193 206" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M156 216 Q127 208 116 193" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M218 172 Q226 153 239 146" fill="none" stroke="var(--c-shade)" stroke-width="3"/>
+    <path d="M24 220 L63 189 L112 241 L87 254 L40 249 Z" fill="var(--c-green)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M40 223 L68 203" fill="none" stroke="var(--c-sky)" stroke-width="3"/>
+    <path d="M53 236 L79 217" fill="none" stroke="var(--c-sky)" stroke-width="3"/>
+    <path d="M68 247 L93 231" fill="none" stroke="var(--c-sky)" stroke-width="3"/>
+  </g>
+  <g id="broad-beans">
+    <path d="M125 160 Q122 150 132 147 Q143 143 148 152 Q155 162 146 167 Q140 171 136 166 Q129 169 125 160 Z" fill="var(--c-moss)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M152 148 Q149 138 159 135 Q170 131 175 140 Q182 150 173 155 Q167 159 163 154 Q156 157 152 148 Z" fill="var(--c-moss)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M172 162 Q169 152 179 149 Q190 145 195 154 Q202 164 193 169 Q187 173 183 168 Q176 171 172 162 Z" fill="var(--c-moss)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M143 184 Q140 174 150 171 Q161 167 166 176 Q173 186 164 191 Q158 195 154 190 Q147 193 143 184 Z" fill="var(--c-moss)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M136 158 L141 156" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M163 146 L168 144" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M182 161 L187 159" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M154 182 L159 180" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  </g>
+  <g id="wheat">
+    <path d="M195 179 Q192 166 211 163 Q215 175 195 179 Z" fill="var(--c-gold)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M212 151 Q209 138 228 135 Q232 147 212 151 Z" fill="var(--c-gold)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M213 195 Q210 182 229 179 Q233 191 213 195 Z" fill="var(--c-gold)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M184 208 Q181 195 200 192 Q204 204 184 208 Z" fill="var(--c-gold)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M231 170 Q228 157 247 154 Q251 166 231 170 Z" fill="var(--c-gold)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M214 172 Q211 159 230 156 Q234 168 214 172 Z" fill="var(--c-gold)" stroke="var(--c-shade)" stroke-width="2"/>
+    <path d="M201 174 L209 168" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M217 147 L225 141" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M219 190 L227 184" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M190 203 L198 197" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M237 165 L245 159" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+    <path d="M220 167 L228 161" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  </g>
+</svg>
