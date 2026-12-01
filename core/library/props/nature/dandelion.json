@@ -1,0 +1,54 @@
+{
+  "id": "dandelion",
+  "names": {
+    "pt-BR": "dente-de-leão",
+    "en": "dandelion"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "planta",
+      "pluma",
+      "semente",
+      "vento"
+    ],
+    "en": [
+      "plant",
+      "fluff",
+      "seed",
+      "wind"
+    ]
+  },
+  "size": 0.26,
+  "ground": {
+    "x": 30,
+    "y": 96
+  },
+  "cover": {
+    "x": 2,
+    "y": 2,
+    "width": 57,
+    "height": 51
+  },
+  "anchors": {
+    "grip": {
+      "x": 31,
+      "y": 82
+    },
+    "tip": {
+      "x": 31,
+      "y": 27
+    }
+  },
+  "colors": {
+    "stem": "#7fa267",
+    "leaf": "#8dab72",
+    "fluff": "#f4efdb",
+    "cream": "#e0d3b2"
+  },
+  "motions": {
+    "sway": {}
+  },
+  "layer": "front",
+  "wind": "sway"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "kite-strings-knot",
+  "names": {
+    "pt-BR": "nó de pipas",
+    "en": "tangle of kites"
+  },
+  "group": "toys",
+  "tags": {
+    "pt-BR": [
+      "pipa",
+      "linha",
+      "nó",
+      "céu"
+    ],
+    "en": [
+      "kite",
+      "string",
+      "tangle",
+      "sky"
+    ]
+  },
+  "size": 0.95,
+  "ground": {
+    "x": 105,
+    "y": 99
+  },
+  "cover": {
+    "x": 5,
+    "y": 4,
+    "width": 201,
+    "height": 70
+  },
+  "anchors": {
+    "knot": {
+      "x": 105,
+      "y": 80
+    }
+  },
+  "colors": {
+    "rose": "#df889e",
+    "gold": "#eac273",
+    "teal": "#79bbae",
+    "paper": "#f7e6c9",
+    "string": "#e7d9be"
+  },
+  "motions": {
+    "sway": {}
+  },
+  "layer": "behind",
+  "pivot": {
+    "x": 105,
+    "y": 45
+  }
+}

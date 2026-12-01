@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 60">
+  <path d="M20 8 C33 1 60 0 63 25" fill="none" stroke="var(--c-thread)" stroke-width="1.7"/>
+  <path d="M17 18 Q48 23 80 18 L80 50 Q47 57 17 50 Z" fill="var(--c-wood)"/>
+  <path d="M28 20 Q49 24 70 20 L70 49 Q49 52 28 48 Z" fill="var(--c-thread)"/>
+  <path d="M31 21 Q39 35 34 49" fill="none" stroke="var(--c-shade)" opacity="0.55" stroke-width="1.5"/>
+  <path d="M38 22 Q45 35 41 50" fill="none" stroke="var(--c-shade)" opacity="0.55" stroke-width="1.5"/>
+  <path d="M45 23 Q52 35 48 50" fill="none" stroke="var(--c-shade)" opacity="0.55" stroke-width="1.5"/>
+  <path d="M52 23 Q59 35 55 50" fill="none" stroke="var(--c-shade)" opacity="0.55" stroke-width="1.5"/>
+  <path d="M59 22 Q66 35 62 50" fill="none" stroke="var(--c-shade)" opacity="0.55" stroke-width="1.5"/>
+  <path d="M66 21 Q72 34 68 49" fill="none" stroke="var(--c-shade)" opacity="0.55" stroke-width="1.5"/>
+  <ellipse cx="18" cy="34" rx="9" ry="24" fill="var(--c-rim)"/>
+  <ellipse cx="80" cy="34" rx="9" ry="24" fill="var(--c-rim)"/>
+  <ellipse cx="82" cy="33" rx="3.6" ry="9" fill="var(--c-shade)"/>
+  <path d="M76 15 Q70 30 75 45" fill="none" stroke="var(--c-wood)" stroke-width="1.8"/>
+</svg>

@@ -1797,6 +1797,340 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     }
   },
   {
+    "id": "dandelion",
+    "names": {
+      "pt-BR": "dente-de-leão",
+      "en": "dandelion"
+    },
+    "group": "nature",
+    "tags": {
+      "pt-BR": [
+        "planta",
+        "pluma",
+        "semente",
+        "vento"
+      ],
+      "en": [
+        "plant",
+        "fluff",
+        "seed",
+        "wind"
+      ]
+    },
+    "size": 0.26,
+    "ground": {
+      "x": 30,
+      "y": 96
+    },
+    "cover": {
+      "x": 2,
+      "y": 2,
+      "width": 57,
+      "height": 51
+    },
+    "anchors": {
+      "grip": {
+        "x": 31,
+        "y": 82
+      },
+      "tip": {
+        "x": 31,
+        "y": 27
+      }
+    },
+    "colors": {
+      "stem": "#7fa267",
+      "leaf": "#8dab72",
+      "fluff": "#f4efdb",
+      "cream": "#e0d3b2"
+    },
+    "motions": {
+      "sway": {}
+    },
+    "wind": "sway",
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 62,
+      "height": 98
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M31,29 C36,52 27,69 30,96",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "stem"
+            },
+            "width": 4
+          }
+        },
+        {
+          "d": "M30,84 C22.67,82.67 14.33,75.67 5,63 L13,67 L12,61 L20,68 L21,65 C26.33,69.67 29.33,76 30,84 Z",
+          "fill": {
+            "slot": "leaf"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M30,90 C33.33,83.33 36.33,79.33 39,78 L37,75 L44,73 L42,70 L56,62 C52,77.33 43.33,86.67 30,90 Z",
+          "fill": {
+            "slot": "leaf"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M29,83 L13,70",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "stem"
+            },
+            "width": 1.3
+          }
+        },
+        {
+          "d": "M31,89 L49,72",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "stem"
+            },
+            "width": 1.3
+          }
+        },
+        {
+          "d": "M31,30 L7,27",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L12,14",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L24,7",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L38,8",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L49,16",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L54,29",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L48,41",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L37,47",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L24,47",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M31,30 L13,40",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cream"
+            },
+            "width": 1.1
+          }
+        },
+        {
+          "d": "M12,27 C12,29.76 9.76,32 7,32 C4.24,32 2,29.76 2,27 C2,24.24 4.24,22 7,22 C9.76,22 12,24.24 12,27 Z",
+          "fill": {
+            "slot": "cream"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M17.5,14 C17.5,17.04 15.04,19.5 12,19.5 C8.96,19.5 6.5,17.04 6.5,14 C6.5,10.96 8.96,8.5 12,8.5 C15.04,8.5 17.5,10.96 17.5,14 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M29.5,7 C29.5,10.04 27.04,12.5 24,12.5 C20.96,12.5 18.5,10.04 18.5,7 C18.5,3.96 20.96,1.5 24,1.5 C27.04,1.5 29.5,3.96 29.5,7 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M43,8 C43,10.76 40.76,13 38,13 C35.24,13 33,10.76 33,8 C33,5.24 35.24,3 38,3 C40.76,3 43,5.24 43,8 Z",
+          "fill": {
+            "slot": "cream"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M55,16 C55,19.31 52.31,22 49,22 C45.69,22 43,19.31 43,16 C43,12.69 45.69,10 49,10 C52.31,10 55,12.69 55,16 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M59,29 C59,31.76 56.76,34 54,34 C51.24,34 49,31.76 49,29 C49,26.24 51.24,24 54,24 C56.76,24 59,26.24 59,29 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M53.5,41 C53.5,44.04 51.04,46.5 48,46.5 C44.96,46.5 42.5,44.04 42.5,41 C42.5,37.96 44.96,35.5 48,35.5 C51.04,35.5 53.5,37.96 53.5,41 Z",
+          "fill": {
+            "slot": "cream"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M42,47 C42,49.76 39.76,52 37,52 C34.24,52 32,49.76 32,47 C32,44.24 34.24,42 37,42 C39.76,42 42,44.24 42,47 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M29.5,47 C29.5,50.04 27.04,52.5 24,52.5 C20.96,52.5 18.5,50.04 18.5,47 C18.5,43.96 20.96,41.5 24,41.5 C27.04,41.5 29.5,43.96 29.5,47 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M18,40 C18,42.76 15.76,45 13,45 C10.24,45 8,42.76 8,40 C8,37.24 10.24,35 13,35 C15.76,35 18,37.24 18,40 Z",
+          "fill": {
+            "slot": "cream"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M27.5,22 C27.5,25.04 25.04,27.5 22,27.5 C18.96,27.5 16.5,25.04 16.5,22 C16.5,18.96 18.96,16.5 22,16.5 C25.04,16.5 27.5,18.96 27.5,22 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M42,20 C42,22.76 39.76,25 37,25 C34.24,25 32,22.76 32,20 C32,17.24 34.24,15 37,15 C39.76,15 42,17.24 42,20 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M48,31 C48,33.76 45.76,36 43,36 C40.24,36 38,33.76 38,31 C38,28.24 40.24,26 43,26 C45.76,26 48,28.24 48,31 Z",
+          "fill": {
+            "slot": "cream"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M34.5,37 C34.5,40.04 32.04,42.5 29,42.5 C25.96,42.5 23.5,40.04 23.5,37 C23.5,33.96 25.96,31.5 29,31.5 C32.04,31.5 34.5,33.96 34.5,37 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M21.5,31 C21.5,33.49 19.49,35.5 17,35.5 C14.51,35.5 12.5,33.49 12.5,31 C12.5,28.51 14.51,26.5 17,26.5 C19.49,26.5 21.5,28.51 21.5,31 Z",
+          "fill": {
+            "slot": "fluff"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M36,28 C36,30.76 33.76,33 31,33 C28.24,33 26,30.76 26,28 C26,25.24 28.24,23 31,23 C33.76,23 36,25.24 36,28 Z",
+          "fill": {
+            "slot": "cream"
+          },
+          "chalk": true
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
     "id": "door",
     "names": {
       "pt-BR": "porta",
@@ -1993,6 +2327,129 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
           "parts": []
         }
       ]
+    }
+  },
+  {
+    "id": "festival-ribbon",
+    "names": {
+      "pt-BR": "fita de festa caída",
+      "en": "fallen festival bunting"
+    },
+    "group": "home",
+    "tags": {
+      "pt-BR": [
+        "festa",
+        "fita",
+        "bandeirinha",
+        "decoração"
+      ],
+      "en": [
+        "party",
+        "ribbon",
+        "bunting",
+        "decoration"
+      ]
+    },
+    "size": 0.1,
+    "ground": {
+      "x": 57,
+      "y": 33
+    },
+    "cover": {
+      "x": 17,
+      "y": 6,
+      "width": 78,
+      "height": 25
+    },
+    "anchors": {
+      "grip": {
+        "x": 12,
+        "y": 13
+      }
+    },
+    "colors": {
+      "cord": "#ead7ae",
+      "rose": "#d78a9e",
+      "gold": "#e7bc73",
+      "mint": "#87b5a4"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 114,
+      "height": 36
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M3,16 C20,5 38,13 52,15 C72,19 84,3 110,15",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cord"
+            },
+            "width": 2
+          }
+        },
+        {
+          "d": "M17,11 C25.67,9.67 34,10.67 42,14 C36,16.67 31.67,20.67 29,26 C23.67,22.67 19.67,17.67 17,11 Z",
+          "fill": {
+            "slot": "rose"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M43,14 C51,16.67 59,17 67,15 C62.33,20.33 59,25.67 57,31 C51,27.67 46.33,22 43,14 Z",
+          "fill": {
+            "slot": "gold"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M71,14 C78.33,10.67 86.33,9.67 95,11 C94.33,16.33 91.67,21 87,25 C83,20.33 77.67,16.67 71,14 Z",
+          "fill": {
+            "slot": "mint"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M21,13 C23,16.33 25.67,19 29,21",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cord"
+            },
+            "width": 1.3
+          }
+        },
+        {
+          "d": "M48,17 C50,21 52.67,24 56,26",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cord"
+            },
+            "width": 1.3
+          }
+        },
+        {
+          "d": "M77,15 C81,16.33 84.67,18.33 88,21",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "cord"
+            },
+            "width": 1.3
+          }
+        }
+      ],
+      "parts": []
     }
   },
   {
@@ -2453,6 +2910,626 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
           "parts": []
         }
       ]
+    }
+  },
+  {
+    "id": "kite-line",
+    "names": {
+      "pt-BR": "pipa com linha",
+      "en": "kite with string"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "vento",
+        "papagaio",
+        "céu",
+        "linha",
+        "barbante"
+      ],
+      "en": [
+        "toy",
+        "wind",
+        "sky",
+        "string",
+        "line"
+      ]
+    },
+    "size": 0.45,
+    "ground": {
+      "x": 32,
+      "y": 108
+    },
+    "pivot": {
+      "x": 32,
+      "y": 34
+    },
+    "cover": {
+      "x": 4,
+      "y": 2,
+      "width": 56,
+      "height": 62
+    },
+    "anchors": {
+      "grip": {
+        "x": 32,
+        "y": 34
+      },
+      "top": {
+        "x": 32,
+        "y": 2
+      },
+      "line": {
+        "x": 13,
+        "y": 107
+      }
+    },
+    "colors": {
+      "main": "#7a5cc7",
+      "accent": "#f6e7c8",
+      "tail": "#e8553f",
+      "string": "#e7d9be"
+    },
+    "motions": {
+      "flutter": {
+        "parts": [
+          "tail"
+        ]
+      },
+      "sway": {}
+    },
+    "wind": "flutter",
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 110
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M32,34 C28,63 13,79 13,107",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 1.6
+          }
+        },
+        {
+          "d": "M32,2 C42.67,8.67 52,16.67 60,26 C52,39.33 42.67,52 32,64 C21.33,52 12,39.33 4,26 C12,16.67 21.33,8.67 32,2 Z",
+          "fill": {
+            "slot": "main"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M32,2 C42.67,8.67 52,16.67 60,26 L32,26 L32,2 Z",
+          "fill": {
+            "slot": "accent"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M32,26 L32,64 C21.33,52 12,39.33 4,26 L32,26 Z",
+          "fill": {
+            "slot": "accent"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M32,4 L32,62",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#f3efe2"
+            },
+            "width": 1.4
+          }
+        },
+        {
+          "d": "M6,26 L58,26",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "color": "#f3efe2"
+            },
+            "width": 1.4
+          }
+        },
+        {
+          "d": "M60,26 C52,39.33 42.67,52 32,64 C41.33,50.67 48.67,38.67 54,28 L60,26 Z",
+          "fill": {
+            "color": "#000000"
+          },
+          "chalk": false,
+          "opacity": 0.15
+        }
+      ],
+      "parts": [
+        {
+          "id": "tail",
+          "pivot": {
+            "x": 32,
+            "y": 64
+          },
+          "shapes": [
+            {
+              "d": "M32,64 C40,72 24,80 32,88 C40,96 26,102 32,108",
+              "fill": "none",
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "color": "#f3efe2"
+                },
+                "width": 1.4
+              }
+            },
+            {
+              "d": "M32,76 L23,71 L23,81 L32,76 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M32,76 L41,71 L41,81 L32,76 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M33,98 L24,93 L24,103 L33,98 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            },
+            {
+              "d": "M33,98 L42,93 L42,103 L33,98 Z",
+              "fill": {
+                "slot": "tail"
+              },
+              "chalk": true
+            }
+          ],
+          "parts": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "kite-reel",
+    "names": {
+      "pt-BR": "carretel de pipa",
+      "en": "kite reel"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "pipa",
+        "linha"
+      ],
+      "en": [
+        "toy",
+        "kite",
+        "string"
+      ]
+    },
+    "size": 0.2,
+    "ground": {
+      "x": 49,
+      "y": 58
+    },
+    "cover": {
+      "x": 9,
+      "y": 10,
+      "width": 80,
+      "height": 48
+    },
+    "anchors": {
+      "grip": {
+        "x": 49,
+        "y": 42
+      },
+      "line": {
+        "x": 20,
+        "y": 8
+      }
+    },
+    "colors": {
+      "wood": "#c88c61",
+      "rim": "#e1ab79",
+      "thread": "#f0dcb1",
+      "shade": "#976749"
+    },
+    "motions": {},
+    "layer": "front",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 98,
+      "height": 60
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M20,8 C33,1 60,0 63,25",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "thread"
+            },
+            "width": 1.7
+          }
+        },
+        {
+          "d": "M17,18 C37.67,21.33 58.67,21.33 80,18 L80,50 C58,54.67 37,54.67 17,50 L17,18 Z",
+          "fill": {
+            "slot": "wood"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M28,20 C42,22.67 56,22.67 70,20 L70,49 C56,51 42,50.67 28,48 L28,20 Z",
+          "fill": {
+            "slot": "thread"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M31,21 C36.33,30.33 37.33,39.67 34,49",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "shade"
+            },
+            "width": 1.5
+          },
+          "opacity": 0.55
+        },
+        {
+          "d": "M38,22 C42.67,30.67 43.67,40 41,50",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "shade"
+            },
+            "width": 1.5
+          },
+          "opacity": 0.55
+        },
+        {
+          "d": "M45,23 C49.67,31 50.67,40 48,50",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "shade"
+            },
+            "width": 1.5
+          },
+          "opacity": 0.55
+        },
+        {
+          "d": "M52,23 C56.67,31 57.67,40 55,50",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "shade"
+            },
+            "width": 1.5
+          },
+          "opacity": 0.55
+        },
+        {
+          "d": "M59,22 C63.67,30.67 64.67,40 62,50",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "shade"
+            },
+            "width": 1.5
+          },
+          "opacity": 0.55
+        },
+        {
+          "d": "M66,21 C70,29.67 70.67,39 68,49",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "shade"
+            },
+            "width": 1.5
+          },
+          "opacity": 0.55
+        },
+        {
+          "d": "M27,34 C27,47.26 22.97,58 18,58 C13.03,58 9,47.26 9,34 C9,20.74 13.03,10 18,10 C22.97,10 27,20.74 27,34 Z",
+          "fill": {
+            "slot": "rim"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M89,34 C89,47.26 84.97,58 80,58 C75.03,58 71,47.26 71,34 C71,20.74 75.03,10 80,10 C84.97,10 89,20.74 89,34 Z",
+          "fill": {
+            "slot": "rim"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M85.6,33 C85.6,37.97 83.99,42 82,42 C80.01,42 78.4,37.97 78.4,33 C78.4,28.03 80.01,24 82,24 C83.99,24 85.6,28.03 85.6,33 Z",
+          "fill": {
+            "slot": "shade"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M76,15 C72,25 71.67,35 75,45",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "wood"
+            },
+            "width": 1.8
+          }
+        }
+      ],
+      "parts": []
+    }
+  },
+  {
+    "id": "kite-strings-knot",
+    "names": {
+      "pt-BR": "nó de pipas",
+      "en": "tangle of kites"
+    },
+    "group": "toys",
+    "tags": {
+      "pt-BR": [
+        "pipa",
+        "linha",
+        "nó",
+        "céu"
+      ],
+      "en": [
+        "kite",
+        "string",
+        "tangle",
+        "sky"
+      ]
+    },
+    "size": 0.95,
+    "ground": {
+      "x": 105,
+      "y": 99
+    },
+    "pivot": {
+      "x": 105,
+      "y": 45
+    },
+    "cover": {
+      "x": 5,
+      "y": 4,
+      "width": 201,
+      "height": 70
+    },
+    "anchors": {
+      "knot": {
+        "x": 105,
+        "y": 80
+      }
+    },
+    "colors": {
+      "rose": "#df889e",
+      "gold": "#eac273",
+      "teal": "#79bbae",
+      "paper": "#f7e6c9",
+      "string": "#e7d9be"
+    },
+    "motions": {
+      "sway": {}
+    },
+    "layer": "behind",
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 210,
+      "height": 138
+    },
+    "art": {
+      "shapes": [
+        {
+          "d": "M43,34 C52.33,62.67 74.33,79.33 109,84 C143,89 126,60 102,76 C80,90 124,103 146,129",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2
+          }
+        },
+        {
+          "d": "M95,30 C89,48 90.33,64.67 99,80 C112,101 142,73 112,71 C88,68 85,97 66,120",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2
+          }
+        },
+        {
+          "d": "M172,52 C156,60 136.67,70 114,82 C85,103 68,67 95,69 C115,71 111,98 113,135",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2
+          }
+        },
+        {
+          "d": "M32,8 C45.33,10.67 59,15.67 73,23 C64.33,38.33 55,51 45,61 C29,55 15.67,47.33 5,38 C11.67,26 20.67,16 32,8 Z",
+          "fill": {
+            "slot": "rose"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M32,8 L38,30 L73,23 C59,15.67 45.33,10.67 32,8 Z",
+          "fill": {
+            "slot": "paper"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M38,30 L45,61 C29,55 15.67,47.33 5,38 L38,30 Z",
+          "fill": {
+            "slot": "paper"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M99,4 C109.67,10 119.67,18 129,28 C119,40.67 107.67,50.67 95,58 C84.33,48 75.67,37 69,25 C77.67,16.33 87.67,9.33 99,4 Z",
+          "fill": {
+            "slot": "gold"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M99,4 L98,26 L69,25 C77.67,16.33 87.67,9.33 99,4 Z",
+          "fill": {
+            "slot": "paper"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M98,26 L95,58 C107.67,50.67 119,40.67 129,28 L98,26 Z",
+          "fill": {
+            "slot": "paper"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M180,20 C190,28 198.33,38.33 205,51 C192.33,60.33 177.67,67.67 161,73 C155,61 148.67,49.33 142,38 C154,30.67 166.67,24.67 180,20 Z",
+          "fill": {
+            "slot": "teal"
+          },
+          "chalk": true
+        },
+        {
+          "d": "M180,20 L171,44 L205,51 C198.33,38.33 190,28 180,20 Z",
+          "fill": {
+            "slot": "paper"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M171,44 L161,73 C155,61 148.67,49.33 142,38 L171,44 Z",
+          "fill": {
+            "slot": "paper"
+          },
+          "chalk": false
+        },
+        {
+          "d": "M32,10 L45,58",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "paper"
+            },
+            "width": 1.2
+          }
+        },
+        {
+          "d": "M8,37 L70,24",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "paper"
+            },
+            "width": 1.2
+          }
+        },
+        {
+          "d": "M99,6 L95,55",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "paper"
+            },
+            "width": 1.2
+          }
+        },
+        {
+          "d": "M72,25 L126,28",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "paper"
+            },
+            "width": 1.2
+          }
+        },
+        {
+          "d": "M179,22 L162,70",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "paper"
+            },
+            "width": 1.2
+          }
+        },
+        {
+          "d": "M145,39 L202,51",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "paper"
+            },
+            "width": 1.2
+          }
+        },
+        {
+          "d": "M101,77 C105,73 109.33,73 114,77 C117.33,81.67 116.67,85 112,87 C105.33,89 101.33,87.33 100,82 L101,77 Z",
+          "fill": "none",
+          "chalk": true,
+          "stroke": {
+            "paint": {
+              "slot": "string"
+            },
+            "width": 2
+          }
+        }
+      ],
+      "parts": []
     }
   },
   {

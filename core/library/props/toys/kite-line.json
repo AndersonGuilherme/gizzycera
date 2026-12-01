@@ -1,0 +1,70 @@
+{
+  "id": "kite-line",
+  "names": {
+    "pt-BR": "pipa com linha",
+    "en": "kite with string"
+  },
+  "group": "toys",
+  "tags": {
+    "pt-BR": [
+      "brinquedo",
+      "vento",
+      "papagaio",
+      "céu",
+      "linha",
+      "barbante"
+    ],
+    "en": [
+      "toy",
+      "wind",
+      "sky",
+      "string",
+      "line"
+    ]
+  },
+  "size": 0.45,
+  "ground": {
+    "x": 32,
+    "y": 108
+  },
+  "pivot": {
+    "x": 32,
+    "y": 34
+  },
+  "cover": {
+    "x": 4,
+    "y": 2,
+    "width": 56,
+    "height": 62
+  },
+  "anchors": {
+    "grip": {
+      "x": 32,
+      "y": 34
+    },
+    "top": {
+      "x": 32,
+      "y": 2
+    },
+    "line": {
+      "x": 13,
+      "y": 107
+    }
+  },
+  "colors": {
+    "main": "#7a5cc7",
+    "accent": "#f6e7c8",
+    "tail": "#e8553f",
+    "string": "#e7d9be"
+  },
+  "motions": {
+    "flutter": {
+      "parts": [
+        "tail"
+      ]
+    },
+    "sway": {}
+  },
+  "wind": "flutter",
+  "layer": "front"
+}

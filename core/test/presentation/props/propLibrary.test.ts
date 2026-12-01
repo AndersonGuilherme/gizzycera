@@ -35,11 +35,11 @@ test('the ball is in the library, found by id', () => {
   assert.equal(propAsset('no-such-thing'), undefined);
 });
 
-for (const batch of ['a', 'b']) {
+for (const [batch, count] of Object.entries({ a: 13, b: 13, fofo: 5 })) {
   test(`every id of the objects batch ${batch.toUpperCase()} sheet is in the library`, async () => {
     const sheet = JSON.parse(await readFile(fileURLToPath(new URL(`../../../library/sheets/objects-${batch}.json`, import.meta.url)), 'utf8')) as { ids: string[] };
     const ids = new Set(PROP_ASSETS.map(({ id }) => id));
-    assert.equal(sheet.ids.length, 13);
+    assert.equal(sheet.ids.length, count);
     sheet.ids.forEach((id) => assert.ok(ids.has(id), id));
   });
 }
@@ -54,7 +54,7 @@ test('a kite on the floor stands on the bottom of its drawing, and sways (held o
 });
 
 test('the umbrella, the kite and the balloon cover faces only with their canopy, sail and ball, not with a shaft or string', () => {
-  for (const id of ['umbrella', 'kite', 'balloon']) {
+  for (const id of ['umbrella', 'kite', 'kite-line', 'balloon']) {
     const { cover, viewBox } = propAsset(id)!;
     assert.ok(cover && cover.height < viewBox.height * 0.7, id);
   }

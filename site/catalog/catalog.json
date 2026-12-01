@@ -1907,6 +1907,48 @@
   },
   {
     "kind": "prop",
+    "id": "festival-ribbon",
+    "names": {
+      "pt-BR": "fita de festa caída",
+      "en": "fallen festival bunting"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "festa",
+        "fita",
+        "bandeirinha",
+        "decoração"
+      ],
+      "en": [
+        "party",
+        "ribbon",
+        "bunting",
+        "decoration"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "cord",
+      "rose",
+      "gold",
+      "mint"
+    ],
+    "palette": {
+      "cord": "#ead7ae",
+      "rose": "#d78a9e",
+      "gold": "#e7bc73",
+      "mint": "#87b5a4"
+    },
+    "size": 0.1,
+    "thumb": "thumbs/prop/festival-ribbon.webp?v=a2272b9d60"
+  },
+  {
+    "kind": "prop",
     "id": "lamp",
     "names": {
       "pt-BR": "abajur",
@@ -2102,6 +2144,50 @@
     },
     "size": 0.45,
     "thumb": "thumbs/prop/bush.webp?v=1a0248b0aa"
+  },
+  {
+    "kind": "prop",
+    "id": "dandelion",
+    "names": {
+      "pt-BR": "dente-de-leão",
+      "en": "dandelion"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "planta",
+        "pluma",
+        "semente",
+        "vento"
+      ],
+      "en": [
+        "plant",
+        "fluff",
+        "seed",
+        "wind"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "stem",
+      "leaf",
+      "fluff",
+      "cream"
+    ],
+    "palette": {
+      "stem": "#7fa267",
+      "leaf": "#8dab72",
+      "fluff": "#f4efdb",
+      "cream": "#e0d3b2"
+    },
+    "size": 0.26,
+    "thumb": "thumbs/prop/dandelion.webp?v=256b4d9d3a"
   },
   {
     "kind": "prop",
@@ -2584,6 +2670,140 @@
     },
     "size": 0.45,
     "thumb": "thumbs/prop/kite.webp?v=58a9aa07bc"
+  },
+  {
+    "kind": "prop",
+    "id": "kite-line",
+    "names": {
+      "pt-BR": "pipa com linha",
+      "en": "kite with string"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "vento",
+        "papagaio",
+        "céu",
+        "linha",
+        "barbante"
+      ],
+      "en": [
+        "toy",
+        "wind",
+        "sky",
+        "string",
+        "line"
+      ]
+    },
+    "motions": [
+      "flutter",
+      "sway"
+    ],
+    "colors": [
+      "main",
+      "accent",
+      "tail",
+      "string"
+    ],
+    "palette": {
+      "main": "#7a5cc7",
+      "accent": "#f6e7c8",
+      "tail": "#e8553f",
+      "string": "#e7d9be"
+    },
+    "size": 0.45,
+    "thumb": "thumbs/prop/kite-line.webp?v=7a6d3a5711"
+  },
+  {
+    "kind": "prop",
+    "id": "kite-reel",
+    "names": {
+      "pt-BR": "carretel de pipa",
+      "en": "kite reel"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "brinquedo",
+        "pipa",
+        "linha"
+      ],
+      "en": [
+        "toy",
+        "kite",
+        "string"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wood",
+      "rim",
+      "thread",
+      "shade"
+    ],
+    "palette": {
+      "wood": "#c88c61",
+      "rim": "#e1ab79",
+      "thread": "#f0dcb1",
+      "shade": "#976749"
+    },
+    "size": 0.2,
+    "thumb": "thumbs/prop/kite-reel.webp?v=040ad6ed1c"
+  },
+  {
+    "kind": "prop",
+    "id": "kite-strings-knot",
+    "names": {
+      "pt-BR": "nó de pipas",
+      "en": "tangle of kites"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "pipa",
+        "linha",
+        "nó",
+        "céu"
+      ],
+      "en": [
+        "kite",
+        "string",
+        "tangle",
+        "sky"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "rose",
+      "gold",
+      "teal",
+      "paper",
+      "string"
+    ],
+    "palette": {
+      "rose": "#df889e",
+      "gold": "#eac273",
+      "teal": "#79bbae",
+      "paper": "#f7e6c9",
+      "string": "#e7d9be"
+    },
+    "size": 0.95,
+    "thumb": "thumbs/prop/kite-strings-knot.webp?v=337551d2de"
   },
   {
     "kind": "prop",
