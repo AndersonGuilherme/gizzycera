@@ -60,4 +60,7 @@ export type Vocabulary = Readonly<{
   /** The named shots a line can ask (`wide`…`reaction`) and the cut paces of a project (`calm`, `lively`, `tv`). */
   shotTypes: readonly string[];
   pacings: readonly string[];
+  /** The background crowds of a scenario (`classroom`…`festival`) and their moods (`calm`, `sad`, `cheering`). */
+  crowdPresets: readonly string[];
+  crowdMoods: readonly string[];
 }>;

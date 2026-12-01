@@ -476,5 +476,17 @@
   "bodyAnchor.hand-left": "mão esquerda",
   "bodyAnchor.hand-right": "mão direita",
   "bodyAnchor.belly": "barriga",
-  "bodyAnchor.back": "costas"
+  "bodyAnchor.back": "costas",
+  "editor.crowd": "Multidão ao fundo",
+  "editor.crowdNone": "nenhuma",
+  "editor.crowdMood": "Humor da multidão",
+  "editor.crowdDensity": "Quantidade de figurantes",
+  "crowd.classroom": "sala de aula",
+  "crowd.audience": "plateia",
+  "crowd.bus": "ônibus",
+  "crowd.street": "rua",
+  "crowd.festival": "festa ao ar livre",
+  "crowdMood.calm": "calma",
+  "crowdMood.sad": "triste",
+  "crowdMood.cheering": "festejando"
 }

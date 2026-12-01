@@ -15,6 +15,7 @@ test('the editor vocabulary comes from the domain lists', () => {
   assert.deepEqual(vocabulary.touchKinds, ['tickle', 'poke', 'touch', 'pat']);
   assert.ok(vocabulary.bodyAnchors.includes('head-top'));
   assert.deepEqual([vocabulary.shotTypes, vocabulary.pacings], [['wide', 'close', 'medium', 'two', 'insert', 'reaction'], ['calm', 'lively', 'tv']]);
+  assert.deepEqual([vocabulary.crowdPresets, vocabulary.crowdMoods], [['classroom', 'audience', 'bus', 'street', 'festival'], ['calm', 'sad', 'cheering']]);
 });
 
 test('the rigs whose characters have hands (to hold, give and throw): the people, not the animal body plans', () => {

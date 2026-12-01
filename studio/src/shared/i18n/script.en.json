@@ -476,5 +476,17 @@
   "bodyAnchor.hand-left": "left hand",
   "bodyAnchor.hand-right": "right hand",
   "bodyAnchor.belly": "belly",
-  "bodyAnchor.back": "back"
+  "bodyAnchor.back": "back",
+  "editor.crowd": "Background crowd",
+  "editor.crowdNone": "none",
+  "editor.crowdMood": "Crowd mood",
+  "editor.crowdDensity": "How many extras",
+  "crowd.classroom": "classroom",
+  "crowd.audience": "audience",
+  "crowd.bus": "bus",
+  "crowd.street": "street",
+  "crowd.festival": "outdoor festival",
+  "crowdMood.calm": "calm",
+  "crowdMood.sad": "sad",
+  "crowdMood.cheering": "cheering"
 }

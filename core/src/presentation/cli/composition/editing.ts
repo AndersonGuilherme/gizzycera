@@ -2,6 +2,7 @@
 import type { Problem } from '../../../application/ports/ProjectError.ts';
 import { safeMoveMinimums, type MoveMinimum } from '../../../application/use-cases/check/elementMotionRules.ts';
 import { EXPRESSIONS, POSES } from '../../../domain/cast/PoseAndExpression.ts';
+import { CROWD_MOODS, CROWD_PRESETS } from '../../../domain/crowd/CrowdPresets.ts';
 import { VECTOR_BACKGROUNDS } from '../../../domain/scenario/BackgroundSource.ts';
 import { CARD_VARIANTS, TERMINAL_TONES } from '../../../domain/script/LessonScenes.ts';
 import { GAZES, SOUND_EFFECTS } from '../../../domain/script/Line.ts';
@@ -23,7 +24,7 @@ export function scriptVocabulary() {
     poses: POSES, expressions: EXPRESSIONS, looks: GAZES, sounds: SOUND_EFFECTS, sceneTypes: SCENE_TYPES, backgrounds: VECTOR_BACKGROUNDS,
     positions: NAMED_POSITIONS, directions: DIRECTIONS, cameraMoves: MOVE_TYPES, effects: EFFECT_TYPES, cardVariants: CARD_VARIANTS, terminalTones: TERMINAL_TONES,
     elementPositions: ELEMENT_POSITIONS, paths: PATH_KINDS, lights: LIGHTS, propLayers: PROP_LAYERS, windSides: WIND_SIDES,
-    touchKinds: TOUCH_KINDS, bodyAnchors: BODY_ANCHORS, shotTypes: SHOT_TYPES, pacings: PACINGS,
+    touchKinds: TOUCH_KINDS, bodyAnchors: BODY_ANCHORS, shotTypes: SHOT_TYPES, pacings: PACINGS, crowdPresets: CROWD_PRESETS, crowdMoods: CROWD_MOODS,
   } as const;
 }
 
