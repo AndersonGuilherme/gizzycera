@@ -131,6 +131,10 @@ const EN = {
   'dl.unsigned': 'The installers <b>are not signed yet</b>, so your system warns you the first time. That is expected.',
   'dl.readme': 'Step by step in the README, Install section',
   'dl.all': 'All versions',
+  'social.title': 'Follow Gizzycera',
+  'social.yt': 'Gizzycera on YouTube',
+  'social.ig': 'Gizzycera on Instagram',
+  'social.tt': 'Gizzycera on TikTok',
   'footer.text': 'Open source under the MIT license. Videos are rendered with <a class="link" href="https://www.remotion.dev/license" rel="noopener">Remotion</a>, free for individuals and companies of up to 3 people.',
 };
 

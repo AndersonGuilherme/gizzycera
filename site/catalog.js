@@ -25,6 +25,10 @@ const EN = {
   'cat.searchHint': 'kite, cat, rain, robot…',
   'cat.group': 'Group or era',
   'cat.kind': 'Type',
+  'social.title': 'Follow Gizzycera',
+  'social.yt': 'Gizzycera on YouTube',
+  'social.ig': 'Gizzycera on Instagram',
+  'social.tt': 'Gizzycera on TikTok',
   'cat.footer': 'Open source under the MIT license. The catalog is generated from Gizzycera’s own library.',
 };
 

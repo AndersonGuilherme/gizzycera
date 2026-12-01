@@ -526,3 +526,11 @@ a { color: inherit; }
 
 /* The 404 page (404.html). */
 .not-found { max-width: 40rem; margin: 20vh auto; padding: 0 1rem; text-align: center; }
+
+/* ---------- Social channels (footer) ---------- */
+.social { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.footer-inner .social-title { flex: none; margin: 0; font-weight: 700; color: var(--chalk); }
+.social-list { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.social-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; color: var(--chalk-dim); }
+.social-link:hover { color: var(--chalk); }
+.social-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
