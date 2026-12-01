@@ -192,7 +192,11 @@
             "signal": false,
             "battery": 5
           },
-          "side": "right"
+          "side": "right",
+          "notification": {
+            "app": "Telefone",
+            "text": "Sem serviço"
+          }
         }
       }
     },
@@ -1755,11 +1759,13 @@
     {
       "id": "p03-15",
       "chapter": 1,
-      "speaker": "narrator",
+      "speaker": "helena",
       "text": "",
       "performedBy": {
         "silence": 2.0
       },
+      "expression": "thinking",
+      "look": "content",
       "scene": {
         "type": "scenario",
         "background": {
@@ -1771,7 +1777,22 @@
             "pavingFar": "#cfae97"
           }
         },
-        "characters": [],
+        "characters": [
+          {
+            "character": "helena",
+            "position": "center",
+            "scale": 0.7
+          }
+        ],
+        "props": [
+          {
+            "prop": "phone",
+            "at": {
+              "of": "helena"
+            },
+            "lit": true
+          }
+        ],
         "screen": {
           "kind": "phone",
           "status": {
@@ -11906,7 +11927,7 @@
       "expression": "neutral",
       "look": "other",
       "reaction": {
-        "expression": "thinking",
+        "expression": "neutral",
         "look": "content"
       },
       "scene": {
