@@ -2,12 +2,13 @@ import { shade } from '../../../svg.ts';
 import { Garment, Patch, type Clothes } from '../Garment.tsx';
 import { torso } from '../shapes.ts';
 
-// The black cloak hangs open from the shoulders, wider than the tunic so it shows round the arms, its hood behind the
-// neck; the white hood (capuce) lies on the shoulders over the scapular, a plain strip down the front. No insignia.
+// The black cloak hangs open from the shoulders, wider than the tunic, and its two fronts cover the body up to the white
+// strip of the scapular, so the habit reads black and white even behind the wide white sleeves; its hood lies behind the
+// neck; the white hood (capuce) lies on the shoulders. No insignia.
 const CLOAK_BACK = 'M104,304 C150,282 250,282 296,304 L334,544 C250,560 150,560 66,544 Z';
 const CLOAK_HOOD = 'M98,304 C94,256 306,256 302,304 C292,326 108,326 98,304 Z';
-const CLOAK_LEFT = 'M118,300 C132,290 150,288 160,292 L132,544 C112,548 94,546 76,540 Z';
-const CLOAK_RIGHT = 'M282,300 C268,290 250,288 240,292 L268,544 C288,548 306,546 324,540 Z';
+const CLOAK_LEFT = 'M116,300 C140,288 166,286 182,292 L178,548 C140,556 100,552 72,542 Z';
+const CLOAK_RIGHT = 'M284,300 C260,288 234,286 218,292 L222,548 C260,556 300,552 328,542 Z';
 const SCAPULAR = 'M174,300 L226,300 L230,542 C214,548 186,548 170,542 Z';
 const CAPUCE = 'M130,302 C150,348 250,348 270,302 C254,290 228,286 200,288 C172,286 146,290 130,302 Z';
 

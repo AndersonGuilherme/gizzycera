@@ -60,12 +60,16 @@ test('the parts are built once per hair and head shape', () => {
 // A friar's tonsure (Bologna, 1250): the crown shaved bare, a ring of short hair round the head above the ears.
 test('the tonsure is a ring of hair round a bare crown, on every head shape', () => {
   for (const shape of HEAD_SHAPES) {
-    const [profile, ring] = [HeadProfile.of(shape), front('tonsure', shape)];
+    const profile = HeadProfile.of(shape);
+    const ring = front('tonsure', shape).filter(({ role }) => role === 'hair');
+    const shaved = front('tonsure', shape).filter(({ role }) => role === 'shadow');
     const top = profile.top();
-    assert.ok(!covers(ring, { x: 0, y: top + 6 }), `${shape}: the crown stays bare`);
+    assert.ok(!covers(ring, { x: 0, y: top + 6 }), `${shape}: the crown stays bare of hair`);
+    assert.ok(covers(shaved, { x: 0, y: top + 6 }), `${shape}: the crown is shaved (a faint stubble shadow)`);
     assert.ok(!covers(ring, { x: profile.halfWidthAt(top * 0.85) * 0.5, y: top * 0.85 }), `${shape}: the bare crown is wide`);
     assert.ok(covers(ring, { x: 0, y: top * 0.66 }), `${shape}: the ring crosses the forehead`);
     [-20, -160].forEach((angle) => assert.ok(covers(ring, profile.at(angle, -3)), `${shape}: the ring runs down the side at ${angle}°`));
   }
   assert.ok(HairStyle.parts('tonsure', 'round').every(({ layer }) => layer === 'front'));
+  assert.deepEqual(HairStyle.parts('tonsure', 'round').map(({ role }) => role), ['shadow', 'hair'], 'the shadow drawn first, the ring over it');
 });

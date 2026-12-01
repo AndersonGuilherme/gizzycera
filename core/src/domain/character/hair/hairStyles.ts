@@ -48,18 +48,23 @@ function bun(profile: HeadProfile): HeadPart[] {
 }
 
 // Where the tonsure's ring of hair stops over the forehead, as a fraction of the head top: the crown above is shaved.
-const RING_TOP = 0.76;
+const RING_TOP = 0.72;
 
-// A friar's tonsure: the cap without its crown (the arc over the top is cut at the ring), a band of short hair across
-// the forehead and down the sides above the ears.
+// The shaved crown: the head above the ring, a faint shadow of stubble that tells it from a bald head.
+function shavedCrown(profile: HeadProfile, ringTop: number): HeadPart {
+  return part('shadow', blob([...profile.arc(-180, 0, -2).filter(({ y }) => y < ringTop + 4), { x: 0, y: ringTop + 6 }]));
+}
+
+// A friar's tonsure: the cap without its crown (the arc over the top is cut at the ring, its edge smooth and dipping a
+// little at the front like a ring seen from above), a band of short hair across the forehead and down the sides above
+// the ears, under it the shaved crown.
 function tonsure(profile: HeadProfile): HeadPart[] {
   const ringTop = profile.top() * RING_TOP;
   const band = cap(profile, { hairline: 'fringe', sides: 4, grow: bumps(7, 5, 6) }).points(3);
   const [left, right] = [band.findIndex(({ y }) => y < ringTop), band.length - 1 - [...band].reverse().findIndex(({ y }) => y < ringTop)];
   const edge = profile.halfWidthAt(ringTop) + 7;
-  // The ring's top edge, tufted: short hair standing a little up and down along it.
-  const across = Array.from({ length: 9 }, (_empty, index) => ({ x: -edge + (2 * edge * index) / 8, y: ringTop + (index % 2 === 0 ? 0 : 6) }));
-  return [part('hair', blob([...band.slice(0, left), ...across, ...band.slice(right + 1)]))];
+  const across = [{ x: -edge, y: ringTop }, { x: -edge * 0.5, y: ringTop + 3 }, { x: 0, y: ringTop + 4 }, { x: edge * 0.5, y: ringTop + 3 }, { x: edge, y: ringTop }];
+  return [shavedCrown(profile, ringTop), part('hair', blob([...band.slice(0, left), ...across, ...band.slice(right + 1)]))];
 }
 
 /** Every hair style, built on the head profile: each one follows the head shape. */

@@ -31,9 +31,9 @@ function wimple(profile: HeadProfile) {
 function drape(profile: HeadProfile) {
   const [width, top] = [profile.halfWidthAt(0), profile.top()];
   const right = [{ x: width + 24, y: 70 }, { x: width + 36, y: 196 }, { x: width + 4, y: 212 }];
-  // A soft dome over the back of the head: the upper half of a wide ellipse.
-  const crown = [200, 225, 250, 270, 290, 315, 340].map((angle) => ({ x: 62 * Math.cos((angle * Math.PI) / 180), y: top - 4 + 52 * Math.sin((angle * Math.PI) / 180) }));
-  return blob([...profile.arc(160, 215, GROW + 2), ...crown, ...profile.arc(325, 380, GROW + 2), ...right, ...mirroredBack(right)]);
+  // A low, wide dome over the back of the head (the upper half of a flat ellipse): round, never pointed.
+  const crown = [200, 220, 240, 260, 280, 300, 320, 340].map((angle) => ({ x: 76 * Math.cos((angle * Math.PI) / 180), y: top + 2 + 50 * Math.sin((angle * Math.PI) / 180) }));
+  return blob([...profile.arc(160, 196, GROW + 2), ...crown, ...profile.arc(344, 380, GROW + 2), ...right, ...mirroredBack(right)]);
 }
 
 /** A married woman's linen veil (Bologna, 1250): over the hair, framing the face, round the neck and down the back. */
