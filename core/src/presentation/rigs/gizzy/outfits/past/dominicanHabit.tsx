@@ -2,12 +2,12 @@ import { shade } from '../../../svg.ts';
 import { Garment, Patch, type Clothes } from '../Garment.tsx';
 import { torso } from '../shapes.ts';
 
-// The black cloak hangs open from the shoulders, its hood behind the neck; the white hood (capuce) lies on the shoulders
-// over the scapular, a plain strip down the front. No insignia.
-const CLOAK_BACK = 'M116,302 C150,284 250,284 284,302 L310,540 C240,554 160,554 90,540 Z';
+// The black cloak hangs open from the shoulders, wider than the tunic so it shows round the arms, its hood behind the
+// neck; the white hood (capuce) lies on the shoulders over the scapular, a plain strip down the front. No insignia.
+const CLOAK_BACK = 'M104,304 C150,282 250,282 296,304 L334,544 C250,560 150,560 66,544 Z';
 const CLOAK_HOOD = 'M98,304 C94,256 306,256 302,304 C292,326 108,326 98,304 Z';
-const CLOAK_LEFT = 'M124,300 C134,292 146,290 154,292 L144,540 C130,544 116,542 104,538 Z';
-const CLOAK_RIGHT = 'M276,300 C266,292 254,290 246,292 L256,540 C270,544 284,542 296,538 Z';
+const CLOAK_LEFT = 'M118,300 C132,290 150,288 160,292 L132,544 C112,548 94,546 76,540 Z';
+const CLOAK_RIGHT = 'M282,300 C268,290 250,288 240,292 L268,544 C288,548 306,546 324,540 Z';
 const SCAPULAR = 'M174,300 L226,300 L230,542 C214,548 186,548 170,542 Z';
 const CAPUCE = 'M130,302 C150,348 250,348 270,302 C254,290 228,286 200,288 C172,286 146,290 130,302 Z';
 
