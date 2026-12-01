@@ -5842,7 +5842,7 @@
       "speaker": "agnese",
       "text": "Aproxima. Devagar.",
       "direction": "girando o parafuso do suporte",
-      "pose": "point",
+      "pose": "explain",
       "expression": "neutral"
     },
     {
@@ -6007,7 +6007,7 @@
       "speaker": "agnese",
       "text": "Mais perto. Um fio de cabelo.",
       "direction": "girando o parafuso, minúsculo",
-      "pose": "point",
+      "pose": "explain",
       "expression": "neutral"
     },
     {
@@ -6028,7 +6028,7 @@
             "drawings": [
               {
                 "id": "microbe-round",
-                "x": 0.3,
+                "x": 0.36,
                 "y": 0.45,
                 "motion": "bob"
               },
@@ -6061,7 +6061,7 @@
         "drawings": [
           {
             "id": "microbe-round",
-            "x": 0.3,
+            "x": 0.36,
             "y": 0.45,
             "motion": "bob"
           },
@@ -6404,7 +6404,7 @@
       "speaker": "martino",
       "text": "Quero isto em Pádua e em Paris.",
       "direction": "já pensando longe",
-      "pose": "point",
+      "pose": "explain",
       "expression": "excited"
     },
     {
@@ -7170,7 +7170,7 @@
       "speaker": "agnese",
       "text": "Uma vez não conta. Embaralha.",
       "direction": "sem se impressionar",
-      "pose": "point",
+      "pose": "explain",
       "expression": "skeptical"
     },
     {
@@ -7906,7 +7906,7 @@
       "speaker": "ivo",
       "text": "Eu pago. Da próxima vez, contrato com notário.",
       "direction": "cedendo, mas avisando",
-      "pose": "point",
+      "pose": "explain",
       "expression": "neutral"
     },
     {
@@ -8216,7 +8216,10 @@
             "x": 0.5,
             "y": 0.65
           },
-          "scale": 0.5
+          "scale": 0.5,
+          "colors": {
+            "iron": "#6b4a32"
+          }
         }
       ]
     },
@@ -8299,7 +8302,7 @@
             }
           },
           {
-            "prop": "book",
+            "prop": "sheet-stack",
             "at": {
               "of": "colino-21"
             }
@@ -8315,7 +8318,6 @@
       "performedBy": {
         "silence": 2.5
       },
-      "pose": "point",
       "expression": "excited",
       "point": {
         "character": "colino-21",
@@ -8332,7 +8334,7 @@
       "give": {
         "from": "colino-21",
         "to": "helena",
-        "prop": "book"
+        "prop": "sheet-stack"
       }
     },
     {
@@ -8369,7 +8371,7 @@
       "give": {
         "from": "helena",
         "to": "colino-21",
-        "prop": "book"
+        "prop": "sheet-stack"
       }
     },
     {
@@ -8706,7 +8708,7 @@
       "speaker": "colino-21",
       "text": "Oito canteiros. Quatro com fava.",
       "direction": "apontando os canteiros",
-      "pose": "point",
+      "pose": "explain",
       "expression": "happy",
       "scene": {
         "type": "scenario",
@@ -8814,7 +8816,7 @@
       "speaker": "colino-21",
       "text": "Pietro pesa o grão. Ghita conta os feixes. Tomè mede o arado.",
       "direction": "distribuindo, apontando para fora do quadro",
-      "pose": "point",
+      "pose": "explain",
       "expression": "happy",
       "moves": [
         {
@@ -9049,7 +9051,7 @@
       "speaker": "colino-21",
       "text": "De novo, um lote só. E a ficha vai longe.",
       "direction": "levantando, decidido",
-      "pose": "point",
+      "pose": "explain",
       "expression": "neutral"
     },
     {
