@@ -18,7 +18,6 @@
     "track": "hopping-chick"
   },
   "voice": {
-    "provider": "qwen",
-    "model": "1.7b"
+    "provider": "gemini"
   }
 }
