@@ -1,6 +1,6 @@
 import { chosen } from '../Palette.ts';
 import { FUTURE_OUTFITS } from './futureOutfits.ts';
-import { BARE_LEGS, type Era, type OutfitDesign, type OutfitPalette, type Sleeve } from './OutfitDesign.ts';
+import { BARE_LEGS, type Era, type OutfitDesign, type OutfitPalette, type Oversleeve, type Sleeve } from './OutfitDesign.ts';
 import { PAST_OUTFITS } from './pastOutfits.ts';
 import { PRESENT_OUTFITS } from './presentOutfits.ts';
 
@@ -26,6 +26,11 @@ export class Wardrobe {
 
   static sleeve(outfit: OutfitName): Sleeve {
     return DESIGNS[outfit].sleeve;
+  }
+
+  /** The sleeve drawn over the sleeve, if the outfit has one. */
+  static oversleeve(outfit: OutfitName): Oversleeve | undefined {
+    return (DESIGNS[outfit] as OutfitDesign).oversleeve;
   }
 
   /** Only a long sleeve covers the forearm; shorter ones show the skin from the elbow down. */

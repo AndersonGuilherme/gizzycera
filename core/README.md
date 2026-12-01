@@ -284,7 +284,10 @@ antes da mudança de nome, com `"rig": "giz"`, continua funcionando: é lido com
 Roupas (`outfit`), cada uma com a sua paleta:
 
 - passado: `caveman`, `ancient-egypt`, `toga`, `viking`, `knight`, `commoner`, `renaissance`, `pirate`, `victorian`,
-  `1920s`, `1950s`;
+  `1920s`, `1950s`; e a Bolonha de 1250: `tunic-over-hoodie` (túnica crua sobre moletom cinza, jeans e tênis),
+  `mantle-dress` (vestido longo, avental de linho e manto escuro, o manto é a cor principal), `leather-apron` (avental
+  de couro sobre vestido de trabalho, mangas arregaçadas), `scholar-robe` (beca escura de médico, mangas largas, capuz
+  nos ombros);
 - presente: `casual`, `hoodie`, `dress`, `suit`, `school-uniform`, `lab-coat`, `scrubs`, `chef`, `athlete`, `hi-vis`;
 - futuro: `spacesuit`, `cyber`, `robot-armor`, `utopian`.
 

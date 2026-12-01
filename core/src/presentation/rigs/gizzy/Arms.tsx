@@ -4,6 +4,7 @@ import { Silhouette } from '../../../domain/drawing/Silhouette.ts';
 import { Wardrobe } from '../../../domain/character/wardrobe/Wardrobe.ts';
 import { Chalked } from './Chalked.tsx';
 import { ARM, SHOULDERS } from './measures.ts';
+import { ForeOversleeve, UpperOversleeve } from './outfits/Oversleeves.tsx';
 import { outfitPaletteOf, skinOf, sleeveOf, type Look } from './parameters.ts';
 import { shade } from '../svg.ts';
 import { LimbWraps } from './species/LimbWraps.tsx';
@@ -70,6 +71,7 @@ const Forearm: FC<ArmProps> = ({ arm, side, look }) => {
     <g transform={`translate(0 ${ARM.upper * arm.foreshortening}) rotate(${-side * arm.elbow})`}>
       <Limb look={look} rectangle={{ x: -ARM.thickness / 2 + 1, y: -12, width: ARM.thickness - 2, height: ARM.fore + 6 }} corner={15} color={color} part="fore" side={side} />
       {covered && <rect x={-ARM.thickness / 2} y={ARM.fore - 14} width={ARM.thickness} height={10} rx={5} fill={shade(color, -0.25)} />}
+      <ForeOversleeve look={look} side={side} />
       <g transform={`rotate(${-side * arm.wrist} 0 ${ARM.fore})`}>
         <Hand shape={arm.hand} side={side} look={look} />
       </g>
@@ -87,6 +89,7 @@ export const Arm: FC<ArmProps> = (props) => {
     <g transform={`translate(${shoulder.x} ${shoulder.y}) rotate(${-side * arm.shoulder})`}>
       <Limb look={look} rectangle={{ x: -ARM.thickness / 2, y: -14, width: ARM.thickness, height: length + 26 }} corner={16} color={skinOf(look).base} part="upper" side={side} />
       {sleeve > 0 && <Limb look={look} rectangle={{ x: -ARM.thickness / 2 - 2, y: -16, width: ARM.thickness + 4, height: sleeve + 16 }} corner={17} color={outfitPaletteOf(look).secondary} part="sleeve" side={side} />}
+      <UpperOversleeve look={look} side={side} length={length} sleeve={sleeve} />
       <Forearm {...props} />
     </g>
   );

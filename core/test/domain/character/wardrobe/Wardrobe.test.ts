@@ -7,7 +7,10 @@ const HEX = /^#[0-9a-f]{6}$/;
 const AUTO = { main: 'auto', accent: 'auto' };
 
 test('the wardrobe by era', () => {
-  assert.deepEqual(Wardrobe.ofEra('past'), ['caveman', 'ancient-egypt', 'toga', 'viking', 'knight', 'commoner', 'renaissance', 'pirate', 'victorian', '1920s', '1950s']);
+  assert.deepEqual(Wardrobe.ofEra('past'), [
+    'caveman', 'ancient-egypt', 'toga', 'viking', 'knight', 'commoner', 'renaissance', 'pirate', 'victorian', '1920s', '1950s',
+    'tunic-over-hoodie', 'mantle-dress', 'leather-apron', 'scholar-robe',
+  ]);
   assert.deepEqual(Wardrobe.ofEra('present'), ['casual', 'hoodie', 'dress', 'suit', 'school-uniform', 'lab-coat', 'scrubs', 'chef', 'athlete', 'hi-vis']);
   assert.deepEqual(Wardrobe.ofEra('future'), ['spacesuit', 'cyber', 'robot-armor', 'utopian']);
   assert.equal(OUTFITS.length, ERAS.flatMap((era) => Wardrobe.ofEra(era)).length, 'every outfit has one era');
@@ -61,4 +64,29 @@ test('bare legs and bare feet are rules of the palette', () => {
   assert.equal(Wardrobe.bareLegs(Wardrobe.palette('suit', AUTO)), false);
   assert.equal(Wardrobe.bareFeet(Wardrobe.palette('suit', AUTO)), false);
   assert.equal(Wardrobe.bareFeet({ ...Wardrobe.palette('suit', AUTO), shoes: 'skin' }), true);
+});
+
+// Bologna, 1250: a sleeve over a sleeve (a tunic's over a hoodie's), wide sleeves that open at the wrist, rolled ones.
+test('over-sleeves: the tunic over the hoodie to the elbow, the scholar\'s wide sleeve, the smith\'s rolled one', () => {
+  assert.equal(Wardrobe.oversleeve('tunic-over-hoodie'), 'elbow');
+  assert.equal(Wardrobe.oversleeve('scholar-robe'), 'bell');
+  assert.equal(Wardrobe.oversleeve('leather-apron'), 'rolled');
+  assert.equal(Wardrobe.oversleeve('mantle-dress'), undefined);
+  assert.equal(Wardrobe.oversleeve('commoner'), undefined);
+  assert.deepEqual(['tunic-over-hoodie', 'mantle-dress', 'scholar-robe'].map((outfit) => Wardrobe.sleeve(outfit as 'commoner')), ['long', 'long', 'long']);
+  assert.equal(Wardrobe.sleeve('leather-apron'), 'short');
+});
+
+test('the tunic over the hoodie keeps the hoodie: grey sleeves, jeans and sneakers under an undyed tunic', () => {
+  const { main, secondary, legs, shoes } = Wardrobe.palette('tunic-over-hoodie', AUTO);
+  assert.equal(secondary, '#8d9196');
+  assert.deepEqual([legs, shoes], [Wardrobe.palette('hoodie', AUTO).legs, Wardrobe.palette('hoodie', AUTO).shoes]);
+  assert.notEqual(main, secondary);
+  assert.equal(Wardrobe.palette('tunic-over-hoodie', { main: '#aa8866', accent: 'auto' }).secondary, '#8d9196', 'a recoloured tunic keeps the grey hoodie');
+});
+
+test('the mantle is the main colour (a cast file can darken it), the gown and its sleeves the secondary, the apron the accent', () => {
+  const dress = Wardrobe.palette('mantle-dress', { main: '#2a2622', accent: 'auto' });
+  assert.equal(dress.main, '#2a2622');
+  assert.equal(dress.secondary, Wardrobe.palette('mantle-dress', AUTO).secondary);
 });

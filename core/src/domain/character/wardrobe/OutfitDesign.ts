@@ -13,4 +13,10 @@ export const BARE_LEGS = 'skin';
  */
 export type OutfitPalette = Readonly<{ main: string; accent: string; secondary: string; legs: string; shoes: string }>;
 
-export type OutfitDesign = Readonly<{ era: Era; sleeve: Sleeve; palette: OutfitPalette }>;
+/**
+ * A second sleeve drawn over the first: a tunic's sleeve in the main color down to the elbow over a long one (`elbow`),
+ * a wide sleeve opening at the wrist (`bell`), or a short sleeve rolled up at its end (`rolled`).
+ */
+export type Oversleeve = 'elbow' | 'bell' | 'rolled';
+
+export type OutfitDesign = Readonly<{ era: Era; sleeve: Sleeve; palette: OutfitPalette; oversleeve?: Oversleeve }>;
