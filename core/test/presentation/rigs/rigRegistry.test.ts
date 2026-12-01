@@ -105,7 +105,7 @@ test('the catalog gives each Gizzy character its reach: tall hats and a floating
 
 test('the registry gives the gizzy rig for its former id (giz), so a cast or sheet written before the rename still draws', () => {
   assert.equal(rigRegistry.get('giz'), rigRegistry.get('gizzy'));
-  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird', 'swimmer', 'insect']);
+  assert.deepEqual(rigRegistry.all().map(({ id }) => id), ['gizzy', 'lia-style', 'quadruped', 'bird', 'swimmer', 'insect', 'andy', 'stella', 'nini']);
 });
 
 test('the four-legged rig comes registered with its animals as an option list (the cat first) and auto colours', () => {

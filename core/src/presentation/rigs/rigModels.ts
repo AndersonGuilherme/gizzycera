@@ -1,4 +1,10 @@
 import { Bird } from './bird/Bird.tsx';
+import { Andy } from './kids/andy/Andy.tsx';
+import { andyDefinition } from './kids/andy/parameters.ts';
+import { Nini } from './kids/nini/Nini.tsx';
+import { niniDefinition } from './kids/nini/parameters.ts';
+import { stellaDefinition } from './kids/stella/parameters.ts';
+import { Stella } from './kids/stella/Stella.tsx';
 import { birdDefinition } from './bird/parameters.ts';
 import { Gizzy } from './gizzy/Gizzy.tsx';
 import { gizzyDefinition } from './gizzy/parameters.ts';
@@ -21,4 +27,7 @@ export const rigModels = RigRegistry.with<RigModel>([
   { ...birdDefinition, Component: Bird },
   { ...swimmerDefinition, Component: Swimmer },
   { ...insectDefinition, Component: Insect },
+  { ...andyDefinition, Component: Andy },
+  { ...stellaDefinition, Component: Stella },
+  { ...niniDefinition, Component: Nini },
 ]);

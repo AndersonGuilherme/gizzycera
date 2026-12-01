@@ -12,10 +12,14 @@ function parameterLine([name, definition]: [string, ParameterDefinition]): strin
   return `- ${name}: ${VALUES[definition.type](definition)} (default ${JSON.stringify(definition.defaultValue)})`;
 }
 
-/** Every rig and its parameters, from the rig catalog: what a new character may use. */
+// A rig without parameters draws one fixed character of a series (Andy, Stella, Nini): never a new character's body.
+const castable = (rigs: RigCatalog) => (id: string): boolean => Object.keys(rigs.definition(id) ?? {}).length > 0;
+
+/** Every rig a new character may use and its parameters, from the rig catalog. */
 export function rigReference(rigs: RigCatalog): string {
   return rigs
     .ids()
+    .filter(castable(rigs))
     .map((id) => [`## rig "${id}"`, ...Object.entries(rigs.definition(id) ?? {}).map(parameterLine)].join('\n'))
     .join('\n\n');
 }

@@ -12,7 +12,7 @@ import { VARIATIONS } from './sheetVariations.ts';
 
 export type CharacterSheetProps = Readonly<{ rig: string; character?: string; parameters?: ValidatedParameters }>;
 
-const EXPRESSION_LABELS = ['neutra', 'feliz', 'animada', 'surpresa', 'confusa', 'pensativa', 'cética', 'preocupada', 'brava', 'assustada', 'franzida', 'risonha'];
+const EXPRESSION_LABELS = ['neutra', 'feliz', 'animada', 'surpresa', 'confusa', 'pensativa', 'cética', 'preocupada', 'brava', 'assustada', 'franzida', 'risonha', 'triste', 'orgulhosa', 'envergonhada'];
 const POSE_LABELS = ['neutra', 'explicar', 'apontar', 'acenar', 'levantar', 'pensar', 'ombros', 'comemorar', 'mão na cabeça', 'mãos na boca', 'espirro no braço'];
 const VISEMES: readonly (readonly [Viseme, string])[] = [
   ['X', 'X repouso'], ['M', 'M  m b p'], ['A', 'A  a'], ['E', 'E  e é'], ['I', 'I  i'],
