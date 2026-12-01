@@ -42,6 +42,7 @@ onde os dois diferem, vale este.
 - `screen` (`phone`, `message`, `news`) quando uma mensagem ou uma notícia move a história; nunca só de enfeite.
 - `gauges` só com os ids de medidor da série, na fala em que o valor muda (o valor fica até mudar de novo).
 - Um beat pode mudar um medidor, para contar junto com uma ação (`"gauges": { "pipas": 3 }` no beat).
+- Uma fala silenciosa (`"performedBy": { "silence": 3 }`, de 0,5 a 6 s) dá tempo de tela a uma ação ou a um cartão final, sem fala: sem voz, sem som, sem legenda; o `text` pode ficar vazio ou levar os `[trechos]` dos beats (nunca aparece).
 - `props` e `extras` só com ids da biblioteca.
 - `music` muda numa virada de clima, só com as trilhas oferecidas.
 - Nada de `zoom`, `pan` ou `follow` nas cenas: eles desligam os cortes automáticos.

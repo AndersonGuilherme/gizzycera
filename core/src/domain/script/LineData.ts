@@ -6,6 +6,7 @@ import type { Scene } from './Scene.ts';
 import type { GaugeValues } from '../series/GaugeTrack.ts';
 import type { StageChanges } from './StageElements.ts';
 import { SOUND_EFFECTS, type SoundEffect } from '../sound/SoundEffectIds.ts';
+import type { Performer } from './Performer.ts';
 
 export { SOUND_EFFECTS, type SoundEffect };
 
@@ -22,8 +23,7 @@ export type Beat = Readonly<Record<string, unknown>> &
 
 export type HoldAfter = Readonly<{ seconds: number; label: string }>;
 
-/** A line performed by a sound effect (a sneeze) instead of a voice: the effect is its audio, the text its caption. */
-export type Performer = Readonly<{ sfx: SoundEffect }>;
+export type { Performer };
 
 /** `pronunciation` is the text for the voice (the old `say`). */
 export type LineData = Readonly<{

@@ -7,14 +7,16 @@ import { speechTargetOf } from '../../domain/speech/SpeechTarget.ts';
 import type { VoiceRequest, VoiceProvider } from '../ports/VoiceProvider.ts';
 import { hexDigest } from './hexDigest.ts';
 import { performedHash } from './performedVoice.ts';
+import { silenceHash } from './silentVoice.ts';
 import type { SoundEffect } from '../../domain/sound/SoundEffectIds.ts';
 
 /**
  * What the voice of a line would be made from now, and its hash (compared with the saved one). `target`: the words per
  * second a generated line of a project with an audience is sped up to; absent for an own recording or without audience.
- * `effect`: the sound effect that performs the line instead of a voice (no voice is asked for it).
+ * `effect`: the sound effect that performs the line instead of a voice (no voice is asked for it); `silence`: the seconds
+ * of a silent line (no voice either).
  */
-export type CurrentVoice = Readonly<{ request: VoiceRequest; hash: string; target?: number; effect?: SoundEffect }>;
+export type CurrentVoice = Readonly<{ request: VoiceRequest; hash: string; target?: number; effect?: SoundEffect; silence?: number }>;
 type Source = Readonly<{ request: VoiceRequest; fingerprint: string; target: number | undefined }>;
 
 const sha1 = (text: string): Promise<string> => hexDigest('SHA-1', text);
@@ -47,17 +49,16 @@ function pauseField(project: Project, linePause: number | undefined, paced: bool
   return `pause ${linePauseOf(linePause, project.audience())}`;
 }
 
-// Changing any of these fields re-records the line; the rest (pose, scene...) does not touch the voice. The model, the
-// provider fingerprint (a recording take) and the line's direction go in only when present, so the hash of a line
-// without them is unchanged.
+// Changing any of these fields re-records the line; the rest (pose, scene...) does not touch the voice. The model and
+// the provider fingerprint (a recording take) go in only when present, so the hash of a line without them is unchanged.
+// A line's direction reaches the hash through the style of the voices that read it (Qwen, Gemini), and only there.
 function lineHash(project: Project, line: Line, source: Source): Promise<string> {
   const { provider, model, linePause } = project.voice();
   const { request, fingerprint, target } = source;
   const language = request.language;
   const fields = [line.text(), request.text, request.voice, request.style ?? '', language.code(), provider];
   const tuning = [pauseField(project, linePause, target !== undefined), request.pace === undefined ? '' : `pace ${request.pace}`, request.pitch === undefined ? '' : `pitch ${request.pitch}`];
-  const direction = line.direction();
-  const extras = [model, fingerprint, ...tuning, target === undefined ? '' : `target ${target}`, direction === undefined ? '' : `direction ${direction}`].filter((field) => field);
+  const extras = [model, fingerprint, ...tuning, target === undefined ? '' : `target ${target}`].filter((field) => field);
   return sha1([...fields, ...extras].join('|'));
 }
 
@@ -70,11 +71,20 @@ async function paceTarget(project: Project, line: Line, source: Readonly<{ voice
   return Math.round(target * (paceScale ?? 1) * 100) / 100;
 }
 
+// A line nothing speaks: a silence (made from its seconds) or a sound effect; `undefined` when a voice says the line.
+async function unvoiced(line: Line, request: VoiceRequest): Promise<CurrentVoice | undefined> {
+  const silence = line.silence();
+  if (silence !== undefined) return { request, hash: await silenceHash(silence), silence };
+  const effect = line.performedBy()?.sfx;
+  if (effect !== undefined) return { request, hash: await performedHash(request, effect), effect };
+  return undefined;
+}
+
 /** The request of the line for the project voice and its hash: the same line, voice and settings give the same hash. */
 export async function currentVoice(project: Project, line: Line, voice: VoiceProvider): Promise<CurrentVoice> {
   const request = lineRequest(project, line);
-  const effect = line.performedBy()?.sfx;
-  if (effect !== undefined) return { request, hash: await performedHash(project, line, effect), effect };
+  const performed = await unvoiced(line, request);
+  if (performed !== undefined) return performed;
   const fingerprint = (await voice.fingerprint?.(request)) ?? '';
   const target = await paceTarget(project, line, { voice, request });
   const hash = await lineHash(project, line, { request, fingerprint, target });

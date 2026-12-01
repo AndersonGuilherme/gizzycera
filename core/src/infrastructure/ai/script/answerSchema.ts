@@ -22,7 +22,7 @@ const projectOf = (music?: ReturnType<typeof offeredMusic>) =>
   z.object({ title: nonEmptyText, captionStyle: z.enum(CAPTION_STYLES).optional(), motion: z.enum(MOTION_MODES).optional(), ...(music ? { music: music.optional() } : {}) }).strict();
 
 // The script with each line's music limited to the offered tracks (the same chapters and line rules).
-const scriptOf = (music: ReturnType<typeof offeredMusic>) => z.object({ chapters: scriptSchema.shape.chapters, lines: z.array(lineSchema.extend({ music: music.optional() })).min(1) }).strict();
+const scriptOf = (music: ReturnType<typeof offeredMusic>) => z.object({ chapters: scriptSchema.shape.chapters, lines: z.array(lineSchema.safeExtend({ music: music.optional() })).min(1) }).strict();
 
 /** What else the answer may carry besides the project, the cast and the script. */
 export type AnswerOptions = Readonly<{ episode?: boolean }>;

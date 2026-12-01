@@ -56,15 +56,17 @@ function sceneBoxes(layouts: LayoutRegistry, { project, line }: PlacedLine): Box
   return layouts.boxesOf(scene, project.aspect(), project.language()) ?? Boxes.empty();
 }
 
-// The caption layout of the project style (declared, or the default of the format), placed for the format.
-function captionBox(dependencies: LayoutDependencies, { project, line, sceneType }: PlacedLine): Box {
+// The caption layout of the project style (declared, or the default of the format), placed for the format; a silent
+// line shows no caption, so it has none.
+function captionBoxes(dependencies: LayoutDependencies, { project, line, sceneType }: PlacedLine): Boxes {
+  if (line.silence() !== undefined) return Boxes.empty();
   const layout = dependencies.captions[project.captionStyle()];
-  return layout.box(line.text(), project.aspect(), captionFormatOf(project.format(), sceneType, project.aspect()));
+  return Boxes.of([layout.box(line.text(), project.aspect(), captionFormatOf(project.format(), sceneType, project.aspect()))]);
 }
 
 /** What a line shows of text when it opens: the scene's text boxes, the frame and the caption. */
 export function textBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine): Boxes {
-  return sceneBoxes(dependencies.layouts, placed).plus(overlayBoxes(placed)).plus(gaugeBoxesOf(placed)).with(captionBox(dependencies, placed));
+  return sceneBoxes(dependencies.layouts, placed).plus(overlayBoxes(placed)).plus(gaugeBoxesOf(placed)).plus(captionBoxes(dependencies, placed));
 }
 
 /**
@@ -73,7 +75,7 @@ export function textBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine
  */
 export function runTextBoxesOf(dependencies: LayoutDependencies, placed: PlacedLine, opening: Line): Boxes {
   const opened = { ...placed, line: opening };
-  return sceneBoxes(dependencies.layouts, opened).plus(overlayBoxes(opened)).plus(gaugeBoxesOf(placed)).with(captionBox(dependencies, placed));
+  return sceneBoxes(dependencies.layouts, opened).plus(overlayBoxes(opened)).plus(gaugeBoxesOf(placed)).plus(captionBoxes(dependencies, placed));
 }
 
 // During the hold the label takes the caption place, so it is checked against the scene and the frame, not the caption.
@@ -95,7 +97,7 @@ export function layoutRule(dependencies: LayoutDependencies): LineRule {
     try {
       const scene = sceneBoxes(dependencies.layouts, placed);
       const others = scene.plus(overlayBoxes(placed)).plus(gaugeShownBoxesOf(placed));
-      return [...layoutMessages(others.with(captionBox(dependencies, placed)), safeArea), ...holdMessages(placed, others, safeArea)];
+      return [...layoutMessages(others.plus(captionBoxes(dependencies, placed)), safeArea), ...holdMessages(placed, others, safeArea)];
     } catch (error) {
       return [refusalMessage(error)];
     }

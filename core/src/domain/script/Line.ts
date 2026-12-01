@@ -119,6 +119,11 @@ export class Line {
     return this.#data.performedBy;
   }
 
+  /** The seconds a silent line keeps the screen (no voice, no sound, no caption); absent: the line is heard. */
+  silence(): number | undefined {
+    return this.#data.performedBy?.silence;
+  }
+
   /** The stage fields of the line (they fire at its start); `{}` when it has none. */
   stageChanges(): StageChanges {
     const present = STAGE_CHANGE_FIELDS.filter((field) => this.#data[field] !== undefined);

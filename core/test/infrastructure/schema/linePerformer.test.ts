@@ -31,3 +31,21 @@ test('with own recordings, a line a sound effect performs asks for no recording'
     await rm(folder, { recursive: true });
   }
 });
+
+const silent = { id: '09', chapter: 1, speaker: 'fofo', text: '', performedBy: { silence: 3 } };
+
+test('a line may be a silence of 0.5 to 6 seconds, with an empty text', () => {
+  assert.deepEqual(lineToDomain(lineSchema.parse(silent)).performedBy(), { silence: 3 });
+  assert.equal(lineToDomain(lineSchema.parse({ ...silent, text: '[A pipa] cai' })).silence(), 3);
+  for (const seconds of [0.5, 6]) assert.equal(lineSchema.safeParse({ ...silent, performedBy: { silence: seconds } }).success, true);
+  for (const seconds of [0.4, 6.5, 0]) assert.equal(lineSchema.safeParse({ ...silent, performedBy: { silence: seconds } }).success, false);
+});
+
+test('a silence and an effect together, or neither, are refused; an empty text only goes with a silence', () => {
+  assert.equal(lineSchema.safeParse({ ...silent, performedBy: { silence: 3, sfx: 'sneeze-big' } }).success, false);
+  assert.equal(lineSchema.safeParse({ ...silent, performedBy: {} }).success, false);
+  assert.equal(lineSchema.safeParse({ ...sneeze, text: '' }).success, false);
+  const spoken = lineSchema.safeParse({ ...silent, performedBy: undefined });
+  assert.equal(spoken.success, false);
+  assert.deepEqual(spoken.error!.issues.map((issue) => issue.path), [['text']]);
+});

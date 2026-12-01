@@ -22,10 +22,25 @@ test('the story and episode guides ask for a short intention-based direction on 
 
 test('the story guides say a sneeze is a line performed by a sneeze effect, and the reference carries the field', async () => {
   for (const language of LANGUAGES) assert.match(await materials.guide('story', language), /"performedBy": \{ "sfx": "sneeze-big" \}/, language.code());
-  assert.match(materials.answerReference(), /"performedBy":\{"type":"object","properties":\{"sfx":\{"\$ref":"#\/\$defs\/sfx"\}\}/);
+  assert.match(materials.answerReference(), /"performedBy":\{"type":"object","properties":\{"sfx":\{"\$ref":"#\/\$defs\/sfx"\},/);
+});
+
+test('the story and episode guides say a silent line gives an action or an end card time, and the reference carries it', async () => {
+  for (const language of LANGUAGES) {
+    assert.match(await materials.guide('story', language), /"performedBy": \{ "silence": 3 \}/, language.code());
+    assert.match(await materials.episodeGuide(language), /"performedBy": \{ "silence": 3 \}/, language.code());
+  }
+  assert.match(materials.answerReference(), /"silence":\{"type":"number","minimum":0.5,"maximum":6\}/);
 });
 
 test('the story guides teach the sneeze-elbow pose for every sneeze, and the reference lists it', async () => {
   for (const language of LANGUAGES) assert.match(await materials.guide('story', language), /`sneeze-elbow`/, language.code());
   assert.match(materials.answerReference(), /"sneeze-elbow"/);
+});
+
+test('the story guides recommend a direction where the delivery matters, and promise lia-style only the mouth and chin', async () => {
+  assert.match(await materials.guide('story', Language.PORTUGUESE), /nas falas em que o jeito de dizer importa/);
+  assert.match(await materials.guide('story', Language.ENGLISH), /where the delivery matters/);
+  assert.match(await materials.guide('story', Language.PORTUGUESE), /`lia-style`, de braços curtos, cobre só a boca e o queixo/);
+  assert.match(await materials.guide('story', Language.ENGLISH), /`lia-style`, with its short arms, only the mouth and the chin/);
 });

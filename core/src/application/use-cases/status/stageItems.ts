@@ -8,6 +8,7 @@ import type { VoiceStore } from '../../ports/VoiceStore.ts';
 import { imageJobs, type ImageJob } from '../images/scenarioImageJobs.ts';
 import { ScenarioImageError } from '../images/ScenarioImageError.ts';
 import { currentVoice } from '../voiceHash.ts';
+import { withoutVoice } from '../silentVoice.ts';
 
 /** The adapters of one project: its voice and image providers (only their hashes and estimates are used) and stores. */
 export type StatusTools = Readonly<{ voice: VoiceProvider; voices: VoiceStore; images: ImageProvider; scenarioImages: ScenarioImageStore }>;
@@ -23,14 +24,14 @@ function itemsAndCosts(priced: readonly Priced[]): ItemsAndCosts {
   return { items: StageItems.of(priced.map(({ item }) => item)), costs: pending.map(({ cost }) => cost()) };
 }
 
-/** Every line's voice: missing without a saved one, stale when the saved hash is not what the line would make now (a line a sound effect performs costs nothing). */
+/** Every line's voice: missing without a saved one, stale when the saved hash is not what the line would make now (a line a sound effect or a silence performs costs nothing). */
 export async function voiceItems(project: Project, tools: StatusTools): Promise<ItemsAndCosts> {
   const lines = project.script().lines();
   const priced = await Promise.all(lines.each().map(async (line): Promise<Priced> => {
-    const { request, hash, effect } = await currentVoice(project, line, tools.voice);
-    const item = { id: line.id(), freshness: freshnessOf(tools.voices.savedHash(line.id()), hash) };
+    const current = await currentVoice(project, line, tools.voice);
+    const item = { id: line.id(), freshness: freshnessOf(tools.voices.savedHash(line.id()), current.hash) };
     const estimate = tools.voice.estimate?.bind(tools.voice);
-    return { item, cost: estimate && effect === undefined ? () => estimate(request) : free };
+    return { item, cost: estimate && !withoutVoice(current) ? () => estimate(current.request) : free };
   }));
   return itemsAndCosts(priced);
 }

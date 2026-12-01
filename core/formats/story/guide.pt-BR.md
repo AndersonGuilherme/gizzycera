@@ -64,8 +64,8 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 - Movimento contido: gesto forte (`celebrate`, `hand-on-head`, `hands-on-mouth`) só no pico de emoção. No resto,
   `explain`, `point`, `think` ou `neutral`, com `happy`, `neutral` ou `thinking`. A mesma expressão no máximo 3 falas
   seguidas.
-- Espirro: a pose `sneeze-elbow` (espirra no cotovelo: o braço cobre o nariz e a boca, os olhos ficam à vista), nunca
-  `hands-on-mouth`. Só personagens com rig `gizzy` ou `lia-style`.
+- Espirro: a pose `sneeze-elbow` (espirra no cotovelo, os olhos ficam à vista), nunca `hands-on-mouth`. No rig `gizzy`
+  o braço cobre o nariz e a boca; no `lia-style`, de braços curtos, cobre só a boca e o queixo.
 - Quem escuta reage: preencha `reaction` nas falas importantes. Use `look` com intenção (`camera` quando fala com
   quem assiste, `other` com o colega).
 
@@ -148,8 +148,9 @@ Quem tem epilepsia fotossensível, labirintite ou enjoo com movimento também as
 
 ## Voz e pronúncia
 
-- Dê a cada fala uma `direction` curta, de intenção (até 120 caracteres): "desanimado, evitando olhar para a Nina; pequena pausa antes", nunca um rótulo genérico.
+- Dê uma `direction` curta, de intenção (até 120 caracteres), nas falas em que o jeito de dizer importa: "desanimado, evitando olhar para a Nina; pequena pausa antes", nunca um rótulo genérico.
 - Um espirro é uma fala sem voz: `"performedBy": { "sfx": "sneeze-big" }` (`sneeze-tiny`, `sneeze-small`, `sneeze-big`); a legenda mostra o `text` ("ATCHIIIM!").
+- Uma fala silenciosa (`"performedBy": { "silence": 3 }`, de 0,5 a 6 s) dá tempo de tela a uma ação ou a um cartão final, sem fala: sem voz, sem som, sem legenda; o `text` pode ficar vazio ou levar os `[trechos]` dos beats (nunca aparece).
 - Siglas e palavras em inglês vão escritas normalmente em `text` e com a grafia falada em `pronunciation`
   ("Wi-Fi" → "uai-fai"). Prefira a palavra em português quando existir.
 - Números: dígitos em `text` e por extenso em `pronunciation` quando a leitura for ambígua.

@@ -37,12 +37,13 @@ test('a line without a direction keeps the hash it had before the field existed'
   for (const provider of ['qwen', 'kokoro', 'gemini'] as const) assert.equal((await voiceOf(provider, lineOf())).hash, BEFORE[provider], provider);
 });
 
-test('the direction goes into the Qwen and Gemini style and into every voice hash', async () => {
-  for (const provider of ['qwen', 'kokoro', 'gemini'] as const) {
+test('the direction re-voices through the Qwen and Gemini style; voices that ignore it keep their hash', async () => {
+  for (const provider of ['qwen', 'gemini'] as const) {
     const directed = await voiceOf(provider, lineOf('gritando, bem alto'));
     assert.notEqual(directed.hash, BEFORE[provider], provider);
     assert.notEqual(directed.hash, (await voiceOf(provider, lineOf('sussurrando'))).hash, provider);
   }
+  assert.equal((await voiceOf('kokoro', lineOf('gritando, bem alto'))).hash, BEFORE.kokoro, 'kokoro does not read the direction');
   const qwen = await voiceOf('qwen', lineOf('gritando, bem alto'));
   assert.match(qwen.request.style ?? '', /Nesta fala: gritando, bem alto\./);
   assert.doesNotMatch(qwen.request.style ?? '', /baixinho/);

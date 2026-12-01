@@ -31,7 +31,8 @@ function fromLine(line: Line, voice: LineVoice, context: SegmentContext) {
   const texts = scriptWords.texts();
   const times = LineTimings.of(voice, texts);
   const hold = lineHold(line, scene.opened ? scene.scene : undefined, language);
-  return { speaker: speaker.text(), times, words: times.toFrames(texts), hold };
+  // A silent line has no caption: its text only places the beats.
+  return { speaker: speaker.text(), times, words: line.silence() === undefined ? times.toFrames(texts) : [], hold };
 }
 
 function chapterOf(line: Line): number {

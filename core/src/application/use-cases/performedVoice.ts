@@ -1,5 +1,3 @@
-import type { Project } from '../../domain/project/Project.ts';
-import type { Line } from '../../domain/script/Line.ts';
 import type { SoundEffect } from '../../domain/sound/SoundEffectIds.ts';
 import { SOUND_RATE, synthesizedSound } from '../../domain/sound/SynthesizedSounds.ts';
 import { Audio } from '../../domain/speech/Audio.ts';
@@ -11,9 +9,14 @@ import type { VoiceRequest } from '../ports/VoiceProvider.ts';
 import { voiceFile, type VoiceStore } from '../ports/VoiceStore.ts';
 import { hexDigest } from './hexDigest.ts';
 
-/** What a line a sound effect performs is made from: the effect, the words its mouth shapes follow and the language. */
-export const performedHash = (project: Project, line: Line, effect: SoundEffect): Promise<string> =>
-  hexDigest('SHA-1', ['sfx', effect, line.pronunciation(), project.language().code()].join('|'));
+/**
+ * What a line a sound effect performs is made from: the effect and a digest of its samples (a changed recipe makes the
+ * voice stale), the words its mouth shapes follow (through the lexicon, as the visemes are) and the language.
+ */
+export async function performedHash(request: VoiceRequest, effect: SoundEffect, samples: Float32Array = synthesizedSound(effect)): Promise<string> {
+  const sound = await hexDigest('SHA-1', new Uint8Array(samples.buffer, samples.byteOffset, samples.byteLength));
+  return hexDigest('SHA-1', ['sfx', effect, sound, request.text, request.language.code()].join('|'));
+}
 
 type Performance = Readonly<{ request: VoiceRequest; hash: string; effect: SoundEffect }>;
 type Tools = Readonly<{ phonemizer: Phonemizer; store: VoiceStore }>;

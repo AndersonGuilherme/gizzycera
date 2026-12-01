@@ -10,7 +10,7 @@ import { shotSchema } from './shotSchema.ts';
 import { screenSchema } from './screenSchema.ts';
 import { musicChoiceSchema } from './musicChoiceSchema.ts';
 import { crowdSchema } from './crowdSchema.ts';
-import { directionSchema, performerSchema } from './lineVoiceSchemas.ts';
+import { directionSchema, performerSchema, textUnlessSilent } from './lineVoiceSchemas.ts';
 import { gaugeValuesSchema } from './gaugeValuesSchema.ts';
 
 const pose = poseSchema;
@@ -37,7 +37,8 @@ export const lineSchema = z
     id: validatedByDomain((text) => LineId.of(text)),
     chapter: z.number().int().min(1),
     speaker: characterIdSchema,
-    text: nonEmptyText,
+    // Empty only on a silent line (performedBy silence), whose text is never heard nor shown: it places the beats.
+    text: z.string(),
     pronunciation: nonEmptyText.optional(),
     pose: pose.optional(),
     expression: expression.optional(),
@@ -54,11 +55,12 @@ export const lineSchema = z
     shot: shotSchema.optional(),
     gauges: gaugeValuesSchema.optional(),
     direction: directionSchema.optional(),
-    // A line a sound effect performs (a sneeze): no voice is made, the effect plays in its place.
+    // A line a sound effect performs (a sneeze), or a silence (an action, an end card): no voice is made.
     performedBy: performerSchema.optional(),
     ...stageChangeShape,
   })
-  .strict();
+  .strict()
+  .superRefine(textUnlessSilent);
 
 export type LineJson = z.infer<typeof lineSchema>;
 

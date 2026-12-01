@@ -65,8 +65,8 @@ Split the target duration into these parts (the times are proportional):
 - Restrained motion: a strong gesture (`celebrate`, `hand-on-head`, `hands-on-mouth`) only at an emotional peak.
   Otherwise `explain`, `point`, `think` or `neutral`, with `happy`, `neutral` or `thinking`. The same expression for
   at most 3 lines in a row.
-- Sneeze: the `sneeze-elbow` pose (into the elbow: the arm covers the nose and the mouth, the eyes stay in sight),
-  never `hands-on-mouth`. Only characters with the `gizzy` or `lia-style` rig.
+- Sneeze: the `sneeze-elbow` pose (into the elbow, the eyes stay in sight), never `hands-on-mouth`. On the `gizzy`
+  rig the arm covers the nose and the mouth; on `lia-style`, with its short arms, only the mouth and the chin.
 - Listeners react: fill `reaction` on the important lines. Use `look` on purpose (`camera` when talking to the
   viewer, `other` when talking to the other character).
 
@@ -147,8 +147,9 @@ Viewers with photosensitive epilepsy, vestibular disorders or motion sickness wa
 
 ## Voice and pronunciation
 
-- Give each line a short intention-based `direction` (up to 120 characters): "deflated, avoiding Nina's eyes; a small pause first", never a generic label.
+- Give a short intention-based `direction` (up to 120 characters) where the delivery matters: "deflated, avoiding Nina's eyes; a small pause first", never a generic label.
 - A sneeze is a line with no voice: `"performedBy": { "sfx": "sneeze-big" }` (`sneeze-tiny`, `sneeze-small`, `sneeze-big`); the caption shows its `text` ("ACHOO!").
+- A silent line (`"performedBy": { "silence": 3 }`, 0.5 to 6 s) gives an action or an end card time on screen, with no speech: no voice, no sound, no caption; its `text` may be empty or carry the `[spans]` of its beats (never shown).
 - Write acronyms normally in `text` and, when the voice would misread them, the spoken form in `pronunciation`.
 - Numbers: digits in `text`, spelled out in `pronunciation` when the reading is ambiguous.
 - Short questions with the key word at the end ("All of that in one day?").

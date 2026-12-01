@@ -42,6 +42,7 @@ differ, this one wins.
 - `screen` (`phone`, `message`, `news`) when a message or a piece of news moves the story; never just as decoration.
 - `gauges` only with the series' gauge ids, on the line where the value changes (the value stays until it changes).
 - A beat may change a gauge, for counting along with an action (`"gauges": { "kites": 3 }` in the beat).
+- A silent line (`"performedBy": { "silence": 3 }`, 0.5 to 6 s) gives an action or an end card time on screen, with no speech: no voice, no sound, no caption; its `text` may be empty or carry the `[spans]` of its beats (never shown).
 - `props` and `extras` only with library ids.
 - `music` changes at a turn of mood, only with the offered tracks.
 - No `zoom`, `pan` or `follow` on scenes: they turn the automatic cuts off.

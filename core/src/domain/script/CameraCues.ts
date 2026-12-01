@@ -27,8 +27,10 @@ export function cameraCuesOf(lines: readonly Line[]): CameraCue[] {
   return lines.flatMap((line, index) => [...sceneCamera(line), ...beatCameras(line)].map((camera) => ({ line, index, camera })));
 }
 
-/** About how long a line takes to say (by its word count): the check has no voice yet. */
+/** About how long a line takes to say (by its word count; a silent line, its silence): the check has no voice yet. */
 export function lineSeconds(line: Line, language: Language): number {
+  const silence = line.silence();
+  if (silence !== undefined) return silence;
   const words = line.text().split(/\s+/).filter(Boolean);
   return words.length / speechPaceOf(language);
 }

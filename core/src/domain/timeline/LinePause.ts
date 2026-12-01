@@ -10,7 +10,8 @@ const STRONG_ENDING = /[?!]["'”»)\]]*\s*$/u;
 const STRONG_FACTOR = 1.3;
 const NEW_SCENE_SECONDS = 0.3;
 
-type Spoken = Readonly<{ text(): string }>;
+// `silence`: a silent line is its own pause (the next line follows it straight away).
+type Spoken = Readonly<{ text(): string; silence?(): number | undefined }>;
 export type PauseContext = Readonly<{ linePause: number; nextOpensScene: boolean }>;
 
 const rounded = (seconds: number) => Math.round(seconds * 1000) / 1000;
@@ -22,6 +23,7 @@ export function linePauseOf(linePause: number | undefined, audience: Audience | 
 }
 
 export function pauseAfter(line: Spoken, { linePause, nextOpensScene }: PauseContext): number {
+  if (line.silence?.() !== undefined) return 0;
   const base = STRONG_ENDING.test(line.text()) ? linePause * STRONG_FACTOR : linePause;
   return rounded(base + (nextOpensScene && linePause > 0 ? NEW_SCENE_SECONDS : 0));
 }

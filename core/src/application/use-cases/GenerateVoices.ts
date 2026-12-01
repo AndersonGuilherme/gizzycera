@@ -13,7 +13,7 @@ import type { Aligner } from '../ports/Aligner.ts';
 import type { Phonemizer } from '../ports/Phonemizer.ts';
 import type { VoiceRequest, VoiceProvider } from '../ports/VoiceProvider.ts';
 import { currentVoice } from './voiceHash.ts';
-import { savePerformedVoice } from './performedVoice.ts';
+import { savedWithoutVoice } from './silentVoice.ts';
 
 /** `slow`: the line was made and, even sped up, is still clearly slower than its target. */
 export type Progress = Readonly<{ done: number; total: number; lineId: string; generated: boolean; slow: boolean }>;
@@ -53,9 +53,11 @@ export class GenerateVoices {
 
   async #process(project: Project, line: Line, force: boolean): Promise<Outcome> {
     const { store, voice } = this.#dependencies;
-    const { request, hash, target, effect } = await currentVoice(project, line, voice);
+    const current = await currentVoice(project, line, voice);
+    const { request, hash, target } = current;
     if (!force && store.savedHash(line.id()) === hash) return 'skipped';
-    if (effect !== undefined) return savePerformedVoice(this.#dependencies, { request, hash, effect }).then(() => 'generated');
+    const unvoiced = savedWithoutVoice(this.#dependencies, current);
+    if (unvoiced !== undefined) return unvoiced.then(() => 'generated');
     const linePause = linePauseOf(project.voice().linePause, project.audience());
     const { pace } = await this.#save(line, request, { hash, tuning: target === undefined ? { linePause } : { linePause, target } });
     return outcomeOf(pace, target);

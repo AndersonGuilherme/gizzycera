@@ -4,6 +4,8 @@ import { BuildTimeline } from '../../../src/application/use-cases/BuildTimeline.
 import { GenerateVoices } from '../../../src/application/use-cases/GenerateVoices.ts';
 import { voiceItems } from '../../../src/application/use-cases/status/stageItems.ts';
 import { currentVoice } from '../../../src/application/use-cases/voiceHash.ts';
+import { performedHash } from '../../../src/application/use-cases/performedVoice.ts';
+import { Lexicon } from '../../../src/domain/speech/Lexicon.ts';
 import { Cast } from '../../../src/domain/cast/Cast.ts';
 import { Character } from '../../../src/domain/cast/Character.ts';
 import { CostEstimate } from '../../../src/domain/ai/CostEstimate.ts';
@@ -26,12 +28,12 @@ const fofo = CharacterId.of('fofo');
 const SNEEZE = { id: '02', text: 'ATCHIIIM!', performedBy: { sfx: 'sneeze-big' } } as const;
 type Data = Omit<LineData, 'chapter'>;
 
-function project(lines: readonly Data[] = [{ id: '01', text: 'Ah! Ah!' }, SNEEZE]): Project {
+function project(lines: readonly Data[] = [{ id: '01', text: 'Ah! Ah!' }, SNEEZE], lexicon?: Lexicon): Project {
   const character = Character.of(fofo, { name: 'Fofo', rig: 'test', parameters: {}, voice: { id: 'vivian' }, defaultExpression: 'neutral' });
   const list = lines.map((data) => Line.of(fofo, { ...data, chapter: Chapter.of(1) }));
   return Project.of(
     { title: 'T', format: 'story', language: Language.PORTUGUESE, aspect: AspectRatio.VERTICAL, captionStyle: 'words', voice: { provider: 'gemini' }, audience: 'kids' },
-    { cast: Cast.of([character]), script: Script.of(['A'], Lines.of(list)), warnings: [] },
+    { cast: Cast.of([character]), script: Script.of(['A'], Lines.of(list)), warnings: [], ...(lexicon ? { lexicon } : {}) },
   );
 }
 
@@ -89,4 +91,19 @@ test('on the timeline the effect is the segment audio: its length plus the norma
   assert.equal(sneeze!.totalDuration - sneeze!.lineDuration, spoken!.totalDuration - spoken!.lineDuration, 'the same pause as a spoken line');
   assert.deepEqual(sneeze!.words.map((word) => word.text), ['ATCHIIIM!']);
   assert.equal(sneeze!.audio, 'voice/02.wav');
+});
+
+test('the hash of a performed line follows the samples of the effect (a changed recipe makes the voice stale)', async () => {
+  const request = { lineId: '02', text: 'ATCHIIIM!', voice: 'vivian', language: Language.PORTUGUESE };
+  const samples = synthesizedSound('sneeze-big');
+  const louder = samples.map((sample) => sample * 0.9);
+  assert.equal(await performedHash(request, 'sneeze-big'), await performedHash(request, 'sneeze-big', samples));
+  assert.notEqual(await performedHash(request, 'sneeze-big', samples), await performedHash(request, 'sneeze-big', louder));
+});
+
+test('the words of a performed line go through the lexicon, as its visemes do', async () => {
+  const plain = project([SNEEZE]);
+  const spelled = project([SNEEZE], Lexicon.of({ ATCHIIIM: 'a-tchim' }));
+  const hashOf = async (made: Project) => (await currentVoice(made, lineOf(made, '02'), new FakeVoice())).hash;
+  assert.notEqual(await hashOf(plain), await hashOf(spelled));
 });
