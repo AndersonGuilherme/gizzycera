@@ -23,20 +23,28 @@ function limitOf(framed: readonly FramedShot[], medium: PlannedShot): number {
   return Math.min(Infinity, ...zooms);
 }
 
-function tightened(one: FramedShot, framed: readonly FramedShot[], reframe: Reframe): FramedShot {
+/** A close-up on the medium's subject right before or right after it (the cut the two must make visibly). */
+const nextToClose = (framed: readonly FramedShot[], index: number): boolean =>
+  [framed[index - 1], framed[index + 1]].some((other) => other !== undefined && closeOn(framed[index]!.shot)(other));
+
+// A named medium away from the close is kept as the script asked: with no room under the close, it stays as framed
+// rather than vanish into a wide (next to the close, it still turns wide: the cut between the two would not read).
+const keptAsAsked = (framed: readonly FramedShot[], index: number): boolean => framed[index]!.shot.named && !nextToClose(framed, index);
+
+function tightened(framed: readonly FramedShot[], index: number, reframe: Reframe): FramedShot {
+  const one = framed[index]!;
   const limit = one.shot.type === 'medium' ? limitOf(framed, one.shot) : Infinity;
   if (one.fit.framing.zoom <= limit) return one;
-  // A named medium is kept as the script asked: with no room under the close, it stays as framed rather than vanish into a wide.
-  if (limit < LOOSEST_MEDIUM && one.shot.named) return one;
-  if (limit < LOOSEST_MEDIUM) return { ...one, shot: { ...one.shot, type: 'wide', who: [] }, fit: { framing: Framing.neutral(), fell: true } };
-  return { ...one, fit: reframe(one, limit) };
+  if (limit >= LOOSEST_MEDIUM) return { ...one, fit: reframe(one, limit) };
+  if (keptAsAsked(framed, index)) return one;
+  return { ...one, shot: { ...one.shot, type: 'wide', who: [] }, fit: { framing: Framing.neutral(), fell: true } };
 }
 
 /**
  * The shots in their order of tightness: a medium frames at most at 0.75 × the zoom of a close-up on the same subject
  * in the same run (fallen or not), reframed there, or as a wide when that is under 1.3, so it reads wider than the close;
- * a named medium with no such room is kept as framed (the script asked for it).
+ * a named medium with no such room, and no such close-up right before or after it, is kept as framed (the script asked for it).
  */
 export function inTightnessOrder(framed: readonly FramedShot[], reframe: Reframe): FramedShot[] {
-  return framed.map((one) => tightened(one, framed, reframe));
+  return framed.map((_one, index) => tightened(framed, index, reframe));
 }

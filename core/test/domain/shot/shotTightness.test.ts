@@ -46,11 +46,17 @@ test('only a close on the same subject in the same run bounds a medium', () => {
   assert.deepEqual(inTightnessOrder(shots, atCap), shots);
 });
 
-test('a named medium is kept as asked when a low close on its subject leaves no room under it (it does not vanish into a wide)', () => {
+test('a named medium away from a low close on its subject is kept as asked (it does not vanish into a wide)', () => {
   const named: PlannedShot = { ...shot('medium', ['nina'], 600), named: true };
-  const shots = [framed(shot('close', ['nina'], 0), fit(1.54)), framed(named, fit(1.7))];
-  const [, medium] = inTightnessOrder(shots, atCap);
-  assert.equal(medium, shots[1]);
+  const shots = [framed(shot('close', ['nina'], 0), fit(1.54)), framed(shot('two', ['nina', 'teo'], 300), fit(1.5)), framed(named, fit(1.7))];
+  const [, , medium] = inTightnessOrder(shots, atCap);
+  assert.equal(medium, shots[2]);
+});
+
+test('a named medium right after the low close on its subject still turns wide (the cut between them would not read)', () => {
+  const named: PlannedShot = { ...shot('medium', ['nina'], 600), named: true };
+  const [, medium] = inTightnessOrder([framed(shot('close', ['nina'], 0), fit(1.54)), framed(named, fit(1.7))], atCap);
+  assert.equal(medium!.shot.type, 'wide');
 });
 
 test('a named medium with room under the close is still reframed to read wider than it', () => {
