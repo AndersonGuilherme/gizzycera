@@ -37,3 +37,11 @@ test('a beat that changes something else does not end the empty opening', () => 
   const other = Line.of(CharacterId.NARRATOR, { id: 'c', chapter: Chapter.of(1), text: 'um dois [três]', scene: empty, beats: [{ hud: { fields: [] } }] });
   assert.equal(StoryOpening.emptySeconds([other], Language.PORTUGUESE), 3 / 1.8);
 });
+test('a silent line on the empty set counts by its seconds, up to the beat that brings a character in', () => {
+  const silent = Line.of(CharacterId.NARRATOR, { id: 's', chapter: Chapter.of(1), text: '', scene: empty, performedBy: { silence: 3 } });
+  assert.equal(StoryOpening.emptySeconds([silent, line(NINE_WORDS)], Language.PORTUGUESE), 3 + 9 / 1.8);
+  const entering = Line.of(CharacterId.NARRATOR, {
+    id: 'e', chapter: Chapter.of(1), text: 'a pipa [cai]', scene: empty, performedBy: { silence: 4 }, beats: [{ characters: [{ character: 'ana', position: 'center' }] }],
+  });
+  assert.equal(StoryOpening.emptySeconds([entering, line(NINE_WORDS)], Language.PORTUGUESE), 4 * (7 / 10));
+});
