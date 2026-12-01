@@ -4966,34 +4966,6 @@
       "performedBy": {
         "silence": 2.5
       },
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "medieval-study",
-          "colors": {
-            "wall": "#e5dfca"
-          }
-        },
-        "characters": [
-          {
-            "character": "colino-11",
-            "position": "left",
-            "scale": 0.85
-          },
-          {
-            "character": "helena",
-            "position": "right"
-          }
-        ],
-        "props": [
-          {
-            "prop": "table",
-            "position": "center",
-            "layer": "behind",
-            "scale": 0.9
-          }
-        ]
-      },
       "insert": {
         "paper": "parchment",
         "document": {
@@ -9160,36 +9132,6 @@
       "shot": {
         "type": "wide"
       },
-      "scene": {
-        "type": "scenario",
-        "background": {
-          "vector": "workshop-school",
-          "colors": {
-            "sky": "#c7dada",
-            "wall": "#e9ddc6",
-            "light": "#f7e0ae"
-          }
-        },
-        "props": [
-          {
-            "prop": "printed-sheet",
-            "id": "ficha",
-            "at": {
-              "of": "colino-41"
-            }
-          }
-        ],
-        "characters": [
-          {
-            "character": "colino-41",
-            "position": "left"
-          },
-          {
-            "character": "helena-62",
-            "position": "right"
-          }
-        ]
-      },
       "insert": {
         "paper": "paper",
         "document": {
@@ -10192,7 +10134,7 @@
           },
           {
             "prop": "treasure-chest",
-            "id": "treasure-chest",
+            "id": "arca",
             "position": {
               "x": 0.9,
               "y": 0.62
@@ -10261,7 +10203,7 @@
           },
           {
             "prop": "treasure-chest",
-            "id": "treasure-chest",
+            "id": "arca",
             "position": {
               "x": 0.9,
               "y": 0.62
@@ -10276,7 +10218,7 @@
           },
           {
             "prop": "book",
-            "id": "book",
+            "id": "caderno",
             "at": {
               "of": "helena-62"
             },
@@ -10298,7 +10240,7 @@
         ]
       },
       "open": {
-        "prop": "book"
+        "prop": "caderno"
       }
     },
     {
@@ -10404,7 +10346,7 @@
       "expression": "happy",
       "look": "content",
       "open": {
-        "prop": "book",
+        "prop": "caderno",
         "closed": true
       }
     },
@@ -10428,7 +10370,7 @@
         ]
       },
       "open": {
-        "prop": "treasure-chest"
+        "prop": "arca"
       }
     },
     {
@@ -10538,7 +10480,7 @@
         }
       ],
       "open": {
-        "prop": "treasure-chest",
+        "prop": "arca",
         "closed": true
       }
     },
@@ -11000,7 +10942,7 @@
       "speaker": "narrator",
       "text": "",
       "performedBy": {
-        "silence": 4.5
+        "silence": 3.0
       },
       "scene": {
         "type": "scenario",
@@ -11041,18 +10983,13 @@
       "insert": {
         "paper": "paper",
         "label": {
-          "text": "FONDERIA AGNESE · 1370 · 1480 · 1600",
+          "text": "Fonderia Agnese · 1370",
           "corner": "top-left"
         },
         "drawings": [
           {
-            "id": "foundry-facade-1370"
-          },
-          {
-            "id": "foundry-facade-1480"
-          },
-          {
-            "id": "foundry-facade-1600"
+            "id": "foundry-facade-1370",
+            "scale": 1.2
           }
         ]
       }
@@ -11063,23 +11000,40 @@
       "speaker": "narrator",
       "text": "",
       "performedBy": {
-        "silence": 4.5
+        "silence": 3.0
       },
       "insert": {
         "paper": "paper",
         "label": {
-          "text": "FONDERIA AGNESE · 1370 · 1480 · 1600",
+          "text": "Fonderia Agnese · 1480",
           "corner": "top-left"
         },
         "drawings": [
           {
-            "id": "foundry-facade-1370"
-          },
+            "id": "foundry-facade-1480",
+            "scale": 1.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "p23-01-3",
+      "chapter": 7,
+      "speaker": "narrator",
+      "text": "",
+      "performedBy": {
+        "silence": 3.0
+      },
+      "insert": {
+        "paper": "paper",
+        "label": {
+          "text": "Fonderia Agnese · 1600",
+          "corner": "top-left"
+        },
+        "drawings": [
           {
-            "id": "foundry-facade-1480"
-          },
-          {
-            "id": "foundry-facade-1600"
+            "id": "foundry-facade-1600",
+            "scale": 1.2
           }
         ]
       }
@@ -11988,7 +11942,7 @@
           },
           {
             "prop": "treasure-chest",
-            "id": "treasure-chest",
+            "id": "arca",
             "position": {
               "x": 0.9,
               "y": 0.62
