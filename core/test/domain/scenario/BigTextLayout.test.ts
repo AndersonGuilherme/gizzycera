@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { BigTextLayout, Entrance } from '../../../src/domain/scenario/BigTextLayout.ts';
 import { HudLayout } from '../../../src/domain/scenario/HudLayout.ts';
 import { Box } from '../../../src/domain/layout/Box.ts';
+import { Boxes } from '../../../src/domain/layout/Boxes.ts';
 import { SafeArea } from '../../../src/domain/layout/SafeArea.ts';
 import { CAPTION_LAYOUTS } from '../../../src/domain/caption/captionLayouts.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
@@ -102,4 +103,25 @@ test('a centred big text keeps clear of the heads: with a pair on stage it takes
     const usual = BigTextLayout.inScene({ type: 'scenario', background: {}, characters, highlight: { text: 'OI' } }, aspect);
     assert.deepEqual(centred.rectangle, usual.rectangle, aspect.text());
   }
+});
+
+test('a centred big text that no place keeps clear of the heads falls back to the usual first corner', () => {
+  for (const aspect of ASPECTS) {
+    const everywhere = { heads: Boxes.of([Box.of('cabeça', { x: 0, y: 0, width: aspect.width(), height: aspect.height() })]) };
+    const centred = BigTextLayout.for({ text: 'OI', align: 'center' }, aspect, everywhere);
+    const usual = BigTextLayout.for({ text: 'OI' }, aspect, everywhere);
+    assert.deepEqual(centred.rectangle, usual.rectangle, aspect.text());
+  }
+});
+
+test('a low centred big text sits on one line over the floor in 16:9, above the caption, and at the top band in 9:16', () => {
+  const text = 'E você, o que saberia provar?';
+  const wide = AspectRatio.of('16:9');
+  const low = BigTextLayout.for({ text, align: 'center-low' }, wide);
+  assert.deepEqual(low.fit.lines, [text]);
+  assert.ok(low.rectangle.y > wide.height() * 0.6, `${low.rectangle.y}`);
+  const captions = Object.values(CAPTION_LAYOUTS).map((layout) => layout.box('legenda', wide, 'story'));
+  assert.ok(captions.every((caption) => !Box.of('destaque', low.rectangle).overlaps(caption)));
+  const tall = AspectRatio.of('9:16');
+  assert.deepEqual(BigTextLayout.for({ text, align: 'center-low' }, tall).rectangle, BigTextLayout.for({ text, align: 'center' }, tall).rectangle);
 });

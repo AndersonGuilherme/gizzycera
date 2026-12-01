@@ -13,9 +13,9 @@ import { Stance } from './Stance.ts';
 /** Where the big text goes, at which size and in which lines; `boxes()` is what the `check` sees. */
 export type BigTextDrawing = Readonly<{ rectangle: Rectangle; fit: Fit; font: Font; boxes: () => Boxes }>;
 
-// `middle`: `y` is where the middle of the text goes (a centred text), not its top.
-type Slot = Omit<Rectangle, 'height'> & Readonly<{ font: Font; middle?: boolean }>;
-type Place = Readonly<{ rectangle: Rectangle; font: Font; fit: Fit }>;
+// `middle`: `y` is where the middle of the text goes (a centred text), not its top. `centred`: a place of `align: center`.
+type Slot = Omit<Rectangle, 'height'> & Readonly<{ font: Font; middle?: boolean; centred?: boolean }>;
+type Place = Readonly<{ rectangle: Rectangle; font: Font; fit: Fit; centred?: boolean }>;
 
 const display = (size: number, maximumLines: number): Font => Font.of({ family: 'display', size, lineHeight: 1.05, maximumLines });
 const [SHORT, TALL, WIDE] = [display(120, 2), display(120, 3), display(140, 2)];
@@ -34,18 +34,30 @@ const HORIZONTAL: readonly Slot[] = [
   { x: 96, y: 260, width: 1080, font: WIDE }, { x: 744, y: 260, width: 1080, font: WIDE }, { x: 96, y: 260, width: 680, font: WIDE_TALL },
   { x: 1144, y: 260, width: 680, font: WIDE_TALL }, { x: 96, y: 552, width: 1728, font: WIDE },
 ];
-// A centred text (`align: center`), across the whole safe width: in 16:9 its middle on the middle of the frame; in 9:16
-// at the top of the safe area (the middle of a tall frame is the busiest stretch of a scene). Where a head is in the
-// way, it takes the usual places after these.
-const CENTERED_VERTICAL: readonly Slot[] = [{ x: 86, y: 250, width: 908, font: SHORT }, { x: 86, y: 250, width: 908, font: TALL }];
-const CENTERED_HORIZONTAL: readonly Slot[] = [
-  { x: 96, y: 540, width: 1728, font: WIDE, middle: true }, { x: 96, y: 540, width: 1728, font: WIDE_TALL, middle: true },
+// A centred text, across the whole safe width. `center`: in 16:9 its middle on the middle of the frame; in 9:16 at the
+// top of the safe area (the middle of a tall frame is the busiest stretch of a scene). `center-low`: in 16:9 on one line
+// low in the frame, over a room's floor and above the caption; in 9:16 as `center`. Where a head is in the way, the text
+// takes the usual places after these.
+const LINE = display(110, 1);
+const CENTERED_VERTICAL: readonly Slot[] = [
+  { x: 86, y: 250, width: 908, font: SHORT, centred: true }, { x: 86, y: 250, width: 908, font: TALL, centred: true },
 ];
+const CENTERED_HORIZONTAL: readonly Slot[] = [
+  { x: 96, y: 540, width: 1728, font: WIDE, middle: true, centred: true },
+  { x: 96, y: 540, width: 1728, font: WIDE_TALL, middle: true, centred: true },
+];
+const LOW_HORIZONTAL: readonly Slot[] = [{ x: 96, y: 810, width: 1728, font: LINE, middle: true, centred: true }, ...CENTERED_HORIZONTAL];
+type Aligned = Readonly<{ vertical: readonly Slot[]; horizontal: readonly Slot[] }>;
+const ALIGNED: Readonly<Record<NonNullable<BigText['align']>, Aligned>> = {
+  center: { vertical: CENTERED_VERTICAL, horizontal: CENTERED_HORIZONTAL },
+  'center-low': { vertical: CENTERED_VERTICAL, horizontal: LOW_HORIZONTAL },
+};
 
 function slotsFor(bigText: BigText, aspect: AspectRatio): readonly Slot[] {
   const usual = aspect.vertical() ? VERTICAL : HORIZONTAL;
-  if (bigText.align !== 'center') return usual;
-  return [...(aspect.vertical() ? CENTERED_VERTICAL : CENTERED_HORIZONTAL), ...usual];
+  const aligned = bigText.align && ALIGNED[bigText.align];
+  if (!aligned) return usual;
+  return [...(aspect.vertical() ? aligned.vertical : aligned.horizontal), ...usual];
 }
 
 function placeOf(slot: Slot, text: string): Place {
@@ -54,7 +66,7 @@ function placeOf(slot: Slot, text: string): Place {
   const lines = Math.min(fit.lines.length, slot.font.maximumLines());
   const height = Math.ceil(lines * fit.size * slot.font.lineHeight());
   const y = slot.middle ? Math.round(slot.y - height / 2) : slot.y;
-  return { rectangle: { x: slot.x, y, width: slot.width, height }, font: slot.font, fit };
+  return { rectangle: { x: slot.x, y, width: slot.width, height }, font: slot.font, fit, centred: slot.centred };
 }
 
 /** What the big text keeps clear of: other `texts` (the HUD: covering them is an error) and `heads` (a warning). */
@@ -62,11 +74,13 @@ export type Obstacles = Readonly<{ texts?: Boxes; heads?: Boxes }>;
 
 const isClearOf = (boxes: Boxes | undefined) => (place: Place): boolean => !boxes || boxes.overlapping(Box.of('destaque', place.rectangle)).length === 0;
 
-// The first place where the text fits clear of the texts and the heads; else clear of the texts only (the `check` warns
-// about the head it covers); else the first where it fits; else the first place (the `check` says it does not fit).
+// The first place where the text fits clear of the texts and the heads; else clear of the texts only, the usual first
+// corner before a centred place (the `check` warns about the head it covers); else the first where it fits; else the
+// first place (the `check` says it does not fit).
 function chosen(places: readonly Place[], obstacles: Obstacles): Place {
   const fitting = places.filter((place) => place.fit.fits).filter(isClearOf(obstacles.texts));
-  return fitting.find(isClearOf(obstacles.heads)) ?? fitting[0] ?? places.find((place) => place.fit.fits) ?? places[0]!;
+  const covering = fitting.find((place) => !place.centred) ?? fitting[0];
+  return fitting.find(isClearOf(obstacles.heads)) ?? covering ?? places.find((place) => place.fit.fits) ?? places[0]!;
 }
 
 export class BigTextLayout {

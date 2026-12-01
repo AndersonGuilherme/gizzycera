@@ -13,6 +13,7 @@ const OUTLINE = '0 0 2px #120b07, 0 6px 0 rgba(18, 11, 7, 0.55), 0 0 28px rgba(0
 const ALIGNED = {
   start: { transformOrigin: '0% 50%' },
   center: { transformOrigin: '50% 50%', textAlign: 'center' },
+  'center-low': { transformOrigin: '50% 50%', textAlign: 'center' },
 } as const;
 
 type BigTextProps = Readonly<{ scene: ScenarioScene & Readonly<{ highlight: BigText }>; aspect: AspectRatio; frame: Frame }>;

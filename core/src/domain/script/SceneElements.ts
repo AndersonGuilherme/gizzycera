@@ -36,8 +36,11 @@ export type Hud = Readonly<{
 
 export const TEXT_ENTRANCES = ['pop', 'rise'] as const;
 
-/** How the big text lines up: `center` puts it in the middle of the frame when no head is there (absent: its corner). */
-export const TEXT_ALIGNS = ['center'] as const;
+/**
+ * How the big text lines up (absent: its corner): `center` puts it in the middle of the frame when no head is there;
+ * `center-low` too, but in 16:9 on one line low in the frame, over a room's floor.
+ */
+export const TEXT_ALIGNS = ['center', 'center-low'] as const;
 
 export type BigText = Readonly<{
   text: string; color?: string; entrance?: (typeof TEXT_ENTRANCES)[number]; align?: (typeof TEXT_ALIGNS)[number];
