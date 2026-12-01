@@ -11,6 +11,7 @@ import { Face } from './Face.tsx';
 import { Head } from './Head.tsx';
 import { FacialHair, Hair } from './Hair.tsx';
 import { Headwear } from './headwear/Headwear.tsx';
+import { leanOf } from './elder.ts';
 import { FEET, NECK, VIEW_BOX } from './measures.ts';
 import { lookOf, type Look } from './parameters.ts';
 import { Outfit } from './Outfit.tsx';
@@ -103,7 +104,7 @@ export const Gizzy: FC<RigProps> = ({ state, parameters, height, side, id, split
   const lift = Species.lift(look.species, state.videoSeconds());
   const { y, rotation, scale } = state.bodyOffset();
   const width = (height * VIEW_BOX.width) / VIEW_BOX.height;
-  const body = `translate(0 ${y + lift.y}) translate(200 ${FEET.y}) rotate(${rotation}) scale(${scale}) translate(-200 -${FEET.y})`;
+  const body = `translate(0 ${y + lift.y}) translate(200 ${FEET.y}) rotate(${rotation + leanOf(look)}) scale(${scale}) translate(-200 -${FEET.y})`;
   return (
     <svg viewBox={`${VIEW_BOX.x} ${VIEW_BOX.y} ${VIEW_BOX.width} ${VIEW_BOX.height}`} width={width} height={height} style={{ overflow: 'visible' }}>
       {drawsShadow(split) && <ellipse cx={200} cy={FEET.y} rx={92 * lift.shadow} ry={10 * lift.shadow} fill="#000000" opacity={0.16} />}

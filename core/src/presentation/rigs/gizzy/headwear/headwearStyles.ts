@@ -14,6 +14,7 @@ import { pirateHat } from './pirateHat.ts';
 import { scarf } from './scarf.ts';
 import { spaceHelmet } from './spaceHelmet.ts';
 import { topHat } from './topHat.ts';
+import { veil } from './veil.ts';
 import { vikingHelmet } from './vikingHelmet.ts';
 import { visor } from './visor.ts';
 import { witchHat } from './witchHat.ts';
@@ -38,4 +39,5 @@ export const HEADWEAR_STYLES: Readonly<Record<HeadwearName, HeadwearStyle>> = {
   'witch-hat': witchHat,
   hat,
   scarf,
+  veil,
 };

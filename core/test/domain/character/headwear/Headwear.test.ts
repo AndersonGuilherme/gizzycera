@@ -8,10 +8,10 @@ import { covers, onEveryHead, EYES_AND_BROWS, pointsOf } from '../headGeometry.t
 const HEX = /^#[0-9a-f]{6}$/;
 const worn = HEADWEARS.filter((name) => name !== 'none');
 
-test('the headwear options: none first, the era pieces, then the hat and scarf that were hair options', () => {
+test('the headwear options: none first, the era pieces, the hat and scarf that were hair options, then the veil', () => {
   assert.deepEqual(HEADWEARS, [
     'none', 'crown', 'laurel', 'viking-helmet', 'knight-helmet', 'pirate-hat', 'top-hat', 'flat-cap', 'beret', 'cap', 'chef-hat',
-    'hard-hat', 'space-helmet', 'visor', 'headphones', 'witch-hat', 'hat', 'scarf',
+    'hard-hat', 'space-helmet', 'visor', 'headphones', 'witch-hat', 'hat', 'scarf', 'veil',
   ]);
   assert.equal(Headwear.DEFAULT, 'none');
   assert.deepEqual(Headwear.parts('none', 'round'), []);
@@ -67,4 +67,19 @@ test('every piece has its own palette; a chosen main color replaces it, auto kee
 
 test('the parts are built once per piece and head shape', () => {
   assert.equal(Headwear.parts('crown', 'bean'), Headwear.parts('crown', 'bean'));
+});
+
+// A married woman's veil (Bologna, 1250): over the hair and round the face down to the neck, falling behind the shoulders.
+test('the veil frames the face, covers the hair and the neck, and falls behind the shoulders', () => {
+  for (const shape of HEAD_SHAPES) {
+    const profile = HeadProfile.of(shape);
+    const parts = Headwear.parts('veil', shape);
+    const [front, back] = [parts.filter(({ layer }) => layer === 'front'), parts.filter(({ layer }) => layer === 'back')];
+    assert.ok(covers(front, { x: 0, y: profile.top() + 6 }), `${shape}: over the top of the head`);
+    [-10, -170].forEach((angle) => assert.ok(covers(front, profile.at(angle, 6)), `${shape}: down the side at ${angle}°`));
+    assert.ok(covers(front, { x: 0, y: profile.chin() + 8 }), `${shape}: under the chin, round the neck`);
+    assert.ok(Math.max(...pointsOf(back).map(({ y }) => y)) > 180, `${shape}: falls behind the shoulders`);
+    assert.ok(Math.max(...pointsOf(back).map(({ x }) => Math.abs(x))) > profile.halfWidthAt(0) + 14, `${shape}: wider than the head`);
+  }
+  assert.match(Headwear.palette('veil', 'auto').main, /^#f/, 'white linen by default');
 });

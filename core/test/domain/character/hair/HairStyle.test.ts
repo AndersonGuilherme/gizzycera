@@ -9,7 +9,7 @@ const front = (hair: (typeof HAIRS)[number], shape: (typeof HEAD_SHAPES)[number]
   HairStyle.parts(hair, shape).filter(({ layer }) => layer === 'front');
 
 test('the Gizzy hair styles, bald first, short by default', () => {
-  assert.deepEqual(HAIRS, ['bald', 'short', 'long', 'curly', 'afro', 'braids', 'bun', 'ponytail', 'mohawk']);
+  assert.deepEqual(HAIRS, ['bald', 'short', 'long', 'curly', 'afro', 'braids', 'bun', 'ponytail', 'mohawk', 'tonsure']);
   assert.equal(HairStyle.DEFAULT, 'short');
   assert.deepEqual(HairStyle.parts('bald', 'round'), []);
 });
@@ -21,8 +21,8 @@ test('no hair over the face: the eyes and brows stay free on every head shape', 
   }
 });
 
-test('every hair but bald covers the top of the head', () => {
-  for (const [hair, shape] of onEveryHead(HAIRS.filter((name) => name !== 'bald'))) {
+test('every hair but bald and the tonsure covers the top of the head', () => {
+  for (const [hair, shape] of onEveryHead(HAIRS.filter((name) => name !== 'bald' && name !== 'tonsure'))) {
     const top = HeadProfile.of(shape).top();
     assert.ok(covers(front(hair, shape), { x: 0, y: top + 6 }), `${hair} on ${shape}`);
   }
@@ -55,4 +55,17 @@ test('long hair, braids and ponytails hang behind the head; buns sit on top', ()
 test('the parts are built once per hair and head shape', () => {
   assert.equal(HairStyle.parts('afro', 'bean'), HairStyle.parts('afro', 'bean'));
   assert.notEqual(HairStyle.parts('afro', 'bean'), HairStyle.parts('afro', 'oval'));
+});
+
+// A friar's tonsure (Bologna, 1250): the crown shaved bare, a ring of short hair round the head above the ears.
+test('the tonsure is a ring of hair round a bare crown, on every head shape', () => {
+  for (const shape of HEAD_SHAPES) {
+    const [profile, ring] = [HeadProfile.of(shape), front('tonsure', shape)];
+    const top = profile.top();
+    assert.ok(!covers(ring, { x: 0, y: top + 6 }), `${shape}: the crown stays bare`);
+    assert.ok(!covers(ring, { x: profile.halfWidthAt(top * 0.85) * 0.5, y: top * 0.85 }), `${shape}: the bare crown is wide`);
+    assert.ok(covers(ring, { x: 0, y: top * 0.66 }), `${shape}: the ring crosses the forehead`);
+    [-20, -160].forEach((angle) => assert.ok(covers(ring, profile.at(angle, -3)), `${shape}: the ring runs down the side at ${angle}°`));
+  }
+  assert.ok(HairStyle.parts('tonsure', 'round').every(({ layer }) => layer === 'front'));
 });

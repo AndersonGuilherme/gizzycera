@@ -47,6 +47,21 @@ function bun(profile: HeadProfile): HeadPart[] {
   ];
 }
 
+// Where the tonsure's ring of hair stops over the forehead, as a fraction of the head top: the crown above is shaved.
+const RING_TOP = 0.76;
+
+// A friar's tonsure: the cap without its crown (the arc over the top is cut at the ring), a band of short hair across
+// the forehead and down the sides above the ears.
+function tonsure(profile: HeadProfile): HeadPart[] {
+  const ringTop = profile.top() * RING_TOP;
+  const band = cap(profile, { hairline: 'fringe', sides: 4, grow: bumps(7, 5, 6) }).points(3);
+  const [left, right] = [band.findIndex(({ y }) => y < ringTop), band.length - 1 - [...band].reverse().findIndex(({ y }) => y < ringTop)];
+  const edge = profile.halfWidthAt(ringTop) + 7;
+  // The ring's top edge, tufted: short hair standing a little up and down along it.
+  const across = Array.from({ length: 9 }, (_empty, index) => ({ x: -edge + (2 * edge * index) / 8, y: ringTop + (index % 2 === 0 ? 0 : 6) }));
+  return [part('hair', blob([...band.slice(0, left), ...across, ...band.slice(right + 1)]))];
+}
+
 /** Every hair style, built on the head profile: each one follows the head shape. */
 export const HAIR_DESIGNS = {
   bald: () => [],
@@ -58,4 +73,5 @@ export const HAIR_DESIGNS = {
   bun,
   ponytail: (profile) => [...ponytail(profile), part('hair', cap(profile, { hairline: 'smooth', sides: 14, grow: 7 }))],
   mohawk,
+  tonsure,
 } as const satisfies Readonly<Record<string, HairDesign>>;

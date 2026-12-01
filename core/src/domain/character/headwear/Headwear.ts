@@ -8,6 +8,7 @@ import { HATS } from './hats.ts';
 import type { HeadwearDesign, HeadwearPalette } from './HeadwearDesign.ts';
 import { HELMETS } from './helmets.ts';
 import { ROYAL } from './royal.ts';
+import { VEILS } from './veils.ts';
 
 const NOTHING: HeadwearDesign = { palette: { main: '#000000', accent: '#000000' }, parts: () => [] };
 
@@ -30,6 +31,7 @@ const DESIGNS = {
   'witch-hat': HATS['witch-hat'],
   hat: HATS.hat,
   scarf: GEAR.scarf,
+  veil: VEILS.veil,
 } as const satisfies Readonly<Record<string, HeadwearDesign>>;
 
 export type HeadwearName = keyof typeof DESIGNS;

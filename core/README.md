@@ -269,12 +269,13 @@ antes da mudança de nome, com `"rig": "giz"`, continua funcionando: é lido com
 | `outfit` | opção | `casual` | a roupa, por época (lista abaixo) |
 | `outfitColor` | cor | `auto` | a cor principal da roupa; `auto` usa a paleta da própria roupa (mangas e calça da mesma cor acompanham) |
 | `accessoryColor` | cor | `auto` | os detalhes da roupa (gravata, cinto, botões), o prendedor do cabelo e os óculos |
-| `hair` | opção | `short` | `bald`, `short`, `long`, `curly`, `afro`, `braids`, `bun`, `ponytail`, `mohawk` |
+| `hair` | opção | `short` | `bald`, `short`, `long`, `curly`, `afro`, `braids`, `bun`, `ponytail`, `mohawk`, `tonsure` (tonsura de frade) |
 | `headwear` | opção | `none` | chapéus, capacetes e acessórios de cabeça (lista abaixo) |
 | `headwearColor` | cor | `auto` | a cor principal do chapéu; `auto` usa a dele |
 | `facialHair` | opção | `none` | `beard`, `mustache`, `goatee`, `stubble` (barba por fazer) |
 | `glasses` | sim/não | `false` | |
 | `eyeScale` | número | `1` | de `0.8` a `1.4` |
+| `elder` | sim/não | `false` | idoso: o corpo inclina um pouco para a frente (3°) e aparecem ruguinhas no canto dos olhos |
 
 ```json
 { "rig": "gizzy", "parameters": { "skin": "tan", "headShape": "soft-square", "eyeColor": "#4c9a5a", "outfit": "hoodie", "hair": "short", "glasses": true } }
@@ -288,7 +289,8 @@ Roupas (`outfit`), cada uma com a sua paleta:
 - futuro: `spacesuit`, `cyber`, `robot-armor`, `utopian`.
 
 Na cabeça (`headwear`): `crown`, `laurel`, `viking-helmet`, `knight-helmet`, `pirate-hat`, `top-hat`, `flat-cap`,
-`beret`, `cap`, `chef-hat`, `hard-hat`, `space-helmet`, `visor`, `headphones`, `witch-hat`, `hat`, `scarf`. O cabelo,
+`beret`, `cap`, `chef-hat`, `hard-hat`, `space-helmet`, `visor`, `headphones`, `witch-hat`, `hat`, `scarf`, `veil` (véu de
+linho que emoldura o rosto, cobre o pescoço e cai atrás dos ombros; um coque fica por baixo). O cabelo,
 a barba e o que vai na cabeça acompanham o formato da cabeça (`headShape`). O visor e o capacete espacial são
 transparentes: os olhos continuam aparecendo.
 

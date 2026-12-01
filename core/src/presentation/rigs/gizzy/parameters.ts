@@ -15,6 +15,7 @@ import { HeadReach, type HeadLayers } from '../../../domain/character/HeadReach.
 import type { RigBody } from '../../../domain/character/BodyAnchors.ts';
 import { CHALK_WIDTH, FEET, HEAD, UNIT, VIEW_BOX } from './measures.ts';
 import { GIZZY_BODY, gizzyHand } from './body.ts';
+import { leanedBody, leanedStance, leanOf, LEAN_PIVOT } from './elder.ts';
 
 const STANCE: StanceData = {
   viewBox: VIEW_BOX, feet: { x: 200, y: FEET.y }, head: { x: HEAD.x - HEAD.radius, y: HEAD.y - HEAD.radius, width: 2 * HEAD.radius, height: 2 * HEAD.radius },
@@ -42,15 +43,18 @@ export const gizzyDefinition: RigDefinition = {
     accessoryColor: { type: 'color', defaultValue: AUTO },
     glasses: { type: 'boolean', defaultValue: false },
     eyeScale: { type: 'number', defaultValue: 1, min: 0.8, max: 1.4 },
+    // An old character: a slight forward lean and lines at the eye corners.
+    elder: { type: 'boolean', defaultValue: false },
   },
   stance: STANCE,
-  stanceFor: (parameters) => ({ ...STANCE, top: topOf(lookOf(parameters)) }),
+  stanceFor: (parameters) => leanedStance({ ...STANCE, top: topOf(lookOf(parameters)) }, leanOf(lookOf(parameters))),
   hand: (pose) => gizzyHand(pose, 'right'),
   bodyFor: (parameters) => bodyFor(parameters),
   bodyMotion: (state, parameters) => {
     const { y, rotation, scale } = state.bodyOffset();
-    const lift = Species.lift(lookOf(parameters).species, state.videoSeconds());
-    return { pivot: { x: 200, y: FEET.y }, y: y + lift.y, rotation, scale, lean: 0 };
+    const look = lookOf(parameters);
+    const lift = Species.lift(look.species, state.videoSeconds());
+    return { pivot: LEAN_PIVOT, y: y + lift.y, rotation, scale, lean: leanOf(look) };
   },
   // A floating creature's lift with its bob at its middle.
   floatFor: (parameters) => Species.lift(lookOf(parameters).species, 0).y,
@@ -76,6 +80,7 @@ export type Look = Readonly<{
   accessoryColor: string;
   glasses: boolean;
   eyeScale: number;
+  elder: boolean;
 }>;
 
 const defaults = Object.fromEntries(Object.entries(gizzyDefinition.parameters).map(([name, { defaultValue }]) => [name, defaultValue]));
@@ -106,7 +111,8 @@ function bodyFor(parameters: ValidatedParameters): RigBody {
 // The body with the head's boxes (what is drawn over it; with all its hair) and whether the creature is see-through.
 function bodyOf(look: Look): RigBody {
   const seeThrough = Species.opacity(look.species) < 1;
-  return { ...GIZZY_BODY, headBox: headBoxOf(look, 'front'), fullHeadBox: headBoxOf(look, 'all'), ...(seeThrough && { seeThrough }) };
+  const body = { ...GIZZY_BODY, headBox: headBoxOf(look, 'front'), fullHeadBox: headBoxOf(look, 'all'), ...(seeThrough && { seeThrough }) };
+  return leanedBody(body, leanOf(look));
 }
 
 // The head's highest point (hair, headwear, species features) in drawing units, lifted by the highest float, plus the chalk.

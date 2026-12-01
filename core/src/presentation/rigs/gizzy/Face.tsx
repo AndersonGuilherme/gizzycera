@@ -4,6 +4,7 @@ import type { CharacterState } from '../../../domain/character/CharacterState.ts
 import { FaceGeometry } from '../../../domain/character/FaceGeometry.ts';
 import { Species } from '../../../domain/character/species/Species.ts';
 import { Brows } from './Brows.tsx';
+import { EyeCreases } from './EyeCreases.tsx';
 import { Eyes, Glasses } from './Eyes.tsx';
 import { CHEEKS, FRECKLES, HEAD, NOSE } from './measures.ts';
 import { Mouth } from './Mouth.tsx';
@@ -49,6 +50,7 @@ export const Face: FC<Readonly<{ state: CharacterState; look: Look }>> = ({ stat
     <g>
       <Details look={look} noseLift={face.noseLift ?? 0} buried={buried} />
       <Eyes eyes={eyes} look={look} />
+      {look.elder && <EyeCreases look={look} />}
       {look.glasses && <Glasses look={look} />}
       <Brows pair={face.brows} look={look} />
       {!buried && <Mouth state={state} look={look} />}
