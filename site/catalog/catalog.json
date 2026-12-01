@@ -4073,8 +4073,8 @@
     "kind": "prop",
     "id": "blowpipe-flame",
     "names": {
-      "pt-BR": "chama azul do maçarico",
-      "en": "blue blowpipe flame"
+      "pt-BR": "vareta de vidro na chama do maçarico",
+      "en": "glass rod in the blowpipe flame"
     },
     "group": "inserts",
     "groupNames": {
@@ -4085,12 +4085,14 @@
       "pt-BR": [
         "vidro",
         "chama",
-        "maçarico"
+        "maçarico",
+        "vareta"
       ],
       "en": [
         "glass",
         "flame",
-        "blowpipe"
+        "blowpipe",
+        "rod"
       ]
     },
     "motions": [],
@@ -4103,7 +4105,10 @@
       "iron",
       "blue",
       "darkgreen",
-      "ice"
+      "ice",
+      "orange",
+      "ember",
+      "glass"
     ],
     "palette": {
       "brass": "#bc9257",
@@ -4114,10 +4119,13 @@
       "iron": "#525a57",
       "blue": "#699dc3",
       "darkgreen": "#435f54",
-      "ice": "#c2e6e9"
+      "ice": "#c2e6e9",
+      "orange": "#f0a45c",
+      "ember": "#c46a3a",
+      "glass": "#cfeef0"
     },
     "size": 0.32,
-    "thumb": "thumbs/prop/blowpipe-flame.webp?v=fc70ed9ce9"
+    "thumb": "thumbs/prop/blowpipe-flame.webp?v=eb4120bfe8"
   },
   {
     "kind": "prop",
@@ -4960,7 +4968,55 @@
       "stick": "#b98b5c"
     },
     "size": 0.5,
-    "thumb": "thumbs/prop/mud-map.webp?v=ed183a0e37"
+    "thumb": "thumbs/prop/mud-map.webp?v=98027a45cc"
+  },
+  {
+    "kind": "prop",
+    "id": "mud-map-diverted",
+    "names": {
+      "pt-BR": "mapa de Colino na lama, com a vala desviada",
+      "en": "Colino’s map in the mud, the ditch turned away"
+    },
+    "group": "inserts",
+    "groupNames": {
+      "pt-BR": "detalhes em tela cheia",
+      "en": "full-frame inserts"
+    },
+    "tags": {
+      "pt-BR": [
+        "curtume",
+        "fossa",
+        "vala",
+        "poço",
+        "desvio"
+      ],
+      "en": [
+        "tannery",
+        "cesspit",
+        "ditch",
+        "well",
+        "diversion"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "ink",
+      "mud",
+      "light",
+      "groove",
+      "stick",
+      "fresh"
+    ],
+    "palette": {
+      "ink": "#42352f",
+      "mud": "#8c6d52",
+      "light": "#ecc99a",
+      "groove": "#5b4637",
+      "stick": "#b98b5c",
+      "fresh": "#f7e6bf"
+    },
+    "size": 0.5,
+    "thumb": "thumbs/prop/mud-map-diverted.webp?v=47a193a551"
   },
   {
     "kind": "prop",
