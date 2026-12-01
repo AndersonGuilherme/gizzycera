@@ -22,8 +22,11 @@ export type DocumentPage = Readonly<{
   notes?: readonly DocumentNote[];
 }>;
 
-/** A document insert: one page, or two `pages` (side by side in 16:9, one above the other in 9:16). */
-export type InsertDocument = DocumentPage & Readonly<{ pages?: readonly [DocumentPage, DocumentPage] }>;
+/**
+ * A document insert: one page, or two `pages` (side by side in 16:9, one above the other in 9:16). `large`: a short
+ * document in big type, to read on a phone (it comes down to the usual sizes when its words do not fit big).
+ */
+export type InsertDocument = DocumentPage & Readonly<{ pages?: readonly [DocumentPage, DocumentPage]; large?: true }>;
 
 /** The pages a document shows, in order. */
 export const pagesOf = (document: InsertDocument): readonly DocumentPage[] => document.pages ?? [document];

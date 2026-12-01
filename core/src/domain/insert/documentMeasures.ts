@@ -21,12 +21,16 @@ const BASE: PageMeasures = {
 
 const scaled = (each: Font, share: number): Font => font(Math.round(each.baseSize() * share), each.maximumLines());
 
-/** The measures to try, biggest first: as designed, then 85% and 72% (a full page in a small room). */
-export const MEASURE_STEPS: readonly PageMeasures[] = [1, 0.85, 0.72].map((share) => ({
+const measuresAt = (share: number): PageMeasures => ({
   ...BASE,
   title: scaled(BASE.title, share), head: scaled(BASE.head, share), cell: scaled(BASE.cell, share), line: scaled(BASE.line, share), note: scaled(BASE.note, share),
   padding: Math.round(BASE.padding * share), gap: Math.round(BASE.gap * share), cellPad: Math.round(BASE.cellPad * share),
-}));
+});
+
+/** The measures to try, biggest first: as designed, then 85% and 72% (a full page in a small room). */
+export const MEASURE_STEPS: readonly PageMeasures[] = [1, 0.85, 0.72].map(measuresAt);
+/** A large document's: big type first (1.8×, 1.5×, 1.25×), then the usual steps. */
+export const LARGE_MEASURE_STEPS: readonly PageMeasures[] = [1.8, 1.5, 1.25].map(measuresAt).concat(MEASURE_STEPS);
 
 // Below this size a document's words no longer read on a phone: a text that only fits smaller does not fit.
 const SMALLEST_TYPE = 21;

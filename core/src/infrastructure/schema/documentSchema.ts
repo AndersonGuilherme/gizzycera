@@ -27,8 +27,8 @@ const pageSchema = z.object(pageShape).strict();
 
 const ON_PAGES = 'com "pages", o conteúdo vai nas páginas (não ao lado delas)';
 
-/** A document insert (see `Document.ts`): one page, or two `pages` and nothing else beside them. */
+/** A document insert (see `Document.ts`): one page, or two `pages` and nothing else beside them but `large` (big type). */
 export const documentSchema: z.ZodType<InsertDocument, unknown> = z
-  .object({ ...pageShape, pages: z.tuple([pageSchema, pageSchema]).optional() })
+  .object({ ...pageShape, pages: z.tuple([pageSchema, pageSchema]).optional(), large: z.literal(true).optional() })
   .strict()
-  .refine((document) => document.pages === undefined || Object.keys(document).length === 1, { message: ON_PAGES });
+  .refine((document) => document.pages === undefined || Object.keys(document).every((key) => key === 'pages' || key === 'large'), { message: ON_PAGES });

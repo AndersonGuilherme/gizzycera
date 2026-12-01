@@ -2,7 +2,7 @@ import { Box, type Rectangle } from '../layout/Box.ts';
 import { Boxes } from '../layout/Boxes.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 import { pagesOf, type InsertDocument } from './Document.ts';
-import { MEASURE_STEPS, type TextItem } from './documentMeasures.ts';
+import { LARGE_MEASURE_STEPS, MEASURE_STEPS, type TextItem } from './documentMeasures.ts';
 import { pageLayout, type PageDrawing } from './documentPage.ts';
 import { columnOfKey } from './documentTable.ts';
 
@@ -25,6 +25,9 @@ function sheetsOf(count: number, room: Rectangle, aspect: AspectRatio): Rectangl
 }
 
 const fitsAll = (pages: readonly PageDrawing[]): boolean => pages.every((page) => page.fits && page.items.every((item) => item.fit.fits));
+// Big type is worth it only whole: at a large step no word may shrink (else the usual steps read as well).
+const fitsWhole = (pages: readonly PageDrawing[]): boolean => fitsAll(pages) && pages.every((page) => page.items.every((item) => item.fit.size >= item.font.baseSize()));
+const BIG_STEPS = LARGE_MEASURE_STEPS.length - MEASURE_STEPS.length;
 
 const MESSAGES: Readonly<Record<TextItem['role'], (item: TextItem) => string>> = {
   title: (item) => `o título "${item.text}" não cabe`,
@@ -57,9 +60,10 @@ function trimmed(room: Rectangle, pages: readonly PageDrawing[], aspect: AspectR
  */
 export function documentLayout(document: InsertDocument, room: Rectangle, aspect: AspectRatio): DocumentDrawing {
   const pages = pagesOf(document);
-  const layOut = (where: Rectangle, step: number) => pages.map((page, index) => pageLayout(page, sheetsOf(pages.length, where, aspect)[index]!, MEASURE_STEPS[step]!));
-  const attempts = MEASURE_STEPS.map((_measures, step) => layOut(room, step));
-  const found = attempts.findIndex(fitsAll);
+  const steps = document.large ? LARGE_MEASURE_STEPS : MEASURE_STEPS;
+  const layOut = (where: Rectangle, step: number) => pages.map((page, index) => pageLayout(page, sheetsOf(pages.length, where, aspect)[index]!, steps[step]!));
+  const attempts = steps.map((_measures, step) => layOut(room, step));
+  const found = attempts.findIndex((pagesAt, step) => (document.large && step < BIG_STEPS ? fitsWhole : fitsAll)(pagesAt));
   const step = found === -1 ? attempts.length - 1 : found;
   const chosen = attempts[step]!.every(({ fits }) => fits) ? layOut(trimmed(room, attempts[step]!, aspect), step) : attempts[step]!;
   return { pages: chosen, problems: problemsOf(chosen), boxes: () => boxesOf(chosen) };
