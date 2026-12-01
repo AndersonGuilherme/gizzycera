@@ -6,12 +6,15 @@ import { linePauseOf } from '../../domain/timeline/LinePause.ts';
 import { speechTargetOf } from '../../domain/speech/SpeechTarget.ts';
 import type { VoiceRequest, VoiceProvider } from '../ports/VoiceProvider.ts';
 import { hexDigest } from './hexDigest.ts';
+import { performedHash } from './performedVoice.ts';
+import type { SoundEffect } from '../../domain/sound/SoundEffectIds.ts';
 
 /**
  * What the voice of a line would be made from now, and its hash (compared with the saved one). `target`: the words per
  * second a generated line of a project with an audience is sped up to; absent for an own recording or without audience.
+ * `effect`: the sound effect that performs the line instead of a voice (no voice is asked for it).
  */
-export type CurrentVoice = Readonly<{ request: VoiceRequest; hash: string; target?: number }>;
+export type CurrentVoice = Readonly<{ request: VoiceRequest; hash: string; target?: number; effect?: SoundEffect }>;
 type Source = Readonly<{ request: VoiceRequest; fingerprint: string; target: number | undefined }>;
 
 const sha1 = (text: string): Promise<string> => hexDigest('SHA-1', text);
@@ -70,6 +73,8 @@ async function paceTarget(project: Project, line: Line, source: Readonly<{ voice
 /** The request of the line for the project voice and its hash: the same line, voice and settings give the same hash. */
 export async function currentVoice(project: Project, line: Line, voice: VoiceProvider): Promise<CurrentVoice> {
   const request = lineRequest(project, line);
+  const effect = line.performedBy()?.sfx;
+  if (effect !== undefined) return { request, hash: await performedHash(project, line, effect), effect };
   const fingerprint = (await voice.fingerprint?.(request)) ?? '';
   const target = await paceTarget(project, line, { voice, request });
   const hash = await lineHash(project, line, { request, fingerprint, target });

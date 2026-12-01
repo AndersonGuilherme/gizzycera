@@ -56,8 +56,9 @@ async function recordingWarning(folder: string, line: Line): Promise<string | un
   return message && problemLine({ file: `recordings/${line.id()}.wav`, path: '', message });
 }
 
-/** With recordings, a line whose `recordings/<id>.wav` is missing or not a 16-bit PCM WAV is a warning. */
+/** With recordings, a line whose `recordings/<id>.wav` is missing or not a 16-bit PCM WAV is a warning (a line a sound effect performs needs none). */
 export async function recordingWarnings(folder: string, script: Script): Promise<string[]> {
-  const warnings = await Promise.all(script.lines().each().map((line) => recordingWarning(folder, line)));
+  const voiced = script.lines().each().filter((line) => line.performedBy() === undefined);
+  const warnings = await Promise.all(voiced.map((line) => recordingWarning(folder, line)));
   return warnings.filter((text): text is string => text !== undefined);
 }

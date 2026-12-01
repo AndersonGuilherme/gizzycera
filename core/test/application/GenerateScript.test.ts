@@ -411,10 +411,10 @@ test('an idea without an episode: no episode.json, and the request is byte-ident
     assert.equal(await exists(join(folder, 'episode.json')), false);
     assert.equal('episode' in result.files, false);
     // The SHA-256 of the whole request (system, prompt, limits): the one before the long-episode guide existed, with
-    // only the story guide and the answer reference grown since (each line's voice `direction`, the episode sounds, the
+    // only the story guide and the answer reference grown since (each line's voice `direction` and `performedBy`, the episode sounds, the
     // crowd, and the pose, expression and sound lists written once under "$defs").
     const digest = createHash('sha256').update(JSON.stringify(text.requests[0])).digest('hex');
-    assert.equal(digest, '1c8d6cc2077b920d5c53fe99066e85f1b6416d0c2b9cc25667329d082144cee4');
+    assert.equal(digest, '38d20924ec38c9302e144762cec3e57dd32a2face9555da8c1ae1ce608d1bbaa');
   });
 });
 

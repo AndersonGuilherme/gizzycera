@@ -10,7 +10,7 @@ import { shotSchema } from './shotSchema.ts';
 import { screenSchema } from './screenSchema.ts';
 import { musicChoiceSchema } from './musicChoiceSchema.ts';
 import { crowdSchema } from './crowdSchema.ts';
-import { directionSchema } from './lineVoiceSchemas.ts';
+import { directionSchema, performerSchema } from './lineVoiceSchemas.ts';
 
 const pose = poseSchema;
 const expression = expressionSchema;
@@ -52,6 +52,8 @@ export const lineSchema = z
     shot: shotSchema.optional(),
     gauges: z.record(z.string(), z.number().min(0).nullable()).optional(),
     direction: directionSchema.optional(),
+    // A line a sound effect performs (a sneeze): no voice is made, the effect plays in its place.
+    performedBy: performerSchema.optional(),
     ...stageChangeShape,
   })
   .strict();

@@ -86,7 +86,7 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 - `moves` são suaves: `{ "who": "pipa", "path": "fly-across" }`. Deixe `duration` de fora, a menos que o momento
   precise de mais tempo (nunca a use para acelerar). Personagens e animais também podem se mover (`enter-left`,
   `exit-right`…).
-- Interações: `hold`, `give`, `throw`, `point`. Só personagens com mãos seguram, e um animal nunca segura. Segure um
+- Interações: `hold`, `give`, `throw`, `point`. Só personagens com mãos seguram: um animal ou um figurante nunca segura. Segure um
   guarda-chuva na pose `explain`: nas poses de braço erguido ele sai do quadro em 16:9, e em `neutral` a copa cobre o
   rosto.
 - Contato: `touch` (`{ "by", "target", "kind": "tickle" | "poke" | "touch" | "pat", "at"?, "with"? }`), `highFive`,
@@ -101,6 +101,12 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 - Mantenha os elementos longe dos rostos, da legenda, do HUD e do texto grande. Em 9:16, use as posições do céu
   (`sky-left`, `sky-center`, `sky-right`) só sem texto grande ali. Em 16:9, as posições do céu podem tirar pássaros e
   borboletas do quadro: prefira um ponto mais baixo do céu (`{"x", "y"}` com `y` maior) ou um `scale` menor.
+- Multidão (`crowd` na cena): figurantes ao fundo, atrás do elenco, para uma sala de aula, uma plateia, um ônibus, uma
+  rua ou uma festa ao ar livre: `{ "preset": "classroom" | "audience" | "bus" | "street" | "festival", "density"?: 0–1,
+  "mood"?: "calm" | "sad" | "cheering" }`. Não são personagens: sem falas, sem nomes, não contam no elenco e nunca
+  seguram nada. Um beat muda o humor no meio da cena (`"crowd": { "preset": "festival", "mood": "cheering" }`, com o
+  mesmo `preset`, `density` e `seed`) e a troca é suave: `sad` senta na grama de cabeça baixa; `cheering` pula de
+  braços erguidos e aponta para o céu.
 - Um animal que só aparece é um `extra`. Um animal que fala precisa de um personagem do elenco com rig de animal. Ao
   revisar um roteiro, nunca acrescente personagens ao elenco.
 - Limites de movimento (o check recusa o que passar deles): um objeto ou um animal anda no máximo 0,6 da largura do
@@ -141,6 +147,7 @@ Quem tem epilepsia fotossensível, labirintite ou enjoo com movimento também as
 ## Voz e pronúncia
 
 - Dê a cada fala uma `direction` curta, de intenção (até 120 caracteres): "desanimado, evitando olhar para a Nina; pequena pausa antes", nunca um rótulo genérico.
+- Um espirro é uma fala sem voz: `"performedBy": { "sfx": "sneeze-big" }` (`sneeze-tiny`, `sneeze-small`, `sneeze-big`); a legenda mostra o `text` ("ATCHIIIM!").
 - Siglas e palavras em inglês vão escritas normalmente em `text` e com a grafia falada em `pronunciation`
   ("Wi-Fi" → "uai-fai"). Prefira a palavra em português quando existir.
 - Números: dígitos em `text` e por extenso em `pronunciation` quando a leitura for ambígua.

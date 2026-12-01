@@ -19,3 +19,8 @@ test('the story and episode guides ask for a short intention-based direction on 
     assert.match(await materials.episodeGuide(language), /`direction`/, language.code());
   }
 });
+
+test('the story guides say a sneeze is a line performed by a sneeze effect, and the reference carries the field', async () => {
+  for (const language of LANGUAGES) assert.match(await materials.guide('story', language), /"performedBy": \{ "sfx": "sneeze-big" \}/, language.code());
+  assert.match(materials.answerReference(), /"performedBy":\{"type":"object","properties":\{"sfx":\{"\$ref":"#\/\$defs\/sfx"\}\}/);
+});

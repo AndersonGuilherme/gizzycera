@@ -23,14 +23,14 @@ function itemsAndCosts(priced: readonly Priced[]): ItemsAndCosts {
   return { items: StageItems.of(priced.map(({ item }) => item)), costs: pending.map(({ cost }) => cost()) };
 }
 
-/** Every line's voice: missing without a saved one, stale when the saved hash is not what the line would make now. */
+/** Every line's voice: missing without a saved one, stale when the saved hash is not what the line would make now (a line a sound effect performs costs nothing). */
 export async function voiceItems(project: Project, tools: StatusTools): Promise<ItemsAndCosts> {
   const lines = project.script().lines();
   const priced = await Promise.all(lines.each().map(async (line): Promise<Priced> => {
-    const { request, hash } = await currentVoice(project, line, tools.voice);
+    const { request, hash, effect } = await currentVoice(project, line, tools.voice);
     const item = { id: line.id(), freshness: freshnessOf(tools.voices.savedHash(line.id()), hash) };
     const estimate = tools.voice.estimate?.bind(tools.voice);
-    return { item, cost: estimate ? () => estimate(request) : free };
+    return { item, cost: estimate && effect === undefined ? () => estimate(request) : free };
   }));
   return itemsAndCosts(priced);
 }

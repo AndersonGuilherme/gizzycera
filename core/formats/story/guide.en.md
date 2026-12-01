@@ -86,7 +86,7 @@ Split the target duration into these parts (the times are proportional):
   one off), and the state stays until changed. A new scene starts from its own list.
 - `moves` are gentle: `{ "who": "kite", "path": "fly-across" }`. Leave `duration` out unless the moment needs more
   time (never use it to speed things up). Characters and animals may move too (`enter-left`, `exit-right`…).
-- Interactions: `hold`, `give`, `throw`, `point`. Only characters with hands hold, and an animal never holds. Hold an
+- Interactions: `hold`, `give`, `throw`, `point`. Only characters with hands hold: an animal or an extra never holds. Hold an
   umbrella in the `explain` pose: in the raised-arm poses it leaves the 16:9 frame, and in `neutral` the canopy covers
   the face.
 - Contact: `touch` (`{ "by", "target", "kind": "tickle" | "poke" | "touch" | "pat", "at"?, "with"? }`), `highFive`,
@@ -101,6 +101,12 @@ Split the target duration into these parts (the times are proportional):
 - Keep elements away from faces, the caption, the HUD and the big text. In 9:16, use the sky positions (`sky-left`,
   `sky-center`, `sky-right`) only without a big text there. In 16:9, the sky positions can push birds and butterflies
   out of the frame: prefer a lower point in the sky (`{"x", "y"}` with a larger `y`) or a smaller `scale`.
+- Crowd (`crowd` in the scene): background extras behind the cast, for a classroom, an audience, a bus, a street or
+  an outdoor festival: `{ "preset": "classroom" | "audience" | "bus" | "street" | "festival", "density"?: 0–1,
+  "mood"?: "calm" | "sad" | "cheering" }`. They are not characters: no lines, no names, not in the cast, and they never
+  hold anything. A beat changes the mood mid-scene (`"crowd": { "preset": "festival", "mood": "cheering" }`, with the
+  same `preset`, `density` and `seed`) and the change is smooth: `sad` sits on the grass, heads down; `cheering` jumps
+  with arms up and points at the sky.
 - An animal that only appears is an `extra`. An animal that talks needs a cast member with an animal rig. When
   revising a script, never add cast members.
 - Motion limits (the check refuses anything beyond them): a prop or an animal travels at most 0.6 frame widths per
@@ -140,6 +146,7 @@ Viewers with photosensitive epilepsy, vestibular disorders or motion sickness wa
 ## Voice and pronunciation
 
 - Give each line a short intention-based `direction` (up to 120 characters): "deflated, avoiding Nina's eyes; a small pause first", never a generic label.
+- A sneeze is a line with no voice: `"performedBy": { "sfx": "sneeze-big" }` (`sneeze-tiny`, `sneeze-small`, `sneeze-big`); the caption shows its `text` ("ACHOO!").
 - Write acronyms normally in `text` and, when the voice would misread them, the spoken form in `pronunciation`.
 - Numbers: digits in `text`, spelled out in `pronunciation` when the reading is ambiguous.
 - Short questions with the key word at the end ("All of that in one day?").
