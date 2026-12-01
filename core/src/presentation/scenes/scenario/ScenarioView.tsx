@@ -17,6 +17,7 @@ import { EffectsView } from './EffectsView.tsx';
 import { HudView } from './HudView.tsx';
 import { ScreenView } from './ScreenView.tsx';
 import { ContactSounds } from './stage/ContactSounds.tsx';
+import { CrowdOnStage, type CrowdOnStageProps } from './stage/LivingLayers.tsx';
 import { LightsView } from './stage/LightsView.tsx';
 import { GlowLayer, PropsLayer, type PropsLayerProps } from './stage/PropsLayer.tsx';
 import { useStageWorld } from './stage/useStageWorld.ts';
@@ -38,6 +39,12 @@ function cameraOf(props: SceneProps<ScenarioScene>, spots: readonly Spot[]): Fra
   return shot ? move.inside(Framing.of(shot)) : move;
 }
 
+// The crowd of the scene now, kept clear of the run's first HUD and big text, on the run's clock.
+const crowdOf = (props: SceneProps<ScenarioScene>, frame: Frame): CrowdOnStageProps => {
+  const { scene, aspect, stage, motion, crowdShift } = props;
+  return { scene, base: stage?.base ?? scene, aspect, frame: frame.value(), motion, shift: crowdShift };
+};
+
 // The HUD and the big text stay on the glass: the camera does not move them.
 const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: Frame }>> = ({ scene, aspect, frame }) => {
   const { highlight } = scene;
@@ -52,14 +59,16 @@ const Overlays: FC<Readonly<{ scene: ScenarioScene; aspect: AspectRatio; frame: 
 
 type WorldProps = Readonly<{
   effects: Omit<ComponentProps<typeof EffectsView>, 'layer'>; characters: ComponentProps<typeof CharactersInScene>; props: Omit<PropsLayerProps, 'layer'>;
+  crowd: CrowdOnStageProps;
 }>;
 
-// What the camera moves, back to front: the effects behind the characters, the props behind them, the characters and
-// the animals by their feet (each with what it holds), the props in front, and the effects in front of them all; the
-// pops of the run's high-fives play with them.
-const World: FC<WorldProps> = ({ effects, characters, props }) => (
+// What the camera moves, back to front: the effects behind the characters, the background crowd, the props behind
+// them, the characters and the animals by their feet (each with what it holds), the props in front, and the effects in
+// front of them all; the pops of the run's high-fives play with them.
+const World: FC<WorldProps> = ({ effects, characters, props, crowd }) => (
   <>
     <EffectsView {...effects} layer="behindCharacters" />
+    <CrowdOnStage {...crowd} />
     <PropsLayer {...props} layer="behind" />
     <CharactersInScene {...characters} />
     <PropsLayer {...props} layer="front" />
@@ -95,7 +104,7 @@ export const ScenarioView: FC<SceneProps<ScenarioScene>> = (props) => {
     <AbsoluteFill style={{ overflow: 'hidden', background: '#120b07' }}>
       <BackgroundView {...background} part="behind" />
       <CameraPlane framing={camera}>
-        <World effects={effects} characters={stage.characters} props={stage.props} />
+        <World effects={effects} characters={stage.characters} props={stage.props} crowd={crowdOf(props, effects.frame)} />
       </CameraPlane>
       <BackgroundView {...background} part="front" />
       <StageLights framing={camera} props={stage.props} />

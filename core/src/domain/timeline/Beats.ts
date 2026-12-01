@@ -92,7 +92,7 @@ export class Beats {
   }
 
   /** The last value of `field` set by a beat up to the relative frame `frame`, and where it was set. */
-  lastUntil(field: 'expression' | 'pose' | 'camera', frame: number): BeatJson | undefined {
+  lastUntil(field: 'expression' | 'pose' | 'camera' | 'crowd', frame: number): BeatJson | undefined {
     const given = this.#list.filter((beat) => beat.frame <= frame && beat.changes[field] !== undefined);
     return given.at(-1);
   }

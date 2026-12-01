@@ -5,6 +5,8 @@ import type { StageEventJson } from '../stage/StageEvents.ts';
 import type { StageTrack } from '../stage/StageTrack.ts';
 import type { VideoClock } from './VideoClock.ts';
 import { runPoses } from './runPoses.ts';
+import { crowdShiftOf } from './crowdShifts.ts';
+import type { CrowdShift } from '../crowd/CrowdShift.ts';
 
 /**
  * Consecutive segments on the same scene (same `sceneKey`), in video frames: the scene component lives this long. A
@@ -19,10 +21,12 @@ export type SceneRun = Readonly<{ key: number; from: number; duration: number; s
  */
 /**
  * `speaker`: who says the line on screen; `camera`: the clock of the camera since it was set (run start or a beat);
- * `stage`: only in a scenario run, from the run's first scene with the events of all its segments.
+ * `stage`: only in a scenario run, from the run's first scene with the events of all its segments; `crowdShift`: only
+ * once a beat changed the scene's crowd (its mood eases from the crowd before).
  */
 export type SceneOnScreen = Readonly<{
   scene: ResolvedScene; changedAt: number; progress: number; timelineFrame: number; chapter: number; speaker: string; camera: CameraClock; stage?: StageTrack;
+  crowdShift?: CrowdShift;
 }>;
 
 function groupByKey(segments: readonly SegmentJson[]): SegmentJson[][] {
@@ -112,7 +116,8 @@ export class SceneRuns {
     const cameraSet = this.#changedAt(run, timelineFrame, lastCameraChange);
     const camera = { frame: frame - cameraSet, frames: run.duration - cameraSet };
     const changedAt = this.#changedAt(run, timelineFrame, lastChange);
-    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera, ...stageOf(run, frame) };
+    const crowd = crowdShiftOf({ segments: run.segments, timelineFrame, runFrame: frame, toRun: (at) => this.#clock.toVideo(at) - run.from });
+    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera, ...stageOf(run, frame), ...crowd };
   }
 
   // The beats of the run's segments up to the frame; the changes of an earlier segment carry on (its scene was inherited).

@@ -1,4 +1,4 @@
-import type { Box } from './Box.ts';
+import type { Box, Rectangle } from './Box.ts';
 
 function pairsOf(list: readonly Box[]): Array<[Box, Box]> {
   return list.flatMap((first, index) => list.slice(index + 1).map((second): [Box, Box] => [first, second]));
@@ -44,6 +44,11 @@ export class Boxes {
 
   outsideOf(area: Box): Box[] {
     return this.#list.filter((box) => !box.isInside(area));
+  }
+
+  /** The plain rectangles of the boxes (what a drawing keeps clear of). */
+  rectangles(): Rectangle[] {
+    return this.#list.map(({ x, y, width, height }) => ({ x, y, width, height }));
   }
 
   overflowingTexts(): Box[] {
