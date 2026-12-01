@@ -33,12 +33,13 @@ function coverOf(shape: number, noise: SeededNoise): Pick<CrowdColors, 'cover' |
   return { cover: hood, crown: hood };
 }
 
+// A veiled woman wears a gown to the ankles; the others a tunic to the knee over hose.
 function medieval(variant: number): CrowdColors {
   const noise = SeededNoise.for(`crowd/medieval/${variant.toFixed(6)}`);
   const hairShape = pick(MEDIEVAL_SHAPES, noise.fraction(3));
   return {
     shirt: pick(TUNICS, noise.fraction(0)), pants: pick(HOSE, noise.fraction(4)), ...skinOf(noise),
-    hair: pick(HAIR, noise.fraction(2)), hairShape, dress: { tunic: 'knee' }, ...coverOf(hairShape, noise),
+    hair: pick(HAIR, noise.fraction(2)), hairShape, dress: { tunic: hairShape === CROWD_PERIOD_SHAPES.veil ? 'ankle' : 'knee' }, ...coverOf(hairShape, noise),
   };
 }
 

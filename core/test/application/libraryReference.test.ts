@@ -36,10 +36,18 @@ test('the real library stays a short listing (it goes into every script prompt)'
   const text = libraryReference(SCENE_LIBRARY, Language.PORTUGUESE);
   assert.match(text, /- kite \(pipa; toys; motions: flutter, sway; can be held\)/);
   assert.match(text, /- butterfly \(borboleta; insect; motions: flutter, idle\)/);
-  assert.ok(text.length < 4_000, `${text.length}`);
+  // Measured 5 142 with the crowd looks, the phone's extras and the tag gauge (4 645 with the Bologna props before them).
+  assert.ok(text.length < 5_400, `${text.length}`);
 });
 
-test('the reference names the crowd presets and moods, as a scene field that is never cast', () => {
+test('the reference names the crowd presets, moods and looks, as a scene field that is never cast', () => {
   const text = libraryReference(new FakeSceneLibrary(), Language.PORTUGUESE);
-  assert.match(text, /^## Crowds \(scene "crowd": \{"preset", "density" 0–1, "mood"\}; background extras: never cast, no voices, no names\): classroom, audience, bus, street, festival; moods: calm, sad, cheering \(a beat gives only what changes: \{"mood": "cheering"\}\)$/m);
+  assert.match(text, /^## Crowds \(scene "crowd": \{"preset", "density" 0–1, "mood", "look"\}; background extras: never cast, no voices, no names\): classroom, audience, bus, street, festival; moods: calm, sad, cheering; looks: modern, medieval, friars \(a beat gives only what changes: \{"mood": "cheering"\}\)$/m);
+});
+
+test('the reference says what the phone screen adds and what a tag gauge is, one short line each', () => {
+  const text = libraryReference(new FakeSceneLibrary(), Language.PORTUGUESE);
+  assert.match(text, /^## Phone status \(screen of kind "phone"\): "status": \{"battery" 0–100, "signal": false, "dark": true\} \(dark: the screen is off and shows nothing else\)$/m);
+  assert.match(text, /^## Phone photo or sheet \(one at a time, alone on the glass\): "photo": \{"drawing": a prop id, "caption"\} or "sheet": \{"columns": up to 4 heads, "highlight": a column index\}$/m);
+  assert.match(text, /^## Tag gauge \(a series gauge of kind "tag"\): a fixed label with no value; a line's "gauges" shows it with true and hides it with null$/m);
 });

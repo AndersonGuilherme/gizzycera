@@ -24,7 +24,8 @@ test('no look and modern are the extras of before', () => {
 
 test('medieval: knee tunics over hose in an earth palette, hoods and veils among the hair shapes', () => {
   const looks = VARIANTS.map((variant) => crowdLookColors('medieval', variant));
-  assert.ok(looks.every((look) => look.dress?.tunic === 'knee' && look.dress.cape === undefined));
+  const unveiled = looks.filter((look) => look.hairShape !== CROWD_PERIOD_SHAPES.veil);
+  assert.ok(unveiled.length > 0 && unveiled.every((look) => look.dress?.tunic === 'knee' && look.dress.cape === undefined));
   const shapes = new Set(looks.map((look) => look.hairShape));
   assert.ok(shapes.has(CROWD_PERIOD_SHAPES.hood) && shapes.has(CROWD_PERIOD_SHAPES.veil), [...shapes].join());
   assert.ok(looks.filter((look) => look.hairShape === CROWD_PERIOD_SHAPES.hood || look.hairShape === CROWD_PERIOD_SHAPES.veil).every((look) => look.cover !== undefined));
@@ -50,4 +51,10 @@ test('friars: a white tunic to the ankles, a black cape and a tonsure, every one
 
 test('a look is the same for the same variant', () => {
   assert.deepEqual(crowdLookColors('medieval', 0.41), crowdLookColors('medieval', 0.41));
+});
+
+test('medieval: a veil goes with a gown to the ankles, never a knee tunic over hose', () => {
+  const veiled = VARIANTS.map((variant) => crowdLookColors('medieval', variant)).filter((look) => look.hairShape === CROWD_PERIOD_SHAPES.veil);
+  assert.ok(veiled.length > 0);
+  assert.ok(veiled.every((look) => look.dress?.tunic === 'ankle' && look.dress.cape === undefined), JSON.stringify(veiled.map((look) => look.dress)));
 });

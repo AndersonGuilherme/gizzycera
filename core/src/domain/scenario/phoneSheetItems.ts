@@ -35,12 +35,20 @@ function rowsOf(sheet: PhoneSheet, grid: Grid): ScreenItem[] {
     shapeItem(`sheet-cell${suffix(index, sheet)}`, { x: grid.left + index * grid.cell, y, width: grid.cell, height: grid.row })));
 }
 
+// The grid keeps this share of the inset from the glass at the sides and under its last row (an empty `sheet-end`),
+// so the highlighted column's border is never cut by the glass edge or its round corners.
+const MARGIN = 0.5;
+
 /** A spreadsheet: the column heads in one letter size, the highlighted one marked, and blank rows under them. */
 export const sheetGrid = (sheet: PhoneSheet, measures: Measures, width: number): ItemsAt => (y) => {
-  const cell = width / sheet.columns.length;
-  const heads = headsOf(sheet, measures, { y, cell });
+  const margin = measures.inset * MARGIN;
+  const inner = { ...measures, inset: measures.inset + margin };
+  const cell = (width - 2 * margin) / sheet.columns.length;
+  const heads = headsOf(sheet, inner, { y, cell });
   const row = Math.ceil(measures.small.baseSize() * LINE_HEIGHT) + measures.padding;
-  return [...heads, ...rowsOf(sheet, { left: measures.inset, top: bottomOf(heads[0]!.rectangle), cell, row })];
+  const rows = rowsOf(sheet, { left: inner.inset, top: bottomOf(heads[0]!.rectangle), cell, row });
+  const end = shapeItem('sheet-end', { x: inner.inset, y: bottomOf(rows.at(-1)!.rectangle), width: width - 2 * margin, height: margin });
+  return [...heads, ...rows, end];
 };
 
 /** A picture: a library drawing in a frame as big as the video tile, its caption under it. */

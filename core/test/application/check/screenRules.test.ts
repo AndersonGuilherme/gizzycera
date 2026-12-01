@@ -60,3 +60,13 @@ test('a phone photo names a library drawing: an unknown one is an error, in the 
   assert.ok(unknown.some((error) => /^1: objeto "caneca" não existe na biblioteca/.test(error)), unknown.join('\n'));
   assert.ok(unknown.some((error) => /^2: objeto "xicara" não existe na biblioteca/.test(error)), unknown.join('\n'));
 });
+
+test('an off phone given anything to show warns that it shows nothing of it; off alone, or with its status, says nothing', () => {
+  const dark = (extra: object): StoryScreen => ({ kind: 'phone', status: { battery: 5, dark: true }, ...extra });
+  const quiet = messages(check(stageProject([{ scene: sceneWith(dark({}), 'left') }])).warnings);
+  assert.deepEqual(quiet.filter((warning) => /apagado/.test(warning)), []);
+  const lines = [{ scene: sceneWith(dark({ owner: 'Helena', bubbles: [{ from: 'me', text: 'Oi' }] }), 'left') }, { beats: [{ screen: dark({ photo: { drawing: 'ball' } }) }] }];
+  const warnings = messages(check(stageProject(lines)).warnings);
+  assert.ok(warnings.includes('1: telefone apagado (status.dark) não mostra owner, bubbles: tire esses campos ou acenda a tela'), warnings.join('\n'));
+  assert.ok(warnings.includes('2: beat 1: telefone apagado (status.dark) não mostra photo: tire esses campos ou acenda a tela'), warnings.join('\n'));
+});

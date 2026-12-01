@@ -117,3 +117,17 @@ test('9:16 above a head: the off glass and a photo get shorter to stay clear of 
     assert.deepEqual(tight.boxes().overflowingTexts(), [], JSON.stringify(screen));
   }
 });
+
+test('the sheet keeps clear of the glass edge and its round corners: a margin at the sides and under the last row', () => {
+  for (const aspect of ASPECTS) {
+    const drawing = ScreenLayout.for({ kind: 'phone', status: { battery: 4 }, sheet: { columns: COLUMNS, highlight: 3 } }, aspect);
+    const glass = { left: drawing.panel.x + drawing.inset / 2, right: drawing.panel.x + drawing.panel.width - drawing.inset / 2, bottom: drawing.panel.y + drawing.panel.height - drawing.inset / 2 };
+    const cells = drawing.items.filter((item) => item.role.startsWith('sheet-'));
+    const right = Math.max(...cells.map(({ rectangle }) => rectangle.x + rectangle.width));
+    const left = Math.min(...cells.map(({ rectangle }) => rectangle.x));
+    const bottom = Math.max(...cells.filter((item) => item.role.startsWith('sheet-cell')).map(({ rectangle }) => rectangle.y + rectangle.height));
+    assert.ok(glass.right - right >= drawing.inset, `${aspect.text()} right ${glass.right - right}`);
+    assert.ok(left - glass.left >= drawing.inset, `${aspect.text()} left ${left - glass.left}`);
+    assert.ok(glass.bottom - bottom >= drawing.inset, `${aspect.text()} bottom ${glass.bottom - bottom}`);
+  }
+});

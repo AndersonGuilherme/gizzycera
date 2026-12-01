@@ -24,7 +24,7 @@ const STYLES: Readonly<Record<string, CSSProperties>> = {
   dark: { background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 45%)', borderRadius: 30 },
 };
 // The status icons and the photo are drawn by their own views; the off glass is near black, not a pure black hole.
-const DRAWN_APART: ReadonlySet<string> = new Set(['status-signal', 'status-no-signal', 'status-battery', 'status-battery-fill', 'photo']);
+const DRAWN_APART: ReadonlySet<string> = new Set(['status-signal', 'status-no-signal', 'status-battery', 'status-battery-fill', 'photo', 'sheet-end']);
 const DARK_GLASS = '#0D0B12';
 
 // A flat triangle over the tile, in the middle of the part the title strip leaves free.

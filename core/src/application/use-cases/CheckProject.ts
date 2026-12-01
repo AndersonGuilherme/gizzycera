@@ -23,6 +23,7 @@ import { contactRule, contactWarningRule } from './check/contactRules.ts';
 import { contactTimingErrors, contactTimingWarnings } from './check/contactTimingRules.ts';
 import { contactTextCoverRule } from './check/contactFaceRules.ts';
 import { gaugeRule } from './check/gaugeRules.ts';
+import { darkScreenRule } from './check/darkScreenRule.ts';
 import { insertDrawingRule, insertLayoutRule } from './check/insertRules.ts';
 import { documentFitRule } from './check/documentRules.ts';
 import { performedLineRule } from './check/performedLineRules.ts';
@@ -77,7 +78,7 @@ export class CheckProject {
         partLengthRule, partChangedRule, episodeBlocksRule, outsideLinesRule, crowdBeatRule,
       ],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies), performedLineRule,
-        insertLayoutRule({ dependencies, library }), documentFitRule(library)],
+        insertLayoutRule({ dependencies, library }), documentFitRule(library), darkScreenRule],
     };
   }
 

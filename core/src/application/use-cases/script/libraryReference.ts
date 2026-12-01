@@ -1,4 +1,4 @@
-import { CROWD_MOODS, CROWD_PRESETS } from '../../../domain/crowd/CrowdPresets.ts';
+import { CROWD_LOOKS, CROWD_MOODS, CROWD_PRESETS } from '../../../domain/crowd/CrowdPresets.ts';
 import { ELEMENT_POSITIONS, PATH_KINDS } from '../../../domain/script/StageElements.ts';
 import { GRIP, type AnimalFacts, type PropFacts } from '../../../domain/stage/ElementFacts.ts';
 import type { Language } from '../../../domain/values/Language.ts';
@@ -18,9 +18,13 @@ function animalLine(animal: AnimalFacts, language: Language): string {
 }
 
 // The background crowds: a scene field (a beat may change it), extras that are never cast members.
-const CROWDS = `## Crowds (scene "crowd": {"preset", "density" 0–1, "mood"}; background extras: never cast, no voices, no names): ${CROWD_PRESETS.join(', ')}; moods: ${CROWD_MOODS.join(', ')} (a beat gives only what changes: {"mood": "cheering"})`;
+const CROWDS = `## Crowds (scene "crowd": {"preset", "density" 0–1, "mood", "look"}; background extras: never cast, no voices, no names): ${CROWD_PRESETS.join(', ')}; moods: ${CROWD_MOODS.join(', ')}; looks: ${CROWD_LOOKS.join(', ')} (a beat gives only what changes: {"mood": "cheering"})`;
+// What the phone screen shows besides its bubbles, notification and video, and the series gauge that is only a label.
+const PHONE_STATUS = '## Phone status (screen of kind "phone"): "status": {"battery" 0–100, "signal": false, "dark": true} (dark: the screen is off and shows nothing else)';
+const PHONE_CONTENT = '## Phone photo or sheet (one at a time, alone on the glass): "photo": {"drawing": a prop id, "caption"} or "sheet": {"columns": up to 4 heads, "highlight": a column index}';
+const TAG_GAUGE = '## Tag gauge (a series gauge of kind "tag"): a fixed label with no value; a line\'s "gauges" shows it with true and hides it with null';
 
-/** The props and animals a script may place, and the positions and paths they take: what the AI may use, by id. */
+/** The props and animals a script may place, the positions and paths they take, the crowds, the phone's extras and the tag gauge: what the AI may use. */
 export function libraryReference(library: SceneLibrary, language: Language): string {
   return [
     '# Scene elements library (use only these ids)',
@@ -31,5 +35,8 @@ export function libraryReference(library: SceneLibrary, language: Language): str
     `## Positions: ${ELEMENT_POSITIONS.join(', ')}, or {"x","y"} fractions`,
     `## Paths: ${PATH_KINDS.join(', ')}`,
     CROWDS,
+    PHONE_STATUS,
+    PHONE_CONTENT,
+    TAG_GAUGE,
   ].join('\n');
 }
