@@ -41,6 +41,7 @@ onde os dois diferem, vale este.
 
 - `screen` (`phone`, `message`, `news`) quando uma mensagem ou uma notícia move a história; nunca só de enfeite.
 - `gauges` só com os ids de medidor da série, na fala em que o valor muda (o valor fica até mudar de novo).
+- Um beat pode mudar um medidor, para contar junto com uma ação (`"gauges": { "pipas": 3 }` no beat).
 - `props` e `extras` só com ids da biblioteca.
 - `music` muda numa virada de clima, só com as trilhas oferecidas.
 - Nada de `zoom`, `pan` ou `follow` nas cenas: eles desligam os cortes automáticos.

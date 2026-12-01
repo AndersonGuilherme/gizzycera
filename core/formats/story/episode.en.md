@@ -41,6 +41,7 @@ differ, this one wins.
 
 - `screen` (`phone`, `message`, `news`) when a message or a piece of news moves the story; never just as decoration.
 - `gauges` only with the series' gauge ids, on the line where the value changes (the value stays until it changes).
+- A beat may change a gauge, for counting along with an action (`"gauges": { "kites": 3 }` in the beat).
 - `props` and `extras` only with library ids.
 - `music` changes at a turn of mood, only with the offered tracks.
 - No `zoom`, `pan` or `follow` on scenes: they turn the automatic cuts off.

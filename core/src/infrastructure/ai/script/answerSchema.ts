@@ -11,6 +11,7 @@ import { expressionSchema, poseSchema, sfxSchema } from '../../schema/lineEnums.
 import { shotSchema } from '../../schema/shotSchema.ts';
 import { screenSchema } from '../../schema/screenSchema.ts';
 import { crowdSchema } from '../../schema/crowdSchema.ts';
+import { gaugeValuesSchema } from '../../schema/gaugeValuesSchema.ts';
 import { highFiveSchema, pairSchema, touchSchema } from '../../schema/contactSchemas.ts';
 import { extraChangeSchema, moveSchema, placeSchema, propChangeSchema, targetSchema, windSchema } from '../../schema/stageSchemas.ts';
 
@@ -48,6 +49,7 @@ const SHARED_PARTS: ReadonlyArray<[z.ZodType, string]> = [
   [propChangeSchema, 'propChange'], [extraChangeSchema, 'extraChange'], [moveSchema, 'move'], [windSchema, 'wind'],
   [touchSchema, 'touch'], [pairSchema, 'pair'], [highFiveSchema, 'highFive'], [shotSchema, 'shot'], [screenSchema, 'screen'],
   [rangeSchema, 'range'], [sfxSchema, 'sfx'], [poseSchema, 'pose'], [expressionSchema, 'expression'], [crowdSchema, 'crowd'],
+  [gaugeValuesSchema, 'gauges'],
 ];
 SHARED_PARTS.forEach(([schema, id]) => SHARED.add(schema, { id }));
 
