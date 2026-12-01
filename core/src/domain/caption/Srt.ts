@@ -27,7 +27,15 @@ function segmentEntries(segment: SegmentJson, props: VideoProps): Entry[] {
   const offset = clock.toVideo(segment.start) / props.fps;
   const prefix = prefixOf(segment.speaker, props.cast);
   const caption = BLOCK_CAPTIONS.caption(captionWords(segment.words, segment.lineDuration));
-  return caption.cues().map((cue) => ({ text: `${prefix}${cue.text}`, start: offset + cue.start.value(), end: offset + cue.end.value() }));
+  const entries = caption.cues().map((cue) => ({ text: `${prefix}${cue.text}`, start: offset + cue.start.value(), end: offset + cue.end.value() }));
+  return translated(entries, segment.translation, { start: offset, end: offset + segment.lineDuration / props.fps });
+}
+
+// A translated line: the translation as the second line of each cue; a silent one (no cue) gets a cue of its own.
+function translated(entries: Entry[], translation: string | undefined, line: Omit<Entry, 'text'>): Entry[] {
+  if (translation === undefined) return entries;
+  if (entries.length === 0) return [{ text: translation, ...line }];
+  return entries.map((entry) => ({ ...entry, text: `${entry.text}\n${translation}` }));
 }
 
 /**

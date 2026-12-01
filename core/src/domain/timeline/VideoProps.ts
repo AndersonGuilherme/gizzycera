@@ -53,6 +53,8 @@ export type SegmentJson = {
   silent?: true;
   /** The full-frame insert over the stage from the segment start (a beat's `insert` changes it at its frame); absent: none at the start. */
   insert?: InsertJson;
+  /** The translation shown under the caption (a line in another language); absent on any other line. */
+  translation?: string;
 };
 
 export type CharacterJson = {

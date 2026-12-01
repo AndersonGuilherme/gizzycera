@@ -55,6 +55,11 @@ export class Line {
     return this.#data.pronunciation;
   }
 
+  /** The translation shown under the caption of a line in another language; absent: none. */
+  translation(): string | undefined {
+    return this.#data.translation;
+  }
+
   pose(): Pose | undefined {
     return this.#data.pose;
   }

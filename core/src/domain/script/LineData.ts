@@ -32,6 +32,8 @@ export type LineData = Readonly<{
   chapter: Chapter;
   text: string;
   pronunciation?: string;
+  /** What a line in another language means, shown under its caption (never spoken: the voice says the text). */
+  translation?: string;
   pose?: Pose;
   expression?: Expression;
   look?: Gaze;

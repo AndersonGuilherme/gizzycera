@@ -64,7 +64,8 @@ const lineClosing = {
 const lineShapeOf = <Beat extends z.ZodType>(beat: Beat) => ({ ...lineOpening, beats: z.array(beat).optional(), ...lineClosing });
 
 // A full-frame insert over the stage for the line (a beat's changes it, or takes it away with null): the scene run goes on under it.
-export const lineSchema = z.object({ ...lineShapeOf(beatSchema), insert: insertSchema.optional() }).strict().superRefine(textUnlessSilent);
+// Its translation (a line in another language) is shown under the caption and never spoken; the script AI writes none.
+export const lineSchema = z.object({ ...lineShapeOf(beatSchema), insert: insertSchema.optional(), translation: nonEmptyText.optional() }).strict().superRefine(textUnlessSilent);
 
 /** A line as the script AI writes it: no full-frame insert (its drawings and documents are staged by hand or by a generator). */
 export const authoredLineSchema = z.object(lineShapeOf(authoredBeatSchema)).strict().superRefine(textUnlessSilent);
