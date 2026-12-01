@@ -5,6 +5,7 @@ import { episodeStatus, type PartView } from '../../../application/use-cases/epi
 import { Episode, type EpisodeJson } from '../../../domain/episode/Episode.ts';
 import { DiskAssetFingerprint } from '../../../infrastructure/disk/DiskAssetFingerprint.ts';
 import { DiskEpisodeFile } from '../../../infrastructure/disk/DiskEpisodeFile.ts';
+import { savedLineIds } from '../../../infrastructure/disk/episodeFiles.ts';
 import { DiskRenderLedger } from '../../../infrastructure/disk/DiskRenderLedger.ts';
 import { DiskVoiceStore } from '../../../infrastructure/disk/DiskVoiceStore.ts';
 import { SrtCaptionWriter } from '../../../infrastructure/disk/SrtCaptionWriter.ts';
@@ -21,11 +22,14 @@ export async function episodeStatusOf(folder: string): Promise<readonly PartView
   return episodeStatus(await projectRepository().load(folder), new DiskVoiceStore(folder));
 }
 
-/** Validates the JSON (the schema, then the parts against the saved script) and writes it as the folder's `episode.json`. */
+/**
+ * Validates the JSON (the schema, then the parts and blocks against the saved script's lines) and writes it atomically as
+ * the folder's `episode.json`. The episode.json on disk is not loaded: after an undo it names lines the script lost, and
+ * it is the very file being replaced.
+ */
 export async function saveEpisode(folder: string, json: unknown): Promise<void> {
   const valid: EpisodeJson = episodeSchema.parse(json);
-  const project = await projectRepository().load(folder);
-  Episode.of(valid, project.script().lines().each().map((line) => line.id()));
+  Episode.of(valid, await savedLineIds(folder));
   await file.write(folder, valid);
 }
 
