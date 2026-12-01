@@ -58,6 +58,12 @@ const FACES: Readonly<Record<Expression, Face>> = {
   scrunch: { brows: pair(8, 10), lids: lids(0.9, 0.4), pupil: pupil(1), mouth: mouth(36, 12, { opening: 16 }), sweat: false, squeeze: 0.9, noseLift: -6 },
   // Patted: a content smile, the cheeks pushing the lower lids up into happy crescents.
   'squint-happy': { brows: pair(-6, 0), lids: lids(0.22, 0.6), pupil: pupil(1), mouth: mouth(32, 14), sweat: false },
+  // Hurt and soft: the inner brows up, the eyes down, the mouth turned down.
+  sad: { brows: pair(-8, -20), lids: lids(0.22, 0), pupil: pupil(0.95, { x: 0, y: 0.45 }), mouth: mouth(24, -9), sweat: false },
+  // Pleased with oneself: a closed smile under lids half down.
+  proud: { brows: pair(-9, 4), lids: lids(0.34, 0.25), pupil: pupil(1), mouth: mouth(34, 13), sweat: false },
+  // Shy: the eyes away and down, a small wobbly smile.
+  embarrassed: { brows: pair(-8, -12), lids: lids(0.18, 0.2), pupil: pupil(0.9, { x: -0.65, y: 0.4 }), mouth: mouth(20, 6, { wave: 2 }), sweat: false },
 };
 
 // Where the pupil goes (-1 to 1); positive `x` is the side the character faces.

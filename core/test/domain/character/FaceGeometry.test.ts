@@ -103,3 +103,18 @@ test('every expression has a lia-style face', () => {
   for (const expression of EXPRESSIONS) assert.ok(LiaStyleGeometry.face(expression).mouth !== undefined, expression);
   assert.ok(EXPRESSIONS.includes('scrunch') && EXPRESSIONS.includes('squint-happy'));
 });
+
+test('sad droops the mouth and raises the inner brows, eyes down', () => {
+  const sad = FaceGeometry.for('sad');
+  assert.ok(sad.mouth.curve < 0 && sad.brows.left.innerAngle < 0 && sad.pupil.offset.y > 0);
+});
+
+test('proud smiles with the lids half down and the chin of a satisfied look', () => {
+  const proud = FaceGeometry.for('proud');
+  assert.ok(proud.mouth.curve > 0 && proud.mouth.opening === 0 && proud.lids.upper >= 0.3);
+});
+
+test('embarrassed looks away and down with a small wobbly smile', () => {
+  const shy = FaceGeometry.for('embarrassed');
+  assert.ok(shy.pupil.offset.x < 0 && shy.pupil.offset.y > 0 && shy.mouth.wave > 0 && shy.mouth.curve > 0);
+});
