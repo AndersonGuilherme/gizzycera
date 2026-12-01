@@ -4,13 +4,15 @@ import { Silhouette } from '../../../../domain/drawing/Silhouette.ts';
 import { CHALK, ChalkLine } from '../../../drawing/ChalkLine.tsx';
 import { CROWD_BODY } from './crowdBody.ts';
 import type { CrowdColors } from './crowdLook.ts';
+import { PERIOD_BEHIND, PERIOD_OVER } from './crowdPeriodHair.tsx';
 
 const RADIUS = CROWD_BODY.head.radius;
 const OUTLINE = Silhouette.ellipse({ x: 0, y: 0 }, RADIUS, RADIUS * 0.97);
 const Chalk = memo(ChalkLine);
 const EYE = '#2a1a14';
 
-type Hair = Readonly<{ look: CrowdColors; side: -1 | 1 }>;
+/** `back`: we see the back of the head (a class from the back). */
+type Hair = Readonly<{ look: CrowdColors; side: -1 | 1; back?: boolean }>;
 
 // The fringe over the top of the head, the same for every shape but the curls.
 const Cap: FC<Hair> = ({ look }) => (
@@ -22,15 +24,17 @@ const Curls: FC<Hair> = ({ look }) => (
   </g>
 );
 
-// Behind the head, by shape: nothing (short), a bob, two puffs, a ponytail to the figure's side, nothing (curls).
+// Behind the head, by shape: nothing (short), a bob, two puffs, a ponytail to the figure's side, nothing (curls), then
+// the period shapes (a hood, a veil, a tonsure).
 const BEHIND: readonly FC<Hair>[] = [
   () => null,
   ({ look }) => <path d="M-40 -14 C-46 12 -42 30 -30 34 L30 34 C42 30 46 12 40 -14 Z" fill={look.hair} />,
   ({ look }) => <g fill={look.hair}><circle cx={-31} cy={-30} r={14} /><circle cx={31} cy={-30} r={14} /></g>,
   ({ look, side }) => <ellipse cx={side * 40} cy={-8} rx={11} ry={20} fill={look.hair} transform={`rotate(${side * -18} ${side * 40} -8)`} />,
   () => null,
+  ...PERIOD_BEHIND,
 ];
-const OVER: readonly FC<Hair>[] = [Cap, Cap, Cap, Cap, Curls];
+const OVER: readonly FC<Hair>[] = [Cap, Cap, Cap, Cap, Curls, ...PERIOD_OVER];
 
 // Dot eyes that look down when the head hangs and up at the sky in a cheer, sad brows, and a mouth from a frown to an
 // open laugh.
@@ -49,6 +53,9 @@ const Face: FC<Readonly<{ pose: CrowdPose; look: CrowdColors }>> = ({ pose, look
   );
 };
 
+// The head's fill: the skin, or from behind the hair (or the hood or veil over it).
+const headFill = (look: CrowdColors, back: boolean): string => (back ? (look.crown ?? look.hair) : look.skin);
+
 type HeadProps = Readonly<{ pose: CrowdPose; look: CrowdColors; side: -1 | 1; back: boolean; seed: string }>;
 
 /** The extra's head around (0, 0): hair behind, the skin with its shade, then the face (or the back of the hair) and the chalk line. */
@@ -56,11 +63,11 @@ export const CrowdHead: FC<HeadProps> = ({ pose, look, side, back, seed }) => {
   const [Behind, Over] = [BEHIND[look.hairShape] ?? BEHIND[0]!, OVER[look.hairShape] ?? Cap];
   return (
     <g transform={`rotate(${pose.headTilt * side} 0 ${RADIUS})`}>
-      <Behind look={look} side={side} />
-      <ellipse cx={0} cy={0} rx={RADIUS} ry={RADIUS * 0.97} fill={back ? look.hair : look.skin} />
+      <Behind look={look} side={side} back={back} />
+      <ellipse cx={0} cy={0} rx={RADIUS} ry={RADIUS * 0.97} fill={headFill(look, back)} />
       {!back && <path d="M-30 18 C-20 34 10 38 26 24 C10 32 -14 30 -30 18 Z" fill={look.skinShade} opacity={0.7} />}
       {!back && <Face pose={pose} look={look} />}
-      <Over look={look} side={side} />
+      <Over look={look} side={side} back={back} />
       <Chalk outline={OUTLINE} seed={`${seed}/head`} width={CROWD_BODY.chalk} color={CHALK} />
     </g>
   );

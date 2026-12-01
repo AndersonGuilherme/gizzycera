@@ -9,8 +9,12 @@ export type CrowdPreset = (typeof CROWD_PRESETS)[number];
 export const CROWD_MOODS = ['calm', 'sad', 'cheering'] as const;
 export type CrowdMood = (typeof CROWD_MOODS)[number];
 
-/** A scene's crowd: `density` 0–1 (default 0.6) scales how many come; `seed` picks another arrangement. */
-export type CrowdJson = Readonly<{ preset: CrowdPreset; density?: number; seed?: string; mood?: CrowdMood }>;
+/** How the extras dress: `modern` (shirts and trousers, the same as none), `medieval` (knee tunics, hose, hoods, veils) or `friars` (white habit, black cape, tonsure). */
+export const CROWD_LOOKS = ['modern', 'medieval', 'friars'] as const;
+export type CrowdLook = (typeof CROWD_LOOKS)[number];
+
+/** A scene's crowd: `density` 0–1 (default 0.6) scales how many come; `seed` picks another arrangement; `look` their clothes. */
+export type CrowdJson = Readonly<{ preset: CrowdPreset; density?: number; seed?: string; mood?: CrowdMood; look?: CrowdLook }>;
 
 /**
  * At most 18 figures, cycles at or under 1 Hz, at most 3 rows, each 0.32–0.52 of a person's height (smaller than the

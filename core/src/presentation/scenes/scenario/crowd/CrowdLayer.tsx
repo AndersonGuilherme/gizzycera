@@ -31,7 +31,7 @@ export const CrowdLayer: FC<CrowdLayerProps> = (props) => {
   return (
     <svg data-crowd="" width={aspect.width()} height={aspect.height()} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
       {figures.map((figure) => (
-        <CrowdPerson key={seedOf(crowd, figure)} figure={figure} pose={crowdPoseNow(crowd, figure, { seconds, mode, shift })} seed={seedOf(crowd, figure)} />
+        <CrowdPerson key={seedOf(crowd, figure)} figure={figure} pose={crowdPoseNow(crowd, figure, { seconds, mode, shift })} seed={seedOf(crowd, figure)} clothes={crowd.look} />
       ))}
     </svg>
   );

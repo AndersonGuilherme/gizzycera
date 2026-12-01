@@ -31,3 +31,12 @@ test('the panels keep their aspect, fit the canvas and never overlap', () => {
     });
   }
 });
+
+test('the period sheet shows the street, the audience and the class in a look, in both aspects, over period settings', () => {
+  for (const look of ['medieval', 'friars'] as const) {
+    const { panels } = crowdSheet({ sheet: 'period', look });
+    assert.deepEqual(panels.map(({ aspect, crowd }) => `${aspect} ${crowd.preset} ${crowd.look}`), ['16:9', '9:16'].flatMap((aspect) =>
+      ['street', 'audience', 'classroom'].map((preset) => `${aspect} ${preset} ${look}`)));
+    assert.deepEqual([...new Set(panels.map(({ background }) => background))], ['bologna-street', 'medieval-study', 'medieval-workshop']);
+  }
+});

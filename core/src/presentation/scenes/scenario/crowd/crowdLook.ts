@@ -4,9 +4,17 @@ import { SeededNoise } from '../../../../domain/values/SeededNoise.ts';
 /** How many hair shapes an extra may have (short, bob, two puffs, ponytail, curls). */
 export const CROWD_HAIR_SHAPES = 5;
 
-/** An extra's colours: shirt, pants, skin (with its shade and line), hair and hair shape (0 … CROWD_HAIR_SHAPES − 1). */
+/** A period garment: a tunic to the `knee` (over hose) or to the `ankle` (a habit), and a `cape` colour over it. */
+export type CrowdDress = Readonly<{ tunic: 'knee' | 'ankle'; cape?: string }>;
+
+/**
+ * An extra's colours: shirt (or tunic), pants (or hose), skin (with its shade and line), hair and hair shape (0 …
+ * CROWD_HAIR_SHAPES − 1, or a period shape). A period look adds its `dress`, the `cover` of a hood or a veil, the
+ * `sleeve` colour of arms under a cape, and the `crown` seen from behind (a hood's or a veil's); none for today's clothes.
+ */
 export type CrowdColors = Readonly<{
   shirt: string; pants: string; skin: string; skinShade: string; line: string; hair: string; hairShape: number;
+  dress?: CrowdDress; cover?: string; sleeve?: string; crown?: string;
 }>;
 
 // The warm, muted Gizzy palette, a little softer than the cast's colours so the extras stay in the background.

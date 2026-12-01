@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { AbsoluteFill, useCurrentFrame, type CalculateMetadataFunction } from 'remotion';
 import type { Expression, Pose } from '../../domain/cast/PoseAndExpression.ts';
-import { CROWD_MOOD_NAMES, CROWD_PRESET_NAMES } from '../../domain/crowd/crowdNames.ts';
+import { CROWD_LOOK_NAMES, CROWD_MOOD_NAMES, CROWD_PRESET_NAMES } from '../../domain/crowd/crowdNames.ts';
 import type { ScenarioScene } from '../../domain/script/Scene.ts';
 import { AspectRatio } from '../../domain/values/AspectRatio.ts';
 import { Language } from '../../domain/values/Language.ts';
@@ -37,8 +37,9 @@ function sceneOf(panel: PlacedPanel): ScenarioScene {
   return { type: 'scenario', background: { vector: panel.background }, characters, crowd: panel.crowd, ...hud };
 }
 
+const lookName = ({ look }: PlacedPanel['crowd']): string[] => (look ? [CROWD_LOOK_NAMES[look]['pt-BR']] : []);
 const labelOf = ({ crowd, aspect }: PlacedPanel) =>
-  [CROWD_PRESET_NAMES[crowd.preset]['pt-BR'], CROWD_MOOD_NAMES[crowd.mood ?? 'calm']['pt-BR'], aspect].join(' · ');
+  [CROWD_PRESET_NAMES[crowd.preset]['pt-BR'], CROWD_MOOD_NAMES[crowd.mood ?? 'calm']['pt-BR'], ...lookName(crowd), aspect].join(' · ');
 
 // One panel: the whole scenario at its own size, scaled into its place, with its label.
 const Panel: FC<Readonly<{ panel: PlacedPanel; frame: number }>> = ({ panel, frame }) => {
@@ -58,7 +59,7 @@ const Panel: FC<Readonly<{ panel: PlacedPanel; frame: number }>> = ({ panel, fra
   );
 };
 
-/** The crowd presets over their backgrounds behind the cast, or the festival crowd sad and cheering in both aspects. */
+/** The crowd presets over their backgrounds behind the cast, the festival crowd sad and cheering, or a period look's crowds, in both aspects. */
 export const CrowdSheet: FC<CrowdSheetProps> = (props) => {
   useBundledFonts();
   const frame = useCurrentFrame();
