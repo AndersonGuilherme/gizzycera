@@ -30157,7 +30157,9 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     "colors": {
       "wood": "#9a6236",
       "metal": "#5a6470",
-      "gold": "#f2b134"
+      "gold": "#f2b134",
+      "gem": "#e8553f",
+      "gem-edge": "#8f2a1f"
     },
     "motions": {
       "open": {
@@ -30226,12 +30228,12 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         {
           "d": "M58,26 L63,31 L58,37 L53,31 L58,26 Z",
           "fill": {
-            "color": "#e8553f"
+            "slot": "gem"
           },
           "chalk": true,
           "stroke": {
             "paint": {
-              "color": "#8f2a1f"
+              "slot": "gem-edge"
             },
             "width": 1.2
           }

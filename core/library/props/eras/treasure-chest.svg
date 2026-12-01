@@ -5,7 +5,7 @@
   <path d="M14 44 Q28 28 44 36 Q58 24 74 34 Q90 26 106 44 Z" fill="var(--c-gold)" stroke="#b8862a" stroke-width="1.4"/>
   <circle cx="34" cy="37" r="4" fill="var(--c-gold)" stroke="#b8862a" stroke-width="1.2"/>
   <circle cx="84" cy="35" r="4" fill="var(--c-gold)" stroke="#b8862a" stroke-width="1.2"/>
-  <path d="M58 26 L63 31 L58 37 L53 31 Z" fill="#e8553f" stroke="#8f2a1f" stroke-width="1.2"/>
+  <path d="M58 26 L63 31 L58 37 L53 31 Z" fill="var(--c-gem)" stroke="var(--c-gem-edge)" stroke-width="1.2"/>
   <path d="M96 30 L96 36" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.8"/>
   <path d="M93 33 L99 33" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.8"/>
   <rect x="8" y="42" width="104" height="50" rx="4" fill="var(--c-wood)"/>
