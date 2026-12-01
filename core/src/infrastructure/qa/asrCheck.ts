@@ -15,7 +15,9 @@ export type HeardLine = Readonly<{ line: string; reference: string; heard: strin
 type Check = Readonly<{ folder: string; project: Project; transcriber: Transcriber }>;
 type Totals = { errors: number; words: number; questions: number; heardQuestions: number; missed: Map<string, number>; report: string[] };
 
+// A line nothing says (a sound effect, a silence) has no words to hear: it is left out.
 async function heardLine(check: Check, line: Line): Promise<HeardLine | undefined> {
+  if (line.performedBy() !== undefined) return undefined;
   const audio = await lineAudio(check.folder, line.id());
   if (!audio) return undefined;
   const heard = await check.transcriber.transcribe(audio, WHISPER_LANGUAGES[check.project.language().code()]);
@@ -46,7 +48,7 @@ const summaryOf = (totals: Totals) =>
 const mostMissed = (missed: ReadonlyMap<string, number>) =>
   [...missed].sort((first, second) => second[1] - first[1]).slice(0, 25).map(([word, times]) => `${word}×${times}`).join(' ');
 
-/** Checks every line with a voice; writes output/asr.txt (report) and output/asr.json, and returns the report lines. */
+/** Checks every line with a voice (not the ones a sound effect or a silence performs); writes output/asr.txt (report) and output/asr.json, and returns the report lines. */
 export async function checkPronunciation(check: Check): Promise<string[]> {
   const totals: Totals = { errors: 0, words: 0, questions: 0, heardQuestions: 0, missed: new Map(), report: [] };
   const checked: Array<Readonly<{ heard: HeardLine | undefined; line: Line }>> = [];

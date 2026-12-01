@@ -97,3 +97,17 @@ test('voice and lexicon labs: one row per voice; ✔ when Whisper heard the word
   await compareSpellings({ tts, transcriber: new FakeTranscriber(['Fiz o diploi ontem.', 'Fiz o deploy ontem.']), voice: 'vivian' }, tests, (text) => lines.push(text));
   assert.equal(lines[0], '\ndeploy\n  ✖ deploy → "Fiz o diploi ontem."\n  ✔ diplói → "Fiz o deploy ontem."');
 });
+
+test('asr and pitch skip the lines nothing says (a sneeze, a silence): no ear, no question row', async () => {
+  const { folder, project } = await fixtureCopy((script) => {
+    script.lines[0]!.text = 'ATCHIM?';
+    script.lines[0]!.performedBy = { sfx: 'sneeze-big' };
+    script.lines[1]!.text = 'Qual pipa?';
+    script.lines[1]!.performedBy = { silence: 3 };
+  });
+  const transcriber = new FakeTranscriber(['nada', 'nada']);
+  const report = await checkPronunciation({ folder, project, transcriber });
+  assert.deepEqual(transcriber.languages, [], 'no line is sent to the ear');
+  assert.equal(report[0], 'WER 0.0% (0/0 palavras) · perguntas percebidas 0/0');
+  assert.deepEqual(await checkQuestions(folder, project), []);
+});
