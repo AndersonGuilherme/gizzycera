@@ -3467,6 +3467,80 @@
   },
   {
     "kind": "background",
+    "id": "bologna-street",
+    "names": {
+      "pt-BR": "rua de Bolonha",
+      "en": "Bologna street"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "skyTop",
+      "skyBottom",
+      "cloud",
+      "haze",
+      "tower",
+      "towerShade",
+      "towerDark",
+      "brick",
+      "ochre",
+      "rose",
+      "roof",
+      "timber",
+      "arcade",
+      "doorway",
+      "pavingFar",
+      "paving",
+      "mortar",
+      "stone",
+      "stoneShade",
+      "water",
+      "canvas",
+      "stripe",
+      "produce",
+      "greens"
+    ],
+    "palette": {
+      "skyTop": "#9cc3cf",
+      "skyBottom": "#f4e3c2",
+      "cloud": "#fbf3e4",
+      "haze": "#d7b5a0",
+      "tower": "#b8735a",
+      "towerShade": "#96563f",
+      "towerDark": "#5c372b",
+      "brick": "#c27a5c",
+      "ochre": "#dca86c",
+      "rose": "#d9937a",
+      "roof": "#a9543a",
+      "timber": "#6b4a3a",
+      "arcade": "#6e4c40",
+      "doorway": "#f0c88c",
+      "pavingFar": "#c9b29c",
+      "paving": "#a88d78",
+      "mortar": "#7b6457",
+      "stone": "#b9b0a2",
+      "stoneShade": "#8e8579",
+      "water": "#7fa9b2",
+      "canvas": "#c65a3f",
+      "stripe": "#f2e0b9",
+      "produce": "#e3a03b",
+      "greens": "#8fa850"
+    },
+    "thumb": "thumbs/background/bologna-street.webp?v=f3d7b5e23b"
+  },
+  {
+    "kind": "background",
     "id": "cave",
     "names": {
       "pt-BR": "caverna",
@@ -3642,6 +3716,192 @@
       "foreground": "#23262e"
     },
     "thumb": "thumbs/background/medieval-castle.webp?v=d9e7864d04"
+  },
+  {
+    "kind": "background",
+    "id": "medieval-house",
+    "names": {
+      "pt-BR": "casa medieval",
+      "en": "medieval house"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "ceiling",
+      "wallTop",
+      "wall",
+      "grime",
+      "floorFar",
+      "floor",
+      "seam",
+      "wood",
+      "woodTop",
+      "stone",
+      "stoneShade",
+      "hearth",
+      "flame",
+      "flameCore",
+      "iron",
+      "light",
+      "water",
+      "clay",
+      "herbs"
+    ],
+    "palette": {
+      "ceiling": "#5e4334",
+      "wallTop": "#d9cdb8",
+      "wall": "#efe6d4",
+      "grime": "#b9a68e",
+      "floorFar": "#a99079",
+      "floor": "#8a7260",
+      "seam": "#6c5649",
+      "wood": "#7a5642",
+      "woodTop": "#a57b58",
+      "stone": "#b5aa9b",
+      "stoneShade": "#8d8274",
+      "hearth": "#3f2e2b",
+      "flame": "#f0a54a",
+      "flameCore": "#fbe3a0",
+      "iron": "#4b4646",
+      "light": "#f6dcaa",
+      "water": "#86b4b0",
+      "clay": "#b36f52",
+      "herbs": "#7f9452"
+    },
+    "thumb": "thumbs/background/medieval-house.webp?v=f6bb981a13"
+  },
+  {
+    "kind": "background",
+    "id": "medieval-study",
+    "names": {
+      "pt-BR": "sala de estudo medieval",
+      "en": "medieval study"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "ceiling",
+      "wallTop",
+      "wall",
+      "panel",
+      "floorFar",
+      "floor",
+      "seam",
+      "wood",
+      "woodTop",
+      "board",
+      "paper",
+      "leather",
+      "cloth",
+      "ink",
+      "light",
+      "sky"
+    ],
+    "palette": {
+      "ceiling": "#6d5443",
+      "wallTop": "#d3c8b4",
+      "wall": "#ebe3cf",
+      "panel": "#9a7656",
+      "floorFar": "#b39f84",
+      "floor": "#937f66",
+      "seam": "#745f4b",
+      "wood": "#7d5c44",
+      "woodTop": "#ab8761",
+      "board": "#c29f74",
+      "paper": "#f4e6c2",
+      "leather": "#a5654c",
+      "cloth": "#6f8580",
+      "ink": "#4b4540",
+      "light": "#f8e7bd",
+      "sky": "#bcd8de"
+    },
+    "thumb": "thumbs/background/medieval-study.webp?v=9cce76b290"
+  },
+  {
+    "kind": "background",
+    "id": "medieval-workshop",
+    "names": {
+      "pt-BR": "oficina medieval",
+      "en": "medieval workshop"
+    },
+    "group": "past",
+    "groupNames": {
+      "pt-BR": "passado",
+      "en": "past"
+    },
+    "tags": {
+      "pt-BR": [
+        "passado"
+      ],
+      "en": [
+        "past"
+      ]
+    },
+    "colors": [
+      "ceiling",
+      "wallTop",
+      "wall",
+      "soot",
+      "floorFar",
+      "floor",
+      "seam",
+      "wood",
+      "woodTop",
+      "brick",
+      "iron",
+      "edge",
+      "ember",
+      "flame",
+      "glow",
+      "coal",
+      "water",
+      "leather",
+      "daylight"
+    ],
+    "palette": {
+      "ceiling": "#3c302c",
+      "wallTop": "#4f4240",
+      "wall": "#86706a",
+      "soot": "#3e3231",
+      "floorFar": "#93796a",
+      "floor": "#6c5a51",
+      "seam": "#56463f",
+      "wood": "#7a5848",
+      "woodTop": "#ad8262",
+      "brick": "#a86e58",
+      "iron": "#55575d",
+      "edge": "#b0aea8",
+      "ember": "#f08a4b",
+      "flame": "#ffc56e",
+      "glow": "#ff9d57",
+      "coal": "#3d2d29",
+      "water": "#6f9aa0",
+      "leather": "#8b5a3c",
+      "daylight": "#d6dccf"
+    },
+    "thumb": "thumbs/background/medieval-workshop.webp?v=85ecc4e9be"
   },
   {
     "kind": "background",
@@ -4983,6 +5243,30 @@
   },
   {
     "kind": "scene",
+    "id": "bologna-market-morning",
+    "names": {
+      "pt-BR": "mercado de Bolonha pela manhã",
+      "en": "Bologna market in the morning"
+    },
+    "group": "bologna-street",
+    "groupNames": {
+      "pt-BR": "rua de Bolonha",
+      "en": "Bologna street"
+    },
+    "tags": {
+      "pt-BR": [
+        "O mercado de Bolonha amanhece entre pórticos, torres de tijolo e um poço de pedra.",
+        "rua de Bolonha"
+      ],
+      "en": [
+        "Bologna street"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/bologna-market-morning.webp?v=35a984f06c"
+  },
+  {
+    "kind": "scene",
     "id": "bus-morning",
     "names": {
       "pt-BR": "ônibus de manhã",
@@ -5350,6 +5634,78 @@
     },
     "colors": [],
     "thumb": "thumbs/scene/castle-rain.webp?v=057a73035c"
+  },
+  {
+    "kind": "scene",
+    "id": "house-evening",
+    "names": {
+      "pt-BR": "casa ao entardecer",
+      "en": "house at dusk"
+    },
+    "group": "medieval-house",
+    "groupNames": {
+      "pt-BR": "casa medieval",
+      "en": "medieval house"
+    },
+    "tags": {
+      "pt-BR": [
+        "A luz do fim do dia entra pela janela e a lareira está acesa; a água limpa fica num canto e o balde de descarte no outro.",
+        "casa medieval"
+      ],
+      "en": [
+        "medieval house"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/house-evening.webp?v=81e7f93dc1"
+  },
+  {
+    "kind": "scene",
+    "id": "study-day",
+    "names": {
+      "pt-BR": "sala de estudo durante o dia",
+      "en": "study room by daylight"
+    },
+    "group": "medieval-study",
+    "groupNames": {
+      "pt-BR": "sala de estudo medieval",
+      "en": "medieval study"
+    },
+    "tags": {
+      "pt-BR": [
+        "A sala de estudo tem uma mesa de cópia, livros e folhas presas à parede.",
+        "sala de estudo medieval"
+      ],
+      "en": [
+        "medieval study"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/study-day.webp?v=4b9cca8a6d"
+  },
+  {
+    "kind": "scene",
+    "id": "workshop-glow",
+    "names": {
+      "pt-BR": "oficina à luz da forja",
+      "en": "workshop by forge light"
+    },
+    "group": "medieval-workshop",
+    "groupNames": {
+      "pt-BR": "oficina medieval",
+      "en": "medieval workshop"
+    },
+    "tags": {
+      "pt-BR": [
+        "As brasas iluminam a bigorna e a bancada vazia da oficina.",
+        "oficina medieval"
+      ],
+      "en": [
+        "medieval workshop"
+      ]
+    },
+    "colors": [],
+    "thumb": "thumbs/scene/workshop-glow.webp?v=28a39303cd"
   },
   {
     "kind": "scene",

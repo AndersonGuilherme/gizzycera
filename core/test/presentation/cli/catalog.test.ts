@@ -69,6 +69,18 @@ test('the daily-life backgrounds are their own catalog group, named in both lang
   assert.deepEqual(backgroundItem('tv-studio').names, { 'pt-BR': 'estúdio de TV', en: 'TV studio' });
 });
 
+test('the Bologna backgrounds are in the past group and named in both languages', () => {
+  for (const [id, pt, en] of [
+    ['bologna-street', 'rua de Bolonha', 'Bologna street'],
+    ['medieval-house', 'casa medieval', 'medieval house'],
+    ['medieval-workshop', 'oficina medieval', 'medieval workshop'],
+    ['medieval-study', 'sala de estudo medieval', 'medieval study'],
+  ] as const) {
+    assert.equal(backgroundItem(id).group, 'past');
+    assert.deepEqual(backgroundItem(id).names, { 'pt-BR': pt, en });
+  }
+});
+
 // The site's committed catalog (site/catalog/catalog.json, written by `gizzy catalog`) lists what the registries have:
 // an item added or removed without running `npm run catalog -- ../site/catalog` fails here.
 test('the site catalog lists the same items as the registries (run `npm run catalog -- ../site/catalog` after a change)', async () => {

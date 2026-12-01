@@ -9,6 +9,7 @@ test('the vector backgrounds have English names', () => {
     'classroom', 'office', 'city-night', 'space-station', 'cyber-city', 'graveyard', 'haunted-house',
     'kitchen', 'bathroom', 'bus-interior', 'bus-stop', 'town-square',
     'sports-court', 'stadium-stands', 'tv-studio', 'arcade',
+    'bologna-street', 'medieval-house', 'medieval-workshop', 'medieval-study',
   ]);
 });
 

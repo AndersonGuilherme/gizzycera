@@ -1,0 +1,14 @@
+{
+  "name": "sala de estudo durante o dia",
+  "description": "A sala de estudo tem uma mesa de cópia, livros e folhas presas à parede.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "medieval-study",
+      "colors": {
+        "wall": "#e5dfca"
+      }
+    },
+    "characters": []
+  }
+}

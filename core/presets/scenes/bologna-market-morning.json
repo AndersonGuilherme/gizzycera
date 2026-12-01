@@ -1,0 +1,15 @@
+{
+  "name": "mercado de Bolonha pela manhã",
+  "description": "O mercado de Bolonha amanhece entre pórticos, torres de tijolo e um poço de pedra.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "bologna-street",
+      "colors": {
+        "skyTop": "#b6ccd0",
+        "skyBottom": "#f7deb4"
+      }
+    },
+    "characters": []
+  }
+}

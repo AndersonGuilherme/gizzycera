@@ -1,0 +1,15 @@
+{
+  "name": "oficina à luz da forja",
+  "description": "As brasas iluminam a bigorna e a bancada vazia da oficina.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "medieval-workshop",
+      "colors": {
+        "ember": "#f39d60",
+        "glow": "#ffa860"
+      }
+    },
+    "characters": []
+  }
+}

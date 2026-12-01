@@ -1,0 +1,16 @@
+{
+  "name": "casa ao entardecer",
+  "description": "A luz do fim do dia entra pela janela e a lareira está acesa; a água limpa fica num canto e o balde de descarte no outro.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "medieval-house",
+      "colors": {
+        "light": "#edbc80",
+        "wallTop": "#c4ae93",
+        "wall": "#e2cfb2"
+      }
+    },
+    "characters": []
+  }
+}

@@ -1,3 +1,5 @@
+import { MEDIEVAL_PALETTES } from './medievalPalettes.ts';
+
 /** The settings of the past: the named colors of each vector background (its default palette). */
 export const PAST_PALETTES = {
   cave: {
@@ -132,4 +134,5 @@ export const PAST_PALETTES = {
     jukeboxLight: '#ffe7a8',
     foreground: '#3d2a2a',
   },
+  ...MEDIEVAL_PALETTES,
 } as const;

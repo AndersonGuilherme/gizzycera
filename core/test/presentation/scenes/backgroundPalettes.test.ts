@@ -7,7 +7,13 @@ import { VECTOR_BACKGROUNDS } from '../../../src/domain/scenario/BackgroundSourc
 
 const DRAWINGS = fileURLToPath(new URL('../../../src/presentation/scenes/scenario/backgrounds/', import.meta.url));
 // Parts drawn for one background only, in a file of their own.
-const EXTRA_FILES: Readonly<Record<string, readonly string[]>> = { village: ['villageParts'] };
+const EXTRA_FILES: Readonly<Record<string, readonly string[]>> = {
+  village: ['villageParts'],
+  'bologna-street': ['bolognaTowers', 'bolognaPortico', 'bolognaMarket'],
+  'medieval-house': ['houseParts'],
+  'medieval-workshop': ['workshopParts'],
+  'medieval-study': ['studyParts'],
+};
 
 // Every `colors.<name>` the drawing of a background reads (`layer.colors.fog` included).
 async function readNames(background: string): Promise<string[]> {

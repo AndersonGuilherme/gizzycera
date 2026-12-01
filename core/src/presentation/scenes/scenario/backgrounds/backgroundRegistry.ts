@@ -3,6 +3,7 @@ import { ancientEgypt } from './ancient-egypt.tsx';
 import { ancientRome } from './ancient-rome.tsx';
 import { arcade } from './arcade.tsx';
 import { bathroom } from './bathroom.tsx';
+import { bolognaStreet } from './bologna-street.tsx';
 import { busInterior } from './bus-interior.tsx';
 import { busStop } from './bus-stop.tsx';
 import { cave } from './cave.tsx';
@@ -17,6 +18,9 @@ import { kitchen } from './kitchen.tsx';
 import { lab } from './lab.tsx';
 import { medievalCastle } from './medieval-castle.tsx';
 import { nightSky } from './night-sky.tsx';
+import { medievalHouse } from './medieval-house.tsx';
+import { medievalStudy } from './medieval-study.tsx';
+import { medievalWorkshop } from './medieval-workshop.tsx';
 import { office } from './office.tsx';
 import { pirateShip } from './pirate-ship.tsx';
 import { room } from './room.tsx';
@@ -64,4 +68,8 @@ export const backgroundRegistry: { readonly [B in VectorBackground]: VectorBackg
   'stadium-stands': stadiumStands,
   'tv-studio': tvStudio,
   arcade,
+  'bologna-street': bolognaStreet,
+  'medieval-house': medievalHouse,
+  'medieval-workshop': medievalWorkshop,
+  'medieval-study': medievalStudy,
 };
