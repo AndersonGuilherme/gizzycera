@@ -8,7 +8,14 @@
     <path d="M222 99 L231 95 L242 112 L231 117 Z" fill="var(--c-iron)" stroke="var(--c-ink)" stroke-width="3"/>
   </g>
   <g id="flame">
-    <path d="M236 104 C260 90 278 93 300 82 C318 73 335 69 361 61 C339 78 313 91 291 98 C273 104 259 113 239 113 Z" fill="var(--c-blue)" stroke="var(--c-darkgreen)" stroke-width="2"/>
-    <path d="M241 107 C266 101 290 92 319 79 C299 94 271 107 243 111 Z" fill="var(--c-ice)" data-chalk="none"/>
+    <path d="M238 100 C262 74 300 68 330 78 C352 86 368 98 358 107 C370 116 352 130 326 132 C296 136 262 127 238 113 Z" fill="var(--c-orange)" stroke="var(--c-ember)" stroke-width="3"/>
+    <path d="M240 103 C262 89 292 86 318 95 C336 101 340 109 318 115 C292 121 262 119 240 111 Z" fill="var(--c-blue)" data-chalk="none"/>
+    <path d="M242 106 C262 100 284 99 302 104 C286 110 262 112 242 109 Z" fill="var(--c-ice)" data-chalk="none"/>
+  </g>
+  <g id="glass-rod">
+    <path d="M325 19 Q331 16 335 23 L308 94 L297 90 Z" fill="var(--c-glass)" stroke="var(--c-ink)" stroke-width="3"/>
+    <path d="M328 26 L305 86" fill="none" stroke="#ffffff" stroke-width="2" data-chalk="none"/>
+    <circle cx="302" cy="98" r="11" fill="var(--c-glass)" stroke="var(--c-ink)" stroke-width="4"/>
+    <circle cx="298" cy="94" r="3" fill="#ffffff" data-chalk="none"/>
   </g>
 </svg>

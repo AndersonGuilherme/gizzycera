@@ -2403,20 +2403,22 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
   {
     "id": "blowpipe-flame",
     "names": {
-      "pt-BR": "chama azul do maçarico",
-      "en": "blue blowpipe flame"
+      "pt-BR": "vareta de vidro na chama do maçarico",
+      "en": "glass rod in the blowpipe flame"
     },
     "group": "inserts",
     "tags": {
       "pt-BR": [
         "vidro",
         "chama",
-        "maçarico"
+        "maçarico",
+        "vareta"
       ],
       "en": [
         "glass",
         "flame",
-        "blowpipe"
+        "blowpipe",
+        "rod"
       ]
     },
     "size": 0.32,
@@ -2426,9 +2428,9 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
     },
     "cover": {
       "x": 24,
-      "y": 58,
-      "width": 339,
-      "height": 149
+      "y": 12,
+      "width": 345,
+      "height": 195
     },
     "anchors": {
       "grip": {
@@ -2440,8 +2442,8 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
         "y": 108
       },
       "tip": {
-        "x": 360,
-        "y": 61
+        "x": 358,
+        "y": 107
       }
     },
     "colors": {
@@ -2453,7 +2455,10 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
       "iron": "#525a57",
       "blue": "#699dc3",
       "darkgreen": "#435f54",
-      "ice": "#c2e6e9"
+      "ice": "#c2e6e9",
+      "orange": "#f0a45c",
+      "ember": "#c46a3a",
+      "glass": "#cfeef0"
     },
     "motions": {},
     "layer": "front",
@@ -2548,22 +2553,79 @@ export const GENERATED_PROP_ASSETS: readonly PropAsset[] = [
           "id": "flame",
           "shapes": [
             {
-              "d": "M236,104 C260,90 278,93 300,82 C318,73 335,69 361,61 C339,78 313,91 291,98 C273,104 259,113 239,113 L236,104 Z",
+              "d": "M238,100 C262,74 300,68 330,78 C352,86 368,98 358,107 C370,116 352,130 326,132 C296,136 262,127 238,113 L238,100 Z",
               "fill": {
-                "slot": "blue"
+                "slot": "orange"
               },
               "chalk": true,
               "stroke": {
                 "paint": {
-                  "slot": "darkgreen"
+                  "slot": "ember"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M240,103 C262,89 292,86 318,95 C336,101 340,109 318,115 C292,121 262,119 240,111 L240,103 Z",
+              "fill": {
+                "slot": "blue"
+              },
+              "chalk": false
+            },
+            {
+              "d": "M242,106 C262,100 284,99 302,104 C286,110 262,112 242,109 L242,106 Z",
+              "fill": {
+                "slot": "ice"
+              },
+              "chalk": false
+            }
+          ],
+          "parts": []
+        },
+        {
+          "id": "glass-rod",
+          "shapes": [
+            {
+              "d": "M325,19 C329,17 332.33,18.33 335,23 L308,94 L297,90 L325,19 Z",
+              "fill": {
+                "slot": "glass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 3
+              }
+            },
+            {
+              "d": "M328,26 L305,86",
+              "fill": "none",
+              "chalk": false,
+              "stroke": {
+                "paint": {
+                  "color": "#ffffff"
                 },
                 "width": 2
               }
             },
             {
-              "d": "M241,107 C266,101 290,92 319,79 C299,94 271,107 243,111 L241,107 Z",
+              "d": "M313,98 C313,104.08 308.08,109 302,109 C295.92,109 291,104.08 291,98 C291,91.92 295.92,87 302,87 C308.08,87 313,91.92 313,98 Z",
               "fill": {
-                "slot": "ice"
+                "slot": "glass"
+              },
+              "chalk": true,
+              "stroke": {
+                "paint": {
+                  "slot": "ink"
+                },
+                "width": 4
+              }
+            },
+            {
+              "d": "M301,94 C301,95.66 299.66,97 298,97 C296.34,97 295,95.66 295,94 C295,92.34 296.34,91 298,91 C299.66,91 301,92.34 301,94 Z",
+              "fill": {
+                "color": "#ffffff"
               },
               "chalk": false
             }

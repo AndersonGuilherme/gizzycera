@@ -1,20 +1,22 @@
 {
   "id": "blowpipe-flame",
   "names": {
-    "pt-BR": "chama azul do maçarico",
-    "en": "blue blowpipe flame"
+    "pt-BR": "vareta de vidro na chama do maçarico",
+    "en": "glass rod in the blowpipe flame"
   },
   "group": "inserts",
   "tags": {
     "pt-BR": [
       "vidro",
       "chama",
-      "maçarico"
+      "maçarico",
+      "vareta"
     ],
     "en": [
       "glass",
       "flame",
-      "blowpipe"
+      "blowpipe",
+      "rod"
     ]
   },
   "size": 0.32,
@@ -24,9 +26,9 @@
   },
   "cover": {
     "x": 24,
-    "y": 58,
-    "width": 339,
-    "height": 149
+    "y": 12,
+    "width": 345,
+    "height": 195
   },
   "anchors": {
     "grip": {
@@ -38,8 +40,8 @@
       "y": 108
     },
     "tip": {
-      "x": 360,
-      "y": 61
+      "x": 358,
+      "y": 107
     }
   },
   "colors": {
@@ -51,7 +53,10 @@
     "iron": "#525a57",
     "blue": "#699dc3",
     "darkgreen": "#435f54",
-    "ice": "#c2e6e9"
+    "ice": "#c2e6e9",
+    "orange": "#f0a45c",
+    "ember": "#c46a3a",
+    "glass": "#cfeef0"
   },
   "motions": {},
   "layer": "front"
