@@ -112,3 +112,14 @@ test('Gemini: an audio part with an empty base64 string is the readable "no audi
   const voice = new GeminiVoice({ fetch: fakeFetch([empty]).fetch, key: () => KEY, wait: waits().wait }, settings);
   await assert.rejects(voice.generate(request), /não trouxe áudio \(finishReason STOP\)/);
 });
+
+test('Gemini: the noise burst at the end of the reply is cut from the audio', async () => {
+  const rate = 24000;
+  const tone = (n: number, level: number) => Array.from({ length: n }, (_, i) => Math.round(level * Math.sin(i / 5) * (0.6 + 0.4 * Math.sin(i / 900))));
+  const burst = Array.from({ length: 3840 }, (_, i) => (i % 2 ? 22000 : -22000));
+  const pcm = Buffer.from(Int16Array.from([...tone(24000, 9000), ...new Array(2880).fill(0), ...burst]).buffer);
+  const { fetch } = fakeFetch([audioAnswer(pcm, rate)]);
+  const audio = await new GeminiVoice({ fetch, key: () => KEY, wait: waits().wait }, settings).generate(request);
+  assert.ok(audio.samples().length < 24000 + 1200);
+  assert.ok(audio.samples().length >= 24000);
+});

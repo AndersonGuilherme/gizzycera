@@ -3,6 +3,7 @@ import type { VoiceRequest, VoiceProvider } from '../../../application/ports/Voi
 import type { CostEstimate } from '../../../domain/ai/CostEstimate.ts';
 import { geminiVoiceCost } from '../../../domain/ai/geminiVoicePrice.ts';
 import type { Audio } from '../../../domain/speech/Audio.ts';
+import { withoutNoiseTail } from '../../../domain/speech/NoiseTail.ts';
 import type { Language } from '../../../domain/values/Language.ts';
 import { sendWithRetries, ServiceHttpError } from '../../http/serviceRequest.ts';
 import { GEMINI_VOICES, isGeminiVoice } from './geminiVoices.ts';
@@ -40,7 +41,7 @@ const reasonOf = (candidate: Candidate | undefined): string => candidate?.finish
 function audioOf(json: unknown): Audio {
   const candidate = ANSWER.parse(json).candidates?.[0];
   const inline = inlineOf(candidate);
-  if (inline?.data) return pcm16(Buffer.from(inline.data, 'base64'), rateOf(inline.mimeType));
+  if (inline?.data) return withoutNoiseTail(pcm16(Buffer.from(inline.data, 'base64'), rateOf(inline.mimeType)));
   throw new Error(`gemini: a resposta não trouxe áudio (finishReason ${reasonOf(candidate)})`);
 }
 
