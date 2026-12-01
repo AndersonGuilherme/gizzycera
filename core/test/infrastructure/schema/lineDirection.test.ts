@@ -11,11 +11,13 @@ test('a line takes a short free-text voice direction', () => {
   assert.equal(lineToDomain(lineSchema.parse(base)).direction(), undefined);
 });
 
+const messageOf = (direction: string): string => {
+  const parsed = lineSchema.safeParse({ ...base, direction });
+  return parsed.error?.issues[0]?.message ?? 'aceita';
+};
+
 test('an empty or too long direction is refused in pt-BR', () => {
-  const empty = lineSchema.safeParse({ ...base, direction: '  ' });
-  assert.equal(empty.success, false);
-  assert.match(empty.error?.issues[0]?.message ?? '', /direção/);
-  const long = lineSchema.safeParse({ ...base, direction: 'x'.repeat(121) });
-  assert.equal(long.success, false);
-  assert.match(long.error?.issues[0]?.message ?? '', /120 caracteres/);
+  assert.match(messageOf('  '), /direção da fala não pode ficar vazia/);
+  assert.match(messageOf('x'.repeat(121)), /direção da fala tem no máximo 120 caracteres/);
+  assert.equal(messageOf('x'.repeat(120)), 'aceita');
 });
