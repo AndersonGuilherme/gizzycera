@@ -104,8 +104,8 @@ The times below are for ~5 min; in a shorter lesson, use fewer clues (at least o
 - Crowd (`crowd` in the scene): background extras behind the cast, for a classroom, an audience, a bus, a street or
   an outdoor festival: `{ "preset": "classroom" | "audience" | "bus" | "street" | "festival", "density"?: 0–1,
   "mood"?: "calm" | "sad" | "cheering" }`. They are not characters: no lines, no names, not in the cast, and they never
-  hold anything. A beat changes the mood mid-scene (`"crowd": { "preset": "festival", "mood": "cheering" }`, with the
-  same `preset`, `density` and `seed`) and the change is smooth: `sad` sits on the grass, heads down; `cheering` jumps
+  hold anything. A beat changes the mood mid-scene with only what changes (`"crowd": { "mood": "cheering" }`: the crowd
+  stays where it is) and the change is smooth: `sad` sits on the grass, heads down; `cheering` jumps
   with arms up and points at the sky.
 - An animal that only appears is an `extra`. An animal that talks needs a cast member with an animal rig. When
   revising a script, never add cast members.

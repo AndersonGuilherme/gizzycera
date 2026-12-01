@@ -106,8 +106,8 @@ Divida a duração-alvo nestas partes (os tempos são proporcionais):
 - Multidão (`crowd` na cena): figurantes ao fundo, atrás do elenco, para uma sala de aula, uma plateia, um ônibus, uma
   rua ou uma festa ao ar livre: `{ "preset": "classroom" | "audience" | "bus" | "street" | "festival", "density"?: 0–1,
   "mood"?: "calm" | "sad" | "cheering" }`. Não são personagens: sem falas, sem nomes, não contam no elenco e nunca
-  seguram nada. Um beat muda o humor no meio da cena (`"crowd": { "preset": "festival", "mood": "cheering" }`, com o
-  mesmo `preset`, `density` e `seed`) e a troca é suave: `sad` senta na grama de cabeça baixa; `cheering` pula de
+  seguram nada. Um beat muda o humor no meio da cena só com o que muda (`"crowd": { "mood": "cheering" }`: a
+  multidão fica no mesmo lugar) e a troca é suave: `sad` senta na grama de cabeça baixa; `cheering` pula de
   braços erguidos e aponta para o céu.
 - Um animal que só aparece é um `extra`. Um animal que fala precisa de um personagem do elenco com rig de animal. Ao
   revisar um roteiro, nunca acrescente personagens ao elenco.

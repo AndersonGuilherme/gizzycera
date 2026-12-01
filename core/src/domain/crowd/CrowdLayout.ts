@@ -26,7 +26,7 @@ const DEPTH = 0.35;
 const MARGIN = 0.04;
 const JITTER = 0.4;
 // The head box: half its width and its height, and the jump above the standing height, all in shares of the height.
-const HEAD = { half: 0.2, height: 0.42, jump: 0.08 } as const;
+const HEAD = { half: 0.27, height: 0.42, jump: 0.08 } as const;
 // Noise indexes per place: its stray, its size, its look, its phase, its side, and its turn to come in.
 const NOISES = 6;
 

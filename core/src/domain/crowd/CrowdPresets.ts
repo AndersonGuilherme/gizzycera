@@ -39,3 +39,9 @@ export const CROWD_PRESET_FACTS: Readonly<Record<CrowdPreset, CrowdPresetFacts>>
 
 /** Without a density a crowd fills 60 % of its places. */
 export const DEFAULT_CROWD_DENSITY = 0.6;
+
+/** Whether a value is a drawable crowd: it names a known preset (a mood-only beat on a scene with no crowd is not one). */
+export function isCrowd(value: unknown): value is CrowdJson {
+  const preset = typeof value === 'object' && value !== null ? (value as { preset?: unknown }).preset : undefined;
+  return (CROWD_PRESETS as readonly unknown[]).includes(preset);
+}

@@ -41,5 +41,5 @@ test('the real library stays a short listing (it goes into every script prompt)'
 
 test('the reference names the crowd presets and moods, as a scene field that is never cast', () => {
   const text = libraryReference(new FakeSceneLibrary(), Language.PORTUGUESE);
-  assert.match(text, /^## Crowds \(scene "crowd": \{"preset", "density" 0–1, "mood"\}; background extras: never cast, no voices, no names\): classroom, audience, bus, street, festival; moods: calm, sad, cheering \(a beat may change the mood\)$/m);
+  assert.match(text, /^## Crowds \(scene "crowd": \{"preset", "density" 0–1, "mood"\}; background extras: never cast, no voices, no names\): classroom, audience, bus, street, festival; moods: calm, sad, cheering \(a beat gives only what changes: \{"mood": "cheering"\}\)$/m);
 });

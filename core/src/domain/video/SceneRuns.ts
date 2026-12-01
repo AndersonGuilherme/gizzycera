@@ -5,14 +5,18 @@ import type { StageEventJson } from '../stage/StageEvents.ts';
 import type { StageTrack } from '../stage/StageTrack.ts';
 import type { VideoClock } from './VideoClock.ts';
 import { runPoses } from './runPoses.ts';
-import { crowdShiftOf } from './crowdShifts.ts';
+import { crowdClearOf, crowdShiftOf } from './crowdShifts.ts';
+import type { Rectangle } from '../layout/Box.ts';
+import { AspectRatio } from '../values/AspectRatio.ts';
 import type { CrowdShift } from '../crowd/CrowdShift.ts';
 
 /**
  * Consecutive segments on the same scene (same `sceneKey`), in video frames: the scene component lives this long. A
  * scenario run has its stage track (first scene, events and poses), built once so every frame hands over the same one.
  */
-export type SceneRun = Readonly<{ key: number; from: number; duration: number; segments: readonly SegmentJson[]; track?: Omit<StageTrack, 'frame'> }>;
+export type SceneRun = Readonly<{
+  key: number; from: number; duration: number; segments: readonly SegmentJson[]; track?: Omit<StageTrack, 'frame'>; crowdClear?: readonly Rectangle[];
+}>;
 
 /**
  * A scene in a frame: the fields with the beats up to that frame, `changedAt` (frame from the run start of the last beat
@@ -22,11 +26,12 @@ export type SceneRun = Readonly<{ key: number; from: number; duration: number; s
 /**
  * `speaker`: who says the line on screen; `camera`: the clock of the camera since it was set (run start or a beat);
  * `stage`: only in a scenario run, from the run's first scene with the events of all its segments; `crowdShift`: only
- * once a beat changed the scene's crowd (its mood eases from the crowd before).
+ * once a beat changed the scene's crowd (its mood eases from the crowd before); `crowdClear`: only in a run with a crowd,
+ * the boxes its extras keep clear of (every HUD and big text of the run).
  */
 export type SceneOnScreen = Readonly<{
   scene: ResolvedScene; changedAt: number; progress: number; timelineFrame: number; chapter: number; speaker: string; camera: CameraClock; stage?: StageTrack;
-  crowdShift?: CrowdShift;
+  crowdShift?: CrowdShift; crowdClear?: readonly Rectangle[];
 }>;
 
 function groupByKey(segments: readonly SegmentJson[]): SegmentJson[][] {
@@ -78,6 +83,13 @@ function trackOf(run: SceneRun, clock: VideoClock): Readonly<{ track?: Omit<Stag
 
 const stageOf = (run: SceneRun, frame: number): Readonly<{ stage?: StageTrack }> => (run.track === undefined ? {} : { stage: { ...run.track, frame } });
 
+// A run with a crowd keeps the list of what its extras keep clear of (planned once, the same list every frame); without
+// the frame size (the shot planner) there is none.
+function clearOf(segments: readonly SegmentJson[], aspect: AspectRatio | undefined): Readonly<{ crowdClear?: readonly Rectangle[] }> {
+  const crowdClear = aspect && crowdClearOf(segments, aspect);
+  return crowdClear === undefined ? {} : { crowdClear };
+}
+
 type ChangeFinder = (segment: SegmentJson, timelineFrame: number) => number | undefined;
 
 /** The scenes of the video, one after the other: the first takes the lead-in, the last one the tail. */
@@ -90,14 +102,15 @@ export class SceneRuns {
     this.#clock = clock;
   }
 
-  static of(props: Readonly<{ segments: readonly SegmentJson[] }>, clock: VideoClock): SceneRuns {
+  static of(props: Readonly<{ segments: readonly SegmentJson[]; width?: number; height?: number }>, clock: VideoClock): SceneRuns {
     const groups = groupByKey(props.segments);
+    const aspect = props.width && props.height ? AspectRatio.ofSize(props.width, props.height) : undefined;
     const runs = groups.map((segments, index) => {
       const from = index === 0 ? 0 : clock.toVideo(segments[0]!.start);
       const last = segments.at(-1)!;
       const to = index === groups.length - 1 ? clock.durationInFrames() : clock.toVideo(last.start + last.totalDuration);
       const run = { key: segments[0]!.sceneKey, from, duration: to - from, segments };
-      return { ...run, ...trackOf(run, clock) };
+      return { ...run, ...trackOf(run, clock), ...clearOf(segments, aspect) };
     });
     return new SceneRuns(runs, clock);
   }
@@ -117,7 +130,7 @@ export class SceneRuns {
     const camera = { frame: frame - cameraSet, frames: run.duration - cameraSet };
     const changedAt = this.#changedAt(run, timelineFrame, lastChange);
     const crowd = crowdShiftOf({ segments: run.segments, timelineFrame, runFrame: frame, toRun: (at) => this.#clock.toVideo(at) - run.from });
-    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera, ...stageOf(run, frame), ...crowd };
+    return { scene, changedAt, progress, timelineFrame, chapter: segment.chapter, speaker: segment.speaker, camera, ...stageOf(run, frame), ...crowd, ...(run.crowdClear && { crowdClear: run.crowdClear }) };
   }
 
   // The beats of the run's segments up to the frame; the changes of an earlier segment carry on (its scene was inherited).

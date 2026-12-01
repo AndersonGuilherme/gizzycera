@@ -46,6 +46,20 @@ const NOT_SCENE_FIELDS: ReadonlySet<string> = new Set(['expression', 'pose', 'sf
 
 const sceneFieldsOf = (beat: BeatJson) => Object.entries(beat.changes).filter(([field]) => !NOT_SCENE_FIELDS.has(field));
 
+type Merge = (before: unknown, change: unknown) => unknown;
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+// The scene fields a beat merges into one level deep instead of replacing: a crowd change without its preset (only its
+// mood, say) keeps the rest of the crowd, so nobody moves; a whole crowd (with its preset) replaces it as before.
+const MERGED_FIELDS: Readonly<Record<string, Merge>> = {
+  crowd: (before, change) => (isRecord(change) && !Object.hasOwn(change, 'preset') ? { ...(isRecord(before) ? before : {}), ...change } : change),
+};
+
+function applied(scene: Readonly<Record<string, unknown>>, [field, value]: [string, unknown]): Readonly<Record<string, unknown>> {
+  const merge = Object.hasOwn(MERGED_FIELDS, field) ? MERGED_FIELDS[field] : undefined;
+  return { ...scene, [field]: merge ? merge(scene[field], value) : value };
+}
+
 /** The beats of a line: the k-th `[span]` of the text fires the k-th beat. */
 export class Beats {
   readonly #list: readonly BeatJson[];
@@ -74,7 +88,7 @@ export class Beats {
   appliedUntil(scene: ResolvedScene, frame: number): ResolvedScene {
     const changes = this.#list.filter((beat) => beat.frame <= frame).map(sceneFieldsOf);
     // A beat accepts any scene field (like the motor beat); validating each field is the schema's job.
-    return { ...scene, ...Object.fromEntries(changes.flat()) } as ResolvedScene;
+    return changes.flat().reduce(applied, { ...scene }) as unknown as ResolvedScene;
   }
 
   /** The relative frame of the last beat up to `frame` that changed a scene field; `undefined` when none did. */

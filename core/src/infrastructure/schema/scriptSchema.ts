@@ -22,9 +22,9 @@ const reactionSchema = z
   .strict();
 
 // The other scene fields a beat changes pass through; its background is checked like a scene's (the image path rules), and
-// so is its camera (the check measures the shakes a beat asks for) and its crowd (a mood change mid-scene).
+// so is its camera (the check measures the shakes a beat asks for) and its crowd (only the fields that change, e.g. its mood).
 const beatSchema = z
-  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional(), shot: shotSchema.optional(), screen: screenSchema.optional(), crowd: crowdSchema.optional(), ...stageChangeShape })
+  .object({ expression: expression.optional(), pose: pose.optional(), sfx: sfx.optional(), background: backgroundSchema.optional(), camera: cameraSchema.optional(), shot: shotSchema.optional(), screen: screenSchema.optional(), crowd: crowdSchema.partial().strict().optional(), ...stageChangeShape })
   .passthrough();
 
 const holdSchema = z.object({ seconds: z.number().positive(), label: z.string() }).strict();

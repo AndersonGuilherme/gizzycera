@@ -18,7 +18,7 @@ function animalLine(animal: AnimalFacts, language: Language): string {
 }
 
 // The background crowds: a scene field (a beat may change it), extras that are never cast members.
-const CROWDS = `## Crowds (scene "crowd": {"preset", "density" 0–1, "mood"}; background extras: never cast, no voices, no names): ${CROWD_PRESETS.join(', ')}; moods: ${CROWD_MOODS.join(', ')} (a beat may change the mood)`;
+const CROWDS = `## Crowds (scene "crowd": {"preset", "density" 0–1, "mood"}; background extras: never cast, no voices, no names): ${CROWD_PRESETS.join(', ')}; moods: ${CROWD_MOODS.join(', ')} (a beat gives only what changes: {"mood": "cheering"})`;
 
 /** The props and animals a script may place, and the positions and paths they take: what the AI may use, by id. */
 export function libraryReference(library: SceneLibrary, language: Language): string {

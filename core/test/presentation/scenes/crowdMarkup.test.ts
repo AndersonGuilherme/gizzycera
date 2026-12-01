@@ -54,3 +54,9 @@ test('the crowd is drawn behind the cast, and adding it changes nothing else in 
   assert.ok(crowded.indexOf(layer) < crowded.indexOf(FIRST_RIG), 'before the first cast member');
   assert.equal(crowded.replace(layer, ''), scenarioMarkup(view(FESTIVAL)));
 });
+
+test('a crowd without a preset (a mood beat on a scene with no crowd) draws nobody and breaks nothing', async () => {
+  const { scenarioMarkup } = await markupModule();
+  const orphan = { ...FESTIVAL, crowd: { mood: 'sad' } } as unknown as ScenarioScene;
+  assert.equal(scenarioMarkup(view(orphan)), scenarioMarkup(view(FESTIVAL)));
+});

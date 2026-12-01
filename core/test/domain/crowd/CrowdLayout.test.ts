@@ -87,3 +87,12 @@ test('the festival is a standing crowd; the classroom, the audience and the bus 
   const seatedOf = (preset: CrowdJson['preset']) => crowdLayout({ preset, density: 1 }, placeOf(AspectRatio.HORIZONTAL)).every((figure) => figure.seated);
   assert.deepEqual(CROWD_PRESETS.map(seatedOf), CROWD_PRESETS.map((preset) => ['classroom', 'audience', 'bus'].includes(preset)));
 });
+
+test('the head box is wide enough for the hair and the raised hands (they never graze the HUD)', () => {
+  for (const figure of crowdLayout({ preset: 'festival', density: 1 }, placeOf(AspectRatio.HORIZONTAL))) {
+    const box = crowdHeadBox(figure);
+    // A raised hand reaches about 0.26 of the height to the side (arm and fist) and a ponytail 0.255: the box spans more.
+    assert.ok(box.width / 2 >= 0.27 * figure.height - 1e-9, `${box.width / figure.height}`);
+    assert.ok(Math.abs(box.x + box.width / 2 - figure.x) < 1e-9);
+  }
+});

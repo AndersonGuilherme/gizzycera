@@ -39,10 +39,10 @@ function cameraOf(props: SceneProps<ScenarioScene>, spots: readonly Spot[]): Fra
   return shot ? move.inside(Framing.of(shot)) : move;
 }
 
-// The crowd of the scene now, kept clear of the run's first HUD and big text, on the run's clock.
+// The crowd of the scene now, kept clear of the run's HUDs and big texts, on the run's clock.
 const crowdOf = (props: SceneProps<ScenarioScene>, frame: Frame): CrowdOnStageProps => {
-  const { scene, aspect, stage, motion, crowdShift } = props;
-  return { scene, base: stage?.base ?? scene, aspect, frame: frame.value(), motion, shift: crowdShift };
+  const { scene, aspect, stage, motion, crowdShift, crowdClear } = props;
+  return { scene, base: stage?.base ?? scene, aspect, frame: frame.value(), motion, shift: crowdShift, keepClear: crowdClear };
 };
 
 // The HUD and the big text stay on the glass: the camera does not move them.

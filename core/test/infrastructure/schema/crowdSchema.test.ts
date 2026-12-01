@@ -24,3 +24,11 @@ test('a beat may change the crowd (its mood mid-scene); a wrong crowd in a beat 
   assert.equal(beat({ crowd: { preset: 'festival', mood: 'cheering' } }).success, true);
   assert.equal(beat({ crowd: { preset: 'festival', mood: 'angry' } }).success, false);
 });
+
+test('a beat may give only the crowd fields that change (its mood); each one is still checked', () => {
+  assert.equal(beat({ crowd: { mood: 'cheering' } }).success, true);
+  assert.equal(beat({ crowd: { density: 0.9 } }).success, true);
+  assert.equal(beat({ crowd: { mood: 'angry' } }).success, false);
+  assert.equal(beat({ crowd: { names: ['Ana'] } }).success, false);
+  assert.equal(scenario({ crowd: { mood: 'sad' } }).success, false, 'a scene still needs its preset');
+});
