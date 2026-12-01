@@ -8216,16 +8216,13 @@
       "expression": "happy",
       "props": [
         {
-          "prop": "bench",
+          "prop": "bench-trestle",
           "id": "bench",
           "position": {
             "x": 0.5,
             "y": 0.65
           },
-          "scale": 0.5,
-          "colors": {
-            "iron": "#6b4a32"
-          }
+          "scale": 0.5
         }
       ]
     },
@@ -10145,7 +10142,7 @@
         },
         "props": [
           {
-            "prop": "bench",
+            "prop": "bench-trestle",
             "position": {
               "x": 0.12,
               "y": 0.62
@@ -10154,7 +10151,8 @@
             "layer": "behind",
             "colors": {
               "wood": "#946848",
-              "iron": "#5c514b"
+              "shade": "#6a4a33",
+              "light": "#b48a62"
             }
           },
           {
@@ -10216,7 +10214,7 @@
         },
         "props": [
           {
-            "prop": "bench",
+            "prop": "bench-trestle",
             "position": {
               "x": 0.12,
               "y": 0.62
@@ -10225,7 +10223,8 @@
             "layer": "behind",
             "colors": {
               "wood": "#946848",
-              "iron": "#5c514b"
+              "shade": "#6a4a33",
+              "light": "#b48a62"
             }
           },
           {
@@ -11956,7 +11955,7 @@
         },
         "props": [
           {
-            "prop": "bench",
+            "prop": "bench-trestle",
             "position": {
               "x": 0.12,
               "y": 0.62
@@ -11965,7 +11964,8 @@
             "layer": "behind",
             "colors": {
               "wood": "#946848",
-              "iron": "#5c514b"
+              "shade": "#6a4a33",
+              "light": "#b48a62"
             }
           },
           {
