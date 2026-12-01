@@ -24,6 +24,7 @@ import { contactTimingErrors, contactTimingWarnings } from './check/contactTimin
 import { contactTextCoverRule } from './check/contactFaceRules.ts';
 import { gaugeRule } from './check/gaugeRules.ts';
 import { insertDrawingRule, insertLayoutRule } from './check/insertRules.ts';
+import { documentFitRule } from './check/documentRules.ts';
 import { performedLineRule } from './check/performedLineRules.ts';
 import { episodeBlocksRule, outsideLinesRule, partChangedRule, partLengthRule, partStartRule } from './check/episodeRules.ts';
 import { cutsOffWarningRule, shotErrorRule, shotWarningRule } from './check/shotRules.ts';
@@ -76,7 +77,7 @@ export class CheckProject {
         partLengthRule, partChangedRule, episodeBlocksRule, outsideLinesRule, crowdBeatRule,
       ],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies), performedLineRule,
-        insertLayoutRule({ dependencies, library })],
+        insertLayoutRule({ dependencies, library }), documentFitRule(library)],
     };
   }
 

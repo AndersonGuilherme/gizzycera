@@ -21,6 +21,8 @@ export type ScenePreviewProps = Readonly<{
   ends?: number[];
   /** A full-frame insert over the scene for the whole preview (under the caption); absent: the scene shows. */
   insert?: InsertJson;
+  /** The insert a beat changed from at the preview's start (a document then writes its new words on); absent: the insert cuts in. */
+  insertBefore?: InsertJson;
 }>;
 
 // The test scene: two friends in the village on the third day without internet, one explaining, one unconvinced.

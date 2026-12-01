@@ -12,6 +12,8 @@ import type { ScenePreviewProps } from './previewScene.ts';
 import { useBundledFonts } from './bundledFonts.ts';
 import { previewState } from './previewState.ts';
 import { InsertView } from '../scenes/insert/InsertView.tsx';
+import type { InsertOnScreen } from '../../domain/insert/insertTrack.ts';
+import type { InsertJson } from '../../domain/script/Insert.ts';
 
 /** Size and length come from the props: `aspect` picks 1080×1920 or 1920×1080, `frames` the duration. */
 export const previewMetadata: CalculateMetadataFunction<ScenePreviewProps> = ({ props }) => {
@@ -37,6 +39,9 @@ function usePreviewTrack({ scene, events, states, ends }: ScenePreviewProps): Om
   }, [scene, events, states, ends]);
 }
 
+// The preview's insert from its first frame; a document changed from `insertBefore` writes its new words on.
+const previewInsert = ({ insertBefore }: ScenePreviewProps, insert: InsertJson): InsertOnScreen => ({ insert, since: 0, ...(insertBefore ? { before: insertBefore } : {}) });
+
 /** One scene JSON alone, for N frames, with fixed character states (no audio): for checking a scene by eye. */
 export const ScenePreview: FC<ScenePreviewProps> = (props) => {
   const { scene, aspect, language = 'pt-BR', frames, cast, states, caption, insert } = props;
@@ -50,7 +55,7 @@ export const ScenePreview: FC<ScenePreviewProps> = (props) => {
   return (
     <>
       <Component scene={scene} aspect={ratio} language={Language.of(language)} progress={progress} camera={{ frame, frames }} cast={cast} stateOf={stateOf} stage={track && { ...track, frame }} />
-      {insert && <InsertView onScreen={{ insert, since: 0 }} aspect={ratio} frame={frame} />}
+      {insert && <InsertView onScreen={previewInsert(props, insert)} aspect={ratio} frame={frame} />}
       {caption && <PreviewCaption caption={caption} aspect={ratio} frames={frames} frame={frame} />}
     </>
   );

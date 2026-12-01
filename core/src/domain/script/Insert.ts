@@ -1,3 +1,5 @@
+import type { InsertDocument } from '../insert/Document.ts';
+
 /** The papers a full-frame insert draws on: all mid-tone, so cutting to one never jumps in brightness (W5). */
 export const INSERT_PAPERS = ['board', 'table', 'parchment', 'paper', 'form', 'lens'] as const;
 /** The motions of an insert drawing (the whole drawing moves, slowly: W5). */
@@ -24,9 +26,10 @@ export type InsertLabel = Readonly<{ text: string; corner?: LabelCorner }>;
 
 /**
  * A full-frame insert: a close-up on its own paper that hides the stage for a line (or from a beat), without ending the
- * scene run: the stage, the shots and the gauges go on under it.
+ * scene run: the stage, the shots and the gauges go on under it. A `document` writes its pages' words in the engine's
+ * own type (print and up to four hands): the art never carries readable text.
  */
-export type InsertJson = Readonly<{ paper: InsertPaper; drawings?: readonly InsertDrawing[]; label?: InsertLabel }>;
+export type InsertJson = Readonly<{ paper: InsertPaper; drawings?: readonly InsertDrawing[]; label?: InsertLabel; document?: InsertDocument }>;
 
 /** What a line or a beat sets: an insert, or `null` (a beat only) to take it away. */
 export type InsertChange = InsertJson | null;

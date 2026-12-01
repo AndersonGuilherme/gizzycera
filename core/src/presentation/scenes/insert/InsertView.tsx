@@ -10,6 +10,8 @@ import { propAsset } from '../../props/propLibrary.ts';
 import { TEXT_FONT } from '../fonts.ts';
 import { InsertDrawings } from './InsertDrawings.tsx';
 import { InsertPaper } from './InsertPaper.tsx';
+import { DocumentView } from './DocumentView.tsx';
+import { writeOnOf } from '../../../domain/insert/documentWriteOn.ts';
 
 /**
  * `frame`: the timeline frame on screen; `keepOut`: what the label and the drawings stay clear of (the gauge tags);
@@ -45,6 +47,9 @@ export const InsertView: FC<InsertViewProps> = ({ onScreen, aspect, frame, keepO
   return (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       <InsertPaper paper={insert.paper} size={{ width: aspect.width(), height: aspect.height() }} area={plan.area} />
+      {plan.document && insert.document && (
+        <DocumentView drawing={plan.document} paper={insert.paper} writeOn={writeOnOf(onScreen.before?.document, insert.document)} sinceChange={frame - onScreen.since} />
+      )}
       <InsertDrawings drawings={plan.drawings} clock={{ seconds, mode }} />
       {plan.label && <Label label={plan.label} look={{ ...DEFAULT_LOOK, ...look }} />}
     </div>

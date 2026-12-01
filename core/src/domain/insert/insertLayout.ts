@@ -5,14 +5,15 @@ import type { InsertJson } from '../script/Insert.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 import { placeDrawings, type DrawingSizes, type PlacedDrawing } from './insertDrawings.ts';
 import { labelLayout, labelMeasures, type LabelDrawing } from './insertLabel.ts';
+import { documentLayout, type DocumentDrawing } from './documentLayout.ts';
 
-export type { DrawingSizes, PlacedDrawing, LabelDrawing };
+export type { DrawingSizes, PlacedDrawing, LabelDrawing, DocumentDrawing };
 
 /** `sizes`: each drawing's proportions; `keepOut`: what the label and the drawings stay clear of (the gauge tags, the lesson frame). */
 export type InsertOptions = Readonly<{ sizes: DrawingSizes; keepOut?: readonly Rectangle[] }>;
 
-/** Everything an insert draws over its paper, in video pixels; `boxes()` is what the `check` sees. */
-export type InsertDrawingPlan = Readonly<{ area: Rectangle; room: Rectangle; drawings: readonly PlacedDrawing[]; label?: LabelDrawing; boxes: () => Boxes }>;
+/** Everything an insert draws over its paper, in video pixels (the drawings over the document); `boxes()` is what the `check` sees. */
+export type InsertDrawingPlan = Readonly<{ area: Rectangle; room: Rectangle; drawings: readonly PlacedDrawing[]; label?: LabelDrawing; document?: DocumentDrawing; boxes: () => Boxes }>;
 
 // The caption starts at y 898 (16:9) and 1330 (9:16), as the screens measure it: the insert keeps a little above it.
 const CAPTION_TOP = { horizontal: 880, vertical: 1300 } as const;
@@ -37,12 +38,14 @@ function roomOf(area: Rectangle, label: LabelDrawing | undefined, where: Readonl
   return { x: area.x, y: top, width: area.width, height: Math.max(0, bottom - top) };
 }
 
-function boxesOf(drawings: readonly PlacedDrawing[], label: LabelDrawing | undefined): Boxes {
+function boxesOf(plan: Pick<InsertDrawingPlan, 'drawings' | 'label' | 'document'>): Boxes {
+  const { drawings, label, document } = plan;
   const shown = drawings.map(({ drawing, rectangle }) => Box.of(`desenho ${drawing.id} do insert`, rectangle));
-  return Boxes.of([...shown, ...(label ? [Box.fitted('rótulo do insert', label.rectangle, { fits: label.fit.fits })] : [])]);
+  const pages = document?.boxes() ?? Boxes.empty();
+  return Boxes.of([...shown, ...(label ? [Box.fitted('rótulo do insert', label.rectangle, { fits: label.fit.fits })] : [])]).plus(pages);
 }
 
-/** Where a full-frame insert draws its label and its drawings: inside the safe area, above the caption, clear of the keep-outs. */
+/** Where a full-frame insert draws its label, its document and its drawings: inside the safe area, above the caption, clear of the keep-outs. */
 export class InsertLayout {
   static for(insert: InsertJson, aspect: AspectRatio, options: InsertOptions): InsertDrawingPlan {
     const area = insertArea(aspect);
@@ -50,6 +53,7 @@ export class InsertLayout {
     const label = insert.label && labelLayout(insert.label, aspect, { area, keepOut });
     const room = roomOf(area, label, { keepOut, gap: labelMeasures(aspect).gap });
     const drawings = placeDrawings(insert.drawings ?? [], room, { aspect, sizes: options.sizes });
-    return { area, room, drawings, label, boxes: () => boxesOf(drawings, label) };
+    const document = insert.document && documentLayout(insert.document, room, aspect);
+    return { area, room, drawings, label, document, boxes: () => boxesOf({ drawings, label, document }) };
   }
 }
