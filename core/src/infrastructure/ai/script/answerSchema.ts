@@ -6,7 +6,7 @@ import { characterSchema } from '../../schema/characterSchema.ts';
 import { characterIdSchema, nonEmptyText } from '../../schema/refinements.ts';
 import { cameraSchema, pointSchema } from '../../schema/sceneElementSchemas.ts';
 import { backgroundSchema } from '../../schema/sceneSchema.ts';
-import { lineSchema, scriptSchema } from '../../schema/scriptSchema.ts';
+import { authoredLineSchema, authoredScriptSchema } from '../../schema/scriptSchema.ts';
 import { expressionSchema, poseSchema, sfxSchema } from '../../schema/lineEnums.ts';
 import { shotSchema } from '../../schema/shotSchema.ts';
 import { screenSchema } from '../../schema/screenSchema.ts';
@@ -21,8 +21,8 @@ const offeredMusic = (tracks: readonly [string, ...string[]]) => z.union([z.lite
 const projectOf = (music?: ReturnType<typeof offeredMusic>) =>
   z.object({ title: nonEmptyText, captionStyle: z.enum(CAPTION_STYLES).optional(), motion: z.enum(MOTION_MODES).optional(), ...(music ? { music: music.optional() } : {}) }).strict();
 
-// The script with each line's music limited to the offered tracks (the same chapters and line rules).
-const scriptOf = (music: ReturnType<typeof offeredMusic>) => z.object({ chapters: scriptSchema.shape.chapters, lines: z.array(lineSchema.safeExtend({ music: music.optional() })).min(1) }).strict();
+// The script with each line's music limited to the offered tracks (the same chapters and line rules); the AI writes no inserts.
+const scriptOf = (music: ReturnType<typeof offeredMusic>) => z.object({ chapters: authoredScriptSchema.shape.chapters, lines: z.array(authoredLineSchema.safeExtend({ music: music.optional() })).min(1) }).strict();
 
 /** What else the answer may carry besides the project, the cast and the script. */
 export type AnswerOptions = Readonly<{ episode?: boolean }>;
@@ -37,7 +37,7 @@ export function answerSchemaFor(tracks: readonly string[] = [], options: AnswerO
   const [first, ...rest] = tracks;
   const music = first === undefined ? undefined : offeredMusic([first, ...rest]);
   const episode = options.episode ? { episode: blocksSchema } : {};
-  return z.object({ project: projectOf(music), cast: z.array(z.union([characterIdSchema, characterSchema])).min(1), script: music ? scriptOf(music) : scriptSchema, ...episode }).strict();
+  return z.object({ project: projectOf(music), cast: z.array(z.union([characterIdSchema, characterSchema])).min(1), script: music ? scriptOf(music) : authoredScriptSchema, ...episode }).strict();
 }
 
 export const answerSchema = answerSchemaFor();

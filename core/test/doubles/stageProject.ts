@@ -12,11 +12,12 @@ import { Script } from '../../src/domain/script/Script.ts';
 import type { StageChanges } from '../../src/domain/script/StageElements.ts';
 import type { GaugeValues } from '../../src/domain/series/GaugeTrack.ts';
 import type { Series } from '../../src/domain/series/Series.ts';
+import type { InsertJson } from '../../src/domain/script/Insert.ts';
 import { AspectRatio } from '../../src/domain/values/AspectRatio.ts';
 import { CharacterId } from '../../src/domain/values/CharacterId.ts';
 import { Language } from '../../src/domain/values/Language.ts';
 
-export type StageTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[]; pose?: Pose; reaction?: Reaction; gauges?: GaugeValues } & StageChanges>;
+export type StageTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[]; pose?: Pose; reaction?: Reaction; gauges?: GaugeValues; insert?: InsertJson } & StageChanges>;
 
 const TEXT = 'Olha só o que tem aqui no campo hoje.';
 

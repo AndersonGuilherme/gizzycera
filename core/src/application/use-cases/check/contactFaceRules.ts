@@ -7,6 +7,7 @@ import { FACE_ANCHORS, touchesOf } from './contactReachRules.ts';
 import { bodyAt, contactRuns, type ContactRun } from './contactScene.ts';
 import { runTextBoxesOf, type LayoutDependencies } from './layoutRule.ts';
 import { lineAt } from './stageTracks.ts';
+import { hiddenAllAlong } from '../../../domain/insert/insertTrack.ts';
 
 const overlaps = (one: Rectangle, other: Rectangle): boolean =>
   one.x < other.x + other.width && other.x < one.x + one.width && one.y < other.y + other.height && other.y < one.y + one.height;
@@ -32,9 +33,9 @@ function bareOnFace(contact: ContactRun, window: ContactWindow): boolean {
 
 const NEAR_FACES: ReadonlySet<string> = new Set(['tickle', 'poke', 'touch', 'pat', 'hug']);
 
-/** W2 for the contacts: a touch or a hug whose actor's head lies on the target's face, or an empty hand sent to a face. */
+/** W2 for the contacts: a touch or a hug whose actor's head lies on the target's face, or an empty hand sent to a face (not under a full-frame insert). */
 export function faceProblems(contact: ContactRun): Problem[] {
-  const windows = contact.frames.contacts().filter((window) => NEAR_FACES.has(window.kind));
+  const windows = contact.frames.contacts().filter((window) => NEAR_FACES.has(window.kind) && !hiddenAllAlong(lineAt(contact.run, window.start)));
   return windows.filter((window) => headOnFace(contact, window) || bareOnFace(contact, window))
     .map((window) => ({ line: lineAt(contact.run, window.start).id(), message: coversMessage(window.target) }));
 }
@@ -51,6 +52,7 @@ function textsOr(dependencies: LayoutDependencies, placed: PlacedLine, contact: 
 /** W2 for the text: the caption, the HUD or a big text over a head where a touch or hug of the line is. */
 export function contactTextCoverRule(dependencies: LayoutDependencies & StageFacts): LineRule {
   return (placed) => {
+    if (hiddenAllAlong(placed.line)) return [];
     const contact = contactRuns(placed.project, dependencies).find(({ run }) => run.lines.includes(placed.line));
     const windows = contact?.frames.contacts().filter((window) => NEAR_FACES.has(window.kind) && lineAt(contact.run, window.start) === placed.line) ?? [];
     if (contact === undefined || windows.length === 0) return [];

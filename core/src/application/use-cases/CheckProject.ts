@@ -23,6 +23,7 @@ import { contactRule, contactWarningRule } from './check/contactRules.ts';
 import { contactTimingErrors, contactTimingWarnings } from './check/contactTimingRules.ts';
 import { contactTextCoverRule } from './check/contactFaceRules.ts';
 import { gaugeRule } from './check/gaugeRules.ts';
+import { insertDrawingRule, insertLayoutRule } from './check/insertRules.ts';
 import { performedLineRule } from './check/performedLineRules.ts';
 import { episodeBlocksRule, outsideLinesRule, partChangedRule, partLengthRule, partStartRule } from './check/episodeRules.ts';
 import { cutsOffWarningRule, shotErrorRule, shotWarningRule } from './check/shotRules.ts';
@@ -68,13 +69,14 @@ export class CheckProject {
     this.#rules = {
       projectErrors: [firstSceneRule, presenterRule, shakeRepeatRule, stageReferenceRule, handRule(library, rigs), moveSpeedRule(stage), lightsBlinkRule, stageSpeedRule(stage), ...musicRules.errors,
         contactRule(rigs), contactTimingErrors(stage), gaugeRule, partStartRule],
-      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule, shotErrorRule(stage)],
+      lineErrors: [layoutRule(dependencies), beatRule, shakeStrengthRule, elementIdRule(library), pathFrameRule, shotErrorRule(stage), insertDrawingRule(library)],
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
         handlingBeforeEntranceRule, cutsOffWarningRule, ...musicRules.warnings, contactWarningRule, contactTimingWarnings(stage),
         partLengthRule, partChangedRule, episodeBlocksRule, outsideLinesRule, crowdBeatRule,
       ],
-      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies), performedLineRule],
+      lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies), performedLineRule,
+        insertLayoutRule({ dependencies, library })],
     };
   }
 

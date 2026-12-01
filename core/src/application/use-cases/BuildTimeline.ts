@@ -13,6 +13,7 @@ import type { VoiceStore } from '../ports/VoiceStore.ts';
 import { timelineMusic } from './timelineMusic.ts';
 import { gaugesOf } from './timelineGauges.ts';
 import { shotsOf, type ShotFacts } from './shots/timelineShots.ts';
+import { insertOfLine } from './insertOfLine.ts';
 
 /** `music`: the pack the tracks come from (without it, only an own music file plays); `shots`: what plans and frames the cuts (without it, none). */
 type Dependencies = Readonly<{ store: VoiceStore; music?: MusicLibrary; shots?: ShotFacts }>;
@@ -81,7 +82,7 @@ function buildSegments(lines: readonly Line[], voices: readonly LineVoice[], pro
     const pause = pauseAfter(line, { linePause, nextOpensScene: lines[index + 1]?.scene() !== undefined });
     const segment = LineSegment.build(line, voice, { ...context, start: assembly.totalFrames, scene: scenes.sceneOf(line), pause });
     scenes.continueWith(segment.sceneAfter(project.aspect()));
-    assembly.segments.push(segment.toJson());
+    assembly.segments.push({ ...segment.toJson(), ...insertOfLine(line) });
     assembly.soundEffects.push(...segment.soundEffects());
     assembly.totalFrames = segment.end();
   });

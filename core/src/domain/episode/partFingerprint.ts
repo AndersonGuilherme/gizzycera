@@ -14,7 +14,7 @@ function lineFacts(line: Line) {
     id: line.id(), speaker: line.speaker().text(), chapter: line.chapter().number(), text: line.text(),
     pronunciation: line.markedPronunciation(), pose: line.pose(), expression: line.expression(), look: line.look(),
     reaction: line.reaction(), scene: line.scene(), beats: line.beats(), holdAfter: line.holdAfter(), reading: line.reading(),
-    sfx: line.sfx(), music: line.music(), shot: line.shot(), gauges: line.gauges(), stage: line.stageChanges(),
+    sfx: line.sfx(), music: line.music(), shot: line.shot(), gauges: line.gauges(), stage: line.stageChanges(), insert: line.insert(),
   };
 }
 

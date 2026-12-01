@@ -3,8 +3,8 @@ import type { Rectangle } from '../layout/Box.ts';
 import type { Point } from '../script/SceneElements.ts';
 import type { AnimalMotion, PropLayer, PropMotion } from '../script/StageElements.ts';
 
-/** The shelves of the prop library (a folder each under `core/library/props/`). */
-export const PROP_GROUPS = ['home', 'school-office', 'toys', 'food', 'nature', 'transport', 'eras'] as const;
+/** The shelves of the prop library (a folder each under `core/library/props/`); `inserts` holds drawings made for a full-frame insert. */
+export const PROP_GROUPS = ['home', 'school-office', 'toys', 'food', 'nature', 'transport', 'eras', 'inserts'] as const;
 /** The animal body plans (a rig each). */
 export const BODY_PLANS = ['quadruped', 'bird', 'swimmer', 'insect'] as const;
 /** The anchor where a hand holds a prop. */

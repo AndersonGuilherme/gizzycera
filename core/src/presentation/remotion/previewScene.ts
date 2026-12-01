@@ -4,6 +4,7 @@ import type { StageEventJson } from '../../domain/stage/StageEvents.ts';
 import type { AspectRatioText } from '../../domain/values/AspectRatio.ts';
 import type { CastMember } from '../scenes/SceneRegistry.ts';
 import type { PreviewState } from './previewState.ts';
+import type { InsertJson } from '../../domain/script/Insert.ts';
 
 export type ScenePreviewProps = Readonly<{
   scene: Scene;
@@ -18,6 +19,8 @@ export type ScenePreviewProps = Readonly<{
   events?: StageEventJson[];
   /** Where the preview's lines end, in frames (a hug lasts to its line's end); absent: unknown, contacts last. */
   ends?: number[];
+  /** A full-frame insert over the scene for the whole preview (under the caption); absent: the scene shows. */
+  insert?: InsertJson;
 }>;
 
 // The test scene: two friends in the village on the third day without internet, one explaining, one unconvinced.

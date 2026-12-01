@@ -68,6 +68,7 @@ export const PROP_GROUP_NAMES: Readonly<Record<PropGroup, CatalogNames>> = {
   nature: names('natureza', 'nature'),
   transport: names('transporte', 'transport'),
   eras: names('épocas', 'eras'),
+  inserts: names('detalhes em tela cheia', 'full-frame inserts'),
 };
 
 export const BODY_PLAN_NAMES: Readonly<Record<BodyPlan, CatalogNames>> = {

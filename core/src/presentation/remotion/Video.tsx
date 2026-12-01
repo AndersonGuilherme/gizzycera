@@ -9,6 +9,7 @@ import { VideoClock } from '../../domain/video/VideoClock.ts';
 import { sceneRegistry } from '../scenes/scenes.ts';
 import { CutCards } from './CutCards.tsx';
 import { GaugesView } from './GaugesView.tsx';
+import { InsertOnScreen } from './InsertOnScreen.tsx';
 import { MusicBed } from './MusicBed.tsx';
 import { Overlay } from './Overlay.tsx';
 import { Segment } from './Segment.tsx';
@@ -22,7 +23,8 @@ export const videoMetadata: CalculateMetadataFunction<VideoProps> = ({ props }) 
   return { width: props.width, height: props.height, fps: props.fps, durationInFrames: clock.durationInFrames() };
 };
 
-// One scene for as long as it stays on screen: the frame counts from its start, the beats change it at their frames.
+// One scene for as long as it stays on screen: the frame counts from its start, the beats change it at their frames. A
+// full-frame insert covers the stage (it keeps running under it), under the lesson frame, the gauges and the caption.
 const SceneOnScreenView: FC<Readonly<{ run: SceneRun; plan: VideoPlan }>> = ({ run, plan }) => {
   const onScreen = plan.runs.sceneAt(run, useCurrentFrame());
   const { Component } = sceneRegistry.get(onScreen.scene.type);
@@ -32,6 +34,7 @@ const SceneOnScreenView: FC<Readonly<{ run: SceneRun; plan: VideoPlan }>> = ({ r
   return (
     <>
       <Component scene={scene} aspect={plan.aspect} language={plan.language} progress={progress} changedAt={changedAt} camera={camera} motion={plan.props.motion} cast={plan.props.cast} stateOf={stateOf} stage={stage} shot={shot} crowdShift={crowdShift} crowdClear={crowdClear} />
+      <InsertOnScreen plan={plan} frame={onScreen.timelineFrame} />
       <Overlay drawing={OverlayLayout.forVideo(plan.props, onScreen)} />
     </>
   );

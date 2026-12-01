@@ -11,6 +11,7 @@ import type { MusicCueJson } from '../music/MusicPlan.ts';
 import type { ShotJson } from '../shot/ShotType.ts';
 import type { GaugeJson } from '../series/GaugeTrack.ts';
 import type { CutJson } from '../episode/cutCards.ts';
+import type { InsertJson } from '../script/Insert.ts';
 
 /** What Remotion receives: JSON only (no class instances nor Float32Array). Frames at 30 fps. */
 
@@ -50,6 +51,8 @@ export type SegmentJson = {
   holdAfter?: HoldAfter;
   /** A silent line (`performedBy.silence`): no one speaks in it (no mouth, no caption); absent on any other line. */
   silent?: true;
+  /** The full-frame insert over the stage from the segment start (a beat's `insert` changes it at its frame); absent: none at the start. */
+  insert?: InsertJson;
 };
 
 export type CharacterJson = {

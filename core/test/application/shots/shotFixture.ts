@@ -16,6 +16,7 @@ import type { StageChanges } from '../../../src/domain/script/StageElements.ts';
 import type { Pacing } from '../../../src/domain/shot/Pacing.ts';
 import type { ShotRequest } from '../../../src/domain/shot/ShotType.ts';
 import type { VideoProps } from '../../../src/domain/timeline/VideoProps.ts';
+import type { InsertJson } from '../../../src/domain/script/Insert.ts';
 import { AspectRatio } from '../../../src/domain/values/AspectRatio.ts';
 import { CharacterId } from '../../../src/domain/values/CharacterId.ts';
 import { Language } from '../../../src/domain/values/Language.ts';
@@ -24,7 +25,7 @@ import { FakeSceneLibrary } from '../../doubles/FakeSceneLibrary.ts';
 import { InMemoryVoiceStore } from '../../doubles/InMemoryVoiceStore.ts';
 
 /** A line of a shot test: `a` speaks by default; `scene` opens a new scene there. */
-export type ShotTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[]; shot?: ShotRequest } & StageChanges>;
+export type ShotTestLine = Readonly<{ speaker?: string; text?: string; scene?: Scene; beats?: Beat[]; shot?: ShotRequest; insert?: InsertJson } & StageChanges>;
 export type ShotSetup = Readonly<{ audience?: Audience; pacing?: Pacing; aspect?: string }>;
 
 const TEXT = 'Olha só o que tem aqui no campo hoje.';

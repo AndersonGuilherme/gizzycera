@@ -10,10 +10,12 @@ import type { LineRule } from './CheckRule.ts';
 import { stanceOf } from './characterRules.ts';
 import { rigOf, type StageFacts } from './checkAnchors.ts';
 import { leavesFrame, lineView, standingSpots } from './elementCoverRules.ts';
+import { hiddenAllAlong } from '../../../domain/insert/insertTrack.ts';
 
 const NEUTRAL: Pose = 'neutral';
 
-type Holding = Readonly<{ project: Project; prop: PlacedProp; spot: Spot; facts: StageFacts }>;
+/** `hidden`: the line is under a full-frame insert all along, so no face shows (only the frame is judged). */
+type Holding = Readonly<{ project: Project; prop: PlacedProp; spot: Spot; facts: StageFacts; hidden: boolean }>;
 
 /**
  * The poses the holder takes on this line, as the renderer resets them on every line: the speaker's pose (neutral when
@@ -44,7 +46,7 @@ function poseMessages(holding: Holding, pose: Pose): string[] {
   const where = posed(holding, pose);
   if (where === undefined) return [];
   const [id, holder] = [holding.prop.id, holding.spot.character];
-  const face = where.head.overlaps(where.cover) ? [`objeto ${id} cobre a cabeça de ${holder} na pose "${pose}": segure o objeto com outra pose`] : [];
+  const face = !holding.hidden && where.head.overlaps(where.cover) ? [`objeto ${id} cobre a cabeça de ${holder} na pose "${pose}": segure o objeto com outra pose`] : [];
   const height = holding.project.aspect().height();
   return [...face, ...(leavesFrame(where.drawing, height) ? [`objeto ${id} sai do quadro na pose "${pose}" de ${holder}: use outra pose ou diminua o objeto`] : [])];
 }
@@ -53,6 +55,7 @@ function poseMessages(holding: Holding, pose: Pose): string[] {
  * A held prop moves with its holder's hand: a pose that brings the hand up (think, hands on the mouth) brings it over the
  * face, and one that raises it (celebrate) can take its drawing out of the top of the frame. Judged on every line of a
  * scene run (stage changes or not), where the line leaves the stage, for each pose the line gives the holder: warnings.
+ * A line under a full-frame insert all along shows no face: only the frame is judged there.
  */
 export function heldPropRule(dependencies: StageFacts): LineRule {
   return ({ project, line }) => {
@@ -62,7 +65,7 @@ export function heldPropRule(dependencies: StageFacts): LineRule {
     return measured.view.props.flatMap((prop) => {
       const spot = spots.find(({ character }) => character === prop.heldBy);
       if (spot === undefined) return [];
-      const holding = { project, prop, spot, facts: dependencies };
+      const holding = { project, prop, spot, facts: dependencies, hidden: hiddenAllAlong(line) };
       return posesOf(line, spot.character).flatMap((pose) => poseMessages(holding, pose));
     });
   };

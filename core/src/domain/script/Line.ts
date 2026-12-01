@@ -8,6 +8,7 @@ import type { Scene } from './Scene.ts';
 import { withTogether } from './scenePairs.ts';
 import type { GaugeValues } from '../series/GaugeTrack.ts';
 import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
+import type { InsertJson } from './Insert.ts';
 
 import type { Beat, Gaze, HoldAfter, LineData, Performer, Reaction, SoundEffect } from './LineData.ts';
 
@@ -122,6 +123,11 @@ export class Line {
   /** The seconds a silent line keeps the screen (no voice, no sound, no caption); absent: the line is heard. */
   silence(): number | undefined {
     return this.#data.performedBy?.silence;
+  }
+
+  /** The full-frame insert over the stage from the line's start; absent: the stage shows (a beat may still bring one). */
+  insert(): InsertJson | undefined {
+    return this.#data.insert;
   }
 
   /** The stage fields of the line (they fire at its start); `{}` when it has none. */

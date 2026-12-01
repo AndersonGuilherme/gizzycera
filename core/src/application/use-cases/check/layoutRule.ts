@@ -42,7 +42,7 @@ function frameOf(project: Project, line: Line): LessonFrameContent | undefined {
 
 // The brand and chapter frame, checked where it can change: on the lines that open a scene or a chapter. Without a scene
 // type it is checked as beside the content (the talk stage only hides the chapter, so it takes less room).
-function overlayBoxes({ project, line, opensChapter }: PlacedLine): Boxes {
+export function overlayBoxes({ project, line, opensChapter }: PlacedLine): Boxes {
   if (!line.scene() && !opensChapter) return Boxes.empty();
   const content = { brand: project.brand(), title: project.title(), chapter: chapterName(project, line), sceneType: line.scene()?.type, frame: frameOf(project, line) };
   const overlay = OverlayLayout.for(project.aspect(), project.format(), content);
@@ -58,7 +58,7 @@ function sceneBoxes(layouts: LayoutRegistry, { project, line }: PlacedLine): Box
 
 // The caption layout of the project style (declared, or the default of the format), placed for the format; a silent
 // line shows no caption, so it has none.
-function captionBoxes(dependencies: LayoutDependencies, { project, line, sceneType }: PlacedLine): Boxes {
+export function captionBoxes(dependencies: LayoutDependencies, { project, line, sceneType }: PlacedLine): Boxes {
   if (line.silence() !== undefined) return Boxes.empty();
   const layout = dependencies.captions[project.captionStyle()];
   return Boxes.of([layout.box(line.text(), project.aspect(), captionFormatOf(project.format(), sceneType, project.aspect()))]);
