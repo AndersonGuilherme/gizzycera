@@ -26,6 +26,7 @@ const oneContent = (phone: Readonly<Record<string, unknown>>): boolean => !ALONE
 const phoneSchema = z
   .object({
     kind: z.literal(PHONE),
+    large: z.literal(true).optional(),
     owner: name.optional(),
     status: statusSchema.optional(),
     bubbles: z.array(bubbleSchema).max(MOST_BUBBLES).optional(),

@@ -26,6 +26,15 @@ const STYLES: Readonly<Record<string, CSSProperties>> = {
 // The status icons and the photo are drawn by their own views; the off glass is near black, not a pure black hole.
 const DRAWN_APART: ReadonlySet<string> = new Set(['status-signal', 'status-no-signal', 'status-battery', 'status-battery-fill', 'photo', 'sheet-end']);
 const DARK_GLASS = '#0D0B12';
+// Off, the black glass in the ink frame read as a plain black rectangle: the frame gets a pale rim and the camera dot.
+const OFF_RIM = '6px solid #8c8499';
+
+const CameraDot: FC<Readonly<{ panel: ScreenProps['drawing']['panel']; inset: number }>> = ({ panel, inset }) => (
+  <div
+    data-part="phone-camera"
+    style={{ position: 'absolute', left: panel.x + panel.width / 2 - inset / 3, top: panel.y + inset / 6, width: (inset * 2) / 3, height: (inset * 2) / 3, borderRadius: '50%', background: '#8c8499' }}
+  />
+);
 
 // A flat triangle over the tile, in the middle of the part the title strip leaves free.
 const Play: FC<ScreenProps> = ({ drawing }) => {
@@ -51,8 +60,9 @@ export const PhoneScreen: FC<ScreenProps> = ({ drawing }) => {
   const dark = itemsOf(drawing, 'dark').length > 0;
   return (
     <>
-      <div style={{ ...placedAt(panel), background: COLORS.frame, borderRadius: 64, boxShadow: '0 20px 50px rgba(0, 0, 0, 0.35)' }} />
+      <div style={{ ...placedAt(panel), background: COLORS.frame, borderRadius: 64, boxShadow: '0 20px 50px rgba(0, 0, 0, 0.35)', ...(dark ? { border: OFF_RIM, boxSizing: 'border-box' } : {}) }} />
       <div style={{ ...placedAt(glass), background: dark ? DARK_GLASS : COLORS.glass, borderRadius: 52 }} />
+      {dark && <CameraDot panel={panel} inset={inset} />}
       {drawing.items.map((item, index) => (DRAWN_APART.has(item.role) ? null : <Part key={index} item={item} style={STYLES[item.role]} />))}
       <PhoneSheet drawing={drawing} />
       <PhoneStatus drawing={drawing} />

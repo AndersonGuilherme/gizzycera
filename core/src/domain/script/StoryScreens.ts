@@ -8,9 +8,10 @@ export type PhonePhoto = Readonly<{ drawing: string; caption?: string }>;
 /** A spreadsheet on the phone: up to 4 column heads over blank rows; `highlight` marks one column (its index from 0). */
 export type PhoneSheet = Readonly<{ columns: readonly string[]; highlight?: number }>;
 
-/** The phone shows one of `bubbles`, `video`, `photo` and `sheet` at a time. */
+/** The phone shows one of `bubbles`, `video`, `photo` and `sheet` at a time; `large`: its texts in big type (a phone to read on a phone). */
 export type PhoneScreen = Readonly<{
   kind: 'phone';
+  large?: true;
   owner?: string;
   status?: PhoneStatus;
   bubbles?: readonly Readonly<{ from: 'me' | 'them'; text: string }>[];

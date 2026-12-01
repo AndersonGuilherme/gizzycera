@@ -6,7 +6,7 @@ import type { SCREEN_KINDS, StoryScreen } from '../script/StoryScreens.ts';
 import type { AspectRatio } from '../values/AspectRatio.ts';
 import { HudLayout, TALLEST_HUD } from './HudLayout.ts';
 import { Placement } from './Placement.ts';
-import { shrinkingSteps, type Attempt } from './screenFit.ts';
+import { measuresFor, shrinkingSteps, type Attempt } from './screenFit.ts';
 import { cardItemsFor } from './screenKinds.ts';
 import { fitsAll, HORIZONTAL, moved, VERTICAL, type Measures, type ScreenContent, type ScreenItem } from './screenItems.ts';
 import { Stance } from './Stance.ts';
@@ -59,7 +59,7 @@ const clear = (each: Drawn, zone: Zone): boolean => fitsAll(each.items) && !(zon
 // The first way to draw it that fits and clears the heads (9:16 with characters); the smallest one when none does.
 function chosen(screen: StoryScreen, aspect: AspectRatio, options: ScreenOptions): Readonly<{ each: Drawn; zone: Zone }> {
   const zone = zoneOf(aspect, options);
-  const measures = aspect.vertical() ? VERTICAL : HORIZONTAL;
+  const measures = measuresFor(screen, aspect.vertical() ? VERTICAL : HORIZONTAL);
   const steps = zone.bounded ? shrinkingSteps(screen, measures) : shrinkingSteps(screen, measures).slice(0, 1);
   const all = steps.map((step) => drawn(step, aspect, zone));
   return { each: all.find((each) => clear(each, zone)) ?? all.at(-1)!, zone };
