@@ -73,15 +73,13 @@ for (const { aspect, text, corner } of CORNER_CASES) {
   });
 }
 
-test('the papers are mid-tone: none is near black or near white (no brightness jump when the insert cuts in)', () => {
+test('the papers are mid-tone, their base and the edge they darken to (the surround of a lens included): no brightness jump when the insert cuts in', () => {
   const luminance = (hex: string) => {
     const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
     return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
   };
-  INSERT_PAPERS.forEach((paper) => {
-    const value = luminance(PAPER_LOOKS[paper].base);
-    assert.ok(value > 0.08 && value < 0.5, `${paper}: ${value.toFixed(3)}`);
-  });
+  const tones = INSERT_PAPERS.flatMap((paper) => (['base', 'edge'] as const).map((part) => ({ name: `${paper} ${part}`, value: luminance(PAPER_LOOKS[paper][part]) })));
+  tones.forEach(({ name, value }) => assert.ok(value > 0.12 && value < 0.5, `${name}: ${value.toFixed(3)}`));
 });
 
 test('insert motions stay slow: no turn above the sway amplitude, a spin at half the stage pace, a still drawing without one', () => {

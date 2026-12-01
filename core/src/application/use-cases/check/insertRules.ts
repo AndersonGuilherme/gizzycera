@@ -7,14 +7,13 @@ import type { InsertJson } from '../../../domain/script/Insert.ts';
 import { closeMatches } from '../../../domain/stage/closeMatches.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
 import type { LineRule, PlacedLine } from './CheckRule.ts';
-import { gaugeBoxesOf } from './gaugeBoxes.ts';
+import { GAUGE_TAG_LABEL, gaugeBoxesOf } from './gaugeBoxes.ts';
 import { captionBoxes, overlayBoxes, type LayoutDependencies } from './layoutRule.ts';
 
 /** An insert of a line: its own (no `beat`) or a beat's, with the beat's position (from 1). */
 type Placed = Readonly<{ beat?: number; insert: InsertJson }>;
 
 const INSERT_GROUP = 'inserts';
-const GAUGE_TAG = 'medidor';
 
 /** The inserts a line sets: its own first, then each beat's (a beat's `null` sets none). */
 export function insertsOf(line: Line): Placed[] {
@@ -46,7 +45,7 @@ const each = (boxes: Boxes): Box[] => boxes.overlapping(PLANE);
 function insertMessages(placed: Placed, line: PlacedLine, facts: InsertFacts): string[] {
   const { project } = line;
   const above = captionBoxes(facts.dependencies, line).plus(overlayBoxes(line)).plus(gaugeBoxesOf(line));
-  const keepOut = each(gaugeBoxesOf(line)).filter(({ label }) => label.startsWith(GAUGE_TAG)).map(({ x, y, width, height }) => ({ x, y, width, height }));
+  const keepOut = each(gaugeBoxesOf(line)).filter(({ label }) => label.startsWith(GAUGE_TAG_LABEL)).map(({ x, y, width, height }) => ({ x, y, width, height }));
   const sizes = (id: string) => facts.library.prop(id)?.viewBox;
   const shown = InsertLayout.for(placed.insert, project.aspect(), { sizes, keepOut }).boxes();
   const safe = SafeArea.for(project.aspect());

@@ -14,9 +14,10 @@ export type PageDrawing = Readonly<{ sheet: Rectangle; items: readonly TextItem[
 type Flow = Readonly<{ items: readonly TextItem[]; bottom: number }>;
 
 const ADDED_INDENT = 44;
-const ARROW_GAP = 6;
+// An arrow keeps this far from the note's first letter (its slant included) and from the body.
+const ARROW_GAP = 16;
 // The room between a margin note and the page's body, where its arrow runs.
-const ARROW_ROOM = 64;
+const ARROW_ROOM = 80;
 const bottomOf = (rectangle: Rectangle): number => rectangle.y + rectangle.height;
 
 // The body: the sheet inside its padding, less a margin column on each side that has notes.

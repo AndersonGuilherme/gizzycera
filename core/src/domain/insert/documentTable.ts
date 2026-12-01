@@ -1,5 +1,6 @@
 import type { Rectangle } from '../layout/Box.ts';
 import type { DocumentCell, DocumentPage } from './Document.ts';
+import { characterUnits } from '../layout/TextFit.ts';
 import { textItem, type PageMeasures, type TextItem } from './documentMeasures.ts';
 
 /** A rule of the table, from one point to another. */
@@ -10,24 +11,49 @@ export type TableDrawing = Readonly<{ items: readonly TextItem[]; rules: readonl
 type Columns = Readonly<{ xs: readonly number[]; widths: readonly number[] }>;
 
 const SHORTEST = 8;
+// A head's heavy print is about 0.6 em a letter.
+const HEAD_EM = 0.6;
 const NONE: TableDrawing = { items: [], rules: [], blanks: [], height: 0 };
 
 // How many columns: the heads, or the widest row when there are none.
 const countOf = (page: DocumentPage): number => Math.max(page.columns?.length ?? 0, ...(page.rows ?? []).map(({ cells }) => cells.length));
 
-// Each column as wide as its longest text needs (never under eight letters), sharing the body's width.
-function columnsOf(page: DocumentPage, count: number, body: Rectangle): Columns {
+const sumOf = (list: readonly number[]): number => list.reduce((sum, each) => sum + each, 0);
+
+// A head's words at the head size, and the cell padding: the narrowest its column may be, so no head shrinks.
+const headRoom = (page: DocumentPage, count: number, measures: PageMeasures): number[] =>
+  Array.from({ length: count }, (_unused, index) => {
+    const text = page.columns?.[index];
+    return text === undefined ? 0 : characterUnits(text, 'text') * measures.head.baseSize() * HEAD_EM + 2 * measures.cellPad;
+  });
+
+// Each share raised to its head's room; what that adds comes off the columns with room to spare (none to spare: the shares).
+function widthsOf(shares: readonly number[], least: readonly number[], width: number): number[] {
+  const raised = shares.map((share, index) => Math.max(share, least[index]!));
+  const spare = raised.map((each, index) => each - least[index]!);
+  const [excess, room] = [sumOf(raised) - width, sumOf(spare)];
+  if (excess <= 0) return raised;
+  if (excess > room) return [...shares];
+  return raised.map((each, index) => each - (excess * spare[index]!) / room);
+}
+
+// Each column as wide as its longest text needs (never under eight letters, nor under its head), sharing the body's width.
+function columnsOf(page: DocumentPage, count: number, where: Readonly<{ body: Rectangle; measures: PageMeasures }>): Columns {
+  const { body, measures } = where;
   const longest = Array.from({ length: count }, (_unused, index) => Math.max(SHORTEST, page.columns?.[index]?.length ?? 0, ...(page.rows ?? []).map(({ cells }) => cells[index]?.text?.length ?? 0)));
-  const total = longest.reduce((sum, each) => sum + each, 0);
-  const widths = longest.map((each) => (body.width * each) / total);
+  const total = sumOf(longest);
+  const widths = widthsOf(longest.map((each) => (body.width * each) / total), headRoom(page, count, measures), body.width);
   const xs = widths.map((_width, index) => body.x + widths.slice(0, index).reduce((sum, each) => sum + each, 0));
   return { xs, widths };
 }
 
+// The heads in one size, the smallest any of them needed: a row of heads never mixes sizes.
 function headsOf(page: DocumentPage, columns: Columns, where: Readonly<{ y: number; measures: PageMeasures }>): TextItem[] {
   const { cellPad, head } = where.measures;
-  return (page.columns ?? []).map((text, index) =>
+  const heads = (page.columns ?? []).map((text, index) =>
     textItem({ key: `head/${index}`, role: 'head', text, font: head }, { x: columns.xs[index]! + cellPad, y: where.y + cellPad, width: columns.widths[index]! - 2 * cellPad }));
+  const size = Math.min(...heads.map(({ fit }) => fit.size));
+  return heads.map((item) => ({ ...item, fit: { ...item.fit, size } }));
 }
 
 function cellItem(cell: DocumentCell, place: Readonly<{ key: string; area: Omit<Rectangle, 'height'> }>, measures: PageMeasures): TextItem[] {
@@ -58,7 +84,7 @@ function rulesOf(columns: Columns, rows: readonly number[], body: Rectangle): Ru
 export function tableLayout(page: DocumentPage, body: Rectangle, measures: PageMeasures): TableDrawing {
   const count = countOf(page);
   if (count === 0) return NONE;
-  const columns = columnsOf(page, count, body);
+  const columns = columnsOf(page, count, { body, measures });
   const headHeight = page.columns ? measures.head.maximumHeight() + 2 * measures.cellPad : 0;
   const rowHeight = measures.cell.maximumHeight() + 2 * measures.cellPad;
   const rows = (page.rows ?? []).map((_row, row) => rowOf(page, columns, { row, y: body.y + headHeight + row * rowHeight, height: rowHeight, measures }));

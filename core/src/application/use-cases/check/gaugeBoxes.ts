@@ -3,7 +3,9 @@ import type { Project } from '../../../domain/project/Project.ts';
 import type { Scene } from '../../../domain/script/Scene.ts';
 import { gaugeChangesOf } from '../../../domain/series/gaugeChanges.ts';
 import { surroundingsOf } from '../../../domain/series/gaugeSurroundings.ts';
-import { GaugeLayout, type GaugeDrawing } from '../../../domain/series/GaugeLayout.ts';
+import { GAUGE_TAG_LABEL, GaugeLayout, type GaugeDrawing } from '../../../domain/series/GaugeLayout.ts';
+
+export { GAUGE_TAG_LABEL };
 import { GaugeTrack } from '../../../domain/series/GaugeTrack.ts';
 import type { PlacedLine } from './CheckRule.ts';
 

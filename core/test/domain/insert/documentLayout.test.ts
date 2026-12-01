@@ -74,3 +74,23 @@ test('a document that only strikes a line writes on the strike, not the words; a
   assert.deepEqual([[...writeOn.texts], [...writeOn.strikes]], [['p0/line/1'], ['p0/line/0']]);
   assert.deepEqual([...writeOnOf(undefined, after).texts], []);
 });
+
+test('9:16: the closing parchment heads keep their full size, one size for the row, each inside its column', () => {
+  const tall = AspectRatio.of('9:16');
+  const page = documentLayout(DAY_ONE, insertArea(tall), tall).pages[0]!;
+  const heads = page.items.filter(({ role }) => role === 'head');
+  assert.deepEqual([...new Set(heads.map(({ fit }) => fit.size))], [heads[0]!.font.baseSize()]);
+  const rules = page.rules.filter(({ x1, x2 }) => x1 === x2).map(({ x1 }) => x1);
+  heads.forEach(({ area, text }) => rules.forEach((x) => assert.ok(x <= area.x - 6 || x >= area.x + area.width + 6, `${text} touches the rule at ${x}`)));
+});
+
+test('a note arrow keeps clear of the note and of the body on each side', () => {
+  const tall = AspectRatio.of('9:16');
+  const notes = { lines: [{ text: 'aumento de rendimento' }], notes: [{ text: 'só se chover em março', side: 'right' as const, arrow: true as const }, { text: 'antes', side: 'left' as const, arrow: true as const }] };
+  const page = documentLayout(notes, insertArea(tall), tall).pages[0]!;
+  const [right, left] = page.items.filter(({ role }) => role === 'note');
+  const [toRight, toLeft] = page.arrows;
+  assert.ok(right!.area.x - toRight!.from.x >= 14, 'the arrow leaves the right note with room');
+  assert.ok(toLeft!.from.x - (left!.area.x + left!.area.width) >= 14, 'the arrow leaves the left note with room');
+  assert.ok(Math.abs(toRight!.to.x - toRight!.from.x) >= 40, 'long enough to read as an arrow');
+});

@@ -4,18 +4,18 @@ import { PROP_MOTION_PRESETS } from '../stage/propMotionPresets.ts';
 
 /**
  * How a paper looks: its `base` colour, the `edge` it darkens to toward the frame sides, its `mark` colour (grain,
- * fibres, rules, chalk dust), its `pattern` and the `sheet` a document's page is on. All mid-tone, so a cut to an insert
- * never jumps in brightness (W5), and the sheets light enough for the inks to read.
+ * fibres, rules, chalk dust), its `pattern` and the `sheet` a document's page is on. All mid-tone, the edge too (it is
+ * a lens's whole surround), so a cut to an insert never jumps in brightness (W5), and the sheets light enough for the inks to read.
  */
 export type PaperLook = Readonly<{ base: string; edge: string; mark: string; pattern: 'smudges' | 'grain' | 'fibres' | 'rules' | 'field'; sheet: string }>;
 
 export const PAPER_LOOKS: Readonly<Record<InsertPaper, PaperLook>> = {
-  board: { base: '#4d6457', edge: '#3c4f45', mark: '#7d9284', pattern: 'smudges', sheet: '#c4cabd' },
-  table: { base: '#8c6c4f', edge: '#6f533c', mark: '#755840', pattern: 'grain', sheet: '#d1bf98' },
+  board: { base: '#5f7a6b', edge: '#55705f', mark: '#889d8f', pattern: 'smudges', sheet: '#c4cabd' },
+  table: { base: '#8c6c4f', edge: '#7d6047', mark: '#755840', pattern: 'grain', sheet: '#d1bf98' },
   parchment: { base: '#c2ab82', edge: '#a38b62', mark: '#ad9670', pattern: 'fibres', sheet: '#d4c19a' },
   paper: { base: '#bdb7a9', edge: '#a29c8f', mark: '#aaa496', pattern: 'fibres', sheet: '#cfcabd' },
   form: { base: '#b4bcbc', edge: '#9aa3a4', mark: '#8d9aa6', pattern: 'rules', sheet: '#c7cecd' },
-  lens: { base: '#a9b9a2', edge: '#3d4542', mark: '#93a58c', pattern: 'field', sheet: '#c9d3c2' },
+  lens: { base: '#a9b9a2', edge: '#6f7a74', mark: '#93a58c', pattern: 'field', sheet: '#c9d3c2' },
 };
 
 // A full-frame drawing moves at half a stage prop's pace (it fills the screen), and half that again in gentle mode.

@@ -60,7 +60,9 @@ function cardOf(day: GaugeState, aspect: AspectRatio, options: Parts & GaugeOpti
 }
 
 const showsCard = (day: GaugeState, frame: number | undefined): boolean => frame === undefined || (frame >= day.changedAt && frame - day.changedAt < CARD_FRAMES);
-const tagBoxes = (tags: readonly GaugeTag[]): Box[] => tags.map((tag) => Box.fitted(`medidor (${tag.state.definition.label})`, tag.rectangle, { fits: tag.fit.fits }));
+/** What a gauge tag's box is called in the `check` (`medidor (<label>)`): what tells a tag from the day card. */
+export const GAUGE_TAG_LABEL = 'medidor';
+const tagBoxes = (tags: readonly GaugeTag[]): Box[] => tags.map((tag) => Box.fitted(`${GAUGE_TAG_LABEL} (${tag.state.definition.label})`, tag.rectangle, { fits: tag.fit.fits }));
 const cardBox = (card: DayCard): Box =>
   Box.fitted(card.clear ? 'cartão do dia' : 'cartão do dia (sem espaço acima das cabeças)', card.rectangle, { fits: card.fit.fits && card.clear });
 
