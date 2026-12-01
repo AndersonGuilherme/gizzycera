@@ -35,7 +35,7 @@ test('the ball is in the library, found by id', () => {
   assert.equal(propAsset('no-such-thing'), undefined);
 });
 
-for (const [batch, count] of Object.entries({ a: 13, b: 13, fofo: 5 })) {
+for (const [batch, count] of Object.entries({ a: 13, b: 13, fofo: 6 })) {
   test(`every id of the objects batch ${batch.toUpperCase()} sheet is in the library`, async () => {
     const sheet = JSON.parse(await readFile(fileURLToPath(new URL(`../../../library/sheets/objects-${batch}.json`, import.meta.url)), 'utf8')) as { ids: string[] };
     const ids = new Set(PROP_ASSETS.map(({ id }) => id));
