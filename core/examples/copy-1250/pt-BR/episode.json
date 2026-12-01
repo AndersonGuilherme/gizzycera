@@ -30,7 +30,7 @@
     },
     {
       "id": "parte-3",
-      "from": "p03-01",
+      "from": "p03-00b",
       "to": "p03-26",
       "status": "draft"
     },
@@ -79,7 +79,7 @@
     {
       "id": "parte-11",
       "from": "p11-01",
-      "to": "p11-26",
+      "to": "p11-25b",
       "status": "draft"
     },
     {
@@ -96,7 +96,7 @@
     },
     {
       "id": "parte-14",
-      "from": "p14-01",
+      "from": "p14-00b",
       "to": "p14-24",
       "status": "draft"
     },
@@ -109,13 +109,13 @@
     {
       "id": "parte-16",
       "from": "p16-01",
-      "to": "p16-24",
+      "to": "p16-23b",
       "status": "draft"
     },
     {
       "id": "parte-17",
       "from": "p17-01",
-      "to": "p17-21",
+      "to": "p17-20b",
       "status": "draft"
     },
     {
@@ -132,7 +132,7 @@
     },
     {
       "id": "parte-20",
-      "from": "p20-01",
+      "from": "p20-00b",
       "to": "p20-20",
       "status": "draft"
     },
