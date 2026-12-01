@@ -3,6 +3,8 @@ import type { Project } from '../../../domain/project/Project.ts';
 import { cutPointsOf } from '../../../domain/shot/CutPoints.ts';
 import { presetOf } from '../../../domain/shot/Pacing.ts';
 import { frameShot, type ShotFit, type ShotGeometry } from '../../../domain/shot/ShotFraming.ts';
+import { framedShot, propOf, type ShotLens, type ShotSpan } from '../../../domain/shot/insertShots.ts';
+import { widened } from '../../../domain/shot/widenShots.ts';
 import { fastestMotion, insertMoment, motionCap, motionSpots, samplesOf, withElementAt, type ElementMove } from '../../../domain/shot/shotSamples.ts';
 import { inTightnessOrder, type FramedShot } from '../../../domain/shot/shotTightness.ts';
 import { visibleShots } from '../../../domain/shot/shotVisibility.ts';
@@ -54,8 +56,6 @@ export function movesOf(stage: RunStage, clock: VideoClock): ElementMove[] {
 /** A run drawn over a raster image (its pixels would show in a close zoom). */
 export const isRaster = (stage: RunStage): boolean => stage.run.track?.base.background.image !== undefined;
 
-/** A planned shot and where it ends. */
-type ShotSpan = Pick<FramedShot, 'shot' | 'to'>;
 const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
 
 /**
@@ -64,7 +64,7 @@ const WIDE: ShotFit = { framing: Framing.neutral(), fell: false };
  */
 function fitOf(framer: Framer, { shot, to }: ShotSpan, cap?: number): ShotFit {
   if (shot.type === 'wide') return WIDE;
-  const stage = framer.stages.find(({ from, to: end }) => from <= shot.from && shot.from < end)!;
+  const stage = stageAt(framer, shot.from);
   const spanned = stage.run.segments.filter((segment) => segment.start < to && shot.from < segmentEnd(segment));
   const keepOut = framer.keepOut(spanned.map(({ lineId }) => framer.lines.get(lineId)!), framer.lines.get(stage.run.segments[0]!.lineId)!);
   const samples = samplesOf({ from: shot.from, to });
@@ -73,12 +73,22 @@ function fitOf(framer: Framer, { shot, to }: ShotSpan, cap?: number): ShotFit {
   return frameShot(capped, seenBy(framer, stage, { shot, to }), { aspect: framer.project.aspect(), keepOut, raster: isRaster(stage) });
 }
 
-/** What a shot sees over its span: every box all along, an insert's element at its moment (`insertMoment`). */
+const stageAt = (framer: Framer, frame: number): RunStage => framer.stages.find(({ from, to }) => from <= frame && frame < to)!;
+
+/** How the framer sees and frames a shot (`framedShot` settles the inserts with it). */
+const lensOf = (framer: Framer): ShotLens => ({
+  along: ({ shot, to }) => geometryOf(framer.facts, stageAt(framer, shot.from), samplesOf({ from: shot.from, to })),
+  seen: (span) => seenBy(framer, stageAt(framer, span.shot.from), span),
+  fit: (span) => fitOf(framer, span),
+  height: framer.project.aspect().height(),
+});
+
+/** What a shot sees over its span: every box all along, the prop it frames (`propOf`) at its moment (`insertMoment`). */
 function seenBy(framer: Framer, stage: RunStage, { shot, to }: ShotSpan): ShotGeometry {
-  const along = geometryOf(framer.facts, stage, samplesOf({ from: shot.from, to }));
-  if (shot.type !== 'insert') return along;
-  const moment = insertMoment(shot.who[0], { from: shot.from, to }, movesOf(stage, framer.clock));
-  return withElementAt(along, geometryOf(framer.facts, stage, [moment]), shot.who[0]!);
+  const [along, prop] = [geometryOf(framer.facts, stage, samplesOf({ from: shot.from, to })), propOf(shot)];
+  if (prop === undefined) return along;
+  const moment = insertMoment(prop, { from: shot.from, to }, movesOf(stage, framer.clock));
+  return withElementAt(along, geometryOf(framer.facts, stage, [moment]), prop);
 }
 
 function jsonOf({ shot, fit: { framing } }: FramedShot): ShotJson {
@@ -111,7 +121,8 @@ export function timelineShots(project: Project, timed: TimedLines, facts: ShotFa
   const stages = runs.map((run) => runStageOf({ project, facts, clock }, run));
   const framer: Framer = { project, facts, clock, stages, lines: lineIndexOf(script), keepOut: keepOutOf(project, facts) };
   const planned = planShots(inputOf(project, timed, framer));
-  const fits = planned.map((shot, index) => ({ shot, to: endOf(framer, planned, index) })).map((span) => ({ ...span, fit: fitOf(framer, span) }));
+  const lens = lensOf(framer);
+  const fits = planned.map((shot, index) => widened(lens, framedShot(lens, { shot, to: endOf(framer, planned, index) })));
   const ordered = inTightnessOrder(fits, (span, cap) => fitOf(framer, span, cap));
   return merged(visibleShots(ordered, (span) => fitOf(framer, span)).map(jsonOf));
 }

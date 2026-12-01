@@ -35,10 +35,14 @@ test('a calm project with no named shot plans nothing', async () => {
   assert.deepEqual((await shotsFor(shotProject(dialogue(6), { audience: 'general', pacing: 'calm' }))).shots, []);
 });
 
-test('16:9 and 9:16 cut at the same frames to the same types, framed each for its own frame', async () => {
+// A shot that would cut a head in one aspect falls to the wide there (and merges into a wide before it).
+test('16:9 and 9:16 cut at the same frames to the same types (or the wide, where a head would be cut), framed each for its own frame', async () => {
   const project = shotProject(dialogue(8), { audience: 'general' });
   const [wide, tall] = [(await shotsFor(project)).shots, (await shotsFor(project.inAspect(AspectRatio.VERTICAL))).shots];
-  assert.deepEqual(tall.map(({ from, type }) => `${type}@${from}`), wide.map(({ from, type }) => `${type}@${from}`));
+  const kept = (shots: readonly ShotJson[], other: readonly ShotJson[]) => shots.filter(({ from, type }) => type !== 'wide' && other.some((one) => one.from === from && one.type !== 'wide'));
+  assert.deepEqual(kept(tall, wide).map(({ from, type }) => `${type}@${from}`), kept(wide, tall).map(({ from, type }) => `${type}@${from}`));
+  assert.ok(tall.every(({ from, type }) => type === 'wide' || wide.some((one) => one.from === from)), 'no cut of its own in 9:16');
+  assert.ok(kept(tall, wide).length >= 3, tall.map(({ from, type }) => `${type}@${from}`).join(' '));
   assert.notDeepEqual(tall.map(({ framing }) => framing), wide.map(({ framing }) => framing));
 });
 
@@ -99,8 +103,9 @@ test('a medium frames at most 0.75 × a close on the same subject in its run (th
   });
 });
 
+// b walks in from the right, never through a's close (a head crossing it would make the close fall).
 test('W5: a shot over a walk zooms at most so the walk crosses 55 screen px a frame', async () => {
-  const lines = (walk: boolean) => dialogue(4, PAIR, { 2: { shot: { type: 'close', who: 'a' }, ...(walk ? { moves: [{ who: 'b', path: 'enter-left' as const }] } : {}) } });
+  const lines = (walk: boolean) => dialogue(4, PAIR, { 2: { shot: { type: 'close', who: 'a' }, ...(walk ? { moves: [{ who: 'b', path: 'enter-right' as const }] } : {}) } });
   const [still, walking] = [await shotsFor(shotProject(lines(false))), await shotsFor(shotProject(lines(true)))];
   const closeOf = (shots: readonly ShotJson[]) => shots.find(({ type }) => type === 'close')!;
   const project = shotProject(lines(true));

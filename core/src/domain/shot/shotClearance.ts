@@ -10,8 +10,11 @@ import type { AspectRatio } from '../values/AspectRatio.ts';
  */
 export type ShotScene = Readonly<{ aspect: AspectRatio; keepOut: Boxes; raster?: boolean }>;
 
-/** What W2 keeps clear: the `subject` boxes stay wholly inside the frame, and no face on screen touches the text. */
-export type Clearance = Readonly<{ subject: readonly Box[]; faces: readonly Box[]; scene: ShotScene }>;
+/**
+ * What W2 keeps clear: the `subject` boxes stay wholly inside the frame, no face on screen touches the text, and no
+ * frame edge cuts through a `whole` box (a cast member's head): each is wholly inside the frame or wholly out of it.
+ */
+export type Clearance = Readonly<{ subject: readonly Box[]; faces: readonly Box[]; scene: ShotScene; whole?: readonly Box[] }>;
 
 // A shifted box stops this many px clear of what it moves away from (no float rounding into a touch).
 const MARGIN = 1;
@@ -27,15 +30,23 @@ const offText = (box: Box, scene: ShotScene): boolean => scene.keepOut.overlappi
 /** A subject box clear: wholly in the frame and off the text. */
 const subjectClear = (box: Box, scene: ShotScene): boolean => inside(box, scene.aspect) && offText(box, scene);
 
-/** A face clear: off screen, or off the text (any frame edge may crop it). */
+/** A face clear: off screen, or off the text. */
 const faceClear = (box: Box, scene: ShotScene): boolean => !box.overlaps(frameOf(scene.aspect)) || offText(box, scene);
 
-/** True iff, under the framing, every subject box is clear and so is every face. */
-export function isClear(framing: Framing, clearance: Clearance): boolean {
+/** A head no edge cuts: wholly inside the frame, or wholly out of it. */
+const wholeClear = (box: Box, scene: ShotScene): boolean => !box.overlaps(frameOf(scene.aspect)) || inside(box, scene.aspect);
+
+/** The framed boxes of each kind that are not clear under the framing. */
+function unclear(framing: Framing, clearance: Clearance): Box[] {
   const { scene } = clearance;
   const seen = (box: Box): Box => framedBox(box, framing, scene.aspect);
-  return clearance.subject.every((box) => subjectClear(seen(box), scene)) && clearance.faces.every((box) => faceClear(seen(box), scene));
+  const subject = clearance.subject.map(seen).filter((box) => !subjectClear(box, scene));
+  const whole = (clearance.whole ?? []).map(seen).filter((box) => !wholeClear(box, scene));
+  return [...subject, ...clearance.faces.map(seen).filter((box) => !faceClear(box, scene)), ...whole];
 }
+
+/** True iff, under the framing, every subject box, every face and every whole head is clear. */
+export const isClear = (framing: Framing, clearance: Clearance): boolean => unclear(framing, clearance).length === 0;
 
 /** A span of one axis, `[from, to)`, in screen px. */
 type Span = Readonly<{ from: number; to: number }>;
@@ -55,16 +66,9 @@ function offsetsOn(axis: 'x' | 'y', framing: Framing, trouble: Readonly<{ boxes:
   });
 }
 
-/** The framed boxes in trouble under the framing: subject boxes not clear, faces not clear. */
-function troubled(framing: Framing, clearance: Clearance): Box[] {
-  const seen = (box: Box): Box => framedBox(box, framing, clearance.scene.aspect);
-  const subject = clearance.subject.map(seen).filter((box) => !subjectClear(box, clearance.scene));
-  return [...subject, ...clearance.faces.map(seen).filter((box) => !faceClear(box, clearance.scene))];
-}
-
 /** The framing, moved within its slack (x, y or both) to the nearest offset that clears every box, if any. */
 export function shiftedClear(framing: Framing, clearance: Clearance): Framing | undefined {
-  const trouble = { boxes: troubled(framing, clearance), scene: clearance.scene };
+  const trouble = { boxes: unclear(framing, clearance), scene: clearance.scene };
   const [xs, ys] = [[framing.x, ...offsetsOn('x', framing, trouble)], [framing.y, ...offsetsOn('y', framing, trouble)]];
   const { width, height } = { width: clearance.scene.aspect.width(), height: clearance.scene.aspect.height() };
   const distance = (one: Framing): number => Math.hypot((one.x - framing.x) * width, (one.y - framing.y) * height);

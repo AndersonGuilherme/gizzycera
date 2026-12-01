@@ -26,3 +26,9 @@ test('no face on screen may touch the text, the subject\'s or another', () => {
   const low = Box.of('cabeça', { x: 900, y: 700, width: 200, height: 200 });
   assert.equal(isClear(Framing.of({ zoom: 1.2, x: 0, y: 0, rotation: 0 }), { subject: [], faces: [low], scene }), false);
 });
+
+test('no edge cuts through a `whole` head (a cast member\'s): wholly inside or off screen is clear, a sliver is not', () => {
+  assert.equal(isClear(atZoom(0.3), { subject: [], faces: [head], scene, whole: [head] }), false);
+  assert.equal(isClear(atZoom(0.45), { subject: [], faces: [head], scene, whole: [head] }), true);
+  assert.equal(isClear(atZoom(0.1), { subject: [], faces: [head], scene, whole: [head] }), true);
+});

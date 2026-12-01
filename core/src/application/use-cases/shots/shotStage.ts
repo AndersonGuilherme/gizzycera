@@ -72,11 +72,12 @@ export function presenceOf(stages: readonly RunStage[], width: number): (who: st
 }
 
 /**
- * Where the stage draws its props and extras at a run frame: an insert frames them, and an animal's head is a face that
- * no shot may put under a text.
+ * Where the stage draws its props and extras at a run frame: an insert frames them, an animal's head is a face that
+ * no shot may put under a text, and a held prop names its holder.
  */
 export const elementsAt = (facts: StageFacts, frames: StageFrames, at: number): ShotGeometry['elements'] =>
-  ElementBoxes.of(frames.at(at), facts.library, animalStances(facts.rigs)).map(({ id, box, head }) => ({ id, box, ...(head ? { head } : {}) }));
+  ElementBoxes.of(frames.at(at), facts.library, animalStances(facts.rigs))
+    .map(({ id, box, head, holder }) => ({ id, box, ...(head ? { head } : {}), ...(holder ? { holder } : {}) }));
 
 /** What the stage shows at one timeline frame, worked out once per stage and frame (shots and their refits share samples). */
 const views = new WeakMap<RunStage, Map<number, ShotGeometry>>();

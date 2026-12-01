@@ -159,13 +159,14 @@ test('on a raster background no shot zooms past 2.4 (the image is only about the
   assert.equal(fit.framing.zoom, 2.4);
 });
 
-test('in an insert a face beside the element may be cut by any edge; it only keeps off the text', () => {
+test('in an insert a face beside the element is never cut by an edge: wholly in the frame or wholly out, and off the text', () => {
   const flower = { id: 'pipa', box: Box.of('flor', { x: 900, y: 500, width: 78, height: 121 }) };
   const near: Figure = { id: 'b', head: Box.of('cabeça de b', { x: 980, y: 380, width: 260, height: 300 }), body: Box.of('b', { x: 980, y: 380, width: 260, height: 600 }) };
   const fit = frameShot(shotOf('insert'), { figures: [near], elements: [flower] }, { aspect: H16, keepOut: caption16 });
   const head = framedBox(near.head, fit.framing, H16);
-  assert.equal(fit.fell, false);
-  assert.ok(!inFrame(head, H16), 'the face is cropped by the frame');
+  const screen = Box.of('quadro', { x: 0, y: 0, width: H16.width(), height: H16.height() });
+  assert.ok(fit.framing.zoom > 1, `zoom ${fit.framing.zoom}`);
+  assert.ok(inFrame(head, H16) || !head.overlaps(screen), `head at ${head.x},${head.y}`);
   assert.deepEqual(caption16.overlapping(head), []);
 });
 

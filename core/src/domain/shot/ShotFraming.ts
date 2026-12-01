@@ -102,21 +102,41 @@ const subjectOf = (who: readonly string[], geometry: ShotGeometry): Box[] => joi
   ...geometry.elements.filter(({ id }) => who.includes(id)).map(({ id, box }) => ({ id, box })),
 ]);
 
+/** One of each box (a still stage gives the same box at every sample). */
+const distinct = (boxes: readonly Box[]): Box[] => [...new Map(boxes.map((box) => [`${box.x} ${box.y} ${box.width} ${box.height}`, box])).values()];
+
+/** A head as it is drawn: its outline, glow, ears and hair reach this share of its box past each side. */
+const DRAWN_HEAD = 0.15;
+const drawn = (head: Box): Box => Box.of(head.label, {
+  x: head.x - DRAWN_HEAD * head.width, y: head.y - DRAWN_HEAD * head.height, width: head.width * (1 + 2 * DRAWN_HEAD), height: head.height * (1 + 2 * DRAWN_HEAD),
+});
+
+/**
+ * The heads no frame edge may cut, as drawn, at each sample (a walk in or out crosses an edge between them): every cast
+ * member's, and in a shot on a prop (an insert, or a medium on its holder) every animal's too.
+ */
+function wholeOf(who: readonly string[], geometry: ShotGeometry): Box[] {
+  const onProp = geometry.elements.some(({ id }) => who.includes(id));
+  const animals = onProp ? geometry.elements.flatMap(({ head }) => (head ? [head] : [])) : [];
+  return distinct([...geometry.figures.map(({ head }) => head), ...animals]).map(drawn);
+}
+
 const capOf = (shot: CappedShot, scene: ShotScene): number =>
   Math.min(SHOT_ZOOM_CAPS[shot.type], shot.cap ?? Infinity, scene.raster ? RASTER_ZOOM_CAP : Infinity);
 
 /**
  * The framing of a planned shot (W2): its region filled as its type asks, capped by `SHOT_ZOOM_CAPS` (and `cap`, and
  * `RASTER_ZOOM_CAP` on a raster background), and centred. The subject stays wholly inside the frame and off the text;
- * every other face (a character's or an animal's) stays off the text but may be cropped by an edge. When that fails:
- * shift x and y within the slack, else zoom out, else wide (`fell`). A subject with no box gives wide (`fell`).
+ * every other face stays off the text, and no frame edge cuts a cast member's head (nor, in a shot on a prop, any
+ * face): each is wholly in or wholly out. When that fails: shift x and y within the slack, else zoom out, else wide
+ * (`fell`). A subject with no box gives wide (`fell`).
  */
 export function frameShot(shot: CappedShot, geometry: ShotGeometry, scene: ShotScene): ShotFit {
   const rule = SHOT_REGIONS[shot.type];
   if (!rule) return WIDE;
   const region = rule.region(shot.who, geometry);
   if (!region) return FELL;
-  const plan: Plan = { region, faces: facesOf(geometry), subject: subjectOf(shot.who, geometry), scene };
+  const plan: Plan = { region, faces: facesOf(geometry), subject: subjectOf(shot.who, geometry), scene, whole: wholeOf(shot.who, geometry) };
   const zoom = Math.max(1, Math.min(capOf(shot, scene), zoomFor(region, rule.fill, scene.aspect)));
   const asked = fitAt(zoom, plan);
   return asked ? { framing: asked, fell: false } : zoomedOut(zoom, plan);

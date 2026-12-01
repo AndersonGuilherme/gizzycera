@@ -4,9 +4,10 @@ import type { ShotType } from './ShotType.ts';
 
 /**
  * What a shot sees, in video px: a figure or an element may appear several times, one entry per sampled frame of the
- * shot (first, middle, last). An element with a `head` (an animal extra) has a face, which W2 keeps clear like a figure's.
+ * shot (first, middle, last). An element with a `head` (an animal extra) has a face, which W2 keeps clear like a figure's;
+ * one with a `holder` is in that character's hand.
  */
-export type ShotGeometry = Readonly<{ figures: readonly Figure[]; elements: readonly Readonly<{ id: string; box: Box; head?: Box }>[] }>;
+export type ShotGeometry = Readonly<{ figures: readonly Figure[]; elements: readonly Readonly<{ id: string; box: Box; head?: Box; holder?: string }>[] }>;
 
 /** How much of the frame a region fills: a share of the height and, when given, at most a share of the width. */
 export type RegionFill = Readonly<{ height: number; width?: number }>;
@@ -63,6 +64,13 @@ const padded = (box: Box): Rectangle => ({
   height: box.height * (1 + 2 * PROP_ROOM),
 });
 
+/** The region grown over every box of the elements `who` names (a medium on a holder keeps the prop it holds in frame). */
+const withProps = (base: ShotRegion['region']): ShotRegion['region'] => (who, geometry) => {
+  const region = base(who, geometry);
+  const props = geometry.elements.filter(({ id }) => who.includes(id)).map(({ box }) => rectangleOf(box));
+  return region && props.length > 0 ? unionOf([region, ...props]) : region;
+};
+
 const elementRegion: ShotRegion['region'] = (who, geometry) =>
   unionOf(geometry.elements.filter((element) => element.id === who[0]).map((element) => padded(element.box)));
 
@@ -74,7 +82,7 @@ export const SHOT_REGIONS: Readonly<Record<ShotType, ShotRegion | undefined>> = 
   wide: undefined,
   close: closeUp,
   reaction: closeUp,
-  medium: { fill: { height: 0.75 }, region: figuresRegion(1, upperBody) },
+  medium: { fill: { height: 0.75 }, region: withProps(figuresRegion(1, upperBody)) },
   two: { fill: { height: 0.8, width: 0.85 }, region: figuresRegion(2, upperBody) },
   insert: { fill: { height: 0.6, width: 0.8 }, region: elementRegion },
 };
