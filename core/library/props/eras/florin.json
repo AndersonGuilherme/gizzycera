@@ -1,0 +1,52 @@
+{
+  "id": "florin",
+  "names": {
+    "pt-BR": "florim",
+    "en": "florin"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "feira",
+      "moeda",
+      "ouro"
+    ],
+    "en": [
+      "market",
+      "coin",
+      "gold"
+    ]
+  },
+  "size": 0.063,
+  "ground": {
+    "x": 40,
+    "y": 74
+  },
+  "cover": {
+    "x": 4,
+    "y": 4,
+    "width": 72,
+    "height": 72
+  },
+  "anchors": {
+    "grip": {
+      "x": 61,
+      "y": 48
+    }
+  },
+  "colors": {
+    "edge": "#805934",
+    "rim": "#b68749",
+    "gold": "#d6aa60",
+    "light": "#f0cb83",
+    "shade": "#a27340"
+  },
+  "motions": {
+    "spin": {}
+  },
+  "layer": "front",
+  "pivot": {
+    "x": 40,
+    "y": 40
+  }
+}

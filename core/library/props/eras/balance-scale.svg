@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 122">
+  <path d="M67 26 H77 L80 104 H64 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M71 43 L70 103" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+  <path d="M52 105 Q72 99 92 105 L102 112 V116 Q72 118 42 116 V112 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M47 111 Q71 107 98 111" fill="none" stroke="var(--c-brass)" stroke-width="2"/>
+  <circle cx="72" cy="12" r="7" fill="none" stroke="var(--c-brass)" stroke-width="3"/>
+  <path d="M70 18 H74 L79 29 H65 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="1.5"/>
+  <g id="beam" data-pivot="72 31">
+    <path d="M25 34 Q49 27 65 31 Q72 23 79 31 Q95 27 119 34 L119 38 Q96 34 79 37 H65 Q48 33 25 38 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M25 39 L10 75" fill="none" stroke="var(--c-cord)" stroke-width="2"/>
+    <path d="M25 39 L44 75" fill="none" stroke="var(--c-cord)" stroke-width="2"/>
+    <path d="M119 39 L101 75" fill="none" stroke="var(--c-cord)" stroke-width="2"/>
+    <path d="M119 39 L135 75" fill="none" stroke="var(--c-cord)" stroke-width="2"/>
+    <path d="M8 75 Q25 81 46 75 Q41 91 27 91 Q14 91 8 75 Z" fill="var(--c-shade)" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M99 75 Q116 81 137 75 Q132 91 118 91 Q105 91 99 75 Z" fill="var(--c-shade)" stroke="var(--c-edge)" stroke-width="2"/>
+    <path d="M8 75 Q25 71 46 75 Q25 81 8 75 Z" fill="var(--c-light)" stroke="var(--c-brass)" stroke-width="1.5"/>
+    <path d="M99 75 Q116 71 137 75 Q116 81 99 75 Z" fill="var(--c-light)" stroke="var(--c-brass)" stroke-width="1.5"/>
+  </g>
+  <circle cx="72" cy="31" r="4" fill="var(--c-light)" stroke="var(--c-shade)" stroke-width="1.5"/>
+</svg>

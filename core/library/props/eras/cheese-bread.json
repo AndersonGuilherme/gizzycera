@@ -1,0 +1,48 @@
+{
+  "id": "cheese-bread",
+  "names": {
+    "pt-BR": "pão e queijo",
+    "en": "cheese and bread"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "feira",
+      "pão",
+      "queijo"
+    ],
+    "en": [
+      "market",
+      "bread",
+      "cheese"
+    ]
+  },
+  "size": 0.17,
+  "ground": {
+    "x": 60,
+    "y": 69
+  },
+  "cover": {
+    "x": 5,
+    "y": 9,
+    "width": 109,
+    "height": 62
+  },
+  "anchors": {
+    "grip": {
+      "x": 53,
+      "y": 57
+    }
+  },
+  "colors": {
+    "edge": "#594039",
+    "crust": "#a66946",
+    "loaf": "#cb9057",
+    "flour": "#e4b983",
+    "rind": "#b8864b",
+    "cheese": "#e3bd70",
+    "hole": "#b38d57"
+  },
+  "motions": {},
+  "layer": "front"
+}

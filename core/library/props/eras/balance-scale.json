@@ -1,0 +1,54 @@
+{
+  "id": "balance-scale",
+  "names": {
+    "pt-BR": "balança de pratos",
+    "en": "pan balance"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "feira",
+      "pesagem",
+      "latão"
+    ],
+    "en": [
+      "market",
+      "weighing",
+      "brass"
+    ]
+  },
+  "size": 0.26,
+  "ground": {
+    "x": 72,
+    "y": 117
+  },
+  "cover": {
+    "x": 0,
+    "y": 4,
+    "width": 139,
+    "height": 114
+  },
+  "anchors": {
+    "grip": {
+      "x": 72,
+      "y": 5
+    }
+  },
+  "colors": {
+    "wood": "#805941",
+    "edge": "#503e37",
+    "brass": "#c39b58",
+    "light": "#e2bf7e",
+    "shade": "#977149",
+    "cord": "#d3b994"
+  },
+  "motions": {
+    "open": {
+      "parts": [
+        "beam"
+      ],
+      "angle": 8
+    }
+  },
+  "layer": "front"
+}

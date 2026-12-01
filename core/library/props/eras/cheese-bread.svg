@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 76">
+  <path d="M7 41 C9 23 31 10 51 11 C71 13 83 30 82 45 C80 63 60 67 35 64 Q10 64 7 52 Z" fill="var(--c-crust)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M9 40 C18 19 45 9 60 15 Q80 23 80 42 Q68 56 38 58 Q16 57 9 47 Z" fill="var(--c-loaf)"/>
+  <path d="M24 33 Q28 39 27 47" fill="none" stroke="var(--c-crust)" stroke-width="5"/>
+  <path d="M37 25 Q44 32 43 43" fill="none" stroke="var(--c-crust)" stroke-width="5"/>
+  <path d="M53 20 Q61 27 62 36" fill="none" stroke="var(--c-crust)" stroke-width="5"/>
+  <path d="M22 32 Q26 38 25 45" fill="none" stroke="var(--c-flour)" stroke-width="2.5"/>
+  <path d="M35 24 Q42 31 41 41" fill="none" stroke="var(--c-flour)" stroke-width="2.5"/>
+  <path d="M51 19 Q59 26 60 34" fill="none" stroke="var(--c-flour)" stroke-width="2.5"/>
+  <path d="M57 45 L91 29 Q106 31 112 42 L111 62 Q94 72 58 68 Z" fill="var(--c-rind)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M57 45 Q88 49 112 42 L111 56 Q94 67 58 63 Z" fill="var(--c-cheese)" stroke="var(--c-rind)" stroke-width="1.5"/>
+  <path d="M57 45 L91 29 Q106 31 112 42 Q88 50 57 45 Z" fill="var(--c-flour)" stroke="var(--c-rind)" stroke-width="1.5"/>
+  <ellipse cx="74" cy="54" rx="3.5" ry="2.7" fill="var(--c-hole)"/>
+  <ellipse cx="92" cy="58" rx="4" ry="2.4" fill="var(--c-hole)"/>
+  <ellipse cx="101" cy="50" rx="2.4" ry="2" fill="var(--c-hole)"/>
+</svg>

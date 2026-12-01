@@ -1665,6 +1665,98 @@
   },
   {
     "kind": "prop",
+    "id": "apple-basket",
+    "names": {
+      "pt-BR": "cesta de maçãs",
+      "en": "basket of apples"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "feira",
+        "fruta",
+        "vime"
+      ],
+      "en": [
+        "market",
+        "fruit",
+        "wicker"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "straw",
+      "light",
+      "dark",
+      "red",
+      "blush",
+      "leaf"
+    ],
+    "palette": {
+      "edge": "#634537",
+      "straw": "#bd8b54",
+      "light": "#e0b77c",
+      "dark": "#90643f",
+      "red": "#ad5444",
+      "blush": "#cd7255",
+      "leaf": "#858454"
+    },
+    "size": 0.23,
+    "thumb": "thumbs/prop/apple-basket.webp?v=4a3be0be4f"
+  },
+  {
+    "kind": "prop",
+    "id": "balance-scale",
+    "names": {
+      "pt-BR": "balança de pratos",
+      "en": "pan balance"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "feira",
+        "pesagem",
+        "latão"
+      ],
+      "en": [
+        "market",
+        "weighing",
+        "brass"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "wood",
+      "edge",
+      "brass",
+      "light",
+      "shade",
+      "cord"
+    ],
+    "palette": {
+      "wood": "#805941",
+      "edge": "#503e37",
+      "brass": "#c39b58",
+      "light": "#e2bf7e",
+      "shade": "#977149",
+      "cord": "#d3b994"
+    },
+    "size": 0.26,
+    "thumb": "thumbs/prop/balance-scale.webp?v=315600cf33"
+  },
+  {
+    "kind": "prop",
     "id": "bowl-covered",
     "names": {
       "pt-BR": "tigela coberta",
@@ -1853,6 +1945,96 @@
   },
   {
     "kind": "prop",
+    "id": "cheese-bread",
+    "names": {
+      "pt-BR": "pão e queijo",
+      "en": "cheese and bread"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "feira",
+        "pão",
+        "queijo"
+      ],
+      "en": [
+        "market",
+        "bread",
+        "cheese"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "crust",
+      "loaf",
+      "flour",
+      "rind",
+      "cheese",
+      "hole"
+    ],
+    "palette": {
+      "edge": "#594039",
+      "crust": "#a66946",
+      "loaf": "#cb9057",
+      "flour": "#e4b983",
+      "rind": "#b8864b",
+      "cheese": "#e3bd70",
+      "hole": "#b38d57"
+    },
+    "size": 0.17,
+    "thumb": "thumbs/prop/cheese-bread.webp?v=3931717331"
+  },
+  {
+    "kind": "prop",
+    "id": "coin-purse",
+    "names": {
+      "pt-BR": "bolsa de moedas",
+      "en": "coin purse"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "feira",
+        "moeda",
+        "couro"
+      ],
+      "en": [
+        "market",
+        "coin",
+        "leather"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "leather",
+      "shade",
+      "flap",
+      "seam",
+      "brass"
+    ],
+    "palette": {
+      "edge": "#523b34",
+      "leather": "#9d6b4f",
+      "shade": "#7c5344",
+      "flap": "#b7845e",
+      "seam": "#d4ab7a",
+      "brass": "#cbaa6c"
+    },
+    "size": 0.15,
+    "thumb": "thumbs/prop/coin-purse.webp?v=075ecba74e"
+  },
+  {
+    "kind": "prop",
     "id": "cooking-pot",
     "names": {
       "pt-BR": "panela de ferro",
@@ -1886,6 +2068,54 @@
     },
     "size": 0.35,
     "thumb": "thumbs/prop/cooking-pot.webp?v=f9f0d29c74"
+  },
+  {
+    "kind": "prop",
+    "id": "counting-board",
+    "names": {
+      "pt-BR": "tabuleiro de contar",
+      "en": "counting board"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "contagem",
+        "contas",
+        "fichas"
+      ],
+      "en": [
+        "counting",
+        "arithmetic",
+        "counters"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "wood",
+      "bevel",
+      "bed",
+      "groove",
+      "cream",
+      "clay",
+      "gray"
+    ],
+    "palette": {
+      "edge": "#544037",
+      "wood": "#a77450",
+      "bevel": "#805740",
+      "bed": "#c79969",
+      "groove": "#956e50",
+      "cream": "#e6cb9c",
+      "clay": "#b86c53",
+      "gray": "#7e8980"
+    },
+    "size": 0.23,
+    "thumb": "thumbs/prop/counting-board.webp?v=00aea51ccd"
   },
   {
     "kind": "prop",
@@ -1926,6 +2156,134 @@
     },
     "size": 0.26,
     "thumb": "thumbs/prop/firewood-bundle.webp?v=2f28a0c8e7"
+  },
+  {
+    "kind": "prop",
+    "id": "florin",
+    "names": {
+      "pt-BR": "florim",
+      "en": "florin"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "feira",
+        "moeda",
+        "ouro"
+      ],
+      "en": [
+        "market",
+        "coin",
+        "gold"
+      ]
+    },
+    "motions": [
+      "spin"
+    ],
+    "colors": [
+      "edge",
+      "rim",
+      "gold",
+      "light",
+      "shade"
+    ],
+    "palette": {
+      "edge": "#805934",
+      "rim": "#b68749",
+      "gold": "#d6aa60",
+      "light": "#f0cb83",
+      "shade": "#a27340"
+    },
+    "size": 0.063,
+    "thumb": "thumbs/prop/florin.webp?v=e37872c79c"
+  },
+  {
+    "kind": "prop",
+    "id": "glass-disc",
+    "names": {
+      "pt-BR": "disco de vidro",
+      "en": "glass disc"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "vidro",
+        "óptica",
+        "oficina"
+      ],
+      "en": [
+        "glass",
+        "optics",
+        "workshop"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "glass",
+      "rim",
+      "light"
+    ],
+    "palette": {
+      "edge": "#506e5e",
+      "glass": "#95b39a",
+      "rim": "#6d927d",
+      "light": "#d6e1bf"
+    },
+    "size": 0.12,
+    "thumb": "thumbs/prop/glass-disc.webp?v=1fe611aaac"
+  },
+  {
+    "kind": "prop",
+    "id": "glass-pile",
+    "names": {
+      "pt-BR": "montinho de cacos de vidro",
+      "en": "pile of glass shards"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "vidro",
+        "óptica",
+        "oficina"
+      ],
+      "en": [
+        "glass",
+        "optics",
+        "workshop"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "deep",
+      "green",
+      "pale",
+      "light",
+      "blue"
+    ],
+    "palette": {
+      "edge": "#4d6b60",
+      "deep": "#658977",
+      "green": "#8fad90",
+      "pale": "#b9d0a9",
+      "light": "#dce6c3",
+      "blue": "#86a9a1"
+    },
+    "size": 0.16,
+    "thumb": "thumbs/prop/glass-pile.webp?v=eebce2ef79"
   },
   {
     "kind": "prop",
@@ -2070,6 +2428,54 @@
     },
     "size": 0.22,
     "thumb": "thumbs/prop/ladle.webp?v=108577789e"
+  },
+  {
+    "kind": "prop",
+    "id": "lens-plate",
+    "names": {
+      "pt-BR": "placa de lente",
+      "en": "lens plate"
+    },
+    "group": "eras",
+    "groupNames": {
+      "pt-BR": "épocas",
+      "en": "eras"
+    },
+    "tags": {
+      "pt-BR": [
+        "latão",
+        "lente",
+        "óptica"
+      ],
+      "en": [
+        "brass",
+        "lens",
+        "optics"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "edge",
+      "brass",
+      "light",
+      "side",
+      "thread",
+      "glass",
+      "darkglass",
+      "glint"
+    ],
+    "palette": {
+      "edge": "#5a4538",
+      "brass": "#c29a59",
+      "light": "#e2bf7e",
+      "side": "#8e6948",
+      "thread": "#9e7750",
+      "glass": "#9fc2a8",
+      "darkglass": "#5e8b78",
+      "glint": "#e2efcc"
+    },
+    "size": 0.17,
+    "thumb": "thumbs/prop/lens-plate.webp?v=e42c046e37"
   },
   {
     "kind": "prop",

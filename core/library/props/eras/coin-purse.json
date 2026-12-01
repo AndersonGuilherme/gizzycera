@@ -1,0 +1,47 @@
+{
+  "id": "coin-purse",
+  "names": {
+    "pt-BR": "bolsa de moedas",
+    "en": "coin purse"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "feira",
+      "moeda",
+      "couro"
+    ],
+    "en": [
+      "market",
+      "coin",
+      "leather"
+    ]
+  },
+  "size": 0.15,
+  "ground": {
+    "x": 44,
+    "y": 95
+  },
+  "cover": {
+    "x": 8,
+    "y": 4,
+    "width": 72,
+    "height": 93
+  },
+  "anchors": {
+    "grip": {
+      "x": 45,
+      "y": 29
+    }
+  },
+  "colors": {
+    "edge": "#523b34",
+    "leather": "#9d6b4f",
+    "shade": "#7c5344",
+    "flap": "#b7845e",
+    "seam": "#d4ab7a",
+    "brass": "#cbaa6c"
+  },
+  "motions": {},
+  "layer": "front"
+}

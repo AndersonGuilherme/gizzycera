@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 87">
+  <path d="M19 7 H119 L132 65 V73 L123 81 H15 L6 73 V65 Z" fill="var(--c-bevel)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M19 7 H119 L132 65 L123 72 H15 L6 65 Z" fill="var(--c-wood)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M26 14 H112 L122 63 H16 Z" fill="var(--c-bed)" stroke="var(--c-bevel)" stroke-width="2"/>
+  <path d="M23 29 H115" fill="none" stroke="var(--c-groove)" stroke-width="2"/>
+  <path d="M20 44 H118" fill="none" stroke="var(--c-groove)" stroke-width="2"/>
+  <path d="M17 58 H121" fill="none" stroke="var(--c-groove)" stroke-width="2"/>
+  <path d="M48 15 L45 62" fill="none" stroke="var(--c-groove)" stroke-width="1.5"/>
+  <path d="M88 15 L91 62" fill="none" stroke="var(--c-groove)" stroke-width="1.5"/>
+  <ellipse cx="34" cy="24" rx="7" ry="4.5" fill="var(--c-cream)" stroke="var(--c-bevel)" stroke-width="1.5"/>
+  <ellipse cx="56" cy="36" rx="6.5" ry="4.5" fill="var(--c-clay)" stroke="var(--c-bevel)" stroke-width="1.5"/>
+  <ellipse cx="72" cy="36" rx="6.5" ry="4.5" fill="var(--c-clay)" stroke="var(--c-bevel)" stroke-width="1.5"/>
+  <ellipse cx="103" cy="50" rx="7" ry="4.5" fill="var(--c-gray)" stroke="var(--c-bevel)" stroke-width="1.5"/>
+  <ellipse cx="34" cy="54" rx="7" ry="4.5" fill="var(--c-cream)" stroke="var(--c-bevel)" stroke-width="1.5"/>
+  <path d="M22 75 H116" fill="none" stroke="var(--c-wood)" stroke-width="2"/>
+</svg>

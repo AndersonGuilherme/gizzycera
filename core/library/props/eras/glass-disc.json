@@ -1,0 +1,45 @@
+{
+  "id": "glass-disc",
+  "names": {
+    "pt-BR": "disco de vidro",
+    "en": "glass disc"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "vidro",
+      "óptica",
+      "oficina"
+    ],
+    "en": [
+      "glass",
+      "optics",
+      "workshop"
+    ]
+  },
+  "size": 0.12,
+  "ground": {
+    "x": 47,
+    "y": 69
+  },
+  "cover": {
+    "x": 5,
+    "y": 6,
+    "width": 84,
+    "height": 64
+  },
+  "anchors": {
+    "grip": {
+      "x": 77,
+      "y": 48
+    }
+  },
+  "colors": {
+    "edge": "#506e5e",
+    "glass": "#95b39a",
+    "rim": "#6d927d",
+    "light": "#d6e1bf"
+  },
+  "motions": {},
+  "layer": "front"
+}

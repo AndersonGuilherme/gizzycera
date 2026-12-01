@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 122">
+  <path d="M46 79 H62 L65 105 Q63 116 54 116 Q45 116 43 105 Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M51 85 L49 105 Q49 110 53 111" fill="none" stroke="var(--c-light)" stroke-width="2.5"/>
+  <path d="M18 21 Q13 29 12 51 L12 70 Q13 81 25 84 L80 85 Q91 83 91 73 L91 29 Q89 20 78 18 Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M22 18 L79 17 Q87 17 88 26 L87 70 Q85 78 77 79 L24 78 Q16 77 16 69 L17 28 Q17 21 22 18 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M24 25 L79 24" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M22 34 L22 67" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <path d="M27 72 L76 74" fill="none" stroke="var(--c-light)" stroke-width="2"/>
+  <circle cx="52" cy="47" r="16" fill="var(--c-side)" stroke="var(--c-light)" stroke-width="2"/>
+  <circle cx="52" cy="47" r="11" fill="var(--c-glass)" stroke="var(--c-darkglass)" stroke-width="2"/>
+  <path d="M45 46 Q46 41 51 40" fill="none" stroke="var(--c-glint)" stroke-width="2.5"/>
+  <circle cx="56" cy="51" r="2.5" fill="var(--c-darkglass)"/>
+  <path d="M73 11 H80 V50 H73 Z" fill="var(--c-side)" stroke="var(--c-edge)" stroke-width="1.5"/>
+  <path d="M72 24 L81 21" fill="none" stroke="var(--c-light)" stroke-width="1.5"/>
+  <path d="M72 30 L81 27" fill="none" stroke="var(--c-light)" stroke-width="1.5"/>
+  <path d="M72 36 L81 33" fill="none" stroke="var(--c-light)" stroke-width="1.5"/>
+  <path d="M72 42 L81 39" fill="none" stroke="var(--c-light)" stroke-width="1.5"/>
+  <path d="M72 48 L81 45" fill="none" stroke="var(--c-light)" stroke-width="1.5"/>
+  <path d="M66 8 Q76 4 87 8 L87 15 Q77 19 66 15 Z" fill="var(--c-light)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M71 8 V15" fill="none" stroke="var(--c-thread)" stroke-width="1.5"/>
+  <path d="M77 8 V16" fill="none" stroke="var(--c-thread)" stroke-width="1.5"/>
+  <path d="M83 8 V15" fill="none" stroke="var(--c-thread)" stroke-width="1.5"/>
+  <path d="M88 44 L97 48 V55 L88 59 Z" fill="var(--c-brass)" stroke="var(--c-edge)" stroke-width="2"/>
+  <circle cx="28" cy="65" r="2" fill="var(--c-side)"/>
+  <circle cx="75" cy="65" r="2" fill="var(--c-side)"/>
+</svg>

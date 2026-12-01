@@ -1,0 +1,47 @@
+{
+  "id": "glass-pile",
+  "names": {
+    "pt-BR": "montinho de cacos de vidro",
+    "en": "pile of glass shards"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "vidro",
+      "óptica",
+      "oficina"
+    ],
+    "en": [
+      "glass",
+      "optics",
+      "workshop"
+    ]
+  },
+  "size": 0.16,
+  "ground": {
+    "x": 59,
+    "y": 73
+  },
+  "cover": {
+    "x": 4,
+    "y": 7,
+    "width": 110,
+    "height": 67
+  },
+  "anchors": {
+    "grip": {
+      "x": 62,
+      "y": 59
+    }
+  },
+  "colors": {
+    "edge": "#4d6b60",
+    "deep": "#658977",
+    "green": "#8fad90",
+    "pale": "#b9d0a9",
+    "light": "#dce6c3",
+    "blue": "#86a9a1"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 80">
+  <path d="M6 62 L17 45 L35 48 L49 64 L37 73 L15 71 Z" fill="var(--c-deep)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M24 52 L25 31 L46 19 L62 40 L49 63 Z" fill="var(--c-green)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M48 29 L56 9 L78 19 L81 40 L63 51 Z" fill="var(--c-pale)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M72 49 L82 24 L103 33 L107 54 L88 64 Z" fill="var(--c-blue)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M33 61 L47 41 L67 44 L79 65 L64 73 L43 72 Z" fill="var(--c-blue)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M73 64 L83 49 L100 48 L112 61 L104 71 L82 73 Z" fill="var(--c-green)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M31 35 L44 27 L50 38" fill="none" stroke="var(--c-light)" stroke-width="2.3"/>
+  <path d="M55 27 L60 16 L71 21" fill="none" stroke="var(--c-light)" stroke-width="2.3"/>
+  <path d="M85 31 L97 36 L101 45" fill="none" stroke="var(--c-light)" stroke-width="2.3"/>
+  <path d="M42 59 L50 49 L63 51" fill="none" stroke="var(--c-light)" stroke-width="2.3"/>
+  <path d="M82 62 L87 55 L98 54" fill="none" stroke="var(--c-light)" stroke-width="2.3"/>
+  <path d="M12 61 L19 51" fill="none" stroke="var(--c-light)" stroke-width="2.3"/>
+  <path d="M47 67 L65 67 L74 63" fill="none" stroke="var(--c-deep)" stroke-width="2.5"/>
+  <path d="M83 68 L102 65" fill="none" stroke="var(--c-deep)" stroke-width="2.5"/>
+</svg>

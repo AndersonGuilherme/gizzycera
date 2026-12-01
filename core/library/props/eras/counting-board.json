@@ -1,0 +1,49 @@
+{
+  "id": "counting-board",
+  "names": {
+    "pt-BR": "tabuleiro de contar",
+    "en": "counting board"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "contagem",
+      "contas",
+      "fichas"
+    ],
+    "en": [
+      "counting",
+      "arithmetic",
+      "counters"
+    ]
+  },
+  "size": 0.23,
+  "ground": {
+    "x": 69,
+    "y": 81
+  },
+  "cover": {
+    "x": 5,
+    "y": 6,
+    "width": 128,
+    "height": 77
+  },
+  "anchors": {
+    "grip": {
+      "x": 111,
+      "y": 68
+    }
+  },
+  "colors": {
+    "edge": "#544037",
+    "wood": "#a77450",
+    "bevel": "#805740",
+    "bed": "#c79969",
+    "groove": "#956e50",
+    "cream": "#e6cb9c",
+    "clay": "#b86c53",
+    "gray": "#7e8980"
+  },
+  "motions": {},
+  "layer": "front"
+}

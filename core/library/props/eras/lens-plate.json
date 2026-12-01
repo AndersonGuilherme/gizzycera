@@ -1,0 +1,49 @@
+{
+  "id": "lens-plate",
+  "names": {
+    "pt-BR": "placa de lente",
+    "en": "lens plate"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "latão",
+      "lente",
+      "óptica"
+    ],
+    "en": [
+      "brass",
+      "lens",
+      "optics"
+    ]
+  },
+  "size": 0.17,
+  "ground": {
+    "x": 54,
+    "y": 115
+  },
+  "cover": {
+    "x": 10,
+    "y": 5,
+    "width": 90,
+    "height": 112
+  },
+  "anchors": {
+    "grip": {
+      "x": 54,
+      "y": 96
+    }
+  },
+  "colors": {
+    "edge": "#5a4538",
+    "brass": "#c29a59",
+    "light": "#e2bf7e",
+    "side": "#8e6948",
+    "thread": "#9e7750",
+    "glass": "#9fc2a8",
+    "darkglass": "#5e8b78",
+    "glint": "#e2efcc"
+  },
+  "motions": {},
+  "layer": "front"
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 102">
+  <path d="M35 31 L35 11 Q35 5 41 5 H49 Q56 6 56 12 L54 34 H48 L50 13 H42 L42 32 Z" fill="var(--c-flap)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M19 38 Q43 25 68 38 L74 62 Q84 87 61 93 Q43 99 22 92 Q5 86 11 64 Z" fill="var(--c-leather)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M66 42 Q67 61 72 73 Q71 89 53 94 Q76 92 78 80 L73 56 Z" fill="var(--c-shade)"/>
+  <path d="M17 67 L18 72" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M19 78 L21 82" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M25 86 L29 88" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M35 90 L40 91" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M46 91 L51 90" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M57 89 L62 87" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M66 83 L69 79" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M17 34 Q38 24 68 34 Q71 46 60 53 Q52 59 43 61 Q17 55 17 34 Z" fill="var(--c-flap)" stroke="var(--c-edge)" stroke-width="2"/>
+  <path d="M23 36 Q42 30 63 36" fill="none" stroke="var(--c-seam)" stroke-width="2"/>
+  <path d="M37 51 L50 51 L49 61 Q44 67 38 61 Z" fill="var(--c-shade)" stroke="var(--c-edge)" stroke-width="1.5"/>
+  <circle cx="44" cy="56" r="3.7" fill="var(--c-brass)"/>
+</svg>

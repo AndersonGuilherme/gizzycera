@@ -1,0 +1,48 @@
+{
+  "id": "apple-basket",
+  "names": {
+    "pt-BR": "cesta de maçãs",
+    "en": "basket of apples"
+  },
+  "group": "eras",
+  "tags": {
+    "pt-BR": [
+      "feira",
+      "fruta",
+      "vime"
+    ],
+    "en": [
+      "market",
+      "fruit",
+      "wicker"
+    ]
+  },
+  "size": 0.23,
+  "ground": {
+    "x": 60,
+    "y": 99
+  },
+  "cover": {
+    "x": 8,
+    "y": 6,
+    "width": 104,
+    "height": 95
+  },
+  "anchors": {
+    "grip": {
+      "x": 60,
+      "y": 10
+    }
+  },
+  "colors": {
+    "edge": "#634537",
+    "straw": "#bd8b54",
+    "light": "#e0b77c",
+    "dark": "#90643f",
+    "red": "#ad5444",
+    "blush": "#cd7255",
+    "leaf": "#858454"
+  },
+  "motions": {},
+  "layer": "front"
+}
