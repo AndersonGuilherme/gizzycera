@@ -1,3 +1,4 @@
+import { CROWD_MOODS, CROWD_PRESETS } from '../../../domain/crowd/CrowdPresets.ts';
 import { ELEMENT_POSITIONS, PATH_KINDS } from '../../../domain/script/StageElements.ts';
 import { GRIP, type AnimalFacts, type PropFacts } from '../../../domain/stage/ElementFacts.ts';
 import type { Language } from '../../../domain/values/Language.ts';
@@ -16,6 +17,9 @@ function animalLine(animal: AnimalFacts, language: Language): string {
   return `- ${animal.id} (${animal.names[language.code()]}; ${animal.group}; motions: ${motionsOf(animal.motions)})`;
 }
 
+// The background crowds: a scene field (a beat may change it), extras that are never cast members.
+const CROWDS = `## Crowds (scene "crowd": {"preset", "density" 0–1, "mood"}; background extras: never cast, no voices, no names): ${CROWD_PRESETS.join(', ')}; moods: ${CROWD_MOODS.join(', ')} (a beat may change the mood)`;
+
 /** The props and animals a script may place, and the positions and paths they take: what the AI may use, by id. */
 export function libraryReference(library: SceneLibrary, language: Language): string {
   return [
@@ -26,5 +30,6 @@ export function libraryReference(library: SceneLibrary, language: Language): str
     ...library.animals().map((animal) => animalLine(animal, language)),
     `## Positions: ${ELEMENT_POSITIONS.join(', ')}, or {"x","y"} fractions`,
     `## Paths: ${PATH_KINDS.join(', ')}`,
+    CROWDS,
   ].join('\n');
 }
