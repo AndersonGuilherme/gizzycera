@@ -4,6 +4,8 @@ import type { GizzyApi } from '../../shared/GizzyApi.ts';
 import type { Portraits, Presets } from '../../shared/projects.ts';
 import { IDLE, reduceGeneration } from '../idea/generation.ts';
 import { emptyDraft, ideaOf, type IdeaDraft } from '../idea/ideaDraft.ts';
+import { patched, withSeries } from '../idea/seriesDraft.ts';
+import type { SeriesEntry } from '../../shared/series.ts';
 
 /** The ready characters and scenes, and the portraits (they take a moment the first time: the picker waits for them). */
 function usePresets(api: GizzyApi) {
@@ -40,11 +42,24 @@ function useGeneration(api: GizzyApi, draft: IdeaDraft, onCreated: (folder: stri
 
 const IDLE_STATES: readonly string[] = ['idle', 'failed', 'cancelled'];
 
-/** The new-project wizard: the draft, the presets, "write it myself" and "generate with AI". */
-export function useIdeaWizard(api: GizzyApi, language: IdeaDraft['language'], onCreated: (folder: string) => void) {
+/** The draft as the person types it, the ready characters and scenes, and the series picked. */
+function useDraft(api: GizzyApi, language: IdeaDraft['language']) {
   const [draft, setDraft] = useState(() => emptyDraft(language));
+  const change = useCallback((patch: Partial<IdeaDraft>) => setDraft((current) => patched(current, patch)), []);
+  const shelf = usePresets(api);
+  // A series fills who watches and the cast the person has not chosen (with the ready characters the wizard knows).
+  const pickSeries = useCallback((entry: SeriesEntry | undefined) => {
+    const known = shelf.presets?.cast.map(({ id }) => id) ?? [];
+    setDraft((current) => withSeries(current, entry, known));
+  }, [shelf.presets]);
+  return { draft, change, pickSeries, ...shelf };
+}
+
+/** The new-project wizard: the draft, the presets, the series, "write it myself" and "generate with AI". */
+export function useIdeaWizard(api: GizzyApi, language: IdeaDraft['language'], onCreated: (folder: string) => void) {
+  const form = useDraft(api, language);
+  const { draft } = form;
   const [failure, setFailure] = useState<Failure | null>(null);
-  const change = useCallback((patch: Partial<IdeaDraft>) => setDraft((current) => ({ ...current, ...patch })), []);
   const [creating, setCreating] = useState(false);
   const writeMyself = useCallback(async () => {
     setCreating(true);
@@ -55,7 +70,7 @@ export function useIdeaWizard(api: GizzyApi, language: IdeaDraft['language'], on
   const ai = useGeneration(api, draft, onCreated);
   // While a project is being made, neither way can start another one.
   const busy = creating || !IDLE_STATES.includes(ai.generation.status);
-  return { draft, change, failure, busy, ...usePresets(api), writeMyself: () => void (busy || writeMyself()), ai };
+  return { ...form, failure, busy, writeMyself: () => void (busy || writeMyself()), ai };
 }
 
 export type IdeaWizard = ReturnType<typeof useIdeaWizard>;

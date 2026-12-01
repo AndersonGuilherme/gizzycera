@@ -5,6 +5,7 @@ export { previewStateAt, speechFromText, type CharacterPreviewProps, type Previe
 export { RigStill } from './RigStill.tsx';
 export { PropStill } from './PropStill.tsx';
 export { BackgroundStill } from './BackgroundStill.tsx';
+export { EmblemDrawing } from '../scenes/series/EmblemShape.tsx';
 export { VideoPreview, type VideoPreviewProps } from './VideoPreview.tsx';
 export { ScenePreview } from '../remotion/ScenePreview.tsx';
 export type { ScenePreviewProps } from '../remotion/previewScene.ts';

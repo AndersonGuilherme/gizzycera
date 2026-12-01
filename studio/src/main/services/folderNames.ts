@@ -1,4 +1,5 @@
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { SERIES_FOLDER } from '../../shared/series.ts';
 import type { ProjectDisk } from '../ports/ProjectDisk.ts';
 
 const LONGEST = 48;
@@ -14,13 +15,17 @@ export function slugOf(text: string): string {
 
 type Place = Readonly<{ parent: string; name: string }>;
 
+// The folder the series are kept in is never a project's, even before there is one.
+const RESERVED: readonly string[] = [SERIES_FOLDER];
+
 async function firstFree(disk: ProjectDisk, { parent, name }: Place, attempt: number): Promise<string> {
-  const folder = join(parent, attempt === 1 ? name : `${name}-${attempt}`);
-  if (!(await disk.exists(folder))) return folder;
+  const free = attempt === 1 ? name : `${name}-${attempt}`;
+  const folder = join(parent, free);
+  if (!RESERVED.includes(free) && !(await disk.exists(folder))) return folder;
   return firstFree(disk, { parent, name }, attempt + 1);
 }
 
-/** `<parent>/<name>`, or `<name>-2`, `<name>-3`... when that folder already exists: a new project never lands on another. */
+/** `<parent>/<name>`, or `<name>-2`, `<name>-3`... when that folder already exists (or is reserved): a new project never lands on another. */
 export function freeFolder(disk: ProjectDisk, parent: string, name: string): Promise<string> {
   return firstFree(disk, { parent, name }, 1);
 }

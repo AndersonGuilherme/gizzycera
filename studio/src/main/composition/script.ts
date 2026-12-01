@@ -18,6 +18,7 @@ import type { KeyService } from '../services/KeyService.ts';
 import { ProjectsService } from '../services/ProjectsService.ts';
 import { RevisionService } from '../services/RevisionService.ts';
 import { ScriptService } from '../services/ScriptService.ts';
+import { SeriesService } from '../services/SeriesService.ts';
 import type { SettingsService } from '../services/SettingsService.ts';
 import { OneRun } from '../services/textAiRuns.ts';
 import type { WindowSlot } from '../WindowSlot.ts';
@@ -39,7 +40,7 @@ function sendTo<Payload>(slot: WindowSlot<BrowserWindow>, event: string): (paylo
 }
 
 /** The home screen, the Idea and the Script stages (and the Script tab's AI), on core's script use cases. */
-export function scriptServicesOf(parts: Parts): Pick<Services, 'listing' | 'ideas' | 'script' | 'scriptAi' | 'drafts'> {
+export function scriptServicesOf(parts: Parts): Pick<Services, 'listing' | 'ideas' | 'script' | 'scriptAi' | 'drafts' | 'series'> {
   const { grants, settings, keys, slot, saves, rehearsal } = parts;
   const [core, disk, userData] = [new GizzyScriptCore({ rehearsal }), new DiskProjects(), app.getPath('userData')];
   const projectsFolder = async () => (await settings.get()).projectsFolder;
@@ -52,5 +53,5 @@ export function scriptServicesOf(parts: Parts): Pick<Services, 'listing' | 'idea
   const runs = new OneRun((path) => drafts.remember(path)); // one text AI run at a time: the wizard's or the Script tab's
   const ideas = new IdeaService({ ...ai, ...folders, portraitsFolder: join(userData, 'portraits') }, runs);
   const scriptAi = new RevisionService({ ...ai, grants, projectsFolder }, runs);
-  return { listing, ideas, script: new ScriptService({ core, disk, grants, saves }), scriptAi, drafts };
+  return { listing, ideas, script: new ScriptService({ core, disk, grants, saves }), scriptAi, drafts, series: new SeriesService({ disk, projectsFolder }) };
 }

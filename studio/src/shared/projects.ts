@@ -1,6 +1,7 @@
 // The projects of the home screen and the new-project wizard (the Idea stage). Plain types and constants.
 import type { Aspect } from './contract.ts';
 import type { InterfaceLanguage } from './i18n/translate.ts';
+import type { EpisodeMode } from './series.ts';
 
 /** Core's stages of a project (P4), in order, and the state of each. */
 export const STAGES = ['idea', 'script', 'cast', 'scenarios', 'voices', 'video'] as const;
@@ -37,7 +38,8 @@ export type VideoLanguage = InterfaceLanguage;
 /**
  * What the wizard asks (core's idea.json): `cast` are preset ids, `scenes` vector backgrounds or scene presets.
  * `viewers`: who watches, written to project.json `audience` (never to idea.json; `audience` here is the free text the
- * text AI writes for).
+ * text AI writes for). `series`: the id of a series of the projects folder, written to project.json as its path (never
+ * to idea.json); `episode`: a long episode in parts, written whole or part by part (idea.json).
  */
 export type IdeaFields = Readonly<{
   format: Format;
@@ -50,6 +52,8 @@ export type IdeaFields = Readonly<{
   cast?: readonly string[];
   scenes?: readonly string[];
   viewers?: Audience;
+  series?: string;
+  episode?: Readonly<{ mode: EpisodeMode }>;
 }>;
 
 /** The limits core's Idea checks; the wizard shows them and the main process refuses anything outside. */

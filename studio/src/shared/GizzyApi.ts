@@ -1,6 +1,7 @@
 import type { KeyCheck, KeyProvider, KeysStatus, KeyStorage } from './accounts.ts';
 import type { Aspect, RenderCut, RenderedFiles, RenderJobStatus, RenderProgress, Result } from './contract.ts';
 import type { EpisodeDocument } from './episode.ts';
+import type { SeriesEntry, SeriesJson } from './series.ts';
 import type { FolderSource, Settings, SettingsPatch, TourId } from './settings.ts';
 import type { GpuStatus, ModelsStatus, SetupTask, TaskProgress } from './setup.ts';
 import type { GeneratedScript, IdeaFields, Portraits, Presets, ProjectListing, ScriptEstimate, ScriptProgress } from './projects.ts';
@@ -82,6 +83,11 @@ export type GizzyApi = MediaApi & Readonly<{
     read(folder: string): Reply<EpisodeDocument | null>;
     publish(folder: string, part: number): Reply<EpisodeDocument>;
     save(folder: string, episode: unknown): Reply<true>;
+  }>;
+  /** The series of the projects folder: listed by name; a save without an id makes a new one (core checks it). */
+  series: Readonly<{
+    list(): Reply<readonly SeriesEntry[]>;
+    save(series: SeriesJson, id?: string): Reply<SeriesEntry>;
   }>;
   /** The music pack for a project and the person's own file, copied into the project. */
   music: Readonly<{

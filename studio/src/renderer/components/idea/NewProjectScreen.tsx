@@ -9,6 +9,8 @@ import { GenerateDialog } from './GenerateDialog.tsx';
 import { IdeaActions } from './IdeaActions.tsx';
 import { IdeaForm } from './IdeaForm.tsx';
 import { ScenePicker } from './ScenePicker.tsx';
+import { EpisodeModeChoice } from './EpisodeModeChoice.tsx';
+import { SeriesPicker } from './SeriesPicker.tsx';
 
 type Props = Readonly<{ api: GizzyApi; onCreated: (folder: string) => void; onCancel: () => void }>;
 
@@ -34,9 +36,11 @@ export function NewProjectScreen({ api, onCreated, onCancel }: Props) {
   return (
     <main className="board idea-board" data-testid="new-project">
       <Top onCancel={onCancel} />
+      <SeriesPicker api={api} wizard={wizard} />
       <IdeaForm draft={draft} change={change} problems={problems} />
       <CastPicker draft={draft} change={change} presets={wizard.presets} portraits={wizard.portraits} invalid={problems.includes('cast')} />
       <ScenePicker draft={draft} change={change} presets={wizard.presets} />
+      <EpisodeModeChoice draft={draft} change={change} />
       {wizard.failure && <FailurePanel failure={wizard.failure} />}
       <IdeaActions ready={problems.length === 0 && !wizard.busy} provider={settings.providers.text} onWrite={wizard.writeMyself} onGenerate={wizard.ai.estimate} />
       <GenerateDialog ai={wizard.ai} />

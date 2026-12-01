@@ -3,6 +3,7 @@ import { ASPECTS } from '../../shared/contract.ts';
 import { AUDIENCES, FORMATS, IDEA_LIMITS } from '../../shared/projects.ts';
 import type { ScriptJson } from '../../shared/script.ts';
 import { INTERFACE_LANGUAGES } from '../../shared/settings.ts';
+import { EPISODE_MODES, SERIES_ID } from '../../shared/series.ts';
 import { REVISION_KINDS, REVISION_LIMITS, type RevisionRequest } from '../../shared/scriptAi.ts';
 import { translate } from '../text.ts';
 
@@ -23,6 +24,9 @@ export const IDEA_REQUEST = z.object({
     cast: z.array(plainName).max(12).optional(),
     scenes: z.array(plainName).max(12).optional(),
     viewers: z.enum(AUDIENCES).optional(),
+    // A series of the projects folder by its id (never a path: the main process makes the path).
+    series: z.string().regex(SERIES_ID).optional(),
+    episode: z.object({ mode: z.enum(EPISODE_MODES) }).strict().optional(),
   }).strict(),
 }).strict();
 

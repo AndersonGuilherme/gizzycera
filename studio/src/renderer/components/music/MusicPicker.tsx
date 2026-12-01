@@ -11,9 +11,10 @@ import { VolumeSlider } from './VolumeSlider.tsx';
 
 /**
  * `unset`: what no choice means here, the audience's default (the project) or the music already playing (a line);
- * `audience`: the project's, when the screen knows it (a change asks for the pack again).
+ * `audience`: the project's, when the screen knows it (a change asks for the pack again); `own` false: no own file (a
+ * series has no project folder to copy it into).
  */
-type Props = Readonly<{ api: GizzyApi; folder: string; value: Choice; onChange: (choice: Choice) => void; unset: 'default' | 'keep'; audience?: Audience; testId: string }>;
+type Props = Readonly<{ api: GizzyApi; folder: string; value: Choice; onChange: (choice: Choice) => void; unset: 'default' | 'keep'; audience?: Audience; own?: boolean; testId: string }>;
 type Loaded = Props & Readonly<{ catalog: MusicCatalog }>;
 
 const isUnset = (value: Choice) => value === undefined || (value !== false && value.track === undefined && value.file === undefined);
@@ -32,7 +33,7 @@ function Choices(props: Loaded) {
     <div className="music-choices">
       <button type="button" className="chalk-button small quiet" aria-pressed={isUnset(value)} data-testid={`${testId}-unset`} onClick={() => onChange(value === false ? undefined : withVolume(undefined, volumeShown(value)))}>{unsetLabel(props, translate)}</button>
       <button type="button" className="chalk-button small quiet" aria-pressed={value === false} data-testid={`${testId}-none`} onClick={() => onChange(false)}>{translate('music.none')}</button>
-      <OwnMusicButton api={api} folder={folder} pressed={value !== false && value?.file !== undefined} testId={testId} onFile={(file) => onChange(withFile(value, file))} />
+      {props.own !== false && <OwnMusicButton api={api} folder={folder} pressed={value !== false && value?.file !== undefined} testId={testId} onFile={(file) => onChange(withFile(value, file))} />}
     </div>
   );
 }

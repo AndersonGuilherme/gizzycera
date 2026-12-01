@@ -1,4 +1,5 @@
 import type { IdeaFields } from '../../../shared/projects.ts';
+import { withWholeEpisode } from './rehearsalWhole.ts';
 
 // The rehearsal script's texts, in the language of the idea.
 const TEXTS = {
@@ -24,7 +25,8 @@ function sceneOf(idea: IdeaFields, stage: readonly string[]): Line {
 
 /**
  * The answer a pretend text AI gives in rehearsal mode (`GIZZY_STUDIO_REHEARSAL=1`): a short valid script for the idea,
- * with its chosen cast and a narrator. `broken` gives a pose that does not exist, which core sends back for repair.
+ * with its chosen cast and a narrator (and, for a whole episode, its blocks). `broken` gives a pose that does not
+ * exist, which core sends back for repair.
  */
 export function rehearsalAnswer(idea: IdeaFields, broken: boolean): unknown {
   const texts = TEXTS[idea.language];
@@ -34,5 +36,5 @@ export function rehearsalAnswer(idea: IdeaFields, broken: boolean): unknown {
   const lines: Line[] = texts.lines.map((text, index) => ({ id: `0${index + 1}`, chapter: index === 0 ? 1 : 2, speaker: speakers[index], text }));
   const script = [{ ...lines[0], scene: sceneOf(idea, stage) }, { ...lines[1], pose: broken ? 'dance' : 'explain', beats: [{ expression: 'surprised' }] }, lines[2]];
   const narrator = { id: 'narrator', name: texts.narrator, voice: { id: 'ryan', style: texts.style }, defaultExpression: 'neutral' };
-  return { project: { title: idea.theme.slice(0, 60) }, cast: [...cast, narrator], script: { chapters: texts.chapters, lines: script } };
+  return withWholeEpisode(idea, { project: { title: idea.theme.slice(0, 60) }, cast: [...cast, narrator], script: { chapters: texts.chapters, lines: script } });
 }

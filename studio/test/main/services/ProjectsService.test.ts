@@ -50,6 +50,11 @@ test('a project whose project.json is broken is still listed, with the problem; 
   assert.deepEqual(listing!.stages, []);
 });
 
+test('a project never takes the folder the series are kept in, even before there is one', async () => {
+  const { service } = setup();
+  assert.equal(await service.newFolder('Séries'), `${ROOT}/series-2`);
+});
+
 test('a new project gets a free folder named after the theme, made at once (reserved), and core starts it there', async () => {
   const { disk, core, service } = setup();
   disk.put(`${ROOT}/e-se-os-gatos-falassem`, 'project.json', PROFILE);

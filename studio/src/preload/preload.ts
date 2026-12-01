@@ -68,6 +68,10 @@ const gizzy: GizzyApi = {
     copyCaptions: (folder, aspect) => call('video.copyCaptions', { folder, aspect }),
     exportCaptions: (folder, aspect) => call('video.exportCaptions', { folder, aspect }),
   },
+  series: {
+    list: () => call('series.list', {}),
+    save: (series, id) => call('series.save', id === undefined ? { series } : { id, series }),
+  },
   episode: {
     read: (folder) => call('episode.read', { folder }),
     publish: (folder, part) => call('episode.publish', { folder, part }),

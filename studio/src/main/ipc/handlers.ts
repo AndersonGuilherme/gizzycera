@@ -14,6 +14,7 @@ import type { VoiceService } from '../services/media/VoiceService.ts';
 import type { VideoService } from '../services/video/VideoService.ts';
 import type { MusicService } from '../services/music/MusicService.ts';
 import type { EpisodeService } from '../services/EpisodeService.ts';
+import type { SeriesService } from '../services/SeriesService.ts';
 import type { FolderGrants } from '../services/FolderGrants.ts';
 import type { ServedFolders } from '../services/media/ServedFolders.ts';
 import { FolderJobs } from '../services/FolderJobs.ts';
@@ -22,6 +23,7 @@ import { mediaHandlers } from './mediaHandlers.ts';
 import { projectHandlers, scriptAiHandlers, scriptHandlers } from './projectHandlers.ts';
 import { videoHandlers } from './videoHandlers.ts';
 import { episodeHandlers } from './episodeHandlers.ts';
+import { seriesHandlers } from './seriesHandlers.ts';
 import type { Handlers } from './registry.ts';
 
 export type Services = Readonly<{
@@ -39,6 +41,8 @@ export type Services = Readonly<{
   music: MusicService;
   /** The episode panel: the parts of a long video, published or changed since. */
   episode: EpisodeService;
+  /** The series of the projects folder: the new-project wizard picks, makes and edits them. */
+  series: SeriesService;
   keys: KeyService;
   settings: SettingsService;
   setup: SetupService;
@@ -61,6 +65,7 @@ export function handlersOf(services: Services): Handlers {
     ...scriptAiHandlers(services.scriptAi, services.drafts),
     ...videoHandlers(video, services.videoStage, services.music),
     ...episodeHandlers(services.episode),
+    ...seriesHandlers(services.series),
     ...keyHandlers(keys),
     ...settingsHandlers(settings),
     'gpu.status': () => setup.gpu(),

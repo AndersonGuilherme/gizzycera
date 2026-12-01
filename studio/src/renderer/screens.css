@@ -167,3 +167,15 @@ input.seconds { width: 90px; flex: none; }
 .project-grid { grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); }
 .stage-bar.compact { flex-wrap: nowrap; gap: 3px; }
 .stage-bar.compact .stage { padding: 2px 7px 2px 3px; }
+
+/* The series of the new-project wizard: the picker, and its editor (a tall dialog that scrolls inside). */
+.series-choice { align-items: flex-end; }
+#root .dialog:has(.series-editor) { width: min(760px, 100%); }
+.series-editor { display: flex; flex-direction: column; gap: 14px; max-height: min(64vh, 640px); overflow-y: auto; padding-right: 6px; }
+.series-colors { display: flex; flex-wrap: wrap; gap: 14px; }
+.series-color input[type="color"] { width: 56px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
+.series-swatch { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 8px 0; padding: 12px 18px; border-radius: 12px; overflow: hidden; font-size: 18px; }
+.series-swatch-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; }
+.series-gauges { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.series-gauge { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); }
+.series-gauge-max input { width: 96px; }
