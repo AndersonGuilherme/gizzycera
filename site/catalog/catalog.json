@@ -1944,7 +1944,7 @@
       "gold": "#e7bc73",
       "mint": "#87b5a4"
     },
-    "size": 0.1,
+    "size": 0.18,
     "thumb": "thumbs/prop/festival-ribbon.webp?v=a2272b9d60"
   },
   {
@@ -2717,7 +2717,7 @@
       "string": "#e7d9be"
     },
     "size": 0.45,
-    "thumb": "thumbs/prop/kite-line.webp?v=7a6d3a5711"
+    "thumb": "thumbs/prop/kite-line.webp?v=acb38ebc9d"
   },
   {
     "kind": "prop",
@@ -2844,6 +2844,44 @@
     },
     "size": 0.4,
     "thumb": "thumbs/prop/pinwheel.webp?v=d1cc8bdffd"
+  },
+  {
+    "kind": "prop",
+    "id": "string-tangle",
+    "names": {
+      "pt-BR": "linhas emboladas",
+      "en": "tangled strings"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "linha",
+        "nó",
+        "emaranhado",
+        "pipa"
+      ],
+      "en": [
+        "string",
+        "knot",
+        "tangle",
+        "kite"
+      ]
+    },
+    "motions": [
+      "sway"
+    ],
+    "colors": [
+      "string"
+    ],
+    "palette": {
+      "string": "#e7d9be"
+    },
+    "size": 0.55,
+    "thumb": "thumbs/prop/string-tangle.webp?v=214c60196a"
   },
   {
     "kind": "prop",
