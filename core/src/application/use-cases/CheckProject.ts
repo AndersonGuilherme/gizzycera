@@ -27,7 +27,8 @@ import { darkScreenRule } from './check/darkScreenRule.ts';
 import { insertDrawingRule, insertLayoutRule } from './check/insertRules.ts';
 import { documentFitRule } from './check/documentRules.ts';
 import { performedLineRule } from './check/performedLineRules.ts';
-import { episodeBlocksRule, outsideLinesRule, partChangedRule, partLengthRule, partStartRule } from './check/episodeRules.ts';
+import { episodeBlocksRule, outsideLinesRule, partChangedRule, partLengthRuleWith, partStartRule } from './check/episodeRules.ts';
+import type { VoiceSeconds } from './episode/voiceSeconds.ts';
 import { cutsOffWarningRule, shotErrorRule, shotWarningRule } from './check/shotRules.ts';
 import { cameraPaceRule, gentleShakeRule, shakeAndMoveRule, shakeRepeatRule, shakeStrengthRule } from './check/motionRules.ts';
 
@@ -37,7 +38,8 @@ export type { CheckReport, Problem } from './check/CheckRule.ts';
  * `rigs`: where each character draws, how high it reaches and whether it has hands; `library`: the props and animals a
  * scene may place; `music`: the music pack (without it, the music settings are not checked).
  */
-type Dependencies = LayoutDependencies & Readonly<{ rigs: RigCatalog; library: SceneLibrary; music?: MusicLibrary }>;
+/** `measured`: the recorded seconds of each voiced line, so the part length is judged by the real voices (absent: estimated). */
+type Dependencies = LayoutDependencies & Readonly<{ rigs: RigCatalog; library: SceneLibrary; music?: MusicLibrary; measured?: VoiceSeconds }>;
 type Rules = Readonly<Record<'projectErrors' | 'projectWarnings', readonly ProjectRule[]> & Record<'lineErrors' | 'lineWarnings', readonly LineRule[]>>;
 
 function chapterNumber(line: Line): number {
@@ -75,7 +77,7 @@ export class CheckProject {
       projectWarnings: [
         presenterFrameRule(rigs), presenterCoverRule(dependencies), storyOpeningRule, shakeAndMoveRule, cameraPaceRule, moveComfortRule(stage), pathPeakRule(stage), waitingTargetRule,
         handlingBeforeEntranceRule, cutsOffWarningRule, ...musicRules.warnings, contactWarningRule, contactTimingWarnings(stage),
-        partLengthRule, partChangedRule, episodeBlocksRule, outsideLinesRule, crowdBeatRule,
+        partLengthRuleWith(dependencies.measured), partChangedRule, episodeBlocksRule, outsideLinesRule, crowdBeatRule,
       ],
       lineWarnings: [scenarioFrameRule(rigs), scenarioCoverRule(dependencies), gentleShakeRule, elementCoverRule(dependencies), elementFrameRule(stage), heldPropRule(stage), contactTextCoverRule(dependencies), shotWarningRule(dependencies), performedLineRule,
         insertLayoutRule({ dependencies, library }), documentFitRule(library), darkScreenRule],

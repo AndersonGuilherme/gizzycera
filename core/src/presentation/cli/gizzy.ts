@@ -5,7 +5,7 @@ import { basename, extname, join, resolve } from 'node:path';
 import type { Progress } from '../../application/use-cases/GenerateVoices.ts';
 import type { Problem } from '../../application/use-cases/CheckProject.ts';
 import type { VideoProps } from '../../domain/timeline/VideoProps.ts';
-import { buildTimeline, characterSheet, checkProject, generateVoices, produceVideo, projectRepository, renderVideo } from './composition.ts';
+import { buildTimeline, characterSheet, checkProject, generateVoices, produceVideo, projectRepository, renderVideo, voiceSecondsIn } from './composition.ts';
 import { catalogCommand } from './commands/catalogCommand.ts';
 import { convertCommand } from './commands/convertCommand.ts';
 import { episodeCommand } from './commands/episodeCommand.ts';
@@ -54,8 +54,9 @@ async function voice([folder]: readonly string[]): Promise<void> {
 }
 
 async function check([folder]: readonly string[]): Promise<void> {
-  const project = await projectRepository().load(folderOf(folder, 'check'));
-  const { errors, warnings } = checkProject().run(project);
+  const path = folderOf(folder, 'check');
+  const project = await projectRepository().load(path);
+  const { errors, warnings } = checkProject(await voiceSecondsIn(path, project)).run(project);
   errors.forEach((error) => console.log(problemLine('ERRO', error)));
   warnings.forEach((warning) => console.log(problemLine('AVISO', warning)));
   console.log(`${errors.length} erro(s), ${warnings.length} aviso(s)`);

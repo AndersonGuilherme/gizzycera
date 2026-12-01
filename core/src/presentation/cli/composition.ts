@@ -1,6 +1,7 @@
 // Single composition point: only here (and in composition/, its parts) are the adapters created with `new`.
 import { fileURLToPath } from 'node:url';
 import { BuildTimeline } from '../../application/use-cases/BuildTimeline.ts';
+import { voiceSecondsOf, type VoiceSeconds } from '../../application/use-cases/episode/voiceSeconds.ts';
 import { ProduceVideo } from '../../application/use-cases/ProduceVideo.ts';
 import { RenderVideo } from '../../application/use-cases/RenderVideo.ts';
 import { GenerateVoices } from '../../application/use-cases/GenerateVoices.ts';
@@ -65,10 +66,14 @@ export const musicLibrary = (): MusicLibrary => (music ??= new DiskMusicLibrary(
 /** The folder of the music pack's tracks, which the Studio's preview plays from. */
 export const musicFolder = (): string => MUSIC_FOLDER;
 
-export function checkProject(): CheckProject {
+/** `measured`: the recorded seconds of the voiced lines (`voiceSecondsIn`), so the part length uses the real voices. */
+export function checkProject(measured?: VoiceSeconds): CheckProject {
   const rigs = new RigCatalogFromRegistry(rigRegistry);
-  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: SCENE_LIBRARY, music: musicLibrary() });
+  return new CheckProject({ layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs, library: SCENE_LIBRARY, music: musicLibrary(), measured });
 }
+
+/** The recorded seconds of the project's voiced lines, from its folder's voices. */
+export const voiceSecondsIn = (folder: string, project: Project): Promise<VoiceSeconds> => voiceSecondsOf(project, new DiskVoiceStore(folder));
 
 export function buildTimeline(folder: string): BuildTimeline {
   const shots = { layouts: createLayoutRegistry(), captions: CAPTION_LAYOUTS, rigs: new RigCatalogFromRegistry(rigRegistry), library: SCENE_LIBRARY };
