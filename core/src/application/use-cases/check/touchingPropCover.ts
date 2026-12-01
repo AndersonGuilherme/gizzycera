@@ -56,7 +56,7 @@ function onEyes(judged: Judged, element: ElementBox, touched: Readonly<{ id: str
   const [face, at] = [found?.body.face, found?.body.anchor(touched.anchor as Parameters<FigureBody['anchor']>[0])];
   const head = at && tipBox(judged, element, { x: at.x + found!.shift.x, y: at.y + found!.shift.y });
   if (face === undefined || head === undefined) return false;
-  return Box.of('olhos', moved({ ...face, height: face.height * EYES }, found!.shift)).overlaps(Box.of(element.box.label, head));
+  return Box.of('olhos', moved({ ...face, height: face.height * EYES }, found!.shift)).overlaps(Box.of(element.cover.label, head));
 }
 
 /**
@@ -66,6 +66,6 @@ function onEyes(judged: Judged, element: ElementBox, touched: Readonly<{ id: str
 export function touchCovers(judged: Judged): Covers {
   return (element, { id, head }) => {
     const anchor = touchedAnchor(judged, element, id);
-    return anchor === undefined ? head.overlaps(element.box) : onEyes(judged, element, { id, anchor });
+    return anchor === undefined ? head.overlaps(element.cover) : onEyes(judged, element, { id, anchor });
   };
 }

@@ -7,12 +7,11 @@ import { AnimalFace } from '../animals/AnimalFace.tsx';
 import { outlineOf, Part, Shade } from '../animals/AnimalParts.tsx';
 import { shade } from '../svg.ts';
 import type { QuadrupedLook } from './parameters.ts';
+import { FAR_LEGS } from './quadrupedReach.ts';
 
 type LookProps = Readonly<{ look: QuadrupedLook }>;
 
 const INSIDE = '#4a1119';
-// Where the far legs stand, from the near ones: a little behind and higher, so they peek out behind the near legs.
-const FAR = { x: -16, y: -4 } as const;
 
 const lineOf = (look: QuadrupedLook) => shade(look.colors.coat, -0.62);
 
@@ -22,7 +21,7 @@ const Marks: FC<LookProps> = ({ look }) => <g fill={look.colors.accent}>{look.de
 type LegProps = LookProps & Readonly<{ path: string; joint: Point; angle: number; part: string; far: boolean }>;
 
 const Leg: FC<LegProps> = ({ look, path, joint, angle, part, far }) => {
-  const [x, y] = far ? [joint.x + FAR.x, joint.y + FAR.y] : [joint.x, joint.y];
+  const [x, y] = far ? [joint.x + FAR_LEGS.x, joint.y + FAR_LEGS.y] : [joint.x, joint.y];
   const fill = far ? shade(look.colors.coat, -0.22) : look.colors.coat;
   return <g transform={`translate(${x} ${y}) rotate(${angle})`}><Part look={look} path={path} part={part} fill={fill} /></g>;
 };

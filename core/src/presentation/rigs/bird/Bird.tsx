@@ -5,6 +5,7 @@ import { gaitStyleOf } from '../../../domain/character/gait/Gait.ts';
 import { FEET, motionOf, VIEW_BOX } from '../animals/animalLook.ts';
 import type { RigProps } from '../RigModel.ts';
 import { birdPoseAt, isFlying, wingsOf } from './birdPoses.ts';
+import { TUCK } from './birdReach.ts';
 import { Head, Legs, Tail, Torso, Wing } from './BirdBody.tsx';
 import { birdLookOf, type BirdLook } from './parameters.ts';
 
@@ -12,8 +13,6 @@ import { birdLookOf, type BirdLook } from './parameters.ts';
 const SHADOW = { width: 58, height: 7, perUnit: 0.025 } as const;
 // A near wing turned further forward than this comes out in front of the head (pointing, covering the beak).
 const FORWARD = -60;
-// How far the legs swing back, tucked, in flight.
-const TUCK = 60;
 
 type BodyProps = Readonly<{ look: BirdLook; pose: BirdPose; state: CharacterState; flying: boolean }>;
 

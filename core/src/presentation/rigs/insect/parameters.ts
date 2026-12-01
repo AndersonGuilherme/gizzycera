@@ -6,6 +6,7 @@ import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
 import type { RigBody } from '../../../domain/character/BodyAnchors.ts';
 import { insectStill } from './insectPoses.ts';
 import { animalBody } from '../animals/animalBodies.ts';
+import { cornersOf, extentOf, rectangleAround, type Extent } from '../animals/drawnBounds.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { BUTTERFLY } from './designs/butterfly.ts';
 import type { InsectDesign } from './designs/InsectDesign.ts';
@@ -24,23 +25,22 @@ const MOMENTS = [
 
 const designOf = (animal: string): InsectDesign => DESIGNS[animal] ?? BUTTERFLY;
 
-type Reach = Readonly<{ top: number; bottom: number }>;
-
-// The highest and lowest the drawing reaches in any pose and moment: the raised wings, the antennae, the hind wings.
-function reachOf(design: InsectDesign): Reach {
-  return POSES.flatMap((pose) => MOMENTS.map(({ motion, seconds }) => drawnPoints(design, insectPoseAt(pose, motion, { seconds }))))
-    .reduce((sofar, points) => points.reduce(({ top, bottom }, { y }) => ({ top: Math.min(top, y), bottom: Math.max(bottom, y) }), sofar), { top: Infinity, bottom: -Infinity });
+// How far the drawing reaches in any pose and moment: the raised and opened wings, the antennae, the hind wings.
+function reachOf(design: InsectDesign): Extent {
+  return extentOf(POSES.flatMap((pose) => MOMENTS.map(({ motion, seconds }) => drawnPoints(design, insectPoseAt(pose, motion, { seconds })))));
 }
 
-const REACH = new Map<InsectDesign, Reach>();
+const REACH = new Map<InsectDesign, Extent>();
 const reach = (design: InsectDesign) => REACH.get(design) ?? REACH.set(design, reachOf(design)).get(design)!;
 const chalkWidthOf = (design: InsectDesign) => CHALK_WIDTH * design.lineScale;
 
-// It hovers: its drawing ends at its lowest point, well above its ground point.
+// It hovers: its drawing ends at its lowest point, well above its ground point; it covers what it draws there, its head box
+// included.
 function stanceOfInsect(animal: string): StanceData {
   const design = designOf(animal);
-  const { top, bottom } = reach(design);
-  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: top - chalkWidthOf(design), bottom: bottom + chalkWidthOf(design) };
+  const [drawn, chalk] = [reach(design), chalkWidthOf(design)];
+  const cover = rectangleAround(extentOf([cornersOf(design.headBox)], drawn), chalk);
+  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: drawn.top - chalk, bottom: drawn.bottom + chalk, cover };
 }
 
 /** Where a touch lands: the whole body tilts around its centre and rises or sinks. */

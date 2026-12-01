@@ -2,6 +2,7 @@ import { POSES } from '../../../domain/cast/PoseAndExpression.ts';
 import { BIRD_GAITS } from '../../../domain/character/gait/BirdGait.ts';
 import { AUTO } from '../../../domain/character/Palette.ts';
 import { Silhouette } from '../../../domain/drawing/Silhouette.ts';
+import type { Rectangle } from '../../../domain/layout/Box.ts';
 import type { StanceData } from '../../../domain/scenario/Stance.ts';
 import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
 import type { RigBody } from '../../../domain/character/BodyAnchors.ts';
@@ -9,6 +10,8 @@ import { birdStill } from './birdPoses.ts';
 import { animalBody } from '../animals/animalBodies.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { birdPoseAt, isFlying, wingsOf } from './birdPoses.ts';
+import { rectangleAround } from '../animals/drawnBounds.ts';
+import { FAR_WING, reachOf as drawnReach } from './birdReach.ts';
 import type { BirdDesign } from './designs/BirdDesign.ts';
 import { BIRD } from './designs/bird.ts';
 
@@ -16,8 +19,7 @@ const DESIGNS: Readonly<Record<string, BirdDesign>> = { bird: BIRD };
 const BIRDS = Object.keys(DESIGNS);
 const DEFAULT_BIRD = BIRDS[0]!;
 
-/** Where the far wing turns from, against the near one: a little behind and higher, so it shows above the back. */
-export const FAR_WING = { x: -12, y: -6 } as const;
+export { FAR_WING } from './birdReach.ts';
 // One second of each gait, every 1/30 s: enough to meet every wing turn and lift a bird can show.
 const SAMPLES = Array.from({ length: 30 }, (_empty, index) => index / 30);
 const MOTIONS = [undefined, 'hop', 'fly'] as const;
@@ -47,9 +49,13 @@ function reachOf(design: BirdDesign): number {
 const REACH = new Map<BirdDesign, number>();
 const reach = (design: BirdDesign) => REACH.get(design) ?? REACH.set(design, reachOf(design)).get(design)!;
 
+const COVERS = new Map<BirdDesign, Rectangle>();
+// All it draws in any pose and gait moment, with the chalk (worked out once per design).
+const coverOf = (design: BirdDesign): Rectangle => COVERS.get(design) ?? COVERS.set(design, rectangleAround(drawnReach(design), CHALK_WIDTH)).get(design)!;
+
 function stanceOfBird(animal: string): StanceData {
   const design = designOf(animal);
-  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: reach(design) - CHALK_WIDTH };
+  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: reach(design) - CHALK_WIDTH, cover: coverOf(design) };
 }
 
 /** Where a touch lands: the head turns at the neck, the whole body crouches or springs. */

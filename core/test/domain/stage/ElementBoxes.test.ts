@@ -38,6 +38,20 @@ test("an animal's box is its rig's stance on its spot; without a stance it has n
   assert.deepEqual(ElementBoxes.of(viewOf([], [extra]), new FakeSceneLibrary()), []);
 });
 
+test("an animal's cover is its rig's drawn bounds on its spot (what hides a face or a text); its box, the shot's subject, stays the stance", () => {
+  const extra: PlacedExtra = { id: 'fly', animal: 'cat', spot: { character: 'fly', x: 300, y: 900, height: 100, side: 1 }, colors: {}, moving: false };
+  const stance = { viewBox: { x: 0, y: 0, width: 100, height: 100 }, feet: { x: 50, y: 100 }, bottom: 70, cover: { x: 40, y: 20, width: 30, height: 50 } };
+  const [fly] = ElementBoxes.of(viewOf([], [extra]), new FakeSceneLibrary(), () => stance);
+  assert.equal(fly!.cover.label, 'animal fly');
+  assert.deepEqual(rectangle(fly!.cover), { x: 290, y: 820, width: 30, height: 50 });
+  assert.deepEqual(rectangle(fly!.box), { x: 250, y: 800, width: 100, height: 70 });
+});
+
+test("a prop's cover is its box", () => {
+  const [umbrella] = ElementBoxes.of(viewOf([placed('umbrella')]), new FakeSceneLibrary());
+  assert.deepEqual(rectangle(umbrella!.cover), rectangle(umbrella!.box));
+});
+
 test('a prop with a declared cover is judged by that cover only (an umbrella by its canopy, not its shaft)', () => {
   const [umbrella] = ElementBoxes.of(viewOf([placed('umbrella', { heldBy: 'nina' })]), new FakeSceneLibrary());
   assert.deepEqual(rectangle(umbrella!.box), { x: 400, y: 600, width: 200, height: 60 });

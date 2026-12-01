@@ -6,6 +6,7 @@ import type { RigDefinition, ValidatedParameters } from '../RigModel.ts';
 import type { RigBody } from '../../../domain/character/BodyAnchors.ts';
 import { swimmerStill } from './swimmerPoses.ts';
 import { animalBody } from '../animals/animalBodies.ts';
+import { cornersOf, extentOf, rectangleAround, type Extent } from '../animals/drawnBounds.ts';
 import { animalColorsOf, CHALK_WIDTH, FEET, VIEW_BOX, type AnimalColors } from '../animals/animalLook.ts';
 import { FISH } from './designs/fish.ts';
 import type { SwimmerDesign } from './designs/SwimmerDesign.ts';
@@ -21,23 +22,22 @@ const SAMPLES = Array.from({ length: 36 }, (_empty, index) => index / 30);
 
 const designOf = (animal: string): SwimmerDesign => DESIGNS[animal] ?? FISH;
 
-type Reach = Readonly<{ top: number; bottom: number }>;
-
-// The highest and lowest the drawing reaches in any pose and swim moment: a raised side fin, the back fin or the head;
-// the belly fin, the tail.
-function reachOf(design: SwimmerDesign): Reach {
-  return POSES.flatMap((pose) => SAMPLES.map((seconds) => drawnPoints(design, swimmerPoseAt(pose, { seconds }))))
-    .reduce((sofar, points) => points.reduce(({ top, bottom }, { y }) => ({ top: Math.min(top, y), bottom: Math.max(bottom, y) }), sofar), { top: Infinity, bottom: -Infinity });
+// How far the drawing reaches in any pose and swim moment: a raised side fin, the back fin or the head; the belly fin,
+// the tail.
+function reachOf(design: SwimmerDesign): Extent {
+  return extentOf(POSES.flatMap((pose) => SAMPLES.map((seconds) => drawnPoints(design, swimmerPoseAt(pose, { seconds })))));
 }
 
-const REACH = new Map<SwimmerDesign, Reach>();
+const REACH = new Map<SwimmerDesign, Extent>();
 const reach = (design: SwimmerDesign) => REACH.get(design) ?? REACH.set(design, reachOf(design)).get(design)!;
 
-// It has no ground: its drawing ends at its lowest point, well above its ground point.
+// It has no ground: its drawing ends at its lowest point, well above its ground point; it covers what it draws there,
+// its head box included.
 function stanceOfSwimmer(animal: string): StanceData {
   const design = designOf(animal);
-  const { top, bottom } = reach(design);
-  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: top - CHALK_WIDTH, bottom: bottom + CHALK_WIDTH };
+  const drawn = reach(design);
+  const cover = rectangleAround(extentOf([cornersOf(design.headBox)], drawn), CHALK_WIDTH);
+  return { viewBox: VIEW_BOX, feet: FEET, head: design.headBox, top: drawn.top - CHALK_WIDTH, bottom: drawn.bottom + CHALK_WIDTH, cover };
 }
 
 /** Where a touch lands: the whole body tilts around its centre and rises or sinks. */

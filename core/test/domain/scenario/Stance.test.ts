@@ -62,3 +62,18 @@ test('a hovering figure (a butterfly, a fish) ends at its lowest point: no empty
   assert.equal(Stance.of({ viewBox, feet: { x: 50, y: 100 } }).bottomFor(spot), 1000, 'standing: the soles');
   assert.equal(Stance.of({ viewBox, feet: { x: 50, y: 100 } }).hovers(), false);
 });
+
+// A flyer drawn well above its ground point: the drawn bounds hang over the feet, off-centre to the right.
+const flyer = { viewBox, feet: { x: 50, y: 100 }, top: 40, bottom: 70, cover: { x: 40, y: 40, width: 30, height: 30 } };
+test('the cover is the drawn bounds on the spot: above the feet for a flyer, mirrored around them when it faces left', () => {
+  const right = Stance.of(flyer).coverFor(spot);
+  assert.deepEqual([right.x, right.y, right.width, right.height], [500 - 60, 640, 180, 180]);
+  assert.equal(right.label, 'personagem ana');
+  const left = Stance.of(flyer).coverFor({ ...spot, side: -1 });
+  assert.deepEqual([left.x, left.width], [500 - 120, 180]);
+});
+test('without drawn bounds the cover is the whole box', () => {
+  const stance = Stance.of({ viewBox, feet: { x: 50, y: 100 }, top: 40, bottom: 70 });
+  const [cover, box] = [stance.coverFor(spot), stance.boxFor(spot)];
+  assert.deepEqual([cover.x, cover.y, cover.width, cover.height], [box.x, box.y, box.width, box.height]);
+});

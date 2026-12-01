@@ -74,7 +74,7 @@ function framedCovers({ project, line }: PlacedLine, elements: readonly ElementB
   const framing = scene?.type === 'scenario' ? endFraming(scene) : undefined;
   if (framing === undefined) return [];
   const upper = texts.except(CAPTION_LABEL);
-  return elements.flatMap(({ box }) => upper.overlapping(framedBox(box, framing, project.aspect())).map((text) => `${text.label} cobre o ${box.label}`));
+  return elements.flatMap(({ cover }) => upper.overlapping(framedBox(cover, framing, project.aspect())).map((text) => `${text.label} cobre o ${cover.label}`));
 }
 
 
@@ -102,12 +102,12 @@ function headsUnder(element: ElementBox, heads: readonly Head[], order: readonly
 }
 
 function coveredHeads(elements: readonly ElementBox[], heads: readonly Head[], drawn: Readonly<{ order: readonly string[]; covers: Covers }>): string[] {
-  return elements.flatMap((element) => headsUnder(element, heads, drawn.order).filter((head) => drawn.covers(element, head)).map(({ id }) => `${element.box.label} cobre a cabeça de ${id}`));
+  return elements.flatMap((element) => headsUnder(element, heads, drawn.order).filter((head) => drawn.covers(element, head)).map(({ id }) => `${element.cover.label} cobre a cabeça de ${id}`));
 }
 
 /**
  * W2 for the stage: no caption, HUD or big text over a prop or an animal, and no front or held prop or animal over a
- * character's or an animal's head drawn before it, where a line that opens a scene or changes the stage leaves it.
+ * character's or an animal's head drawn before it (each measured by its `cover`: an animal as it is drawn), where a line that opens a scene or changes the stage leaves it.
  * Behind props never cover faces. A prop touching by its tip may cover the touched one's nose and mouth, not its eyes.
  */
 export function elementCoverRule(dependencies: LayoutDependencies & ElementDependencies): LineRule {
@@ -117,7 +117,7 @@ export function elementCoverRule(dependencies: LayoutDependencies & ElementDepen
     if (measured === undefined) return [];
     const elements = ElementBoxes.of(measured.view, dependencies.library, animalStances(dependencies.rigs));
     const texts = textsOr(dependencies, placed, measured.run.lines[0]!);
-    const covered = elements.flatMap(({ box }) => texts.overlapping(box).map((text) => `${text.label} cobre o ${box.label}`));
+    const covered = elements.flatMap(({ cover }) => texts.overlapping(cover).map((text) => `${text.label} cobre o ${cover.label}`));
     const spots = standingSpots(project, measured);
     const heads: Head[] = [...figuresOf(project, spots, dependencies.rigs), ...animalHeads(elements)];
     const drawn = { order: drawOrder(spots, measured.view), covers: touchCovers({ project, measured, facts: dependencies }) };

@@ -8,8 +8,10 @@ import type { Spot } from './Placement.ts';
  * point this character draws (a tall hat or a floating ghost may go above the view box), when the rig knows it; `head`
  * is the face and skull, without what goes above them (absent: the head of the standard frame); `bottom` is the lowest
  * point a figure that hovers draws (a butterfly, a fish: no legs, nothing down to its ground point; absent: it stands).
+ * `cover` is all the figure draws in any pose and moment, in rig units (an animal: far narrower than its view box, and a
+ * flyer's well above its ground point); absent: the whole box.
  */
-export type StanceData = Readonly<{ viewBox: Rectangle; feet: Point; top?: number; head?: Rectangle; bottom?: number }>;
+export type StanceData = Readonly<{ viewBox: Rectangle; feet: Point; top?: number; head?: Rectangle; bottom?: number; cover?: Rectangle }>;
 
 // The frame every rig shares (Gizzy's): a 520 × 630 view box, the soles at y 590 and a head 256 units wide (radius 128).
 const STANDARD: StanceData = { viewBox: { x: -60, y: -30, width: 520, height: 630 }, feet: { x: 200, y: 590 }, head: { x: 72, y: 37, width: 256, height: 256 } };
@@ -60,6 +62,14 @@ export class Stance {
     const scale = spot.height / viewBox.height;
     const highest = spot.y - (feet.y - top) * scale;
     return Box.of(`personagem ${spot.character}`, { ...rectangle, y: highest, height: this.bottomFor(spot) - highest });
+  }
+
+  /** What the figure draws on the spot, mirrored around the feet when it faces left: what can hide a face or a text. */
+  coverFor(spot: Spot): Box {
+    const { cover } = this.#data;
+    if (cover === undefined) return this.boxFor(spot);
+    const [near, far] = [this.pointFor(spot, cover), this.pointFor(spot, { x: cover.x + cover.width, y: cover.y + cover.height })];
+    return Box.of(`personagem ${spot.character}`, { x: Math.min(near.x, far.x), y: near.y, width: Math.abs(far.x - near.x), height: far.y - near.y });
   }
 
   /** Whether the figure hovers above its ground point (no legs): its drawing ends above the soles. */
