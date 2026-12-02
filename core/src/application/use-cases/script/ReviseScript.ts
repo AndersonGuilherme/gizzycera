@@ -3,7 +3,9 @@ import type { EpisodeJson } from '../../../domain/episode/episodeTypes.ts';
 import { Idea, type IdeaJson } from '../../../domain/idea/Idea.ts';
 import type { ScriptRevision } from '../../../domain/idea/ScriptRevision.ts';
 import type { Format } from '../../../domain/project/Project.ts';
+import { knowledgeKindOf } from '../../../domain/knowledge/KnowledgeKind.ts';
 import { Language } from '../../../domain/values/Language.ts';
+import type { KnowledgeBase } from '../../ports/KnowledgeBase.ts';
 import type { StoredProject } from '../../ports/ProjectFolder.ts';
 import type { MusicLibrary } from '../../ports/MusicLibrary.ts';
 import type { SceneLibrary } from '../../ports/SceneLibrary.ts';
@@ -20,10 +22,12 @@ import { revisedScript, scriptShapeOf, type Revised, type RevisionContext, type 
 import { readableProblems, requireLoadable } from './revisionProblems.ts';
 import { revisionRequest } from './revisionPrompt.ts';
 import { jsonText } from './scriptDraft.ts';
+import { knowledgeText } from './selfReviewStep.ts';
 import { ScriptGenerationError, shownProblems } from './ScriptGenerationError.ts';
 import { repairRequest } from './scriptPrompt.ts';
 
-type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; library: SceneLibrary; music: MusicLibrary }>;
+/** `knowledge`: the knowledge base the prompt carries (absent: none, as before it existed). */
+type Dependencies = Reviewers & Readonly<{ text: TextProvider; materials: ScriptMaterials; library: SceneLibrary; music: MusicLibrary; knowledge?: KnowledgeBase }>;
 /**
  * `script`: the script as the person is editing it (maybe not saved yet); `episode`: its episode.json as edited (the
  * saved one when absent; only a part or the blocks use it); `draftNear`: where a failed run's last answer goes
@@ -80,10 +84,11 @@ export class ReviseScript {
     const review = await this.#review(stored, { script: current, ...episodeEntry(episode) });
     requireLoadable(review, revision.kind(), current);
     const [language, audience] = [Language.of(String(stored.project.language)), audienceOf(stored.project.audience)];
-    const [guide, scenePresets] = await Promise.all([revisionGuide(materials, revision.kind(), { format: stored.project.format as Format, language, audience }), materials.scenePresets()]);
+    const place = { kind: knowledgeKindOf(stored.project.format as Format, audience), project: target.folder, series: stored.project.series as string | undefined };
+    const [guide, scenePresets, knowledge] = await Promise.all([revisionGuide(materials, revision.kind(), { format: stored.project.format as Format, language, audience }), materials.scenePresets(), knowledgeText(this.#dependencies.knowledge, place)]);
     const tracks = offeredTracks(music, audience);
     const offered = tracks.map(({ id }) => id);
-    const references = { guide, reference: materials.answerReference(offered), scenePresets, library: libraryReference(library, language), music: musicReference(tracks, audience, language) };
+    const references = { guide, reference: materials.answerReference(offered), scenePresets, library: libraryReference(library, language), music: musicReference(tracks, audience, language), ...(knowledge ? { knowledge } : {}) };
     const sources = { project: stored.project, cast: stored.cast, script: current, ...references, ...partSources(revision, current, episode) };
     const before = revision.kind() === 'whole' ? [] : review.check;
     return { request: revisionRequest(revision, idea ? { ...sources, idea } : sources), stored, current, ...episodeEntry(episode), before, offered };

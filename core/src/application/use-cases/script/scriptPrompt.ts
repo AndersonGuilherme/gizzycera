@@ -18,6 +18,8 @@ export type PromptMaterials = Readonly<{
   music: string;
   /** The long-episode guide, when the idea is an episode: it joins the format guide. */
   episodeGuide?: string;
+  /** The knowledge base's section for the project (see `knowledgeSection`); absent: the prompt has none. */
+  knowledge?: string;
 }>;
 
 const LANGUAGE_NAMES = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' } as const;
@@ -103,7 +105,8 @@ function guideSection(guide: string, episodeGuide?: string): string {
 
 /** The request for a script: the rules (system), then the idea, the format guide, the answer schema and the presets. */
 export function scriptRequest(idea: Idea, materials: PromptMaterials): TextRequest {
-  const sections = [ideaSection(idea), guideSection(materials.guide, materials.episodeGuide), answerSection(idea, materials.reference), librarySection(idea, materials)];
+  const knowledge = materials.knowledge === undefined ? [] : [materials.knowledge];
+  const sections = [ideaSection(idea), guideSection(materials.guide, materials.episodeGuide), ...knowledge, answerSection(idea, materials.reference), librarySection(idea, materials)];
   const prompt = sections.join('\n\n');
   // The whole first prompt is resent by every repair: providers that cache read it back.
   return { system: system(idea), prompt, maxTokens: scriptOutputTokens(idea.targetSeconds()), json: true, stablePrefix: prompt.length };

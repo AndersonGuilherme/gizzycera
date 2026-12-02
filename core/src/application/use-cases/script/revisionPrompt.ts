@@ -25,6 +25,8 @@ export type RevisionSources = Readonly<{
   music: string;
   /** For a part: the earlier parts, which replace the current script.json (see `episodeContext`). */
   part?: PartContext;
+  /** The knowledge base's section for the project (see `knowledgeSection`); absent: the prompt has none. */
+  knowledge?: string;
 }>;
 
 const LANGUAGE_NAMES: Readonly<Record<string, string>> = { 'pt-BR': 'Brazilian Portuguese (pt-BR)', en: 'English (en)' };
@@ -63,6 +65,7 @@ const sceneLine = (preset: ScenePreset) => `- ${preset.id} (${preset.name}): ${J
 function referenceSection(sources: RevisionSources): string {
   return [
     `# Format guide\n<format-guide>\n${sources.guide.replace(/^#/gm, '###')}\n</format-guide>`,
+    sources.knowledge,
     `# JSON schema (the "script" part describes script.json and its lines; shared parts are under "$defs"; no object takes keys beyond the ones its schema lists)\n${sources.reference}`,
     `# Vector backgrounds: ${VECTOR_BACKGROUNDS.join(', ')}`,
     ['# Scene presets (a line\'s "scene" may copy one and fill "characters")', ...sources.scenePresets.map(sceneLine)].join('\n'),

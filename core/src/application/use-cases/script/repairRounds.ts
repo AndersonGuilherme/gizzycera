@@ -2,6 +2,7 @@ import { CHARACTERS_PER_TOKEN } from '../../../domain/ai/ModelPrice.ts';
 import { grownOutputTokens } from '../../../domain/idea/speechPace.ts';
 import type { TextAnswer, TextRequest } from '../../ports/TextProvider.ts';
 import { repairRequest } from './scriptPrompt.ts';
+import { selfReviewRequest } from './selfReview.ts';
 
 /** After the first answer, at most this many rounds send the problems back for a corrected version. */
 export const MAX_REPAIRS = 3;
@@ -18,9 +19,15 @@ function worstRepairs(request: TextRequest): TextRequest[] {
   return repairs;
 }
 
-/** The first request and the worst repair rounds after it: what the estimate adds up. */
-export function worstCalls(request: TextRequest): readonly TextRequest[] {
-  return [request, ...worstRepairs(request)];
+// The self-review resends the first prompt with a whole answer as long as its limit.
+function worstReview(request: TextRequest): TextRequest {
+  const limit = request.maxTokens ?? 0;
+  return selfReviewRequest(request, { answer: ' '.repeat(limit * CHARACTERS_PER_TOKEN), maxTokens: limit }, []);
+}
+
+/** The first request, the worst repair rounds after it and, with `review`, the self-review: what the estimate adds up. */
+export function worstCalls(request: TextRequest, options: Readonly<{ review?: boolean }> = {}): readonly TextRequest[] {
+  return [request, ...worstRepairs(request), ...(options.review ? [worstReview(request)] : [])];
 }
 
 /** A cut answer is a problem of its own, and the repair gets more room to answer whole. */
