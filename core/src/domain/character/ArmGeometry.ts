@@ -48,6 +48,13 @@ const ARM_POSES: Readonly<Record<Pose, ArmPose>> = {
   'sneeze-elbow': { left: HANGING, right: arm(215, 82, { foreshortening: 0.97, hand: 'fist', inFront: true }), headTilt: 4, headDip: 24, buriesFace: true },
   // Shy: both hands tucked into the belly pocket (a rig with a pocket hides them in it), the head a little down.
   'hands-in-pocket': { left: arm(-8, -78, { foreshortening: 0.9, hand: 'fist' }), right: arm(-8, -78, { foreshortening: 0.9, hand: 'fist' }), headTilt: 4 },
+  // A goalkeeper guarding something behind: both arms spread wide to the sides, open hands a little above the shoulders.
+  goalkeeper: { left: arm(95, 20), right: arm(95, 20), headTilt: 0 },
+  // On tiptoe, reaching as high as it can: the facing arm up and out past the head (short arms: the upper arm opens
+  // wide so the hand clears the head and ears), the forearm straight up; the body rises with it (see Body).
+  'reach-up': { left: HANGING, right: arm(112, 50), headTilt: -4 },
+  // The head tipped well over to one side, to see something crooked as straight; the arms stay down.
+  'head-tilt': { left: HANGING, right: HANGING, headTilt: 14 },
 };
 
 export class ArmGeometry {

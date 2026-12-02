@@ -54,3 +54,27 @@ test('only the wave angles the wrist', () => {
   const angled = POSES.filter((pose) => ArmGeometry.for(pose).right.wrist !== 0 || ArmGeometry.for(pose).left.wrist !== 0);
   assert.deepEqual(angled, ['wave']);
 });
+
+test('a goalkeeper spreads both arms wide to the sides, open hands, at about shoulder height', () => {
+  const { left, right } = ArmGeometry.for('goalkeeper');
+  for (const arm of [left, right]) {
+    assert.equal(arm.hand, 'open');
+    assert.ok(arm.shoulder >= 80 && arm.shoulder <= 110, `shoulder ${arm.shoulder}`);
+    assert.equal(arm.inFront, false);
+  }
+  assert.deepEqual(left, right);
+});
+
+test('reaching up on tiptoe lifts the facing arm out past the head with the forearm straight up, the other hanging', () => {
+  const { left, right } = ArmGeometry.for('reach-up');
+  assert.ok(right.shoulder >= 100 && right.shoulder <= 150, `shoulder ${right.shoulder}`);
+  assert.ok(right.shoulder + right.elbow >= 160, `forearm ${right.shoulder + right.elbow}`);
+  assert.equal(right.inFront, false);
+  assert.deepEqual(left, ArmGeometry.for('neutral').left);
+});
+
+test('tilting the head to look at something sideways keeps the arms down and tips the head well over', () => {
+  const pose = ArmGeometry.for('head-tilt');
+  assert.deepEqual([pose.left, pose.right], [ArmGeometry.for('neutral').left, ArmGeometry.for('neutral').right]);
+  assert.ok(pose.headTilt >= 10, `${pose.headTilt}`);
+});

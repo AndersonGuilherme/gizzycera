@@ -47,6 +47,9 @@ const ANGLES: Readonly<Record<Pose, Angles>> = {
   // A sneeze into the elbow: the facing arm rises across the face and folds, the forearm over the nose and the mouth.
   'sneeze-elbow': [4, -10, 168, -84, 5, 1],
   'hands-in-pocket': [-12, -70, 12, 70, 4, 0],
+  goalkeeper: [84, 22, -84, -22, 0, 0],
+  'reach-up': [4, -10, -166, -6, -4, 0],
+  'head-tilt': [4, -10, -4, 10, 14, 0],
 };
 
 const IN_FRONT: Readonly<Record<'left' | 'right', readonly Pose[]>> = {

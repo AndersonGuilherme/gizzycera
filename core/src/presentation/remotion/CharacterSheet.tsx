@@ -13,7 +13,7 @@ import { VARIATIONS } from './sheetVariations.ts';
 export type CharacterSheetProps = Readonly<{ rig: string; character?: string; parameters?: ValidatedParameters }>;
 
 const EXPRESSION_LABELS = ['neutra', 'feliz', 'animada', 'surpresa', 'confusa', 'pensativa', 'cética', 'preocupada', 'brava', 'assustada', 'franzida', 'risonha', 'triste', 'orgulhosa', 'envergonhada'];
-const POSE_LABELS = ['neutra', 'explicar', 'apontar', 'acenar', 'levantar', 'pensar', 'ombros', 'comemorar', 'mão na cabeça', 'mãos na boca', 'espirro no braço', 'mãos no bolso'];
+const POSE_LABELS = ['neutra', 'explicar', 'apontar', 'acenar', 'levantar', 'pensar', 'ombros', 'comemorar', 'mão na cabeça', 'mãos na boca', 'espirro no braço', 'mãos no bolso', 'goleira', 'ponta dos pés', 'cabeça inclinada'];
 const VISEMES: readonly (readonly [Viseme, string])[] = [
   ['X', 'X repouso'], ['M', 'M  m b p'], ['A', 'A  a'], ['E', 'E  e é'], ['I', 'I  i'],
   ['O', 'O  o ó'], ['U', 'U  u'], ['F', 'F  f v'], ['C', 'C  consoante'],
@@ -49,8 +49,8 @@ const Expressions: FC<Sheet> = ({ model, parameters, frame }) => {
 };
 
 const Poses: FC<Sheet> = ({ model, parameters, frame }) => {
-  // Twelve cards share the 1 856 px row (10 px gaps).
-  const [height, card] = [258 * frame.figure, { width: 144, height: 270 }];
+  // Fifteen cards share the 1 856 px row (10 px gaps).
+  const [height, card] = [258 * frame.figure, { width: 114, height: 270 }];
   const place = placeOf(frame.feet, height, { x: card.width / 2, y: card.height - 4 });
   return (
     <Section title="POSES">

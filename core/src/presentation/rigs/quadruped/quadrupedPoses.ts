@@ -24,6 +24,9 @@ const POSES: Readonly<Record<Pose, QuadrupedPose>> = {
   // A sneeze into the paw: the head bowed, a front paw up to the muzzle.
   'sneeze-elbow': still(8, 10, { crouch: 5, paw: -120 }),
   'hands-in-pocket': still(0, 0),
+  goalkeeper: { legs: [22, 22, -22, -22], bodyY: -12, tail: 20, headTilt: -6 },
+  'reach-up': still(-10, 14, { crouch: -4 }),
+  'head-tilt': still(12, 16),
 };
 
 /** The pose as it is held, without the gait on top (where a touch lands on a standing animal). */

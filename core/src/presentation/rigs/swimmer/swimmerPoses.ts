@@ -28,6 +28,9 @@ const POSES: Readonly<Record<Pose, SwimmerPose>> = {
   'hands-on-mouth': still(-176, 6, { tail: -10, rise: 3 }),
   'sneeze-elbow': still(-168, 6, { tail: 8, rise: 3 }),
   'hands-in-pocket': still(0, 0),
+  goalkeeper: still(88, -8, { tail: 14, rise: -10 }),
+  'reach-up': still(96, -8, { tail: 10, rise: -4 }),
+  'head-tilt': still(-162, -8, { tail: 6 }),
 };
 
 /** The pose as it is held, without the swim on top. */

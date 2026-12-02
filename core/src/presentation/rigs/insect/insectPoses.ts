@@ -32,6 +32,9 @@ const POSES: Readonly<Record<Pose, Gesture>> = {
   'hands-on-mouth': still(-8, 8, { antennae: -8, rise: 3 }),
   'sneeze-elbow': still(-4, 8, { antennae: 10, rise: 3 }),
   'hands-in-pocket': still(0, 0),
+  goalkeeper: still(34, -6, { antennae: 22, rise: -10 }),
+  'reach-up': still(30, -4, { antennae: 18, rise: -6 }),
+  'head-tilt': still(6, -10, { antennae: -10 }),
 };
 
 /** The pose's gesture as it is held, without the gait on top. */

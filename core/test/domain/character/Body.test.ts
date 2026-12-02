@@ -45,3 +45,16 @@ test('wave swings and settles; think keeps the head tilted', () => {
 test('phase changes the breathing', () => {
   assert.notEqual(body.offsetAt(Frame.of(30), base).y, body.offsetAt(Frame.of(30), { ...base, phase: 1.7 }).y);
 });
+test('reaching up on tiptoe lifts the body and keeps it up while the pose lasts', () => {
+  const context = { ...base, pose: 'reach-up' } as const;
+  for (const frame of [5, 30, 90]) {
+    const still = body.offsetAt(Frame.of(frame), base);
+    const lifted = body.offsetAt(Frame.of(frame), context);
+    assert.ok(lifted.y - still.y <= -6, `frame ${frame}: ${lifted.y - still.y}`);
+  }
+});
+test('a goalkeeper bends a little at the knees, steady', () => {
+  const still = body.offsetAt(Frame.of(60), base);
+  const ready = body.offsetAt(Frame.of(60), { ...base, pose: 'goalkeeper' });
+  assert.ok(ready.y - still.y > 0 && ready.y - still.y <= 4);
+});
