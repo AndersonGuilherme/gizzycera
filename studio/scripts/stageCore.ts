@@ -10,13 +10,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureHeadlessShellArchive, HEADLESS_SHELL_VERSION, installHeadlessShell, pinnedShellFor, remotionTestedVersion } from './headlessShell.ts';
 import { leftOut, moduleLeftOut } from './stage/pruning.ts';
 import { productionModules } from './stage/productionModules.ts';
+import { CORE_DATA } from './stage/coreData.ts';
 
 const CORE = fileURLToPath(new URL('../../core', import.meta.url));
 const LICENSE = fileURLToPath(new URL('../../LICENSE', import.meta.url));
 /** Where the staged core is (the packaging's extraResource). */
 export const STAGED_CORE = fileURLToPath(new URL('../out/core-stage/core', import.meta.url));
-// library/music: the bundled music pack the check, the timeline and the render read (core/library/music).
-const DATA = ['package.json', 'src', 'public', 'casts', 'presets', 'formats', 'library/music'];
 const ARCHIVES = fileURLToPath(new URL('../out/headless-shell', import.meta.url));
 
 const posix = (path: string) => path.split(sep).join('/');
@@ -53,7 +52,7 @@ async function copyBrowser(): Promise<void> {
 export async function stageCore(): Promise<void> {
   await rm(STAGED_CORE, { recursive: true, force: true });
   await mkdir(STAGED_CORE, { recursive: true });
-  for (const name of DATA) await cp(join(CORE, name), join(STAGED_CORE, name), { recursive: true });
+  for (const name of CORE_DATA) await cp(join(CORE, name), join(STAGED_CORE, name), { recursive: true });
   await cp(LICENSE, join(STAGED_CORE, 'LICENSE'));
   await copyModules();
   await bundleCompositions();

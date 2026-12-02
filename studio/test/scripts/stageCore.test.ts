@@ -64,3 +64,8 @@ test("pruned too: tests, examples, docs, Markdown and type declarations inside t
   }
   for (const path of ['LICENSE', 'LICENSE.md', 'NOTICE.md', 'dist/index.js', 'dist/testing.js', 'package.json']) assert.equal(leftOut('node_modules/zod', path), false, path);
 });
+
+test("the installed app's core gets every data folder core reads at run time, the knowledge base included", async () => {
+  const { CORE_DATA } = await import('../../scripts/stage/coreData.ts');
+  for (const name of ['package.json', 'src', 'public', 'casts', 'presets', 'formats', 'library/music', 'knowledge']) assert.ok(CORE_DATA.includes(name), name);
+});
