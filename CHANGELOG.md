@@ -33,6 +33,22 @@ configurações, chaves e modelos de voz continuam onde estão. O app avisa quan
   Gizzycera, para a IA escrever roteiros melhores.
 - **Aviso de atualização**: ao abrir, o app avisa quando há uma versão nova, mostra o que mudou e leva ao instalador.
   A versão em uso aparece em Configurações.
+- **Novo projeto mais visual**: escolha cenas e fundos clicando em cartões com a imagem de cada um (vários de uma
+  vez, na ordem escolhida); a duração é livre, em minutos, sem o limite de 15 minutos; tom e público têm listas
+  prontas, com "Outro…" para escrever o seu.
+- **Guia "Como escrever um bom roteiro"**: no roteiro e no novo projeto, o passo a passo, a estrutura, os pilares
+  da história, falas e ritmo, dicas para crianças e o checklist de revisão, para ler sem IA.
+- **Navegação entre fases**: cada fase tem, no pé da tela, "← Fase anterior" e "Próxima fase →" com o nome da fase.
+- **Roteiro explicado**: o que são os beats (com exemplo), o que são e o que fazem os capítulos, e para que serve
+  a fase Cenários.
+- **Prévia do som no roteiro**: ouça cada fala, ouça "fala → pausa → próxima", veja a pausa depois da fala e ajuste
+  a pausa entre falas do projeto; sem voz ainda, gere uma prévia grátis com a voz local.
+- **Rosto de quem fala**: as falas mostram o rosto do personagem no lugar da inicial, e o fundo da cena tem prévia
+  em imagem.
+- **Gravar a sua voz ficou mais claro**: a fala a ler aparece grande, com quem fala, como dizer e dicas; ouça a
+  gravação antes de aprovar ou grave de novo.
+- **Botão "Gerar vídeo"**: em destaque na fase Vídeo, desligado com os motivos listados (quais vozes faltam, erros
+  da verificação) até tudo estar pronto.
 
 ### Correções
 - **A configuração inicial não recomeça mais do zero**: se você fechar o app no meio, ele volta na etapa em que
@@ -44,6 +60,12 @@ configurações, chaves e modelos de voz continuam onde estão. O app avisa quan
 - As chaves que você já tinha configurado para a linha de comando (`gizzy`) passam a ser guardadas também no
   chaveiro do app, uma vez.
 - O vídeo e as opções da tela de vídeo cabem na janela; desfazer e refazer funcionam nas partes geradas pela IA.
+- **Falas gravadas contam como prontas**: gravar uma fala num projeto com voz paga sem chave salvava a gravação mas
+  não a usava, e a fase Vídeo dizia que faltavam todas as vozes. Agora a gravação vira a voz da fala na hora e só as
+  falas sem voz contam como faltando.
+- A primeira fala do roteiro não oferece mais "continua a anterior" (não há fala antes dela): ela abre a primeira
+  cena.
+- Um erro na fase Vozes fica na tela até você fechá-lo.
 
 ## [0.1.0] — 2026-11-28
 
