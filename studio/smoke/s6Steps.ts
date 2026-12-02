@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
-import type { Context } from './scriptSteps.ts';
+import { choose, type Context } from './scriptSteps.ts';
 
 const pause = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
 const toursSeen = async (home: string) => JSON.parse(await readFile(join(home, 'userData', 'studio.json'), 'utf8')).toursSeen as string[];
@@ -129,8 +129,9 @@ export async function foldedLines(context: Context): Promise<void> {
   await page.click('[data-testid="new-project"]');
   await page.until('[data-testid="new-project"] [data-testid="cast-picker"]');
   await page.type('[data-testid="idea-theme"]', 'Como dobrar as falas do roteiro');
-  await page.type('[data-testid="idea-audience"]', 'quem escreve roteiros');
-  await page.type('[data-testid="idea-tone"]', 'leve');
+  await choose(page, '[data-testid="idea-audience"]', 'other');
+  await page.type('[data-testid="idea-audience-other"]', 'quem escreve roteiros');
+  await choose(page, '[data-testid="idea-tone"]', 'fun');
   await page.click('[data-testid="cast-bia"]');
   await page.click('[data-testid="cast-caio"]');
   await page.click('[data-testid="write-myself"]');

@@ -45,14 +45,21 @@ async function openVideoStage(page: Page): Promise<void> {
 async function missingVoice({ page, shoot }: Context): Promise<void> {
   await page.untilText('[data-testid="montage-failure"]', /Falta a voz de 1 fala: 10/);
   await page.untilText('[data-testid="video-missing"]', /Sem voz: 1 fala \(10\)/);
+  await page.until('[data-testid="generate-video-button"]:disabled');
+  await page.untilText('[data-testid="generate-video-reasons"]', /Falta 1 voz: fala 10\./);
   await shoot(page, 's5-01-falta-voz');
   await page.click('[data-testid="montage-voices"]');
   await page.until('[data-testid="voices-screen"]');
   await page.click('[data-testid="voices-generate-all"]');
   await page.untilText('[data-testid="voices-pending"]', /Todas as falas estão em dia/);
-  await page.click('[data-testid="tab-video"]');
+  // To the next phase by the foot of the screen, named with its number.
+  await page.untilText('[data-testid="phase-next"]', /Próxima fase: 6 Vídeo/);
+  await page.untilText('[data-testid="phase-previous"]', /Fase anterior: 4 Cenários/);
+  await page.click('[data-testid="phase-next"]');
   await page.until('[data-testid="video-preview"]');
   await page.untilText('[data-testid="video-missing"]', /Nada falta/);
+  await page.until('[data-testid="generate-video"][data-ready="true"] [data-testid="generate-video-button"]:not(:disabled)');
+  assert.equal(await page.evaluate(`document.querySelector('[data-testid="phase-next"]') === null`), true, 'the video is the last phase');
 }
 
 // Moves the slider as a person drags it (the native setter, so React sees an input event).
@@ -128,8 +135,9 @@ async function render({ page, shoot, home }: Context, folder: string): Promise<v
   assert.equal(voices.failure?.code, 'busy', 'no voices are made while that project renders');
   await page.click('[data-testid="video-render"] .render-actions button:not(.primary)');
   await page.untilText('[data-testid="video-render"] .status', /Render cancelado/);
-  await page.click('[data-testid="video-render"] .render-actions .primary');
+  await page.click('[data-testid="generate-video-button"]');
   await page.untilText('[data-testid="video-render"] .status', /Renderizando… [1-9]/);
+  await page.until('[data-testid="generate-video-button"]:disabled');
   await shoot(page, 's5-06-renderizando');
   await page.untilText('[data-testid="video-render"] .status', /Vídeo pronto/);
   await page.untilText('[data-testid="render-history"]', /16:9/);

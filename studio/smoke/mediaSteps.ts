@@ -221,7 +221,12 @@ export async function voicesStage({ page, shoot }: Context, folder: string): Pro
   await page.until('[data-testid="recording-1"]');
   await new Promise((done) => setTimeout(done, 1500));
   await shoot(page, 's4-10-gravando');
+  await page.untilText('[data-testid="reading-text-1"]', /\S/);
   await page.click('[data-testid="voice-stop-1"]');
+  await page.until('[data-testid="take-review-1"] [data-testid="take-audio-1"]');
+  await readFile(join(folder, 'recordings', '1.wav')).then(() => assert.fail('a take is not saved before "Aprovar"'), () => undefined);
+  await shoot(page, 'ux-02-ouvir-antes-de-aprovar');
+  await page.click('[data-testid="voice-approve-1"]');
   await page.until('[data-testid="voice-own-1"]');
   await page.until('[data-testid="voice-1"][data-state="done"]');
   const take = await readFile(join(folder, 'recordings', '1.wav'));

@@ -49,8 +49,10 @@ export async function fillIdea(page: Page, theme: string): Promise<void> {
   await page.click('[data-testid="new-project"]');
   await page.until('[data-testid="new-project"] [data-testid="cast-picker"]');
   await page.type('[data-testid="idea-theme"]', theme);
-  await page.type('[data-testid="idea-audience"]', 'jovens nas redes sociais');
-  await page.type('[data-testid="idea-tone"]', 'engraçado e curioso');
+  // The audience by "Outro…" and its own text; the tone from the list.
+  await choose(page, '[data-testid="idea-audience"]', 'other');
+  await page.type('[data-testid="idea-audience-other"]', 'jovens nas redes sociais');
+  await choose(page, '[data-testid="idea-tone"]', 'absurd');
 }
 
 /** The home screen with the project the command line opened (it is remembered). */
@@ -68,13 +70,28 @@ export async function writeByHand({ page, shoot }: Context): Promise<void> {
   await page.click('[data-testid="cast-bia"]');
   await page.click('[data-testid="cast-caio"]');
   await page.click('[data-testid="scene-castle-rain"]');
+  await page.until('[data-testid="scene-castle-rain"][aria-pressed="true"] .thumb-order');
+  // The cards draw their picture once in view (the form is long: bring them up first).
+  await page.evaluate(`document.querySelector('[data-testid="scene-presets"]').scrollIntoView({ block: 'center' })`);
+  await page.until('[data-testid="scene-presets"] .lazy-still svg');
+  const wide = Number(await page.evaluate(`document.querySelector('[data-testid="scene-presets"]').getBoundingClientRect().width`));
+  assert.ok(wide < 1400, `the carousel fits the window and scrolls inside it (${wide} px)`);
   await shoot(page, 's3-02-ideia');
+  await page.click('[data-testid="idea-guide"]');
+  await page.untilText('[data-testid="script-guide"]', /Como montar um roteiro sozinho/);
+  await page.click('[data-testid="guide-tab-checklist"]');
+  await page.untilText('[data-testid="guide-checklist"]', /Primeira leitura/);
+  await shoot(page, 'ux-01-guia-checklist');
+  await page.click('[data-testid="guide-close"]');
   await page.evaluate(`document.querySelector('[data-testid="write-myself"]').scrollIntoView({ block: 'end' })`);
   await shoot(page, 's3-02b-ideia-elenco');
   await page.click('[data-testid="write-myself"]');
   await page.until('[data-testid="editor"] [data-testid="line-0"]');
   await page.untilText('[data-testid="check-summary"]', /Tudo certo/);
   await page.untilText('[data-testid="stage-bar"] [data-stage="script"]', /Roteiro/);
+  await page.untilText('[data-testid="phase-next"]', /Próxima fase: 3 Elenco/);
+  assert.equal(await page.evaluate(`document.querySelector('[data-testid="phase-previous"]') === null`), true, 'the script is the first phase of a project');
+  await page.until('[data-testid="line-0"] .speaker-chip.face svg');
   await shoot(page, 's3-03-editor-novo');
 }
 
@@ -175,14 +192,20 @@ export async function generateWithAi({ page, shoot }: Context): Promise<void> {
   await page.click('[data-testid="generate-ai"]');
   await page.until('[data-testid="generate-estimate"] [data-testid="worst-case"]');
   await page.untilText('[data-testid="generate-estimate"]', /Anthropic \(Claude\), modelo modelo de ensaio/);
-  await page.untilText('[data-testid="generate-estimate"]', /4 chamadas, com 3 correções/);
+  await page.untilText('[data-testid="generate-estimate"]', /5 chamadas, com 3 correções/);
   await shoot(page, 's3-09-estimativa');
   await page.click('[data-testid="generate-confirm"]');
-  await page.untilText('[data-testid="generate-progress"]', /Chamada 2 de 4/);
+  await page.untilText('[data-testid="generate-progress"]', /Chamada 2 de 5/);
   await shoot(page, 's3-10-gerando');
   await page.until('[data-testid="editor"] [data-testid="line-2"]');
   await page.untilText('[data-testid="check-summary"]', /Tudo certo/);
   await shoot(page, 's3-11-editor-ia');
+  // The AI's self-review (output/revisao-do-roteiro.md), when the run wrote one, shows as "Revisão automática".
+  const folder = String(await page.evaluate(`document.querySelector('[data-testid="editor"] .folder').textContent`));
+  const read = (await page.evaluate(`window.gizzy.script.read(${JSON.stringify(folder)})`)) as { value?: { review?: string } };
+  if (read.value?.review === undefined) return console.log('smoke: this generation wrote no self-review (the panel stays hidden)');
+  await page.untilText('[data-testid="review-panel"]', /Revisão automática/);
+  await shoot(page, 'ux-03-revisao-automatica');
 }
 
 /** A generation that never becomes valid shows the readable failure and the draft; another one is cancelled. */

@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import type { Page } from './devtools.ts';
 import { choose, openLine, type Context } from './scriptSteps.ts';
 
-type Prop = Readonly<{ prop: string; id: string; position?: unknown; motion?: string }>;
+type Prop = Readonly<{ prop: string; id: string; position?: unknown; motion?: string; label?: Readonly<{ text: string }>; scale?: number }>;
 type Scene = Readonly<{ props?: readonly Prop[]; extras?: readonly Readonly<{ animal: string; id?: string }>[]; characters?: readonly Readonly<{ character: string; position?: unknown }>[] }>;
 type Line = Readonly<{ scene?: Scene }>;
 
@@ -41,8 +41,8 @@ export async function sceneElements({ page, shoot, home }: Context): Promise<voi
   await page.click('[data-testid="project-gatos-detetives"] [data-testid="project-open"]');
   await page.until('[data-testid="check-report"]');
   await openLine(page, 0);
-  await page.evaluate(`document.querySelector('[data-testid="elements-0"]').open = true`);
-  await page.click('[data-testid="add-element-0"]');
+  // "Adicionar na cena → Objeto" opens the elements and their gallery at once.
+  await page.click('[data-testid="add-object-0"]');
   await page.until('[data-testid="element-gallery"] [data-testid="gallery-prop-kite"]');
   await page.type('[data-testid="gallery-search"]', 'vento');
   await page.untilText('[data-testid="element-gallery"]', /pipa/);
@@ -62,6 +62,17 @@ export async function sceneElements({ page, shoot, home }: Context): Promise<voi
   await until(async () => JSON.stringify((await kiteOf(home))?.position) === JSON.stringify({ x: 0.64, y: 0.32 }), 'Shift+← then ← nudge the kite by 0.05 and 0.01');
   await choose(page, '[data-testid="element-motion-kite"]', 'flutter');
   await until(async () => (await kiteOf(home))?.motion === 'flutter', 'the kite flutters');
+  await page.type('[data-testid="element-label-kite"]', 'Pipa 1');
+  await choose(page, '[data-testid="element-scale-kite"]', '1.5');
+  await until(async () => (await kiteOf(home))?.label?.text === 'Pipa 1' && (await kiteOf(home))?.scale === 1.5, 'the kite has its text and its size');
+  // "Adicionar na cena → Efeito sonoro": the effect of the line, heard before it is kept.
+  await page.click('[data-testid="add-effect-0"]');
+  await page.until('[data-testid="extras-0"][open]');
+  await choose(page, '[data-testid="sfx-0"]', 'boing');
+  await page.until('[data-testid="sfx-0-listen"]:not(:disabled)');
+  await page.click('[data-testid="add-interaction-0"]');
+  await page.until('[data-testid="moment-0"][open] [data-testid="interactions-0"]');
+  await page.until('[data-testid="project-music"] [data-testid="editor-music"]');
   await page.until('[data-testid="save-status"][data-status="saved"]');
   await page.evaluate(`document.querySelector('[data-testid="elements-0"]').scrollIntoView({ block: 'start' }); window.scrollBy(0, -80)`);
   await shoot(page, 'vivos-02-elemento');
