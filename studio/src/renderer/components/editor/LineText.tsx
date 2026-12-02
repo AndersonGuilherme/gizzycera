@@ -3,6 +3,7 @@ import { piecesOf } from '../../editor/textSpans.ts';
 import { TextField } from '../common/TextField.tsx';
 import { useLine } from './lineAccess.ts';
 import { directionEdit } from '../../editor/lineDirection.ts';
+import { BeatsHelp } from './BeatsHelp.tsx';
 
 /** The text with its `[spans]` lit up and numbered: each one fires the beat of the same number. */
 function Spans({ text }: Readonly<{ text: string }>) {
@@ -29,7 +30,8 @@ export function LineText({ index }: Readonly<{ index: number }>) {
   const pronunciation = text('pronunciation');
   return (
     <div className="line-text" data-tour="text">
-      <TextField label={translate('editor.text')} value={line.text ?? ''} multiline onChange={(value) => set('text', value)} testId={`text-${index}`} hint={translate('editor.textHint')} />
+      <TextField label={translate('editor.text')} value={line.text ?? ''} multiline onChange={(value) => set('text', value)} testId={`text-${index}`} />
+      <BeatsHelp index={index} />
       <Spans text={pronunciation ?? line.text ?? ''} />
       <LineDirection index={index} />
       <details className="fold" open={pronunciation !== undefined}>

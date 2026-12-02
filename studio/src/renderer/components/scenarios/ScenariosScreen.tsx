@@ -9,6 +9,7 @@ import { FailurePanel } from '../FailurePanel.tsx';
 import { CropDialog } from './CropDialog.tsx';
 import { GenerateImageDialog } from './GenerateImageDialog.tsx';
 import { SceneTile, type SceneActions } from './SceneTile.tsx';
+import { ScenariosIntro } from './ScenariosIntro.tsx';
 
 type Props = Readonly<{ api: GizzyApi; folder: string }>;
 type Apply = ReturnType<typeof useStageDocument<ScenariosDocument>>['apply'];
@@ -65,6 +66,7 @@ export function ScenariosScreen({ api, folder }: Props) {
   return (
     <main className="board wide stage-screen" data-testid="scenarios-screen">
       <ScreenHead title={translate('scenarios.title')} hint={translate('scenarios.hint')} stages={document.stages}><Settings document={document} api={api} apply={apply} /></ScreenHead>
+      <ScenariosIntro />
       {failure && <FailurePanel failure={failure} />}
       <Grid document={document} actions={actions} />
       {cropping && <Cropping api={api} document={document} card={cropping} apply={apply} onClose={() => setCropping(null)} />}

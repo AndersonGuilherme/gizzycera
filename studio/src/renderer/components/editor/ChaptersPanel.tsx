@@ -1,14 +1,16 @@
 import { Icon } from '../common/Icon.tsx';
 import { useTranslate } from '../../i18n.ts';
 import { addChapter, removeChapter, renameChapter } from '../../editor/scriptEdits.ts';
+import { ChaptersHelp } from './ChaptersHelp.tsx';
 import { useEditorTools } from './EditorContext.ts';
 
-/** The chapters in order: rename, remove (its lines join the chapter before) and add. */
+/** The chapters in order, with what they are for: rename, remove (its lines join the chapter before) and add. */
 export function ChaptersPanel() {
   const translate = useTranslate();
   const { script, edit } = useEditorTools();
   return (
     <section className="chapters card" data-testid="chapters">
+      <ChaptersHelp />
       <ol>
         {script.chapters.map((chapter, index) => (
           <li key={index}>

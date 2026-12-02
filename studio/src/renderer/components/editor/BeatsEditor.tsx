@@ -40,6 +40,7 @@ export function BeatsEditor({ index }: Readonly<{ index: number }>) {
   return (
     <details className="fold beats" open>
       <summary>{translate('editor.beats', { beats: beats.length, spans })}</summary>
+      <p className="muted small">{translate('ux.beats.editorHint')}</p>
       {beats.length !== spans && <button type="button" className="chalk-button small" data-testid={`fit-beats-${index}`} onClick={() => set('beats', spans === 0 ? undefined : fittedBeats(beats, spans))}>{translate('editor.fitBeats', { spans })}</button>}
       <ol className="beat-list">{beats.map((beat, at) => <BeatRow key={at} index={index} beat={beat} at={at} change={change(at)} />)}</ol>
     </details>

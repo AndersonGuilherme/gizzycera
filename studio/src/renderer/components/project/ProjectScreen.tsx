@@ -6,6 +6,7 @@ import { EditorScreen } from '../editor/EditorScreen.tsx';
 import { ScenariosScreen } from '../scenarios/ScenariosScreen.tsx';
 import { VideoScreen } from '../video/VideoScreen.tsx';
 import { VoicesScreen } from '../voices/VoicesScreen.tsx';
+import { PhaseNav } from './PhaseNav.tsx';
 
 /** The stages of a project the person works on, one screen each. */
 export const WORK_STAGES = ['script', 'cast', 'scenarios', 'voices', 'video'] as const;
@@ -33,13 +34,17 @@ function StageTabs({ stage, onStage }: Readonly<{ stage: WorkStage; onStage: GoT
   );
 }
 
-/** A project: the tabs of its stages over the screen of the chosen one (each screen reads its files again when shown). */
+/**
+ * A project: the tabs of its stages over the screen of the chosen one (each screen reads its files again when shown),
+ * and at its foot the way to the phase before and the next one.
+ */
 export function ProjectScreen({ api, folder, stage, focus, onStage }: Props) {
   const Screen = SCREENS[stage];
   return (
     <>
       <StageTabs stage={stage} onStage={onStage} />
       <Screen key={`${folder}:${stage}:${focus ?? ''}`} api={api} folder={folder} focus={focus} onStage={onStage} />
+      <PhaseNav stages={WORK_STAGES} stage={stage} onStage={onStage} />
     </>
   );
 }
