@@ -41,6 +41,11 @@ configurações, chaves e modelos de voz continuam onde estão. O app avisa quan
 - **Placa de vídeo automática**: não há mais etapa para ela. O app encontra a placa NVIDIA, prepara o suporte em
   segundo plano (com progresso) e passa a usá-la; sem placa, a voz usa o processador. O estado aparece em
   Configurações › Modelo de voz local. Por enquanto a placa é usada no Linux (WSL incluído).
+- **Placa de vídeo no Windows**: a voz local também usa a placa de vídeo no Windows (NVIDIA, AMD ou Intel, pelo
+  DirectML), sem baixar nada; se a placa falhar, a voz volta sozinha para o processador.
+- O resumo das etapas na tela inicial agora conta como prontas as falas feitas pela voz local grátis no lugar de
+  uma voz paga, como já faziam as etapas Vozes e Vídeo; e pedir à IA para revisar o roteiro de um episódio de série
+  não falha mais por não achar o arquivo da série.
 - **Biblioteca maior**: muitos objetos e cenários novos (como a padaria de brincadeira), roupas de época
   e multidões medievais.
 - **Base de conhecimento**: as lições de produção dos episódios e os guias de narrativa, comédia e emoção do
