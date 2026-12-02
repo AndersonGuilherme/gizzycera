@@ -11,6 +11,7 @@ import { STAGE_CHANGE_FIELDS, type StageChanges } from './StageElements.ts';
 import type { InsertJson } from './Insert.ts';
 
 import type { Beat, Gaze, HoldAfter, LineData, Performer, Reaction, SoundEffect } from './LineData.ts';
+import type { ClipName } from '../series/SeriesClips.ts';
 
 export { GAZES, SOUND_EFFECTS, type Gaze, type SoundEffect, type Reaction, type Beat, type HoldAfter, type LineData, type Performer } from './LineData.ts';
 
@@ -128,6 +129,12 @@ export class Line {
   /** The seconds a silent line keeps the screen (no voice, no sound, no caption); absent: the line is heard. */
   silence(): number | undefined {
     return this.#data.performedBy?.silence;
+  }
+
+  /** The series clip the line plays (its name and video, relative to the project folder); absent: it plays none. */
+  clip(): Readonly<{ name: ClipName; video: string }> | undefined {
+    const { clip, video } = this.#data.performedBy ?? {};
+    return clip === undefined || video === undefined ? undefined : { name: clip, video };
   }
 
   /** The full-frame insert over the stage from the line's start; absent: the stage shows (a beat may still bring one). */

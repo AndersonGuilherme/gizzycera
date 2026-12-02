@@ -13,6 +13,7 @@ import { lineHold } from './ReadingHold.ts';
 import type { ResolvedScene, SoundEffectJson, SegmentJson } from './VideoProps.ts';
 import type { LineScene } from './SceneSequence.ts';
 import { LineTimings, type LineVoice } from './LineTimings.ts';
+import { stagedClip } from '../series/SeriesClips.ts';
 
 /** `pause`: the seconds of silence after the line (see LinePause); `sceneSound`: the automatic whoosh at a scene change. */
 export type SegmentContext = Readonly<{ start: number; scene: LineScene; cast: Cast; language: Language; pause: number; sceneSound?: boolean }>;
@@ -37,6 +38,12 @@ function fromLine(line: Line, voice: LineVoice, context: SegmentContext) {
 
 // Only a silent line says so: the segments of the other lines keep their shape.
 const silentField = (line: Line): Pick<SegmentJson, 'silent'> => (line.silence() === undefined ? {} : { silent: true });
+
+// Only a line that plays a series clip says so: where the clip is served and where it comes from (project-relative).
+const clipField = (line: Line): Pick<SegmentJson, 'clip'> => {
+  const clip = line.clip();
+  return clip === undefined ? {} : { clip: { file: stagedClip(clip.name, clip.video), source: clip.video } };
+};
 
 // Only a translated line says so: the segments of the other lines keep their shape.
 const translationField = (line: Line): Pick<SegmentJson, 'translation'> => {
@@ -67,7 +74,7 @@ export class LineSegment {
     const json: SegmentJson = {
       lineId: line.id(), speaker, chapter: chapterOf(line), start: context.start, lineDuration: times.frames(), totalDuration: totalDuration(times.frames(), hold, context.pause),
       scene, sceneKey: key, words, beats: beatList, events: stageEventsOf(line, beatList), states: lineStates(line, context.cast, scene),
-      audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}), ...silentField(line), ...translationField(line),
+      audio: voice.file, envelope: [...voice.envelope], visemes: voice.visemes, ...(hold ? { holdAfter: hold } : {}), ...silentField(line), ...translationField(line), ...clipField(line),
     };
     return new LineSegment(json, segmentSoundEffects(line, json, { scene: context.scene, sceneSound: context.sceneSound }));
   }

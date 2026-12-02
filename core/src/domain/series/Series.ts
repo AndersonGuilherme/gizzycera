@@ -1,6 +1,7 @@
 import type { Audience } from '../project/Audience.ts';
 import type { MusicChoice } from '../music/MusicSettings.ts';
 import type { Pacing } from '../shot/Pacing.ts';
+import type { ClipName, SeriesClip, SeriesClips } from './SeriesClips.ts';
 
 export const EMBLEMS = ['star', 'kite', 'cloud', 'leaf', 'bolt', 'heart', 'moon', 'wave'] as const;
 export type Emblem = (typeof EMBLEMS)[number];
@@ -31,6 +32,8 @@ export type SeriesJson = Readonly<{
   music?: MusicChoice;
   cast?: readonly string[];
   gauges?: readonly GaugeDefinition[];
+  /** The pre-rendered clips a line can play (`performedBy.clip`); absent: none. */
+  clips?: SeriesClips;
 }>;
 
 const DEFAULT_METER_MAX = 100;
@@ -60,6 +63,11 @@ export class Series {
   /** Chalk unless the look asks for crayon. */
   drawing(): Drawing {
     return this.#json.look?.drawing ?? 'chalk';
+  }
+
+  /** The clip of that name, when the series has one. */
+  clip(name: ClipName): SeriesClip | undefined {
+    return this.#json.clips?.[name];
   }
 
   gauges(): readonly GaugeDefinition[] {

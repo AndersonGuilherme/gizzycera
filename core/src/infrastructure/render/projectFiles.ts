@@ -1,5 +1,5 @@
 import { statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { realPathInside } from '../disk/insideProject.ts';
 import type { MusicLibrary } from '../../application/ports/MusicLibrary.ts';
 import { inPackFolder, stagedMusicPath } from '../../application/use-cases/timelineMusic.ts';
@@ -57,9 +57,16 @@ function musicFiles(props: VideoProps, folder: string, library: MusicLibrary | u
  * them): the voice of each segment (`voice/<id>.wav`), each scenario image, once, and each music file (a pack track
  * from `library`). Every project file must stay in `folder`.
  */
+// Each series clip the video plays, once: from the series folder (the project's parent at most), served as `clips/<name>`.
+function clipFiles(props: VideoProps, folder: string): StagedFile[] {
+  const clips = new Map(props.segments.flatMap((segment) => (segment.clip ? [[segment.clip.file, segment.clip.source] as const] : [])));
+  const parent = dirname(resolve(folder));
+  return [...clips].map(([at, source]) => ({ from: resolve(folder, source), at, project: parent }));
+}
+
 export function projectFiles(props: VideoProps, folder: string, library?: MusicLibrary): StagedFile[] {
   const audios = props.segments.flatMap((segment) => (segment.audio ? [segment.audio] : []));
   const images = props.segments.flatMap(imagesOf).filter(firstOfEachPath).filter((image) => usable(folder, image));
   const staged = [...audios, ...images.map((image) => image.path)].map((path) => ({ from: join(folder, path), at: path, project: folder }));
-  return [...staged, ...musicFiles(props, folder, library)];
+  return [...staged, ...musicFiles(props, folder, library), ...clipFiles(props, folder)];
 }

@@ -412,9 +412,9 @@ test('an idea without an episode: no episode.json, and the request is byte-ident
     assert.equal('episode' in result.files, false);
     // The SHA-256 of the whole request (system, prompt, limits): the one before the long-episode guide existed, with
     // only the story guide and the answer reference grown since (each line's voice `direction` and `performedBy`, the episode sounds, the
-    // crowd, and the pose, expression and sound lists written once under "$defs"; the guide's crowd bullet, a beat's crowd that gives only what changes, a beat's gauges, a tag gauge's true, the phone's status, photo and sheet, the crowd's look (and the library's lines on looks, the phone's extras and the tag gauge), a line's silence, and a direction only where the delivery matters; the Bologna backgrounds and scenes in the lists; the rig's elder, tonsure and veil, and the period outfits; the big text's centred align; the water lab at dawn; the trestle bench in the props and the 1280 school; the big text's center-low; the large phone; a prop's label and a character's badge; the sad, proud and embarrassed expressions; the hands-in-pocket pose).
+    // crowd, and the pose, expression and sound lists written once under "$defs"; the guide's crowd bullet, a beat's crowd that gives only what changes, a beat's gauges, a tag gauge's true, the phone's status, photo and sheet, the crowd's look (and the library's lines on looks, the phone's extras and the tag gauge), a line's silence, and a direction only where the delivery matters; the Bologna backgrounds and scenes in the lists; the rig's elder, tonsure and veil, and the period outfits; the big text's centred align; the water lab at dawn; the trestle bench in the props and the 1280 school; the big text's center-low; the large phone; a prop's label and a character's badge; the sad, proud and embarrassed expressions; the hands-in-pocket pose; a line performed by a series clip).
     const digest = createHash('sha256').update(JSON.stringify(text.requests[0])).digest('hex');
-    assert.equal(digest, '5f3cf671f84ebe3123cbef6a50b0dbd4a82d62171a90d46d935f30d8860544e6');
+    assert.equal(digest, '19514beba1c75528f2e4e9622731914e04b00b654d9c85590c0ce653c4849337');
   });
 });
 

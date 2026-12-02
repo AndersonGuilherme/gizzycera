@@ -7,6 +7,7 @@ import { OverlayLayout } from '../../domain/video/OverlayLayout.ts';
 import type { SceneRun } from '../../domain/video/SceneRuns.ts';
 import { VideoClock } from '../../domain/video/VideoClock.ts';
 import { sceneRegistry } from '../scenes/scenes.ts';
+import { ClipsOnScreen, clipSpans } from './ClipsOnScreen.tsx';
 import { CutCards } from './CutCards.tsx';
 import { GaugesView } from './GaugesView.tsx';
 import { InsertOnScreen } from './InsertOnScreen.tsx';
@@ -41,23 +42,34 @@ const SceneOnScreenView: FC<Readonly<{ run: SceneRun; plan: VideoPlan }>> = ({ r
   );
 };
 
-/** The whole video: the scenes one after the other, the frame, each line caption, the voices, the sound effects and the music bed under them. */
+// The scenes one after the other, each for as long as it stays on screen.
+const Scenes: FC<Readonly<{ plan: VideoPlan }>> = ({ plan }) => (
+  <>
+    {plan.runs.each().map((run) => (
+      <Sequence key={run.key} from={run.from} durationInFrames={run.duration} name={`cena ${run.key}`}>
+        <SceneOnScreenView run={run} plan={plan} />
+      </Sequence>
+    ))}
+  </>
+);
+
+/**
+ * The whole video: the scenes, the frame, each line caption, the voices, the sound effects, the series clips and the
+ * music bed under them.
+ */
 export const Video: FC<VideoProps> = (props) => {
   useBundledFonts();
   const plan = useMemo(() => videoPlan(props), [props]);
   return (
     <DrawingStyle.Provider value={props.drawing ?? 'chalk'}>
       <AbsoluteFill style={{ background: '#000' }}>
-        {plan.runs.each().map((run) => (
-          <Sequence key={run.key} from={run.from} durationInFrames={run.duration} name={`cena ${run.key}`}>
-            <SceneOnScreenView run={run} plan={plan} />
-          </Sequence>
-        ))}
+        <Scenes plan={plan} />
         <GaugesView plan={plan} />
         {props.segments.map((segment) => <Segment key={segment.lineId} segment={segment} plan={plan} />)}
         <CutCards plan={plan} />
         <Sounds cues={[...plan.sounds.voices(), ...plan.sounds.effects()]} />
-        <MusicBed cues={plan.sounds.music()} />
+        <ClipsOnScreen plan={plan} />
+        <MusicBed cues={plan.sounds.music()} quiet={clipSpans(plan)} />
       </AbsoluteFill>
     </DrawingStyle.Provider>
   );

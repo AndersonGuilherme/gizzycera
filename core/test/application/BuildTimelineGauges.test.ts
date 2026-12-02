@@ -46,3 +46,11 @@ test('only a crayon series puts the drawing in the props', async () => {
   assert.equal('drawing' in (await build(stageProject(lines({}), { series: chalk }))), false);
   assert.equal((await build(stageProject(lines({}), { series: crayon }))).drawing, 'crayon');
 });
+
+test('a line that plays a series clip carries it in its segment, silent; the other segments have no clip key', async () => {
+  const clipLine = { performedBy: { clip: 'opening', silence: 2, video: '../abertura/a.mp4' } } as unknown as StageTestLine;
+  const props = await build(stageProject([{ scene: SCENE }, clipLine, {}]));
+  assert.deepEqual(props.segments[1]!.clip, { file: 'clips/opening.mp4', source: '../abertura/a.mp4' });
+  assert.equal(props.segments[1]!.silent, true);
+  assert.equal('clip' in props.segments[0]!, false);
+});

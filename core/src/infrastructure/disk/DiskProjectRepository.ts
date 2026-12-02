@@ -20,6 +20,7 @@ import { absentMusicFiles } from './musicFiles.ts';
 import { readEpisode } from './episodeFiles.ts';
 import { readSeries } from './seriesFile.ts';
 import { withSeriesTitles } from '../schema/seriesTitles.ts';
+import { withSeriesClips } from '../schema/seriesClips.ts';
 
 type Loaded = Readonly<{ project: ProjectJson; script: ScriptJson; characters: readonly Character[] }>;
 
@@ -59,7 +60,8 @@ export class DiskProjectRepository implements ProjectRepository {
   async #build(folder: string, loaded: Loaded, collector: ProblemCollector): Promise<Project> {
     const cast = Cast.of(loaded.characters);
     const series = await readSeries(folder, loaded.project.series, collector);
-    const script = scriptToDomain(withSeriesTitles(loaded.script, series, loaded.project.title));
+    const titled = withSeriesTitles(loaded.script, series, loaded.project.title);
+    const script = scriptToDomain(withSeriesClips(titled, { series, path: loaded.project.series }, collector));
     checkSpeakers(script, cast, collector);
     checkCharactersOnStage(loaded.script, cast, collector);
     const { provider } = loaded.project.voice;

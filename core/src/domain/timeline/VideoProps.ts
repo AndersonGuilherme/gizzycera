@@ -56,6 +56,8 @@ export type SegmentJson = {
   insert?: InsertJson;
   /** The translation shown under the caption (a line in another language); absent on any other line. */
   translation?: string;
+  /** The series clip the line plays full screen (`file`: where the render serves it; `source`: the video, relative to the project); absent on any other line. */
+  clip?: { file: string; source: string };
 };
 
 export type CharacterJson = {
