@@ -48,12 +48,13 @@ const report = (folder: string, { generated, kept, own }: ImageReport) =>
 export async function imagesCommand(args: readonly string[], overrides: AiOverrides = {}): Promise<void> {
   const options = optionsOf(args);
   const project = await projectRepository().load(options.folder);
-  const { scenarioImages, defaultImageProvider } = await images();
+  const { scenarioImages, defaultImageProvider, keepImageProvider } = await images();
   const name = options.provider ?? defaultImageProvider(project, overrides);
   if (!isImageProvider(name)) throw new UsageError(`provedor "${name}" inválido (use ${IMAGE_PROVIDERS.join(', ')})`);
   const { generate, model } = scenarioImages(options.folder, name, overrides);
   const { pending, current, own, cost } = await generate.estimate(project, options.selection);
   console.log(`custo estimado (${name}, modelo ${model}): ${pending} imagem(ns) a gerar, até ${dollars(cost)}; ${current} já em dia${ownText(own)}`);
   if (options.estimate) return;
+  await keepImageProvider(options.folder, name);
   report(options.folder, await generate.run(project, options.selection, showProgress));
 }

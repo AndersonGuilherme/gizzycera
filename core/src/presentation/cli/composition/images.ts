@@ -10,6 +10,7 @@ import { HttpImageProvider } from '../../../infrastructure/ai/image/HttpImagePro
 import type { ImageApi } from '../../../infrastructure/ai/image/imageApi.ts';
 import { OPENAI_IMAGE_API } from '../../../infrastructure/ai/image/openAiImageApi.ts';
 import { DiskScenarioImageStore } from '../../../infrastructure/disk/DiskScenarioImageStore.ts';
+import { keepProjectImageProvider } from '../../../infrastructure/disk/projectImageProvider.ts';
 import { realWait as wait } from '../../../infrastructure/http/serviceRequest.ts';
 import type { AiOverrides } from './aiOverrides.ts';
 import { cliKeyStore } from './text.ts';
@@ -45,6 +46,12 @@ export const scenarioImageStore = (folder: string): ScenarioImageStore => new Di
 export function scenarioImagesWith(folder: string, images: ImageProvider, store: ScenarioImageStore = scenarioImageStore(folder)): GenerateScenarioImages {
   return new GenerateScenarioImages({ images, store });
 }
+
+/**
+ * The project keeps the image provider its images are made with (the person's latest choice): its status then weighs
+ * them against that provider, not a default one that would call them out of date and ask to pay for them again.
+ */
+export const keepImageProvider = (folder: string, name: ImageProviderName): Promise<void> => keepProjectImageProvider(folder, name);
 
 /** The project's `imageProvider`; without it, the first one with a key (OpenAI when none has, whose error says where to put it). */
 export function defaultImageProvider(project: Project, overrides: AiOverrides = {}): ImageProviderName {
