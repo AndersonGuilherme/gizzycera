@@ -13,6 +13,7 @@ import { RigCatalogFromRegistry } from '../../rigs/RigCatalogFromRegistry.ts';
 import { rigRegistry } from '../../rigs/rigRegistry.ts';
 import { checkProject, musicLibrary, projectRepository } from '../composition.ts';
 import type { AiOverrides } from './aiOverrides.ts';
+import { knowledgeIn } from './knowledge.ts';
 import { cliKeyStore, textProviderOf } from './text.ts';
 
 const inPackage = (path: string) => fileURLToPath(new URL(`../../../../${path}`, import.meta.url));
@@ -32,14 +33,21 @@ export function scriptGenerator(name: TextProviderName, overrides: AiOverrides =
 
 /** The script generator with any text provider (the Studio's rehearsal mode passes a pretend one). */
 export function scriptGeneratorWith(text: TextProvider): GenerateScript {
-  const dependencies = { text, materials: scriptMaterials(), rigs: new RigCatalogFromRegistry(rigRegistry), library: SCENE_LIBRARY, music: musicLibrary() };
+  const dependencies = { text, materials: scriptMaterials(), rigs: new RigCatalogFromRegistry(rigRegistry), library: SCENE_LIBRARY, music: musicLibrary(), knowledge: knowledgeBase() };
   return new GenerateScript({ ...dependencies, folder: projectFolder(), repository: projectRepository(), check: checkProject() });
 }
 
 /** The Studio's "Gerar com IA" inside the Script tab: a script that exists, changed with any text provider. */
 export function scriptReviserWith(text: TextProvider): ReviseScript {
-  return new ReviseScript({ text, materials: scriptMaterials(), library: SCENE_LIBRARY, music: musicLibrary(), folder: projectFolder(), repository: projectRepository(), check: checkProject() });
+  return new ReviseScript({ text, materials: scriptMaterials(), library: SCENE_LIBRARY, music: musicLibrary(), folder: projectFolder(), repository: projectRepository(), check: checkProject(), knowledge: knowledgeBase() });
 }
+
+/** The knowledge base the package ships (`knowledge/`): what generation, revision, `gizzy qa craft` and `gizzy learn` read. */
+export function knowledgeBase() {
+  return knowledgeIn();
+}
+
+export { saveReviewReport } from '../commands/reviewReport.ts';
 
 /** The guides and the ready characters and scenes (the Studio lists the presets from here). */
 export function scriptMaterials(): DiskScriptMaterials {

@@ -50,21 +50,23 @@ async function printed(run: () => Promise<void>): Promise<string> {
   return lines.join('\n');
 }
 
-test('gizzy new: the estimate first, then the project written from the idea; gizzy script writes it again keeping the voice', async () => {
+test('gizzy new: the estimate first, then the project written from the idea and self-reviewed; gizzy script writes it again keeping the voice', async () => {
   const folder = join(temporary('gizzy-new-'), 'gatos');
   const { calls, overrides } = fakeAnthropic();
   const output = await printed(() => newCommand(['--idea', IDEA_FILE, folder, '--provider', 'anthropic'], overrides));
-  assert.match(output, /^custo estimado \(anthropic, modelo claude-sonnet-5-5\): até US\$ 0,\d+ na primeira chamada, até US\$ \d+,\d+ com 3 correções/);
+  assert.match(output, /^custo estimado \(anthropic, modelo claude-sonnet-5-5\): até US\$ 0,\d+ na primeira chamada, até US\$ \d+,\d+ com 3 correções e a autorrevisão/);
   assert.match(output, /roteiro: 3 fala\(s\), 3 personagem\(ns\), 0 rodada\(s\) de correção → .*gatos/);
-  assert.match(output, /uso: 1 chamada\(s\), 9000 tokens de entrada, 1500 de saída/);
+  assert.match(output, /uso: 2 chamada\(s\), 18000 tokens de entrada, 3000 de saída/);
+  assert.match(output, /autorrevisão: aplicada; 0 item\(ns\) em aberto, \d+ medição\(ões\) reprovada\(s\) → .*revisao-do-roteiro\.md/);
+  assert.match(readFileSync(join(folder, 'output/revisao-do-roteiro.md'), 'utf8'), /^# Revisão do roteiro/);
   assert.match(output, /próximo passo: gizzy check .*gatos/);
-  assert.deepEqual(calls, ['https://api.anthropic.com/v1/messages']);
+  assert.deepEqual(calls, ['https://api.anthropic.com/v1/messages', 'https://api.anthropic.com/v1/messages'], 'the script, then its self-review');
   assert.deepEqual(JSON.parse(readFileSync(join(folder, 'idea.json'), 'utf8')), JSON.parse(readFileSync(IDEA_FILE, 'utf8')));
 
   const project = JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'));
   writeFileSync(join(folder, 'project.json'), JSON.stringify({ ...project, voice: { provider: 'qwen', model: '0.6b' } }));
-  await printed(() => scriptCommand([folder, '--provider', 'anthropic'], overrides));
-  assert.equal(calls.length, 2);
+  await printed(() => scriptCommand([folder, '--provider', 'anthropic', '--sem-revisao'], overrides));
+  assert.equal(calls.length, 3, '--sem-revisao: the script only');
   assert.deepEqual(JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8')).voice, { provider: 'qwen', model: '0.6b' });
   assert.deepEqual(['audience', 'motion'].filter((field) => field in JSON.parse(readFileSync(join(folder, 'project.json'), 'utf8'))), [], 'nothing invented');
 
