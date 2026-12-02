@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { awningOutline } from './awningOutline.ts';
 import { ChalkBox, ChalkShape, Fill, Placed } from './parts.tsx';
 import { Tree } from './tree.tsx';
 import { village } from './village.tsx';
@@ -12,17 +13,16 @@ type Colors = ColorsOf<'play-bakery'>;
 
 const line = (seed: string, width = 5) => ({ seed: `bakery-${seed}`, width });
 const STRIPES = 8;
-const [HALF, TOP, EDGE] = [300, -600, -505];
+const [HALF, TOP, EDGE, DROOP] = [300, -600, -505, 46];
 
 // The awning: alternating stripes, then the scalloped edge, one scallop per stripe.
 const Awning: FC<Readonly<{ colors: Colors }>> = ({ colors }) => {
   const width = (2 * HALF) / STRIPES;
   const stripes = Array.from({ length: STRIPES }, (_unused, index) => -HALF + index * width);
-  const scallops = stripes.map((x) => `L ${x} ${EDGE} Q ${x + width / 2} ${EDGE + 46} ${x + width} ${EDGE}`).join(' ');
   return (
     <>
-      {stripes.map((x, index) => <path key={x} d={`M ${x} ${TOP} h ${width} V ${EDGE} Q ${x + width / 2} ${EDGE + 46} ${x} ${EDGE} Z`} fill={index % 2 ? colors.awning2 : colors.awning} />)}
-      <ChalkShape path={`M ${-HALF - 10} ${TOP} L ${HALF + 10} ${TOP} L ${HALF} ${EDGE} ${scallops.replace(/^L [^ ]+ [^ ]+ /, '')} Z`} chalk={line('awning')} />
+      {stripes.map((x, index) => <path key={x} d={`M ${x} ${TOP} h ${width} V ${EDGE} Q ${x + width / 2} ${EDGE + DROOP} ${x} ${EDGE} Z`} fill={index % 2 ? colors.awning2 : colors.awning} />)}
+      <ChalkShape path={awningOutline({ half: HALF, top: TOP, edge: EDGE, stripes: STRIPES, droop: DROOP })} chalk={line('awning')} />
     </>
   );
 };
