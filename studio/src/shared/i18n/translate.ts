@@ -14,12 +14,15 @@ import portugueseMusic from './music.pt-BR.json' with { type: 'json' };
 import englishMusic from './music.en.json' with { type: 'json' };
 import portugueseEpisode from './episode.pt-BR.json' with { type: 'json' };
 import englishEpisode from './episode.en.json' with { type: 'json' };
+import portugueseUx from './ux.pt-BR.json' with { type: 'json' };
+import englishUx from './ux.en.json' with { type: 'json' };
 
 // One file per area (the first run and Settings; the projects, the idea and the script; the cast, scenarios and voices;
-// the video; the guided tours and the folded lines; the Script tab's AI and its drafts; the music; the episode in parts),
+// the video; the guided tours and the folded lines; the Script tab's AI and its drafts; the music; the episode in parts;
+// the project editor's guidance: phases, the guide to writing, recording and the explanations),
 // merged per language.
-const portuguese = { ...portugueseBase, ...portugueseScript, ...portugueseMedia, ...portugueseVideo, ...portugueseTour, ...portugueseAi, ...portugueseMusic, ...portugueseEpisode };
-const english = { ...englishBase, ...englishScript, ...englishMedia, ...englishVideo, ...englishTour, ...englishAi, ...englishMusic, ...englishEpisode };
+const portuguese = { ...portugueseBase, ...portugueseScript, ...portugueseMedia, ...portugueseVideo, ...portugueseTour, ...portugueseAi, ...portugueseMusic, ...portugueseEpisode, ...portugueseUx };
+const english = { ...englishBase, ...englishScript, ...englishMedia, ...englishVideo, ...englishTour, ...englishAi, ...englishMusic, ...englishEpisode, ...englishUx };
 
 /** The interface languages; pt-BR is the default until Settings (S2) lets the person choose. */
 export type InterfaceLanguage = 'pt-BR' | 'en';

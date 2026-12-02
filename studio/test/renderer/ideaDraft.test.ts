@@ -11,7 +11,7 @@ test('a new draft asks for the theme, the audience and the tone; the duration ha
   const filled = { ...draft, theme: 'Gatos', audience: 'jovens', tone: 'leve' };
   assert.deepEqual(draftProblems(filled), []);
   assert.deepEqual(draftProblems({ ...filled, targetSeconds: 5 }), ['targetSeconds']);
-  assert.deepEqual(draftProblems({ ...filled, targetSeconds: 901 }), ['targetSeconds']);
+  assert.deepEqual(draftProblems({ ...filled, targetSeconds: 10_801 }), ['targetSeconds']);
   assert.deepEqual(draftProblems({ ...filled, format: 'lesson', cast: ['lia', 'teo', 'bia'] }), ['cast']);
 });
 

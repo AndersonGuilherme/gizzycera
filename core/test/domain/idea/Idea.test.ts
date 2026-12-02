@@ -26,6 +26,11 @@ test('a valid idea keeps its fields and gives the domain values', () => {
   assert.deepEqual(idea.toJson(), { ...STORY, cast: ['bia', 'caio'], scenes: ['street', 'castle-rain'] });
 });
 
+test('the duration is free past 15 minutes: a 40-minute or a 3-hour episode is a valid idea (long ones are cut into parts)', () => {
+  assert.equal(Idea.fromJson({ ...STORY, targetSeconds: 40 * 60 }).targetSeconds(), 2400);
+  assert.equal(Idea.fromJson({ ...STORY, targetSeconds: 3 * 60 * 60 }).targetSeconds(), 10_800);
+});
+
 test('the cast and the scenes are optional (empty: the AI chooses)', () => {
   const idea = Idea.fromJson(STORY);
   assert.deepEqual(idea.castIds(), []);
@@ -42,7 +47,7 @@ test('every problem of an idea comes out at once, field by field, in pt-BR', () 
     assert.deepEqual(lines.slice(1), [
       '- format: "podcast" inválido (use story, lesson)',
       '- aspect: proporção "4:3" não suportada (use 9:16 ou 16:9)',
-      '- targetSeconds: use um número inteiro de segundos entre 10 e 900',
+      '- targetSeconds: use um número inteiro de segundos entre 10 e 10800',
       '- theme: não pode ser vazio',
       '- audience: esperava texto',
       '- tone: obrigatório',
@@ -60,7 +65,7 @@ test('an idea that is not an object, or lists that are not lists, are refused re
   assert.throws(() => Idea.fromJson(null), { name: 'DomainError', message: /esperava um objeto JSON/ });
   assert.throws(() => Idea.fromJson({ ...STORY, scenes: 'street' }), { message: /- scenes: esperava uma lista de textos/ });
   assert.throws(() => Idea.fromJson({ ...STORY, scenes: [''] }), { message: /- scenes\[0\]: não pode ser vazio/ });
-  assert.throws(() => Idea.fromJson({ ...STORY, targetSeconds: 901 }), { message: /targetSeconds: use um número inteiro/ });
+  assert.throws(() => Idea.fromJson({ ...STORY, targetSeconds: 10_801 }), { message: /targetSeconds: use um número inteiro/ });
   assert.throws(() => Idea.fromJson({ ...STORY, theme: 'x'.repeat(601) }), { message: /- theme: no máximo 600 caracteres/ });
 });
 

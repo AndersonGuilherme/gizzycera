@@ -57,11 +57,12 @@ export type IdeaFields = Readonly<{
 }>;
 
 /** The limits core's Idea checks; the wizard shows them and the main process refuses anything outside. */
-export const IDEA_LIMITS = { seconds: { min: 10, max: 900 }, theme: 600, short: 200 } as const;
+export const IDEA_LIMITS = { seconds: { min: 10, max: 10_800 }, theme: 600, short: 200 } as const;
 
 /** A ready character; `rig` null for a voice without a body. */
 export type CastPresetBrief = Readonly<{ id: string; name: string; personality: string; rig: string | null }>;
-export type ScenePresetBrief = Readonly<{ id: string; name: string; description: string }>;
+/** `vector`: the vector background the scene opens on (its thumbnail), when it has one. */
+export type ScenePresetBrief = Readonly<{ id: string; name: string; description: string; vector?: string }>;
 export type Presets = Readonly<{ cast: readonly CastPresetBrief[]; scenes: readonly ScenePresetBrief[]; backgrounds: readonly string[] }>;
 
 /** One picture with every ready character as a square (`cell` px, `columns` per row), in the order of `ids`. */

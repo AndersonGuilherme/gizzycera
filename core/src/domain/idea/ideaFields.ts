@@ -9,7 +9,8 @@ import { Language } from '../values/Language.ts';
 type FieldRule = (value: unknown, name: string) => string[];
 
 export const MIN_SECONDS = 10;
-export const MAX_SECONDS = 900;
+// No 15-minute cap: a long episode is written and cut into parts; three hours only stops a typing slip.
+export const MAX_SECONDS = 10_800;
 
 function refusal(error: unknown): string {
   if (!(error instanceof DomainError)) throw error;

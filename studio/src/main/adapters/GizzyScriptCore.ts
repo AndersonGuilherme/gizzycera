@@ -32,6 +32,12 @@ const isGenerationError = (error: unknown): error is Error & { problems: readonl
   error instanceof Error && error.name === 'ScriptGenerationError';
 
 /** Core's script stage, through core's composition point (loaded on first use, like GizzyCore). */
+// The vector background a ready scene opens on (scene.background.vector), for its thumbnail in the wizard.
+function vectorOf(scene: unknown): Readonly<{ vector?: string }> {
+  const background = (scene as { background?: { vector?: unknown } } | null)?.background;
+  return typeof background?.vector === 'string' ? { vector: background.vector } : {};
+}
+
 export class GizzyScriptCore implements ScriptCore {
   readonly #rehearsal: boolean;
 
@@ -59,7 +65,7 @@ export class GizzyScriptCore implements ScriptCore {
     const backgrounds = [...(await coreEditing()).scriptVocabulary().backgrounds];
     return {
       cast: cast.map(({ id, name, personality, rig }) => ({ id, name, personality, rig: rig ?? null })),
-      scenes: scenes.map(({ id, name, description }) => ({ id, name, description })),
+      scenes: scenes.map(({ id, name, description, scene }) => ({ id, name, description, ...vectorOf(scene) })),
       backgrounds,
     };
   }

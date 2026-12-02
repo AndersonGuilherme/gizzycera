@@ -1,0 +1,36 @@
+/* The project editor's guidance: carousels of pictures, phase navigation, explanations, the guide, recording and the
+   "Gerar vídeo" call to action. */
+.carousel { display: flex; align-items: center; gap: 6px; margin: 6px 0 10px; }
+.carousel-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 8px; flex: 1; min-width: 0; }
+.carousel-arrow { font: inherit; font-size: 22px; line-height: 1; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--slate-deep); color: var(--chalk); cursor: pointer; flex: none; }
+.carousel-arrow:hover { border-color: var(--chalk-yellow); }
+.thumb-card { font: inherit; color: var(--chalk); scroll-snap-align: start; flex: 0 0 calc((100% - 30px) / 4); min-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border-radius: 12px; border: 2px solid var(--line); background: var(--slate-deep); cursor: pointer; text-align: center; }
+.thumb-card:hover { border-color: var(--line-strong); }
+.thumb-card.on { border-color: var(--chalk-yellow); box-shadow: 0 0 0 2px rgba(242, 193, 78, 0.35); }
+.thumb-name { font-size: 13px; line-height: 1.25; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.thumb-order { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--chalk-yellow); color: var(--slate-deep); font-size: 12px; }
+.lazy-still { position: relative; overflow: hidden; border-radius: 8px; background: rgba(243, 239, 226, 0.06); flex: none; }
+.lazy-still.empty { border: 1px dashed var(--line); }
+.choice-field { display: flex; flex-direction: column; gap: 8px; }
+.guide-dialog { width: min(900px, 94vw); max-height: 90vh; display: flex; flex-direction: column; gap: 10px; }
+.guide-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-body { overflow-y: auto; flex: 1; min-height: 0; padding-right: 8px; }
+.guide-page { line-height: 1.55; font-size: 14px; }
+.guide-page h4 { margin: 16px 0 6px; color: var(--chalk-yellow); }
+.guide-page .guide-title { margin: 4px 0 8px; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--chalk); }
+.guide-page li { margin: 4px 0; }
+.guide-page code { background: var(--slate-deep); padding: 1px 5px; border-radius: 4px; }
+.guide-table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+.guide-table th, .guide-table td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.guide-check { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
+.phase-nav { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 24px; background: rgba(29, 37, 35, 0.94); border-top: 1px solid var(--line); backdrop-filter: blur(4px); }
+.explain { line-height: 1.5; }
+.explain summary { cursor: pointer; }
+.explain ol, .explain ul { margin: 6px 0; padding-left: 22px; }
+.explain .example { margin: 4px 0; font-size: 13px; }
+.beats-help .field-hint { margin: 2px 0 0; }
+.chapters-diagram { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.chapter-box { border: 1.5px solid var(--chalk-yellow); border-radius: 10px; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.chapter-lines { display: flex; gap: 4px; }
+.chapter-lines span { background: var(--slate-deep); border-radius: 6px; padding: 2px 6px; color: var(--chalk-dim); }
+.scenarios-intro { margin-bottom: 14px; }
