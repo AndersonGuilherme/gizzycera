@@ -14,8 +14,13 @@ export interface KnowledgeBase {
   forProject(place: KnowledgePlace): Promise<ProjectKnowledge>;
 }
 
-/** Which ledger a lesson goes to: the series' (a series file path, absolute or from `project`) or, without one, the global. */
-export type LedgerTarget = Readonly<{ project?: string; series?: string }>;
+/**
+ * Which ledger a lesson goes to: the series' (a series file path, absolute or from `project`: the ledger next to it) or,
+ * without one, the person's global ledger. `shipped`: the base the app ships instead (its global ledger, or the ledger
+ * it ships for that series): only for the team improving the base from the repository, since the installed app
+ * replaces that folder on every version.
+ */
+export type LedgerTarget = Readonly<{ project?: string; series?: string; shipped?: boolean }>;
 
 /** The ledgers that lessons are added to. */
 export interface LessonLedgers {

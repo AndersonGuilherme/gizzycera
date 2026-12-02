@@ -25,7 +25,7 @@ export function share(values: readonly number[], most: number): number {
   return values.length === 0 ? 0 : values.filter((value) => value <= most).length / values.length;
 }
 
-const plain = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Whether the text says the name as a whole word (case and accents ignored). */
 export function mentions(text: string, name: string): boolean {

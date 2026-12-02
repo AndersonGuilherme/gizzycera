@@ -5,17 +5,20 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DiskKnowledgeBase } from '../../../src/infrastructure/knowledge/DiskKnowledgeBase.ts';
-import { LessonLedger } from '../../../src/domain/knowledge/LessonLedger.ts';
 import { knowledgeSection } from '../../../src/domain/knowledge/knowledgeSection.ts';
 
 const KNOWLEDGE = fileURLToPath(new URL('../../../knowledge', import.meta.url));
-const shipped = new DiskKnowledgeBase(KNOWLEDGE);
+// The package's base, read with an empty personal folder (never the real one).
+const shipped = new DiskKnowledgeBase({ shipped: KNOWLEDGE, user: join(tmpdir(), 'gizzy-no-personal-knowledge') });
 
-async function withCopy(use: (folders: Readonly<{ knowledge: string; root: string }>) => Promise<void>): Promise<void> {
+type Folders = Readonly<{ knowledge: string; user: string; root: string; base: DiskKnowledgeBase }>;
+
+async function withCopy(use: (folders: Folders) => Promise<void>): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), 'gizzy-knowledge-'));
   try {
     await cp(KNOWLEDGE, join(root, 'knowledge'), { recursive: true });
-    await use({ knowledge: join(root, 'knowledge'), root });
+    const [knowledge, user] = [join(root, 'knowledge'), join(root, 'pessoal')];
+    await use({ knowledge, user, root, base: new DiskKnowledgeBase({ shipped: knowledge, user }) });
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -33,7 +36,7 @@ test('the shipped base gives each kind its own documents and checklist items', a
 });
 
 test('the global ledger only grows: at least the 44 lessons seeded on 2026-12-01, in sequence', async () => {
-  const ledger = await shipped.read({});
+  const ledger = await shipped.read({ shipped: true });
   assert.ok(ledger.lessons().length >= 44);
   assert.equal(ledger.lessons()[0]!.id, 'L001');
 });
@@ -58,30 +61,60 @@ test('a project of the Gizzycera series gets the series summary and its lessons 
   });
 });
 
-test('the series of any person layers its own lessons.json, kept next to the series file', async () => {
-  await withCopy(async ({ knowledge, root }) => {
-    const base = new DiskKnowledgeBase(knowledge);
-    const series = join(root, 'minha-serie.pt-BR.json');
-    await writeFile(series, JSON.stringify({ version: 1, name: 'Minha Série' }));
-    const { ledger } = LessonLedger.of('S', []).adding({ date: '2026-12-02', origin: 'EP1', kinds: ['story'], outcome: 'erro', what: 'x', rule: 'Regra própria.', why: 'y', check: 'z', checkMode: 'revisao', severity: 'alta' });
-    const written = await base.write({ series }, ledger);
-    assert.equal(written, join(root, 'lessons.json'));
-    const knowledgeOf = await base.forProject({ kind: 'story', series });
-    assert.deepEqual(knowledgeOf.lessons[0]!.rule, 'Regra própria.');
-    assert.equal(knowledgeOf.series?.summary, undefined);
+const draft = (rule: string) => ({ date: '2026-12-02', origin: 'EP1', kinds: ['kids' as const, 'story' as const], outcome: 'erro' as const, what: 'x', rule, why: 'y', check: 'z', checkMode: 'revisao' as const, severity: 'alta' as const });
+const snapshot = async (folder: string) => Promise.all(['lessons.json', 'series/gizzycera/lessons.json'].map((file) => readFile(join(folder, file), 'utf8')));
+
+test('a lesson without a series goes to the personal ledger (U001...), never into the shipped base', async () => {
+  await withCopy(async ({ knowledge, user, base }) => {
+    const before = await snapshot(knowledge);
+    const { ledger } = (await base.read({})).adding(draft('Regra pessoal.'));
+    assert.equal(ledger.lessons()[0]!.id, 'U001');
+    assert.equal(await base.write({}, ledger), join(user, 'lessons.json'));
+    assert.deepEqual(await snapshot(knowledge), before, 'the shipped folder is untouched');
+    const lessons = (await base.forProject({ kind: 'kids' })).lessons;
+    assert.ok(lessons.findIndex(({ id }) => id === 'U001') < lessons.findIndex(({ id }) => id === 'L001'), 'personal lessons before the shipped ones');
   });
 });
 
-test('a lesson added to the Gizzycera series goes to the shipped series ledger, not next to the series file', async () => {
-  await withCopy(async ({ knowledge, root }) => {
-    const base = new DiskKnowledgeBase(knowledge);
+test('a lesson of a series, shipped or not, goes next to the series file (P001...); the shipped series ledger stays as it was', async () => {
+  await withCopy(async ({ knowledge, root, base }) => {
+    const before = await snapshot(knowledge);
     const series = join(root, 'series.pt-BR.json');
     await writeFile(series, JSON.stringify({ version: 1, name: 'Gizzycera' }));
-    const before = await base.read({ series });
-    const { ledger } = before.adding({ date: '2026-12-02', origin: 'EP3', kinds: ['kids'], outcome: 'acerto', what: 'x', rule: 'Nova.', why: 'y', check: 'z', checkMode: 'revisao', severity: 'baixa' });
-    assert.equal(await base.write({ series }, ledger), join(knowledge, 'series/gizzycera/lessons.json'));
-    const saved = JSON.parse(await readFile(join(knowledge, 'series/gizzycera/lessons.json'), 'utf8'));
-    assert.equal(saved.lessons.length, before.lessons().length + 1);
+    const { ledger } = (await base.read({ series })).adding(draft('Regra da pasta da série.'));
+    assert.equal(await base.write({ series }, ledger), join(root, 'lessons.json'));
+    assert.deepEqual(await snapshot(knowledge), before);
+    const knowledgeOf = await base.forProject({ kind: 'kids', series });
+    assert.deepEqual(knowledgeOf.lessons.slice(0, 2).map(({ id }) => id), ['P001', 'S001'], 'the series folder, then the shipped series, then the globals');
+    assert.ok(knowledgeOf.lessons.some(({ id }) => id === 'L001'));
+  });
+});
+
+test('layering: the shipped base, then the personal ledger, then the series; superseded and other-kind lessons left out', async () => {
+  await withCopy(async ({ root, base }) => {
+    const series = join(root, 'minha.pt-BR.json');
+    await writeFile(series, JSON.stringify({ version: 1, name: 'Minha Série' }));
+    await base.write({}, (await base.read({})).adding({ ...draft('Só para aulas.'), kinds: ['course'] }).ledger);
+    await base.write({ series }, (await base.read({ series })).adding(draft('Da série.')).ledger);
+    const kids = await base.forProject({ kind: 'kids', series });
+    assert.equal(kids.lessons[0]!.rule, 'Da série.');
+    assert.equal(kids.series?.summary, undefined, 'only a shipped series has a summary');
+    assert.ok(!kids.lessons.some(({ rule }) => rule === 'Só para aulas.'));
+    assert.ok((await base.forProject({ kind: 'course' })).lessons.some(({ rule }) => rule === 'Só para aulas.'));
+  });
+});
+
+test('only the team, with shipped: true, writes into the shipped base (its global or its series ledger)', async () => {
+  await withCopy(async ({ knowledge, root, base }) => {
+    const series = join(root, 'series.pt-BR.json');
+    await writeFile(series, JSON.stringify({ version: 1, name: 'Gizzycera' }));
+    const seriesLedger = await base.read({ series, shipped: true });
+    assert.equal(await base.write({ series, shipped: true }, seriesLedger.adding(draft('Nova.')).ledger), join(knowledge, 'series/gizzycera/lessons.json'));
+    const global = await base.read({ shipped: true });
+    assert.equal(global.lessons()[0]!.id, 'L001');
+    assert.equal(await base.write({ shipped: true }, global.adding(draft('Da equipe.')).ledger), join(knowledge, 'lessons.json'));
+    const saved = JSON.parse(await readFile(join(knowledge, 'lessons.json'), 'utf8'));
+    assert.equal(saved.lessons.length, global.lessons().length + 1);
   });
 });
 
@@ -91,7 +124,7 @@ test('a broken ledger is refused with the file named', async () => {
     const json = JSON.parse(await readFile(file, 'utf8'));
     json.lessons.splice(3, 1);
     await writeFile(file, JSON.stringify(json));
-    await assert.rejects(new DiskKnowledgeBase(knowledge).forProject({ kind: 'kids' }), /lessons\.json.*L004/);
+    await assert.rejects(new DiskKnowledgeBase({ shipped: knowledge, user: join(knowledge, 'pessoal') }).forProject({ kind: 'kids' }), /lessons\.json.*L004/);
   });
 });
 

@@ -37,11 +37,17 @@ core/knowledge/
 
 ### Camadas de lições
 
-1. o livro global (`core/knowledge/lessons.json`);
-2. o livro da série embarcada com o mesmo nome (`core/knowledge/series/<slug do nome>/lessons.json`);
-3. o livro da pasta da série da pessoa (`lessons.json` ao lado do `series.*.json`).
+A pasta embarcada é só de leitura no app instalado (ele a troca a cada versão). Ao ler, da mais específica para a mais
+geral:
 
-As três se somam; as da série vêm primeiro no prompt. Assim, qualquer série de qualquer pessoa aprende também.
+1. `lessons.json` ao lado do `series.*.json` da pessoa (P001…);
+2. o livro da série embarcada com o mesmo nome (`core/knowledge/series/<slug>/lessons.json`, S001…);
+3. o livro pessoal (`GIZZY_KNOWLEDGE_DIR`: o Studio instalado aponta para `<userData>/knowledge`, como
+   `%APPDATA%\gizzycera\knowledge`; o CLI usa `~/.config/gizzycera/knowledge`), U001…;
+4. o livro global embarcado (`core/knowledge/lessons.json`, L001…).
+
+Ao gravar: com série, ao lado do arquivo da série; sem série, no livro pessoal. Só `--embarcada` (a equipe, no
+repositório) grava na pasta embarcada.
 
 ### O livro de lições só cresce
 

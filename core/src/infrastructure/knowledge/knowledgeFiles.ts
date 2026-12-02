@@ -1,4 +1,4 @@
-import { access, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import type { LedgerTarget } from '../../application/ports/KnowledgeBase.ts';
 import { DomainError } from '../../domain/DomainError.ts';
@@ -28,11 +28,12 @@ export async function ledgerIn(file: string, prefix: string): Promise<LessonLedg
 }
 
 export async function writeLedger(file: string, ledger: LessonLedger): Promise<void> {
+  await mkdir(dirname(file), { recursive: true });
   await writeFile(file, `${JSON.stringify({ version: 1, lessons: ledger.lessons() }, null, 2)}\n`, 'utf8');
 }
 
 /** The folder name of a series in the base: its name in lower case, without accents, words joined by hyphens. */
-export const seriesSlug = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const seriesSlug = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** A series as the base finds it: its name, and its folder in the base when the base ships one for it. */
 export type SeriesPlace = Readonly<{ name: string; file: string; shipped?: string }>;
@@ -47,8 +48,11 @@ export async function seriesPlace(knowledge: string, target: LedgerTarget): Prom
   return { name: json.name, file, ...((await exists(folder)) ? { shipped: folder } : {}) };
 }
 
-/** Where a series' lessons are: the base's folder for a shipped series, else `lessons.json` next to the series file. */
-export const seriesLedgerFile = (series: SeriesPlace) => join(series.shipped ?? dirname(series.file), 'lessons.json');
+/** The lessons a person keeps for a series: `lessons.json` next to the series file (in the person's own folders). */
+export const seriesFolderLedger = (series: SeriesPlace) => join(dirname(series.file), 'lessons.json');
+
+/** The lessons the base ships for a series (read-only in the installed app), when it ships the series. */
+export const shippedSeriesLedger = (series: SeriesPlace) => (series.shipped === undefined ? undefined : join(series.shipped, 'lessons.json'));
 
 /** The series summary the base ships (`serie.md`), when there is one. */
 export async function seriesSummary(series: SeriesPlace): Promise<string | undefined> {

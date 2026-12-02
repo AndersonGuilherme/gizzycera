@@ -10,7 +10,7 @@ type Header = Readonly<{ origin: string; date: string; kinds: readonly Knowledge
 const LESSON_HEADING = /^## Lição:(.*)$/m;
 // "- Campo: valor" lines; the field names a person writes (accents and case ignored).
 const FIELD = /^- ([^:]+):(.*)$/gm;
-const normalized = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+const normalized = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
 function fieldsOf(text: string): Fields {
   return Object.fromEntries([...text.matchAll(FIELD)].map(([, name, value]) => [normalized(name!), value!.trim()]));

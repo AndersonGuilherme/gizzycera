@@ -28,9 +28,16 @@ geral) e `course` (aula).
 
 ## Camadas
 
-As lições se somam em três camadas: o livro global; o da série embarcada com o mesmo nome
-(`series/<nome-em-minúsculas-com-hífen>/`); e o `lessons.json` ao lado do arquivo da série da pessoa
-(`series.pt-BR.json`). Assim qualquer série, de qualquer pessoa, aprende também.
+Esta pasta vai com o app e é **só de leitura** para quem usa o app: o app instalado a troca a cada versão. As lições
+se somam ao ler, da mais específica para a mais geral:
+
+1. `lessons.json` ao lado do arquivo da série da pessoa (`series.pt-BR.json`), ids P001…;
+2. o livro que esta pasta embarca para a série com o mesmo nome (`series/<nome-em-minúsculas-com-hífen>/`), ids S001…;
+3. o livro pessoal da pessoa (`GIZZY_KNOWLEDGE_DIR`; no Studio instalado, a pasta `knowledge` dos dados do app, como
+   `%APPDATA%\gizzycera\knowledge`; no CLI, `~/.config/gizzycera/knowledge`), ids U001…;
+4. o livro global desta pasta, ids L001….
+
+Assim qualquer série, de qualquer pessoa, aprende também, e nada que a pessoa grava se perde numa atualização.
 
 ## O livro de lições só cresce
 
@@ -38,7 +45,7 @@ As lições se somam em três camadas: o livro global; o da série embarcada com
   (a regra), `why`, `check` (como se confere), `checkMode` (`auto` ou `revisao`), `severity` (`alta`, `media`,
   `baixa`), `status` (`ativa` ou `substituida`) e, quando o app mede, `craft` (o id da medição).
 - **Nunca apague uma lição.** Uma regra que mudou vira `substituida`, com `replacedBy` apontando para a nova.
-- Os ids seguem em sequência (L001, L002… no global; S001… numa série). O app recusa um livro com id repetido, com
+- Os ids seguem em sequência em cada livro (L, U, S ou P mais três dígitos). O app recusa um livro com id repetido, com
   buraco na sequência (sinal de lição apagada) ou com substituição para uma lição que não existe.
 
 ## Como uma lição nova entra
@@ -53,7 +60,9 @@ Para uma lição só: `gizzy learn add --regra "…" --aconteceu "…" --porque 
 [--tipos infantil,historia] [--origem "EP003"] [--substitui L012] [--serie <series.json>]`.
 `gizzy learn list [--serie <series.json>] [--tipo infantil]` mostra as lições que valem.
 
-Sem `--serie`, a lição vai para o livro global desta pasta (no repositório, ela embarca na próxima versão do app).
+Com `--serie`, a lição vai para o `lessons.json` ao lado do arquivo da série; sem ela, para o livro pessoal. Só a
+equipe, trabalhando no repositório, grava nesta pasta, com `--embarcada`: a lição entra no livro global (ou no da série
+embarcada) e vai para todo mundo na próxima versão do app.
 
 ## Onde está o resto
 
