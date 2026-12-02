@@ -4,7 +4,7 @@ import type { GizzyApi } from '../../src/shared/GizzyApi.ts';
 import type { MusicCatalog } from '../../src/shared/music.ts';
 import { fetchMusicCatalog } from '../../src/renderer/state/useMusicCatalog.ts';
 
-const CATALOG: MusicCatalog = { audience: 'kids', defaultTrack: 'a', tracks: [] };
+const CATALOG: MusicCatalog = { audience: 'kids', defaultTrack: 'a', tracks: [], effects: [] };
 
 function apiAnswering(answer: unknown) {
   const calls: string[] = [];

@@ -14,8 +14,9 @@ export function LineMusic({ index }: Readonly<{ index: number }>) {
   const value = choiceOf(line.music);
   const shown = open || value !== undefined;
   return (
-    <details className="fold line-music" open={shown} onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <details className="fold line-music" open={shown} onToggle={(event) => setOpen(event.currentTarget.open)} data-testid={`line-music-${index}-fold`}>
       <summary>{translate('music.lineChange')}</summary>
+      <p className="muted small">{translate('ux.music.lineHint')}</p>
       {shown && <MusicPickerFrom source={music} api={api} folder={document.folder} value={value} unset="keep" testId={`line-music-${index}`} onChange={(choice) => set('music', choice)} />}
     </details>
   );

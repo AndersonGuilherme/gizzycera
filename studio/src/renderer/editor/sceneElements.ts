@@ -4,12 +4,14 @@ import type { LibraryEntry } from 'gizzycera-core/src/presentation/studio/index.
 import { ELEMENT_POSITIONS } from 'gizzycera-core/src/presentation/studio/stagePlaces.ts';
 import type { LineJson } from '../../shared/script.ts';
 import { isScene, type SceneJson } from './sceneTemplates.ts';
+import { propDetailsOf, type PropDetails } from './propDetails.ts';
 
 export type Kind = LibraryEntry['kind'];
 export type Json = Readonly<Record<string, unknown>>;
 
 /** One element of a line: `libraryId` is the library item ('' for a change of an element placed above). */
-export type ElementItem = Readonly<{ kind: Kind; id: string; libraryId: string; place?: unknown; motion?: string; colors?: Readonly<Record<string, string>>; layer?: string }>;
+/** `scale`, `label` (its text, `labelFields` the whole label) and `holder` (who holds a prop): see propDetails. */
+export type ElementItem = Readonly<{ kind: Kind; id: string; libraryId: string; place?: unknown; motion?: string; colors?: Readonly<Record<string, string>>; layer?: string } & PropDetails>;
 export type Addition = Readonly<{ entry: LibraryEntry; place: unknown; taken?: readonly string[] }>;
 type Box = Readonly<{ left: number; top: number; width: number; height: number }>;
 
@@ -39,7 +41,7 @@ function withList(line: LineJson, kind: Kind, change: (list: readonly Json[]) =>
 
 const itemOf = (kind: Kind, element: Json): ElementItem => ({
   kind, id: idOf(kind, element), libraryId: textOf(element[kind]) ?? '', place: element.position, motion: textOf(element.motion),
-  colors: element.colors as ElementItem['colors'], layer: textOf(element.layer),
+  colors: element.colors as ElementItem['colors'], layer: textOf(element.layer), ...propDetailsOf(element),
 });
 
 /** The rows of a line: the lists of the scenario it opens, or else its own changes (removals left out); none for another scene. */

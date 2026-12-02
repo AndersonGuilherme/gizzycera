@@ -6,6 +6,7 @@ import { Picker } from '../../common/Picker.tsx';
 import { useEditorTools } from '../EditorContext.ts';
 import { ElementStill } from './ElementStill.tsx';
 import { PromoteButton } from './PromoteDialog.tsx';
+import { PropDetailsFields } from './PropDetailsFields.tsx';
 
 type Patch = Readonly<Record<string, unknown>>;
 /** `change`: a patch of the element (`key`: what is dragged or typed, for one undo step). */
@@ -63,7 +64,8 @@ function ColorFields({ item, entry, change }: ElementRowProps) {
 }
 
 /**
- * One element of the line: its drawing and name, where it stands, how it moves, its layer and colours, "Fazer falar"
+ * One element of the line: its drawing and name, where it stands, how it moves, its layer, a prop's size, text and
+ * holder, its colours, "Fazer falar"
  * (an animal), and its removal.
  */
 export function ElementRow(props: ElementRowProps) {
@@ -78,6 +80,7 @@ export function ElementRow(props: ElementRowProps) {
       <div className="element-fields">
         <PlaceField {...props} />
         <MotionAndLayer {...props} />
+        <PropDetailsFields {...props} />
         <ColorFields {...props} />
         {entry && <PromoteButton index={index} item={item} entry={entry} />}
       </div>

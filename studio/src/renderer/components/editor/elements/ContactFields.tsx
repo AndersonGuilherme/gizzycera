@@ -1,5 +1,6 @@
 import { useTranslate } from '../../../i18n.ts';
 import { labelOf } from '../../../labels.ts';
+import { iconOf } from '../../../editor/interactionIcons.ts';
 import { withKey } from '../../../editor/sceneElements.ts';
 import { CONTACT_ORDER, CONTACTS, contactOfForm, filledContact, formOfContact, type Contact, type ContactLists, type ContactSlot } from '../../../editor/contactChanges.ts';
 import type { EditorProblem } from '../../../../shared/script.ts';
@@ -38,7 +39,7 @@ function ContactRow(props: Moment & Readonly<{ kind: Contact }>) {
   const active = moment.line[kind] !== undefined;
   return (
     <li className="moment-row" data-testid={`${kind}-${index}`}>
-      <span className="moment-name">{labelOf(translate, 'interaction', kind)}</span>
+      <span className="moment-name"><span aria-hidden="true">{iconOf(kind)}</span> {labelOf(translate, 'interaction', kind)}</span>
       {CONTACTS[kind].map((slot, at) => (at === 0 || active) && (
         <Picker key={slot.key} label={labelOf(translate, 'contactSlot', slot.key)} value={valueOf(slot)} options={moment.stage[slot.list]} group={GROUPS[slot.list]} names={GROUPS[slot.list] ? undefined : moment.stage.names} empty={emptyOf(slot, at === 0)} onChange={(option) => change(slot, option, at === 0)} testId={`${kind}-${slot.key}-${index}`} />
       ))}

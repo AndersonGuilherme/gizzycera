@@ -1,4 +1,5 @@
 // The script editor: the document it edits, the problems the check finds and the lists its pickers offer.
+import type { MusicChoice } from './music.ts';
 import type { StageBrief } from './projects.ts';
 
 /** A line of script.json as the editor keeps it: the known fields, plus any other the file has (kept as they are). */
@@ -22,6 +23,8 @@ export type ScriptDocument = Readonly<{
   /** Who watches (project.json `audience`) and the project's own pause between lines (`voice.linePause`), when set. */
   audience?: 'general' | 'kids';
   linePause?: number;
+  /** The project's music bed (project.json `music`), when set (none: the audience's default track). */
+  music?: MusicChoice;
 }>;
 
 /** A problem of the check: `line` is the index of the line (null: the whole project), `field` the line's field, if known. */

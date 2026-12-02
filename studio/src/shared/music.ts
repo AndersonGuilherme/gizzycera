@@ -17,8 +17,14 @@ export const OWN_MUSIC_FOLDER = 'music';
  */
 export type MusicTrackItem = Readonly<{ id: string; name: string; moods: readonly string[]; seconds: number; suits: boolean; url: string }>;
 
-/** The pack for a project: the tracks suiting its audience first, and the track it plays when no music is set. */
-export type MusicCatalog = Readonly<{ audience?: Audience; defaultTrack?: string; tracks: readonly MusicTrackItem[] }>;
+/** A sound effect to hear before choosing it: its id (a line's or a beat's `sfx`) and its URL (gizzy-media). */
+export type SoundEffectItem = Readonly<{ id: string; url: string }>;
+
+/**
+ * The pack for a project: the tracks suiting its audience first, and the track it plays when no music is set; and the
+ * sound effects, each with the URL that plays it.
+ */
+export type MusicCatalog = Readonly<{ audience?: Audience; defaultTrack?: string; tracks: readonly MusicTrackItem[]; effects: readonly SoundEffectItem[] }>;
 
 type Channel<Request, Response> = Readonly<{ request: Request; response: Response }>;
 type FolderRequest = Readonly<{ folder: string }>;

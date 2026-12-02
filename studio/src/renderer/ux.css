@@ -55,3 +55,7 @@
 .line-pause { margin-top: 8px; }
 .line-pause p { margin: 4px 0; }
 .field.inline { flex-direction: row; align-items: center; gap: 8px; }
+.add-menu { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; padding: 8px 10px; border: 1px dashed var(--line-strong); border-radius: 10px; }
+.add-menu .row { gap: 6px; flex-wrap: wrap; }
+.sfx-field { display: flex; align-items: flex-end; gap: 4px; }
+.project-music { margin-top: 12px; }

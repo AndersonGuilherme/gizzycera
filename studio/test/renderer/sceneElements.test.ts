@@ -30,8 +30,8 @@ test('search matches names and tags in the chosen language, without accents', ()
 test('the rows of a line: its scene lists when it opens a scenario, else its own additions and changes (not removals)', () => {
   const scene = withElementPatch(withElement(withElement(OPENING, KITE, 'center'), CAT, 'far-left'), 'kite', { motion: 'flutter', colors: { main: '#ff0000' }, layer: 'front' });
   assert.deepEqual(elementsOf(scene), [
-    { kind: 'prop', id: 'kite', libraryId: 'kite', place: 'center', motion: 'flutter', colors: { main: '#ff0000' }, layer: 'front' },
-    { kind: 'animal', id: 'cat', libraryId: 'cat', place: 'far-left', motion: undefined, colors: undefined, layer: undefined },
+    { kind: 'prop', id: 'kite', libraryId: 'kite', place: 'center', motion: 'flutter', colors: { main: '#ff0000' }, layer: 'front', scale: 1, label: '', labelFields: {}, holder: undefined },
+    { kind: 'animal', id: 'cat', libraryId: 'cat', place: 'far-left', motion: undefined, colors: undefined, layer: undefined, scale: 1, label: '', labelFields: {}, holder: undefined },
   ]);
   const changes: LineJson = { ...INHERITING, props: [{ id: 'kite', motion: 'spin' }, { id: 'ball', remove: true }], extras: [{ id: 'dog', animal: 'dog', position: 'right' }] };
   assert.deepEqual(elementsOf(changes).map(({ kind, id, libraryId }) => [kind, id, libraryId]), [['prop', 'kite', ''], ['animal', 'dog', 'dog']]);

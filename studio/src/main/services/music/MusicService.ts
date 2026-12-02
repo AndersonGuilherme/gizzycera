@@ -1,6 +1,6 @@
 import { basename, dirname } from 'node:path';
 import { isMusicFile, MUSIC_FILE_EXTENSIONS } from 'gizzycera-core/src/domain/music/MusicSettings.ts';
-import type { MusicCatalog, MusicTrackItem } from '../../../shared/music.ts';
+import type { MusicCatalog, MusicTrackItem, SoundEffectItem } from '../../../shared/music.ts';
 import { AUDIENCES, type Audience } from '../../../shared/projects.ts';
 import type { MediaFiles } from '../../ports/MediaCore.ts';
 import type { MusicFilePicker, MusicPack, PackTrack } from '../../ports/MusicPack.ts';
@@ -30,12 +30,12 @@ export class MusicService {
   async catalog(folder: string): Promise<MusicCatalog> {
     const { pack, grants, serve } = this.#dependencies;
     const path = grants.require(folder);
-    const [tracks, audience] = await Promise.all([pack.tracks(), this.#audienceOf(path)]);
+    const [tracks, audience, effects] = await Promise.all([pack.tracks(), this.#audienceOf(path), this.#effects()]);
     serve(await pack.folder());
     const items = await Promise.all(tracks.map((track) => this.#itemOf(track, audience)));
     const defaultTrack = audience === undefined ? undefined : tracks.find((track) => track.defaultFor?.includes(audience))?.id;
     const ordered = [...items.filter((item) => item.suits), ...items.filter((item) => !item.suits)];
-    return { ...(audience === undefined ? {} : { audience }), ...(defaultTrack === undefined ? {} : { defaultTrack }), tracks: ordered };
+    return { ...(audience === undefined ? {} : { audience }), ...(defaultTrack === undefined ? {} : { defaultTrack }), tracks: ordered, effects };
   }
 
   /** The dialog, then a copy in the project's `music/` under a name no other file has: its path, or null when closed. */
@@ -55,6 +55,14 @@ export class MusicService {
   async #audienceOf(folder: string): Promise<Audience | undefined> {
     const project = await projectOf(this.#dependencies.disk, folder).catch(() => ({}) as Record<string, unknown>);
     return AUDIENCES.find((audience) => audience === project.audience);
+  }
+
+  // The sound effects with the URL each plays from (their folder served, never granted).
+  async #effects(): Promise<readonly SoundEffectItem[]> {
+    const { pack, files, serve } = this.#dependencies;
+    const [effects, folder] = await Promise.all([pack.effects(), pack.effectsFolder()]);
+    serve(folder);
+    return Promise.all(effects.map(async ({ id, path }) => ({ id, url: mediaUrlOf(path, (await files.modified(dirname(path), basename(path))) ?? 0) })));
   }
 
   async #itemOf(track: PackTrack, audience: Audience | undefined): Promise<MusicTrackItem> {

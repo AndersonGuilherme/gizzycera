@@ -1,5 +1,6 @@
 import { useTranslate } from '../../../i18n.ts';
 import { labelOf } from '../../../labels.ts';
+import { iconOf } from '../../../editor/interactionIcons.ts';
 import { withKey, type Json } from '../../../editor/sceneElements.ts';
 import { filled, INTERACTIONS, type Interaction, type Slot } from '../../../editor/stageChanges.ts';
 import { Picker } from '../../common/Picker.tsx';
@@ -26,7 +27,7 @@ function InteractionRow({ moment, index, kind }: Moment & Readonly<{ kind: Inter
   const active = line[kind] !== undefined;
   return (
     <li className="moment-row" data-testid={`${kind}-${index}`}>
-      <span className="moment-name">{labelOf(translate, 'interaction', kind)}</span>
+      <span className="moment-name"><span aria-hidden="true">{iconOf(kind)}</span> {labelOf(translate, 'interaction', kind)}</span>
       {INTERACTIONS[kind].map((slot, at) => (at === 0 || active) && (
         <Picker key={slot.key} label={labelOf(translate, 'interactionSlot', slot.key)} value={typeof value[slot.key] === 'string' ? (value[slot.key] as string) : undefined} options={stage[slot.list]} group={GROUPS[slot.key]} names={stage.names} empty={at === 0 || slot.optional ? translate('editor.unset') : undefined} onChange={(option) => setSlot(slot, option, at === 0)} testId={`${kind}-${slot.key}-${index}`} />
       ))}

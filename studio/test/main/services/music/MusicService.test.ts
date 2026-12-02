@@ -22,6 +22,14 @@ class FakePack implements MusicPack {
   async folder() {
     return '/core/library/music';
   }
+
+  async effects() {
+    return [{ id: 'boing', path: '/core/public/sounds/boing.wav' }, { id: 'ding', path: '/core/public/sounds/ding.wav' }];
+  }
+
+  async effectsFolder() {
+    return '/core/public/sounds';
+  }
 }
 
 class FakePicker implements MusicFilePicker {
@@ -45,7 +53,13 @@ test("the catalog lists the tracks suiting the project's audience first, marks t
   assert.deepEqual([catalog.audience, catalog.defaultTrack], ['kids', 'big-bunny-pal']);
   assert.equal(catalog.tracks[0]?.name, 'big-bunny-pal (pt)');
   assert.match(catalog.tracks[0]?.url ?? '', /^gizzy-media:\/\/file\/%2Fcore%2Flibrary%2Fmusic%2Fbig-bunny-pal\.ogg\?v=/);
-  assert.deepEqual(served, ['/core/library/music'], "the pack's folder is served (as the preview's), never granted");
+  assert.deepEqual([...served].sort(), ['/core/library/music', '/core/public/sounds'], "the pack's and the sound effects' folders are served (as the previews'), never granted");
+});
+
+test('the catalog also lists the sound effects, each with the URL that plays it (the picker previews them)', async () => {
+  const catalog = await setup().service.catalog('/p');
+  assert.deepEqual(catalog.effects.map(({ id }) => id), ['boing', 'ding']);
+  assert.match(catalog.effects[0]?.url ?? '', /^gizzy-media:\/\/file\/%2Fcore%2Fpublic%2Fsounds%2Fboing\.wav\?v=/);
 });
 
 test('without an audience every track suits, in the pack order, and no music plays by default', async () => {

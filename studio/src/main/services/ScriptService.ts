@@ -1,4 +1,5 @@
 import { currentRigId } from 'gizzycera-core/src/domain/cast/formerRigIds.ts';
+import type { MusicChoice } from '../../shared/music.ts';
 import type { EditorCastMember, EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary } from '../../shared/script.ts';
 import type { ProjectDisk } from '../ports/ProjectDisk.ts';
 import type { ScriptCore } from '../ports/ScriptCore.ts';
@@ -17,13 +18,14 @@ const textOf = (value: unknown): string => (typeof value === 'string' ? value : 
 const isObject = (value: unknown): value is Json => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** The script editor's files: it reads a project as JSON (a broken one still opens), saves the script and checks it. */
-// What the line pause comes from: who watches and the project's own pause, when the project says them.
+// What the line pause comes from (who watches, the project's own pause) and the music bed, when the project says them.
 const AUDIENCES: readonly unknown[] = ['general', 'kids'];
 
-function pacingOf(project: Json): Pick<ScriptDocument, 'audience' | 'linePause'> {
+function pacingOf(project: Json): Pick<ScriptDocument, 'audience' | 'linePause' | 'music'> {
   const voice = isObject(project.voice) ? project.voice : {};
   const audience = AUDIENCES.includes(project.audience) ? { audience: project.audience as 'general' | 'kids' } : {};
-  return { ...audience, ...(typeof voice.linePause === 'number' ? { linePause: voice.linePause } : {}) };
+  const music = project.music === false || isObject(project.music) ? { music: project.music as MusicChoice } : {};
+  return { ...audience, ...(typeof voice.linePause === 'number' ? { linePause: voice.linePause } : {}), ...music };
 }
 
 export class ScriptService {

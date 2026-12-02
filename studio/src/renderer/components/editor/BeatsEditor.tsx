@@ -3,6 +3,7 @@ import { useTranslate } from '../../i18n.ts';
 import { fittedBeats, spanCount } from '../../editor/textSpans.ts';
 import { Picker } from '../common/Picker.tsx';
 import { BeatScene } from './BeatScene.tsx';
+import { SfxField } from './SfxField.tsx';
 import { useLine } from './lineAccess.ts';
 
 type Beat = Readonly<Record<string, unknown>>;
@@ -19,7 +20,7 @@ function BeatRow({ index, beat, at, change }: Readonly<{ index: number; beat: Be
       <span className="beat-number">{at + 1}</span>
       <Picker label={translate('editor.expression')} value={textOf(beat.expression)} options={vocabulary.expressions} group="expression" empty={unset} onChange={field('expression')} />
       <Picker label={translate('editor.pose')} value={textOf(beat.pose)} options={vocabulary.poses} group={speakerPoseLabels(document.cast, text('speaker') ?? '')} empty={unset} onChange={field('pose')} />
-      <Picker label={translate('editor.sfx')} value={textOf(beat.sfx)} options={vocabulary.sounds} group="sfx" empty={unset} onChange={field('sfx')} />
+      <SfxField label={translate('editor.sfx')} value={textOf(beat.sfx)} onChange={field('sfx')} testId={`beat-sfx-${index}-${at}`} />
       <BeatScene beat={beat} change={change} draftKey={`beat-${index}-${at}`} />
     </li>
   );
