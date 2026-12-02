@@ -11,6 +11,8 @@ const SERVICES = '^src/main/(services|ports|ipc)/';
 const ADAPTERS = '^src/main/adapters/';
 // index.ts, and stagePlaces.ts: its plain-.ts part (no React), which the renderer's pure editor functions load under Node.
 const CORE_DRAWINGS = '^(\\.\\./core|node_modules/gizzycera-core)/src/presentation/studio/(index|stagePlaces)\\.ts$';
+// The knowledge base's pages, imported as plain text (`?raw`) by the guide to writing a script: data, no code.
+const CORE_KNOWLEDGE = '^(\\.\\./core|node_modules/gizzycera-core)/knowledge/';
 const COMPOSITION = '^src/main/composition(\\.ts|/[^/]+\\.ts)$';
 // A worker process's entry is that process's own composition point (it wires the adapters it runs).
 const WORKER_ENTRY = '^src/main/worker/[a-zA-Z]+Worker\\.ts$';
@@ -30,7 +32,7 @@ module.exports = {
       comment: "Of core, the renderer imports only its web drawings (src/presentation/studio/index.ts and its plain part stagePlaces.ts, kept free of Node by core's own rules).",
       severity: 'error',
       from: { path: RENDERER },
-      to: { path: [MAIN, PRELOAD, 'gizzycera-core', '^\\.\\./core/'], pathNot: CORE_DRAWINGS },
+      to: { path: [MAIN, PRELOAD, 'gizzycera-core', '^\\.\\./core/'], pathNot: [CORE_DRAWINGS, CORE_KNOWLEDGE] },
     },
     { name: 'preload-only-shared', severity: 'error', from: { path: PRELOAD }, to: { path: [MAIN, RENDERER, 'gizzycera-core', '^\\.\\./core/', 'zod'] } },
     { name: 'main-not-renderer-nor-preload', severity: 'error', from: { path: MAIN }, to: { path: [RENDERER, PRELOAD] } },

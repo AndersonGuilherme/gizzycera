@@ -4,6 +4,7 @@ import { draftProblems } from '../../idea/ideaDraft.ts';
 import { useSetup } from '../../state/SetupContext.ts';
 import { useIdeaWizard } from '../../state/useIdeaWizard.ts';
 import { FailurePanel } from '../FailurePanel.tsx';
+import { GuideButton } from '../guide/ScriptGuide.tsx';
 import { CastPicker } from './CastPicker.tsx';
 import { GenerateDialog } from './GenerateDialog.tsx';
 import { IdeaActions } from './IdeaActions.tsx';
@@ -22,7 +23,7 @@ function Top({ onCancel }: Readonly<{ onCancel: () => void }>) {
         <h2>{translate('idea.title')}</h2>
         <button type="button" className="chalk-button quiet" data-testid="idea-cancel" onClick={onCancel}>{translate('common.cancel')}</button>
       </div>
-      <p className="intro">{translate('idea.intro')}</p>
+      <p className="intro">{translate('idea.intro')} <GuideButton testId="idea-guide" /></p>
     </>
   );
 }

@@ -5,6 +5,7 @@ import { useTranslate } from '../../i18n.ts';
 import type { Editor } from '../../state/useEditor.ts';
 import { addLine } from '../../editor/scriptEdits.ts';
 import { ChaptersPanel } from './ChaptersPanel.tsx';
+import { GuideButton } from '../guide/ScriptGuide.tsx';
 import { useEditorTools, type EditorTools } from './EditorContext.ts';
 import { useFolding } from './FoldingContext.ts';
 import { useScriptAi, type ScriptAi } from '../../state/useScriptAi.ts';
@@ -62,7 +63,7 @@ export function EditorToolbar({ editor, opening }: Readonly<{ editor: Editor; op
         <button type="button" className="chalk-button small" data-testid="undo" disabled={!history?.past.length} onClick={editor.undo} title="Ctrl+Z"><Icon name="undo" /> {translate('editor.undo')}</button>
         <button type="button" className="chalk-button small" data-testid="redo" disabled={!history?.future.length} onClick={editor.redo} title="Ctrl+Shift+Z"><Icon name="redo" /> {translate('editor.redo')}</button>
         <button type="button" className="chalk-button small" data-testid="toggle-chapters" aria-expanded={chapters} onClick={() => setChapters(!chapters)}>{translate('editor.chapters', { count: tools.script.chapters.length })}</button>
-        <FoldButtons />
+        <FoldButtons /><GuideButton testId="guide-open" />
       </div>
       <Writing ai={ai} />
       <ScriptAiNotice ai={ai} onUndo={editor.undo} />
