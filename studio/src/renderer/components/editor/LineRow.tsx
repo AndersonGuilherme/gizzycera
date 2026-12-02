@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { LIBRARY_ENTRIES } from 'gizzycera-core/src/presentation/studio/index.ts';
 import { useTranslate } from '../../i18n.ts';
 import { labelOf } from '../../labels.ts';
@@ -7,9 +6,10 @@ import { namesLanguageOf } from '../../editor/sceneElements.ts';
 import { Icon } from '../common/Icon.tsx';
 import { useFolding } from './FoldingContext.ts';
 import { LineActions } from './LineActions.tsx';
+import { SpeakerFace } from './SpeakerFace.tsx';
 import { useLine } from './lineAccess.ts';
 
-/** Who speaks: a chip of their cast color with their initial, then their name. */
+/** Who speaks: a chip of their cast color with their face (or initial), then their name. */
 function Speaker({ index }: Readonly<{ index: number }>) {
   const translate = useTranslate();
   const { line, document } = useLine(index);
@@ -18,7 +18,7 @@ function Speaker({ index }: Readonly<{ index: number }>) {
   const name = member?.name ?? (line.speaker || translate('editor.noSpeaker'));
   return (
     <span className="row-speaker">
-      <span className="speaker-chip" style={{ '--speaker': color ?? 'var(--line-strong)' } as CSSProperties} aria-hidden="true">{name.slice(0, 1).toUpperCase()}</span>
+      <SpeakerFace speaker={line.speaker} name={name} color={color} />
       <span className="speaker-name">{name}</span>
     </span>
   );

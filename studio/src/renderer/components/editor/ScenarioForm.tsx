@@ -1,6 +1,7 @@
 import { useTranslate } from '../../i18n.ts';
 import { Picker } from '../common/Picker.tsx';
 import { TextField } from '../common/TextField.tsx';
+import { BackgroundField } from './BackgroundField.tsx';
 import { CrowdFields } from './CrowdFields.tsx';
 import { useEditorTools } from './EditorContext.ts';
 import type { SceneFormProps } from './sceneForms.tsx';
@@ -42,7 +43,7 @@ export function ScenarioForm(props: SceneFormProps) {
   const highlight = objectOf(scene.highlight);
   return (
     <div className="form-grid">
-      <Picker label={translate('scene.background')} value={typeof background.vector === 'string' ? background.vector : undefined} options={vocabulary.backgrounds} group="background" empty={translate('editor.unset')} onChange={(vector) => change({ background: { ...background, vector } })} testId={`scene-background-${index}`} />
+      <BackgroundField index={index} value={typeof background.vector === 'string' ? background.vector : undefined} onChange={(vector) => change({ background: { ...background, vector } })} />
       <Picker label={translate('scene.camera')} value={typeof camera.type === 'string' ? camera.type : undefined} options={vocabulary.cameraMoves} group="camera" empty={translate('scene.cameraNone')} onChange={(type) => change({ camera: type ? { ...camera, type } : undefined })} />
       <StageFields {...props} />
       <CrowdFields {...props} />

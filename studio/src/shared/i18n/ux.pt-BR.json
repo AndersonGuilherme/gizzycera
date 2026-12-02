@@ -61,5 +61,9 @@
   "ux.scenarios.overview": "No Roteiro, cada fala que abre uma cena escolhe um fundo pronto. Aqui você vê todas as cenas do vídeo juntas, um cartão por cena, com o fundo como vai aparecer.",
   "ux.scenarios.more": "Aqui você também pode trocar o fundo de uma cena por uma imagem sua (e recortá-la) ou por uma imagem gerada pela IA de imagens, no estilo escolhido acima. Isso o Roteiro não faz.",
   "ux.scenarios.whole": "A troca vale para a cena inteira: todas as falas que continuam aquela cena usam o mesmo fundo.",
-  "ux.scenarios.skip": "Se os fundos prontos escolhidos no Roteiro já servem, não há nada a fazer aqui: siga para a próxima fase."
+  "ux.scenarios.skip": "Se os fundos prontos escolhidos no Roteiro já servem, não há nada a fazer aqui: siga para a próxima fase.",
+  "ux.scene.first": "Esta é a primeira fala do roteiro: não há cena antes dela, então ela sempre abre a primeira cena do vídeo.",
+  "ux.scene.openFirst": "Abrir a primeira cena",
+  "ux.scene.missingFirst": "falta abrir a primeira cena",
+  "ux.background.browse": "Ver todos os fundos em imagens"
 }
