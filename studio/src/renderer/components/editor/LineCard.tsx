@@ -5,6 +5,7 @@ import { ElementsSection } from './elements/ElementsSection.tsx';
 import { ExtrasFields } from './ExtrasFields.tsx';
 import { useFolding } from './FoldingContext.ts';
 import { GestureFields } from './GestureFields.tsx';
+import { LineAudio } from './LineAudio.tsx';
 import { LineHeader } from './LineHeader.tsx';
 import { LineMusic } from './LineMusic.tsx';
 import { LineProblems } from './LineProblems.tsx';
@@ -14,12 +15,13 @@ import { SceneEditor } from './SceneEditor.tsx';
 
 type Props = Readonly<{ index: number; dragging: boolean; onDragStart: () => void; onDrop: () => void }>;
 
-/** Everything of an open line: who says what, how, the scene it opens, its scene elements, its beats and extras, a change of the music, and its problems. */
+/** Everything of an open line: who says what, how it sounds (and the pause after it), the scene it opens, its scene elements, its beats and extras, a change of the music, and its problems. */
 function LineBody({ index }: Readonly<{ index: number }>) {
   return (
     <>
       <LineHeader index={index} />
       <LineText index={index} />
+      <LineAudio index={index} />
       <GestureFields index={index} />
       <SceneEditor index={index} />
       <ElementsSection index={index} />

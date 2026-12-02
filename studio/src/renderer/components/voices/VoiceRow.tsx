@@ -1,31 +1,33 @@
 import type { VoiceLine } from '../../../shared/voices.ts';
 import { useTranslate } from '../../i18n.ts';
+import type { TakeUnderReview } from '../../media/takeReview.ts';
+import { ReadingCard, type LineHow } from './ReadingCard.tsx';
+import { TakeReview, type ReviewActions } from './TakeReview.tsx';
 
-/** What a line's buttons do. */
-export type LineActions = Readonly<{
+/** What a line's buttons do; `stop` ends the take and keeps it for review (nothing is saved before "Aprovar"). */
+export type LineActions = ReviewActions & Readonly<{
   regenerate: (lineId: string) => void;
   record: (lineId: string) => void;
-  save: (lineId: string) => Promise<void>;
+  stop: (lineId: string) => Promise<void>;
   discard: () => void;
   unrecord: (lineId: string) => void;
 }>;
-type Props = Readonly<{ line: VoiceLine; busy: boolean; recording: string | null; actions: LineActions }>;
+type Props = Readonly<{ line: VoiceLine; busy: boolean; recording: string | null; review: TakeUnderReview | null; how: LineHow; actions: LineActions }>;
 
 function Recording({ line, actions }: Readonly<{ line: VoiceLine; actions: LineActions }>) {
   const translate = useTranslate();
   return (
     <div className="voice-buttons recording" data-testid={`recording-${line.lineId}`}>
       <span className="rec-dot" aria-hidden="true" />{translate('voices.recordingNow')}
-      <button type="button" className="chalk-button small primary" data-testid={`voice-stop-${line.lineId}`} onClick={() => void actions.save(line.lineId)}>{translate('voices.stopAndSave')}</button>
+      <button type="button" className="chalk-button small primary" data-testid={`voice-stop-${line.lineId}`} onClick={() => void actions.stop(line.lineId)}>{translate('ux.take.stop')}</button>
       <button type="button" className="chalk-button small quiet" onClick={actions.discard}>{translate('common.cancel')}</button>
     </div>
   );
 }
 
-function Buttons({ line, busy, recording, actions }: Props) {
+// The line's buttons when nothing of it is being recorded or reviewed (off while any job, take or review runs).
+function Idle({ line, idle, actions }: Readonly<{ line: VoiceLine; idle: boolean; actions: LineActions }>) {
   const translate = useTranslate();
-  if (recording === line.lineId) return <Recording line={line} actions={actions} />;
-  const idle = !busy && recording === null;
   return (
     <div className="voice-buttons">
       <button type="button" className="chalk-button small" data-testid={`voice-regenerate-${line.lineId}`} disabled={!idle} onClick={() => actions.regenerate(line.lineId)}>{translate(line.audio ? 'voices.regenerate' : 'voices.generate')}</button>
@@ -35,12 +37,21 @@ function Buttons({ line, busy, recording, actions }: Props) {
   );
 }
 
-/** One line: who says it and what, its state, its audio to play, and the buttons to make it or record it. */
+function Buttons({ line, busy, recording, review, actions }: Omit<Props, 'how'>) {
+  if (recording === line.lineId) return <Recording line={line} actions={actions} />;
+  if (review?.lineId === line.lineId) return <TakeReview review={review} actions={actions} busy={busy} />;
+  return <Idle line={line} idle={!busy && recording === null && review === null} actions={actions} />;
+}
+
+const readingOf = ({ line, recording, review }: Props) => recording === line.lineId || review?.lineId === line.lineId;
+
+/** One line: who says it and what, its state, its audio, its buttons, and while it is recorded what to read and how. */
 export function VoiceRow(props: Props) {
   const translate = useTranslate();
-  const { line } = props;
+  const { line, how } = props;
+  const reading = readingOf(props);
   return (
-    <li className={`voice-row state-${line.state}`} data-testid={`voice-${line.lineId}`} data-state={line.state}>
+    <li className={`voice-row state-${line.state}${reading ? ' reading' : ''}`} data-testid={`voice-${line.lineId}`} data-state={line.state}>
       <span className="voice-number">{line.number}</span>
       <div className="voice-text">
         <p><b>{line.speakerName}</b> {line.text}</p>
@@ -51,6 +62,7 @@ export function VoiceRow(props: Props) {
       </div>
       {line.audio ? <audio controls preload="none" src={line.audio} data-testid={`voice-audio-${line.lineId}`} /> : <span className="muted small">{translate('voices.noAudio')}</span>}
       <Buttons {...props} />
+      {reading && <ReadingCard line={line} how={how} />}
     </li>
   );
 }

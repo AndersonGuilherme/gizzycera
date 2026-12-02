@@ -19,6 +19,9 @@ export type ScriptDocument = Readonly<{
   language: string;
   cast: readonly EditorCastMember[];
   script: ScriptJson;
+  /** Who watches (project.json `audience`) and the project's own pause between lines (`voice.linePause`), when set. */
+  audience?: 'general' | 'kids';
+  linePause?: number;
 }>;
 
 /** A problem of the check: `line` is the index of the line (null: the whole project), `field` the line's field, if known. */

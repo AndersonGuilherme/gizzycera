@@ -4,9 +4,13 @@ import type { VoiceProgress, VoicesDocument } from '../../../shared/voices.ts';
 import { useTranslate } from '../../i18n.ts';
 import { costText, isPaidVoice } from '../../media/money.ts';
 import { useRecorder } from '../../media/useRecorder.ts';
+import { useLineHows } from '../../state/useLineHows.ts';
 import { useStageDocument } from '../../state/useStageDocument.ts';
+import { useTakeReview } from '../../state/useTakeReview.ts';
 import { ConfirmDialog } from '../common/ConfirmDialog.tsx';
 import { ScreenHead } from '../common/ScreenHead.tsx';
+import { StickyFailure } from '../common/StickyFailure.tsx';
+import { PlacerCastProvider } from '../editor/elements/PlacerCast.tsx';
 import { FailurePanel } from '../FailurePanel.tsx';
 import { VoiceRow, type LineActions } from './VoiceRow.tsx';
 
@@ -77,17 +81,37 @@ function Pending({ document, stage, api, working, steps: { progress, slow } }: P
   );
 }
 
-function actionsOf({ api, stage, folder }: Readonly<{ api: GizzyApi; stage: Stage; folder: string }>, recorder: ReturnType<typeof useRecorder>): LineActions {
+type Tools = Readonly<{ api: GizzyApi; stage: Stage; folder: string; recorder: ReturnType<typeof useRecorder>; takes: ReturnType<typeof useTakeReview> }>;
+
+// A take is stopped and kept for review; only "Aprovar" saves it as the line's voice ("Gravar de novo" starts over).
+function actionsOf({ api, stage, folder, recorder, takes }: Tools): LineActions {
   return {
     regenerate: (lineId) => void stage.apply(api.voices.generate(folder, lineId)),
     record: recorder.start,
-    save: async (lineId) => {
+    stop: async (lineId) => {
       const wav = await recorder.stop();
-      if (wav) await stage.apply(api.voices.record(folder, lineId, wav));
+      if (wav) takes.keep(lineId, wav);
     },
     discard: recorder.discard,
     unrecord: (lineId) => void stage.apply(api.voices.unrecord(folder, lineId)),
+    approve: (review) => void stage.apply(api.voices.record(folder, review.lineId, review.wav)).then((saved) => saved && takes.clear()),
+    again: (lineId) => (takes.clear(), recorder.start(lineId)),
+    drop: takes.clear,
   };
+}
+
+// The cast's faces for the reading card (read once, as the script editor reads them).
+const NO_MEMBERS: readonly never[] = [];
+
+type ListProps = Readonly<{ api: GizzyApi; document: VoicesDocument; working: boolean; tools: Tools; actions: LineActions; hows: ReturnType<typeof useLineHows> }>;
+
+function Lines({ api, document, working, tools, actions, hows }: ListProps) {
+  const { recorder, takes } = tools;
+  return (
+    <PlacerCastProvider api={api} folder={document.folder} cast={NO_MEMBERS}>
+      <ol className="voice-list" data-testid="voice-list">{document.lines.map((line) => <VoiceRow key={line.lineId} line={line} busy={working} recording={recorder.recording} review={takes.review} how={hows.get(line.lineId) ?? {}} actions={actions} />)}</ol>
+    </PlacerCastProvider>
+  );
 }
 
 /** The Voices stage: every line with its audio and state, made by the project voice or recorded by the person. */
@@ -96,18 +120,18 @@ export function VoicesScreen({ api, folder }: Props) {
   const load = useCallback(() => api.voices.read(folder), [api, folder]);
   const stage = useStageDocument(load);
   const steps = useProgress(api, stage.reload);
-  const recorder = useRecorder();
+  const [recorder, takes, hows] = [useRecorder(), useTakeReview(), useLineHows(api, folder)];
   const { document, failure } = stage;
   if (!document) return failure ? <main className="board"><FailurePanel failure={failure} /></main> : <p className="hint">{translate('editor.loading')}</p>;
-  const actions = actionsOf({ api, stage, folder }, recorder);
+  const [tools, actions] = [{ api, stage, folder, recorder, takes }, actionsOf({ api, stage, folder, recorder, takes })];
   const working = stage.busy || document.generating; // a job may run in main from before this screen opened
   return (
     <main className="board wide stage-screen" data-testid="voices-screen">
       <ScreenHead title={translate('voices.title')} hint={translate('voices.hint')} stages={document.stages} />
       <Pending document={document} stage={stage} api={api} working={working} steps={steps} />
-      {failure && <FailurePanel failure={failure} />}
+      <StickyFailure failure={failure} />
       {recorder.failure && <p className="warning-text" role="alert">{translate('voices.micFailed', { reason: recorder.failure })}</p>}
-      <ol className="voice-list" data-testid="voice-list">{document.lines.map((line) => <VoiceRow key={line.lineId} line={line} busy={working} recording={recorder.recording} actions={actions} />)}</ol>
+      <Lines api={api} document={document} working={working} tools={tools} actions={actions} hows={hows} />
     </main>
   );
 }

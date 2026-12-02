@@ -17,6 +17,15 @@ const textOf = (value: unknown): string => (typeof value === 'string' ? value : 
 const isObject = (value: unknown): value is Json => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** The script editor's files: it reads a project as JSON (a broken one still opens), saves the script and checks it. */
+// What the line pause comes from: who watches and the project's own pause, when the project says them.
+const AUDIENCES: readonly unknown[] = ['general', 'kids'];
+
+function pacingOf(project: Json): Pick<ScriptDocument, 'audience' | 'linePause'> {
+  const voice = isObject(project.voice) ? project.voice : {};
+  const audience = AUDIENCES.includes(project.audience) ? { audience: project.audience as 'general' | 'kids' } : {};
+  return { ...audience, ...(typeof voice.linePause === 'number' ? { linePause: voice.linePause } : {}) };
+}
+
 export class ScriptService {
   readonly #dependencies: Dependencies;
   // The folders whose script.json was already kept as .bak in this run.
@@ -32,7 +41,7 @@ export class ScriptService {
     const project = (await disk.readJson(path, 'project.json')) as Json;
     const script = await scriptIn(disk, path);
     const profile = { title: textOf(project.title), format: textOf(project.format), aspect: textOf(project.aspect), language: textOf(project.language) };
-    return { folder: path, ...profile, cast: await this.#cast(path, project.cast), script };
+    return { folder: path, ...profile, ...pacingOf(project), cast: await this.#cast(path, project.cast), script };
   }
 
   /**

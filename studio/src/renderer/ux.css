@@ -43,3 +43,15 @@
 .generate-video .chalk-button.big { font-size: 18px; padding: 12px 18px; }
 .generate-video .chalk-button.big:disabled { opacity: 0.55; cursor: not-allowed; }
 .generate-video .wants { margin: 0; }
+.voice-row.reading { border-color: var(--chalk-red); }
+.reading-card { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border-radius: 12px; background: var(--slate-deep); border: 1px dashed var(--line-strong); }
+.reading-who { margin: 0; display: flex; align-items: center; gap: 10px; color: var(--chalk-dim); }
+.reading-text { margin: 4px 0; font-size: 26px; line-height: 1.35; font-weight: 800; color: var(--chalk); }
+.reading-how { margin: 0; }
+.take-review audio { width: 220px; }
+.sticky-failure { position: relative; }
+.sticky-failure .dismiss { position: absolute; top: 12px; right: 12px; }
+.line-audio .row { gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.line-pause { margin-top: 8px; }
+.line-pause p { margin: 4px 0; }
+.field.inline { flex-direction: row; align-items: center; gap: 8px; }

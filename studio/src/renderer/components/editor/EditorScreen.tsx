@@ -15,6 +15,7 @@ import { EditorToolbar } from './EditorToolbar.tsx';
 import { PlacerCastProvider } from './elements/PlacerCast.tsx';
 import { FoldingContext } from './FoldingContext.ts';
 import { LineList } from './LineList.tsx';
+import { LineVoicesProvider } from './LineVoices.tsx';
 import { ProblemsPanel } from './ProblemsPanel.tsx';
 import { useFocusLine, useScriptFolding, useTourLine } from './useScriptFolding.ts';
 import { useUndoKeys } from './useUndoKeys.ts';
@@ -100,7 +101,7 @@ export function EditorScreen({ api, folder, focus }: Props) {
   if (!tools) return <p className="hint">{translate('editor.loading')}</p>;
   return (
     <EditorContext.Provider value={tools}>
-      <FoldingContext.Provider value={folding}><PlacerCastProvider api={api} folder={folder} cast={tools.document.cast}><Board editor={editor} tools={tools} tour={tour} focus={focus} /></PlacerCastProvider></FoldingContext.Provider>
+      <FoldingContext.Provider value={folding}><PlacerCastProvider api={api} folder={folder} cast={tools.document.cast}><LineVoicesProvider api={api} folder={folder}><Board editor={editor} tools={tools} tour={tour} focus={focus} /></LineVoicesProvider></PlacerCastProvider></FoldingContext.Provider>
     </EditorContext.Provider>
   );
 }

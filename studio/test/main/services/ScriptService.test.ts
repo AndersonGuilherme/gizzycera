@@ -31,6 +31,16 @@ test('read gives the profile, the cast (who has a body, who has hands) and the s
   });
 });
 
+test('read also gives what the line pause comes from, when the project says it: who watches and voice.linePause', async () => {
+  const { service, disk } = setup();
+  disk.put(FOLDER, 'project.json', { title: 'Gatos', format: 'story', aspect: '9:16', language: 'pt-BR', cast: ['bia'], audience: 'kids', voice: { provider: 'qwen', linePause: 0.35 } });
+  const document = await service.read(FOLDER);
+  assert.deepEqual([document.audience, document.linePause], ['kids', 0.35]);
+  disk.put(FOLDER, 'project.json', { title: 'Gatos', format: 'story', aspect: '9:16', language: 'pt-BR', cast: ['bia'], audience: 'adults', voice: { linePause: '1' } });
+  const other = await service.read(FOLDER);
+  assert.deepEqual(['audience' in other, 'linePause' in other], [false, false], 'an unknown audience or a pause that is not a number is left out');
+});
+
 test('a character written before the rename (rig "giz") has the hands of the rig it is now', async () => {
   const { service, disk } = setup();
   disk.put(FOLDER, 'cast/bia.json', { id: 'bia', name: 'Bia', rig: 'giz' });
