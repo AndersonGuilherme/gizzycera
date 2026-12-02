@@ -2,6 +2,7 @@ import type { IdeaFields, Presets, ScriptEstimate, StageBrief } from '../../shar
 import type { SceneProblem, Vocabulary } from '../../shared/script.ts';
 import { seriesPathOf } from '../../shared/series.ts';
 import type { RevisedScript, RevisionRequest } from '../../shared/scriptAi.ts';
+import type { StandInNow } from '../ports/MediaCore.ts';
 import { GenerationFailure, type Generation, type GenerationJob, type RevisionJob, type ScriptCore, type TextProviderName, type Validation } from '../ports/ScriptCore.ts';
 import { translate } from '../text.ts';
 import { coreComposition, coreCost, coreEditing, coreGeneration, coreIdea, coreScript, coreStatus } from './coreModules.ts';
@@ -38,15 +39,19 @@ function vectorOf(scene: unknown): Readonly<{ vector?: string }> {
   return typeof background?.vector === 'string' ? { vector: background.vector } : {};
 }
 
+/** `freeVoice`: the paid voices the free local voice stands in for now (its lines count as made, as on the Voices stage). */
 export class GizzyScriptCore implements ScriptCore {
   readonly #rehearsal: boolean;
+  readonly #freeVoice: StandInNow | undefined;
 
-  constructor(options: Readonly<{ rehearsal: boolean }>) {
+  constructor(options: Readonly<{ rehearsal: boolean; freeVoice?: StandInNow }>) {
     this.#rehearsal = options.rehearsal;
+    this.#freeVoice = options.freeVoice;
   }
 
   async stages(folder: string): Promise<readonly StageBrief[]> {
-    const { stages } = await (await coreStatus()).projectStages().run(folder);
+    const localStandIn = this.#freeVoice && (await this.#freeVoice());
+    const { stages } = await (await coreStatus()).projectStages({ localStandIn }).run(folder);
     return stages.each().map(({ stage, state, problems, stale, missing, blocked }) => ({ stage, state, problems: problems.length + stale.length + missing.length + blocked.length }));
   }
 

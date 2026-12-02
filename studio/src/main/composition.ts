@@ -118,7 +118,7 @@ export function createServices(slot: WindowSlot<BrowserWindow>): Services {
   const media = mediaServicesOf({ grants, settings, keys, slot, saves, voices, localVoiceReady, rehearsal: STUDIO_PATHS.rehearsal });
   return {
     projects: new ProjectService({ picker, grants, launchFolder: launchFolderIn(grants) }),
-    ...scriptServicesOf({ grants, settings, keys, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
+    ...scriptServicesOf({ grants, settings, keys, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home, freeVoice: media.standInNow }),
     ...videoServicesOf({ grants, served: media.served, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home, freeVoice: media.standInNow }),
     ...{ keys, settings, setup, grants, app: appInfoOf(STUDIO_PATHS.rehearsal) },
     ...media,

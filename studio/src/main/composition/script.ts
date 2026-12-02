@@ -20,11 +20,13 @@ import { RevisionService } from '../services/RevisionService.ts';
 import { ScriptService } from '../services/ScriptService.ts';
 import { SeriesService } from '../services/SeriesService.ts';
 import type { SettingsService } from '../services/SettingsService.ts';
+import type { StandInNow } from '../ports/MediaCore.ts';
 import { OneRun } from '../services/textAiRuns.ts';
 import { requireAi } from '../services/aiSwitch.ts';
 import type { WindowSlot } from '../WindowSlot.ts';
 
-type Parts = Readonly<{ grants: FolderGrants; settings: SettingsService; keys: KeyService; slot: WindowSlot<BrowserWindow>; saves: FolderQueue; rehearsal: boolean; home: string }>;
+/** `freeVoice`: which paid voices the free local voice stands in for now (the home screen counts their lines as made). */
+type Parts = Readonly<{ grants: FolderGrants; settings: SettingsService; keys: KeyService; slot: WindowSlot<BrowserWindow>; saves: FolderQueue; rehearsal: boolean; home: string; freeVoice: StandInNow }>;
 type Desktop = Pick<Parts, 'slot' | 'rehearsal' | 'home'>;
 
 // Rehearsal mode moves a deleted project into the isolated home, never into the system trash; an AI draft "shown in the
@@ -42,8 +44,8 @@ function sendTo<Payload>(slot: WindowSlot<BrowserWindow>, event: string): (paylo
 
 /** The home screen, the Idea and the Script stages (and the Script tab's AI), on core's script use cases. */
 export function scriptServicesOf(parts: Parts): Pick<Services, 'listing' | 'ideas' | 'script' | 'scriptAi' | 'drafts' | 'series'> {
-  const { grants, settings, keys, slot, saves, rehearsal } = parts;
-  const [core, disk, userData] = [new GizzyScriptCore({ rehearsal }), new DiskProjects(), app.getPath('userData')];
+  const { grants, settings, keys, slot, saves, rehearsal, freeVoice } = parts;
+  const [core, disk, userData] = [new GizzyScriptCore({ rehearsal, freeVoice }), new DiskProjects(), app.getPath('userData')];
   const projectsFolder = async () => (await settings.get()).projectsFolder;
   const opened = new JsonOpenedFolders(join(userData, 'projects.json'));
   const listing = new ProjectsService({ core, disk, trash: trashOf(parts), grants, opened, projectsFolder });
