@@ -1,0 +1,51 @@
+# Novidades do Gizzycera
+
+Cada versão do app, da mais nova para a mais antiga. Os números seguem o
+[versionamento semântico](https://semver.org/lang/pt-BR/): `MAIOR.MENOR.CORREÇÃO`.
+
+Para atualizar, baixe o instalador da versão nova e instale por cima da que você tem: seus projetos,
+configurações, chaves e modelos de voz continuam onde estão. O app avisa quando sai uma versão nova.
+
+## [0.2.0] — 2026-12-01
+
+### Novidades
+- **Visual de giz de cera**: uma série pode pedir o desenho em giz de cera, com textura nos personagens e no cenário.
+- **Elenco novo do Gizzycera**: Andy, Stella e Nini, com expressões novas (triste, orgulhoso, envergonhado) e poses
+  novas para todos os personagens (mão no bolso, braços de goleiro, na ponta dos pés, cabeça inclinada).
+- **Séries**: escolha ou crie uma série ao começar um projeto; a série guarda o elenco, o visual e os
+  marcadores, e pode ter abertura, cartela de título e encerramento próprios.
+- **Episódios longos em partes**: o painel do episódio mostra as partes, o que mudou e o que já foi publicado;
+  renderize uma parte (9:16) ou o episódio inteiro (16:9). A IA escreve a próxima parte a partir das anteriores e
+  das sugestões que você colar.
+- **Interações entre personagens**: toques, "toca aqui", mãos dadas e abraços, com reação de quem é tocado.
+- **Texto nos objetos**: o rótulo de um objeto e o crachá de um personagem; textos grandes podem ficar centralizados.
+- **Telas na história**: celular, mensagem e notícia, além de documentos com colunas, itens riscados e anotações.
+- **Traduções na legenda**: uma fala em outra língua mostra a tradução embaixo.
+- **Cortes de câmera**: o vídeo corta entre planos nos momentos certos, com o ritmo escolhido por projeto
+  (calmo, animado ou TV), sem cobrir rostos nem textos.
+- **Música**: trilha de fundo livre de direitos, escolha por fala, ou sua própria música (com aviso de direitos).
+- **Efeitos sonoros e ritmo**: espirros e efeitos sintetizados, falas sem voz para momentos de ação, e vozes no ritmo
+  certo para o público do vídeo.
+- **Voz Gemini**: escolha uma voz do Gemini para o projeto (precisa da chave do Gemini).
+- **Biblioteca maior**: muitos objetos e cenários novos (como a padaria de brincadeira), roupas de época
+  e multidões medievais.
+- **Base de conhecimento**: as lições de produção dos episódios e os guias de narrativa, comédia e emoção do
+  Gizzycera, para a IA escrever roteiros melhores.
+- **Aviso de atualização**: ao abrir, o app avisa quando há uma versão nova, mostra o que mudou e leva ao instalador.
+  A versão em uso aparece em Configurações.
+
+### Correções
+- **A configuração inicial não recomeça mais do zero**: se você fechar o app no meio, ele volta na etapa em que
+  você parou, com o que já foi feito (pasta, modelos, chaves) marcado como feito.
+- **As chaves não se perdem mais**: uma chave digitada é salva ao avançar, ao pular a etapa ou ao sair de
+  Configurações, e uma chave colada é salva na hora. As chaves ficam guardadas no seu computador, criptografadas
+  pelo sistema (Windows, macOS ou o chaveiro do Linux). Sem chaveiro no Linux, o app avisa que a chave fica num
+  arquivo só seu.
+- As chaves que você já tinha configurado para a linha de comando (`gizzy`) passam a ser guardadas também no
+  chaveiro do app, uma vez.
+- O vídeo e as opções da tela de vídeo cabem na janela; desfazer e refazer funcionam nas partes geradas pela IA.
+
+## [0.1.0] — 2026-11-28
+
+Primeira versão: escreva (ou gere) um roteiro e receba um vídeo animado (9:16 ou 16:9), com personagens,
+cenários, vozes locais e grátis e legendas. App para Windows, macOS e Linux, e a linha de comando `gizzy`.
