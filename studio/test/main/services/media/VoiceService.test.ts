@@ -93,6 +93,35 @@ test('"gravar minha voz": a valid WAV becomes recordings/<id>.wav and the line i
   await assert.rejects(service.record(FOLDER, '../x', WAV), { code: 'invalid-request' });
 });
 
+// The bug: with a paid project voice and no key, a take was saved but its line never made, so the Video stage counted
+// every line as missing ("faltam 4 vozes" after recording 2 of 4). A take needs no key: the line is made from it.
+test('a take of a paid-voice project without a key is made at once: recorded lines no longer count as missing', async () => {
+  const { service, core, files } = build('gemini');
+  core.items_ = { ...core.items_, voices: { stale: [], missing: ['1', '2', '3'] } };
+  core.during = async (job) => {
+    const made = (job as { only?: string }).only;
+    const missing = core.items_.voices.missing.filter((lineId) => lineId !== made);
+    core.items_ = { ...core.items_, voices: { ...core.items_.voices, missing } };
+  };
+  await service.record(FOLDER, '1', WAV);
+  const document = await service.record(FOLDER, '3', WAV);
+  assert.deepEqual(core.voiceJobs.map(({ only, key }) => [only, key]), [['1', undefined], ['3', undefined]]);
+  assert.ok(files.files.has(`${FOLDER}/recordings/3.wav`));
+  assert.deepEqual(core.items_.voices.missing, ['2'], 'only the line without a take is still missing');
+  assert.equal(document.pending, 1);
+  await assert.rejects(service.generate(FOLDER, '2'), /Falta a chave de gemini/, 'a line without a take still needs the key');
+});
+
+test('every pending line with a take is made without a key; one without a take still needs it', async () => {
+  const { service, core, files } = build('elevenlabs');
+  await files.write(FOLDER, 'recordings/2.wav', WAV);
+  await files.write(FOLDER, 'recordings/3.wav', WAV);
+  await service.generate(FOLDER);
+  assert.equal(core.voiceJobs.length, 1);
+  await files.remove(FOLDER, 'recordings/3.wav');
+  await assert.rejects(service.generate(FOLDER), /Falta a chave de elevenlabs/);
+});
+
 test('without its take the line goes back to the project voice (made again)', async () => {
   const { service, core, files } = build();
   await files.write(FOLDER, 'recordings/1.wav', WAV);

@@ -8,6 +8,7 @@ import type { FolderGrants } from '../FolderGrants.ts';
 import type { FolderQueue } from '../FolderQueue.ts';
 import { StudioError } from '../StudioError.ts';
 import { characterOf, projectVoiceOf } from './castFiles.ts';
+import { voiceKeyFor } from './voiceKey.ts';
 import { refuseWithoutModel, type LocalVoiceReady } from './localVoice.ts';
 import { mediaUrlOf } from './mediaUrls.ts';
 import { OneJob } from './OneJob.ts';
@@ -23,8 +24,6 @@ type Dependencies = Readonly<{
   progress: (progress: VoiceProgress) => void;
 }>;
 
-const PAID: readonly string[] = ['elevenlabs', 'fish', 'gemini'];
-const isPaid = (provider: string): provider is PaidVoice => PAID.includes(provider);
 const takeOf = (lineId: string) => `recordings/${lineId}.wav`;
 
 function stateOf(lineId: string, items: StageItems['voices']): VoiceState {
@@ -112,7 +111,7 @@ export class VoiceService {
   async #made(path: string, lineId: string | undefined, signal: AbortSignal): Promise<VoicesDocument> {
     const progress = voiceProgress(this.#dependencies.progress, lineId ?? '');
     try {
-      const key = await this.#key(path);
+      const key = await voiceKeyFor(this.#dependencies, path, lineId === undefined ? await this.#pending(path) : [lineId]);
       await this.#dependencies.core.generateVoices(path, { only: lineId, key, signal, onLine: progress.line });
       return await this.read(path);
     } finally {
@@ -138,13 +137,5 @@ export class VoiceService {
     const read = (id: string) => this.#dependencies.disk.readJson(folder, `cast/${id}.json`).catch(() => ({}));
     const files = await Promise.all(ids.map(async (id) => characterOf(id, await read(id))));
     return new Map(files.map(({ id, name }) => [id, name]));
-  }
-
-  async #key(folder: string): Promise<string | undefined> {
-    const { provider } = projectVoiceOf(await projectOf(this.#dependencies.disk, folder));
-    if (!isPaid(provider)) return undefined;
-    const key = await this.#dependencies.keyOf(provider);
-    if (this.#dependencies.needsKey && key === undefined) throw new StudioError('invalid-request', translate('voices.noKey', { provider }));
-    return key;
   }
 }
