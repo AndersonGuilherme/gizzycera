@@ -4,7 +4,7 @@ import type { SetupContext } from './setupContext.ts';
 import { TOTAL_STEPS } from './setupContext.ts';
 import { green, step, yellow } from './prompts.ts';
 
-// Steps 1–3 of `gizzy setup`: Node, the models folder and the hardware (CPU or NVIDIA GPU).
+// Steps 1–3 of `gizzy setup`: Node, the models folder and the hardware (CPU, NVIDIA GPU on Linux, any GPU on Windows).
 const tools = () => import('../composition/tools.ts');
 
 function freeGigabytes(folder: string): number {
@@ -44,9 +44,16 @@ async function installGpu(context: SetupContext): Promise<void> {
   console.log(green('✔ bibliotecas CUDA instaladas (o teste real é no passo 7)'));
 }
 
-async function offerGpu(context: SetupContext): Promise<void> {
+// On Windows the card runs through DirectML, which ships with ONNX Runtime: nothing to download or ask.
+function useDirectMl(context: SetupContext, name: string): void {
+  console.log(green(`✔ placa de vídeo encontrada: ${name}. A voz usa o DirectML (já vem com o Gizzycera, nada a baixar)`));
+  context.config.device = 'dml';
+}
+
+async function offerGpu(context: SetupContext, device: 'cuda' | 'dml' | null): Promise<void> {
   const found = context.gpu;
-  if (!found) return console.log('Nenhuma GPU NVIDIA detectada (ou o driver não está instalado). A voz vai rodar na CPU: funciona, só é mais lenta.');
+  if (!found) return console.log('Nenhuma placa de vídeo detectada (ou o driver não está instalado). A voz vai rodar na CPU: funciona, só é mais lenta.');
+  if (device === 'dml') return useDirectMl(context, found.name);
   console.log(green(`✔ GPU NVIDIA encontrada: ${found.name} (${(found.memoryMiB / 1024).toFixed(0)} GB, driver ${found.driver})`));
   if (!(await context.prompter.yes('Usar a GPU para gerar as vozes? Bem mais rápido; baixa ~1,8 GB de bibliotecas da NVIDIA (sem sudo)', true))) return;
   try {
@@ -61,9 +68,10 @@ export async function hardware(context: SetupContext): Promise<void> {
   step(3, TOTAL_STEPS, 'Hardware: CPU ou GPU');
   const memory = totalmem() / 1e9;
   console.log(`CPU: ${cpus().length} núcleos · RAM: ${memory.toFixed(0)} GB${memory < 12 ? yellow('  (a voz usa ~7 GB de RAM: feche outros programas ao gerar)') : ''}`);
-  context.gpu = (await tools()).gpu.detect();
+  const { gpu } = await tools();
+  context.gpu = await gpu.detect();
   context.config.device = 'cpu';
-  await offerGpu(context);
+  await offerGpu(context, gpu.device());
   if (context.config.device !== 'cpu') return;
   const threads = await context.prompter.ask('Quantos núcleos da CPU usar para a voz? (0 = todos)', String(context.previous.threads));
   context.config.threads = Math.max(0, Number(threads) || 0);

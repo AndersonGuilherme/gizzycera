@@ -5,7 +5,9 @@ import { Audio } from '../../../domain/speech/Audio.ts';
 import { downloadWhisperModel, whisperDownloaded } from '../../../infrastructure/alignment/whisperDownload.ts';
 import type { DownloadProgress } from '../../../infrastructure/download/resumableDownload.ts';
 import { cudaLibrariesReady, installGpu } from '../../../infrastructure/gpu/cudaLibraries.ts';
-import { detectNvidia, type GpuInfo } from '../../../infrastructure/gpu/nvidiaGpu.ts';
+import { detectGpu } from '../../../infrastructure/gpu/gpuDetection.ts';
+import { gpuDeviceOf, gpuReadyOf, type GpuDevice } from '../../../infrastructure/gpu/gpuDevice.ts';
+import type { GpuInfo } from '../../../infrastructure/gpu/nvidiaGpu.ts';
 import { ortHasCuda, requiredCudaMajor } from '../../../infrastructure/gpu/onnxRuntimeCuda.ts';
 import { writeSounds } from '../../../infrastructure/sound/writeSounds.ts';
 import { downloadModel, ensureModel, modelReady } from '../../../infrastructure/voice/qwen/modelDownload.ts';
@@ -15,6 +17,7 @@ import { toWav } from '../../../infrastructure/voice/wav.ts';
 import type { GizzyConfig } from './install.ts';
 
 export type { GpuInfo } from '../../../infrastructure/gpu/nvidiaGpu.ts';
+export type { GpuDevice } from '../../../infrastructure/gpu/gpuDevice.ts';
 export type { DownloadProgress } from '../../../infrastructure/download/resumableDownload.ts';
 export { QWEN_MODELS as VOICE_MODEL_SIZES, QWEN_VOICES } from '../../../infrastructure/voice/qwen/qwenModels.ts';
 
@@ -28,12 +31,21 @@ export type LocalVoice = Readonly<{
 
 export const SOUNDS_FOLDER = fileURLToPath(new URL('../../../../public/sounds', import.meta.url));
 
+// The card does not change while the app runs: it is looked for once (PowerShell on Windows takes a moment).
+let detected: Promise<GpuInfo | null> | undefined;
+
+/** The graphics card: CUDA on Linux x64 (downloaded once), DirectML on Windows x64 (ships with ONNX Runtime). */
 export const gpu = {
-  detect: (): GpuInfo | null => detectNvidia(),
-  install: (modelsDir: string, log: Log, onProgress?: Progress): Promise<void> => installGpu(modelsDir, log, onProgress),
-  info: () => ({ gpu: detectNvidia(), providerCuda: ortHasCuda(), cuda: ortHasCuda() ? requiredCudaMajor() : null }),
-  /** Whether the voice can run on the GPU: the ONNX Runtime CUDA provider and the NVIDIA libraries are installed. */
-  ready: (modelsDir: string): boolean => ortHasCuda() && cudaLibrariesReady(modelsDir),
+  /** The GPU path of this machine ('cuda', 'dml'), or null when the voice only uses the processor here. */
+  device: (): GpuDevice | null => gpuDeviceOf(),
+  detect: (): Promise<GpuInfo | null> => (detected ??= detectGpu()),
+  /** DirectML needs nothing; CUDA downloads its provider and the NVIDIA libraries. */
+  install: async (modelsDir: string, log: Log, onProgress?: Progress): Promise<void> => {
+    if (gpuDeviceOf() === 'cuda') await installGpu(modelsDir, log, onProgress);
+  },
+  info: async () => ({ device: gpuDeviceOf(), gpu: await gpu.detect(), providerCuda: ortHasCuda(), cuda: ortHasCuda() ? requiredCudaMajor() : null }),
+  /** Whether the voice can run on the GPU now: DirectML always; CUDA once its provider and libraries are installed. */
+  ready: (modelsDir: string): boolean => gpuReadyOf(gpuDeviceOf(), () => ortHasCuda() && cudaLibrariesReady(modelsDir)),
 };
 
 /** Downloads the configured voice model (once); returns its folder. */

@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { VOICE_DEVICES, type VoiceDevice } from '../gpu/gpuDevice.ts';
 
 // The INDIVIDUAL configuration of each Gizzycera install (GPU, voices, folders...), in gizzycera.config.json at the repository
 // root. `gizzy setup` creates it and it stays out of git. The keys are the motor's, so existing installs keep working.
@@ -8,8 +9,8 @@ export type GizzyConfig = {
   brand: string;
   /** Voice model: '0.6b' (5.9 GB, lighter) or '1.7b' (13.4 GB, better, follows style instructions). */
   model: '0.6b' | '1.7b';
-  /** Where the voice runs: 'cuda' (NVIDIA GPU) or 'cpu'. */
-  device: 'cpu' | 'cuda';
+  /** Where the voice runs: 'cuda' (NVIDIA GPU, Linux), 'dml' (DirectML: any DirectX 12 GPU, Windows) or 'cpu'. */
+  device: VoiceDevice;
   /** CPU cores for the voice (0 = automatic). */
   threads: number;
   /** Folder of the downloaded AI models (voice, CUDA libraries). */
@@ -53,9 +54,9 @@ export function defaultConfig(home: string): GizzyConfig {
   };
 }
 
-// Environment variables win (handy for one-off tests): GIZZY_MODELS_DIR and GIZZY_DEVICE=cpu|cuda.
+// Environment variables win (handy for one-off tests): GIZZY_MODELS_DIR and GIZZY_DEVICE=cpu|cuda|dml.
 function withEnvironment(config: GizzyConfig, env: Environment): GizzyConfig {
-  const device = env.GIZZY_DEVICE === 'cpu' || env.GIZZY_DEVICE === 'cuda' ? env.GIZZY_DEVICE : config.device;
+  const device = VOICE_DEVICES.find((known) => known === env.GIZZY_DEVICE) ?? config.device;
   return { ...config, device, modelsDir: env.GIZZY_MODELS_DIR ?? config.modelsDir };
 }
 

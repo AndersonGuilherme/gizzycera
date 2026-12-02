@@ -25,7 +25,7 @@ async function testLine(config: GizzyConfig): Promise<Test> {
 }
 
 async function onCpu(context: SetupContext, error: unknown, save: Save): Promise<Test> {
-  if (context.config.device !== 'cuda') throw error;
+  if (context.config.device === 'cpu') throw error;
   console.log(yellow(`⚠ a GPU falhou no teste (${(error as Error).message.split('\n')[0]}). Voltando para CPU.`));
   context.config.device = 'cpu';
   save(context.config);
@@ -59,7 +59,7 @@ export async function downloadAndTest(context: SetupContext, save: Save): Promis
   const test = await testWithFallback(context, save);
   mkdirSync(SAMPLES_FOLDER, { recursive: true });
   writeFileSync(join(SAMPLES_FOLDER, `lia-${context.config.voices.lia}.wav`), wavOf(test.samples));
-  const place = context.config.device === 'cuda' ? 'GPU' : 'CPU';
+  const place = context.config.device === 'cpu' ? 'CPU' : 'GPU';
   console.log(green(`✔ voz funcionando em ${place}: ${(test.seconds / secondsOf(test.samples)).toFixed(1)} s para gerar cada 1 s de fala`));
   await allSamples(context, test.voice);
   if (!context.config.qa) return;

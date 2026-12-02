@@ -1,19 +1,24 @@
 import { join } from 'node:path';
 import * as ort from 'onnxruntime-node';
+import type { VoiceDevice } from '../../gpu/gpuDevice.ts';
 
 /** Where the voice runs (gizzycera.config.json): `threads` 0 lets ONNX Runtime choose. */
-export type DeviceSettings = Readonly<{ device: 'cpu' | 'cuda'; threads: number }>;
+export type DeviceSettings = Readonly<{ device: VoiceDevice; threads: number }>;
 
-function sessionOptions({ device, threads }: DeviceSettings): ort.InferenceSession.SessionOptions {
-  const providers: ort.InferenceSession.ExecutionProviderConfig[] = device === 'cuda' ? [{ name: 'cuda', deviceId: 0 }, 'cpu'] : ['cpu'];
+const PROVIDERS: Readonly<Record<VoiceDevice, ort.InferenceSession.ExecutionProviderConfig[]>> = {
+  cpu: ['cpu'],
+  cuda: [{ name: 'cuda', deviceId: 0 }, 'cpu'],
+  // Device 0: Windows' default adapter (the card driving the main screen).
+  dml: [{ name: 'dml', deviceId: 0 }, 'cpu'],
+};
+
+/** DirectML refuses the memory pattern and parallel execution (ONNX Runtime's DirectML page); the others keep it. */
+export function sessionOptions({ device, threads }: DeviceSettings): ort.InferenceSession.SessionOptions {
   return {
-    graphOptimizationLevel: 'all', executionMode: 'sequential', logSeverityLevel: 3,
-    intraOpNumThreads: threads, interOpNumThreads: 1, executionProviders: providers,
+    graphOptimizationLevel: 'all', executionMode: 'sequential', logSeverityLevel: 3, enableMemPattern: device !== 'dml',
+    intraOpNumThreads: threads, interOpNumThreads: 1, executionProviders: PROVIDERS[device],
   };
 }
-
-// The Pad node of the exported vocoder fails with some shapes on the GPU (a known problem of the export).
-const isPadFailure = (error: unknown) => /Pad|shape/i.test(String((error as Error).message));
 
 async function outputOf(session: ort.InferenceSession, codes: ort.Tensor): Promise<Float32Array> {
   const outputs = await session.run({ [session.inputNames[0]]: codes });
@@ -24,15 +29,15 @@ type Sessions = Readonly<{ decode: ort.InferenceSession; predictor: ort.Inferenc
 
 /**
  * The three ONNX graphs: talker decode (also used for the prefill, one position at a time, so the talker weights are
- * loaded once), code predictor and vocoder. The vocoder tries the GPU; on the Pad failure it is opened again on the
- * CPU and stays there.
+ * loaded once), code predictor and vocoder. The vocoder tries the GPU; on a failure there (the Pad node of the export
+ * fails with some shapes on CUDA; DirectML may refuse an operator) it is opened again on the CPU and stays there.
  */
 export class QwenSessions {
   readonly #sessions: Sessions;
-  readonly #vocoderOnCpu: () => Promise<ort.InferenceSession>;
+  readonly #vocoderOnCpu: (() => Promise<ort.InferenceSession>) | undefined;
   #cpuVocoder: ort.InferenceSession | undefined;
 
-  private constructor(sessions: Sessions, vocoderOnCpu: () => Promise<ort.InferenceSession>) {
+  private constructor(sessions: Sessions, vocoderOnCpu: (() => Promise<ort.InferenceSession>) | undefined) {
     this.#sessions = sessions;
     this.#vocoderOnCpu = vocoderOnCpu;
   }
@@ -40,9 +45,10 @@ export class QwenSessions {
   static async load(folder: string, settings: DeviceSettings): Promise<QwenSessions> {
     const options = sessionOptions(settings);
     const open = (file: string, extra: ort.InferenceSession.SessionOptions = {}) => ort.InferenceSession.create(join(folder, file), { ...options, ...extra });
-    // Severity 4 on the vocoder: the expected Pad failure does not clutter the terminal.
+    // Severity 4 on the vocoder: an expected GPU failure (it goes to the CPU) does not clutter the terminal.
     const [decode, predictor, vocoder] = await Promise.all([open('talker_decode.onnx'), open('code_predictor.onnx'), open('vocoder.onnx', { logSeverityLevel: 4 })]);
-    return new QwenSessions({ decode, predictor, vocoder }, () => open('vocoder.onnx', { executionProviders: ['cpu'] }));
+    const onCpu = settings.device === 'cpu' ? undefined : () => open('vocoder.onnx', { executionProviders: ['cpu'], enableMemPattern: true });
+    return new QwenSessions({ decode, predictor, vocoder }, onCpu);
   }
 
   decode(): ort.InferenceSession {
@@ -64,7 +70,7 @@ export class QwenSessions {
   }
 
   async #onCpu(error: unknown, codes: ort.Tensor): Promise<Float32Array> {
-    if (!isPadFailure(error)) throw error;
+    if (!this.#vocoderOnCpu) throw error;
     this.#cpuVocoder = await this.#vocoderOnCpu();
     return outputOf(this.#cpuVocoder, codes);
   }

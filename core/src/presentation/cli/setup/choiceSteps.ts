@@ -9,7 +9,7 @@ const modelGigabytes = async (model: '0.6b' | '1.7b') => (await import('../compo
 
 // The 1.7B needs ~13 GB of video memory (GPU) or ~20 GB of RAM (CPU).
 function bigModelFits({ config, gpu }: SetupContext): boolean {
-  if (config.device === 'cuda') return (gpu?.memoryMiB ?? 0) >= 14000;
+  if (config.device !== 'cpu') return (gpu?.memoryMiB ?? 0) >= 14000;
   return totalmem() / 1e9 >= 24;
 }
 

@@ -1,11 +1,9 @@
 import { join } from 'node:path';
 import * as ort from 'onnxruntime-node';
-import { usableDevice } from '../../gpu/deviceChoice.ts';
-import { ortHasCuda } from '../../gpu/onnxRuntimeCuda.ts';
-import { preloadCuda } from '../../gpu/preloadCuda.ts';
 import { BpeTokenizer } from './BpeTokenizer.ts';
 import { QwenEmbeddings } from './QwenEmbeddings.ts';
-import { QwenSessions, type DeviceSettings } from './QwenSessions.ts';
+import type { QwenSessions } from './QwenSessions.ts';
+import { openSessions, type LoadSettings } from './qwenDevice.ts';
 import { predictFrame, type Predictor } from './codePredictor.ts';
 import { readModelConfig, readSpeakers, talkerCacheShape, type QwenModelConfig } from './modelConfig.ts';
 import { SAMPLES_PER_FRAME } from './qwenModels.ts';
@@ -22,8 +20,7 @@ export type GenerateOptions = Readonly<{
   /** The text trails one token per frame (the motor's way) instead of being read whole first (the official default). */
   streaming?: boolean;
 }>;
-/** Where and how the model runs; with `cuda`, the NVIDIA libraries of `modelsDir` are preloaded first. */
-export type LoadSettings = DeviceSettings & Readonly<{ modelsDir: string }>;
+export type { LoadSettings } from './qwenDevice.ts';
 type Parts = Readonly<{ config: QwenModelConfig; tokenizer: BpeTokenizer; embeddings: QwenEmbeddings; sessions: QwenSessions; speakers: Readonly<Record<string, number>> }>;
 type Run = Readonly<{ prefix: Prefix; sampling: Sampling; predictor: Sampling; penalty: number; maxFrames: number }>;
 
@@ -54,10 +51,8 @@ export class Qwen3Tts {
   }
 
   static async load(folder: string, requested: LoadSettings): Promise<Qwen3Tts> {
-    const settings = { ...requested, device: usableDevice(requested.device, ortHasCuda, (message) => console.warn(`AVISO: ${message}`)) };
-    if (settings.device === 'cuda') preloadCuda(settings.modelsDir);
     const config = readModelConfig(folder);
-    const sessions = await QwenSessions.load(folder, settings);
+    const sessions = await openSessions(folder, requested);
     const parts = { config, sessions, speakers: readSpeakers(folder), tokenizer: new BpeTokenizer(join(folder, 'tokenizer')) };
     return new Qwen3Tts({ ...parts, embeddings: QwenEmbeddings.load(folder, config) });
   }
