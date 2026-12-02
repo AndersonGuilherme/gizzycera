@@ -3,6 +3,7 @@ import { voiceTaskOf, type ModelsStatus } from '../../../shared/setup.ts';
 import { formatBytes } from '../../format.ts';
 import { useTranslate } from '../../i18n.ts';
 import { useSetup } from '../../state/SetupContext.ts';
+import { GpuStatusLine } from './GpuStatusLine.tsx';
 import { ModelDownload } from './ModelCard.tsx';
 import { OptionCard } from './OptionCard.tsx';
 
@@ -50,7 +51,18 @@ function Whisper({ models }: Readonly<{ models: ModelsStatus }>) {
   );
 }
 
-/** The local voice models: pick 0.6B or 1.7B, see the space they need, download with pause and resume; Whisper too. */
+// The size of each model, said up front: the download happens once.
+function OnceSize({ models }: Readonly<{ models: ModelsStatus }>) {
+  const translate = useTranslate();
+  const { language } = useSetup().settings;
+  const [small, large] = VOICE_MODELS.map((model) => formatBytes(models.voice[model].bytes, language));
+  return <p className="muted small" data-testid="models-once">{translate('models.onceSize', { small, large })}</p>;
+}
+
+/**
+ * The local voice: it runs on this computer, with no AI service, key or cost, so its model is downloaded once. Pick
+ * 0.6B or 1.7B, see the space they need, download with pause and resume; Whisper too; and the graphics card's state.
+ */
 export function VoiceModelsPanel() {
   const translate = useTranslate();
   const { models } = useSetup().jobs;
@@ -58,11 +70,13 @@ export function VoiceModelsPanel() {
   return (
     <>
       <p className="intro">{translate('models.intro')}</p>
+      <OnceSize models={models} />
       <FreeSpace models={models} />
       <div className="options" role="radiogroup" aria-label={translate('panel.models')}>
         {VOICE_MODELS.map((model) => <VoiceOption key={model} model={model} models={models} />)}
       </div>
       <Whisper models={models} />
+      <GpuStatusLine />
     </>
   );
 }

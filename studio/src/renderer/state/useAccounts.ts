@@ -53,7 +53,9 @@ export function useAccounts(api: GizzyApi) {
   const savePending = useCallback(async () => void (await Promise.all(pendingKeys(latest.current).map(([provider, key]) => save(provider, key)))), [latest, save]);
   const test = useCallback((provider: KeyProvider) => void act(provider, () => api.keys.test(provider), (check) => ({ ok: true, ...check })), [api, act]);
   const remove = useCallback((provider: KeyProvider) => void act(provider, () => api.keys.remove(provider), () => undefined), [api, act]);
-  return { status, rows, drafts, setDraft, save, savePending, test, remove };
+  // The service's official key page, opened by main in the browser (the window names only the service).
+  const openPage = useCallback((provider: KeyProvider) => void api.app.openKeyPage(provider), [api]);
+  return { status, rows, drafts, setDraft, save, savePending, test, remove, openPage };
 }
 
 export type Accounts = ReturnType<typeof useAccounts>;

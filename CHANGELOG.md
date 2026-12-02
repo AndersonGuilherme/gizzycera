@@ -26,7 +26,21 @@ configurações, chaves e modelos de voz continuam onde estão. O app avisa quan
 - **Música**: trilha de fundo livre de direitos, escolha por fala, ou sua própria música (com aviso de direitos).
 - **Efeitos sonoros e ritmo**: espirros e efeitos sintetizados, falas sem voz para momentos de ação, e vozes no ritmo
   certo para o público do vídeo.
-- **Voz Gemini**: escolha uma voz do Gemini para o projeto (precisa da chave do Gemini).
+- **Voz Gemini**: escolha uma das vozes do Gemini para o projeto, cada uma com uma descrição curta (animada, firme,
+  calorosa…), em Configurações e no Elenco. Sem a chave do Gemini, a voz grátis do computador fala no lugar.
+- **IA só onde você quiser**: em Contas de IA, cada uso (textos, imagens, vozes) tem a sua caixa. Desmarcada, o app
+  usa o caminho grátis: você escreve o roteiro, usa fundos da biblioteca e a voz do seu computador. Dá para não usar
+  IA nenhuma.
+- **Voz grátis no lugar da paga**: sem a chave do serviço de voz do projeto (ou com a IA para vozes desligada), as
+  falas e as amostras saem com a voz grátis do computador, com um aviso; quando a chave chega, as falas são refeitas
+  com a voz paga.
+- **Como conseguir cada chave**: cada serviço em Contas de IA tem o passo a passo, um botão que abre a página oficial
+  da chave e, quando existe, o aviso do nível gratuito (Gemini, ElevenLabs).
+- **Preço explicado**: junto de cada estimativa, o aviso de que as assinaturas (ChatGPT Plus, Claude Pro, Gemini)
+  não incluem o uso por outros apps (o uso aqui é cobrado pela API do serviço, por chamada) e qual é a opção grátis.
+- **Placa de vídeo automática**: não há mais etapa para ela. O app encontra a placa NVIDIA, prepara o suporte em
+  segundo plano (com progresso) e passa a usá-la; sem placa, a voz usa o processador. O estado aparece em
+  Configurações › Modelo de voz local. Por enquanto a placa é usada no Linux (WSL incluído).
 - **Biblioteca maior**: muitos objetos e cenários novos (como a padaria de brincadeira), roupas de época
   e multidões medievais.
 - **Base de conhecimento**: as lições de produção dos episódios e os guias de narrativa, comédia e emoção do
@@ -66,6 +80,9 @@ configurações, chaves e modelos de voz continuam onde estão. O app avisa quan
 - A primeira fala do roteiro não oferece mais "continua a anterior" (não há fala antes dela): ela abre a primeira
   cena.
 - Um erro na fase Vozes fica na tela até você fechá-lo.
+- O passo "Modelos de voz" agora se chama **Modelo de voz local** e explica que essa voz roda no seu computador,
+  sem serviço de IA nem chave, de graça, e que o download (com o tamanho) acontece uma vez só.
+- Na configuração inicial, as caixas de textos, imagens e vozes agora podem ficar desmarcadas.
 
 ## [0.1.0] — 2026-11-28
 

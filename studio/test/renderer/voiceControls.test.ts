@@ -21,23 +21,31 @@ test('a disabled option is drawn disabled and still shows as selected when it is
   assert.doesNotMatch(buttonOf(html, 'a'), /disabled/);
 });
 
-async function panelHtml(geminiKey: boolean): Promise<string> {
+async function panelHtml(voice: ProjectVoice, freeVoice: 'no-key' | 'ai-off' | null): Promise<string> {
   const { ProjectVoicePanel } = await importComponent<PanelModule>(panelPath);
-  const voice: ProjectVoice = { provider: 'qwen', model: '0.6b' };
-  return renderHtml(createElement(ProjectVoicePanel, { voice, geminiKey, onChange: () => undefined }));
+  return renderHtml(createElement(ProjectVoicePanel, { voice, freeVoice, onChange: () => undefined }));
 }
 
-test('without a Gemini key the panel hints at it and the Gemini button is disabled', async () => {
-  const html = await panelHtml(false);
-  assert.match(html, /data-testid="gemini-needs-key"/);
-  assert.match(html, new RegExp(translator()('cast.geminiNeedsKey').slice(0, 20)));
-  assert.match(buttonOf(html, 'gemini'), /disabled/);
+test('Gemini is always offered, with or without a key: without one the free local voice speaks for it, and says so', async () => {
+  const html = await panelHtml({ provider: 'gemini' }, 'no-key');
+  assert.doesNotMatch(buttonOf(html, 'gemini'), /disabled/);
+  assert.match(html, /data-testid="cast-free-voice"/);
+  assert.match(html, /Sem chave de Google Gemini: as falas são feitas com a voz grátis/);
+  assert.match(html, /data-testid="gemini-voices-hint"/);
 });
 
-test('with a Gemini key there is no hint and the Gemini button is enabled', async () => {
-  const html = await panelHtml(true);
-  assert.doesNotMatch(html, /gemini-needs-key/);
-  assert.doesNotMatch(buttonOf(html, 'gemini'), /disabled/);
+test('with the key the Gemini choice says nothing of the free voice; the local voice never does', async () => {
+  assert.doesNotMatch(await panelHtml({ provider: 'gemini' }, null), /cast-free-voice/);
+  const local = await panelHtml({ provider: 'qwen', model: '0.6b' }, null);
+  assert.doesNotMatch(local, /cast-free-voice|gemini-voices-hint/);
+  assert.doesNotMatch(buttonOf(local, 'gemini'), /disabled/);
+});
+
+test('each Gemini voice is listed with a short description, in both languages', () => {
+  for (const name of ['Puck', 'Kore', 'Leda', 'Achird', 'Sulafat', 'Iapetus']) {
+    assert.match(translator()(`geminiVoice.${name}` as 'geminiVoice.Puck'), new RegExp(`^${name} · voz \\S`));
+    assert.match(translator('en')(`geminiVoice.${name}` as 'geminiVoice.Puck'), new RegExp(`^${name} · \\S+ voice$`));
+  }
 });
 
 test('the paid-sample dialog uses the audio-billed text for Gemini and the characters text for the others', async () => {

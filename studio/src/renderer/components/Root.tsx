@@ -8,7 +8,7 @@ import { SetupContext } from '../state/SetupContext.ts';
 import { useAccounts } from '../state/useAccounts.ts';
 import { RenderJobContext, useRenderJob } from '../state/useRenderJob.ts';
 import { useSettings } from '../state/useSettings.ts';
-import { useSetupJobs } from '../state/useSetupJobs.ts';
+import { useMachineSetup } from '../state/gpuAuto.ts';
 import { FailurePanel } from './FailurePanel.tsx';
 import { SettingsScreen } from './settings/SettingsScreen.tsx';
 import { Studio, type View } from './Studio.tsx';
@@ -46,7 +46,7 @@ function Contexts({ language, info, children }: ContextsProps) {
 /** The whole window: the first-run wizard until it is finished, then the Studio, with Settings any time; a render outlives them all. */
 export function Root({ api }: Readonly<{ api: GizzyApi }>) {
   const { settings, failure, ...actions } = useSettings(api);
-  const jobs = useSetupJobs(api, settings?.modelsDir, actions.reload);
+  const jobs = useMachineSetup(api, settings, actions); // the graphics card is found, prepared and used by itself
   const accounts = useAccounts(api);
   const [render, info] = [useRenderJob(api), useAppInfo(api)];
   const language = settings?.language;

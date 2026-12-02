@@ -1,7 +1,7 @@
 import { useTranslate } from '../../i18n.ts';
 import { PANELS } from '../setup/panels.ts';
 
-/** The six steps as chalk dots on a line: the done ones filled, the current one yellow. */
+/** The steps as chalk dots on a line: the done ones filled, the current one yellow. */
 export function StepRail({ current }: Readonly<{ current: number }>) {
   const translate = useTranslate();
   return (

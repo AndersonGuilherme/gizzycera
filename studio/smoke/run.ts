@@ -97,36 +97,35 @@ async function projectsStep(page: Page): Promise<void> {
   await page.click('[data-testid="wizard-next"]');
 }
 
-async function gpuStep(page: Page): Promise<void> {
-  await page.until('[data-testid="gpu-install"]');
-  assert.equal(await page.evaluate(`document.querySelector('[data-testid="wizard-next"]')`), null, 'an optional step not done offers only the skip');
-  await page.until('[data-testid="wizard-skip"]');
-  await shoot(page, '03a-gpu-detectada');
-  await page.click('[data-testid="gpu-install"]');
-  await page.untilText('[data-testid="task-gpu"]', /libcublas · [1-9]/);
-  await shoot(page, '03b-gpu-instalando');
-  await page.untilText('.panel', /A placa está pronta/);
-  await page.until('.panel .option.selected [aria-checked="true"]');
-  await page.untilText('.panel .option.selected', /Na placa de vídeo/);
-  await shoot(page, '03c-gpu-pronta');
-  assert.equal((await json(join(HOME, 'gizzycera.config.json'))).device, 'cuda', 'a ready GPU becomes the voice device of the CLI too');
-  await page.click('[data-testid="wizard-next"]');
+// No graphics card step: the card found is prepared in the background by itself, its state shown with the local voice.
+async function gpuInBackground(page: Page): Promise<void> {
+  await page.until('[data-testid="gpu-status"]');
+  await page.untilText('[data-testid="gpu-status"]', /NVIDIA GeForce RTX 4060 \(ensaio\)/);
+  await page.until('[data-testid="gpu-status"][data-state="in-use"]');
+  await page.untilText('[data-testid="gpu-status"]', /em uso/);
+  assert.equal((await json(join(HOME, 'gizzycera.config.json'))).device, 'cuda', 'a prepared card becomes the voice device of the CLI too');
 }
 
 async function modelsStep(page: Page): Promise<void> {
+  await page.until('[data-testid="wizard-models"]');
+  await page.untilText('.panel-title', /Modelo de voz local/);
+  await page.untilText('.panel', /não precisa de nenhum serviço de IA nem de chave, e é grátis/);
+  await page.untilText('[data-testid="models-once"]', /uma vez só/);
+  await gpuInBackground(page);
+  await shoot(page, '03-modelo-de-voz-local');
   await page.until('[data-testid="download-voice-0.6b"]');
   await page.click('[data-testid="download-voice-0.6b"]');
   await page.untilText('[data-testid="task-voice-0.6b"]', /Qwen3-TTS 0.6B · [1-9]/);
   await page.click('[data-testid="task-voice-0.6b"] button');
   await page.untilText('[data-testid="task-voice-0.6b"]', /pausado/);
-  await shoot(page, '04a-modelos-pausado');
+  await shoot(page, '03a-modelos-pausado');
   await page.click('[data-testid="download-voice-0.6b"]');
   await page.until('[data-testid="ready-voice-0.6b"]');
   await page.click('[data-testid="download-whisper"]');
   await page.until('[data-testid="ready-whisper"]');
   await page.click('[data-testid="download-voice-1.7b"]');
   await page.untilText('[data-testid="task-voice-1.7b"]', /1.7B · [1-9]/);
-  await shoot(page, '04b-modelos-baixando');
+  await shoot(page, '03b-modelos-baixando');
   await page.until('[data-testid="ready-voice-1.7b"]');
   await page.click('[data-testid="model-1.7b"] button');
   await page.untilText('[data-testid="model-1.7b"]', /Usado nos vídeos/);
@@ -140,9 +139,31 @@ async function saveKey(page: Page, provider: string, key: string): Promise<void>
   await page.until(`[data-testid="remove-${provider}"]`);
 }
 
+// Each AI can be turned off ("no AI" is kept); each key has its guide, its official page and, for Gemini, the free tier.
+async function aiSwitches(page: Page): Promise<void> {
+  await page.until('[data-testid="price-note"]');
+  await page.untilText('[data-testid="price-note"]', /não incluem o uso por outros apps/);
+  await page.click('[data-testid="ai-voice"]');
+  await page.untilText('[data-testid="ai-off-voice"]', /voz grátis do seu computador/);
+  await page.click('[data-testid="ai-image"]');
+  await page.until('[data-testid="ai-off-image"]');
+  await page.click('[data-testid="ai-image"]');
+  await page.until('.choice:nth-child(2) .segmented');
+  const saved = async () => JSON.stringify((await json(join(HOME, 'userData', 'studio.json'))).aiUse) === JSON.stringify({ text: true, image: true, voice: false });
+  for (const deadline = Date.now() + 10_000; !(await saved()) && Date.now() < deadline;) await new Promise((done) => setTimeout(done, 100));
+  assert.equal(await saved(), true, 'the AI switches are saved in studio.json');
+  await page.untilText('[data-testid="key-guide-gemini"]', /Como conseguir sua chave[\s\S]*Google AI Studio/);
+  await page.until('[data-testid="key-free-gemini"]');
+  const opened = (await page.evaluate(`window.gizzy.app.openKeyPage('gemini')`)) as { ok: boolean };
+  assert.equal(opened.ok, true, 'the key page opens (nothing opens in rehearsal)');
+  const refused = (await page.evaluate(`window.gizzy.app.openKeyPage('https://example.com')`)) as { ok: boolean };
+  assert.equal(refused.ok, false, 'the window cannot name an address');
+}
+
 async function accountsStep(page: Page): Promise<void> {
   await page.until('[data-testid="account-anthropic"]');
-  await shoot(page, '05a-contas-vazias');
+  await shoot(page, '04a-contas-vazias');
+  await aiSwitches(page);
   await saveKey(page, 'anthropic', 'sk-ensaio-ok-123');
   await page.click('[data-testid="test-anthropic"]');
   await page.untilText('[data-testid="account-anthropic"]', /Funcionou \(modelo-de-ensaio, 11 tokens/);
@@ -158,13 +179,13 @@ async function accountsStep(page: Page): Promise<void> {
   const secure = status.value.secure;
   if (!secure) assert.equal(((await stat(join(HOME, '.config', 'gizzycera', 'anthropic.key'))).mode & 0o777), 0o600, 'without a keychain: the CLI file, mode 600');
   if (!secure) await page.until('[data-testid="no-keychain"]');
-  await shoot(page, '05b-contas');
+  await shoot(page, '04b-contas');
   // A key typed and never saved by its own button is saved by "Continuar" (it used to be lost).
   await page.type('[data-testid="key-fal"]', 'fal-ensaio-digitada');
   await page.click('[data-testid="wizard-next"]');
   await page.until('[data-testid="license-notice"]');
   // The key is saved first, then the step (closing the app here would reopen the wizard on this step).
-  const saved = async () => (await json(join(HOME, 'userData', 'studio.json'))).setupStep === 5;
+  const saved = async () => (await json(join(HOME, 'userData', 'studio.json'))).setupStep === 4;
   for (const deadline = Date.now() + 10_000; !(await saved()) && Date.now() < deadline;) await new Promise((done) => setTimeout(done, 100));
   assert.equal(await saved(), true, 'the wizard step is saved in studio.json');
   const typed = (await page.evaluate('window.gizzy.keys.status()')) as { value: { keys: Record<string, string | null> } };
@@ -175,7 +196,7 @@ async function licenseStep(page: Page): Promise<void> {
   await page.until('[data-testid="license-notice"]');
   await page.click('[data-testid="license-pessoa-fisica"] button');
   await page.untilText('.panel', /Gratuito para você/);
-  await shoot(page, '06-licenca');
+  await shoot(page, '05-licenca');
   const shared = await json(join(HOME, 'gizzycera.config.json'));
   assert.deepEqual([shared.remotionLicense, shared.brand], ['pessoa-fisica', 'canal-de-teste'], 'the CLI keys the Studio does not own stay');
   await page.click('[data-testid="wizard-next"]');
@@ -276,7 +297,7 @@ async function smoke(): Promise<void> {
   const page = devtools(target.webSocketDebuggerUrl);
   lastPage = page;
   await mkdir(SHOTS, { recursive: true });
-  for (const step of [languageStep, projectsStep, gpuStep, modelsStep, accountsStep, licenseStep]) await step(page);
+  for (const step of [languageStep, projectsStep, modelsStep, accountsStep, licenseStep]) await step(page);
   const context = { page, shoot, home: HOME };
   await firstTour(context);
   const bridge = await studio(page);

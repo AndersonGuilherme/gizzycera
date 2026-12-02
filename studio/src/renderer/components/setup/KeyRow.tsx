@@ -4,6 +4,7 @@ import { useTranslate } from '../../i18n.ts';
 import { useSetup } from '../../state/SetupContext.ts';
 import type { KeyOutcome } from '../../state/useAccounts.ts';
 import { savesOnPaste } from '../../state/keyDrafts.ts';
+import { KeyGuide } from './KeyGuide.tsx';
 import { SERVICES } from './providers.ts';
 
 const STORAGE_TEXT = { keychain: 'accounts.inKeychain', file: 'accounts.inFile' } as const;
@@ -86,6 +87,7 @@ export function KeyRow({ provider }: Readonly<{ provider: KeyProvider }>) {
       <div className="key-body">
         {storage ? <KeyActions provider={provider} storage={storage} /> : <KeyInput provider={provider} />}
         <Outcome outcome={accounts.rows[provider]?.outcome} />
+        <KeyGuide provider={provider} open={!storage} />
       </div>
     </li>
   );

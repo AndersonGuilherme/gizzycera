@@ -8,6 +8,7 @@ import { useImageJob } from '../../state/useImageJob.ts';
 import { Modal } from '../common/Modal.tsx';
 import { Picker } from '../common/Picker.tsx';
 import { TextField } from '../common/TextField.tsx';
+import { PriceNote } from '../setup/PriceNote.tsx';
 
 type Props = Readonly<{ api: GizzyApi; document: ScenariosDocument; card: SceneCard; onClose: () => void; onDone: (document: ScenariosDocument) => void }>;
 type Job = ReturnType<typeof useImageJob>;
@@ -41,6 +42,7 @@ function Estimate({ estimate, job }: Readonly<{ estimate: ImageEstimate; job: Jo
         <div><dt>{translate('scenarios.cost')}</dt><dd>{current ? translate('scenarios.upToDate') : costText(estimate.dollars, translate)}</dd></div>
       </dl>
       {current && <p className="muted small">{translate('scenarios.makeAgainHint')}</p>}
+      <PriceNote task="image" />
       <div className="dialog-actions">
         <button type="button" className="chalk-button quiet" onClick={job.back}>{translate('scenarios.back')}</button>
         <button type="button" className="chalk-button primary" data-testid="image-confirm" onClick={() => job.make(current)}>{translate(current ? 'scenarios.makeAgain' : 'scenarios.confirm')}</button>

@@ -225,7 +225,6 @@
   "cast.voiceHint.elevenlabs": "Paid service: uses your ElevenLabs key and bills per character.",
   "cast.voiceHint.fish": "Paid service: uses your Fish Audio key and bills by the text.",
   "cast.voiceHint.gemini": "Paid service: uses your Google Gemini key and bills by the audio made.",
-  "cast.geminiNeedsKey": "To use the Gemini voice, add your Gemini key in Settings › AI accounts.",
   "cast.save.saved": "✓ Saved",
   "cast.save.waiting": "Saving…",
   "cast.save.problems": "Not saved: Gizzycera found problems",

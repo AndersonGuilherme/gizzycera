@@ -27,7 +27,7 @@ function VoiceId({ voice, project, catalog, onVoice }: Pick<Props, 'voice' | 'pr
     const names = Object.fromEntries(catalog.qwenVoices.map((id) => [id, capitalized(id)]));
     return <Picker label={translate('cast.voiceId')} value={voice.id} options={catalog.qwenVoices} names={names} onChange={(id) => id && onVoice({ ...voice, id })} testId="voice-id" />;
   }
-  if (project.provider === 'gemini') return <Picker label={translate('cast.voiceId')} value={voice.id} options={catalog.geminiVoices} onChange={(id) => id && onVoice({ ...voice, id })} testId="voice-id" />;
+  if (project.provider === 'gemini') return <Picker label={translate('cast.voiceId')} value={voice.id} options={catalog.geminiVoices} group="geminiVoice" onChange={(id) => id && onVoice({ ...voice, id })} testId="voice-id" />;
   return <TextField label={translate('cast.voiceIdService', { service: translate(`voiceProvider.${project.provider}`) })} value={voice.id} onChange={(id) => onVoice({ ...voice, id })} testId="voice-id" hint={translate('cast.voiceIdHint')} />;
 }
 

@@ -19,6 +19,8 @@ type Props = Readonly<{
   catalog: CastCatalog;
   gestures: Gestures;
   voice: ProjectVoice;
+  /** Set when the free local voice speaks for the paid project voice: its sample costs nothing, so nothing is asked. */
+  freeVoice: CastDocument['freeVoice'];
   onSaved: (document: CastDocument) => void;
   onRemove: () => void;
   voicesBusy: boolean;
@@ -35,11 +37,11 @@ function Preview({ file, catalog, gestures, sentence, sample }: Readonly<{ file:
 }
 
 /** One character: who it is, its body (rig and parameters), its voice, and the live preview beside them. */
-export function CharacterEditor({ api, folder, member, catalog, gestures, voice, onSaved, onRemove, voicesBusy }: Props) {
+export function CharacterEditor({ api, folder, member, catalog, gestures, voice, freeVoice, onSaved, onRemove, voicesBusy }: Props) {
   const translate = useTranslate();
   const { draft, setDraft, state, problems, failure, sample, listen } = useCharacterDraft({ api, folder, onSaved }, member.file);
   const [sentence, setSentence] = useState(translate('cast.defaultSentence', { name: member.file.name }));
-  const paid = usePaidSample(voice, () => listen(draft.voice, sentence));
+  const paid = usePaidSample(freeVoice === null ? voice : { provider: 'qwen' }, () => listen(draft.voice, sentence));
   const head = <SaveStatus state={state} problems={problems} failure={failure} file={draft} rig={rigOf(catalog, draft)} />;
   return (
     <div className="character-editor" data-testid={`character-${member.file.id}`}>

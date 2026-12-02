@@ -14,3 +14,6 @@ export function costText(dollars: number | null, translate: Translate): string {
 
 /** The voice services that charge the person's account: a sample or "Gerar vozes" with them is confirmed first. */
 export const isPaidVoice = (provider: string): boolean => (PAID_VOICES as readonly string[]).includes(provider);
+
+/** "Gerar vozes" asks first only when a paid voice really speaks (the free local voice standing in for it costs nothing). */
+export const asksFirst = ({ provider, freeVoice }: Readonly<{ provider: string; freeVoice: string | null }>): boolean => isPaidVoice(provider) && freeVoice === null;

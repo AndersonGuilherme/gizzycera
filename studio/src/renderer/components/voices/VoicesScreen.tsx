@@ -2,13 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import type { GizzyApi } from '../../../shared/GizzyApi.ts';
 import type { VoiceProgress, VoicesDocument } from '../../../shared/voices.ts';
 import { useTranslate } from '../../i18n.ts';
-import { costText, isPaidVoice } from '../../media/money.ts';
+import { asksFirst, costText } from '../../media/money.ts';
 import { useRecorder } from '../../media/useRecorder.ts';
 import { useLineHows } from '../../state/useLineHows.ts';
 import { useStageDocument } from '../../state/useStageDocument.ts';
 import { useTakeReview } from '../../state/useTakeReview.ts';
 import { ConfirmDialog } from '../common/ConfirmDialog.tsx';
 import { ScreenHead } from '../common/ScreenHead.tsx';
+import { PriceNote } from '../setup/PriceNote.tsx';
+import { FreeVoiceNotice } from './FreeVoiceNotice.tsx';
 import { StickyFailure } from '../common/StickyFailure.tsx';
 import { PlacerCastProvider } from '../editor/elements/PlacerCast.tsx';
 import { FailurePanel } from '../FailurePanel.tsx';
@@ -58,6 +60,7 @@ function PaidConfirm({ open, document, onYes, onNo }: Readonly<{ open: boolean; 
   return (
     <ConfirmDialog title={translate('voices.paidTitle', { provider })} confirm={translate('voices.paidConfirm')} onConfirm={onYes} onCancel={onNo}>
       <p data-testid="voices-paid-cost">{translate('voices.paidBody', { provider, cost: costText(document.dollars, translate) })}</p>
+      <PriceNote task="voice" />
     </ConfirmDialog>
   );
 }
@@ -66,10 +69,11 @@ function Pending({ document, stage, api, working, steps: { progress, slow } }: P
   const translate = useTranslate();
   const [asking, setAsking] = useState(false);
   const generate = () => void stage.apply(api.voices.generate(document.folder));
-  const onGenerate = () => (isPaidVoice(document.provider) ? setAsking(true) : generate());
+  const onGenerate = () => (asksFirst(document) ? setAsking(true) : generate());
   return (
     <section className="card voices-pending" data-testid="voices-pending">
       <p><b>{translate(document.pending > 0 ? 'voices.pending' : 'voices.allDone', { count: document.pending })}</b> · {translate(`voiceProvider.${document.provider}`)} · <span data-testid="voices-cost">{costText(document.dollars, translate)}</span></p>
+      <FreeVoiceNotice document={document} />
       {working && progress && <Progress progress={progress} />}
       <SlowLines slow={slow} document={document} />
       <div className="dialog-actions">

@@ -4,6 +4,7 @@ import { formatDollars } from '../../format.ts';
 import { useTranslate } from '../../i18n.ts';
 import { serviceName } from '../../labels.ts';
 import { useSetup } from '../../state/SetupContext.ts';
+import { PriceNote } from '../setup/PriceNote.tsx';
 
 type Props = Readonly<{ estimate: ScriptEstimate; confirm: string; onCancel: () => void; onConfirm: () => void; children?: ReactNode }>;
 
@@ -19,7 +20,7 @@ export function CostConfirm({ estimate, confirm, onCancel, onConfirm, children }
         <div><dt>{translate('idea.firstCall')}</dt><dd>{translate('idea.upTo', { cost: cost(estimate.firstCall) })}</dd></div>
         <div><dt>{translate('idea.worstCase', { calls: estimate.calls, repairs: estimate.repairs })}</dt><dd data-testid="worst-case">{translate('idea.upTo', { cost: cost(estimate.maximum) })}</dd></div>
       </dl>
-      <p className="muted small">{translate('idea.estimateNote', { provider: serviceName(estimate.provider) })}</p>
+      <p className="muted small">{translate('idea.estimateNote', { provider: serviceName(estimate.provider) })}</p><PriceNote task="text" />
       {children}
       <div className="dialog-actions">
         <button type="button" className="chalk-button quiet" onClick={onCancel}>{translate('common.cancel')}</button>
