@@ -20,7 +20,8 @@ export type SpokenSample = Readonly<{ wav: Uint8Array; seconds: number; envelope
 
 /**
  * One image job: the scene, the image AI and its key (read by main), cancel and the moment the call starts; `queued`
- * runs core's link of the made image (its write to script.json) in the folder's write queue.
+ * runs core's writes (the image AI kept in project.json, the link of the made image in script.json) in the folder's
+ * write queue.
  */
 export type ImageJob = Readonly<{
   lineId: string;

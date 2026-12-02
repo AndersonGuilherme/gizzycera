@@ -78,8 +78,13 @@ export async function imageCostOf(folder: string, job: ImageJob, standIns: Stand
   return { model, pending, dollars: cost.dollars() ?? null };
 }
 
+const now = (write: () => Promise<void>) => write();
+
+/** The project keeps the image AI the image is made with (in the folder's queue, when given one): its stage then counts it done. */
 export async function generateImageIn(folder: string, job: ImageJob, standIns: StandIns | undefined): Promise<void> {
   const { generate } = await imagesFor(folder, job, standIns);
+  const { keepImageProvider } = await coreImages();
+  await (job.queued ?? now)(() => keepImageProvider(folder, job.provider));
   const project = await loaded(folder);
   job.onCall?.();
   await generate.run(project, { ...selectionOf(job), signal: job.signal });

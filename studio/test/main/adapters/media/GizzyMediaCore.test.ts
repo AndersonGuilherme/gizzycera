@@ -44,10 +44,11 @@ test('a scene image: estimate, then made by the painter, saved and linked; the s
     assert.ok(cost.dollars! > 0);
     let called = false;
     const queued: string[] = [];
-    const queue = async (write: () => Promise<void>) => (queued.push('link'), write());
+    const queue = async (write: () => Promise<void>) => (queued.push('write'), write());
     await core.generateImage(folder, { ...job, onCall: () => void (called = true), queued: queue });
     assert.ok(called);
-    assert.deepEqual(queued, ['link'], "core's link of the image went through the folder's queue");
+    assert.deepEqual(queued, ['write', 'write'], "core's writes (the image AI kept, the image linked) went through the folder's queue");
+    assert.equal(JSON.parse(await readFile(join(folder, 'project.json'), 'utf8')).imageProvider, 'openai', 'the project keeps the image AI it was made with');
     assert.equal(JSON.parse(await readFile(join(folder, 'script.json'), 'utf8')).lines[0].scene.background.image, 'scenes/1.png');
     await access(join(folder, 'scenes', '1.png'));
     const shape = await core.imageShape(join(folder, 'scenes', '1.png'), '9:16');
