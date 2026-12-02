@@ -1,7 +1,7 @@
 import './formerEnvironment.ts';
 import { app, BrowserWindow, ipcMain, session } from 'electron';
 import started from 'electron-squirrel-startup';
-import { createServices, formerUserData, preparePaths, STUDIO_PATHS } from './composition.ts';
+import { adoptFileKeys, createServices, formerUserData, preparePaths, STUDIO_PATHS } from './composition.ts';
 import { afterReady } from './ipc/afterReady.ts';
 import { handlersOf } from './ipc/handlers.ts';
 import { registerChannels } from './ipc/registry.ts';
@@ -40,6 +40,7 @@ function register(): void {
   serveMedia((path) => services.served.allows(path));
   // The saved language and projects folder take effect before any channel answers (see afterReady).
   const restored = services.settings.restore().catch((error: unknown) => console.error('Gizzycera: the saved settings could not be restored:', error));
+  void adoptFileKeys(services.keys).catch((error: unknown) => console.error('Gizzycera: the CLI keys could not be sealed:', (error as Error).message));
   const handlers = afterReady(handlersOf(services), restored);
   registerChannels(ipcMain, { schemas: REQUEST_SCHEMAS, handlers, trusts: (event) => isTrustedSender(event, rules) });
   relaunch = (folder) => {

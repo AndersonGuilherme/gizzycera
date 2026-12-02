@@ -3,7 +3,7 @@ import { translate } from '../text.ts';
 import { StudioError } from './StudioError.ts';
 import type { KeyChecker } from '../ports/KeyChecker.ts';
 import type { KeyFiles } from '../ports/KeyFiles.ts';
-import type { Cipher, KeyVault } from '../ports/KeyVault.ts';
+import type { Cipher, KeyVault, OnceMarker } from '../ports/KeyVault.ts';
 
 type Dependencies = Readonly<{ cipher: Cipher; vault: KeyVault; files: KeyFiles; checker: KeyChecker }>;
 
@@ -52,6 +52,28 @@ export class KeyService {
     return this.#read(provider);
   }
 
+  /**
+   * Once, the first start with a keychain: a key kept only as a CLI file is sealed into the vault too (the file stays:
+   * the gizzy command reads it). Afterwards a key removed in the Studio is not brought back. Answers the services adopted.
+   */
+  adoptFileKeys(marker: OnceMarker): Promise<KeyProvider[]> {
+    return this.#exclusive(async () => {
+      if (!this.#dependencies.cipher.available() || (await marker.done())) return [];
+      const adopted = await this.#adopted();
+      await marker.mark();
+      return adopted;
+    });
+  }
+
+  async #adopted(): Promise<KeyProvider[]> {
+    const { cipher, vault, files } = this.#dependencies;
+    const keys = await vault.read();
+    const found = await Promise.all(KEY_PROVIDERS.filter((provider) => !Object.hasOwn(keys, provider)).map(async (provider) => [provider, await files.read(provider)] as const));
+    const fromFiles = found.filter((entry): entry is readonly [KeyProvider, string] => entry[1] !== undefined);
+    if (fromFiles.length > 0) await vault.write({ ...keys, ...Object.fromEntries(fromFiles.map(([provider, key]) => [provider, cipher.encrypt(key)])) });
+    return fromFiles.map(([provider]) => provider);
+  }
+
   #exclusive<T>(task: () => Promise<T>): Promise<T> {
     const run = this.#queue.then(task);
     this.#queue = run.catch(() => undefined);
@@ -72,12 +94,13 @@ export class KeyService {
     return (await files.read(provider)) === undefined ? null : 'file';
   }
 
-  // The keychain first (decrypted only when the system can), then the CLI file. A key the keychain cannot open (sealed
-  // by giz Estúdio, before the rename: the keychain item is named after the app) counts as missing.
+  // The keychain first, then the CLI file. A key the keychain cannot open (sealed by giz Estúdio, before the rename: the
+  // keychain item is named after the app; or no keychain now) counts as missing. Opening is tried even when new keys
+  // would not be sealed (Linux basic_text): a key sealed there before still opens.
   async #read(provider: KeyProvider): Promise<string | undefined> {
-    const { cipher, vault, files } = this.#dependencies;
+    const { vault, files } = this.#dependencies;
     const sealed = (await vault.read())[provider];
-    const opened = sealed !== undefined && cipher.available() ? this.#opened(sealed) : undefined;
+    const opened = sealed === undefined ? undefined : this.#opened(sealed);
     return opened ?? files.read(provider);
   }
 

@@ -2,13 +2,14 @@
 import { mkdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { app, type BrowserWindow } from 'electron';
+import { app, safeStorage, type BrowserWindow } from 'electron';
 import { migrateFormerSetup } from 'gizzycera-core/src/infrastructure/config/formerNames.ts';
 import { SETUP_PROGRESS_EVENT } from '../shared/setup.ts';
 import { ConfigFolderKeyFiles } from './adapters/ConfigFolderKeyFiles.ts';
 import { CoreKeyChecker } from './adapters/CoreKeyChecker.ts';
 import { CoreSetupTools } from './adapters/CoreSetupTools.ts';
 import { DialogFolderPicker } from './adapters/DialogFolderPicker.ts';
+import { FileMarker } from './adapters/FileMarker.ts';
 import { formerUserDataIn, migrateFormerUserData } from './formerUserData.ts';
 import { GizzyConfigStore } from './adapters/GizzyConfigStore.ts';
 import { JsonAppConfig } from './adapters/JsonAppConfig.ts';
@@ -56,6 +57,13 @@ export function preparePaths(): void {
   }
 }
 
+/** Once, at the first start with a keychain: the CLI's file keys are sealed into the vault too (see KeyService). */
+export async function adoptFileKeys(keys: KeyService): Promise<void> {
+  const adopted = await keys.adoptFileKeys(new FileMarker(join(app.getPath('userData'), 'keys-adopted')));
+  // Only the services' names, never a key.
+  if (adopted.length > 0) console.log(`Gizzycera: keys sealed from the CLI files: ${adopted.join(', ')}`);
+}
+
 function sendTo<Payload>(slot: WindowSlot<BrowserWindow>, event: string): (payload: Payload) => void {
   return (payload) => {
     const window = slot.current();
@@ -83,7 +91,7 @@ function keysOf(): KeyService {
   const vault = new JsonKeyVault(join(app.getPath('userData'), 'keys.json'));
   const files = new ConfigFolderKeyFiles(keyFolderIn(STUDIO_PATHS.home));
   const checker = STUDIO_PATHS.rehearsal ? new RehearsalKeyChecker() : new CoreKeyChecker();
-  return new KeyService({ cipher: new SafeStorageCipher(), vault, files, checker });
+  return new KeyService({ cipher: new SafeStorageCipher(safeStorage), vault, files, checker });
 }
 
 // gizzycera.config.json and the setup tools. The voice worker reads the install config and the models once, so a model setup

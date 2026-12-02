@@ -133,3 +133,44 @@ test('a sealed key this app cannot open (sealed under the old name) counts as mi
   assert.equal(await keys.set('anthropic', SECRET), 'keychain', 'setting it again replaces the unreadable one');
   assert.equal(await keys.keyOf('anthropic'), SECRET);
 });
+
+// A marker in memory: whether the one-time adoption already ran.
+const markerOf = (done = false) => {
+  const state = { done };
+  return { state, marker: { done: async () => state.done, mark: async () => void (state.done = true) } };
+};
+
+test('with a keychain, a key kept only as a CLI file is sealed into the vault once; the file stays for the gizzy command', async () => {
+  const { service: keys, vault, files } = keyService();
+  files.files.set('gemini', SECRET);
+  const { state, marker } = markerOf();
+  assert.deepEqual(await keys.adoptFileKeys(marker), ['gemini']);
+  assert.equal((await keys.status()).keys.gemini, 'keychain');
+  assert.equal(await keys.keyOf('gemini'), SECRET);
+  assert.equal(JSON.stringify(vault.keys).includes(SECRET), false);
+  assert.equal(files.files.get('gemini'), SECRET);
+  assert.equal(state.done, true);
+});
+
+test('the adoption runs once: a key removed in the Studio afterwards is not brought back from the file', async () => {
+  const { service: keys, files } = keyService();
+  files.files.set('openai', SECRET);
+  const { marker } = markerOf();
+  await keys.adoptFileKeys(marker);
+  await keys.remove('openai');
+  assert.deepEqual(await keys.adoptFileKeys(marker), []);
+  assert.equal((await keys.status()).keys.openai, 'file', 'only the CLI file is left');
+});
+
+test('a key the vault already has is never replaced by the file; without a keychain nothing is adopted nor marked', async () => {
+  const secure = keyService();
+  await secure.service.set('anthropic', 'from-the-studio');
+  secure.files.files.set('anthropic', 'from-the-cli');
+  assert.deepEqual(await secure.service.adoptFileKeys(markerOf().marker), []);
+  assert.equal(await secure.service.keyOf('anthropic'), 'from-the-studio');
+  const plain = keyService({ secure: false });
+  plain.files.files.set('fal', SECRET);
+  const { state, marker } = markerOf();
+  assert.deepEqual(await plain.service.adoptFileKeys(marker), []);
+  assert.equal(state.done, false, 'it runs on a later start that has a keychain');
+});

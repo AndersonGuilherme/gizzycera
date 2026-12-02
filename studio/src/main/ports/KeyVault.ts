@@ -12,3 +12,9 @@ export interface KeyVault {
   read(): Promise<SealedKeys>;
   write(keys: SealedKeys): Promise<void>;
 }
+
+/** Whether a one-time step already ran (a marker file in userData). */
+export interface OnceMarker {
+  done(): Promise<boolean>;
+  mark(): Promise<void>;
+}
