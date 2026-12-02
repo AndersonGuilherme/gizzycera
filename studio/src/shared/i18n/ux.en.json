@@ -129,5 +129,17 @@
   "ux.music.title": "Video music",
   "ux.music.hint": "The background track of the whole video: hear each track with ▶, choose, set the volume, or use your own music. To change or turn it off in a scene, use \"Add to the scene → Music\" on the line where the scene starts.",
   "ux.music.ducking": "The music lowers by itself while someone speaks and comes back in the pauses: nothing to adjust.",
-  "ux.music.lineHint": "From this line on: another track, another volume, or \"No music\" to turn it off in this scene. \"Keep the music that is playing\" goes on with the music before."
+  "ux.music.lineHint": "From this line on: another track, another volume, or \"No music\" to turn it off in this scene. \"Keep the music that is playing\" goes on with the music before.",
+  "ux.review.title": "Automatic review",
+  "ux.review.hint": "After writing the script, the AI checked it against the knowledge base's checklist and lessons. It is the review of that moment: what you changed since does not show here.",
+  "ux.review.notApplied": "The revised version did not pass the check, so the saved script is the first one.",
+  "ux.review.measure": "(measure)",
+  "ux.review.open.one": "{count} open point",
+  "ux.review.open.other": "{count} open points",
+  "ux.review.nothingOpen": "Nothing open.",
+  "ux.review.fixed.one": "Fixed by the AI ({count})",
+  "ux.review.fixed.other": "Fixed by the AI ({count})",
+  "ux.review.ok.one": "Checked, no problem ({count})",
+  "ux.review.ok.other": "Checked, no problem ({count})",
+  "ux.review.problems": "Why the revised version was not used"
 }

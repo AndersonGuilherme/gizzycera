@@ -59,3 +59,6 @@
 .add-menu .row { gap: 6px; flex-wrap: wrap; }
 .sfx-field { display: flex; align-items: flex-end; gap: 4px; }
 .project-music { margin-top: 12px; }
+.review-panel { margin-bottom: 12px; }
+.review-panel ul { margin: 4px 0; padding-left: 20px; font-size: 13px; line-height: 1.45; }
+.review-open { border-left: 4px solid var(--chalk-yellow); background: rgba(242, 193, 78, 0.08); padding: 6px 10px; border-radius: 8px; margin: 6px 0; }

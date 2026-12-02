@@ -41,6 +41,13 @@ test('read also gives what the line pause comes from and the music bed, when the
   assert.deepEqual(['audience' in other, 'linePause' in other, 'music' in other], [false, false, false], 'an unknown audience, a pause that is not a number or no music is left out');
 });
 
+test("read gives the AI's self-review of the script (output/revisao-do-roteiro.md) when there is one", async () => {
+  const { service, disk } = setup();
+  assert.equal('review' in (await service.read(FOLDER)), false, 'no review yet');
+  disk.files.set(`${FOLDER}/output/revisao-do-roteiro.md`, '# Revisão do roteiro\n');
+  assert.equal((await service.read(FOLDER)).review, '# Revisão do roteiro\n');
+});
+
 test('a character written before the rename (rig "giz") has the hands of the rig it is now', async () => {
   const { service, disk } = setup();
   disk.put(FOLDER, 'cast/bia.json', { id: 'bia', name: 'Bia', rig: 'giz' });

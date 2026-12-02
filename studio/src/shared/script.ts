@@ -25,6 +25,8 @@ export type ScriptDocument = Readonly<{
   linePause?: number;
   /** The project's music bed (project.json `music`), when set (none: the audience's default track). */
   music?: MusicChoice;
+  /** The AI's self-review of the script (output/revisao-do-roteiro.md, Markdown in pt-BR), when "Gerar com IA" wrote one. */
+  review?: string;
 }>;
 
 /** A problem of the check: `line` is the index of the line (null: the whole project), `field` the line's field, if known. */

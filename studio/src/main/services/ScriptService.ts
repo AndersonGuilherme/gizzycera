@@ -20,6 +20,8 @@ const isObject = (value: unknown): value is Json => typeof value === 'object' &&
 /** The script editor's files: it reads a project as JSON (a broken one still opens), saves the script and checks it. */
 // What the line pause comes from (who watches, the project's own pause) and the music bed, when the project says them.
 const AUDIENCES: readonly unknown[] = ['general', 'kids'];
+// Where core's self-review of a generated script goes (core's REVIEW_REPORT).
+const REVIEW_FILE = 'output/revisao-do-roteiro.md';
 
 function pacingOf(project: Json): Pick<ScriptDocument, 'audience' | 'linePause' | 'music'> {
   const voice = isObject(project.voice) ? project.voice : {};
@@ -43,7 +45,8 @@ export class ScriptService {
     const project = (await disk.readJson(path, 'project.json')) as Json;
     const script = await scriptIn(disk, path);
     const profile = { title: textOf(project.title), format: textOf(project.format), aspect: textOf(project.aspect), language: textOf(project.language) };
-    return { folder: path, ...profile, ...pacingOf(project), cast: await this.#cast(path, project.cast), script };
+    const review = await disk.readText(path, REVIEW_FILE);
+    return { folder: path, ...profile, ...pacingOf(project), cast: await this.#cast(path, project.cast), script, ...(review === undefined ? {} : { review }) };
   }
 
   /**

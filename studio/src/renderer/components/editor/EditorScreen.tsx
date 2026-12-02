@@ -18,6 +18,7 @@ import { LineList } from './LineList.tsx';
 import { LineVoicesProvider } from './LineVoices.tsx';
 import { ProblemsPanel } from './ProblemsPanel.tsx';
 import { ProjectMusicPanel } from './ProjectMusicPanel.tsx';
+import { ReviewPanel } from './ReviewPanel.tsx';
 import { useFocusLine, useScriptFolding, useTourLine } from './useScriptFolding.ts';
 import { useUndoKeys } from './useUndoKeys.ts';
 
@@ -52,7 +53,7 @@ function Body({ editor }: Readonly<{ editor: Editor }>) {
   return (
     <div className="editor-body">
       <LineList />
-      <aside className="editor-side"><ProblemsPanel saving={editor.saving} saveFailure={editor.saveFailure} castFailure={editor.castFailure} /><ProjectMusicPanel /></aside>
+      <aside className="editor-side"><ReviewPanel /><ProblemsPanel saving={editor.saving} saveFailure={editor.saveFailure} castFailure={editor.castFailure} /><ProjectMusicPanel /></aside>
     </div>
   );
 }

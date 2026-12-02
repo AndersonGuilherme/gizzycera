@@ -129,5 +129,17 @@
   "ux.music.title": "Música do vídeo",
   "ux.music.hint": "A trilha de fundo do vídeo inteiro: ouça cada faixa com ▶, escolha, ajuste o volume, ou use uma música sua. Para trocar ou desligar numa cena, use \"Adicionar na cena → Música\" na fala onde a cena começa.",
   "ux.music.ducking": "A música abaixa sozinha enquanto alguém fala e volta nas pausas: não precisa ajustar nada.",
-  "ux.music.lineHint": "A partir desta fala: outra faixa, outro volume, ou \"Sem trilha\" para desligar nesta cena. \"Manter a trilha que vem tocando\" segue com a música de antes."
+  "ux.music.lineHint": "A partir desta fala: outra faixa, outro volume, ou \"Sem trilha\" para desligar nesta cena. \"Manter a trilha que vem tocando\" segue com a música de antes.",
+  "ux.review.title": "Revisão automática",
+  "ux.review.hint": "Depois de escrever o roteiro, a IA o conferiu contra o checklist e as lições da base de conhecimento. É a revisão daquele momento: o que você mudou depois não aparece aqui.",
+  "ux.review.notApplied": "A versão revisada não passou na verificação, então o roteiro salvo é o primeiro.",
+  "ux.review.measure": "(medição)",
+  "ux.review.open.one": "{count} ponto em aberto",
+  "ux.review.open.other": "{count} pontos em aberto",
+  "ux.review.nothingOpen": "Nada em aberto.",
+  "ux.review.fixed.one": "Corrigido pela IA ({count})",
+  "ux.review.fixed.other": "Corrigidos pela IA ({count})",
+  "ux.review.ok.one": "Conferido sem problema ({count})",
+  "ux.review.ok.other": "Conferidos sem problema ({count})",
+  "ux.review.problems": "Por que a versão revisada não foi usada"
 }
