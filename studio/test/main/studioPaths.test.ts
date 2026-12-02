@@ -64,3 +64,21 @@ test('installed after giz Estúdio: Whisper and the ONNX Runtime copy are read f
     GIZZY_CONFIG: join('/home/ana', '.config', 'gizzycera', 'gizzycera.config.json'), GIZZY_WHISPER_CACHE: join(userData, 'whisper'), GIZZY_ORT_DIR: join(userData, 'onnxruntime'),
   }, 'the new ones win once they exist');
 });
+
+// Ruled out for the "reinstall every time" report: Squirrel replaces %LOCALAPPDATA%\gizzycera\app-<version> on each
+// update, so nothing the app writes may live there. Everything writable is in userData (%APPDATA%\gizzycera) or the
+// person's ~/.config/gizzycera, the same for every version.
+test('the installed app writes nothing under its versioned program folder: the same places for 0.1.0 and 0.2.0', () => {
+  const home = join('C:', 'Users', 'ana');
+  const userData = userDataIn(studioPathsOf({}, home), join(home, 'AppData', 'Roaming'));
+  const placesFor = (version: string) => {
+    const program = join(home, 'AppData', 'Local', 'gizzycera', `app-${version}`);
+    const places = studioPathsModule.coreEnvironmentOf(studioPathsOf({}, home), { packaged: true, userData, env: { PROGRAM: program }, exists: () => false });
+    return { program, places };
+  };
+  const [before, after] = [placesFor('0.1.0'), placesFor('0.2.0')];
+  assert.deepEqual(before.places, after.places);
+  assert.equal(userData, join(home, 'AppData', 'Roaming', 'gizzycera'));
+  for (const place of Object.values(after.places)) assert.equal(place.startsWith(join(home, 'AppData', 'Local')), false, place);
+  assert.deepEqual(Object.keys(after.places).sort(), ['GIZZY_CONFIG', 'GIZZY_ORT_DIR', 'GIZZY_WHISPER_CACHE']);
+});
