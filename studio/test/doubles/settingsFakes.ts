@@ -100,7 +100,7 @@ export class FakeSetupTools implements SetupTools {
   }
 
   async gpu(modelsDir: string): Promise<GpuStatus> {
-    return { gpu: { name: 'RTX', memoryMiB: 8192, driver: '1' }, supported: true, ready: modelsDir.endsWith('ready'), bytes: 2 };
+    return { gpu: { name: 'RTX', memoryMiB: 8192, driver: '1' }, supported: true, ready: modelsDir.endsWith('ready'), bytes: 2, device: 'cuda' };
   }
 
   /** The voice models downloaded in a models folder ending in `ready` (none elsewhere). */

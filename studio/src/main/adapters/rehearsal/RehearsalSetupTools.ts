@@ -16,7 +16,7 @@ export class RehearsalSetupTools implements SetupTools {
   readonly #reached = new Map<SetupTask, number>();
 
   async gpu(): Promise<GpuStatus> {
-    return { gpu: { name: 'NVIDIA GeForce RTX 4060 (ensaio)', memoryMiB: 8188, driver: '560.94' }, supported: true, ready: this.#done.has('gpu'), bytes: SIZES.gpu };
+    return { gpu: { name: 'NVIDIA GeForce RTX 4060 (ensaio)', memoryMiB: 8188, driver: '560.94' }, supported: true, ready: this.#done.has('gpu'), bytes: SIZES.gpu, device: 'cuda' };
   }
 
   async models(modelsDir: string): Promise<ModelsStatus> {

@@ -4,8 +4,10 @@ import type { InterfaceLanguage } from './i18n/translate.ts';
 export const INTERFACE_LANGUAGES = ['pt-BR', 'en'] as const satisfies readonly InterfaceLanguage[];
 export const VOICE_MODELS = ['0.6b', '1.7b'] as const;
 export type VoiceModel = (typeof VOICE_MODELS)[number];
-export const DEVICES = ['cpu', 'cuda'] as const;
+/** Where the local voice runs: the processor, CUDA (NVIDIA card, Linux) or DirectML (any DirectX 12 card, Windows). */
+export const DEVICES = ['cpu', 'cuda', 'dml'] as const;
 export type Device = (typeof DEVICES)[number];
+export type GpuDevice = Exclude<Device, 'cpu'>;
 /** Who uses Gizzycera (core's `remotionLicense`): Remotion is free for individuals and companies of up to 3 people. */
 export const REMOTION_LICENSES = ['pessoa-fisica', 'empresa-ate-3', 'empresa-com-licenca', 'nao-informado'] as const;
 export type RemotionLicense = (typeof REMOTION_LICENSES)[number];
