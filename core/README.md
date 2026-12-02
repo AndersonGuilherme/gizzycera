@@ -362,6 +362,57 @@ qualquer personagem). Animais não têm mãos: não seguram nem recebem objetos.
 { "id": "mingau", "name": "Mingau", "rig": "quadruped", "parameters": { "animal": "cat", "coat": "#e8a23c" }, "voice": { "id": "aiden" }, "defaultExpression": "happy" }
 ```
 
+### Rigs da série Gizzycera (`andy`, `stella`, `nini`)
+
+Os três amigos da série infantil, desenhados a partir da arte aprovada (vista 3/4, espelhada para a esquerda). Não têm
+parâmetros: cada um é sempre o mesmo personagem. Usam o esqueleto do `gizzy`, então fazem todas as poses, alcançam,
+abraçam, seguram objetos e falam com as bocas de visema como qualquer pessoa. Os olhos seguem o olhar (`look`) e piscam;
+as sobrancelhas e a boca seguem a expressão.
+
+| Rig | Quem | Detalhes |
+|---|---|---|
+| `andy` | o lobinho de moletom azul | orelhas caem quando está triste ou preocupado; nariz franze no `scrunch`; rabo abana e cordões balançam |
+| `stella` | a menina cacheada da bolsa de abelhinha | cabelo em duas camadas: os cachos longos atrás do corpo e só a franja e dois cachinhos na frente, sem cobrir rosto nem pescoço; a bolsa balança |
+| `nini` | a artesã de avental roxo | 12 % mais alta (a mais velha); o laço da faixa e os cachos balançam |
+
+O movimento secundário (rabo, cordões, cachos, laço, bolsa) é uma oscilação com fase fixa por peça, mais forte quando o
+personagem fala ou anda: nada cintila de um quadro para outro. Mapa da folha de expressões: risadinha = `squint-happy`,
+quase espirrando = `scrunch`, triste = `sad`, tímido = `embarrassed`. A pose `hands-in-pocket` esconde as mãos no bolso.
+
+```json
+{ "id": "andy", "name": "Andy", "rig": "andy", "voice": { "id": "sohee", "pitch": 3, "style": "Fale em português do Brasil, com sotaque brasileiro, natural, com voz de menino pequeno de cinco anos" }, "defaultExpression": "happy" }
+```
+
+Vozes da série: no animatic, Qwen local (Andy `sohee` com `pitch` 3, Stella `ono_anna` com 2, Nini `vivian` com 1); na
+versão final, Gemini (Andy `Achird`, Stella `Leda` com `pitch` 1, Nini `Kore`). O nome "Andy" se fala "Éndi": ponha
+`{ "Andy": "Éndi" }` no `pronunciation.json` (Qwen) e no `pronunciation.gemini.json` do projeto. Exemplo completo:
+`examples/gizzycera-demo/`.
+
+### Série em giz de cera (`look.drawing`) e clipes da série (`clips`)
+
+No arquivo da série, `"look": { ..., "drawing": "crayon" }` desenha todos os episódios em giz de cera: papel creme por
+baixo, fundos com a paleta esquentada e a textura de giz, contornos em marrom, personagens e objetos com a textura de
+giz e sombra roxa no chão. Vale para qualquer fundo da biblioteca. Sem `drawing` (ou com `"chalk"`), nada muda. O fundo
+em giz não balança com o vento. O render assa cada camada do fundo e o papel uma vez por aba do navegador; os
+personagens e objetos recebem uma textura pronta, sem filtro por quadro (custo medido: cerca de 0,03 s a mais por
+quadro que o giz branco).
+
+A série também pode ter clipes prontos, tocados em tela cheia com o próprio som (a trilha fica em silêncio por baixo):
+
+```json
+"clips": {
+  "opening": { "video": "abertura/abertura-16x9.mp4", "seconds": 16 },
+  "titleCard": { "video": "abertura/titulo-16x9.mp4", "seconds": 4 },
+  "closing": { "video": "abertura/encerramento-16x9.mp4", "seconds": 10 }
+}
+```
+
+O `video` é relativo ao arquivo da série (`.mp4` ou `.webm`, na pasta dela ou abaixo) e `seconds` (1 a 120) é quanto
+tempo o clipe toca. No roteiro, uma fala sem texto toca o clipe onde ele entra (depois do gancho, por exemplo):
+`{ "id": "abertura", "chapter": 1, "speaker": "narrator", "text": "", "performedBy": { "clip": "opening" } }`. Ponha as
+falas de clipe nos blocos do episódio (`hook`, `title`, `closing`), não nas partes: assim os cortes 9:16 continuam com o
+cartão "Parte N".
+
 ## 7. O roteiro (`script.json`)
 
 ```json
@@ -399,9 +450,11 @@ qualquer personagem). Animais não têm mãos: não seguram nem recebem objetos.
 | `hold`, `give`, `throw`, `point` | não | seção 8.8 | Um personagem segura, entrega, joga ou aponta um elemento. |
 | `wind`, `lights`, `open` | não | seção 8.8 | O vento, as luzes da cena e uma porta, caixa ou livro que abre. |
 
-Poses: `neutral`, `explain`, `point`, `wave`, `raise`, `think`, `shrug`, `celebrate`, `hand-on-head`, `hands-on-mouth`.
+Poses: `neutral`, `explain`, `point`, `wave`, `raise`, `think`, `shrug`, `celebrate`, `hand-on-head`, `hands-on-mouth`,
+`sneeze-elbow` (espirro no cotovelo), `hands-in-pocket` (mãos no bolso, tímido).
 
-Expressões: `neutral`, `happy`, `excited`, `surprised`, `confused`, `thinking`, `skeptical`, `worried`, `angry`, `scared`, `scrunch` (olhos espremidos, nariz franzido: cócegas), `squint-happy` (sorriso de olhos apertados: carinho).
+Expressões: `neutral`, `happy`, `excited`, `surprised`, `confused`, `thinking`, `skeptical`, `worried`, `angry`, `scared`, `scrunch` (olhos espremidos, nariz franzido: cócegas), `squint-happy` (sorriso de olhos apertados: carinho), `sad`
+(triste, olhos baixos), `proud` (orgulho, sorriso de pálpebras baixas), `embarrassed` (vergonha, olhar para baixo e de lado).
 
 Sons (`sfx`): `pop`, `whoosh`, `ding`, `dings`, `error`, `success`, `tick` e os de comédia `boing`, `coin`, `notify`,
 `gong`, `rimshot` (ba-dum-tss), `drumroll`. Além deles, toda cena nova depois da
@@ -505,6 +558,7 @@ Os fundos vetoriais têm três camadas que se movem em velocidades diferentes co
 | `night-sky` | céu estrelado com lua e cabana |
 | `lab` | laboratório com frascos e bancada |
 | `village` | vila num morro de manhã, com moinho, poço e barraca de frutas |
+| `play-bakery` | padaria de brincadeira da turma: barraquinha de madeira com toldo listrado e cortina nos fundos, no gramado da vila (o balcão é o objeto `table`, a placa é o `sign` com rótulo) |
 | `cave` | caverna com pinturas, estalactites, abertura para o pôr do sol e um círculo de pedras para a fogueira |
 | `ancient-egypt` | deserto à beira do rio, com pirâmides, obelisco e palmeiras |
 | `ancient-rome` | fórum com colunatas e um templo no morro |
@@ -575,6 +629,7 @@ Cada arquivo tem `name` e `description` em pt-BR e uma `scene` completa com `"ch
 | `graveyard-fog` | cemitério com névoa |
 | `haunted-candlelight` | casarão assombrado à luz de vela |
 | `village-morning` | vila de manhã |
+| `play-bakery-morning` | padaria da turma |
 | `starry-camp` | acampamento sob as estrelas |
 
 Para usar uma, copie o objeto `scene` do arquivo para a `scene` da fala e preencha `characters` (e, se quiser, `hud`

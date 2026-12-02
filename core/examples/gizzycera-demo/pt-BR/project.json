@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "title": "Gizzycera: demonstração",
+  "format": "story",
+  "language": "pt-BR",
+  "aspect": "16:9",
+  "captionStyle": "words",
+  "series": "../series.pt-BR.json",
+  "cast": [
+    "andy",
+    "stella",
+    "nini"
+  ],
+  "motion": "gentle",
+  "voice": {
+    "provider": "qwen",
+    "model": "1.7b"
+  }
+}

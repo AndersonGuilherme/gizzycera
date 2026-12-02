@@ -20,6 +20,7 @@ const EXAMPLES = [
   'sneeze-kite/en',
   'coupon-lesson/pt-BR',
   'coupon-lesson/en',
+  'gizzycera-demo/pt-BR',
 ];
 
 const folderOf = (example: string) => fileURLToPath(new URL(`../examples/${example}`, import.meta.url));

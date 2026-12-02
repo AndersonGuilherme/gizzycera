@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Gizzycera",
+  "look": {
+    "background": "#8a64a8",
+    "accent": "#f6b93b",
+    "text": "#fffaf0",
+    "emblem": "cloud",
+    "drawing": "crayon"
+  },
+  "audience": "kids",
+  "pacing": "lively",
+  "music": {
+    "track": "hopping-chick"
+  },
+  "cast": [
+    "andy",
+    "stella",
+    "nini"
+  ]
+}

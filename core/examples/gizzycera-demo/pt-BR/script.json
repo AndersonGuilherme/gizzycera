@@ -1,0 +1,137 @@
+{
+  "chapters": [
+    "A padaria da turma",
+    "O primeiro cliente"
+  ],
+  "lines": [
+    {
+      "id": "d01",
+      "chapter": 1,
+      "speaker": "nini",
+      "text": "Regra número um da padaria: lavar a mão.",
+      "direction": "séria, anunciando a regra com o dedo em pé",
+      "pose": "raise",
+      "expression": "skeptical",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": "left"
+          },
+          {
+            "character": "nini",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "prop": "table",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind"
+          },
+          {
+            "prop": "cake",
+            "id": "bolo",
+            "position": {
+              "x": 0.5,
+              "y": 0.62
+            },
+            "layer": "behind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d02",
+      "chapter": 1,
+      "speaker": "stella",
+      "text": "Já sei! O bolo mais alto do mundo!",
+      "direction": "empolgada, de braços para cima",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "d03",
+      "chapter": 1,
+      "speaker": "nini",
+      "text": "Do mundo inteiro?",
+      "direction": "desconfiada, baixinho",
+      "pose": "think",
+      "expression": "thinking",
+      "look": "other",
+      "reaction": {
+        "expression": "proud"
+      }
+    },
+    {
+      "id": "d04",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Posso pedir um bolo? Ops, desculpa. Posso?",
+      "direction": "tímido, com as patas no bolso do moletom",
+      "pose": "hands-in-pocket",
+      "expression": "embarrassed",
+      "look": "other",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "village"
+        },
+        "characters": [
+          {
+            "character": "andy",
+            "position": "left"
+          },
+          {
+            "character": "stella",
+            "position": "right"
+          }
+        ]
+      },
+      "shot": {
+        "type": "medium",
+        "who": "andy"
+      }
+    },
+    {
+      "id": "d05",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Pode! Alto assim, com uma cereja em cima!",
+      "direction": "animada, mostrando a altura com a mão",
+      "pose": "point",
+      "expression": "happy",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      }
+    },
+    {
+      "id": "d06",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Tá vindo. Tá vindo. [Ufa], não veio.",
+      "direction": "o nariz coçando em degraus, depois aliviado",
+      "pose": "sneeze-elbow",
+      "expression": "scrunch",
+      "look": "camera",
+      "beats": [
+        {
+          "pose": "neutral",
+          "expression": "happy"
+        }
+      ],
+      "shot": {
+        "type": "medium",
+        "who": "andy"
+      }
+    }
+  ]
+}
