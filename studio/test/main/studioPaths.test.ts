@@ -29,9 +29,10 @@ test("core's settings for this run: the installed app keeps gizzycera.config.jso
   assert.deepEqual(coreEnvironmentOf(normal, { packaged: false, userData, env: {} }), {});
   assert.deepEqual(coreEnvironmentOf(normal, { packaged: true, userData, env: {} }), {
     GIZZY_CONFIG: join('/home/ana', '.config', 'gizzycera', 'gizzycera.config.json'), GIZZY_WHISPER_CACHE: join(userData, 'whisper'), GIZZY_ORT_DIR: join(userData, 'onnxruntime'),
+    GIZZY_KNOWLEDGE_DIR: join(userData, 'knowledge'),
   });
   // What the person set by hand stays.
-  assert.deepEqual(coreEnvironmentOf(normal, { packaged: true, userData, env: { GIZZY_CONFIG: '/mine.json', GIZZY_WHISPER_CACHE: '/w', GIZZY_ORT_DIR: '/o' } }), {});
+  assert.deepEqual(coreEnvironmentOf(normal, { packaged: true, userData, env: { GIZZY_CONFIG: '/mine.json', GIZZY_WHISPER_CACHE: '/w', GIZZY_ORT_DIR: '/o', GIZZY_KNOWLEDGE_DIR: '/k' } }), {});
 });
 
 test("an isolated home's gizzycera.config.json wins over one set outside, for main and the workers alike", () => {
@@ -42,6 +43,7 @@ test("an isolated home's gizzycera.config.json wins over one set outside, for ma
   assert.deepEqual(coreEnvironmentOf(isolated, { packaged: false, userData, env: outside }), { GIZZY_CONFIG: join('/tmp/s', 'gizzycera.config.json') });
   assert.deepEqual(coreEnvironmentOf(isolated, { packaged: true, userData, env: outside }), {
     GIZZY_CONFIG: join('/tmp/s', 'gizzycera.config.json'), GIZZY_WHISPER_CACHE: join(userData, 'whisper'), GIZZY_ORT_DIR: join(userData, 'onnxruntime'),
+    GIZZY_KNOWLEDGE_DIR: join(userData, 'knowledge'),
   });
 });
 
@@ -58,10 +60,12 @@ test('installed after giz Estúdio: Whisper and the ONNX Runtime copy are read f
   const oldOnly = (path: string) => path.startsWith(former);
   assert.deepEqual(coreEnvironmentOf(normal, { packaged: true, userData, env: {}, former, exists: oldOnly }), {
     GIZZY_CONFIG: join('/home/ana', '.config', 'gizzycera', 'gizzycera.config.json'), GIZZY_WHISPER_CACHE: join(former, 'whisper'), GIZZY_ORT_DIR: join(former, 'onnxruntime'),
+    GIZZY_KNOWLEDGE_DIR: join(userData, 'knowledge'),
   });
   const both = () => true;
   assert.deepEqual(coreEnvironmentOf(normal, { packaged: true, userData, env: {}, former, exists: both }), {
     GIZZY_CONFIG: join('/home/ana', '.config', 'gizzycera', 'gizzycera.config.json'), GIZZY_WHISPER_CACHE: join(userData, 'whisper'), GIZZY_ORT_DIR: join(userData, 'onnxruntime'),
+    GIZZY_KNOWLEDGE_DIR: join(userData, 'knowledge'),
   }, 'the new ones win once they exist');
 });
 
@@ -80,5 +84,5 @@ test('the installed app writes nothing under its versioned program folder: the s
   assert.deepEqual(before.places, after.places);
   assert.equal(userData, join(home, 'AppData', 'Roaming', 'gizzycera'));
   for (const place of Object.values(after.places)) assert.equal(place.startsWith(join(home, 'AppData', 'Local')), false, place);
-  assert.deepEqual(Object.keys(after.places).sort(), ['GIZZY_CONFIG', 'GIZZY_ORT_DIR', 'GIZZY_WHISPER_CACHE']);
+  assert.deepEqual(Object.keys(after.places).sort(), ['GIZZY_CONFIG', 'GIZZY_KNOWLEDGE_DIR', 'GIZZY_ORT_DIR', 'GIZZY_WHISPER_CACHE']);
 });

@@ -48,12 +48,13 @@ function downloadedIn({ userData, former, exists = existsSync }: RunKind, name: 
  * The variables that tell core (here and in the workers, which inherit them) where its writable files go: the
  * installed app keeps gizzycera.config.json in ~/.config/gizzycera (beside the CLI's keys), Whisper and the ONNX
  * Runtime copy that gets the GPU provider in userData (its own folder is read-only; giz Estúdio's while only that one
- * has them). An isolated home's gizzycera.config.json always wins. A checkout keeps core's own places. Otherwise what
+ * has them), and the person's own lessons of the knowledge base in userData/knowledge (core's knowledge/ is replaced on
+ * every version). An isolated home's gizzycera.config.json always wins. A checkout keeps core's own places. Otherwise what
  * is already set is left as it is.
  */
 export function coreEnvironmentOf(paths: StudioPaths, run: RunKind): Record<string, string> {
   const { packaged, env } = run;
-  const installed = packaged ? { GIZZY_WHISPER_CACHE: downloadedIn(run, 'whisper'), GIZZY_ORT_DIR: downloadedIn(run, 'onnxruntime') } : {};
+  const installed = packaged ? { GIZZY_WHISPER_CACHE: downloadedIn(run, 'whisper'), GIZZY_ORT_DIR: downloadedIn(run, 'onnxruntime'), GIZZY_KNOWLEDGE_DIR: join(run.userData, 'knowledge') } : {};
   const config = packaged ? { GIZZY_CONFIG: join(keyFolderIn(paths.home), 'gizzycera.config.json') } : {};
   const kept = Object.entries({ ...config, ...installed }).filter(([name]) => !env[name]);
   return { ...Object.fromEntries(kept), ...(paths.gizzyConfig ? { GIZZY_CONFIG: paths.gizzyConfig } : {}) };

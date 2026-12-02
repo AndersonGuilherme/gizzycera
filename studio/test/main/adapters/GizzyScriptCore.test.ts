@@ -74,12 +74,13 @@ test('a schema problem comes with its file and path', async () => {
   });
 });
 
-test('the rehearsal AI is repaired on its second call and the project is saved', async () => {
+test('the rehearsal AI is repaired on its second call, self-reviewed on a third and the project is saved with the review report', async () => {
   await withFolder(async (folder) => {
     const calls: Array<[number, number]> = [];
-    assert.deepEqual(await core.generate(IDEA, job(folder, calls)), { repairs: 1, calls: 2 });
-    assert.deepEqual(calls, [[1, 4], [2, 4]]);
+    assert.deepEqual(await core.generate(IDEA, job(folder, calls)), { repairs: 1, calls: 3 });
+    assert.deepEqual(calls, [[1, 5], [2, 5], [3, 5]]);
     assert.deepEqual((await core.validate(folder)).errors, []);
+    assert.match(await readFile(join(folder, 'output', 'revisao-do-roteiro.md'), 'utf8'), /^# Revisão do roteiro/);
   });
 });
 
@@ -103,7 +104,7 @@ test('presets, estimate, vocabulary and the scene check come from core', async (
   assert.ok(presets.backgrounds.includes('street'));
   const estimate = await core.estimate(IDEA, 'openai');
   assert.equal(estimate.provider, 'openai');
-  assert.equal(estimate.calls, 4);
+  assert.equal(estimate.calls, 5, 'the script, 3 repairs and the self-review');
   assert.ok((estimate.maximum ?? 0) > (estimate.firstCall ?? 0));
   assert.ok((await core.vocabulary()).poses.includes('shrug'));
   assert.deepEqual(await core.checkScene({ type: 'talk' }), []);

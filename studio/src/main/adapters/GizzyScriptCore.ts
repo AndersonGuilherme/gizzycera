@@ -69,12 +69,13 @@ export class GizzyScriptCore implements ScriptCore {
     return drawnPortraits(folder, presets, (await coreComposition()).castPortraits());
   }
 
+  // The self-review (one more call, against the knowledge base) is counted: the script, its repairs and the review.
   async estimate(fields: IdeaFields, provider: TextProviderName): Promise<ScriptEstimate> {
-    const { idea } = await coreIdeaOf(fields);
+    const { idea, target } = await coreIdeaOf(fields);
     const { generate, model } = await generatorOf(fields, provider, { rehearsal: this.#rehearsal });
-    const { firstCall, maximum } = await generate.estimate(idea);
+    const { firstCall, maximum } = await generate.estimate(idea, { ...target, review: true });
     const repairs = (await coreGeneration()).MAX_REPAIRS;
-    return { provider, model, firstCall: firstCall.dollars() ?? null, maximum: maximum.dollars() ?? null, calls: repairs + 1, repairs };
+    return { provider, model, firstCall: firstCall.dollars() ?? null, maximum: maximum.dollars() ?? null, calls: repairs + 2, repairs };
   }
 
   async generate(fields: IdeaFields, job: GenerationJob): Promise<Generation> {
@@ -106,10 +107,16 @@ export class GizzyScriptCore implements ScriptCore {
 
 type CoreIdea = Awaited<ReturnType<typeof coreIdeaOf>>;
 
-async function run(generate: Generator['generate'], { idea, target }: CoreIdea, job: GenerationJob): Promise<Generation> {
+// The self-review checks the valid script against the knowledge base; its report goes to output/revisao-do-roteiro.md.
+async function reviewed(generate: Generator['generate'], { idea, target }: CoreIdea, job: GenerationJob): Promise<Generation> {
+  const { repairs, usage, review } = await generate.run(idea, { folder: job.folder, onCall: job.onCall, signal: job.signal, ...target, review: true });
+  if (review) await (await coreScript()).saveReviewReport(job.folder, review);
+  return { repairs, calls: usage.calls };
+}
+
+async function run(generate: Generator['generate'], idea: CoreIdea, job: GenerationJob): Promise<Generation> {
   try {
-    const { repairs, usage } = await generate.run(idea, { folder: job.folder, onCall: job.onCall, signal: job.signal, ...target });
-    return { repairs, calls: usage.calls };
+    return await reviewed(generate, idea, job);
   } catch (error) {
     throw isGenerationError(error) ? new GenerationFailure(error.problems, error.draft) : error;
   }
