@@ -34,6 +34,7 @@ import { mediaServicesOf, voiceWorkOf } from './composition/media.ts';
 import { restartingAfterConfig, restartingAfterSetup } from './adapters/media/voiceRestarts.ts';
 import { videoServicesOf } from './composition/video.ts';
 import { scriptServicesOf } from './composition/script.ts';
+import { appInfoOf } from './composition/updates.ts';
 
 export const STUDIO_PATHS = studioPathsOf(process.env, homedir());
 
@@ -119,10 +120,7 @@ export function createServices(slot: WindowSlot<BrowserWindow>): Services {
     projects: new ProjectService({ picker, grants, launchFolder: launchFolderIn(grants) }),
     ...scriptServicesOf({ grants, settings, keys, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
     ...videoServicesOf({ grants, served: media.served, slot, saves, rehearsal: STUDIO_PATHS.rehearsal, home: STUDIO_PATHS.home }),
-    keys,
-    settings,
-    setup,
+    ...{ keys, settings, setup, grants, app: appInfoOf(STUDIO_PATHS.rehearsal) },
     ...media,
-    grants,
   };
 }

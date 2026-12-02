@@ -3,6 +3,7 @@ import { useTranslate } from '../../i18n.ts';
 import { useSetup } from '../../state/SetupContext.ts';
 import { PANELS, type Panel } from '../setup/panels.ts';
 import { Brand } from '../Brand.tsx';
+import { VersionLabel } from '../common/VersionLabel.tsx';
 import { resumeStep } from '../../state/wizardStep.ts';
 import { StepRail } from './StepRail.tsx';
 
@@ -37,6 +38,7 @@ function WizardHeader() {
       <Brand />
       <h2>{translate('wizard.title')}</h2>
       <p className="muted">{translate('wizard.subtitle')}</p>
+      <VersionLabel />
     </header>
   );
 }

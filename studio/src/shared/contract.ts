@@ -14,6 +14,7 @@ import type { MusicChannels } from './music.ts';
 import type { ScriptAiChannels } from './scriptAi.ts';
 import type { EpisodeChannels } from './episode.ts';
 import type { SeriesChannels } from './series.ts';
+import type { AppChannels } from './updates.ts';
 
 export { KEY_PROVIDERS, type KeyProvider } from './accounts.ts';
 
@@ -52,7 +53,7 @@ type TaskRequest = Readonly<{ task: SetupTask }>;
 type IdeaRequest = Readonly<{ idea: IdeaFields }>;
 
 /** Every channel the window may invoke: what it sends and what it gets back (always wrapped in a `Result`). */
-export type Channels = CastChannels & ScenarioChannels & VoiceChannels & VideoChannels & MusicChannels & ScriptAiChannels & EpisodeChannels & SeriesChannels & Readonly<{
+export type Channels = CastChannels & ScenarioChannels & VoiceChannels & VideoChannels & MusicChannels & ScriptAiChannels & EpisodeChannels & SeriesChannels & AppChannels & Readonly<{
   'projects.pick': Channel<Nothing, string | null>;
   /** The folder given on the command line (`--project=<folder>`, of this launch or of a later one), or null. */
   'projects.launched': Channel<Nothing, string | null>;

@@ -187,5 +187,12 @@
   "series.episodeMode": "How to make the episode",
   "series.episodeMode.whole": "Whole script first",
   "series.episodeMode.following": "Part by part, following the audience",
-  "series.episodeModeHint": "Whole: the AI writes the whole episode and it is cut into parts of 60 to 90 s. Part by part: each new part uses the audience's comments."
+  "series.episodeModeHint": "Whole: the AI writes the whole episode and it is cut into parts of 60 to 90 s. Part by part: each new part uses the audience's comments.",
+  "errors.noUpdate": "There is no update to download right now.",
+  "update.available": "New version {version} available",
+  "update.changes": "What changed:",
+  "update.download": "Download update",
+  "update.later": "Remind me later",
+  "update.howTo": "Install it over the current version: your projects, settings, keys and models stay.",
+  "app.version": "Gizzycera {version}"
 }

@@ -8,6 +8,7 @@ import type { GeneratedScript, IdeaFields, Portraits, Presets, ProjectListing, S
 import type { EditorReport, SceneProblem, ScriptDocument, ScriptJson, Vocabulary } from './script.ts';
 
 import type { MediaApi } from './mediaApi.ts';
+import type { UpdateNotice } from './updates.ts';
 import type { AiDraft, RevisedScript, RevisionRequest } from './scriptAi.ts';
 import type { MusicCatalog, MusicChoice } from './music.ts';
 import type { Audience, Motion, Pacing, VideoDocument } from './video.ts';
@@ -112,6 +113,13 @@ export type GizzyApi = MediaApi & Readonly<{
     resetTours(): Reply<Settings>;
     /** The wizard step the person moved to: saved, so the next launch resumes there. */
     setupStep(step: number): Reply<Settings>;
+  }>;
+  /** The running version and a newer published one (asked once per run; null offline or when there is none). */
+  app: Readonly<{
+    version(): Reply<string>;
+    update(): Reply<UpdateNotice | null>;
+    /** Opens this system's installer or the release page in the browser. */
+    openUpdate(): Reply<true>;
   }>;
   setup: Readonly<{
     gpu(): Reply<GpuStatus>;

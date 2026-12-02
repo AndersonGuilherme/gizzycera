@@ -4,6 +4,7 @@ import { useSetup } from '../../state/SetupContext.ts';
 import { forgetShownTours } from '../../state/useTour.ts';
 import { Brand } from '../Brand.tsx';
 import { PANELS } from '../setup/panels.ts';
+import { VersionLabel } from '../common/VersionLabel.tsx';
 
 // "Mostrar tutoriais de novo": every tour starts by itself again the next time its tab opens.
 function TourReset() {
@@ -35,6 +36,7 @@ function SettingsNav({ current, choose, onClose }: NavProps) {
       ))}
       <TourReset />
       <button type="button" className="chalk-button small back" data-testid="settings-close" onClick={onClose}>← {translate('app.backToStudio')}</button>
+      <VersionLabel />
     </nav>
   );
 }

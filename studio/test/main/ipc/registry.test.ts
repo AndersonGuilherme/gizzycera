@@ -116,3 +116,10 @@ test('settings.setupStep takes a whole step from 0 to the highest a config may n
   assert.equal(schema.safeParse({ step: 99 }).success, false);
   assert.equal(schema.safeParse({ step: 2, extra: true }).success, false);
 });
+
+test('the app channels take nothing: the window can never name an address to open', () => {
+  for (const name of ['app.version', 'app.update', 'app.openUpdate'] as const) {
+    assert.equal(REQUEST_SCHEMAS[name].safeParse({}).success, true);
+    assert.equal(REQUEST_SCHEMAS[name].safeParse({ url: 'https://evil.example' }).success, false);
+  }
+});

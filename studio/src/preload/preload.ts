@@ -97,6 +97,11 @@ const gizzy: GizzyApi = {
     resetTours: () => call('settings.resetTours', {}),
     setupStep: (step) => call('settings.setupStep', { step }),
   },
+  app: {
+    version: () => call('app.version', {}),
+    update: () => call('app.update', {}),
+    openUpdate: () => call('app.openUpdate', {}),
+  },
   setup: {
     gpu: () => call('gpu.status', {}),
     models: () => call('models.status', {}),

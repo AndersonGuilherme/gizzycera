@@ -187,5 +187,12 @@
   "series.episodeMode": "Como fazer o episódio",
   "series.episodeMode.whole": "Roteiro inteiro primeiro",
   "series.episodeMode.following": "Parte por parte, seguindo o público",
-  "series.episodeModeHint": "Inteiro: a IA escreve o episódio todo e ele é cortado em partes de 60 a 90 s. Parte por parte: cada parte nova usa os comentários do público."
+  "series.episodeModeHint": "Inteiro: a IA escreve o episódio todo e ele é cortado em partes de 60 a 90 s. Parte por parte: cada parte nova usa os comentários do público.",
+  "errors.noUpdate": "Não há atualização para baixar agora.",
+  "update.available": "Nova versão {version} disponível",
+  "update.changes": "O que mudou:",
+  "update.download": "Baixar atualização",
+  "update.later": "Lembrar depois",
+  "update.howTo": "Instale por cima da versão atual: seus projetos, configurações, chaves e modelos continuam.",
+  "app.version": "Gizzycera {version}"
 }
