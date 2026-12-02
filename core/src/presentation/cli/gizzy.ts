@@ -11,6 +11,7 @@ import { convertCommand } from './commands/convertCommand.ts';
 import { episodeCommand } from './commands/episodeCommand.ts';
 import { imagesCommand } from './commands/imagesCommand.ts';
 import { keysCommand } from './commands/keysCommand.ts';
+import { learnCommand } from './commands/learnCommand.ts';
 import { qaCommand } from './commands/qaCommands.ts';
 import { newCommand, scriptCommand } from './commands/scriptCommands.ts';
 import { gpuCommand, modelsCommand, soundsCommand } from './commands/toolCommands.ts';
@@ -108,7 +109,7 @@ const SUBCOMMANDS: Readonly<Record<string, Subcommand>> = {
   setup: (args) => setupCommand(args), models: modelsCommand, gpu: gpuCommand, qa: qaCommand, sounds: soundsCommand,
   convert: convertCommand, keys: keysCommand, new: (args) => newCommand(args), script: (args) => scriptCommand(args),
   images: (args) => imagesCommand(args), status: (args) => statusCommand(args), catalog: (args) => catalogCommand(args),
-  episode: (args) => episodeCommand(args), version: versionCommand, '--version': versionCommand,
+  episode: (args) => episodeCommand(args), learn: (args) => learnCommand(args), version: versionCommand, '--version': versionCommand,
 };
 
 async function main([name = '', ...args]: readonly string[]): Promise<void> {

@@ -45,5 +45,5 @@ export function ellipsisCheck(context: CraftContext): CraftFinding {
 export function linePauseCheck(context: CraftContext): CraftFinding {
   const { project } = context;
   const pause = linePauseOf(project.voice().linePause, project.audience());
-  return verdict('line-pause', pause <= MAX_LINE_PAUSE, `pausa entre falas de ${pause} s (alvo: 0,2 a 0,25 s)`);
+  return verdict('line-pause', pause <= MAX_LINE_PAUSE, `pausa entre falas de ${String(pause).replace(".", ",")} s (alvo: 0,2 a 0,25 s)`);
 }

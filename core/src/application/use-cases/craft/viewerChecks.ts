@@ -6,6 +6,9 @@ import { byBody, finding, type CraftContext, type CraftFinding } from './craftCo
 
 type Unnamed = Readonly<{ line: Line; name: string }>;
 
+// How many unnamed speakers the message names (the lines list them all).
+const SHOWN = 6;
+
 const nameOf = (project: Project, line: Line) => project.cast().character(line.speaker()).name();
 
 // Around a character's first line (the line before, its own and the next), someone says the character's name.
@@ -38,7 +41,8 @@ function readings(context: CraftContext): readonly (readonly Line[])[] {
 /** The first-viewer reading (G2.5) the app can do: who speaks with no one saying their name around their first line. */
 export function speakerIntroducedCheck(context: CraftContext): CraftFinding {
   const unnamed = readings(context).flatMap((lines) => unnamedIn(context.project, lines));
-  const named = unnamed.map(({ line, name }) => `${name} (fala ${line.id()})`).join(', ');
+  const shown = unnamed.slice(0, SHOWN).map(({ line, name }) => `${name} (fala ${line.id()})`).join(', ');
+  const named = unnamed.length > SHOWN ? `${shown} e mais ${unnamed.length - SHOWN}` : shown;
   const message = unnamed.length === 0 ? 'todo personagem é nomeado perto da primeira fala' : `fala(m) antes de ser nomeado(s): ${named}`;
   return finding('speaker-introduced', unnamed.map(({ line }) => line.id()), message);
 }

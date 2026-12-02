@@ -42,6 +42,9 @@ Leia o roteiro do início ao fim fingindo que você só tem a tela. Para cada fa
 
 ## Quem faz
 
+- O app mede parte desta leitura sozinho: `gizzy qa craft <pasta>` aponta quem fala antes de ser nomeado (em cada
+  parte vista sozinha) e as falas em outra língua sem tradução. O resto continua com as leituras abaixo.
+
 - O roteirista (pessoa ou IA) faz a leitura e anota cada achado com: fala, o que falta para quem assiste, gravidade
   (**bloqueia**, **confunde**, **menor**) e conserto.
 - Uma segunda leitura independente (outra pessoa, ou o Codex) faz o mesmo sem ver a primeira lista.
