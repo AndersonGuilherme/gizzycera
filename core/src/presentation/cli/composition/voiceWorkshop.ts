@@ -6,6 +6,7 @@ import type { Listener } from '../../../infrastructure/alignment/WhisperAligner.
 import { whisperDownloaded } from '../../../infrastructure/alignment/whisperDownload.ts';
 import { WhisperListener } from '../../../infrastructure/alignment/WhisperListener.ts';
 import { LazyVoice } from '../../../infrastructure/voice/LazyVoice.ts';
+import { LocalStandInVoice } from '../../../infrastructure/voice/LocalStandInVoice.ts';
 import type { QwenModel } from '../../../infrastructure/voice/qwen/qwenModels.ts';
 import { generateVoicesWith, type StudioVoices } from '../composition.ts';
 import { voiceSampler, voiceSamplerWith, type SampleVoice } from './casting.ts';
@@ -56,17 +57,24 @@ function voicePerSize(make: (model: QwenModel) => VoiceProvider, configured: () 
   };
 }
 
+/** `localStandIn`: a paid project voice speaks through the free local voice (the Studio has no key for it, or no AI for voices). */
+export type StandIn = Readonly<{ localStandIn?: boolean }>;
+const LOCAL_PROVIDERS: readonly string[] = ['qwen', 'kokoro', 'recording'];
+const standsIn = (provider: string, { localStandIn }: StandIn): boolean => localStandIn === true && !LOCAL_PROVIDERS.includes(provider);
+
 /** Lines (`lines`, as generateVoicesWith) and samples (`sampler`, as voiceSampler) sharing the loaded models. */
 export function voiceWorkshop({ qwen, listener = new WhisperListener(), configured = configuredModel, whisperReady = whisperDownloaded }: WorkshopParts = {}) {
   const ready = readyListener(listener, whisperReady);
   const localVoice = voicePerSize(qwen ?? ((model) => localQwen(model, installConfig(), ready)), configured);
   return {
-    lines(folder: string, project: Project, options: Omit<StudioVoices, 'listener'>) {
+    lines(folder: string, project: Project, options: Omit<StudioVoices, 'listener'> & StandIn) {
       const { provider, model } = project.voice();
-      const voice = options.voice ?? (provider === 'qwen' ? localVoice(model) : undefined);
+      const standIn = standsIn(provider, options) ? new LocalStandInVoice(localVoice(undefined)) : undefined;
+      const voice = options.voice ?? standIn ?? (provider === 'qwen' ? localVoice(model) : undefined);
       return generateVoicesWith(folder, project, { ...options, voice, listener: ready });
     },
-    sampler(voice: SampleVoice) {
+    sampler(voice: SampleVoice, options: StandIn = {}) {
+      if (standsIn(voice.provider, options)) return voiceSamplerWith(new LocalStandInVoice(localVoice(undefined)));
       return voice.provider === 'qwen' ? voiceSamplerWith(localVoice(voice.model)) : voiceSampler(voice);
     },
   };

@@ -7,19 +7,36 @@ import { DiskProjectStateReader } from '../../../infrastructure/disk/DiskProject
 import { DiskScenarioImageStore } from '../../../infrastructure/disk/DiskScenarioImageStore.ts';
 import { DiskVoiceStore } from '../../../infrastructure/disk/DiskVoiceStore.ts';
 import { externalSettings, type ExternalSettings } from '../../../infrastructure/voice/external/externalSettings.ts';
+import { LocalStandInVoice } from '../../../infrastructure/voice/LocalStandInVoice.ts';
+import { OwnRecordingFirst } from '../../../infrastructure/voice/OwnRecordingFirst.ts';
 import { checkProject, projectRepository } from '../composition.ts';
 import type { AiOverrides } from './aiOverrides.ts';
 import { defaultImageProvider, imageProviderOf } from './images.ts';
 import { defaultTextProvider, projectFolder, scriptGenerator } from './script.ts';
 import { voiceOf } from './voices.ts';
 
-// The project's own voice and image providers: only their hashes and estimates are used, no key is read, nothing is called.
-function toolsOf(folder: string, project: Project, overrides: AiOverrides): StatusTools {
-  const images = imageProviderOf(defaultImageProvider(project, overrides), overrides);
-  return { voice: voiceOf(folder, project), voices: new DiskVoiceStore(folder), images, scenarioImages: new DiskScenarioImageStore(folder) };
+/**
+ * `localStandIn`: whether a paid project voice is replaced by the free local voice (the Studio has no key for it, or
+ * its AI for voices is off), so the voices stage counts the lines that stand-in made, at no cost.
+ */
+export type StatusVoice = Readonly<{ localStandIn?: (provider: VoiceProviderName) => boolean }>;
+const LOCAL: readonly VoiceProviderName[] = ['qwen', 'kokoro', 'recording'];
+
+// The stand-in is only asked for its hash (never for a line here): the voice inside it is never opened.
+function statusVoiceOf(folder: string, project: Project, { localStandIn }: StatusVoice) {
+  const { provider } = project.voice();
+  if (LOCAL.includes(provider) || localStandIn?.(provider) !== true) return voiceOf(folder, project);
+  const unopened = { generate: () => Promise.reject(new Error('the status never makes a line')) };
+  return new OwnRecordingFirst(new LocalStandInVoice(unopened), folder);
 }
 
-export function projectStages(overrides: AiOverrides = {}): ReadProjectStages {
+// The project's own voice and image providers: only their hashes and estimates are used, no key is read, nothing is called.
+function toolsOf(folder: string, project: Project, overrides: AiOverrides & StatusVoice): StatusTools {
+  const images = imageProviderOf(defaultImageProvider(project, overrides), overrides);
+  return { voice: statusVoiceOf(folder, project, overrides), voices: new DiskVoiceStore(folder), images, scenarioImages: new DiskScenarioImageStore(folder) };
+}
+
+export function projectStages(overrides: AiOverrides & StatusVoice = {}): ReadProjectStages {
   const tools = (folder: string, project: Project) => toolsOf(folder, project, overrides);
   return new ReadProjectStages({ repository: projectRepository(), check: checkProject(), reader: new DiskProjectStateReader(), tools });
 }

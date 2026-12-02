@@ -99,3 +99,38 @@ test('the real local voice of the workshop opens only a model already downloaded
   const request = { lineId: '1', text: 'Oi.', voice: 'vivian', style: '', language: Language.PORTUGUESE };
   await assert.rejects(voice.generate(request), /modelo de voz .*0\.6B.* não foi baixado: baixe-o em Configurações/);
 });
+
+async function geminiProject(): Promise<string> {
+  const folder = await copyOfFixture();
+  const { readFile, writeFile } = await import('node:fs/promises');
+  const projectFile = join(folder, 'project.json');
+  const project = JSON.parse(await readFile(projectFile, 'utf8'));
+  await writeFile(projectFile, JSON.stringify({ ...project, voice: { provider: 'gemini' } }));
+  const castFile = join(folder, 'cast', 'ana.json');
+  const ana = JSON.parse(await readFile(castFile, 'utf8'));
+  await writeFile(castFile, JSON.stringify({ ...ana, voice: { id: 'Puck' } }));
+  return folder;
+}
+
+test('with the local stand-in a paid project voice speaks through the configured local voice, never the service', async (context) => {
+  context.mock.method(globalThis, 'fetch', async () => assert.fail('no paid call'));
+  const folder = await geminiProject();
+  const project = await projectRepository().load(folder);
+  const { workshop, made, voices } = workshopWithFakes();
+  await workshop.lines(folder, project, { whisper: false, localStandIn: true }).run(project);
+  assert.deepEqual(made, ['1.7b'], 'the configured size');
+  const { standInVoiceOf } = await import('../../../src/infrastructure/voice/LocalStandInVoice.ts');
+  assert.deepEqual(voices.get('1.7b')!.requests.map(({ voice }) => voice), [standInVoiceOf('Puck'), standInVoiceOf('Puck')]);
+});
+
+test('a local project voice ignores the stand-in option; a stand-in sample speaks locally under the mapped name', async (context) => {
+  context.mock.method(globalThis, 'fetch', async () => assert.fail('no paid call'));
+  const folder = await copyOfFixture();
+  const project = await projectRepository().load(folder);
+  const { workshop, made, voices } = workshopWithFakes();
+  await workshop.lines(folder, project, { whisper: false, localStandIn: true }).run(project);
+  assert.deepEqual(made, ['0.6b']);
+  await workshop.sampler({ provider: 'gemini', keys: () => '' }, { localStandIn: true })({ text: 'Olá!', voice: 'Kore', language: Language.PORTUGUESE });
+  const { standInVoiceOf } = await import('../../../src/infrastructure/voice/LocalStandInVoice.ts');
+  assert.equal(voices.get('1.7b')!.requests[0].voice, standInVoiceOf('Kore'));
+});
