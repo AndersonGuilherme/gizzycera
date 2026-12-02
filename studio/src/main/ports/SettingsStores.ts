@@ -1,11 +1,12 @@
 import type { InterfaceLanguage } from '../../shared/i18n/translate.ts';
-import type { Device, ProviderChoices, RemotionLicense, TourId, VoiceModel } from '../../shared/settings.ts';
+import type { AiUse, Device, ProviderChoices, RemotionLicense, TourId, VoiceModel } from '../../shared/settings.ts';
 
 /** The Studio's own settings, in its userData folder (`studio.json`). */
 export type AppConfig = Readonly<{
   language: InterfaceLanguage;
   projectsFolder: string | null;
   providers: ProviderChoices;
+  aiUse: AiUse;
   firstRunDone: boolean;
   toursSeen: readonly TourId[];
   /** The first-run wizard's step the person was on: the next launch resumes there (0 before any move). */

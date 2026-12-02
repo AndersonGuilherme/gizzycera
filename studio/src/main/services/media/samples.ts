@@ -11,9 +11,9 @@ type Parts = Readonly<{ core: MediaCore; files: MediaFiles; keep?: number }>;
 
 const KEEP = 50;
 
-// The name of a sample: everything that decides its audio (never the key).
+// The name of a sample: everything that decides its audio (never the key); a free stand-in's sample is another one.
 function nameOf({ service, voice, text, language }: Said): string {
-  const fields = [service.provider, service.model ?? '', voice.id, voice.style ?? '', language, text];
+  const fields = [service.provider, service.model ?? '', voice.id, voice.style ?? '', language, text, ...(service.localStandIn ? ['local stand-in'] : [])];
   return createHash('sha1').update(JSON.stringify(fields)).digest('hex');
 }
 

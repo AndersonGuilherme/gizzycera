@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { JsonAppConfig } from '../../../src/main/adapters/JsonAppConfig.ts';
 
-const CONFIG = { language: 'en', projectsFolder: '/p', providers: { text: 'gemini', image: 'fal', voice: 'fish' }, firstRunDone: true, toursSeen: ['script'], setupStep: 3 } as const;
+const CONFIG = { language: 'en', projectsFolder: '/p', providers: { text: 'gemini', image: 'fal', voice: 'fish' }, firstRunDone: true, toursSeen: ['script'], setupStep: 3, aiUse: { text: true, image: false, voice: true } } as const;
 
 test('no file is the first run; a written config reads back; the write leaves no draft behind', async () => {
   const folder = await mkdtemp(join(tmpdir(), 'gizzy-app-'));
@@ -80,7 +80,7 @@ test('a v0.1.0 config with no setup step reads whole, at step 0; a broken step r
   try {
     const file = join(folder, 'studio.json');
     await writeFile(file, JSON.stringify(LEFT_HALFWAY));
-    assert.deepEqual(await new JsonAppConfig(file).read(), { ...LEFT_HALFWAY, setupStep: 0 });
+    assert.deepEqual(await new JsonAppConfig(file).read(), { ...LEFT_HALFWAY, setupStep: 0, aiUse: { text: true, image: true, voice: true } });
     await writeFile(file, JSON.stringify({ ...LEFT_HALFWAY, setupStep: -2 }));
     assert.equal((await new JsonAppConfig(file).read())?.setupStep, 0);
   } finally {
@@ -92,8 +92,24 @@ test('the setup step survives a restart (a new store on the same file)', async (
   const folder = await mkdtemp(join(tmpdir(), 'gizzy-app-'));
   try {
     const file = join(folder, 'userData', 'studio.json');
-    await new JsonAppConfig(file).write({ ...LEFT_HALFWAY, setupStep: 4 });
+    await new JsonAppConfig(file).write({ ...LEFT_HALFWAY, setupStep: 4, aiUse: { text: true, image: true, voice: true } });
     assert.equal((await new JsonAppConfig(file).read())?.setupStep, 4);
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+});
+
+test('"no AI" for a task is kept; a config written before the switches reads with every AI on (as it behaved)', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'gizzy-app-'));
+  try {
+    const file = join(folder, 'studio.json');
+    const store = new JsonAppConfig(file);
+    const none = { ...CONFIG, aiUse: { text: false, image: false, voice: false } };
+    await store.write(none);
+    assert.deepEqual((await store.read())?.aiUse, { text: false, image: false, voice: false });
+    const older = Object.fromEntries(Object.entries(CONFIG).filter(([key]) => key !== 'aiUse'));
+    await writeFile(file, JSON.stringify(older));
+    assert.deepEqual((await store.read())?.aiUse, { text: true, image: true, voice: true });
   } finally {
     await rm(folder, { recursive: true, force: true });
   }

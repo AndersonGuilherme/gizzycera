@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { FolderGrants } from '../../../../src/main/services/FolderGrants.ts';
 import { FolderQueue } from '../../../../src/main/services/FolderQueue.ts';
 import { VoiceService } from '../../../../src/main/services/media/VoiceService.ts';
+import { voiceSourceOf } from '../../../../src/main/services/media/voiceSource.ts';
 import type { VoiceProgress } from '../../../../src/shared/voices.ts';
 import { FakeMediaCore, MemoryMediaFiles } from '../../../doubles/mediaFakes.ts';
 import { MemoryDisk } from '../../../doubles/scriptFakes.ts';
@@ -10,7 +11,7 @@ import { MemoryDisk } from '../../../doubles/scriptFakes.ts';
 const FOLDER = '/projects/cats';
 const WAV = new Uint8Array([82, 73, 70, 70, 0, 0, 0, 0, 87, 65, 86, 69]);
 
-function build(provider = 'qwen', key?: string, ready = true) {
+function build(provider = 'qwen', key?: string, { ready = true, voiceAi = true } = {}) {
   const disk = new MemoryDisk();
   disk.put(FOLDER, 'project.json', { version: 2, aspect: '9:16', cast: ['ana', 'narrator'], voice: { provider } });
   disk.put(FOLDER, 'cast/ana.json', { id: 'ana', name: 'Ana', rig: 'gizzy', voice: { id: 'vivian' } });
@@ -28,7 +29,8 @@ function build(provider = 'qwen', key?: string, ready = true) {
   const saves = new FolderQueue();
   const asked: Array<string | undefined> = [];
   const localVoiceReady = async (model?: string) => (asked.push(model), ready);
-  const service = new VoiceService({ core, disk, files, grants, saves, keyOf: async () => key, needsKey: true, localVoiceReady, progress: (step) => progress.push(step) });
+  const source = (name: string) => voiceSourceOf({ keyOf: async () => key, needsKey: true, voiceAi: async () => voiceAi }, name);
+  const service = new VoiceService({ core, disk, files, grants, saves, source, localVoiceReady, progress: (step) => progress.push(step) });
   return { disk, core, files, service, progress, saves, asked };
 }
 
@@ -54,22 +56,33 @@ test('"gerar todas as pendentes" makes every pending line; one line alone is mad
   await assert.rejects(service.generate(FOLDER, '9'), { code: 'invalid-request' });
 });
 
-test('a paid voice needs its key, read in main before anything is made', async () => {
-  const without = build('elevenlabs');
-  await assert.rejects(without.service.generate(FOLDER), /Falta a chave de elevenlabs/);
-  assert.equal(without.core.voiceJobs.length, 0);
+test('a paid voice gets its key, read in main; the document says the paid voice speaks', async () => {
   const withKey = build('elevenlabs', 'k');
   await withKey.service.generate(FOLDER);
   assert.equal(withKey.core.voiceJobs[0]!.key, 'k');
+  assert.equal(withKey.core.voiceJobs[0]!.localStandIn, false);
+  assert.equal((await withKey.service.read(FOLDER)).freeVoice, null);
 });
 
-test('a Gemini project without a key is refused before anything is made; with one the job gets it', async () => {
-  const without = build('gemini');
-  await assert.rejects(without.service.generate(FOLDER), /Falta a chave de gemini/);
-  assert.equal(without.core.voiceJobs.length, 0);
-  const withKey = build('gemini', 'k');
-  await withKey.service.generate(FOLDER);
-  assert.equal(withKey.core.voiceJobs[0]!.key, 'k');
+test('a Gemini project without a key is made by the free local voice (no key sent), and the document says why', async () => {
+  const { service, core, asked } = build('gemini');
+  assert.equal((await service.read(FOLDER)).freeVoice, 'no-key');
+  await service.generate(FOLDER);
+  assert.deepEqual([core.voiceJobs[0]!.key, core.voiceJobs[0]!.localStandIn], [undefined, true]);
+  assert.deepEqual(asked, [undefined], 'the configured local model must be there');
+});
+
+test('with the AI for voices off a paid voice is never called, even with its key', async () => {
+  const { service, core } = build('fish', 'k', { voiceAi: false });
+  assert.equal((await service.read(FOLDER)).freeVoice, 'ai-off');
+  await service.generate(FOLDER);
+  assert.deepEqual([core.voiceJobs[0]!.key, core.voiceJobs[0]!.localStandIn], [undefined, true]);
+});
+
+test('the free local voice standing in needs its model downloaded: otherwise Settings is offered', async () => {
+  const { service, core } = build('gemini', undefined, { ready: false });
+  await assert.rejects(service.generate(FOLDER), { code: 'needs-setup' });
+  assert.equal(core.voiceJobs.length, 0);
 });
 
 test('cancel: the job answers cancelled; a second job while one runs is busy', async () => {
@@ -109,7 +122,8 @@ test('a take of a paid-voice project without a key is made at once: recorded lin
   assert.ok(files.files.has(`${FOLDER}/recordings/3.wav`));
   assert.deepEqual(core.items_.voices.missing, ['2'], 'only the line without a take is still missing');
   assert.equal(document.pending, 1);
-  await assert.rejects(service.generate(FOLDER, '2'), /Falta a chave de gemini/, 'a line without a take still needs the key');
+  await service.generate(FOLDER, '2');
+  assert.equal(core.voiceJobs.at(-1)!.localStandIn, true, 'a line without a take is made by the free local voice');
 });
 
 test('every pending line with a take is made without a key; one without a take still needs it', async () => {
@@ -119,7 +133,8 @@ test('every pending line with a take is made without a key; one without a take s
   await service.generate(FOLDER);
   assert.equal(core.voiceJobs.length, 1);
   await files.remove(FOLDER, 'recordings/3.wav');
-  await assert.rejects(service.generate(FOLDER), /Falta a chave de elevenlabs/);
+  await service.generate(FOLDER);
+  assert.deepEqual(core.voiceJobs.map(({ key, localStandIn }) => [key, localStandIn]), [[undefined, true], [undefined, true]]);
 });
 
 test('without its take the line goes back to the project voice (made again)', async () => {
@@ -177,7 +192,7 @@ test("the take is written in the folder's queue (after the folder's other writes
 });
 
 test('the local voice is never downloaded here: without its model, the lines it would make are refused with a way to Settings', async () => {
-  const { service, core, files, asked, disk } = build('qwen', undefined, false);
+  const { service, core, files, asked, disk } = build('qwen', undefined, { ready: false });
   await assert.rejects(service.generate(FOLDER), { code: 'needs-setup', message: /Baixe o modelo de voz em Configurações/ });
   await assert.rejects(service.generate(FOLDER, '2'), { code: 'needs-setup' });
   assert.equal(core.voiceJobs.length, 0);
@@ -195,10 +210,10 @@ test('the local voice is never downloaded here: without its model, the lines it 
 });
 
 test('a paid voice or a recording project never asks for the local model', async () => {
-  const paid = build('elevenlabs', 'k', false);
+  const paid = build('elevenlabs', 'k', { ready: false });
   await paid.service.generate(FOLDER);
   assert.deepEqual(paid.asked, []);
-  const recording = build('recording', undefined, false);
+  const recording = build('recording', undefined, { ready: false });
   await recording.service.generate(FOLDER);
   assert.deepEqual(recording.asked, []);
 });

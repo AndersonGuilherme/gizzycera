@@ -1,4 +1,4 @@
-import type { ImageCost, ImageJob, StageItems } from '../../ports/MediaCore.ts';
+import type { ImageCost, ImageJob, StageItems, StandInNow } from '../../ports/MediaCore.ts';
 import { translate } from '../../text.ts';
 import { coreCostEstimate, coreImages, coreMain, coreStages } from './mediaModules.ts';
 
@@ -31,9 +31,13 @@ async function dollarsOf(costs: readonly Cost[] | undefined): Promise<number | n
   return costs.reduce((sum, cost) => sum.plus(cost), CostEstimate.ZERO).dollars() ?? null;
 }
 
-/** The stages, the voices and scenes out of date or missing, and what the pending voices cost. */
-export async function stageItemsOf(folder: string): Promise<StageItems> {
-  const { stages, pending } = await (await coreStages()).projectStages().run(folder);
+/**
+ * The stages, the voices and scenes out of date or missing, and what the pending voices cost; `freeVoice`: the paid
+ * voices the free local voice stands in for now (its lines count as made, at no cost).
+ */
+export async function stageItemsOf(folder: string, freeVoice?: StandInNow): Promise<StageItems> {
+  const localStandIn = freeVoice && (await freeVoice());
+  const { stages, pending } = await (await coreStages()).projectStages({ localStandIn }).run(folder);
   const reports: readonly Report[] = stages.each();
   const report = (stage: string) => reports.find((each) => each.stage === stage) ?? NO_ITEMS;
   const [voices, scenes] = [report('voices'), report('scenarios')];

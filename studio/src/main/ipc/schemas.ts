@@ -20,9 +20,11 @@ const provider = z.enum(KEY_PROVIDERS);
 const source = z.object({ source: z.enum(['default', 'pick']) }).strict();
 const task = z.object({ task: z.enum(SETUP_TASKS) }).strict();
 const providers = z.object({ text: z.enum(TEXT_PROVIDERS), image: z.enum(IMAGE_PROVIDERS), voice: z.enum(VOICE_PROVIDERS) }).partial().strict();
+const aiUse = z.object({ text: z.boolean(), image: z.boolean(), voice: z.boolean() }).partial().strict();
 const patch = z.object({
   language: z.enum(INTERFACE_LANGUAGES),
   providers,
+  aiUse,
   device: z.enum(DEVICES),
   model: z.enum(VOICE_MODELS),
   remotionLicense: z.enum(REMOTION_LICENSES),

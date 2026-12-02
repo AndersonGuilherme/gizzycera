@@ -36,7 +36,7 @@ test('the first run: no app config yet, the system language, core values from gi
   const { service } = settingsService();
   assert.deepEqual(await service.get(), {
     firstRun: true, language: 'en', projectsFolder: null, defaultProjectsFolder: '/home/ana/Gizzycera/projects',
-    providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, toursSeen: [], setupStep: 0, ...CORE_DEFAULTS,
+    providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, aiUse: { text: true, image: true, voice: true }, toursSeen: [], setupStep: 0, ...CORE_DEFAULTS,
   });
 });
 
@@ -148,4 +148,14 @@ test('a new install starts at step 0; finishing keeps the step that was saved', 
   assert.equal((await service.get()).setupStep, 0);
   await service.setupStep(2);
   assert.equal((await service.finish()).setupStep, 2);
+});
+
+test('each AI can be turned off and on alone; "no AI" at all is a choice that is kept', async () => {
+  const { service, app } = settingsService();
+  await service.update({ aiUse: { text: false } });
+  const settings = await service.update({ aiUse: { image: false, voice: false } });
+  assert.deepEqual(settings.aiUse, { text: false, image: false, voice: false });
+  assert.deepEqual(app.config?.aiUse, { text: false, image: false, voice: false });
+  assert.deepEqual(settings.providers, { text: 'anthropic', image: 'openai', voice: 'qwen' }, 'the services chosen stay for when it is on again');
+  assert.deepEqual((await service.update({ aiUse: { voice: true } })).aiUse, { text: false, image: false, voice: true });
 });

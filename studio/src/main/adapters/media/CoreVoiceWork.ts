@@ -20,7 +20,7 @@ export class CoreVoiceWork implements VoiceWork {
 
   async generate(folder: string, job: VoiceJob): Promise<void> {
     const [workshop, project] = [await this.#opened(), await (await coreMain()).projectRepository().load(folder)];
-    const options = this.#standIn ? { voice: this.#standIn, whisper: false } : { keys: voiceKeys(job.key) };
+    const options = this.#standIn ? { voice: this.#standIn, whisper: false } : { keys: voiceKeys(job.key), localStandIn: job.localStandIn };
     const onProgress = ({ done, total, lineId, slow }: LineDone) => job.onLine?.({ done, total, lineId, slow });
     const only = job.only === undefined ? undefined : [job.only];
     await workshop.lines(folder, project, options).run(project, onProgress, { only, force: job.only !== undefined, signal: job.signal });
@@ -35,7 +35,7 @@ export class CoreVoiceWork implements VoiceWork {
 
   async #samplerOf(voice: SampleVoice) {
     if (this.#standIn) return (await coreCasting()).voiceSamplerWith(this.#standIn);
-    return (await this.#opened()).sampler({ provider: voice.provider, model: voice.model, keys: voiceKeys(voice.key) });
+    return (await this.#opened()).sampler({ provider: voice.provider, model: voice.model, keys: voiceKeys(voice.key) }, { localStandIn: voice.localStandIn });
   }
 
   #opened(): Promise<Workshop> {

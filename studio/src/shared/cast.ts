@@ -1,5 +1,6 @@
 // The Cast stage: the characters of a project, the rigs they are drawn with and the voices they speak with.
 import type { StageBrief } from './projects.ts';
+import type { FreeVoiceReason } from './voices.ts';
 
 export type ParameterType = 'color' | 'number' | 'option' | 'boolean';
 export type ParameterValue = string | number | boolean;
@@ -51,8 +52,10 @@ export type CastDocument = Readonly<{
   stages: readonly StageBrief[];
   /** The voices are being made now: a sample asked meanwhile waits for that job (one voice job at a time). */
   voicesGenerating: boolean;
-  /** A Gemini key is saved, so the Gemini voice can be chosen; never the key itself. */
+  /** A Gemini key is saved; never the key itself. */
   geminiKey: boolean;
+  /** Set when the free local voice speaks in place of the paid project voice (no key, or the AI for voices off). */
+  freeVoice: FreeVoiceReason | null;
 }>;
 
 /** One problem of a character file: the field (`parameters.skin`) and the message. */

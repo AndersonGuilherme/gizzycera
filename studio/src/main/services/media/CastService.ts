@@ -1,5 +1,5 @@
 import type { PaidVoice, CastCatalog, CastChoice, CastDocument, CharacterFile, CharacterProblem, CharacterSaved, CharacterVoice, ProjectVoice, VoiceSample } from '../../../shared/cast.ts';
-import type { MediaCore, MediaFiles, SampleVoice } from '../../ports/MediaCore.ts';
+import type { MediaCore, MediaFiles } from '../../ports/MediaCore.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
 import { translate } from '../../text.ts';
 import type { FolderGrants } from '../FolderGrants.ts';
@@ -8,8 +8,10 @@ import { StudioError } from '../StudioError.ts';
 import { blankCharacter, refuseLeftOver } from './blankCharacter.ts';
 import { languageOf, memberOf, presetFile, presetsOf, projectVoiceOf, savedFile, voiceTuningOf } from './castFiles.ts';
 import { castIdsOf, isObject, projectOf, scriptOf, type Json } from './projectJson.ts';
-import { modelNeeded, type LocalVoiceReady } from './localVoice.ts';
+import type { LocalVoiceReady } from './localVoice.ts';
+import { sampleVoiceOf } from './sampleVoice.ts';
 import { SampleShelf } from './samples.ts';
+import { voiceSourceOf } from './voiceSource.ts';
 
 /**
  * `saves`: the writes of each folder, one after the other (shared with the script editor); `keyOf`: a voice service's
@@ -24,6 +26,8 @@ type Dependencies = Readonly<{
   /** Whether the voices are being made now: the voice worker runs one job at a time, so a sample waits for it. */
   voicesBusy: () => boolean;
   localVoiceReady: LocalVoiceReady;
+  /** Whether the AI for voices is on (Settings): off, a paid voice is never called (the free local voice speaks). */
+  voiceAi: () => Promise<boolean>;
 }>;
 
 /** The Cast stage: the project's characters, checked by core's rig catalog before each save, and their voice samples. */
@@ -46,7 +50,9 @@ export class CastService {
     const [presets, items] = await Promise.all([presetsOf(core, languageOf(project)), core.items(path)]);
     const voicesGenerating = this.#dependencies.voicesBusy();
     const geminiKey = !this.#dependencies.needsKey || (await this.#dependencies.keyOf('gemini')) !== undefined;
-    return { folder: path, language: languageOf(project), voice: projectVoiceOf(project), members, presets, stages: items.stages, voicesGenerating, geminiKey };
+    const [voice, language] = [projectVoiceOf(project), languageOf(project)];
+    const { freeVoice } = await voiceSourceOf(this.#dependencies, voice.provider);
+    return { folder: path, language, voice, members, presets, stages: items.stages, voicesGenerating, geminiKey, freeVoice };
   }
 
   check(character: CharacterFile): Promise<readonly CharacterProblem[]> {
@@ -110,16 +116,9 @@ export class CastService {
   async sample(folder: string, voice: CharacterVoice, text: string): Promise<VoiceSample> {
     const { disk, grants, samples } = this.#dependencies;
     const project = await projectOf(disk, grants.require(folder));
-    const service = await this.#sampleVoice(projectVoiceOf(project));
+    const service = await sampleVoiceOf(this.#dependencies, projectVoiceOf(project));
     const language = languageOf(project);
     return new SampleShelf(samples, this.#dependencies).said({ service, voice, text, language });
-  }
-
-  async #sampleVoice({ provider, model }: ProjectVoice): Promise<SampleVoice> {
-    if (provider === 'recording') throw new StudioError('unavailable', translate('cast.sampleOfRecording'));
-    if (provider === 'qwen' && !(await this.#dependencies.localVoiceReady(model))) throw modelNeeded();
-    if (provider === 'qwen') return { provider, model };
-    return { provider, key: await this.#dependencies.keyOf(provider) };
   }
 
   async #newFile(project: Json, choice: CastChoice): Promise<CharacterFile> {

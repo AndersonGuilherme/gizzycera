@@ -20,6 +20,13 @@ export type TourId = (typeof TOURS)[number];
 /** The highest first-run wizard step a saved config may name (the wizard clamps it to its own panels). */
 export const MAX_SETUP_STEP = 20;
 
+/** The AI tasks the person can turn off one by one: off, the free path is used (writing by hand, library backgrounds, the local voice). */
+export const AI_TASKS = ['text', 'image', 'voice'] as const;
+export type AiTask = (typeof AI_TASKS)[number];
+export type AiUse = Readonly<Record<AiTask, boolean>>;
+/** Every AI on: how the Studio behaved before the switches existed. */
+export const ALL_AI_ON: AiUse = { text: true, image: true, voice: true };
+
 export type ProviderChoices = Readonly<{
   text: (typeof TEXT_PROVIDERS)[number];
   image: (typeof IMAGE_PROVIDERS)[number];
@@ -37,6 +44,8 @@ export type Settings = Readonly<{
   projectsFolder: string | null;
   defaultProjectsFolder: string;
   providers: ProviderChoices;
+  /** Which AI tasks are on; a task off never calls a paid service. */
+  aiUse: AiUse;
   modelsDir: string;
   device: Device;
   model: VoiceModel;
@@ -51,6 +60,7 @@ export type Settings = Readonly<{
 export type SettingsPatch = Readonly<{
   language?: InterfaceLanguage;
   providers?: Partial<ProviderChoices>;
+  aiUse?: Partial<AiUse>;
   device?: Device;
   model?: VoiceModel;
   remotionLicense?: RemotionLicense;

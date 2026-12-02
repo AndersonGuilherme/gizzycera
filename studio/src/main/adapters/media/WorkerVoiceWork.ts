@@ -38,7 +38,8 @@ export class WorkerVoiceWork implements VoiceWork {
 
   async generate(folder: string, job: VoiceJob): Promise<void> {
     const language = interfaceLanguage();
-    await this.#ask((id) => ({ type: 'voices', id, folder, only: job.only, key: job.key, language }), job);
+    const standIn = job.localStandIn === true ? { localStandIn: true } : {};
+    await this.#ask((id) => ({ type: 'voices', id, folder, only: job.only, key: job.key, ...standIn, language }), job);
   }
 
   async sample(voice: SampleVoice, request: SampleRequest): Promise<SpokenSample> {

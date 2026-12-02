@@ -21,6 +21,7 @@ import { ScriptService } from '../services/ScriptService.ts';
 import { SeriesService } from '../services/SeriesService.ts';
 import type { SettingsService } from '../services/SettingsService.ts';
 import { OneRun } from '../services/textAiRuns.ts';
+import { requireAi } from '../services/aiSwitch.ts';
 import type { WindowSlot } from '../WindowSlot.ts';
 
 type Parts = Readonly<{ grants: FolderGrants; settings: SettingsService; keys: KeyService; slot: WindowSlot<BrowserWindow>; saves: FolderQueue; rehearsal: boolean; home: string }>;
@@ -46,7 +47,9 @@ export function scriptServicesOf(parts: Parts): Pick<Services, 'listing' | 'idea
   const projectsFolder = async () => (await settings.get()).projectsFolder;
   const opened = new JsonOpenedFolders(join(userData, 'projects.json'));
   const listing = new ProjectsService({ core, disk, trash: trashOf(parts), grants, opened, projectsFolder });
-  const provider = async () => (await settings.get()).providers.text;
+  // The AI for text off (Settings): its cost and its run are refused before any call; the script is written by hand.
+  const textAi = requireAi(() => settings.get(), 'text');
+  const provider = async () => textAi().then(async () => (await settings.get()).providers.text);
   const folders = { newFolder: (theme: string) => listing.newFolder(theme), release: (folder: string) => listing.release(folder) };
   const ai = { core, provider, keyOf: (name: Parameters<KeyService['keyOf']>[0]) => keys.keyOf(name), needsKey: !rehearsal, progress: sendTo(slot, SCRIPT_PROGRESS_EVENT) };
   const drafts = new DraftsService({ disk, shell: shellOf(parts), trash: trashOf(parts), projectsFolder });

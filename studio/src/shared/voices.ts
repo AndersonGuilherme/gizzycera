@@ -17,6 +17,9 @@ export type VoiceLine = Readonly<{
   audio: string | null;
 }>;
 
+/** Why the free local voice speaks in place of the project's paid voice: no key saved for it, or the AI for voices is off. */
+export type FreeVoiceReason = 'no-key' | 'ai-off';
+
 export type VoicesDocument = Readonly<{
   folder: string;
   provider: CastVoiceProvider;
@@ -27,6 +30,8 @@ export type VoicesDocument = Readonly<{
   stages: readonly StageBrief[];
   /** A voice job is running in the main process (it goes on when the screen is left; its end comes as `ended`). */
   generating: boolean;
+  /** Set when the free local voice makes the lines in place of the paid project voice (they cost nothing then). */
+  freeVoice: FreeVoiceReason | null;
 }>;
 
 /**

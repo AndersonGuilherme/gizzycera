@@ -2,13 +2,15 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { z } from 'zod';
-import { IMAGE_PROVIDERS, INTERFACE_LANGUAGES, MAX_SETUP_STEP, TEXT_PROVIDERS, TOURS, VOICE_PROVIDERS } from '../../shared/settings.ts';
+import { ALL_AI_ON, IMAGE_PROVIDERS, INTERFACE_LANGUAGES, MAX_SETUP_STEP, TEXT_PROVIDERS, TOURS, VOICE_PROVIDERS } from '../../shared/settings.ts';
 import type { AppConfig, AppConfigStore } from '../ports/SettingsStores.ts';
 
 const SCHEMA = z.object({
   language: z.enum(INTERFACE_LANGUAGES),
   projectsFolder: z.string().min(1).nullable(),
   providers: z.object({ text: z.enum(TEXT_PROVIDERS), image: z.enum(IMAGE_PROVIDERS), voice: z.enum(VOICE_PROVIDERS) }),
+  // A file from before the switches reads with every AI on (as the Studio then behaved), never throwing the config away.
+  aiUse: z.object({ text: z.boolean(), image: z.boolean(), voice: z.boolean() }).catch(ALL_AI_ON),
   firstRunDone: z.boolean(),
   // Older files have no tours, a broken field reads as none, and a tour this version does not know is dropped: the
   // tours never throw the whole config away.

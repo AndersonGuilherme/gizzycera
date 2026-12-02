@@ -1,5 +1,5 @@
 import type { CastCatalog, CharacterProblem } from '../../../shared/cast.ts';
-import type { ImageCost, ImageJob, MediaCore, SampleVoice, SpokenSample, StageItems, VoiceJob } from '../../ports/MediaCore.ts';
+import type { ImageCost, ImageJob, MediaCore, SampleVoice, SpokenSample, StageItems, StandInNow, VoiceJob } from '../../ports/MediaCore.ts';
 import type { SampleRequest, VoiceWork } from '../../ports/VoiceWork.ts';
 import { generateImageIn, imageCostOf, stageItemsOf, type StandIns } from './coreJobs.ts';
 import { CoreVoiceWork } from './CoreVoiceWork.ts';
@@ -9,14 +9,17 @@ import { coreAspect, coreCasting, coreImageFiles, coreScriptMaterials, coreWav }
 export class GizzyMediaCore implements MediaCore {
   readonly #standIns: StandIns | undefined;
   readonly #voices: VoiceWork;
+  readonly #freeVoice: StandInNow | undefined;
 
   /**
    * `standIns`: the rehearsal voice and painter (rehearsal mode); none: the real services. `voices`: where the voice
-   * work runs (the Studio's voice worker); by default in this process.
+   * work runs (the Studio's voice worker); by default in this process. `freeVoice`: the paid voices the free local
+   * voice stands in for now (the voices stage counts the lines it made).
    */
-  constructor(standIns?: StandIns, voices: VoiceWork = new CoreVoiceWork(standIns?.voice)) {
+  constructor(standIns?: StandIns, voices: VoiceWork = new CoreVoiceWork(standIns?.voice), freeVoice?: StandInNow) {
     this.#standIns = standIns;
     this.#voices = voices;
+    this.#freeVoice = freeVoice;
   }
 
   async catalog(): Promise<CastCatalog> {
@@ -39,7 +42,7 @@ export class GizzyMediaCore implements MediaCore {
   }
 
   items(folder: string): Promise<StageItems> {
-    return stageItemsOf(folder);
+    return stageItemsOf(folder, this.#freeVoice);
   }
 
   imageCost(folder: string, job: ImageJob): Promise<ImageCost> {

@@ -1,5 +1,4 @@
 import { join } from 'node:path';
-import type { PaidVoice } from '../../../shared/cast.ts';
 import { MAXIMUM_RECORDING_BYTES, type VoiceLine, type VoiceProgress, type VoicesDocument, type VoiceState } from '../../../shared/voices.ts';
 import type { MediaCore, MediaFiles, StageItems } from '../../ports/MediaCore.ts';
 import type { ProjectDisk } from '../../ports/ProjectDisk.ts';
@@ -8,18 +7,20 @@ import type { FolderGrants } from '../FolderGrants.ts';
 import type { FolderQueue } from '../FolderQueue.ts';
 import { StudioError } from '../StudioError.ts';
 import { characterOf, projectVoiceOf } from './castFiles.ts';
-import { voiceKeyFor } from './voiceKey.ts';
 import { refuseWithoutModel, type LocalVoiceReady } from './localVoice.ts';
 import { mediaUrlOf } from './mediaUrls.ts';
 import { OneJob } from './OneJob.ts';
 import { voiceProgress } from './voiceProgress.ts';
+import type { VoiceSource } from './voiceSource.ts';
 import { castIdsOf, lineIn, projectOf, scriptOf, type ScriptLine } from './projectJson.ts';
 
-/** `saves`: each folder's writes in turn (shared with the script editor); `keyOf` reads a paid voice's key in main. */
+/**
+ * `saves`: each folder's writes in turn (shared with the script editor); `source`: what a project voice speaks with now
+ * (a paid voice's key, read in main, or the free local voice in its place; a take is used whatever the voice).
+ */
 type Dependencies = Readonly<{
   core: MediaCore; disk: ProjectDisk; files: MediaFiles; grants: FolderGrants; saves: FolderQueue;
-  keyOf: (service: PaidVoice) => Promise<string | undefined>;
-  needsKey: boolean;
+  source: (provider: string) => Promise<VoiceSource>;
   localVoiceReady: LocalVoiceReady;
   progress: (progress: VoiceProgress) => void;
 }>;
@@ -44,11 +45,11 @@ export class VoiceService {
     const { disk, core, grants } = this.#dependencies;
     const path = grants.require(folder);
     const [project, script, items] = await Promise.all([projectOf(disk, path), scriptOf(disk, path), core.items(path)]);
-    const names = await this.#names(path, castIdsOf(project));
+    const [names, { provider }] = [await this.#names(path, castIdsOf(project)), projectVoiceOf(project)];
     const lines = await Promise.all(script.lines.map((line, index) => this.#lineOf(path, { line, number: index + 1, names, items: items.voices })));
     const pending = lines.filter(({ state }) => state !== 'done').length;
-    const generating = this.#job.running();
-    return { folder: path, provider: projectVoiceOf(project).provider, lines, pending, dollars: items.voiceDollars, stages: items.stages, generating };
+    const [generating, { freeVoice }] = [this.#job.running(), await this.#dependencies.source(provider)];
+    return { folder: path, provider, lines, pending, dollars: items.voiceDollars, stages: items.stages, generating, freeVoice };
   }
 
   /** Every pending line (`lineId` absent) or that one line, made again; one job at a time, cancellable between lines. */
@@ -56,7 +57,8 @@ export class VoiceService {
     const path = this.#dependencies.grants.require(folder);
     return this.#job.run(async (signal) => {
       if (lineId !== undefined) lineIn((await scriptOf(this.#dependencies.disk, path)).lines, lineId);
-      await refuseWithoutModel(this.#dependencies, path, { ids: lineId === undefined ? await this.#pending(path) : [lineId], takes: true });
+      const ids = lineId === undefined ? await this.#pending(path) : [lineId];
+      await refuseWithoutModel(this.#dependencies, path, { ids, takes: true, standIn: (await this.#source(path)).freeVoice !== null });
       return this.#made(path, lineId, signal);
     });
   }
@@ -101,7 +103,7 @@ export class VoiceService {
     const path = grants.require(folder);
     return this.#job.run(async (signal) => {
       lineIn((await scriptOf(disk, path)).lines, lineId);
-      await refuseWithoutModel(this.#dependencies, path, { ids: [lineId], takes: false });
+      await refuseWithoutModel(this.#dependencies, path, { ids: [lineId], takes: false, standIn: (await this.#source(path)).freeVoice !== null });
       await saves.run(path, () => files.remove(path, takeOf(lineId)));
       return this.#made(path, lineId, signal);
     });
@@ -111,8 +113,8 @@ export class VoiceService {
   async #made(path: string, lineId: string | undefined, signal: AbortSignal): Promise<VoicesDocument> {
     const progress = voiceProgress(this.#dependencies.progress, lineId ?? '');
     try {
-      const key = await voiceKeyFor(this.#dependencies, path, lineId === undefined ? await this.#pending(path) : [lineId]);
-      await this.#dependencies.core.generateVoices(path, { only: lineId, key, signal, onLine: progress.line });
+      const { key, freeVoice } = await this.#source(path);
+      await this.#dependencies.core.generateVoices(path, { only: lineId, key, localStandIn: freeVoice !== null, signal, onLine: progress.line });
       return await this.read(path);
     } finally {
       progress.ended();
@@ -137,5 +139,9 @@ export class VoiceService {
     const read = (id: string) => this.#dependencies.disk.readJson(folder, `cast/${id}.json`).catch(() => ({}));
     const files = await Promise.all(ids.map(async (id) => characterOf(id, await read(id))));
     return new Map(files.map(({ id, name }) => [id, name]));
+  }
+
+  async #source(folder: string): Promise<VoiceSource> {
+    return this.#dependencies.source(projectVoiceOf(await projectOf(this.#dependencies.disk, folder)).provider);
   }
 }

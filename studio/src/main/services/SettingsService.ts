@@ -1,5 +1,5 @@
 import type { InterfaceLanguage } from '../../shared/i18n/translate.ts';
-import type { FolderSource, Settings, SettingsPatch, TourId } from '../../shared/settings.ts';
+import { ALL_AI_ON, type FolderSource, type Settings, type SettingsPatch, type TourId } from '../../shared/settings.ts';
 import type { FolderPicker } from '../ports/FolderPicker.ts';
 import type { AppConfig, AppConfigStore, SharedConfigStore, SharedSettings } from '../ports/SettingsStores.ts';
 import type { FolderGrants } from './FolderGrants.ts';
@@ -20,7 +20,7 @@ type Dependencies = Readonly<{
 }>;
 
 const firstRun = (language: InterfaceLanguage): AppConfig => ({
-  language, projectsFolder: null, providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, firstRunDone: false, toursSeen: [], setupStep: 0,
+  language, projectsFolder: null, providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, aiUse: ALL_AI_ON, firstRunDone: false, toursSeen: [], setupStep: 0,
 });
 
 const sharedPatchOf = ({ device, model, remotionLicense }: SettingsPatch): Partial<SharedSettings> =>
@@ -101,8 +101,8 @@ export class SettingsService {
 
   async #update(patch: SettingsPatch): Promise<Settings> {
     const app = await this.#app();
-    const providers = { ...app.providers, ...patch.providers };
-    await this.#saveApp({ ...app, language: patch.language ?? app.language, providers });
+    const [providers, aiUse] = [{ ...app.providers, ...patch.providers }, { ...app.aiUse, ...patch.aiUse }];
+    await this.#saveApp({ ...app, language: patch.language ?? app.language, providers, aiUse });
     const shared = sharedPatchOf(patch);
     // gizzycera.config.json is written only when one of its own keys changes (the language is the Studio's alone).
     if (Object.keys(shared).length > 0) await this.#dependencies.shared.write(shared);

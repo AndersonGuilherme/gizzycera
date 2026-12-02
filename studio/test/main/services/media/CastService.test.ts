@@ -9,8 +9,8 @@ import { MemoryDisk } from '../../../doubles/scriptFakes.ts';
 const FOLDER = '/projects/cats';
 const ANA = { id: 'ana', name: 'Ana', rig: 'gizzy', parameters: { skin: 'light' }, voice: { id: 'vivian' }, defaultExpression: 'happy' };
 
-function build(voicesBusy = () => false, ready = true, keys_: { key?: string; needsKey?: boolean } = { key: 'secret', needsKey: true }) {
-  const { key, needsKey = true } = keys_;
+function build(voicesBusy = () => false, ready = true, keys_: { key?: string; needsKey?: boolean; voiceAi?: boolean } = { key: 'secret', needsKey: true }) {
+  const { key, needsKey = true, voiceAi = true } = keys_;
   const disk = new MemoryDisk();
   disk.put(FOLDER, 'project.json', { version: 2, title: 'Gatos', language: 'pt-BR', aspect: '9:16', cast: ['ana', 'narrator'], voice: { provider: 'qwen', model: '0.6b' } });
   disk.put(FOLDER, 'script.json', { chapters: ['Começo'], lines: [{ id: '1', chapter: 1, speaker: 'ana', text: 'Oi.' }, { id: '2', chapter: 1, speaker: 'ana', text: 'Tchau.' }] });
@@ -22,7 +22,7 @@ function build(voicesBusy = () => false, ready = true, keys_: { key?: string; ne
   const files = new MemoryMediaFiles();
   const keys: string[] = [];
   const saves = new FolderQueue();
-  const service = new CastService({ core, disk, files, grants, saves, keyOf: async (name) => (keys.push(name), key), needsKey, samples: '/user/samples', voicesBusy, localVoiceReady: async () => ready });
+  const service = new CastService({ core, disk, files, grants, saves, keyOf: async (name) => (keys.push(name), key), needsKey, samples: '/user/samples', voicesBusy, localVoiceReady: async () => ready, voiceAi: async () => voiceAi });
   return { disk, core, files, service, keys, saves };
 }
 
@@ -212,4 +212,21 @@ test('Gemini as the project voice: no model written; its sample reads the key in
   await service.sample(FOLDER, { id: 'Kore' }, 'Olá!');
   assert.deepEqual(keys, ['gemini']);
   assert.deepEqual(core.samples[0]!.voice, { provider: 'gemini', key: 'secret' });
+});
+
+test('a paid voice sample without its key, or with the AI for voices off, is said by the free local voice', async () => {
+  for (const keys_ of [{}, { key: 'secret', voiceAi: false }]) {
+    const { service, core, disk } = build(() => false, true, keys_);
+    disk.put(FOLDER, 'project.json', { version: 2, language: 'pt-BR', aspect: '9:16', cast: ['ana'], voice: { provider: 'gemini' } });
+    assert.equal((await service.read(FOLDER)).freeVoice, keys_.key ? 'ai-off' : 'no-key');
+    await service.sample(FOLDER, { id: 'Puck' }, 'Olá!');
+    assert.deepEqual(core.samples[0]!.voice, { provider: 'gemini', localStandIn: true });
+  }
+});
+
+test('the free local voice standing in for a sample needs its model downloaded first', async () => {
+  const { service, core, disk } = build(() => false, false, {});
+  disk.put(FOLDER, 'project.json', { version: 2, language: 'pt-BR', aspect: '9:16', cast: ['ana'], voice: { provider: 'fish' } });
+  await assert.rejects(service.sample(FOLDER, { id: 'abc' }, 'Olá!'), { code: 'needs-setup' });
+  assert.equal(core.samples.length, 0);
 });

@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import type { Aspect, RenderCut, RenderedFiles } from '../../../shared/contract.ts';
 import { cutAspect } from '../../../shared/episode.ts';
-import type { StageItems } from '../../ports/MediaCore.ts';
+import type { StageItems, StandInNow } from '../../ports/MediaCore.ts';
 import type { OutputFiles, VideoBuild, VideoCore, VideoInspection, VideoRenderJob } from '../../ports/VideoCore.ts';
 import { stageItemsOf } from '../media/coreJobs.ts';
 import { coreAspect, coreMain } from '../media/mediaModules.ts';
@@ -51,13 +51,16 @@ async function renderCut(folder: string, cut: RenderCut, job: VideoRenderJob): P
 
 /**
  * Core's Video stage through its composition point (loaded on first use). `frames`: renders only the first frames
- * (the rehearsal mode's short real render); none: the whole video.
+ * (the rehearsal mode's short real render); none: the whole video. `freeVoice`: the paid voices the free local voice
+ * stands in for now (the lines it made count as made, as on the Voices stage).
  */
 export class GizzyVideoCore implements VideoCore {
   readonly #frames: number | undefined;
+  readonly #freeVoice: StandInNow | undefined;
 
-  constructor(options: Readonly<{ frames?: number }> = {}) {
+  constructor(options: Readonly<{ frames?: number; freeVoice?: StandInNow }> = {}) {
     this.#frames = options.frames;
+    this.#freeVoice = options.freeVoice;
   }
 
   async inspect(folder: string, aspect: Aspect | undefined): Promise<VideoInspection> {
@@ -71,7 +74,7 @@ export class GizzyVideoCore implements VideoCore {
   }
 
   items(folder: string): Promise<StageItems> {
-    return stageItemsOf(folder);
+    return stageItemsOf(folder, this.#freeVoice);
   }
 
   async build(folder: string, aspect: Aspect): Promise<VideoBuild> {

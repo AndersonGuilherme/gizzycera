@@ -50,7 +50,7 @@ export class VoiceJobs {
   async #perform(job: Job, signal: AbortSignal): Promise<SpokenSample | undefined> {
     if (job.type === 'sample') return this.#work.sample(job.voice, job.request);
     const onLine = ({ done, total, lineId, slow }: LineDone) => this.#tell({ type: 'line', id: job.id, done, total, lineId, ...(slow === true ? { slow: true } : {}) });
-    await this.#work.generate(job.folder, { only: job.only, key: job.key, signal, onLine });
+    await this.#work.generate(job.folder, { only: job.only, key: job.key, localStandIn: job.localStandIn, signal, onLine });
     return undefined;
   }
 

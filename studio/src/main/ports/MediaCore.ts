@@ -11,8 +11,11 @@ export type StageItems = Readonly<{
   voiceDollars: number | null;
 }>;
 
-/** A voice for a sample: the project's service (never `recording`), its model and the service key, read by main. */
-export type SampleVoice = Readonly<{ provider: 'qwen' | PaidVoice; model?: QwenModel; key?: string }>;
+/**
+ * A voice for a sample: the project's service (never `recording`), its model and the service key, read by main;
+ * `localStandIn`: the free local voice says it in place of the paid service (no key, or the AI for voices off).
+ */
+export type SampleVoice = Readonly<{ provider: 'qwen' | PaidVoice; model?: QwenModel; key?: string; localStandIn?: boolean }>;
 export type SpokenSample = Readonly<{ wav: Uint8Array; seconds: number; envelope: readonly number[]; visemes: string }>;
 
 /**
@@ -31,8 +34,14 @@ export type ImageJob = Readonly<{
 export type ImageCost = Readonly<{ model: string; pending: number; dollars: number | null }>;
 /** One line of a voice job done (`done` of `total`); `slow`: made and, even sped up to the audience pace, still clearly slow. */
 export type LineDone = Readonly<{ done: number; total: number; lineId: string; slow?: boolean }>;
-/** The lines to make (`only` one, made again; or every pending one), the paid voice's key, cancel and progress. */
-export type VoiceJob = Readonly<{ only?: string; key?: string; signal?: AbortSignal; onLine?: (line: LineDone) => void }>;
+/**
+ * The lines to make (`only` one, made again; or every pending one), the paid voice's key (or `localStandIn`: the free
+ * local voice speaks in its place), cancel and progress.
+ */
+export type VoiceJob = Readonly<{ only?: string; key?: string; localStandIn?: boolean; signal?: AbortSignal; onLine?: (line: LineDone) => void }>;
+
+/** Says which project voices the free local voice stands in for now (no key, or the AI for voices off). */
+export type StandInNow = () => Promise<(provider: string) => boolean>;
 
 /** Core's cast, scenarios and voices stages as the Studio uses them. */
 export interface MediaCore {

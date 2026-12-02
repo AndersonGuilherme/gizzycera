@@ -17,9 +17,10 @@ import { MusicService } from '../services/music/MusicService.ts';
 import { RenderService } from '../services/RenderService.ts';
 import { BuildService } from '../services/video/BuildService.ts';
 import { VideoService } from '../services/video/VideoService.ts';
+import type { StandInNow } from '../ports/MediaCore.ts';
 import type { WindowSlot } from '../WindowSlot.ts';
 
-type Parts = Readonly<{ grants: FolderGrants; served: ServedFolders; slot: WindowSlot<BrowserWindow>; saves: FolderQueue; rehearsal: boolean; home: string }>;
+type Parts = Readonly<{ grants: FolderGrants; served: ServedFolders; slot: WindowSlot<BrowserWindow>; saves: FolderQueue; rehearsal: boolean; home: string; freeVoice: StandInNow }>;
 
 // Rehearsal mode renders for real, but only the first second, and the desktop requests go to a log in the home.
 const REHEARSAL_FRAMES = 30;
@@ -27,8 +28,8 @@ const REHEARSAL_FRAMES = 30;
 type VideoServices = Readonly<{ video: RenderService; videoStage: VideoService; music: MusicService; episode: EpisodeService }>;
 
 /** The render and the Video stage, sharing one montage service ("montar" before the preview and before the render), the music picker and the episode panel. */
-export function videoServicesOf({ grants, served, slot, saves, rehearsal, home }: Parts): VideoServices {
-  const core = new GizzyVideoCore(rehearsal ? { frames: REHEARSAL_FRAMES } : {});
+export function videoServicesOf({ grants, served, slot, saves, rehearsal, home, freeVoice }: Parts): VideoServices {
+  const core = new GizzyVideoCore(rehearsal ? { frames: REHEARSAL_FRAMES, freeVoice } : { freeVoice });
   const files = new DiskMediaFiles();
   // Core's sound effects and fonts folders are served to the preview, never granted (no channel may take them for a project).
   const build = new BuildService({ core, grants, serve: (folder) => void served.serve(folder) });

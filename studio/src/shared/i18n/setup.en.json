@@ -1,0 +1,4 @@
+{
+  "errors.aiOff.text": "The AI for text is off in Settings › AI accounts. Write the script yourself or turn the AI for text on.",
+  "errors.aiOff.image": "The AI for images is off in Settings › AI accounts. Use a library background or your own picture, or turn the AI for images on."
+}
