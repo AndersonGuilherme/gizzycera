@@ -63,6 +63,13 @@ configurações, chaves e modelos de voz continuam onde estão. O app avisa quan
   gravação antes de aprovar ou grave de novo.
 - **Botão "Gerar vídeo"**: em destaque na fase Vídeo, desligado com os motivos listados (quais vozes faltam, erros
   da verificação) até tudo estar pronto.
+- **Adicionar na cena**: em cada fala, um menu "Objeto / Efeito sonoro / Interação / Música" leva direto ao lugar
+  certo, com explicação. Objetos da biblioteca por imagem, com tamanho, texto escrito neles e quem segura; efeitos
+  sonoros com ▶ para ouvir antes; interações (segurar, dar, jogar, apontar, tocar, abraçar…) com ícone.
+- **Música do vídeo no roteiro**: escolha a trilha (ouvindo cada uma), o volume ou uma música sua ao lado do roteiro;
+  a música abaixa sozinha enquanto alguém fala. Troque ou desligue numa cena pela fala onde ela começa.
+- **Revisão automática**: depois de "Gerar com IA", o roteiro mostra o que a revisão da IA deixou em aberto, em
+  destaque, e o que ela já corrigiu.
 
 ### Correções
 - **A configuração inicial não recomeça mais do zero**: se você fechar o app no meio, ele volta na etapa em que
