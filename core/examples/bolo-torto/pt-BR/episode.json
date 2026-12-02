@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "mode": "whole",
+  "blocks": {
+    "hook": {
+      "from": "h01",
+      "to": "h08"
+    },
+    "title": {
+      "from": "t01",
+      "to": "t01"
+    },
+    "closing": {
+      "from": "c01",
+      "to": "c10"
+    }
+  },
+  "parts": [
+    {
+      "id": "parte-1",
+      "from": "p1-01",
+      "to": "p1-48",
+      "status": "draft"
+    },
+    {
+      "id": "parte-2",
+      "from": "p2-01",
+      "to": "p2-51",
+      "status": "draft"
+    },
+    {
+      "id": "parte-3",
+      "from": "p3-01",
+      "to": "p3-50",
+      "status": "draft"
+    },
+    {
+      "id": "parte-4",
+      "from": "p4-01",
+      "to": "p4-46",
+      "status": "draft"
+    },
+    {
+      "id": "parte-5",
+      "from": "p5-01",
+      "to": "p5-62",
+      "status": "draft"
+    }
+  ]
+}

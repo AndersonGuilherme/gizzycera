@@ -1,0 +1,5464 @@
+{
+  "chapters": [
+    "A padaria da turma",
+    "O primeiro cliente",
+    "Tchibum",
+    "Escorregador",
+    "Dormiu",
+    "Torto, mas de pé",
+    "O bolo que dormiu"
+  ],
+  "lines": [
+    {
+      "id": "h01",
+      "chapter": 1,
+      "speaker": "stella",
+      "text": "Nini! Faz de conta que a gente tinha uma padaria!",
+      "direction": "chega sem fôlego, correndo, a voz subindo no fim",
+      "pose": "wave",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "neutral",
+        "pose": "point"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          }
+        ]
+      },
+      "moves": [
+        {
+          "who": "stella",
+          "path": "enter-left"
+        }
+      ],
+      "music": {
+        "track": "hopping-chick"
+      }
+    },
+    {
+      "id": "h02",
+      "chapter": 1,
+      "speaker": "nini",
+      "text": "A gente tem, Stella. Eu fiz a placa.",
+      "direction": "seca, sem pressa, apontando a placa com o polegar",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "other",
+      "reaction": {
+        "expression": "surprised"
+      },
+      "point": {
+        "character": "nini",
+        "at": "balcao"
+      }
+    },
+    {
+      "id": "h03",
+      "chapter": 1,
+      "speaker": "stella",
+      "text": "[toc] [toc]",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "sfx": "table-knock",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "chapter": 1,
+      "speaker": "stella",
+      "text": "Hoje eu vou fazer o bolo de bolacha mais alto do mundo!",
+      "direction": "abre os braços, crescendo, sem reparar no balanço",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "skeptical"
+      }
+    },
+    {
+      "id": "h05",
+      "chapter": 1,
+      "speaker": "nini",
+      "text": "Do mundo inteiro?",
+      "direction": "desconfiada, baixinho, olhando o balcão e depois a Stella",
+      "pose": "think",
+      "expression": "skeptical",
+      "look": "other"
+    },
+    {
+      "id": "h06",
+      "chapter": 1,
+      "speaker": "stella",
+      "text": "Muuuito alto!",
+      "direction": "certeza total",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera",
+      "pronunciation": "Muito alto!"
+    },
+    {
+      "id": "h07",
+      "chapter": 1,
+      "speaker": "nini",
+      "text": "[toc] [toc]",
+      "performedBy": {
+        "silence": 0.9
+      },
+      "sfx": "table-knock",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ],
+      "expression": "skeptical",
+      "look": "content"
+    },
+    {
+      "id": "h08",
+      "chapter": 1,
+      "speaker": "stella",
+      "text": "",
+      "performedBy": {
+        "clip": "opening"
+      }
+    },
+    {
+      "id": "t01",
+      "chapter": 1,
+      "speaker": "stella",
+      "text": "",
+      "performedBy": {
+        "clip": "titleCard"
+      }
+    },
+    {
+      "id": "p1-01",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Faz de conta que eu era a confeiteira. E você era a dona, Nini!",
+      "direction": "negociando o faz de conta, rápida",
+      "pose": "explain",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "skeptical"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "potinho",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.55
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "bacia",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "colors": {
+              "inside": "#9fd3e6",
+              "light": "#d4eef6"
+            }
+          },
+          {
+            "prop": "soap-bar",
+            "id": "sabonete",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            },
+            "scale": 0.5
+          }
+        ]
+      },
+      "music": {
+        "track": "sunny-morning"
+      }
+    },
+    {
+      "id": "p1-02",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Tá bom, Stella. Mas uma dona muito séria.",
+      "direction": "resmunga e topa",
+      "pose": "shrug",
+      "expression": "neutral",
+      "look": "other",
+      "reaction": {
+        "expression": "happy"
+      }
+    },
+    {
+      "id": "p1-03",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Regra número um da padaria.",
+      "direction": "voz de anúncio, um pouco mais grave",
+      "pose": "raise",
+      "expression": "neutral",
+      "look": "camera"
+    },
+    {
+      "id": "p1-04",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Fazer o bolo!",
+      "direction": "já agarrando o pacote de bolacha",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
+      "point": {
+        "character": "stella",
+        "at": "pacote"
+      },
+      "pronunciation": "Fazer o bolo."
+    },
+    {
+      "id": "p1-05",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Lavar a mão, Stella.",
+      "direction": "calma, apontando a bacia",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "other",
+      "reaction": {
+        "expression": "surprised"
+      },
+      "point": {
+        "character": "nini",
+        "at": "bacia"
+      }
+    },
+    {
+      "id": "p1-06",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Mas eu lavei ontem!",
+      "direction": "protesta, as mãos para cima",
+      "pose": "shrug",
+      "expression": "confused",
+      "look": "other"
+    },
+    {
+      "id": "p1-07",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Ontem era outra padaria.",
+      "direction": "seca, sem piscar",
+      "pose": "neutral",
+      "expression": "skeptical",
+      "look": "camera",
+      "reaction": {
+        "expression": "embarrassed"
+      }
+    },
+    {
+      "id": "p1-08",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "as duas lavam as mãos na bacia",
+      "performedBy": {
+        "silence": 1.2
+      },
+      "sfx": "water-wash",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "content",
+      "reaction": {
+        "pose": "explain",
+        "look": "content"
+      }
+    },
+    {
+      "id": "p1-09",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Esfrega, esfrega, esfrega. Pronto!",
+      "direction": "esfregando no ritmo, cantarolando",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "content",
+      "reaction": {
+        "look": "content"
+      }
+    },
+    {
+      "id": "p1-10",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Entre os dedos também.",
+      "direction": "fiscal, olhando as mãos dela",
+      "pose": "point",
+      "expression": "skeptical",
+      "look": "other",
+      "point": {
+        "character": "nini",
+        "at": "stella"
+      }
+    },
+    {
+      "id": "p1-11",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Entre os dedos também!",
+      "direction": "esfrega de novo, exagerada e rápida",
+      "pose": "explain",
+      "expression": "excited",
+      "look": "content",
+      "props": [
+        {
+          "id": "bacia",
+          "remove": true
+        },
+        {
+          "id": "sabonete",
+          "remove": true
+        }
+      ]
+    },
+    {
+      "id": "p1-12",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Ei. Confeiteira usa avental.",
+      "direction": "descobrindo um problema, olhando o avental da Nini",
+      "pose": "point",
+      "expression": "thinking",
+      "look": "other",
+      "point": {
+        "character": "stella",
+        "at": "nini"
+      },
+      "pronunciation": "Ei! Confeiteira usa avental."
+    },
+    {
+      "id": "p1-13",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Esse é meu. Eu que costurei.",
+      "direction": "alisa o avental, orgulhosa",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "other"
+    },
+    {
+      "id": "p1-14",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "tira o pano da bolsa e [amarra] na cintura",
+      "performedBy": {
+        "silence": 1.4
+      },
+      "look": "content",
+      "expression": "thinking",
+      "props": [
+        {
+          "prop": "dish-towel",
+          "id": "pano",
+          "at": {
+            "of": "stella"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "props": [
+            {
+              "id": "pano",
+              "remove": true
+            },
+            {
+              "prop": "dish-towel-apron",
+              "id": "avental",
+              "at": {
+                "of": "stella"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p1-15",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Pronto. Agora eu tenho avental.",
+      "direction": "amarrando, satisfeita",
+      "pose": "hands-in-pocket",
+      "expression": "proud",
+      "look": "other"
+    },
+    {
+      "id": "p1-16",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Isso é um pano de prato.",
+      "direction": "seca, olhando o pano",
+      "pose": "point",
+      "expression": "skeptical",
+      "look": "other",
+      "point": {
+        "character": "nini",
+        "at": "avental"
+      }
+    },
+    {
+      "id": "p1-17",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Era. Agora é avental.",
+      "direction": "faz uma pose, mostrando",
+      "pose": "hands-in-pocket",
+      "expression": "proud",
+      "look": "other",
+      "reaction": {
+        "expression": "skeptical"
+      }
+    },
+    {
+      "id": "p1-18",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Tá bom. Agora pode. Mas sem pressa.",
+      "direction": "dá de ombros",
+      "pose": "shrug",
+      "expression": "neutral",
+      "look": "other"
+    },
+    {
+      "id": "p1-19",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Sem pressa!",
+      "direction": "já correndo para o pacote",
+      "pose": "hands-in-pocket",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p1-20",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Vou buscar o creme lá dentro. Ninguém começa.",
+      "direction": "vira para dentro da barraca e aponta para ela",
+      "pose": "point",
+      "expression": "skeptical",
+      "look": "other",
+      "point": {
+        "character": "nini",
+        "at": "stella"
+      }
+    },
+    {
+      "id": "p1-21",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "a Nini sai para dentro da barraca",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "moves": [
+        {
+          "who": "nini",
+          "path": "exit-right"
+        }
+      ],
+      "look": "other",
+      "expression": "happy"
+    },
+    {
+      "id": "p1-22",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Ninguém começa.",
+      "direction": "para o pacote, cochichando, séria",
+      "pose": "hands-in-pocket",
+      "expression": "thinking",
+      "look": "content"
+    },
+    {
+      "id": "p1-23",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "[toc] [toc]",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "sfx": "table-knock",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ],
+      "expression": "surprised",
+      "look": "other"
+    },
+    {
+      "id": "p1-24",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Andy!",
+      "direction": "surpresa, depois alegre",
+      "pose": "wave",
+      "expression": "surprised",
+      "look": "other",
+      "reaction": {
+        "pose": "hands-in-pocket",
+        "expression": "embarrassed"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "andy",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "potinho",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "id": "p1-25",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Oi? Desculpa. Tá aberta?",
+      "direction": "tímido, a voz pequena",
+      "pose": "hands-in-pocket",
+      "expression": "embarrassed",
+      "look": "other"
+    },
+    {
+      "id": "p1-26",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Bom dia! A padaria tá aberta!",
+      "direction": "vira confeiteira na hora, voz de loja",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-27",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Eu queria um bolo, por favor.",
+      "direction": "tira as patas do bolso, animado",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-28",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Que bolo você quer?",
+      "direction": "debruça no balcão, profissional",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-29",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Um bolo alto.",
+      "direction": "pensa, olhando para cima",
+      "pose": "think",
+      "expression": "thinking",
+      "look": "camera"
+    },
+    {
+      "id": "p1-30",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Alto assim?",
+      "direction": "perguntando, a mão na altura do ombro",
+      "pose": "raise",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-31",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Não. Assim!",
+      "direction": "na ponta dos pés, esticado, decidido",
+      "pose": "reach-up",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p1-32",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Muuuito alto!",
+      "direction": "ergue os dois braços, o mais alto que dá",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "pose": "reach-up",
+        "expression": "happy"
+      },
+      "pronunciation": "Muito alto!"
+    },
+    {
+      "id": "p1-33",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "E com uma cereja em cima.",
+      "direction": "sorri, lembrando",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-34",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Cereja? Na minha bolsa não tem.",
+      "direction": "olha a bolsa, em dúvida",
+      "pose": "neutral",
+      "expression": "confused",
+      "look": "content"
+    },
+    {
+      "id": "p1-35",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Eu trouxe uma. Peraí.",
+      "direction": "já cavando o bolso do moletom",
+      "pose": "hands-in-pocket",
+      "expression": "thinking",
+      "look": "other",
+      "pronunciation": "Eu trouxe uma. Pera aí."
+    },
+    {
+      "id": "p1-36",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Uma pedrinha chata.",
+      "direction": "orgulhoso, mostrando a pedrinha",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "other",
+      "props": [
+        {
+          "prop": "flat-pebble",
+          "id": "pedrinha",
+          "at": {
+            "of": "andy"
+          },
+          "scale": 1.6
+        }
+      ]
+    },
+    {
+      "id": "p1-37",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Chata de chata?",
+      "direction": "inclina a cabeça, desconfiada",
+      "pose": "head-tilt",
+      "expression": "skeptical",
+      "look": "other"
+    },
+    {
+      "id": "p1-38",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Não. Chata de reta. Olha.",
+      "direction": "sério, passando a pata por cima da pedrinha",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "other"
+    },
+    {
+      "id": "p1-39",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "Uma folha bem grande.",
+      "direction": "mostrando a folha",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other",
+      "props": [
+        {
+          "id": "pedrinha",
+          "remove": true
+        },
+        {
+          "prop": "leaf",
+          "id": "folha",
+          "at": {
+            "of": "andy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p1-40",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Ainda não é cereja.",
+      "direction": "paciente, segurando o riso",
+      "pose": "neutral",
+      "expression": "squint-happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-41",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "A cereja!",
+      "direction": "com cuidado, a cereja nas duas patas",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other",
+      "props": [
+        {
+          "id": "folha",
+          "remove": true
+        },
+        {
+          "prop": "cherry",
+          "id": "cereja",
+          "at": {
+            "of": "andy"
+          },
+          "scale": 1.4
+        }
+      ]
+    },
+    {
+      "id": "p1-42",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "a Stella põe a cereja no potinho",
+      "performedBy": {
+        "silence": 0.6
+      },
+      "props": [
+        {
+          "id": "cereja",
+          "remove": true
+        },
+        {
+          "prop": "cherry",
+          "id": "cereja",
+          "at": {
+            "of": "balcao",
+            "anchor": "top-far-right"
+          },
+          "scale": 0.9
+        }
+      ],
+      "pose": "point",
+      "look": "content",
+      "expression": "happy"
+    },
+    {
+      "id": "p1-43",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Obrigada. Volta daqui a pouquinho!",
+      "direction": "guardando, voz de loja",
+      "pose": "wave",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p1-44",
+      "chapter": 2,
+      "speaker": "andy",
+      "text": "O bolo vai ficar bem?",
+      "direction": "já saindo, olha para trás",
+      "pose": "neutral",
+      "expression": "worried",
+      "look": "other"
+    },
+    {
+      "id": "p1-45",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Vai ficar o mais alto do mundo!",
+      "direction": "arregaça as mangas, confiante, a voz subindo",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "reaction": {
+        "expression": "happy"
+      }
+    },
+    {
+      "id": "p1-46",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "o Andy sai e a Stella [pega] uma bolacha",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "moves": [
+        {
+          "who": "andy",
+          "path": "exit-right"
+        }
+      ],
+      "beats": [
+        {
+          "props": [
+            {
+              "prop": "biscuit",
+              "id": "bolacha",
+              "at": {
+                "of": "stella"
+              }
+            }
+          ]
+        }
+      ],
+      "expression": "excited",
+      "look": "content"
+    },
+    {
+      "id": "p1-47",
+      "chapter": 2,
+      "speaker": "nini",
+      "text": "Alguém começou aí fora?",
+      "direction": "fora de cena, de dentro da barraca, desconfiada"
+    },
+    {
+      "id": "p1-48",
+      "chapter": 2,
+      "speaker": "stella",
+      "text": "Ninguém!",
+      "direction": "rápida, inocente demais",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "camera",
+      "props": [
+        {
+          "id": "bolacha",
+          "remove": true
+        }
+      ],
+      "pronunciation": "ninguém!"
+    },
+    {
+      "id": "p2-01",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Oba! O creme, Nini!",
+      "direction": "batendo palminhas",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          }
+        ]
+      },
+      "pronunciation": "oba! O creme, Nini!",
+      "moves": [
+        {
+          "who": "nini",
+          "path": "enter-right"
+        }
+      ],
+      "music": {
+        "track": "sunny-morning"
+      }
+    },
+    {
+      "id": "p2-02",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Pronto, Stella. Tudo em ordem.",
+      "direction": "põe a tigela no balcão",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "other",
+      "props": [
+        {
+          "prop": "bowl-empty",
+          "id": "tigela",
+          "at": {
+            "of": "balcao",
+            "anchor": "top-left"
+          },
+          "colors": {
+            "inside": "#fbf1dc",
+            "light": "#fff8ea"
+          }
+        },
+        {
+          "prop": "spoon",
+          "id": "colher",
+          "at": {
+            "of": "balcao",
+            "anchor": "top-left"
+          },
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "id": "p2-03",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "[toc] [toc]",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "sfx": "table-knock",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-04",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "[Bolacha.] [Leite.] [Creme.] Nessa ordem.",
+      "direction": "aponta cada coisa, como professora",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "content",
+      "beats": [
+        {
+          "point": {
+            "character": "nini",
+            "at": "pacote"
+          }
+        },
+        {
+          "point": {
+            "character": "nini",
+            "at": "copo"
+          }
+        },
+        {
+          "point": {
+            "character": "nini",
+            "at": "tigela"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-05",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Bolacha, leite, creme!",
+      "direction": "aponta junto, mais rápido",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
+      "point": {
+        "character": "stella",
+        "at": "pacote"
+      }
+    },
+    {
+      "id": "p2-06",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Separei por ordem. E por cor.",
+      "direction": "baixinho, satisfeita",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "camera"
+    },
+    {
+      "id": "p2-07",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Faz de conta que a bolacha era um peixinho.",
+      "direction": "pega uma bolacha, os olhos brilhando",
+      "pose": "neutral",
+      "expression": "excited",
+      "look": "other",
+      "pronunciation": "Faz de conta que a bolacha era um peixinho!",
+      "props": [
+        {
+          "prop": "biscuit",
+          "id": "peixinho",
+          "at": {
+            "of": "stella"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-08",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Um peixinho de bolacha?",
+      "direction": "sobrancelha erguida",
+      "pose": "neutral",
+      "expression": "skeptical",
+      "look": "other",
+      "pronunciation": "Um peixinho, de bolacha?"
+    },
+    {
+      "id": "p2-09",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Tchibum!",
+      "direction": "mergulhando",
+      "pose": "point",
+      "expression": "excited",
+      "look": "content",
+      "sfx": "splash-small",
+      "moves": [
+        {
+          "who": "peixinho",
+          "path": "arc",
+          "to": "copo"
+        }
+      ],
+      "pronunciation": "Tchibúm!"
+    },
+    {
+      "id": "p2-10",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Quanto tempo o peixinho fica aí?",
+      "direction": "de braços cruzados",
+      "pose": "think",
+      "expression": "skeptical",
+      "look": "other"
+    },
+    {
+      "id": "p2-11",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "O bolo vai ser uma torre!",
+      "direction": "a bolacha ainda no leite, olhando para cima, sonhando",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera"
+    },
+    {
+      "id": "p2-12",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Uma torre.",
+      "direction": "sem emoção",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "other"
+    },
+    {
+      "id": "p2-13",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Não, um prédio! Até o teto!",
+      "direction": "cada vez mais alto, o braço bem aberto",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p2-14",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "A gente não tem teto, Stella. Tem toldo.",
+      "direction": "aponta para cima",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "other",
+      "point": {
+        "character": "nini",
+        "at": "sky-center"
+      },
+      "pronunciation": "A gente não tem teto, Stella, tem toldo."
+    },
+    {
+      "id": "p2-15",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Até o céu! Não, até a lua!",
+      "direction": "sonhando mais alto ainda",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "camera"
+    },
+    {
+      "id": "p2-16",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Stella. O peixinho.",
+      "direction": "olha o copo, cada vez mais preocupada",
+      "pose": "point",
+      "expression": "worried",
+      "look": "other",
+      "point": {
+        "character": "nini",
+        "at": "copo"
+      }
+    },
+    {
+      "id": "p2-17",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "a Stella tira a bolacha e ela cai em pedaços",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "sfx": "plop-soft",
+      "props": [
+        {
+          "id": "peixinho",
+          "remove": true
+        },
+        {
+          "prop": "biscuit-crumbs",
+          "id": "sopa",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ],
+      "expression": "surprised",
+      "look": "content"
+    },
+    {
+      "id": "p2-18",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Ué! Cadê o peixinho?",
+      "direction": "olhando a mão vazia, surpresa",
+      "pose": "shrug",
+      "expression": "surprised",
+      "look": "other",
+      "pronunciation": "Ué. Cadê o peixinho?"
+    },
+    {
+      "id": "p2-19",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Virou sopa de bolacha.",
+      "direction": "seca, olhando o copo",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "content"
+    },
+    {
+      "id": "p2-20",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Ele nadou demais.",
+      "direction": "inclina a cabeça para os pedacinhos",
+      "pose": "head-tilt",
+      "expression": "confused",
+      "look": "content",
+      "pronunciation": "Ele nadou demais!"
+    },
+    {
+      "id": "p2-21",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Peixinho de bolacha não sabe nadar.",
+      "direction": "seca",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "camera"
+    },
+    {
+      "id": "p2-22",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "a Stella olha o copo, olha o pacote e pensa",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "pose": "think",
+      "expression": "thinking",
+      "look": "content"
+    },
+    {
+      "id": "p2-23",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "De novo. Mas agora rapidinho.",
+      "direction": "pega outra bolacha, decidida",
+      "pose": "neutral",
+      "expression": "excited",
+      "look": "other",
+      "props": [
+        {
+          "id": "sopa",
+          "remove": true
+        },
+        {
+          "prop": "biscuit",
+          "id": "peixinho2",
+          "at": {
+            "of": "stella"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-24",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Rapidinho quanto?",
+      "direction": "desconfiada",
+      "pose": "neutral",
+      "expression": "skeptical",
+      "look": "other"
+    },
+    {
+      "id": "p2-25",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "[Tchibum,] [sai!]",
+      "direction": "rápida, como um mergulho de verdade",
+      "pose": "neutral",
+      "expression": "excited",
+      "look": "content",
+      "sfx": "splash-tiny",
+      "pronunciation": "[Tchibum,] [sai!]",
+      "beats": [
+        {
+          "moves": [
+            {
+              "who": "peixinho2",
+              "path": "arc",
+              "to": "copo"
+            }
+          ]
+        },
+        {
+          "hold": {
+            "character": "stella",
+            "prop": "peixinho2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-26",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "E aí?",
+      "direction": "debruça para olhar",
+      "pose": "neutral",
+      "expression": "thinking",
+      "look": "other"
+    },
+    {
+      "id": "p2-27",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Ficou durinha! Olha!",
+      "direction": "mostra a bolacha, os olhos arregalados",
+      "pose": "neutral",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p2-28",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Aprovada. A primeira bolacha aprovada da padaria.",
+      "direction": "aperta a bolacha com um dedo, voz de fiscal",
+      "pose": "point",
+      "expression": "proud",
+      "look": "other",
+      "point": {
+        "character": "nini",
+        "at": "peixinho2"
+      },
+      "pronunciation": "Aprovada! A primeira bolacha aprovada da padaria."
+    },
+    {
+      "id": "p2-29",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Deixa eu fazer uma.",
+      "direction": "pega uma bolacha, séria",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "other",
+      "props": [
+        {
+          "id": "peixinho2",
+          "remove": true
+        },
+        {
+          "prop": "biscuit",
+          "id": "peixinho3",
+          "at": {
+            "of": "nini"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-30",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Vai, Nini! Rapidinho!",
+      "direction": "animada, torcendo",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p2-31",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "a Nini mergulha a bolacha bem devagar",
+      "performedBy": {
+        "silence": 0.6
+      },
+      "moves": [
+        {
+          "who": "peixinho3",
+          "path": "arc",
+          "to": "copo"
+        }
+      ],
+      "sfx": "splash-small",
+      "expression": "thinking",
+      "look": "content"
+    },
+    {
+      "id": "p2-32",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Um, dois, três, quatro.",
+      "direction": "contando devagar, caprichosa, sem ouvir a Stella",
+      "pose": "neutral",
+      "expression": "thinking",
+      "look": "content",
+      "pronunciation": "um, dois, três, quatro."
+    },
+    {
+      "id": "p2-33",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Sai, sai, sai!",
+      "direction": "aflita, dando pulinhos",
+      "pose": "celebrate",
+      "expression": "worried",
+      "look": "other"
+    },
+    {
+      "id": "p2-34",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "a Nini tira a bolacha e ela se desmancha",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "plop-soft",
+      "props": [
+        {
+          "id": "peixinho3",
+          "remove": true
+        },
+        {
+          "prop": "biscuit-crumbs",
+          "id": "sopa2",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ],
+      "expression": "surprised",
+      "look": "content"
+    },
+    {
+      "id": "p2-35",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Eu contei demais.",
+      "direction": "olha os pedaços, seca",
+      "pose": "neutral",
+      "expression": "embarrassed",
+      "look": "content"
+    },
+    {
+      "id": "p2-36",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "É tchibum, sai! Não é tchibum, fica!",
+      "direction": "rindo junto, mostrando o gesto",
+      "pose": "explain",
+      "expression": "squint-happy",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      },
+      "pronunciation": "É tchibum, sai! Não é tchibum, fica."
+    },
+    {
+      "id": "p2-37",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Tchibum, sai.",
+      "direction": "rápida, resmungando, tentando de novo",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "other",
+      "pronunciation": "Tchibúm, sai.",
+      "music": {
+        "track": "mischief-afoot"
+      },
+      "props": [
+        {
+          "id": "sopa2",
+          "remove": true
+        },
+        {
+          "prop": "biscuit-cake-1",
+          "id": "bolo",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-38",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Creme!",
+      "direction": "espalhando o creme, no ritmo",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other",
+      "pronunciation": "creme!"
+    },
+    {
+      "id": "p2-39",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Tchibum, sai.",
+      "direction": "entrando no ritmo sem querer",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "other",
+      "pronunciation": "Tchibúm, sai.",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-2",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-40",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Creme!",
+      "direction": "mais rápido, se divertindo",
+      "pose": "explain",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p2-41",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Dois andares.",
+      "direction": "quase sorrindo, conta",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "content",
+      "pronunciation": "Dois andares!"
+    },
+    {
+      "id": "p2-42",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Três andares!",
+      "direction": "pulinho",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-3",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-43",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "E nenhuma sopa.",
+      "direction": "conferindo, quase orgulhosa",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "content"
+    },
+    {
+      "id": "p2-44",
+      "chapter": 3,
+      "speaker": "andy",
+      "text": "Um, dois, três, quatro, cinco, dez! [Stella!] O meu bolo tá pronto?",
+      "direction": "contando para esperar, cada vez mais rápido; depois as patas em volta da boca, gritando para a barraca",
+      "pose": "neutral",
+      "expression": "thinking",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "village"
+        },
+        "characters": [
+          {
+            "character": "andy",
+            "position": "center"
+          }
+        ],
+        "props": [
+          {
+            "prop": "bench",
+            "id": "banco",
+            "position": "center",
+            "layer": "behind"
+          },
+          {
+            "prop": "dandelion",
+            "id": "dente",
+            "position": "far-right",
+            "layer": "behind"
+          }
+        ]
+      },
+      "music": {
+        "track": "sunny-morning"
+      },
+      "pronunciation": "um, dois, três, quatro, cinco, dez! [Stella,] o meu bolo tá pronto?",
+      "beats": [
+        {
+          "pose": "hands-on-mouth",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "id": "p2-46",
+      "chapter": 3,
+      "speaker": "stella",
+      "text": "Quase, Andy!",
+      "direction": "gritando de volta",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "tigela",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "colors": {
+              "inside": "#fbf1dc",
+              "light": "#fff8ea"
+            }
+          },
+          {
+            "prop": "spoon",
+            "id": "colher",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "scale": 0.8
+          },
+          {
+            "prop": "biscuit-cake-3",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2-47",
+      "chapter": 3,
+      "speaker": "nini",
+      "text": "Quase é uma palavra muito grande.",
+      "direction": "seca, para si, voltando ao trabalho",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "camera",
+      "pronunciation": "Quase é uma palavra muito grande!"
+    },
+    {
+      "id": "p2-48",
+      "chapter": 3,
+      "speaker": "andy",
+      "text": "uma plumazinha do dente-de-leão chega perto do nariz do Andy e o nariz franze",
+      "performedBy": {
+        "silence": 0.9
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "village"
+        },
+        "characters": [
+          {
+            "character": "andy",
+            "position": "center"
+          }
+        ],
+        "props": [
+          {
+            "prop": "bench",
+            "id": "banco",
+            "position": "center",
+            "layer": "behind"
+          },
+          {
+            "prop": "dandelion",
+            "id": "dente",
+            "position": "far-right",
+            "layer": "behind"
+          },
+          {
+            "prop": "dandelion-fluff-nose",
+            "id": "pluma",
+            "at": {
+              "of": "andy",
+              "anchor": "feet"
+            }
+          }
+        ]
+      },
+      "moves": [
+        {
+          "who": "pluma",
+          "path": "enter-right"
+        }
+      ],
+      "expression": "scrunch",
+      "look": "content"
+    },
+    {
+      "id": "p2-49",
+      "chapter": 3,
+      "speaker": "andy",
+      "text": "Agora não, tá? Eu tô esperando bolo.",
+      "direction": "para o dente-de-leão, cochichando, sério",
+      "pose": "neutral",
+      "expression": "scrunch",
+      "look": "content",
+      "moves": [
+        {
+          "who": "pluma",
+          "path": "exit-right"
+        }
+      ]
+    },
+    {
+      "id": "p2-50",
+      "chapter": 3,
+      "speaker": "andy",
+      "text": "ele escorrega para a outra ponta do banco e a pluma vai embora",
+      "performedBy": {
+        "silence": 2.0
+      },
+      "moves": [
+        {
+          "who": "andy",
+          "path": "points",
+          "points": [
+            {
+              "x": 0.5,
+              "y": 0.76
+            },
+            {
+              "x": 0.34,
+              "y": 0.76
+            }
+          ]
+        }
+      ],
+      "expression": "happy",
+      "look": "camera"
+    },
+    {
+      "id": "p2-51",
+      "chapter": 3,
+      "speaker": "andy",
+      "text": "Eu sou um cliente muito paciente.",
+      "direction": "cruza as patas no colo, muito digno",
+      "pose": "hands-in-pocket",
+      "expression": "proud",
+      "look": "camera"
+    },
+    {
+      "id": "p3-01",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Olha, Nini! Um, dois, três, quatro andares!",
+      "direction": "contando com o dedo, crescendo",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "tigela",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "colors": {
+              "inside": "#fbf1dc",
+              "light": "#fff8ea"
+            }
+          },
+          {
+            "prop": "spoon",
+            "id": "colher",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "scale": 0.8
+          },
+          {
+            "prop": "biscuit-cake-4",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          }
+        ]
+      },
+      "point": {
+        "character": "stella",
+        "at": "bolo"
+      },
+      "music": {
+        "track": "fancy-family"
+      }
+    },
+    {
+      "id": "p3-02",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Nada mal, Stella. Nada mal.",
+      "direction": "impressionada, sem querer admitir",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "other"
+    },
+    {
+      "id": "p3-03",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Já sei!",
+      "direction": "olha a tigela de creme; a ideia chega",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p3-04",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Ih.",
+      "direction": "alarme leve, baixinho",
+      "pose": "neutral",
+      "expression": "worried",
+      "look": "other"
+    },
+    {
+      "id": "p3-05",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Creme é a cola do bolo. Mais cola, mais alto!",
+      "direction": "agarra a tigela, explicando como cientista",
+      "pose": "explain",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p3-06",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Isso não tá na receita.",
+      "direction": "cruza os braços",
+      "pose": "think",
+      "expression": "skeptical",
+      "look": "other"
+    },
+    {
+      "id": "p3-07",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Não tem receita. Tem eu!",
+      "direction": "já erguendo a tigela",
+      "pose": "celebrate",
+      "expression": "proud",
+      "look": "other"
+    },
+    {
+      "id": "p3-08",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Era disso que eu tinha medo.",
+      "direction": "para si, suspirando",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "camera"
+    },
+    {
+      "id": "p3-09",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Stella, espera. É muito creme.",
+      "direction": "estende a mão, tarde demais",
+      "pose": "raise",
+      "expression": "worried",
+      "look": "other",
+      "pronunciation": "Stella, espera! É muito creme!"
+    },
+    {
+      "id": "p3-10",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "a Stella vira a tigela inteira no alto do bolo",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "cream-plop",
+      "props": [
+        {
+          "id": "tigela",
+          "remove": true
+        },
+        {
+          "prop": "bowl-empty",
+          "id": "tigela",
+          "at": {
+            "of": "balcao",
+            "anchor": "top-left"
+          },
+          "colors": {
+            "inside": "#fbf1dc",
+            "light": "#fff8ea"
+          }
+        },
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-sloppy",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ],
+      "expression": "excited",
+      "look": "content"
+    },
+    {
+      "id": "p3-11",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "E mais uma bolacha!",
+      "direction": "orgulhosa, pondo mais uma bolacha em cima",
+      "pose": "raise",
+      "expression": "proud",
+      "look": "content",
+      "props": [
+        {
+          "prop": "biscuit",
+          "id": "bolacha5",
+          "at": {
+            "of": "bolo",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3-12",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "a bolacha de cima escorrega de lado, devagar",
+      "performedBy": {
+        "silence": 1.2
+      },
+      "sfx": "slide-whistle",
+      "moves": [
+        {
+          "who": "bolacha5",
+          "path": "arc",
+          "to": "copo",
+          "duration": 3.4,
+          "easing": "soft"
+        }
+      ],
+      "expression": "surprised",
+      "look": "content"
+    },
+    {
+      "id": "p3-13",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Ela tá indo embora.",
+      "direction": "olhando a bolacha, sem se mexer",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "content",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-slide",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3-14",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Volta, bolacha! Volta!",
+      "direction": "corre atrás com as mãos",
+      "pose": "reach-up",
+      "expression": "worried",
+      "look": "content"
+    },
+    {
+      "id": "p3-15",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "a bolacha voa um palmo e cai no copo, respinga no avental",
+      "performedBy": {
+        "silence": 0.6
+      },
+      "sfx": "splash-big",
+      "expression": "surprised",
+      "look": "content"
+    },
+    {
+      "id": "p3-16",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "as duas olham o avental",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "props": [
+        {
+          "id": "bolacha5",
+          "remove": true
+        }
+      ],
+      "expression": "surprised",
+      "look": "content",
+      "reaction": {
+        "expression": "surprised",
+        "look": "content"
+      }
+    },
+    {
+      "id": "p3-17",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Meu avental tomou leite.",
+      "direction": "olha o avental, seca, sem raiva",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "content"
+    },
+    {
+      "id": "p3-18",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Desculpa, Nini!",
+      "direction": "mãos na boca, segurando o riso",
+      "pose": "hands-on-mouth",
+      "expression": "squint-happy",
+      "look": "other",
+      "pronunciation": "desculpa, Nini!"
+    },
+    {
+      "id": "p3-19",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Tudo bem. Ele tava com sede.",
+      "direction": "dá de ombros, quase sorrindo",
+      "pose": "shrug",
+      "expression": "squint-happy",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      }
+    },
+    {
+      "id": "p3-20",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "as duas riem juntas",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "expression": "squint-happy",
+      "reaction": {
+        "expression": "squint-happy"
+      }
+    },
+    {
+      "id": "p3-21",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Virou um escorregador!",
+      "direction": "olha o creme escorrido; os olhos brilham",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
+      "point": {
+        "character": "stella",
+        "at": "bolo"
+      },
+      "pronunciation": "Virou um escorregador."
+    },
+    {
+      "id": "p3-22",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Um escorregador de bolacha.",
+      "direction": "seca",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "other",
+      "pronunciation": "Um escorregador de bolacha!"
+    },
+    {
+      "id": "p3-23",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Faz de conta que era uma criança. [Uiii!]",
+      "direction": "acompanhando o pedacinho com o dedo",
+      "pose": "point",
+      "expression": "excited",
+      "look": "other",
+      "pronunciation": "Faz de conta que era uma criança. [Uii!]",
+      "props": [
+        {
+          "prop": "biscuit",
+          "id": "pedacinho",
+          "at": {
+            "of": "bolo",
+            "anchor": "top"
+          },
+          "scale": 0.5
+        }
+      ],
+      "beats": [
+        {
+          "moves": [
+            {
+              "who": "pedacinho",
+              "path": "arc",
+              "to": "copo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3-24",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "plic",
+      "performedBy": {
+        "silence": 0.5
+      },
+      "sfx": "drip",
+      "props": [
+        {
+          "id": "pedacinho",
+          "remove": true
+        }
+      ],
+      "look": "content"
+    },
+    {
+      "id": "p3-25",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "E caiu na piscina de leite.",
+      "direction": "assistindo, seca",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "content"
+    },
+    {
+      "id": "p3-26",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Foram nadar de novo.",
+      "direction": "mostrando a colher, surpresa",
+      "pose": "raise",
+      "expression": "surprised",
+      "look": "other",
+      "pronunciation": "Foram nadar, de novo."
+    },
+    {
+      "id": "p3-27",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Essas vão pra sopa.",
+      "direction": "seca",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "camera"
+    },
+    {
+      "id": "p3-28",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "a Stella olha a tigela, olha o bolo e pensa",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "pose": "think",
+      "expression": "thinking",
+      "look": "content"
+    },
+    {
+      "id": "p3-29",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Então agora vai pouquinho.",
+      "direction": "tira o creme a mais com a colher, decidida",
+      "pose": "explain",
+      "expression": "thinking",
+      "look": "other",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-4",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ],
+      "pronunciation": "Então, agora vai pouquinho."
+    },
+    {
+      "id": "p3-30",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Tchibum, sai.",
+      "direction": "passa uma bolacha, entrando no ritmo",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "other",
+      "pronunciation": "Tchibúm, sai.",
+      "music": {
+        "track": "mischief-afoot"
+      }
+    },
+    {
+      "id": "p3-31",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Pouquinho. Pouquinho.",
+      "direction": "passa uma camada fininha, cantarolando",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other",
+      "pronunciation": "pouquinho. Pouquinho."
+    },
+    {
+      "id": "p3-32",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Tchibum, sai.",
+      "direction": "no ritmo",
+      "pose": "point",
+      "expression": "neutral",
+      "look": "other",
+      "pronunciation": "Tchibúm, sai."
+    },
+    {
+      "id": "p3-33",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Pouquinho.",
+      "direction": "no ritmo",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p3-34",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Cinco!",
+      "direction": "contando, animada",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "other",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-5",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3-35",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Seis.",
+      "direction": "contando, séria",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "other",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-6",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3-36",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Sete andares!",
+      "direction": "braços para cima",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-7",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3-37",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Mais alto que o copo. E que a tigela.",
+      "direction": "mede o bolo com os olhos, com um pouco de orgulho",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "content"
+    },
+    {
+      "id": "p3-38",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "E que a minha bolsa!",
+      "direction": "pulando",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other"
+    },
+    {
+      "id": "p3-39",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "[toc] [toc] [toc] [toc]",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "table-knock",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "bolo"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        },
+        {
+          "open": {
+            "prop": "bolo",
+            "closed": true
+          }
+        }
+      ],
+      "music": {
+        "track": "fancy-family"
+      }
+    },
+    {
+      "id": "p3-40",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Ouviu? A mesa tá com soluço.",
+      "direction": "para, escutando, curiosa",
+      "pose": "neutral",
+      "expression": "confused",
+      "look": "content"
+    },
+    {
+      "id": "p3-41",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Mesa não tem soluço, Stella.",
+      "direction": "sem olhar, ocupada",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "content"
+    },
+    {
+      "id": "p3-42",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Tá bom.",
+      "direction": "dá de ombros, volta ao bolo",
+      "pose": "shrug",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p3-43",
+      "chapter": 4,
+      "speaker": "andy",
+      "text": "Um, dois, dez! Stella! O meu bolo tá pronto?",
+      "direction": "de longe, rapidíssimo",
+      "pose": "hands-on-mouth",
+      "expression": "happy",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "village"
+        },
+        "characters": [
+          {
+            "character": "andy",
+            "position": "center"
+          }
+        ],
+        "props": [
+          {
+            "prop": "bench",
+            "id": "banco",
+            "position": "center",
+            "layer": "behind"
+          },
+          {
+            "prop": "dandelion",
+            "id": "dente",
+            "position": "far-right",
+            "layer": "behind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3-44",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Quase, Andy!",
+      "direction": "em coro com a Nini, gritando",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera",
+      "reaction": {
+        "pose": "raise",
+        "expression": "excited",
+        "look": "camera"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "tigela",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "colors": {
+              "inside": "#fbf1dc",
+              "light": "#fff8ea"
+            }
+          },
+          {
+            "prop": "spoon",
+            "id": "colher",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "scale": 0.8
+          },
+          {
+            "prop": "biscuit-cake-7",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3-45",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "a Nini olha o bolo de lado",
+      "performedBy": {
+        "silence": 0.6
+      },
+      "expression": "skeptical",
+      "look": "content"
+    },
+    {
+      "id": "p3-46",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Ele tá um pouquinho torto.",
+      "direction": "olha o bolo de lado, aperta os olhos",
+      "pose": "neutral",
+      "expression": "skeptical",
+      "look": "content"
+    },
+    {
+      "id": "p3-47",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "Daqui tá reto.",
+      "direction": "contente com a solução, a cabeça inclinada",
+      "pose": "head-tilt",
+      "expression": "happy",
+      "look": "content",
+      "pronunciation": "Daqui tá reto!"
+    },
+    {
+      "id": "p3-48",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "E daqui tá mais torto.",
+      "direction": "seca, inclinando a cabeça para o outro lado",
+      "pose": "head-tilt",
+      "expression": "skeptical",
+      "look": "content"
+    },
+    {
+      "id": "p3-49",
+      "chapter": 4,
+      "speaker": "nini",
+      "text": "Bolo de padaria séria é reto. [Vou] buscar a régua.",
+      "direction": "endireita as costas, firme",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "other",
+      "beats": [
+        {
+          "moves": [
+            {
+              "who": "nini",
+              "path": "exit-right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3-50",
+      "chapter": 4,
+      "speaker": "stella",
+      "text": "a Nini sai e a Stella fica olhando o bolo, a cabeça inclinada",
+      "performedBy": {
+        "silence": 1.4
+      },
+      "pose": "head-tilt",
+      "expression": "thinking",
+      "look": "content"
+    },
+    {
+      "id": "p4-01",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Mais um andar, rapidinho. Antes da Nini voltar com a régua.",
+      "direction": "sussurrando para o bolo, na ponta dos pés",
+      "pose": "reach-up",
+      "expression": "excited",
+      "look": "content",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "tigela",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-left"
+            },
+            "colors": {
+              "inside": "#fbf1dc",
+              "light": "#fff8ea"
+            }
+          },
+          {
+            "prop": "biscuit-cake-8",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          }
+        ],
+        "camera": {
+          "type": "still"
+        }
+      },
+      "music": {
+        "track": "pajama-mischief"
+      }
+    },
+    {
+      "id": "p4-02",
+      "chapter": 5,
+      "speaker": "nini",
+      "text": "Stella? Ninguém mexe no bolo sem mim, hein!",
+      "direction": "fora de cena, de dentro da barraca",
+      "pronunciation": "Stella? Ninguém mexe no bolo sem mim, hein."
+    },
+    {
+      "id": "p4-03",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Ninguém tá mexendo, [Nini!]",
+      "direction": "pondo mais uma bolacha, na ponta dos pés",
+      "pose": "reach-up",
+      "expression": "embarrassed",
+      "look": "camera",
+      "beats": [
+        {
+          "props": [
+            {
+              "id": "bolo",
+              "remove": true
+            },
+            {
+              "id": "bolo",
+              "prop": "biscuit-cake-9",
+              "at": {
+                "of": "balcao",
+                "anchor": "top"
+              }
+            }
+          ]
+        }
+      ],
+      "pronunciation": "Ninguém tá mexendo, [Nini.]"
+    },
+    {
+      "id": "p4-04",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "o bolo balança um tiquinho e ela segura a respiração",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "pose": "hands-on-mouth",
+      "expression": "worried",
+      "look": "content"
+    },
+    {
+      "id": "p4-05",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Nove andares. Fica paradinho, tá? O cliente tá chegando.",
+      "direction": "soltando o ar, para o bolo, carinhosa",
+      "pose": "neutral",
+      "expression": "squint-happy",
+      "look": "content",
+      "pronunciation": "Nove andares. Fica paradinho, tá? O cliente tá chegando!"
+    },
+    {
+      "id": "p4-06",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Stella? Desculpa. O meu bolo já tá pronto?",
+      "direction": "espiando, tímido",
+      "pose": "hands-in-pocket",
+      "expression": "embarrassed",
+      "look": "other",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "andy",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "biscuit-cake-9",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          }
+        ]
+      },
+      "moves": [
+        {
+          "who": "andy",
+          "path": "enter-right"
+        }
+      ]
+    },
+    {
+      "id": "p4-07",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Ta-rã, Andy! Olha só!",
+      "direction": "orgulhosa, apresentando o bolo, a voz subindo",
+      "pose": "celebrate",
+      "expression": "proud",
+      "look": "other",
+      "reaction": {
+        "expression": "surprised",
+        "look": "content"
+      },
+      "pronunciation": "Tarã, Andy! Olha só."
+    },
+    {
+      "id": "p4-08",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Uau. Muuuito alto.",
+      "direction": "olhos enormes, olhando para cima",
+      "pose": "neutral",
+      "expression": "surprised",
+      "look": "content",
+      "pronunciation": "Uau! Muito alto."
+    },
+    {
+      "id": "p4-09",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Eu pedi até aqui.",
+      "direction": "na ponta dos pés, comparando, surpreso",
+      "pose": "reach-up",
+      "expression": "surprised",
+      "look": "content"
+    },
+    {
+      "id": "p4-10",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Eu fiz mais alto do que você pediu!",
+      "direction": "orgulhosa, mãos na cintura",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "other"
+    },
+    {
+      "id": "p4-11",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Ele não tem medo de ser tão alto?",
+      "direction": "olha bem lá para cima, com pena",
+      "pose": "neutral",
+      "expression": "worried",
+      "look": "content"
+    },
+    {
+      "id": "p4-12",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Bolo não tem medo, Andy.",
+      "direction": "rindo",
+      "pose": "neutral",
+      "expression": "squint-happy",
+      "look": "other"
+    },
+    {
+      "id": "p4-13",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Eu teria.",
+      "direction": "baixinho, sincero",
+      "pose": "hands-in-pocket",
+      "expression": "embarrassed",
+      "look": "other"
+    },
+    {
+      "id": "p4-14",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Ele é corajoso.",
+      "direction": "olha o bolo, um segundo de dúvida; depois firme",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "content",
+      "pronunciation": "Ele é corajoso!"
+    },
+    {
+      "id": "p4-15",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "E ele tá meio torto.",
+      "direction": "inclina a cabeça, preocupado",
+      "pose": "head-tilt",
+      "expression": "worried",
+      "look": "content",
+      "props": [
+        {
+          "prop": "dandelion-fluff-nose",
+          "id": "pluma",
+          "at": {
+            "of": "andy",
+            "anchor": "feet"
+          }
+        }
+      ],
+      "moves": [
+        {
+          "who": "pluma",
+          "path": "enter-right"
+        }
+      ]
+    },
+    {
+      "id": "p4-16",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Daqui tá reto.",
+      "direction": "inclina a cabeça também",
+      "pose": "head-tilt",
+      "expression": "happy",
+      "look": "content"
+    },
+    {
+      "id": "p4-17",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Ih. Tá vindo um espirro.",
+      "direction": "o nariz coçando, avisando o primeiro degrau",
+      "pose": "neutral",
+      "expression": "scrunch",
+      "look": "camera",
+      "shot": {
+        "type": "close",
+        "who": "andy"
+      }
+    },
+    {
+      "id": "p4-18",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Não! O bolo!",
+      "direction": "olha o bolo, alarmada",
+      "pose": "hands-on-mouth",
+      "expression": "surprised",
+      "look": "content"
+    },
+    {
+      "id": "p4-19",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Tá vindo!",
+      "direction": "segundo degrau, mais aflito, virando o corpo para longe do bolo",
+      "pose": "sneeze-elbow",
+      "expression": "scrunch",
+      "look": "other"
+    },
+    {
+      "id": "p4-20",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Pro outro lado, Andy! Pro outro lado!",
+      "direction": "protegendo o bolo com os braços abertos",
+      "pose": "goalkeeper",
+      "expression": "worried",
+      "look": "other",
+      "reaction": {
+        "pose": "sneeze-elbow",
+        "expression": "scrunch"
+      }
+    },
+    {
+      "id": "p4-21",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "ninguém se mexe e o nariz [desfranze]",
+      "performedBy": {
+        "silence": 1.5
+      },
+      "moves": [
+        {
+          "who": "pluma",
+          "path": "exit-right"
+        }
+      ],
+      "pose": "sneeze-elbow",
+      "expression": "scrunch",
+      "reaction": {
+        "pose": "goalkeeper",
+        "expression": "worried"
+      },
+      "beats": [
+        {
+          "expression": "surprised",
+          "pose": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "p4-22",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Foi embora.",
+      "direction": "surpreso, baixinho",
+      "pose": "neutral",
+      "expression": "surprised",
+      "look": "other"
+    },
+    {
+      "id": "p4-23",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "[toc] [toc]",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "sfx": "table-knock",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ],
+      "pose": "neutral",
+      "expression": "happy"
+    },
+    {
+      "id": "p4-24",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Ufa!",
+      "direction": "solta o ar, aliviada, debruçada no balcão",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other",
+      "pronunciation": "Úfa."
+    },
+    {
+      "id": "p4-25",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Não veio.",
+      "direction": "sorriso sem graça",
+      "pose": "neutral",
+      "expression": "embarrassed",
+      "look": "other"
+    },
+    {
+      "id": "p4-26",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Não veio! Não veio!",
+      "direction": "rindo, aliviada, dá um pulinho",
+      "pose": "celebrate",
+      "expression": "squint-happy",
+      "look": "other",
+      "reaction": {
+        "expression": "happy"
+      }
+    },
+    {
+      "id": "p4-27",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "em silêncio, atrás da Stella, o bolo começa a inclinar devagar",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "sfx": "creak-soft",
+      "open": {
+        "prop": "bolo"
+      },
+      "music": {
+        "track": "gentle-piano"
+      },
+      "expression": "happy",
+      "look": "other",
+      "reaction": {
+        "look": "content",
+        "expression": "worried"
+      }
+    },
+    {
+      "id": "p4-28",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Stella. Ele tá bem?",
+      "direction": "olhando para cima, preocupado",
+      "pose": "neutral",
+      "expression": "worried",
+      "look": "content"
+    },
+    {
+      "id": "p4-29",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Quem tá bem?",
+      "direction": "vira devagar",
+      "pose": "neutral",
+      "expression": "confused",
+      "look": "other"
+    },
+    {
+      "id": "p4-30",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "O bolo. Ele tá deitando.",
+      "direction": "aponta",
+      "pose": "point",
+      "expression": "worried",
+      "look": "other",
+      "point": {
+        "character": "andy",
+        "at": "bolo"
+      },
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-leaning",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4-31",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Acho que ele tá com sono.",
+      "direction": "cochichando, carinhoso",
+      "pose": "neutral",
+      "expression": "worried",
+      "look": "content",
+      "open": {
+        "prop": "bolo"
+      }
+    },
+    {
+      "id": "p4-32",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Não dorme, bolo! Não dorme!",
+      "direction": "corre, as duas mãos estendidas, sem alcançar a tempo",
+      "pose": "reach-up",
+      "expression": "worried",
+      "look": "content"
+    },
+    {
+      "id": "p4-33",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "o bolo se dobra devagar e senta de lado no prato",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "sfx": "plop-soft",
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "id": "bolo",
+          "prop": "biscuit-cake-asleep",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ],
+      "expression": "surprised",
+      "look": "content",
+      "reaction": {
+        "expression": "surprised",
+        "look": "content"
+      }
+    },
+    {
+      "id": "p4-34",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "os dois olham o montinho",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "expression": "sad",
+      "look": "content",
+      "reaction": {
+        "expression": "sad",
+        "look": "content"
+      }
+    },
+    {
+      "id": "p4-35",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Dormiu.",
+      "direction": "baixinho, olhando o montinho",
+      "pose": "neutral",
+      "expression": "sad",
+      "look": "content"
+    },
+    {
+      "id": "p4-36",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Acorda, bolo! Acorda!",
+      "direction": "cutuca o montinho com um dedo, aflita",
+      "pose": "point",
+      "expression": "worried",
+      "look": "content",
+      "point": {
+        "character": "stella",
+        "at": "bolo"
+      }
+    },
+    {
+      "id": "p4-37",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "o montinho afunda mais um pouco",
+      "performedBy": {
+        "silence": 0.6
+      },
+      "sfx": "plop-tiny",
+      "expression": "sad",
+      "look": "content"
+    },
+    {
+      "id": "p4-38",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Deixa ele dormir.",
+      "direction": "cochichando, com pena",
+      "pose": "neutral",
+      "expression": "sad",
+      "look": "content"
+    },
+    {
+      "id": "p4-39",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "pausa",
+      "performedBy": {
+        "silence": 0.6
+      },
+      "expression": "sad",
+      "look": "content"
+    },
+    {
+      "id": "p4-40",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Andy! Foi o seu espirro!",
+      "direction": "vira para o Andy e aponta, na pressa",
+      "pose": "point",
+      "expression": "angry",
+      "look": "other",
+      "point": {
+        "character": "stella",
+        "at": "andy"
+      },
+      "pronunciation": "Andy, foi o seu espirro!"
+    },
+    {
+      "id": "p4-41",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Mas eu nem espirrei.",
+      "direction": "as patas para cima, magoado e manso",
+      "pose": "shrug",
+      "expression": "sad",
+      "look": "other",
+      "pronunciation": "mas eu nem espirrei."
+    },
+    {
+      "id": "p4-42",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Eu virei pro outro lado. Lembra?",
+      "direction": "mostra para onde se virou",
+      "pose": "point",
+      "expression": "sad",
+      "look": "other",
+      "point": {
+        "character": "andy",
+        "at": "far-right"
+      }
+    },
+    {
+      "id": "p4-43",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "a Stella olha o Andy, olha o bolo; o sorriso dela some",
+      "performedBy": {
+        "silence": 1.2
+      },
+      "expression": "sad",
+      "look": "content"
+    },
+    {
+      "id": "p4-44",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "É mesmo. Desculpa, Andy. Não foi você.",
+      "direction": "baixinho, sincera, sem drama",
+      "pose": "neutral",
+      "expression": "embarrassed",
+      "look": "other"
+    },
+    {
+      "id": "p4-45",
+      "chapter": 5,
+      "speaker": "andy",
+      "text": "Tá bom. Desculpo.",
+      "direction": "abaixa as patas, um sorrisinho",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other",
+      "pronunciation": "Tá bom! Desculpo."
+    },
+    {
+      "id": "p4-46",
+      "chapter": 5,
+      "speaker": "stella",
+      "text": "Então foi o quê?",
+      "direction": "intrigada, a pergunta no ar",
+      "pose": "think",
+      "expression": "thinking",
+      "look": "content",
+      "reaction": {
+        "expression": "thinking",
+        "look": "content"
+      }
+    },
+    {
+      "id": "p5-01",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "a Stella e o Andy olham o montinho",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "andy",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "biscuit-cake-asleep",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          },
+          {
+            "prop": "cherry",
+            "id": "cereja",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.9
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "potinho",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.55
+          }
+        ]
+      },
+      "music": {
+        "track": "gentle-piano"
+      },
+      "expression": "thinking",
+      "look": "content",
+      "reaction": {
+        "expression": "thinking",
+        "look": "content"
+      }
+    },
+    {
+      "id": "p5-02",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Por que o bolo caiu, Andy?",
+      "direction": "pensativa, olhando o montinho",
+      "pose": "think",
+      "expression": "thinking",
+      "look": "content",
+      "pronunciation": "Por que o bolo caiu, Andy?!"
+    },
+    {
+      "id": "p5-03",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Ele tava com sono, Stella?",
+      "direction": "sério, pensando",
+      "pose": "neutral",
+      "expression": "thinking",
+      "look": "other"
+    },
+    {
+      "id": "p5-04",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "[toc] [toc]",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "sfx": "table-knock",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ],
+      "pose": "point",
+      "look": "content",
+      "expression": "thinking"
+    },
+    {
+      "id": "p5-05",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Ué. [Toc,] [toc.]",
+      "direction": "surpresa, escutando, apoiando a mão de novo, de propósito",
+      "pose": "point",
+      "expression": "surprised",
+      "look": "content",
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          },
+          "sfx": "table-knock"
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-06",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Parece soluço.",
+      "direction": "inclina a orelha, escutando",
+      "pose": "head-tilt",
+      "expression": "thinking",
+      "look": "content"
+    },
+    {
+      "id": "p5-07",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "A mesa tem soluço! Foi a mesa!",
+      "direction": "os olhos se abrindo",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "music": {
+        "track": "magic-cauldron"
+      }
+    },
+    {
+      "id": "p5-08",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Essa perna é curtinha.",
+      "direction": "agachada, apontando",
+      "pose": "point",
+      "expression": "thinking",
+      "look": "content",
+      "point": {
+        "character": "stella",
+        "at": "balcao"
+      },
+      "pronunciation": "essa perna é curtinha."
+    },
+    {
+      "id": "p5-09",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Coitada. Ela não alcança o chão.",
+      "direction": "agachado do outro lado, com pena",
+      "pose": "neutral",
+      "expression": "worried",
+      "look": "content"
+    },
+    {
+      "id": "p5-10",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Já sei! Uma coisa embaixo!",
+      "direction": "a ideia chegando",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "other",
+      "pronunciation": "Já sei. Uma coisa embaixo!"
+    },
+    {
+      "id": "p5-11",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "põe a presilha e [empurra] o [balcão]",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "sfx": "table-knock",
+      "props": [
+        {
+          "prop": "flower-clip",
+          "id": "calco",
+          "at": {
+            "of": "balcao",
+            "anchor": "short-leg"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          }
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ],
+      "look": "content",
+      "expression": "thinking"
+    },
+    {
+      "id": "p5-12",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Fina demais.",
+      "direction": "balança a cabeça",
+      "pose": "neutral",
+      "expression": "thinking",
+      "look": "content",
+      "pronunciation": "fina demais."
+    },
+    {
+      "id": "p5-13",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "põe a borracha e [empurra] o [balcão]",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "sfx": "boing",
+      "props": [
+        {
+          "id": "calco",
+          "remove": true
+        },
+        {
+          "prop": "bee-eraser",
+          "id": "calco2",
+          "at": {
+            "of": "balcao",
+            "anchor": "short-leg"
+          }
+        }
+      ],
+      "beats": [
+        {
+          "open": {
+            "prop": "balcao"
+          },
+          "sfx": "table-knock"
+        },
+        {
+          "open": {
+            "prop": "balcao",
+            "closed": true
+          }
+        }
+      ],
+      "look": "content",
+      "expression": "thinking"
+    },
+    {
+      "id": "p5-14",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Mole demais.",
+      "direction": "franze o nariz",
+      "pose": "neutral",
+      "expression": "scrunch",
+      "look": "content",
+      "pronunciation": "mole demais."
+    },
+    {
+      "id": "p5-15",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Andy, você tem uma coisa chata?",
+      "direction": "vira para o Andy, sem levantar",
+      "pose": "neutral",
+      "expression": "thinking",
+      "look": "other",
+      "props": [
+        {
+          "id": "calco2",
+          "remove": true
+        }
+      ]
+    },
+    {
+      "id": "p5-16",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Chata de reta!",
+      "direction": "radiante, tirando a pedrinha do bolso",
+      "pose": "neutral",
+      "expression": "excited",
+      "look": "other",
+      "props": [
+        {
+          "prop": "flat-pebble",
+          "id": "pedrinha",
+          "at": {
+            "of": "andy"
+          },
+          "scale": 1.6
+        }
+      ]
+    },
+    {
+      "id": "p5-17",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "ele entrega e ela [encaixa] a pedrinha",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "sfx": "click-fit",
+      "beats": [
+        {
+          "props": [
+            {
+              "id": "pedrinha",
+              "remove": true
+            },
+            {
+              "prop": "flat-pebble",
+              "id": "calco3",
+              "at": {
+                "of": "balcao",
+                "anchor": "short-leg"
+              }
+            }
+          ]
+        }
+      ],
+      "look": "content",
+      "expression": "happy"
+    },
+    {
+      "id": "p5-18",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Passou o soluço!",
+      "direction": "empurra de novo; nada balança",
+      "pose": "celebrate",
+      "expression": "excited",
+      "look": "other",
+      "pronunciation": "Passou, o soluço!"
+    },
+    {
+      "id": "p5-19",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Sarou!",
+      "direction": "bate palminhas",
+      "pose": "celebrate",
+      "expression": "happy",
+      "look": "other",
+      "pronunciation": "Sarou."
+    },
+    {
+      "id": "p5-20",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Eu espero no banco!",
+      "direction": "saindo, feliz",
+      "pose": "wave",
+      "expression": "happy",
+      "look": "other",
+      "moves": [
+        {
+          "who": "andy",
+          "path": "exit-right"
+        }
+      ]
+    },
+    {
+      "id": "p5-21",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "o Andy sai",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "expression": "happy",
+      "look": "content"
+    },
+    {
+      "id": "p5-21b",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Nini!",
+      "direction": "surpresa, vendo a Nini voltar",
+      "pose": "wave",
+      "expression": "surprised",
+      "look": "other",
+      "reaction": {
+        "expression": "happy"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "biscuit-cake-asleep",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          },
+          {
+            "prop": "cherry",
+            "id": "cereja",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.9
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "potinho",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.55
+          },
+          {
+            "prop": "flat-pebble",
+            "id": "calco3",
+            "at": {
+              "of": "balcao",
+              "anchor": "short-leg"
+            }
+          },
+          {
+            "prop": "ruler",
+            "id": "regua",
+            "at": {
+              "of": "nini"
+            }
+          }
+        ]
+      },
+      "moves": [
+        {
+          "who": "nini",
+          "path": "enter-right"
+        }
+      ]
+    },
+    {
+      "id": "p5-22",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Achei a régua!",
+      "direction": "animada, erguendo a régua",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p5-23",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "O que aconteceu aqui?",
+      "direction": "vê o montinho, a animação murchando",
+      "pose": "neutral",
+      "expression": "surprised",
+      "look": "content"
+    },
+    {
+      "id": "p5-24",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Eu fiz alto demais. E a mesa tava com soluço.",
+      "direction": "sem desviar, honesta",
+      "pose": "neutral",
+      "expression": "embarrassed",
+      "look": "other",
+      "pronunciation": "Eu fiz alto demais, e a mesa tava com soluço."
+    },
+    {
+      "id": "p5-25",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Mesa não tem soluço.",
+      "direction": "vai corrigir, com o dedo erguido",
+      "pose": "neutral",
+      "expression": "skeptical",
+      "look": "other"
+    },
+    {
+      "id": "p5-26",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Tá bom. Tinha.",
+      "direction": "resmunga, olhando a pedrinha embaixo da perna",
+      "pose": "neutral",
+      "expression": "embarrassed",
+      "look": "content"
+    },
+    {
+      "id": "p5-27",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Foi a pedrinha do Andy.",
+      "direction": "aponta a pedrinha, orgulhosa do amigo",
+      "pose": "point",
+      "expression": "proud",
+      "look": "other",
+      "point": {
+        "character": "stella",
+        "at": "calco3"
+      }
+    },
+    {
+      "id": "p5-28",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "a Nini deita a régua no balcão e confere com um olho fechado",
+      "performedBy": {
+        "silence": 0.8
+      },
+      "look": "content",
+      "expression": "skeptical",
+      "props": [
+        {
+          "id": "regua",
+          "at": {
+            "of": "balcao",
+            "anchor": "top-left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-29",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Agora a mesa tá reta.",
+      "direction": "conferindo, séria",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "content"
+    },
+    {
+      "id": "p5-30",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Ainda tem bolacha, Nini?",
+      "direction": "sacode o pacote",
+      "pose": "raise",
+      "expression": "thinking",
+      "look": "other"
+    },
+    {
+      "id": "p5-31",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Tem.",
+      "direction": "espia o pacote",
+      "pose": "neutral",
+      "expression": "neutral",
+      "look": "content",
+      "pronunciation": "Tem!"
+    },
+    {
+      "id": "p5-32",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Então de novo. Devagar.",
+      "direction": "calma, decidida",
+      "pose": "explain",
+      "expression": "proud",
+      "look": "other",
+      "pronunciation": "Então, de novo. Devagar."
+    },
+    {
+      "id": "p5-33",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Você? Devagar?",
+      "direction": "sobrancelha erguida",
+      "pose": "neutral",
+      "expression": "skeptical",
+      "look": "other",
+      "reaction": {
+        "expression": "squint-happy"
+      },
+      "pronunciation": "você? Devagar?"
+    },
+    {
+      "id": "p5-34",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Tchibum, sai.",
+      "direction": "mergulha, tranquila",
+      "pose": "point",
+      "expression": "happy",
+      "look": "other",
+      "pronunciation": "Tchibúm, sai.",
+      "music": {
+        "track": "everyday-life"
+      },
+      "props": [
+        {
+          "id": "bolo",
+          "remove": true
+        },
+        {
+          "prop": "biscuit-cake-1",
+          "id": "bolo2",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-35",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Pouquinho.",
+      "direction": "passa a colher",
+      "pose": "point",
+      "expression": "happy",
+      "look": "other"
+    },
+    {
+      "id": "p5-36",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Pouquinho.",
+      "direction": "passa o creme fininho",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other",
+      "props": [
+        {
+          "id": "bolo2",
+          "remove": true
+        },
+        {
+          "id": "bolo2",
+          "prop": "biscuit-cake-2",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-37",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Tchibum.",
+      "direction": "no ritmo",
+      "pose": "point",
+      "expression": "happy",
+      "look": "other",
+      "pronunciation": "Tchibúm.",
+      "props": [
+        {
+          "id": "bolo2",
+          "remove": true
+        },
+        {
+          "id": "bolo2",
+          "prop": "biscuit-cake-3",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-38",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Sai.",
+      "direction": "no ritmo",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "other",
+      "props": [
+        {
+          "id": "bolo2",
+          "remove": true
+        },
+        {
+          "id": "bolo2",
+          "prop": "biscuit-cake-4",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-39",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Cinco andares.",
+      "direction": "conta, baixinho",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "content",
+      "props": [
+        {
+          "id": "bolo2",
+          "remove": true
+        },
+        {
+          "id": "bolo2",
+          "prop": "biscuit-cake-5",
+          "at": {
+            "of": "balcao",
+            "anchor": "top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-40",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Andy! Alto quanto?",
+      "direction": "para; vira para fora e grita",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera",
+      "pronunciation": "Andy, alto quanto?"
+    },
+    {
+      "id": "p5-41",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Assim!",
+      "direction": "de longe, na ponta dos pés, esticando a pata",
+      "pose": "reach-up",
+      "expression": "excited",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "village"
+        },
+        "characters": [
+          {
+            "character": "andy",
+            "position": "center"
+          }
+        ],
+        "props": [
+          {
+            "prop": "bench",
+            "id": "banco",
+            "position": "center",
+            "layer": "behind"
+          },
+          {
+            "prop": "dandelion",
+            "id": "dente",
+            "position": "far-right",
+            "layer": "behind"
+          }
+        ]
+      },
+      "pronunciation": "assim!"
+    },
+    {
+      "id": "p5-42",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Então parou.",
+      "direction": "a mão parada na altura da pata do Andy, o alto do bolo encosta nela",
+      "pose": "reach-up",
+      "expression": "proud",
+      "look": "content",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "cherry",
+            "id": "cereja",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.9
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "potinho",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.55
+          },
+          {
+            "prop": "flat-pebble",
+            "id": "calco3",
+            "at": {
+              "of": "balcao",
+              "anchor": "short-leg"
+            }
+          },
+          {
+            "prop": "biscuit-cake-6",
+            "id": "bolo2",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "p5-43",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Parou? Você parou?",
+      "direction": "surpresa de verdade",
+      "pose": "neutral",
+      "expression": "surprised",
+      "look": "other"
+    },
+    {
+      "id": "p5-44",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Parei.",
+      "direction": "orgulhosa",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "other",
+      "pronunciation": "parei."
+    },
+    {
+      "id": "p5-45",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Bolo de padaria é reto. Esse tá um pouquinho torto.",
+      "direction": "aperta os olhos para o bolo",
+      "pose": "neutral",
+      "expression": "skeptical",
+      "look": "content"
+    },
+    {
+      "id": "p5-46",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "para no ar e ela [inclina] a cabeça",
+      "performedBy": {
+        "silence": 1.2
+      },
+      "pose": "point",
+      "expression": "thinking",
+      "look": "content",
+      "beats": [
+        {
+          "pose": "head-tilt",
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "id": "p5-47",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Daqui tá reto.",
+      "direction": "a cabeça inclinada, sorrindo",
+      "pose": "head-tilt",
+      "expression": "squint-happy",
+      "look": "content"
+    },
+    {
+      "id": "p5-48",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "A régua já trabalhou demais hoje.",
+      "direction": "suspira; põe a régua debaixo do braço",
+      "pose": "neutral",
+      "expression": "squint-happy",
+      "look": "camera",
+      "props": [
+        {
+          "prop": "ruler",
+          "id": "regua",
+          "at": {
+            "of": "nini"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-49",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "a Nini sai com a régua",
+      "performedBy": {
+        "silence": 0.7
+      },
+      "moves": [
+        {
+          "who": "nini",
+          "path": "exit-right"
+        }
+      ],
+      "expression": "happy"
+    },
+    {
+      "id": "p5-50",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Andy! Seu bolo!",
+      "direction": "voz de loja, a voz subindo",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "camera",
+      "pronunciation": "Andy, seu bolo!"
+    },
+    {
+      "id": "p5-51",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Uau.",
+      "direction": "olhos grandes",
+      "pose": "neutral",
+      "expression": "surprised",
+      "look": "content",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "andy",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "biscuit-pack",
+            "id": "pacote",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "bowl-empty",
+            "id": "potinho",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.55
+          },
+          {
+            "prop": "cherry",
+            "id": "cereja",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            },
+            "scale": 0.9
+          },
+          {
+            "prop": "flat-pebble",
+            "id": "calco3",
+            "at": {
+              "of": "balcao",
+              "anchor": "short-leg"
+            }
+          },
+          {
+            "prop": "biscuit-cake-6",
+            "id": "bolo2",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          }
+        ]
+      },
+      "music": {
+        "track": "sunny-morning"
+      },
+      "moves": [
+        {
+          "who": "andy",
+          "path": "enter-right"
+        }
+      ]
+    },
+    {
+      "id": "p5-52",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "E a sua cereja.",
+      "direction": "pegando a cereja do potinho",
+      "pose": "neutral",
+      "expression": "happy",
+      "look": "other",
+      "hold": {
+        "character": "stella",
+        "prop": "cereja"
+      },
+      "pronunciation": "e a sua cereja."
+    },
+    {
+      "id": "p5-53",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "a Stella põe a cereja em cima; ela rola um tiquinho pela ladeira de creme e para",
+      "performedBy": {
+        "silence": 1.0
+      },
+      "sfx": "roll-small",
+      "props": [
+        {
+          "id": "cereja",
+          "remove": true
+        },
+        {
+          "prop": "cherry",
+          "id": "cereja",
+          "at": {
+            "of": "bolo2",
+            "anchor": "top"
+          }
+        }
+      ],
+      "look": "content",
+      "expression": "happy"
+    },
+    {
+      "id": "p5-54",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "pausa",
+      "performedBy": {
+        "silence": 0.6
+      },
+      "look": "content",
+      "expression": "thinking"
+    },
+    {
+      "id": "p5-55",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Pra mim tá reto.",
+      "direction": "muito sério, a cabeça inclinada como o bolo",
+      "pose": "head-tilt",
+      "expression": "neutral",
+      "look": "content"
+    },
+    {
+      "id": "p5-56",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Pra mim também!",
+      "direction": "alegre, a cabeça inclinada igual",
+      "pose": "head-tilt",
+      "expression": "squint-happy",
+      "look": "other",
+      "reaction": {
+        "pose": "head-tilt"
+      }
+    },
+    {
+      "id": "p5-57",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Vocês tão com a cabeça torta?",
+      "direction": "fora de cena, desconfiada"
+    },
+    {
+      "id": "p5-58",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Tô!",
+      "direction": "em coro com o Andy",
+      "pose": "celebrate",
+      "expression": "squint-happy",
+      "look": "other",
+      "reaction": {
+        "pose": "celebrate",
+        "expression": "squint-happy"
+      },
+      "pronunciation": "Tô."
+    },
+    {
+      "id": "p5-59",
+      "chapter": 6,
+      "speaker": "nini",
+      "text": "Isso não tava na regra. Agora tá.",
+      "direction": "fora de cena; suspira, resmunga e topa"
+    },
+    {
+      "id": "p5-60",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Quanto é o bolo?",
+      "direction": "tímido, a pata no bolso",
+      "pose": "hands-in-pocket",
+      "expression": "embarrassed",
+      "look": "other",
+      "pronunciation": "quanto é o bolo?"
+    },
+    {
+      "id": "p5-61",
+      "chapter": 6,
+      "speaker": "stella",
+      "text": "Uma folha.",
+      "direction": "pensa; voz de dona de loja",
+      "pose": "explain",
+      "expression": "proud",
+      "look": "other"
+    },
+    {
+      "id": "p5-62",
+      "chapter": 6,
+      "speaker": "andy",
+      "text": "Eu tenho!",
+      "direction": "triunfal, pondo a folha no balcão",
+      "pose": "raise",
+      "expression": "excited",
+      "look": "other",
+      "props": [
+        {
+          "prop": "leaf",
+          "id": "folha",
+          "at": {
+            "of": "balcao",
+            "anchor": "top-left"
+          }
+        }
+      ],
+      "sfx": "pop"
+    },
+    {
+      "id": "c01",
+      "chapter": 7,
+      "speaker": "andy",
+      "text": "E o bolo que dormiu?",
+      "direction": "olha o montinho, curioso",
+      "pose": "point",
+      "expression": "thinking",
+      "look": "other",
+      "point": {
+        "character": "andy",
+        "at": "bolo"
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "andy",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            }
+          },
+          {
+            "prop": "biscuit-cake-6",
+            "id": "bolo2",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          },
+          {
+            "prop": "cherry",
+            "id": "cereja",
+            "at": {
+              "of": "bolo2",
+              "anchor": "top"
+            }
+          },
+          {
+            "prop": "biscuit-cake-asleep",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          }
+        ]
+      },
+      "music": {
+        "track": "hopping-chick"
+      }
+    },
+    {
+      "id": "c02",
+      "chapter": 7,
+      "speaker": "stella",
+      "text": "Esse é da padaria.",
+      "direction": "sorriso maroto",
+      "pose": "neutral",
+      "expression": "squint-happy",
+      "look": "camera"
+    },
+    {
+      "id": "c03",
+      "chapter": 7,
+      "speaker": "nini",
+      "text": "Regra nova: bolo que dormiu, a gente come.",
+      "direction": "mastigando, séria",
+      "pose": "explain",
+      "expression": "neutral",
+      "look": "camera",
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "stella",
+            "position": {
+              "x": 0.22,
+              "y": 0.68
+            }
+          },
+          {
+            "character": "nini",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            }
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-right"
+            }
+          },
+          {
+            "prop": "biscuit-cake-6",
+            "id": "bolo2",
+            "at": {
+              "of": "balcao",
+              "anchor": "top"
+            }
+          },
+          {
+            "prop": "cherry",
+            "id": "cereja",
+            "at": {
+              "of": "bolo2",
+              "anchor": "top"
+            }
+          },
+          {
+            "prop": "biscuit-cake-asleep",
+            "id": "bolo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          }
+        ]
+      },
+      "pronunciation": "Regra nova: bolo que dormiu, a gente come!"
+    },
+    {
+      "id": "c04",
+      "chapter": 7,
+      "speaker": "stella",
+      "text": "Nini. Seu nariz.",
+      "direction": "segurando o riso, aponta o próprio nariz",
+      "pose": "hand-on-head",
+      "expression": "squint-happy",
+      "look": "other",
+      "pronunciation": "Nini, seu nariz."
+    },
+    {
+      "id": "c05",
+      "chapter": 7,
+      "speaker": "nini",
+      "text": "É decoração.",
+      "direction": "olha vesga para o nariz; seca",
+      "pose": "neutral",
+      "expression": "proud",
+      "look": "camera",
+      "pronunciation": "é decoração."
+    },
+    {
+      "id": "c06",
+      "chapter": 7,
+      "speaker": "stella",
+      "text": "E você? Comia o bolo de pé ou o bolo que dormiu?",
+      "direction": "vira para quem assiste, curiosa, a pergunta subindo",
+      "pose": "explain",
+      "expression": "happy",
+      "look": "camera",
+      "reaction": {
+        "expression": "squint-happy",
+        "look": "camera"
+      }
+    },
+    {
+      "id": "c07",
+      "chapter": 7,
+      "speaker": "andy",
+      "text": "a cereja [rola] e cai e o Andy [pega] no ar",
+      "performedBy": {
+        "silence": 4.0
+      },
+      "scene": {
+        "type": "scenario",
+        "background": {
+          "vector": "play-bakery"
+        },
+        "characters": [
+          {
+            "character": "andy",
+            "position": {
+              "x": 0.78,
+              "y": 0.68
+            },
+            "scale": 0.8
+          }
+        ],
+        "props": [
+          {
+            "prop": "play-counter",
+            "id": "balcao",
+            "position": "center",
+            "layer": "behind",
+            "scale": 0.75,
+            "label": {
+              "text": "PADARIA",
+              "area": {
+                "x": 0.12,
+                "y": 0.27,
+                "width": 0.76,
+                "height": 0.13
+              },
+              "color": "#5a3a22",
+              "card": true
+            }
+          },
+          {
+            "prop": "milk-glass",
+            "id": "copo",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-right"
+            }
+          },
+          {
+            "prop": "biscuit-cake-6",
+            "id": "bolo2",
+            "at": {
+              "of": "balcao",
+              "anchor": "top-far-left"
+            }
+          },
+          {
+            "prop": "cherry",
+            "id": "cereja",
+            "at": {
+              "of": "bolo2",
+              "anchor": "top"
+            }
+          }
+        ]
+      },
+      "music": {
+        "file": "musica/motivo-epilogo.wav"
+      },
+      "sfx": "roll-small",
+      "beats": [
+        {
+          "moves": [
+            {
+              "who": "cereja",
+              "path": "fall"
+            }
+          ]
+        },
+        {
+          "hold": {
+            "character": "andy",
+            "prop": "cereja"
+          }
+        }
+      ],
+      "look": "content",
+      "expression": "surprised"
+    },
+    {
+      "id": "c08",
+      "chapter": 7,
+      "speaker": "andy",
+      "text": "ele inclina a cabeça e a cereja para e ele [sorri]",
+      "performedBy": {
+        "silence": 4.0
+      },
+      "props": [
+        {
+          "id": "cereja",
+          "remove": true
+        },
+        {
+          "prop": "cherry",
+          "id": "cereja2",
+          "at": {
+            "of": "bolo2",
+            "anchor": "top"
+          }
+        }
+      ],
+      "sfx": "roll-small",
+      "pose": "head-tilt",
+      "look": "content",
+      "expression": "thinking",
+      "beats": [
+        {
+          "expression": "squint-happy"
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "chapter": 7,
+      "speaker": "andy",
+      "text": "o Andy sorri para quem assiste",
+      "performedBy": {
+        "silence": 4.0
+      },
+      "pose": "wave",
+      "expression": "happy",
+      "look": "camera"
+    },
+    {
+      "id": "c10",
+      "chapter": 7,
+      "speaker": "andy",
+      "text": "",
+      "performedBy": {
+        "clip": "closing"
+      }
+    }
+  ]
+}

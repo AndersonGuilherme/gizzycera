@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "title": "O Bolo Torto",
+  "format": "story",
+  "language": "pt-BR",
+  "aspect": "16:9",
+  "captionStyle": "words",
+  "series": "../series.pt-BR.json",
+  "cast": [
+    "andy",
+    "stella",
+    "nini"
+  ],
+  "audience": "kids",
+  "pacing": "lively",
+  "motion": "gentle",
+  "voice": {
+    "provider": "gemini",
+    "linePause": 0.22
+  }
+}

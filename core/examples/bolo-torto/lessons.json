@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "P001",
+      "date": "2026-12-01",
+      "origin": "EP002",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "erro",
+      "what": "",
+      "rule": "Duração das partes e do episódio é referência, não limite: melhor completo e natural do que cortado para caber.",
+      "why": "A pessoa responsável prefere o episódio inteiro e com ritmo natural a cortar falas ou acelerar vozes para caber em 90 s.",
+      "check": "Partes acima de 90 s (ou episódio acima de 8:30) não são erro; use os cortes de reserva só quando um trecho se arrasta, e mantenha cada parte 9:16 abaixo de uns 3 min.",
+      "checkMode": "auto",
+      "craft": "part-seconds",
+      "severity": "baixa",
+      "status": "ativa"
+    }
+  ]
+}

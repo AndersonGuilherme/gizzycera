@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Gizzycera",
+  "look": {
+    "background": "#8a64a8",
+    "accent": "#f6b93b",
+    "text": "#fffaf0",
+    "emblem": "cloud",
+    "drawing": "crayon"
+  },
+  "audience": "kids",
+  "pacing": "lively",
+  "music": {
+    "track": "sunny-morning"
+  },
+  "cast": [
+    "andy",
+    "stella",
+    "nini"
+  ],
+  "clips": {
+    "opening": { "video": "abertura/abertura-16x9.mp4", "seconds": 16 },
+    "titleCard": { "video": "abertura/cartao-titulo-ep002.mp4", "seconds": 4 },
+    "closing": { "video": "abertura/fecho-16x9.mp4", "seconds": 9 }
+  }
+}
