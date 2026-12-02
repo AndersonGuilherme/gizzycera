@@ -18,12 +18,17 @@ export type ProjectFiles = Readonly<{
   script: unknown;
   cast: readonly CastFile[];
   episode?: EpisodeJson;
+  /** The series file project.json names, for a draft checked in a scratch folder (written there only, never into a project). */
+  series?: unknown;
 }>;
 
 /** The person's settings of a project.json kept when its script is regenerated (only the ones it has). */
 export type KeptSettings = Readonly<{ audience?: Audience; motion?: MotionMode; music?: MusicChoice }>;
-/** A project already on disk, as JSON: `idea.json` and `episode.json` when there are, `project.json` and the files of its cast. */
-export type StoredProject = Readonly<{ idea?: unknown; episode?: unknown; project: Readonly<Record<string, unknown>>; cast: readonly CastFile[] }>;
+/**
+ * A project already on disk, as JSON: `idea.json` and `episode.json` when there are, `project.json`, the files of its
+ * cast and the series file project.json names (when it can be read).
+ */
+export type StoredProject = Readonly<{ idea?: unknown; episode?: unknown; series?: unknown; project: Readonly<Record<string, unknown>>; cast: readonly CastFile[] }>;
 
 /** The last answer of a generation that never became valid, and its problems. */
 export type FailedDraft = Readonly<{ answer: string; problems: readonly string[] }>;

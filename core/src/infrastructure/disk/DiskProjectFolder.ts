@@ -8,6 +8,7 @@ import type { ProjectVoice } from '../../domain/project/Project.ts';
 import type { MusicChoice } from '../../domain/music/MusicSettings.ts';
 import { CharacterId } from '../../domain/values/CharacterId.ts';
 import { musicChoiceSchema } from '../schema/musicChoiceSchema.ts';
+import { storedSeries, writeDraftSeries } from './draftSeries.ts';
 import { realPathInside } from './insideProject.ts';
 import { optionalJsonIn, readJson } from './projectJsonFiles.ts';
 
@@ -69,8 +70,9 @@ export class DiskProjectFolder implements ProjectFolder {
     const inside = async (path: string) => readJson(realPathInside(folder, relative(folder, path)));
     const project = (await inside(join(folder, 'project.json'))) as Readonly<Record<string, unknown>>;
     const cast = (await Promise.all(castIdsOf(project).map((id) => inside(castPath(folder, { id }))))) as CastFile[];
-    const [idea, episode] = await Promise.all([optionalJsonIn(folder, IDEA), optionalJsonIn(folder, EPISODE)]);
-    return { ...(idea === undefined ? {} : { idea }), ...(episode === undefined ? {} : { episode }), project, cast };
+    const [idea, episode, series] = await Promise.all([optionalJsonIn(folder, IDEA), optionalJsonIn(folder, EPISODE), storedSeries(folder, project)]);
+    const optional = Object.entries({ idea, episode, series }).filter(([, json]) => json !== undefined);
+    return { ...Object.fromEntries(optional), project, cast };
   }
 
   storedEpisode(folder: string): Promise<unknown> {
@@ -89,13 +91,16 @@ export class DiskProjectFolder implements ProjectFolder {
     return Object.fromEntries(Object.entries(kept).filter(([, value]) => value !== undefined)) as KeptSettings;
   }
 
+  // The draft is one folder down in the scratch folder: a series file `../` up from it lands inside the scratch too.
   async staged<T>(files: ProjectFiles, use: (folder: string) => Promise<T>): Promise<T> {
-    const folder = await mkdtemp(join(tmpdir(), 'gizzy-draft-'));
+    const root = await mkdtemp(join(tmpdir(), 'gizzy-draft-'));
+    const folder = join(root, 'project');
     try {
       await writeFiles(folder, files);
+      await writeDraftSeries(root, folder, files);
       return await use(folder);
     } finally {
-      await rm(folder, { recursive: true, force: true });
+      await rm(root, { recursive: true, force: true });
     }
   }
 

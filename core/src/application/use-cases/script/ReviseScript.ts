@@ -125,10 +125,12 @@ export class ReviseScript {
     return problems.length > 0 ? { problems: readableProblems(problems, revised.script) } : revised;
   }
 
-  // The script (and the episode of a part or the blocks) with the project's own project.json and cast, loaded and checked from a scratch folder.
+  // The script (and the episode of a part or the blocks) with the project's own project.json, cast and series file,
+  // loaded and checked from a scratch folder.
   #review(stored: StoredProject, draft: RevisionContext): Promise<DraftReview> {
     const idea = stored.idea === undefined ? {} : { idea: stored.idea as IdeaJson };
-    return draftReview({ ...idea, ...episodeEntry(draft.episode), project: stored.project, cast: stored.cast, script: draft.script }, this.#dependencies);
+    const series = stored.series === undefined ? {} : { series: stored.series };
+    return draftReview({ ...idea, ...series, ...episodeEntry(draft.episode), project: stored.project, cast: stored.cast, script: draft.script }, this.#dependencies);
   }
 
   async #failed(target: RevisionTarget, last: Readonly<{ answer: string; problems: readonly string[]; repairs: number }>): Promise<never> {
