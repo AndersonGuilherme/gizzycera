@@ -1,6 +1,6 @@
 /* The project editor's guidance: carousels of pictures, phase navigation, explanations, the guide, recording and the
    "Gerar vídeo" call to action. */
-.carousel { display: flex; align-items: center; gap: 6px; margin: 6px 0 10px; }
+.carousel { display: flex; align-items: center; gap: 6px; margin: 6px 0 10px; width: 100%; min-width: 0; contain: inline-size; }
 .carousel-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 8px; flex: 1; min-width: 0; }
 .carousel-arrow { font: inherit; font-size: 22px; line-height: 1; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--slate-deep); color: var(--chalk); cursor: pointer; flex: none; }
 .carousel-arrow:hover { border-color: var(--chalk-yellow); }
