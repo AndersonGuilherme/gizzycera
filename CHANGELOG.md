@@ -38,11 +38,10 @@ configurações, chaves e modelos de voz continuam onde estão. O app avisa quan
   da chave e, quando existe, o aviso do nível gratuito (Gemini, ElevenLabs).
 - **Preço explicado**: junto de cada estimativa, o aviso de que as assinaturas (ChatGPT Plus, Claude Pro, Gemini)
   não incluem o uso por outros apps (o uso aqui é cobrado pela API do serviço, por chamada) e qual é a opção grátis.
-- **Placa de vídeo automática**: não há mais etapa para ela. O app encontra a placa NVIDIA, prepara o suporte em
-  segundo plano (com progresso) e passa a usá-la; sem placa, a voz usa o processador. O estado aparece em
-  Configurações › Modelo de voz local. Por enquanto a placa é usada no Linux (WSL incluído).
-- **Placa de vídeo no Windows**: a voz local também usa a placa de vídeo no Windows (NVIDIA, AMD ou Intel, pelo
-  DirectML), sem baixar nada; se a placa falhar, a voz volta sozinha para o processador.
+- **Placa de vídeo automática**: não há mais etapa para ela. O app encontra a placa e passa a usá-la na voz local;
+  sem placa, ou se ela falhar, a voz usa o processador. No Windows funciona com placas NVIDIA, AMD ou Intel (pelo
+  DirectML), sem baixar nada; no Linux, com placas NVIDIA, preparando o suporte uma vez em segundo plano. O estado
+  aparece em Configurações › Modelo de voz local.
 - O resumo das etapas na tela inicial agora conta como prontas as falas feitas pela voz local grátis no lugar de
   uma voz paga, como já faziam as etapas Vozes e Vídeo; e pedir à IA para revisar o roteiro de um episódio de série
   não falha mais por não achar o arquivo da série.
