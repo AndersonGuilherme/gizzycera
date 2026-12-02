@@ -159,7 +159,16 @@ async function accountsStep(page: Page): Promise<void> {
   if (!secure) assert.equal(((await stat(join(HOME, '.config', 'gizzycera', 'anthropic.key'))).mode & 0o777), 0o600, 'without a keychain: the CLI file, mode 600');
   if (!secure) await page.until('[data-testid="no-keychain"]');
   await shoot(page, '05b-contas');
+  // A key typed and never saved by its own button is saved by "Continuar" (it used to be lost).
+  await page.type('[data-testid="key-fal"]', 'fal-ensaio-digitada');
   await page.click('[data-testid="wizard-next"]');
+  await page.until('[data-testid="license-notice"]');
+  // The key is saved first, then the step (closing the app here would reopen the wizard on this step).
+  const saved = async () => (await json(join(HOME, 'userData', 'studio.json'))).setupStep === 5;
+  for (const deadline = Date.now() + 10_000; !(await saved()) && Date.now() < deadline;) await new Promise((done) => setTimeout(done, 100));
+  assert.equal(await saved(), true, 'the wizard step is saved in studio.json');
+  const typed = (await page.evaluate('window.gizzy.keys.status()')) as { value: { keys: Record<string, string | null> } };
+  assert.notEqual(typed.value.keys.fal, null, 'the typed fal key was saved on the way');
 }
 
 async function licenseStep(page: Page): Promise<void> {
