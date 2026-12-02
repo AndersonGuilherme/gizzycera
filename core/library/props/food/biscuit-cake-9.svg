@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 135">
+  <ellipse cx="44" cy="129" rx="37" ry="4.5" fill="var(--c-plate)"/>
+  <rect x="18" y="118" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="63" y="119" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="32" cy="122.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="44" cy="122.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="56" cy="122.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M19.5 119 Q19 114 24 114 L64 114 Q69 114 68.5 119 Q61 121.5 54 119 Q44 120.5 32 119 Q26 121 19.5 119 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="19" y="105" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="64" y="106" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="33" cy="109.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="45" cy="109.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="57" cy="109.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M20.5 106 Q20 101 25 101 L65 101 Q70 101 69.5 106 Q62 108.5 55 106 Q45 107.5 33 106 Q27 108 20.5 106 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="17.5" y="92" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="62.5" y="93" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="31.5" cy="96.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="43.5" cy="96.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="55.5" cy="96.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M19 93 Q18.5 88 23.5 88 L63.5 88 Q68.5 88 68 93 Q60.5 95.5 53.5 93 Q43.5 94.5 31.5 93 Q25.5 95 19 93 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="19.5" y="79" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="64.5" y="80" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="33.5" cy="83.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="45.5" cy="83.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="57.5" cy="83.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M21 80 Q20.5 75 25.5 75 L65.5 75 Q70.5 75 70 80 Q62.5 82.5 55.5 80 Q45.5 81.5 33.5 80 Q27.5 82 21 80 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="20.5" y="66" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="65.5" y="67" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="34.5" cy="70.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="46.5" cy="70.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="58.5" cy="70.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M22 67 Q21.5 62 26.5 62 L66.5 62 Q71.5 62 71 67 Q63.5 69.5 56.5 67 Q46.5 68.5 34.5 67 Q28.5 69 22 67 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="21.5" y="53" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="66.5" y="54" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="35.5" cy="57.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="47.5" cy="57.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="59.5" cy="57.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M23 54 Q22.5 49 27.5 49 L67.5 49 Q72.5 49 72 54 Q64.5 56.5 57.5 54 Q47.5 55.5 35.5 54 Q29.5 56 23 54 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="23" y="40" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="68" y="41" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="37" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="49" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="61" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M24.5 41 Q24 36 29 36 L69 36 Q74 36 73.5 41 Q66 43.5 59 41 Q49 42.5 37 41 Q31 43 24.5 41 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="24.5" y="27" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="69.5" y="28" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="38.5" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="50.5" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="62.5" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M26 28 Q25.5 23 30.5 23 L70.5 23 Q75.5 23 75 28 Q67.5 30.5 60.5 28 Q50.5 29.5 38.5 28 Q32.5 30 26 28 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="26.5" y="14" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="71.5" y="15" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="40.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="52.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="64.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M28 15 Q27.5 10 32.5 10 L72.5 10 Q77.5 10 77 15 Q69.5 17.5 62.5 15 Q52.5 16.5 40.5 15 Q34.5 17 28 15 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <path d="M40.5 12 Q39.5 6 47.5 6 Q49.5 1 54.5 2 Q60.5 3 58.5 7 Q65.5 8 64.5 12 Z" fill="var(--c-cream)"/>
+</svg>

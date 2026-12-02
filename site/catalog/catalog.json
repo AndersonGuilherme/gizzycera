@@ -3627,6 +3627,694 @@
   },
   {
     "kind": "prop",
+    "id": "biscuit",
+    "names": {
+      "pt-BR": "bolacha",
+      "en": "biscuit"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolacha",
+        "biscoito",
+        "lanche"
+      ],
+      "en": [
+        "food",
+        "biscuit",
+        "cookie",
+        "snack"
+      ]
+    },
+    "motions": [
+      "spin"
+    ],
+    "colors": [
+      "main",
+      "edge"
+    ],
+    "palette": {
+      "main": "#e0a95f",
+      "edge": "#b9813f"
+    },
+    "size": 0.05,
+    "thumb": "thumbs/prop/biscuit.webp?v=aa13a6798c"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-1",
+    "names": {
+      "pt-BR": "bolo de bolacha (1 andar)",
+      "en": "biscuit cake (1 tier)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.093,
+    "thumb": "thumbs/prop/biscuit-cake-1.webp?v=76fbde126a"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-2",
+    "names": {
+      "pt-BR": "bolo de bolacha (2 andares)",
+      "en": "biscuit cake (2 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.132,
+    "thumb": "thumbs/prop/biscuit-cake-2.webp?v=8e6459268e"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-3",
+    "names": {
+      "pt-BR": "bolo de bolacha (3 andares)",
+      "en": "biscuit cake (3 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.171,
+    "thumb": "thumbs/prop/biscuit-cake-3.webp?v=4327c81ec9"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-4",
+    "names": {
+      "pt-BR": "bolo de bolacha (4 andares)",
+      "en": "biscuit cake (4 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.21,
+    "thumb": "thumbs/prop/biscuit-cake-4.webp?v=663d2d1e26"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-5",
+    "names": {
+      "pt-BR": "bolo de bolacha (5 andares)",
+      "en": "biscuit cake (5 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.249,
+    "thumb": "thumbs/prop/biscuit-cake-5.webp?v=d413b8cb85"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-6",
+    "names": {
+      "pt-BR": "bolo de bolacha (6 andares)",
+      "en": "biscuit cake (6 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.288,
+    "thumb": "thumbs/prop/biscuit-cake-6.webp?v=f522e1aadc"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-7",
+    "names": {
+      "pt-BR": "bolo de bolacha (7 andares)",
+      "en": "biscuit cake (7 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.327,
+    "thumb": "thumbs/prop/biscuit-cake-7.webp?v=64965ee4c8"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-8",
+    "names": {
+      "pt-BR": "bolo de bolacha (8 andares)",
+      "en": "biscuit cake (8 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.366,
+    "thumb": "thumbs/prop/biscuit-cake-8.webp?v=d1abd92e46"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-9",
+    "names": {
+      "pt-BR": "bolo de bolacha (9 andares)",
+      "en": "biscuit cake (9 tiers)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.405,
+    "thumb": "thumbs/prop/biscuit-cake-9.webp?v=f8bb0dedbf"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-asleep",
+    "names": {
+      "pt-BR": "bolo de bolacha que dormiu (montinho)",
+      "en": "biscuit cake that fell asleep (a heap)"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.156,
+    "thumb": "thumbs/prop/biscuit-cake-asleep.webp?v=c6279dbaa1"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-leaning",
+    "names": {
+      "pt-BR": "bolo de bolacha inclinado",
+      "en": "leaning biscuit cake"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.405,
+    "thumb": "thumbs/prop/biscuit-cake-leaning.webp?v=af266fee0e"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-slide",
+    "names": {
+      "pt-BR": "bolo de bolacha com escorregador de creme",
+      "en": "biscuit cake with a cream slide"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.21,
+    "thumb": "thumbs/prop/biscuit-cake-slide.webp?v=faccfe3b14"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-cake-sloppy",
+    "names": {
+      "pt-BR": "bolo de bolacha com creme demais",
+      "en": "biscuit cake with too much cream"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolo",
+        "bolacha",
+        "doce",
+        "padaria"
+      ],
+      "en": [
+        "food",
+        "cake",
+        "biscuit",
+        "dessert",
+        "bakery"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "biscuit",
+      "cream",
+      "plate"
+    ],
+    "palette": {
+      "biscuit": "#f0c682",
+      "cream": "#fffaf0",
+      "plate": "#f3efe2"
+    },
+    "size": 0.246,
+    "thumb": "thumbs/prop/biscuit-cake-sloppy.webp?v=ca0b5e01cd"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-crumbs",
+    "names": {
+      "pt-BR": "pedaços de bolacha mole",
+      "en": "soggy biscuit pieces"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolacha",
+        "farelo"
+      ],
+      "en": [
+        "food",
+        "biscuit",
+        "crumbs"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main",
+      "edge"
+    ],
+    "palette": {
+      "main": "#d9a865",
+      "edge": "#b9813f"
+    },
+    "size": 0.045,
+    "thumb": "thumbs/prop/biscuit-crumbs.webp?v=7efa4ed97b"
+  },
+  {
+    "kind": "prop",
+    "id": "biscuit-pack",
+    "names": {
+      "pt-BR": "pacote de bolacha",
+      "en": "pack of biscuits"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "bolacha",
+        "pacote",
+        "lanche"
+      ],
+      "en": [
+        "food",
+        "biscuit",
+        "pack",
+        "snack"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "wrap",
+      "window",
+      "biscuit",
+      "accent"
+    ],
+    "palette": {
+      "wrap": "#5fb3c9",
+      "window": "#f6e7c8",
+      "biscuit": "#e0a95f",
+      "accent": "#f6b93b"
+    },
+    "size": 0.1,
+    "thumb": "thumbs/prop/biscuit-pack.webp?v=b4e89c146b"
+  },
+  {
+    "kind": "prop",
     "id": "cake",
     "names": {
       "pt-BR": "bolo",
@@ -3666,6 +4354,120 @@
     },
     "size": 0.2,
     "thumb": "thumbs/prop/cake.webp?v=130b03590c"
+  },
+  {
+    "kind": "prop",
+    "id": "cherry",
+    "names": {
+      "pt-BR": "cereja",
+      "en": "cherry"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "fruta",
+        "cereja",
+        "doce"
+      ],
+      "en": [
+        "food",
+        "fruit",
+        "cherry",
+        "sweet"
+      ]
+    },
+    "motions": [
+      "spin"
+    ],
+    "colors": [
+      "main",
+      "stem",
+      "leaf"
+    ],
+    "palette": {
+      "main": "#d8343f",
+      "stem": "#6b8a3a",
+      "leaf": "#7fa267"
+    },
+    "size": 0.065,
+    "thumb": "thumbs/prop/cherry.webp?v=9fe0377f5e"
+  },
+  {
+    "kind": "prop",
+    "id": "cream-dab",
+    "names": {
+      "pt-BR": "pontinha de creme",
+      "en": "dab of cream"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "comida",
+        "creme",
+        "doce"
+      ],
+      "en": [
+        "food",
+        "cream",
+        "sweet"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main"
+    ],
+    "palette": {
+      "main": "#fbf1dc"
+    },
+    "size": 0.03,
+    "thumb": "thumbs/prop/cream-dab.webp?v=ae269e5b18"
+  },
+  {
+    "kind": "prop",
+    "id": "milk-glass",
+    "names": {
+      "pt-BR": "copo de leite",
+      "en": "glass of milk"
+    },
+    "group": "food",
+    "groupNames": {
+      "pt-BR": "comida",
+      "en": "food"
+    },
+    "tags": {
+      "pt-BR": [
+        "bebida",
+        "leite",
+        "copo",
+        "cozinha"
+      ],
+      "en": [
+        "drink",
+        "milk",
+        "glass",
+        "kitchen"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "glass",
+      "milk"
+    ],
+    "palette": {
+      "glass": "#cfe6ee",
+      "milk": "#fffdf6"
+    },
+    "size": 0.13,
+    "thumb": "thumbs/prop/milk-glass.webp?v=7a812632a5"
   },
   {
     "kind": "prop",
@@ -3744,6 +4546,92 @@
     },
     "size": 0.1,
     "thumb": "thumbs/prop/cup.webp?v=b25bf955c3"
+  },
+  {
+    "kind": "prop",
+    "id": "dish-towel",
+    "names": {
+      "pt-BR": "pano de prato florido",
+      "en": "flowered dish towel"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "cozinha",
+        "pano",
+        "toalha",
+        "flor"
+      ],
+      "en": [
+        "kitchen",
+        "cloth",
+        "towel",
+        "flower"
+      ]
+    },
+    "motions": [
+      "flutter"
+    ],
+    "colors": [
+      "cloth",
+      "stripe",
+      "flower",
+      "center"
+    ],
+    "palette": {
+      "cloth": "#fdf3e3",
+      "stripe": "#e8735a",
+      "flower": "#f29bb6",
+      "center": "#f6c53b"
+    },
+    "size": 0.17,
+    "thumb": "thumbs/prop/dish-towel.webp?v=75ec1edd1c"
+  },
+  {
+    "kind": "prop",
+    "id": "dish-towel-apron",
+    "names": {
+      "pt-BR": "pano de prato como avental",
+      "en": "dish towel worn as an apron"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "cozinha",
+        "pano",
+        "avental",
+        "roupa"
+      ],
+      "en": [
+        "kitchen",
+        "cloth",
+        "apron",
+        "clothes"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "cloth",
+      "stripe",
+      "flower",
+      "center"
+    ],
+    "palette": {
+      "cloth": "#fdf3e3",
+      "stripe": "#e8735a",
+      "flower": "#f29bb6",
+      "center": "#f6c53b"
+    },
+    "size": 0.26,
+    "thumb": "thumbs/prop/dish-towel-apron.webp?v=0d9cac0c4c"
   },
   {
     "kind": "prop",
@@ -3906,6 +4794,82 @@
     },
     "size": 0.17,
     "thumb": "thumbs/prop/plastic-bottle.webp?v=74b693fe9b"
+  },
+  {
+    "kind": "prop",
+    "id": "play-counter",
+    "names": {
+      "pt-BR": "balcão de brincadeira (perna curta)",
+      "en": "play counter (short leg)"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "móvel",
+        "mesa",
+        "balcão",
+        "padaria",
+        "brincadeira"
+      ],
+      "en": [
+        "furniture",
+        "table",
+        "counter",
+        "bakery",
+        "play"
+      ]
+    },
+    "motions": [
+      "open"
+    ],
+    "colors": [
+      "top",
+      "legs"
+    ],
+    "palette": {
+      "top": "#c58a4f",
+      "legs": "#8a5a3c"
+    },
+    "size": 0.5,
+    "thumb": "thumbs/prop/play-counter.webp?v=7b7c54dda4"
+  },
+  {
+    "kind": "prop",
+    "id": "spoon",
+    "names": {
+      "pt-BR": "colher",
+      "en": "spoon"
+    },
+    "group": "home",
+    "groupNames": {
+      "pt-BR": "casa",
+      "en": "home"
+    },
+    "tags": {
+      "pt-BR": [
+        "cozinha",
+        "colher",
+        "talher"
+      ],
+      "en": [
+        "kitchen",
+        "spoon",
+        "cutlery"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main"
+    ],
+    "palette": {
+      "main": "#b9c3c9"
+    },
+    "size": 0.08,
+    "thumb": "thumbs/prop/spoon.webp?v=a9406906af"
   },
   {
     "kind": "prop",
@@ -5944,6 +6908,130 @@
   },
   {
     "kind": "prop",
+    "id": "dandelion-fluff",
+    "names": {
+      "pt-BR": "pluma de dente-de-leão",
+      "en": "dandelion fluff"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "natureza",
+        "pluma",
+        "semente",
+        "vento",
+        "flutuar"
+      ],
+      "en": [
+        "nature",
+        "fluff",
+        "seed",
+        "wind",
+        "float"
+      ]
+    },
+    "motions": [
+      "flutter"
+    ],
+    "colors": [
+      "fluff",
+      "stem",
+      "seed"
+    ],
+    "palette": {
+      "fluff": "#fffaf0",
+      "stem": "#e0d3b2",
+      "seed": "#8a6a4a"
+    },
+    "size": 0.05,
+    "thumb": "thumbs/prop/dandelion-fluff.webp?v=d35d5ecb19"
+  },
+  {
+    "kind": "prop",
+    "id": "dandelion-fluff-nose",
+    "names": {
+      "pt-BR": "pluma de dente-de-leão perto do nariz",
+      "en": "dandelion fluff by a nose"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "natureza",
+        "pluma",
+        "semente",
+        "nariz",
+        "espirro"
+      ],
+      "en": [
+        "nature",
+        "fluff",
+        "seed",
+        "nose",
+        "sneeze"
+      ]
+    },
+    "motions": [
+      "flutter"
+    ],
+    "colors": [
+      "fluff",
+      "stem",
+      "seed"
+    ],
+    "palette": {
+      "fluff": "#fffaf0",
+      "stem": "#e0d3b2",
+      "seed": "#8a6a4a"
+    },
+    "size": 0.62,
+    "thumb": "thumbs/prop/dandelion-fluff-nose.webp?v=6d8353bbf9"
+  },
+  {
+    "kind": "prop",
+    "id": "flat-pebble",
+    "names": {
+      "pt-BR": "pedrinha chata",
+      "en": "flat pebble"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "natureza",
+        "pedra",
+        "pedrinha",
+        "achado"
+      ],
+      "en": [
+        "nature",
+        "stone",
+        "pebble",
+        "find"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main"
+    ],
+    "palette": {
+      "main": "#a7aab0"
+    },
+    "size": 0.035,
+    "thumb": "thumbs/prop/flat-pebble.webp?v=c88f442f35"
+  },
+  {
+    "kind": "prop",
     "id": "flower",
     "names": {
       "pt-BR": "flor",
@@ -5983,6 +7071,46 @@
     },
     "size": 0.2,
     "thumb": "thumbs/prop/flower.webp?v=566ffe2ccd"
+  },
+  {
+    "kind": "prop",
+    "id": "leaf",
+    "names": {
+      "pt-BR": "folha grande",
+      "en": "big leaf"
+    },
+    "group": "nature",
+    "groupNames": {
+      "pt-BR": "natureza",
+      "en": "nature"
+    },
+    "tags": {
+      "pt-BR": [
+        "natureza",
+        "folha",
+        "planta",
+        "achado"
+      ],
+      "en": [
+        "nature",
+        "leaf",
+        "plant",
+        "find"
+      ]
+    },
+    "motions": [
+      "flutter"
+    ],
+    "colors": [
+      "main",
+      "vein"
+    ],
+    "palette": {
+      "main": "#7fb069",
+      "vein": "#4f7a3a"
+    },
+    "size": 0.12,
+    "thumb": "thumbs/prop/leaf.webp?v=4607ebb0ce"
   },
   {
     "kind": "prop",
@@ -6685,6 +7813,46 @@
   },
   {
     "kind": "prop",
+    "id": "bee-eraser",
+    "names": {
+      "pt-BR": "borracha de abelhinha",
+      "en": "bee eraser"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "escola",
+        "borracha",
+        "abelha",
+        "brinquedo"
+      ],
+      "en": [
+        "school",
+        "eraser",
+        "bee",
+        "toy"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "main",
+      "stripe",
+      "wing"
+    ],
+    "palette": {
+      "main": "#f6c53b",
+      "stripe": "#3a2a1c",
+      "wing": "#dff1f7"
+    },
+    "size": 0.045,
+    "thumb": "thumbs/prop/bee-eraser.webp?v=9f9ad5ac59"
+  },
+  {
+    "kind": "prop",
     "id": "bench",
     "names": {
       "pt-BR": "banco de praça",
@@ -6720,6 +7888,46 @@
     },
     "size": 0.5,
     "thumb": "thumbs/prop/bench.webp?v=0f4cc5c7fd"
+  },
+  {
+    "kind": "prop",
+    "id": "flower-clip",
+    "names": {
+      "pt-BR": "presilha de flor",
+      "en": "flower hair clip"
+    },
+    "group": "toys",
+    "groupNames": {
+      "pt-BR": "brinquedos e lazer",
+      "en": "toys and leisure"
+    },
+    "tags": {
+      "pt-BR": [
+        "cabelo",
+        "presilha",
+        "flor",
+        "enfeite"
+      ],
+      "en": [
+        "hair",
+        "clip",
+        "flower",
+        "accessory"
+      ]
+    },
+    "motions": [],
+    "colors": [
+      "petal",
+      "center",
+      "clip"
+    ],
+    "palette": {
+      "petal": "#f6c53b",
+      "center": "#e08a2e",
+      "clip": "#8a8f96"
+    },
+    "size": 0.04,
+    "thumb": "thumbs/prop/flower-clip.webp?v=ec2ce7c686"
   },
   {
     "kind": "prop",
@@ -7362,7 +8570,7 @@
       "curtain": "#f2c46b",
       "curtainShade": "#d9a24a"
     },
-    "thumb": "thumbs/background/play-bakery.webp?v=94a4f849bb"
+    "thumb": "thumbs/background/play-bakery.webp?v=59cef363c3"
   },
   {
     "kind": "background",
@@ -10996,7 +12204,7 @@
       ]
     },
     "colors": [],
-    "thumb": "thumbs/scene/play-bakery-morning.webp?v=e4aaeef2e3"
+    "thumb": "thumbs/scene/play-bakery-morning.webp?v=652004ece2"
   },
   {
     "kind": "scene",
@@ -12486,6 +13694,383 @@
     "licence": "own",
     "source": "Gizzycera",
     "audio": "audio/press-creak.mp3?v=1d481cecbb"
+  },
+  {
+    "kind": "sound",
+    "id": "click-fit",
+    "names": {
+      "pt-BR": "clique de encaixe",
+      "en": "click into place"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "clique de encaixe",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "click into place",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/click-fit.mp3?v=6e939f8efc"
+  },
+  {
+    "kind": "sound",
+    "id": "creak-soft",
+    "names": {
+      "pt-BR": "rangidinho",
+      "en": "soft creak"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "rangidinho",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "soft creak",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/creak-soft.mp3?v=6c1e6f866a"
+  },
+  {
+    "kind": "sound",
+    "id": "cream-plop",
+    "names": {
+      "pt-BR": "plof de creme",
+      "en": "cream plop"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "plof de creme",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "cream plop",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/cream-plop.mp3?v=141f1677dd"
+  },
+  {
+    "kind": "sound",
+    "id": "drip",
+    "names": {
+      "pt-BR": "plic",
+      "en": "drip"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "plic",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "drip",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/drip.mp3?v=ee85d264cd"
+  },
+  {
+    "kind": "sound",
+    "id": "plop-soft",
+    "names": {
+      "pt-BR": "ploft mole",
+      "en": "soft plop"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "ploft mole",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "soft plop",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/plop-soft.mp3?v=7a9428f840"
+  },
+  {
+    "kind": "sound",
+    "id": "plop-tiny",
+    "names": {
+      "pt-BR": "ploft pequenininho",
+      "en": "tiny plop"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "ploft pequenininho",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "tiny plop",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/plop-tiny.mp3?v=24b60af24b"
+  },
+  {
+    "kind": "sound",
+    "id": "roll-small",
+    "names": {
+      "pt-BR": "coisinha rolando",
+      "en": "small thing rolling"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "coisinha rolando",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "small thing rolling",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/roll-small.mp3?v=47e79a2421"
+  },
+  {
+    "kind": "sound",
+    "id": "slide-whistle",
+    "names": {
+      "pt-BR": "apito de escorregador (fiuuu)",
+      "en": "slide whistle"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "apito de escorregador (fiuuu)",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "slide whistle",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/slide-whistle.mp3?v=6a1e8ffbaa"
+  },
+  {
+    "kind": "sound",
+    "id": "splash-big",
+    "names": {
+      "pt-BR": "TCHIBUM grande",
+      "en": "big splash"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "TCHIBUM grande",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "big splash",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/splash-big.mp3?v=0fdfe0d447"
+  },
+  {
+    "kind": "sound",
+    "id": "splash-small",
+    "names": {
+      "pt-BR": "tchibum",
+      "en": "splash"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "tchibum",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "splash",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/splash-small.mp3?v=f5022b3a3a"
+  },
+  {
+    "kind": "sound",
+    "id": "splash-tiny",
+    "names": {
+      "pt-BR": "tchibum curtinho",
+      "en": "tiny splash"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "tchibum curtinho",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "tiny splash",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/splash-tiny.mp3?v=070bd0b926"
+  },
+  {
+    "kind": "sound",
+    "id": "table-knock",
+    "names": {
+      "pt-BR": "mesa batendo (toc-toc)",
+      "en": "table knocking"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "mesa batendo (toc-toc)",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "table knocking",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/table-knock.mp3?v=6358806f1f"
+  },
+  {
+    "kind": "sound",
+    "id": "water-wash",
+    "names": {
+      "pt-BR": "lavando as mãos",
+      "en": "hand washing"
+    },
+    "group": "kitchen",
+    "groupNames": {
+      "pt-BR": "cozinha de brincadeira",
+      "en": "play kitchen"
+    },
+    "tags": {
+      "pt-BR": [
+        "lavando as mãos",
+        "som",
+        "efeito sonoro"
+      ],
+      "en": [
+        "hand washing",
+        "sound",
+        "sound effect"
+      ]
+    },
+    "colors": [],
+    "licence": "own",
+    "source": "Gizzycera",
+    "audio": "audio/water-wash.mp3?v=c4d4d4e84e"
   },
   {
     "kind": "sound",

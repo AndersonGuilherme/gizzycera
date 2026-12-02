@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 46">
+  <path d="M14 4 Q30 7 46 4 L47 8 Q30 11 13 8 Z" fill="var(--c-stripe)"/>
+  <path d="M46 5 Q53 8 51 15 L48 14 Q49 10 45 8 Z" fill="var(--c-stripe)"/>
+  <path d="M15 8 Q30 10 45 8 Q47 24 45 40 Q30 43 15 40 Q13 24 15 8 Z" fill="var(--c-cloth)"/>
+  <path d="M15.5 35 Q30 38 44.5 35" fill="none" stroke="var(--c-stripe)" stroke-width="2.2"/>
+  <circle cx="21" cy="14" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="24" cy="17" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="21" cy="20" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="18" cy="17" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="21" cy="17" r="1.6" fill="var(--c-center)" data-chalk="none"/>
+  <circle cx="35" cy="12" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="38" cy="15" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="35" cy="18" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="32" cy="15" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="35" cy="15" r="1.6" fill="var(--c-center)" data-chalk="none"/>
+  <circle cx="28" cy="24" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="31" cy="27" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="28" cy="30" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="25" cy="27" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="28" cy="27" r="1.6" fill="var(--c-center)" data-chalk="none"/>
+  <circle cx="39" cy="25" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="42" cy="28" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="39" cy="31" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="36" cy="28" r="2.4" fill="var(--c-flower)" data-chalk="none"/>
+  <circle cx="39" cy="28" r="1.6" fill="var(--c-center)" data-chalk="none"/>
+</svg>

@@ -1,9 +1,12 @@
 // The sound effects of the scripts, synthesized (no third-party file, no license to check). Port of the motor's
 // scripts/sfx.ts: the same arithmetic in the same order, so `gizzy sounds` writes the committed files byte for byte.
-// The comedy sounds (boing, coin…), the sneezes, the kite notes, the gust, the bells and the foley are new, made the same way.
+// The comedy sounds (boing, coin…), the sneezes, the kite notes, the gust, the bells, the foley and the play bakery's
+// sounds are new, made the same way.
 import { BELL_RECIPES } from './bellSounds.ts';
 import { COMEDY_RECIPES } from './comedySounds.ts';
 import { FOLEY_RECIPES } from './foleySounds.ts';
+import { KITCHEN_KNOCK_RECIPES } from './kitchenKnocks.ts';
+import { KITCHEN_SPLASH_RECIPES } from './kitchenSplashes.ts';
 import { SNEEZE_RECIPES } from './sneezeSounds.ts';
 import { WIND_RECIPES } from './windSounds.ts';
 import { silence, withTones, type Tone } from './soundSynthesis.ts';
@@ -64,6 +67,8 @@ const RECIPES: Readonly<Record<string, () => Float32Array>> = {
   ...WIND_RECIPES,
   ...BELL_RECIPES,
   ...FOLEY_RECIPES,
+  ...KITCHEN_KNOCK_RECIPES,
+  ...KITCHEN_SPLASH_RECIPES,
 };
 
 const clipped = (samples: Float32Array) => samples.map((sample) => Math.max(-1, Math.min(1, sample)));

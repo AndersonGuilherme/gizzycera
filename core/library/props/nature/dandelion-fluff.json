@@ -1,0 +1,45 @@
+{
+  "id": "dandelion-fluff",
+  "names": {
+    "pt-BR": "pluma de dente-de-leão",
+    "en": "dandelion fluff"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "natureza",
+      "pluma",
+      "semente",
+      "vento",
+      "flutuar"
+    ],
+    "en": [
+      "nature",
+      "fluff",
+      "seed",
+      "wind",
+      "float"
+    ]
+  },
+  "size": 0.05,
+  "ground": {
+    "x": 15,
+    "y": 34
+  },
+  "pivot": {
+    "x": 15,
+    "y": 19
+  },
+  "anchors": {},
+  "colors": {
+    "fluff": "#fffaf0",
+    "stem": "#e0d3b2",
+    "seed": "#8a6a4a"
+  },
+  "motions": {
+    "flutter": {}
+  },
+  "wind": "flutter",
+  "travel": "flutter",
+  "layer": "front"
+}

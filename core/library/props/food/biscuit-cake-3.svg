@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 57">
+  <ellipse cx="44" cy="51" rx="37" ry="4.5" fill="var(--c-plate)"/>
+  <rect x="18" y="40" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="63" y="41" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="32" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="44" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="56" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M19.5 41 Q19 36 24 36 L64 36 Q69 36 68.5 41 Q61 43.5 54 41 Q44 42.5 32 41 Q26 43 19.5 41 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="19" y="27" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="64" y="28" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="33" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="45" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="57" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M20.5 28 Q20 23 25 23 L65 23 Q70 23 69.5 28 Q62 30.5 55 28 Q45 29.5 33 28 Q27 30 20.5 28 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="17.5" y="14" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="62.5" y="15" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="31.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="43.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="55.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M19 15 Q18.5 10 23.5 10 L63.5 10 Q68.5 10 68 15 Q60.5 17.5 53.5 15 Q43.5 16.5 31.5 15 Q25.5 17 19 15 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <path d="M31.5 12 Q30.5 6 38.5 6 Q40.5 1 45.5 2 Q51.5 3 49.5 7 Q56.5 8 55.5 12 Z" fill="var(--c-cream)"/>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "id": "biscuit-pack",
+  "names": {
+    "pt-BR": "pacote de bolacha",
+    "en": "pack of biscuits"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolacha",
+      "pacote",
+      "lanche"
+    ],
+    "en": [
+      "food",
+      "biscuit",
+      "pack",
+      "snack"
+    ]
+  },
+  "size": 0.1,
+  "ground": {
+    "x": 40,
+    "y": 40
+  },
+  "anchors": {
+    "grip": {
+      "x": 14,
+      "y": 24
+    }
+  },
+  "colors": {
+    "wrap": "#5fb3c9",
+    "window": "#f6e7c8",
+    "biscuit": "#e0a95f",
+    "accent": "#f6b93b"
+  },
+  "motions": {},
+  "layer": "front"
+}

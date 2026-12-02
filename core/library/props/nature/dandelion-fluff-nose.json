@@ -1,0 +1,47 @@
+{
+  "id": "dandelion-fluff-nose",
+  "names": {
+    "pt-BR": "pluma de dente-de-leão perto do nariz",
+    "en": "dandelion fluff by a nose"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "natureza",
+      "pluma",
+      "semente",
+      "nariz",
+      "espirro"
+    ],
+    "en": [
+      "nature",
+      "fluff",
+      "seed",
+      "nose",
+      "sneeze"
+    ]
+  },
+  "size": 0.62,
+  "ground": {
+    "x": 14,
+    "y": 100
+  },
+  "cover": {
+    "x": 66,
+    "y": 0,
+    "width": 30,
+    "height": 28
+  },
+  "anchors": {},
+  "colors": {
+    "fluff": "#fffaf0",
+    "stem": "#e0d3b2",
+    "seed": "#8a6a4a"
+  },
+  "motions": {
+    "flutter": {}
+  },
+  "wind": "flutter",
+  "travel": "flutter",
+  "layer": "front"
+}

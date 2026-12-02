@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 70">
+  <ellipse cx="44" cy="64" rx="37" ry="4.5" fill="var(--c-plate)"/>
+  <rect x="18" y="53" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="63" y="54" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="32" cy="57.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="44" cy="57.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="56" cy="57.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M19.5 54 Q19 49 24 49 L64 49 Q69 49 68.5 54 Q61 56.5 54 54 Q44 55.5 32 54 Q26 56 19.5 54 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="19" y="40" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="64" y="41" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="33" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="45" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="57" cy="44.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M20.5 41 Q20 36 25 36 L65 36 Q70 36 69.5 41 Q62 43.5 55 41 Q45 42.5 33 41 Q27 43 20.5 41 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="17.5" y="27" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="62.5" y="28" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="31.5" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="43.5" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="55.5" cy="31.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M19 28 Q18.5 23 23.5 23 L63.5 23 Q68.5 23 68 28 Q60.5 30.5 53.5 28 Q43.5 29.5 31.5 28 Q25.5 30 19 28 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <rect x="19.5" y="14" width="52" height="9" rx="3" fill="var(--c-biscuit)"/>
+  <rect x="64.5" y="15" width="6" height="7" rx="2" fill="#000000" opacity="0.12" data-chalk="none"/>
+  <circle cx="33.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="45.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/><circle cx="57.5" cy="18.8" r="0.9" fill="#a8733a" data-chalk="none"/>
+  <path d="M21 15 Q20.5 10 25.5 10 L65.5 10 Q70.5 10 70 15 Q62.5 17.5 55.5 15 Q45.5 16.5 33.5 15 Q27.5 17 21 15 Z" fill="var(--c-cream)" data-chalk="none"/>
+  <path d="M25.5 13 Q27.5 6 41.5 6 Q59.5 6 69.5 22 Q78.5 40 85.5 63 L75.5 63 Q70.5 40 62.5 22 Q55.5 14 25.5 13 Z" fill="var(--c-cream)"/>
+</svg>

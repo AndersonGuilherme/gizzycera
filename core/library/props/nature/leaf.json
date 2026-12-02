@@ -1,0 +1,42 @@
+{
+  "id": "leaf",
+  "names": {
+    "pt-BR": "folha grande",
+    "en": "big leaf"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "natureza",
+      "folha",
+      "planta",
+      "achado"
+    ],
+    "en": [
+      "nature",
+      "leaf",
+      "plant",
+      "find"
+    ]
+  },
+  "size": 0.12,
+  "ground": {
+    "x": 30,
+    "y": 60
+  },
+  "anchors": {
+    "grip": {
+      "x": 4,
+      "y": 60
+    }
+  },
+  "colors": {
+    "main": "#7fb069",
+    "vein": "#4f7a3a"
+  },
+  "motions": {
+    "flutter": {}
+  },
+  "wind": "flutter",
+  "layer": "front"
+}

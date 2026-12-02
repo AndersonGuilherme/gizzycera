@@ -20,6 +20,8 @@ const EFFECT_VOLUMES: Readonly<Record<SoundEffect, number>> = {
   'sneeze-tiny': 0.4, 'sneeze-small': 0.42, 'sneeze-big': 0.45, 'whoosh-gust': 0.16,
   'bell-near': 0.3, 'bell-far': 0.12, 'bell-prime': 0.22, 'bell-sext': 0.26, 'plastic-crackle': 0.22, 'laughter-offscreen': 0.14,
   'flame-blow': 0.22, 'press-creak': 0.25, 'air-whistle': 0.14, 'door-knock': 0.35,
+  'table-knock': 0.34, 'click-fit': 0.3, 'roll-small': 0.24, 'creak-soft': 0.22, 'slide-whistle': 0.2, 'water-wash': 0.2,
+  'splash-small': 0.3, 'splash-tiny': 0.26, 'splash-big': 0.34, 'plop-soft': 0.34, 'plop-tiny': 0.28, 'cream-plop': 0.32, 'drip': 0.24,
   ...Object.fromEntries(KITE_NOTES.map((note) => [note, KITE_NOTE_VOLUME])) as Record<KiteNote, number>,
 };
 /** How loud a sound effect plays (0..1). */

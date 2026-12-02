@@ -1,0 +1,38 @@
+{
+  "id": "flat-pebble",
+  "names": {
+    "pt-BR": "pedrinha chata",
+    "en": "flat pebble"
+  },
+  "group": "nature",
+  "tags": {
+    "pt-BR": [
+      "natureza",
+      "pedra",
+      "pedrinha",
+      "achado"
+    ],
+    "en": [
+      "nature",
+      "stone",
+      "pebble",
+      "find"
+    ]
+  },
+  "size": 0.035,
+  "ground": {
+    "x": 20,
+    "y": 16
+  },
+  "anchors": {
+    "grip": {
+      "x": 20,
+      "y": 10
+    }
+  },
+  "colors": {
+    "main": "#a7aab0"
+  },
+  "motions": {},
+  "layer": "front"
+}

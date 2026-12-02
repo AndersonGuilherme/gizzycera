@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 44">
+  <path d="M15 24 Q16 12 23 4" fill="none" stroke="var(--c-stem)" stroke-width="2.2"/>
+  <path d="M22 6 Q28 1 33 5 Q28 10 22 6 Z" fill="var(--c-leaf)"/>
+  <circle cx="15" cy="31" r="11" fill="var(--c-main)"/>
+  <ellipse cx="11" cy="27" rx="3" ry="2" fill="#ffffff" opacity="0.55" data-chalk="none"/>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "id": "dish-towel-apron",
+  "names": {
+    "pt-BR": "pano de prato como avental",
+    "en": "dish towel worn as an apron"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "cozinha",
+      "pano",
+      "avental",
+      "roupa"
+    ],
+    "en": [
+      "kitchen",
+      "cloth",
+      "apron",
+      "clothes"
+    ]
+  },
+  "size": 0.26,
+  "ground": {
+    "x": 30,
+    "y": 44
+  },
+  "cover": {
+    "x": 12,
+    "y": 2,
+    "width": 41,
+    "height": 42
+  },
+  "anchors": {
+    "grip": {
+      "x": 37,
+      "y": 9
+    }
+  },
+  "colors": {
+    "cloth": "#fdf3e3",
+    "stripe": "#e8735a",
+    "flower": "#f29bb6",
+    "center": "#f6c53b"
+  },
+  "motions": {},
+  "layer": "front"
+}

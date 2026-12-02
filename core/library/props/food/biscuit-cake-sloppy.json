@@ -1,0 +1,50 @@
+{
+  "id": "biscuit-cake-sloppy",
+  "names": {
+    "pt-BR": "bolo de bolacha com creme demais",
+    "en": "biscuit cake with too much cream"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.246,
+  "ground": {
+    "x": 44,
+    "y": 80
+  },
+  "pivot": {
+    "x": 74,
+    "y": 79
+  },
+  "anchors": {
+    "top": {
+      "x": 45.5,
+      "y": 10
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {
+    "open": {
+      "angle": 3
+    }
+  },
+  "layer": "front"
+}

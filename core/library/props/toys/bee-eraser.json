@@ -1,0 +1,40 @@
+{
+  "id": "bee-eraser",
+  "names": {
+    "pt-BR": "borracha de abelhinha",
+    "en": "bee eraser"
+  },
+  "group": "toys",
+  "tags": {
+    "pt-BR": [
+      "escola",
+      "borracha",
+      "abelha",
+      "brinquedo"
+    ],
+    "en": [
+      "school",
+      "eraser",
+      "bee",
+      "toy"
+    ]
+  },
+  "size": 0.045,
+  "ground": {
+    "x": 20,
+    "y": 27
+  },
+  "anchors": {
+    "grip": {
+      "x": 20,
+      "y": 18
+    }
+  },
+  "colors": {
+    "main": "#f6c53b",
+    "stripe": "#3a2a1c",
+    "wing": "#dff1f7"
+  },
+  "motions": {},
+  "layer": "front"
+}

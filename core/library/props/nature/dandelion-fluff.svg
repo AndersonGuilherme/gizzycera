@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 36">
+  <path d="M15 30 L15 20" fill="none" stroke="var(--c-stem)" stroke-width="1"/>
+  <ellipse cx="15" cy="32" rx="1.6" ry="2.6" fill="var(--c-seed)"/>
+  <path d="M15 19 L5 10" fill="none" stroke="var(--c-fluff)" stroke-width="1"/>
+  <path d="M15 19 L3 17" fill="none" stroke="var(--c-fluff)" stroke-width="1"/>
+  <path d="M15 19 L8 6" fill="none" stroke="var(--c-fluff)" stroke-width="1"/>
+  <path d="M15 19 L15 4" fill="none" stroke="var(--c-fluff)" stroke-width="1"/>
+  <path d="M15 19 L22 6" fill="none" stroke="var(--c-fluff)" stroke-width="1"/>
+  <path d="M15 19 L27 17" fill="none" stroke="var(--c-fluff)" stroke-width="1"/>
+  <path d="M15 19 L25 10" fill="none" stroke="var(--c-fluff)" stroke-width="1"/>
+  <circle cx="5" cy="10" r="1.6" fill="var(--c-fluff)" data-chalk="none"/>
+  <circle cx="3" cy="17" r="1.6" fill="var(--c-fluff)" data-chalk="none"/>
+  <circle cx="8" cy="6" r="1.6" fill="var(--c-fluff)" data-chalk="none"/>
+  <circle cx="15" cy="4" r="1.6" fill="var(--c-fluff)" data-chalk="none"/>
+  <circle cx="22" cy="6" r="1.6" fill="var(--c-fluff)" data-chalk="none"/>
+  <circle cx="27" cy="17" r="1.6" fill="var(--c-fluff)" data-chalk="none"/>
+  <circle cx="25" cy="10" r="1.6" fill="var(--c-fluff)" data-chalk="none"/>
+</svg>

@@ -1,0 +1,40 @@
+{
+  "id": "flower-clip",
+  "names": {
+    "pt-BR": "presilha de flor",
+    "en": "flower hair clip"
+  },
+  "group": "toys",
+  "tags": {
+    "pt-BR": [
+      "cabelo",
+      "presilha",
+      "flor",
+      "enfeite"
+    ],
+    "en": [
+      "hair",
+      "clip",
+      "flower",
+      "accessory"
+    ]
+  },
+  "size": 0.04,
+  "ground": {
+    "x": 16,
+    "y": 21
+  },
+  "anchors": {
+    "grip": {
+      "x": 16,
+      "y": 19
+    }
+  },
+  "colors": {
+    "petal": "#f6c53b",
+    "center": "#e08a2e",
+    "clip": "#8a8f96"
+  },
+  "motions": {},
+  "layer": "front"
+}

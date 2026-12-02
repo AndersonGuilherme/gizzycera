@@ -1,0 +1,31 @@
+{
+  "id": "cream-dab",
+  "names": {
+    "pt-BR": "pontinha de creme",
+    "en": "dab of cream"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "creme",
+      "doce"
+    ],
+    "en": [
+      "food",
+      "cream",
+      "sweet"
+    ]
+  },
+  "size": 0.03,
+  "ground": {
+    "x": 12,
+    "y": 15
+  },
+  "anchors": {},
+  "colors": {
+    "main": "#fbf1dc"
+  },
+  "motions": {},
+  "layer": "front"
+}

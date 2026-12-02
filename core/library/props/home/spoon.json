@@ -1,0 +1,40 @@
+{
+  "id": "spoon",
+  "names": {
+    "pt-BR": "colher",
+    "en": "spoon"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "cozinha",
+      "colher",
+      "talher"
+    ],
+    "en": [
+      "kitchen",
+      "spoon",
+      "cutlery"
+    ]
+  },
+  "size": 0.08,
+  "ground": {
+    "x": 6,
+    "y": 55
+  },
+  "anchors": {
+    "grip": {
+      "x": 10,
+      "y": 46
+    },
+    "tip": {
+      "x": 25,
+      "y": 13
+    }
+  },
+  "colors": {
+    "main": "#b9c3c9"
+  },
+  "motions": {},
+  "layer": "front"
+}

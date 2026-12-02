@@ -451,14 +451,19 @@ cartão "Parte N".
 | `wind`, `lights`, `open` | não | seção 8.8 | O vento, as luzes da cena e uma porta, caixa ou livro que abre. |
 
 Poses: `neutral`, `explain`, `point`, `wave`, `raise`, `think`, `shrug`, `celebrate`, `hand-on-head`, `hands-on-mouth`,
-`sneeze-elbow` (espirro no cotovelo), `hands-in-pocket` (mãos no bolso, tímido).
+`sneeze-elbow` (espirro no cotovelo), `hands-in-pocket` (mãos no bolso, tímido), `goalkeeper` (braços abertos de goleira,
+protegendo algo), `reach-up` (na ponta dos pés, a mão erguida o mais alto que alcança: nos braços curtos das crianças da
+Gizzycera, a pata fica ao lado da cabeça) e `head-tilt` (a cabeça bem inclinada, os braços para baixo).
 
 Expressões: `neutral`, `happy`, `excited`, `surprised`, `confused`, `thinking`, `skeptical`, `worried`, `angry`, `scared`, `scrunch` (olhos espremidos, nariz franzido: cócegas), `squint-happy` (sorriso de olhos apertados: carinho), `sad`
 (triste, olhos baixos), `proud` (orgulho, sorriso de pálpebras baixas), `embarrassed` (vergonha, olhar para baixo e de lado).
 
 Sons (`sfx`): `pop`, `whoosh`, `ding`, `dings`, `error`, `success`, `tick` e os de comédia `boing`, `coin`, `notify`,
-`gong`, `rimshot` (ba-dum-tss), `drumroll`. Além deles, toda cena nova depois da
-primeira já toca um `whoosh` sozinha.
+`gong`, `rimshot` (ba-dum-tss), `drumroll`. Os da cozinha de brincadeira: `table-knock` (a mesa que balança, toc-toc),
+`click-fit` (clique de encaixe), `roll-small` (coisinha rolando), `creak-soft` (rangidinho), `slide-whistle` (fiuuu),
+`water-wash` (lavando as mãos), `splash-small`, `splash-tiny` e `splash-big` (tchibum), `plop-soft` e `plop-tiny` (ploft),
+`cream-plop` (plof de creme) e `drip` (plic). Além deles, toda cena nova depois da primeira já toca um `whoosh` sozinha
+(num projeto com `audience`, a troca de cena é seca).
 
 Uma fala com pose, expressão, olhar e reação:
 
@@ -855,6 +860,18 @@ cena, a serviço do que a fala conta.
 (até 3), `colors` (`{ "<parte>": "#rrggbb" }`, só as partes que o objeto tem), `motion` (um dos movimentos dele:
 `sway`, `flutter`, `spin`, `bob`, `open`, `light`), `layer` (`behind` atrás dos personagens ou `front`), `open` e `lit`
 (o estado inicial de uma porta ou de um abajur).
+
+**Objetos da padaria de brincadeira** (EP002 da Gizzycera): o `play-counter` é o balcão de perna curta, com âncoras
+`top`, `top-far-left`, `top-left`, `top-right`, `top-far-right` (o tampo) e `short-leg` (embaixo da perna curta). Ponha
+o que fica em cima dele com `at`: `{ "prop": "milk-glass", "id": "copo", "at": { "of": "balcao", "anchor": "top-right" } }`
+(assim o objeto fica no tampo nas duas proporções). O `open` dele inclina o balcão para o lado da perna curta e o `open`
+com `closed` volta: um "toc-toc" é `open` num beat e `closed` no seguinte. O bolo de bolacha tem um objeto por estado:
+`biscuit-cake-1` a `biscuit-cake-9` (andares), `-sloppy` (creme demais), `-slide` (o escorregador de creme), `-leaning`
+(inclinado) e `-asleep` (o montinho de lado); troque um pelo outro com `remove` e o mesmo `id` de volta. Cada um tem a
+âncora `top` (o alto do bolo, para a cereja) e um `open` que o inclina. Há ainda `biscuit`, `biscuit-crumbs`,
+`biscuit-pack`, `cherry`, `milk-glass`, `cream-dab`, `spoon`, `leaf`, `flat-pebble`, `flower-clip`, `bee-eraser`,
+`dish-towel`, `dish-towel-apron` (o pano segurado na cintura), `dandelion-fluff` (uma pluma solta, que voa com `moves`) e
+`dandelion-fluff-nose` (a pluma diante do focinho de uma criança, pendurada nos pés dela: `"at": { "of": "andy", "anchor": "feet" }`).
 
 **Animal na cena** (`extras[]`): `animal`, `id`, `position`, `scale`, `direction` (`left` ou `right`), `motion` e
 `colors` (`coat`, `accent`, `eyeColor`).

@@ -1,0 +1,44 @@
+{
+  "id": "dish-towel",
+  "names": {
+    "pt-BR": "pano de prato florido",
+    "en": "flowered dish towel"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "cozinha",
+      "pano",
+      "toalha",
+      "flor"
+    ],
+    "en": [
+      "kitchen",
+      "cloth",
+      "towel",
+      "flower"
+    ]
+  },
+  "size": 0.17,
+  "ground": {
+    "x": 30,
+    "y": 50
+  },
+  "anchors": {
+    "grip": {
+      "x": 6,
+      "y": 6
+    }
+  },
+  "colors": {
+    "cloth": "#fdf3e3",
+    "stripe": "#e8735a",
+    "flower": "#f29bb6",
+    "center": "#f6c53b"
+  },
+  "motions": {
+    "flutter": {}
+  },
+  "wind": "flutter",
+  "layer": "front"
+}

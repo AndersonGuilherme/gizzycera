@@ -1,7 +1,7 @@
 import type { CatalogItem, CatalogNames } from '../../application/ports/Catalog.ts';
 import type { Mood, MusicTrack } from '../../domain/music/MusicTrack.ts';
 import type { SoundEffect } from '../../domain/script/Line.ts';
-import { BELL_SOUNDS, FOLEY_SOUNDS, KITE_NOTES, type KiteNote } from '../../domain/sound/SoundEffectIds.ts';
+import { BELL_SOUNDS, FOLEY_SOUNDS, KITCHEN_SOUNDS, KITE_NOTES, type KiteNote } from '../../domain/sound/SoundEffectIds.ts';
 import { nameOr } from './catalogNames.ts';
 
 // The catalog's names of the sounds and the music moods, in both languages. The typed tables do not compile when a
@@ -22,15 +22,22 @@ const SOUND_NAMES: Readonly<Record<SoundEffect, CatalogNames>> = {
   'plastic-crackle': names('plástico amassando', 'plastic crackle'), 'laughter-offscreen': names('risadas ao longe', 'laughter offscreen'),
   'flame-blow': names('sopro na chama', 'blowing on a flame'), 'press-creak': names('ranger da prensa', 'press creak'),
   'air-whistle': names('assobio de ar', 'air whistle'), 'door-knock': names('batidas na porta', 'door knocks'),
+  'table-knock': names('mesa batendo (toc-toc)', 'table knocking'), 'click-fit': names('clique de encaixe', 'click into place'),
+  'roll-small': names('coisinha rolando', 'small thing rolling'), 'creak-soft': names('rangidinho', 'soft creak'),
+  'slide-whistle': names('apito de escorregador (fiuuu)', 'slide whistle'), 'water-wash': names('lavando as mãos', 'hand washing'),
+  'splash-small': names('tchibum', 'splash'), 'splash-tiny': names('tchibum curtinho', 'tiny splash'), 'splash-big': names('TCHIBUM grande', 'big splash'),
+  'plop-soft': names('ploft mole', 'soft plop'), 'plop-tiny': names('ploft pequenininho', 'tiny plop'), 'cream-plop': names('plof de creme', 'cream plop'),
+  'drip': names('plic', 'drip'),
 };
 // The group of each sound that is not a cue.
 const GROUPS: Readonly<Partial<Record<SoundEffect, string>>> = {
   ...Object.fromEntries(['boing', 'coin', 'notify', 'gong', 'rimshot', 'drumroll', 'sneeze-tiny', 'sneeze-small', 'sneeze-big'].map((sound) => [sound, 'comedy'])),
   ...Object.fromEntries(KITE_NOTES.map((sound) => [sound, 'notes'])), 'whoosh-gust': 'nature',
   ...Object.fromEntries(BELL_SOUNDS.map((sound) => [sound, 'bells'])), ...Object.fromEntries(FOLEY_SOUNDS.map((sound) => [sound, 'foley'])),
+  ...Object.fromEntries(KITCHEN_SOUNDS.map((sound) => [sound, 'kitchen'])),
 };
 const SOUND_GROUP_NAMES = { cues: names('sinais', 'cues'), comedy: names('comédia', 'comedy'), notes: names('notas', 'notes'), nature: names('natureza', 'nature'),
-  bells: names('sinos', 'bells'), foley: names('ambiente e objetos', 'foley') };
+  bells: names('sinos', 'bells'), foley: names('ambiente e objetos', 'foley'), kitchen: names('cozinha de brincadeira', 'play kitchen') };
 
 const MOOD_NAMES: Readonly<Record<Mood, CatalogNames>> = {
   happy: names('alegre', 'happy'), playful: names('brincalhona', 'playful'), curious: names('curiosa', 'curious'),

@@ -1,0 +1,50 @@
+{
+  "id": "biscuit-cake-1",
+  "names": {
+    "pt-BR": "bolo de bolacha (1 andar)",
+    "en": "biscuit cake (1 tier)"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.093,
+  "ground": {
+    "x": 44,
+    "y": 29
+  },
+  "pivot": {
+    "x": 74,
+    "y": 28
+  },
+  "anchors": {
+    "top": {
+      "x": 44,
+      "y": 8
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {
+    "open": {
+      "angle": 3
+    }
+  },
+  "layer": "front"
+}

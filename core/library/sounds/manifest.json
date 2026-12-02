@@ -272,6 +272,97 @@
       "source": "synthesized by gizzy sounds (core/src/domain/sound/foleySounds.ts)",
       "licence": "own",
       "sha256": "4f25ef44d83f3a000ea8f7f5735480f652aedea0d22cb1834f2c9d1b1e799cbe"
+    },
+    {
+      "id": "table-knock",
+      "file": "table-knock.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenKnocks.ts)",
+      "licence": "own",
+      "sha256": "a853fa2be35414a89e8ea14aab150c2d0011c9a7a5e9e1f762479fc7da2c4385"
+    },
+    {
+      "id": "click-fit",
+      "file": "click-fit.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenKnocks.ts)",
+      "licence": "own",
+      "sha256": "4c0b3793d7a04b099934077ec54a29b7ab80d947eb8c0e2be3350b527fb27bad"
+    },
+    {
+      "id": "roll-small",
+      "file": "roll-small.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenKnocks.ts)",
+      "licence": "own",
+      "sha256": "9de86aeb2b90f0df9bae48173b3b1c730566219dd48615600482269ba9fa8839"
+    },
+    {
+      "id": "creak-soft",
+      "file": "creak-soft.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenKnocks.ts)",
+      "licence": "own",
+      "sha256": "ed45ec6f9daa44c749676d16173dd2395d78ac67f5ec5d27347723f95470849a"
+    },
+    {
+      "id": "slide-whistle",
+      "file": "slide-whistle.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenKnocks.ts)",
+      "licence": "own",
+      "sha256": "07d3a7e75a83000d1d41d69f3979e43f380194cbeb5bb74143445a3de0091a96"
+    },
+    {
+      "id": "water-wash",
+      "file": "water-wash.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "9f33d23b000ce5d85c97f05129becd1134893e3fc2b13c27c8334d678ea69cdb"
+    },
+    {
+      "id": "splash-small",
+      "file": "splash-small.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "e66457f55dfc85eacacf8b957009a031a20422d28bcc6706eace096cbaa58fe3"
+    },
+    {
+      "id": "splash-tiny",
+      "file": "splash-tiny.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "331a17313590105c1fe732335f76ae24c2af9055ff4e3544377be75fe01d45eb"
+    },
+    {
+      "id": "splash-big",
+      "file": "splash-big.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "eb74336e3cb6fb139155e7ee2c9c37c44acd042d6ebc6c071989460d9135c9a7"
+    },
+    {
+      "id": "plop-soft",
+      "file": "plop-soft.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "68a871f8b82cbde9673adccbbb442ef07780e4a3406796352efee57e916be34f"
+    },
+    {
+      "id": "plop-tiny",
+      "file": "plop-tiny.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "78f4c78e466d4047096680095e9b938167092ed65fbc09306c9dc841001bc753"
+    },
+    {
+      "id": "cream-plop",
+      "file": "cream-plop.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "f05e57de57963f9ae523f0111827d9e794f5091e0c824069b09da97c98879ffe"
+    },
+    {
+      "id": "drip",
+      "file": "drip.wav",
+      "source": "synthesized by gizzy sounds (core/src/domain/sound/kitchenSplashes.ts)",
+      "licence": "own",
+      "sha256": "8de1cdd5a59c41a2378a4411c7e62677d10e338fb643c92172db1c82d5c52239"
     }
   ]
 }

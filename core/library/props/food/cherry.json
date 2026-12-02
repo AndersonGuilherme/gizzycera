@@ -1,0 +1,42 @@
+{
+  "id": "cherry",
+  "names": {
+    "pt-BR": "cereja",
+    "en": "cherry"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "fruta",
+      "cereja",
+      "doce"
+    ],
+    "en": [
+      "food",
+      "fruit",
+      "cherry",
+      "sweet"
+    ]
+  },
+  "size": 0.065,
+  "ground": {
+    "x": 15,
+    "y": 42
+  },
+  "anchors": {
+    "grip": {
+      "x": 15,
+      "y": 30
+    }
+  },
+  "colors": {
+    "main": "#d8343f",
+    "stem": "#6b8a3a",
+    "leaf": "#7fa267"
+  },
+  "motions": {
+    "spin": {}
+  },
+  "layer": "front"
+}

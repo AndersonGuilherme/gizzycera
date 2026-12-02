@@ -1,0 +1,69 @@
+{
+  "id": "play-counter",
+  "names": {
+    "pt-BR": "balcão de brincadeira (perna curta)",
+    "en": "play counter (short leg)"
+  },
+  "group": "home",
+  "tags": {
+    "pt-BR": [
+      "móvel",
+      "mesa",
+      "balcão",
+      "padaria",
+      "brincadeira"
+    ],
+    "en": [
+      "furniture",
+      "table",
+      "counter",
+      "bakery",
+      "play"
+    ]
+  },
+  "size": 0.5,
+  "ground": {
+    "x": 60,
+    "y": 98
+  },
+  "pivot": {
+    "x": 13,
+    "y": 98
+  },
+  "anchors": {
+    "top": {
+      "x": 60,
+      "y": 18
+    },
+    "top-far-left": {
+      "x": 16,
+      "y": 18
+    },
+    "top-left": {
+      "x": 33,
+      "y": 18
+    },
+    "top-right": {
+      "x": 84,
+      "y": 18
+    },
+    "top-far-right": {
+      "x": 102,
+      "y": 18
+    },
+    "short-leg": {
+      "x": 107,
+      "y": 98
+    }
+  },
+  "colors": {
+    "top": "#c58a4f",
+    "legs": "#8a5a3c"
+  },
+  "motions": {
+    "open": {
+      "angle": 2.5
+    }
+  },
+  "layer": "behind"
+}

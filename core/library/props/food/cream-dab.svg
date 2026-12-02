@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18">
+  <path d="M3 13 Q1 6 8 5 Q10 0 15 3 Q21 3 20 9 Q22 14 16 15 Q9 17 3 13 Z" fill="var(--c-main)"/>
+  <ellipse cx="9" cy="8" rx="2.5" ry="1.5" fill="#ffffff" data-chalk="none"/>
+</svg>

@@ -1,0 +1,50 @@
+{
+  "id": "biscuit-cake-3",
+  "names": {
+    "pt-BR": "bolo de bolacha (3 andares)",
+    "en": "biscuit cake (3 tiers)"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.171,
+  "ground": {
+    "x": 44,
+    "y": 55
+  },
+  "pivot": {
+    "x": 74,
+    "y": 54
+  },
+  "anchors": {
+    "top": {
+      "x": 43.5,
+      "y": 8
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {
+    "open": {
+      "angle": 3
+    }
+  },
+  "layer": "front"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "biscuit-cake-asleep",
+  "names": {
+    "pt-BR": "bolo de bolacha que dormiu (montinho)",
+    "en": "biscuit cake that fell asleep (a heap)"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.156,
+  "ground": {
+    "x": 50,
+    "y": 50
+  },
+  "anchors": {
+    "top": {
+      "x": 55,
+      "y": 12
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {},
+  "layer": "front"
+}

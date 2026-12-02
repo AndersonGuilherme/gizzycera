@@ -1,0 +1,50 @@
+{
+  "id": "biscuit-cake-2",
+  "names": {
+    "pt-BR": "bolo de bolacha (2 andares)",
+    "en": "biscuit cake (2 tiers)"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.132,
+  "ground": {
+    "x": 44,
+    "y": 42
+  },
+  "pivot": {
+    "x": 74,
+    "y": 41
+  },
+  "anchors": {
+    "top": {
+      "x": 45,
+      "y": 8
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {
+    "open": {
+      "angle": 3
+    }
+  },
+  "layer": "front"
+}

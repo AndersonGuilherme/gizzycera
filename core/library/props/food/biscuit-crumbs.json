@@ -1,0 +1,32 @@
+{
+  "id": "biscuit-crumbs",
+  "names": {
+    "pt-BR": "pedaços de bolacha mole",
+    "en": "soggy biscuit pieces"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolacha",
+      "farelo"
+    ],
+    "en": [
+      "food",
+      "biscuit",
+      "crumbs"
+    ]
+  },
+  "size": 0.045,
+  "ground": {
+    "x": 22,
+    "y": 19
+  },
+  "anchors": {},
+  "colors": {
+    "main": "#d9a865",
+    "edge": "#b9813f"
+  },
+  "motions": {},
+  "layer": "front"
+}

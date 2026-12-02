@@ -1,0 +1,50 @@
+{
+  "id": "biscuit-cake-leaning",
+  "names": {
+    "pt-BR": "bolo de bolacha inclinado",
+    "en": "leaning biscuit cake"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.405,
+  "ground": {
+    "x": 44,
+    "y": 133
+  },
+  "pivot": {
+    "x": 74,
+    "y": 132
+  },
+  "anchors": {
+    "top": {
+      "x": 83.3,
+      "y": 4
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {
+    "open": {
+      "angle": 9
+    }
+  },
+  "layer": "front"
+}

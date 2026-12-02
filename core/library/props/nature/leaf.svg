@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 64">
+  <path d="M8 56 Q4 30 22 14 Q36 2 56 4 Q58 24 46 40 Q32 56 8 56 Z" fill="var(--c-main)"/>
+  <path d="M8 56 Q26 36 50 10" fill="none" stroke="var(--c-vein)" stroke-width="2"/>
+  <path d="M20 43 L16 30" fill="none" stroke="var(--c-vein)" stroke-width="1.3"/>
+  <path d="M28 34 L38 36" fill="none" stroke="var(--c-vein)" stroke-width="1.3"/>
+  <path d="M34 26 L30 14" fill="none" stroke="var(--c-vein)" stroke-width="1.3"/>
+  <path d="M42 18 L50 22" fill="none" stroke="var(--c-vein)" stroke-width="1.3"/>
+  <path d="M8 56 L2 62" fill="none" stroke="var(--c-vein)" stroke-width="2.4"/>
+</svg>

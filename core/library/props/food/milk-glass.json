@@ -1,0 +1,39 @@
+{
+  "id": "milk-glass",
+  "names": {
+    "pt-BR": "copo de leite",
+    "en": "glass of milk"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "bebida",
+      "leite",
+      "copo",
+      "cozinha"
+    ],
+    "en": [
+      "drink",
+      "milk",
+      "glass",
+      "kitchen"
+    ]
+  },
+  "size": 0.13,
+  "ground": {
+    "x": 22,
+    "y": 60
+  },
+  "anchors": {
+    "grip": {
+      "x": 36,
+      "y": 32
+    }
+  },
+  "colors": {
+    "glass": "#cfe6ee",
+    "milk": "#fffdf6"
+  },
+  "motions": {},
+  "layer": "front"
+}

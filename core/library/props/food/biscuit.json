@@ -1,0 +1,41 @@
+{
+  "id": "biscuit",
+  "names": {
+    "pt-BR": "bolacha",
+    "en": "biscuit"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolacha",
+      "biscoito",
+      "lanche"
+    ],
+    "en": [
+      "food",
+      "biscuit",
+      "cookie",
+      "snack"
+    ]
+  },
+  "size": 0.05,
+  "ground": {
+    "x": 20,
+    "y": 22
+  },
+  "anchors": {
+    "grip": {
+      "x": 8,
+      "y": 13
+    }
+  },
+  "colors": {
+    "main": "#e0a95f",
+    "edge": "#b9813f"
+  },
+  "motions": {
+    "spin": {}
+  },
+  "layer": "front"
+}

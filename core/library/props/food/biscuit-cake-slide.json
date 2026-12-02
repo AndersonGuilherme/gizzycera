@@ -1,0 +1,50 @@
+{
+  "id": "biscuit-cake-slide",
+  "names": {
+    "pt-BR": "bolo de bolacha com escorregador de creme",
+    "en": "biscuit cake with a cream slide"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.21,
+  "ground": {
+    "x": 44,
+    "y": 68
+  },
+  "pivot": {
+    "x": 74,
+    "y": 67
+  },
+  "anchors": {
+    "top": {
+      "x": 41.5,
+      "y": 7
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {
+    "open": {
+      "angle": 3
+    }
+  },
+  "layer": "front"
+}

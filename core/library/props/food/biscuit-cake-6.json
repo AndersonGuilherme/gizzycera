@@ -1,0 +1,50 @@
+{
+  "id": "biscuit-cake-6",
+  "names": {
+    "pt-BR": "bolo de bolacha (6 andares)",
+    "en": "biscuit cake (6 tiers)"
+  },
+  "group": "food",
+  "tags": {
+    "pt-BR": [
+      "comida",
+      "bolo",
+      "bolacha",
+      "doce",
+      "padaria"
+    ],
+    "en": [
+      "food",
+      "cake",
+      "biscuit",
+      "dessert",
+      "bakery"
+    ]
+  },
+  "size": 0.288,
+  "ground": {
+    "x": 44,
+    "y": 94
+  },
+  "pivot": {
+    "x": 74,
+    "y": 93
+  },
+  "anchors": {
+    "top": {
+      "x": 47.5,
+      "y": 8
+    }
+  },
+  "colors": {
+    "biscuit": "#f0c682",
+    "cream": "#fffaf0",
+    "plate": "#f3efe2"
+  },
+  "motions": {
+    "open": {
+      "angle": 3
+    }
+  },
+  "layer": "front"
+}
