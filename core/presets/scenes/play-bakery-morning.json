@@ -1,0 +1,20 @@
+{
+  "name": "padaria da turma",
+  "description": "A barraquinha de brincadeira da turma na vila, de manhã: toldo listrado e cortina nos fundos.",
+  "scene": {
+    "type": "scenario",
+    "background": {
+      "vector": "play-bakery"
+    },
+    "characters": [],
+    "camera": {
+      "type": "zoom-in",
+      "to": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.08
+      },
+      "easing": "smooth"
+    }
+  }
+}

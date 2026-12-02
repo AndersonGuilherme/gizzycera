@@ -11,7 +11,7 @@ test('the vector backgrounds have English names', () => {
     'sports-court', 'stadium-stands', 'tv-studio', 'arcade',
     'bologna-street', 'medieval-house', 'medieval-workshop', 'medieval-study',
     'bologna-square', 'workshop-school', 'well-courtyard', 'ditch-lane', 'convent-hall',
-    'field-plots', 'field-pair', 'grain-shed', 'archive-room',
+    'field-plots', 'field-pair', 'grain-shed', 'archive-room', 'play-bakery',
   ]);
 });
 

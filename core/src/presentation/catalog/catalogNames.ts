@@ -16,6 +16,7 @@ export const BACKGROUND_NAMES: Readonly<Record<VectorBackground, CatalogNames>> 
   'night-sky': names('céu estrelado', 'starry sky'),
   lab: names('laboratório', 'lab'),
   village: names('vila de manhã', 'village in the morning'),
+  'play-bakery': names('padaria da turma', 'the kids\' play bakery'),
   cave: names('caverna', 'cave'),
   'ancient-egypt': names('Egito antigo', 'ancient Egypt'),
   'ancient-rome': names('Roma antiga', 'ancient Rome'),
@@ -140,6 +141,7 @@ export const SCENE_NAMES_EN: Readonly<Record<string, string>> = {
   'station-alert': 'space station on alert',
   'victorian-fog': 'Victorian street in the fog',
   'village-morning': 'village in the morning',
+  'play-bakery-morning': 'the kids\' play bakery',
   ...BOLOGNA_SCENE_NAMES_EN,
 };
 

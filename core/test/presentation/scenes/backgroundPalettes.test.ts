@@ -22,6 +22,7 @@ const EXTRA_FILES: Readonly<Record<string, readonly string[]>> = {
   'field-pair': ['fieldPlotParts'],
   'grain-shed': ['grainShedParts'],
   'archive-room': ['archiveRoomParts', 'archiveWindow', 'bolognaPalace'],
+  'play-bakery': ['village', 'villageParts'],
 };
 
 // Every `colors.<name>` the drawing of a background reads (`layer.colors.fog` included).

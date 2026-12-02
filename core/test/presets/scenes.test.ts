@@ -19,7 +19,7 @@ const ERA_BACKGROUNDS = [
   'cave', 'ancient-egypt', 'ancient-rome', 'medieval-castle', 'pirate-ship', 'victorian-street', 'fifties-diner',
   'bologna-street', 'medieval-house', 'medieval-workshop', 'medieval-study',
   'bologna-square', 'workshop-school', 'well-courtyard', 'ditch-lane', 'convent-hall',
-  'field-plots', 'field-pair', 'grain-shed', 'archive-room',
+  'field-plots', 'field-pair', 'grain-shed', 'archive-room', 'play-bakery',
   'classroom', 'office', 'city-night', 'space-station', 'cyber-city', 'graveyard', 'haunted-house',
 ];
 // The daily-life ("cotidiano") backgrounds of the library's phase 2: each one has at least one ready scene too.

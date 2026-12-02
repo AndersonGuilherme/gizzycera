@@ -30,6 +30,7 @@ import { medievalStudy } from './medieval-study.tsx';
 import { medievalWorkshop } from './medieval-workshop.tsx';
 import { office } from './office.tsx';
 import { pirateShip } from './pirate-ship.tsx';
+import { playBakery } from './play-bakery.tsx';
 import { room } from './room.tsx';
 import { spaceStation } from './space-station.tsx';
 import { sportsCourt } from './sports-court.tsx';
@@ -90,4 +91,5 @@ export const backgroundRegistry: { readonly [B in VectorBackground]: VectorBackg
   'field-pair': fieldPair,
   'grain-shed': grainShed,
   'archive-room': archiveRoom,
+  'play-bakery': playBakery,
 };
