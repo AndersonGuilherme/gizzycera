@@ -8,6 +8,7 @@ import { ScreenHead } from '../common/ScreenHead.tsx';
 import { Segmented } from '../common/Segmented.tsx';
 import { FailurePanel } from '../FailurePanel.tsx';
 import type { StageProps } from '../project/ProjectScreen.tsx';
+import { GenerateVideo } from './GenerateVideo.tsx';
 import { MissingPanel } from './MissingPanel.tsx';
 import { MontageFailure } from './MontageFailure.tsx';
 import { MusicCard } from './MusicCard.tsx';
@@ -72,6 +73,7 @@ function Stage({ api, document, load, onStage }: Loaded) {
     <div className="video-body">
       <div className="video-main">{preview}</div>
       <aside className="video-side">
+        <GenerateVideo document={document} onStage={onStage} />
         <MissingPanel document={document} onStage={onStage} />
         <VideoCheck document={document} onLine={(lineId) => onStage('script', lineId)} />
         <MusicCard api={api} document={document} load={load} />

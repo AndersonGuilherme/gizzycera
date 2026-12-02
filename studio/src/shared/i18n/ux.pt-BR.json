@@ -65,5 +65,17 @@
   "ux.scene.first": "Esta é a primeira fala do roteiro: não há cena antes dela, então ela sempre abre a primeira cena do vídeo.",
   "ux.scene.openFirst": "Abrir a primeira cena",
   "ux.scene.missingFirst": "falta abrir a primeira cena",
-  "ux.background.browse": "Ver todos os fundos em imagens"
+  "ux.background.browse": "Ver todos os fundos em imagens",
+  "ux.render.button": "Gerar vídeo ({aspect})",
+  "ux.render.running": "Gerando o vídeo…",
+  "ux.render.ready": "Tudo pronto: as vozes, a verificação e a montagem.",
+  "ux.render.blocked": "Ainda não dá para gerar:",
+  "ux.render.voices.one": "Falta {count} voz: fala {lines}.",
+  "ux.render.voices.other": "Faltam {count} vozes: falas {lines}.",
+  "ux.render.check.one": "A verificação encontrou {count} erro.",
+  "ux.render.check.other": "A verificação encontrou {count} erros.",
+  "ux.render.montage": "O vídeo não pôde ser montado: veja o motivo na prévia.",
+  "ux.render.busy": "Outro vídeo está sendo gerado agora; espere ele terminar.",
+  "ux.render.fix.voices": "Ir para 5 Vozes",
+  "ux.render.fix.script": "Ir para 2 Roteiro"
 }

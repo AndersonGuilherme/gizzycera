@@ -65,5 +65,17 @@
   "ux.scene.first": "This is the script's first line: there is no scene before it, so it always opens the video's first scene.",
   "ux.scene.openFirst": "Open the first scene",
   "ux.scene.missingFirst": "the first scene is not open yet",
-  "ux.background.browse": "See every background as pictures"
+  "ux.background.browse": "See every background as pictures",
+  "ux.render.button": "Make the video ({aspect})",
+  "ux.render.running": "Making the video…",
+  "ux.render.ready": "Everything is ready: the voices, the check and the montage.",
+  "ux.render.blocked": "It cannot be made yet:",
+  "ux.render.voices.one": "{count} voice is missing: line {lines}.",
+  "ux.render.voices.other": "{count} voices are missing: lines {lines}.",
+  "ux.render.check.one": "The check found {count} error.",
+  "ux.render.check.other": "The check found {count} errors.",
+  "ux.render.montage": "The video could not be put together: see why in the preview.",
+  "ux.render.busy": "Another video is being made now; wait for it to end.",
+  "ux.render.fix.voices": "Go to 5 Voices",
+  "ux.render.fix.script": "Go to 2 Script"
 }
