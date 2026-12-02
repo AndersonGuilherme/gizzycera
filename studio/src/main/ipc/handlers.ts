@@ -24,8 +24,7 @@ import { projectHandlers, scriptAiHandlers, scriptHandlers } from './projectHand
 import { videoHandlers } from './videoHandlers.ts';
 import { episodeHandlers } from './episodeHandlers.ts';
 import { seriesHandlers } from './seriesHandlers.ts';
-import { appHandlers } from './appHandlers.ts';
-import type { UpdateService } from '../services/UpdateService.ts';
+import { appHandlers, type AppInfo } from './appHandlers.ts';
 import type { Handlers } from './registry.ts';
 
 export type Services = Readonly<{
@@ -56,7 +55,7 @@ export type Services = Readonly<{
   /** What the media scheme serves: the granted folders and the Studio's own media folders (the voice samples). */
   served: ServedFolders;
   /** The running version and the update notice. */
-  app: Readonly<{ version: string; updates: UpdateService }>;
+  app: AppInfo;
 }>;
 
 /** The channel map: each channel name to the service call that answers it (a render and a voice or image job never share a folder). */
@@ -72,7 +71,7 @@ export function handlersOf(services: Services): Handlers {
     ...seriesHandlers(services.series),
     ...keyHandlers(keys),
     ...settingsHandlers(settings),
-    ...appHandlers(services.app.version, services.app.updates),
+    ...appHandlers(services.app),
     'gpu.status': () => setup.gpu(),
     'models.status': () => setup.models(),
     'setup.run': ({ task }) => setup.run(task),

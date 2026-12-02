@@ -120,6 +120,8 @@ export type GizzyApi = MediaApi & Readonly<{
     update(): Reply<UpdateNotice | null>;
     /** Opens this system's installer or the release page in the browser. */
     openUpdate(): Reply<true>;
+    /** Opens the service's official page where an API key is made, in the browser. */
+    openKeyPage(provider: KeyProvider): Reply<true>;
   }>;
   setup: Readonly<{
     gpu(): Reply<GpuStatus>;

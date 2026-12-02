@@ -101,6 +101,7 @@ const gizzy: GizzyApi = {
     version: () => call('app.version', {}),
     update: () => call('app.update', {}),
     openUpdate: () => call('app.openUpdate', {}),
+    openKeyPage: (provider) => call('app.openKeyPage', { provider }),
   },
   setup: {
     gpu: () => call('gpu.status', {}),
