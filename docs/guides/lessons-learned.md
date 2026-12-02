@@ -1,5 +1,8 @@
 # Lições aprendidas (atualizado a cada aula)
 
+> Estas lições também estão no livro de lições do app (`core/knowledge/lessons.json`, com os tipos `course` e
+> todos), que o gerador de roteiros lê. Uma lição nova entra lá com `gizzy learn add` ou `gizzy learn retro`.
+
 Toda aula nova começa lendo este arquivo. Cada item veio de um problema real, medido ou apontado na revisão humana.
 
 ## Ritmo e didática

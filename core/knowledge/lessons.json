@@ -1,0 +1,765 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "L001",
+      "date": "2026-11-29",
+      "origin": "O Atchim do Fofo (EP001, v3 e v4)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "O vídeo soou arrastado mesmo com a voz a 2,6 palavras por segundo: havia 0,6 a 0,9 s de silêncio entre as falas.",
+      "rule": "Pausa entre falas de 0,2 s (geral) ou 0,25 s (infantil) nas trocas rápidas; pausa maior só numa batida emocional.",
+      "why": "O arrastado vem do que está em volta das palavras, não só da velocidade da voz.",
+      "check": "Medição automática da pausa entre falas do projeto.",
+      "checkMode": "auto",
+      "severity": "alta",
+      "craft": "line-pause",
+      "status": "ativa"
+    },
+    {
+      "id": "L002",
+      "date": "2026-11-29",
+      "origin": "O Atchim do Fofo (EP001, v3 e v4)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Reticências de efeito (\"Medindo o vento...\") fizeram a voz sintética hesitar em cada uma.",
+      "rule": "Sem reticências de efeito: hesitação vai na direção da fala ou em falas curtas separadas.",
+      "why": "A voz hesita e o vídeo arrasta.",
+      "check": "Medição automática: falas com \"...\" ou \"…\".",
+      "checkMode": "auto",
+      "severity": "alta",
+      "craft": "ellipsis",
+      "status": "ativa"
+    },
+    {
+      "id": "L003",
+      "date": "2026-11-29",
+      "origin": "O Atchim do Fofo (EP001, v3 e v4)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Falas escritas como narração (\"Uma vez, ele espirrou na feira, e as frutas voaram longe!\") deixaram o vídeo lento.",
+      "rule": "Uma explicação vira uma troca curta entre personagens; o narrador só faz pontes.",
+      "why": "Conversa rápida prende; narração longa arrasta.",
+      "check": "Revisão: procurar falas de narrador que contam o que os personagens podiam viver.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L004",
+      "date": "2026-11-29",
+      "origin": "O Atchim do Fofo (EP001, v4)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "Medir só palavras por segundo de fala escondeu o problema das pausas.",
+      "rule": "Depois de cada render, medir a velocidade da fala, as pausas entre falas e as palavras por segundo do vídeo inteiro.",
+      "why": "Cada medida mostra um pedaço diferente do ritmo.",
+      "check": "gizzy qa asr e gizzy episode status depois das vozes.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L005",
+      "date": "2026-11-30",
+      "origin": "Teste dos cortes de TV (Fofo)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "O teste com 27 cortes por minuto ficou picotado; a pessoa pediu cuidado com o excesso de corte onde não precisa.",
+      "rule": "Cortes com moderação: no infantil o ritmo lively, não tv; segure o plano numa ação contínua e nos momentos calmos; shot nomeado só onde importa.",
+      "why": "Corte é para ritmo e sentido, não cota.",
+      "check": "Revisão da folha de contato: tirar cortes seguidos que não mudam nada.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L006",
+      "date": "2026-11-30",
+      "origin": "Roteiro v1 do Fofo (revisão editorial)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "O roteiro falava sobre o que acontecia em vez de viver: narrador descrevendo a tela, falas demais.",
+      "rule": "Mostrar, não contar: se a criança entende olhando, nenhuma fala explica; ganhe tempo com ação, reação e piada física.",
+      "why": "Quem assiste se envolve com o que vê acontecer, não com o que ouve contar.",
+      "check": "Revisão com o teste do som desligado.",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L007",
+      "date": "2026-11-30",
+      "origin": "Roteiro v1 do Fofo (revisão editorial)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "A amiga resolvia tudo pelo protagonista.",
+      "rule": "O protagonista toma a decisão-chave; os amigos ajudam, não resolvem.",
+      "why": "Sem decisão própria não há arco nem identificação.",
+      "check": "Revisão: quem decide no clímax?",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L008",
+      "date": "2026-11-30",
+      "origin": "Roteiro v1 do Fofo (revisão editorial)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "O gancho entregava a solução do episódio.",
+      "rule": "O gancho é um mistério divertido; a primeira tentativa de solução tem consequência e a vitória é conquistada.",
+      "why": "Gancho que responde mata a curiosidade.",
+      "check": "Revisão do gancho e da primeira tentativa.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L009",
+      "date": "2026-11-30",
+      "origin": "Roteiro v1 do Fofo (revisão editorial)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "O episódio terminava com a moral explicada.",
+      "rule": "Sem moral falada: o tema vira escolha do personagem; a última fala é piada (callback) ou pergunta leve.",
+      "why": "Moral dita transforma o episódio em aula e a criança deixa de descobrir sozinha.",
+      "check": "Revisão das últimas falas de cada parte e do fecho.",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L010",
+      "date": "2026-11-30",
+      "origin": "Roteiro v1 do Fofo (revisão editorial)",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "erro",
+      "what": "O roteiro sugeria segurar e provocar o espirro, conduta que a criança imita.",
+      "rule": "Hábitos seguros em toda cena: espirro no cotovelo, ninguém provoca o espirro de ninguém, quem causa acidente ajuda a arrumar.",
+      "why": "A criança de 3 a 6 anos imita o que vê.",
+      "check": "Revisão de segurança (portão G3).",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L011",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (animatic)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "A pessoa ficou perdida no começo: a abertura não explicava o que estava acontecendo.",
+      "rule": "Nos primeiros 30 a 40 s, quem assiste sabe quem, onde, quando e qual é a pergunta do vídeo.",
+      "why": "Quem se perde no começo abandona o vídeo.",
+      "check": "Revisão da abertura pela primeira leitura (G2.5).",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L012",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (Parte 3)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Colino disse \"Eu faço entrega, sei o caminho de tudo\" sem nunca ter sido apresentado; Helena montou uma tabela sem motivo, com colunas de um emprego que o vídeo nunca mostrou.",
+      "rule": "Primeira leitura (G2.5): todo personagem é apresentado antes de falar como conhecido; toda referência tem preparação; todo motivo aparece antes da ação.",
+      "why": "Rubrica e bíblia não chegam a quem assiste: só conta o que foi mostrado ou dito.",
+      "check": "Medição automática de quem fala antes de ser nomeado, mais duas leituras G2.5 independentes.",
+      "checkMode": "auto",
+      "severity": "alta",
+      "craft": "speaker-introduced",
+      "status": "ativa"
+    },
+    {
+      "id": "L013",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (abertura v2.2)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "A bateria do celular aparecia em 5% no gancho e em 7% na Parte 1.",
+      "rule": "Continuidade de fatos: liste os estados que mudam (bateria, dinheiro, horário, quantos, quem está onde) e confira a ordem em todo o roteiro.",
+      "why": "Um número que volta errado quebra a confiança de quem assiste.",
+      "check": "Revisão da linha de cada estado que muda.",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L014",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Falas em italiano e latim passavam sem que quem assiste soubesse o que diziam.",
+      "rule": "Toda fala em outra língua tem tradução na legenda (o campo translation da fala).",
+      "why": "Sem tradução a fala vira ruído.",
+      "check": "Medição automática: fala em outra língua sem translation.",
+      "checkMode": "auto",
+      "severity": "media",
+      "craft": "translation",
+      "status": "ativa"
+    },
+    {
+      "id": "L015",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Números, anos e nomes desenhados nos objetos não se liam ou viravam rabiscos de formulário.",
+      "rule": "Texto em objeto é rótulo de verdade (label do objeto, badge do personagem), nunca letras inventadas no desenho.",
+      "why": "O desenho não escreve texto legível; o rótulo sim.",
+      "check": "Revisão da folha de contato.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L016",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (animatic e Parte 21)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Um plano aberto ficou parado uns 20 s e planos a dois ficaram 60 a 73 s sem troca.",
+      "rule": "Nenhum plano parado mais que ~15 s: cubra com planos nomeados (médio, reação).",
+      "why": "Plano parado longo cansa e esconde quem fala.",
+      "check": "Medição automática dos planos do gizzy build.",
+      "checkMode": "auto",
+      "severity": "media",
+      "craft": "held-shots",
+      "status": "ativa"
+    },
+    {
+      "id": "L017",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (vozes)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "A transcrição automática ouviu \"Ivo\" como \"E vou\" mesmo depois de refazer a voz.",
+      "rule": "Palavra mal ouvida: refaça a voz com [pron.: …]; se o erro continuar, reescreva a fala com outras palavras.",
+      "why": "Se a máquina não entende, a criança também pode não entender.",
+      "check": "gizzy qa asr depois das vozes.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L018",
+      "date": "2026-12-01",
+      "origin": "Voz final Gemini (Fofo)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "A voz Gemini deixava um ruído no fim de algumas respostas.",
+      "rule": "O app corta o ruído do fim da voz Gemini sozinho; não corte à mão nem pague a voz de novo por isso.",
+      "why": "Já resolvido no motor.",
+      "check": "Nenhuma ação no roteiro.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    },
+    {
+      "id": "L019",
+      "date": "2026-12-01",
+      "origin": "O Atchim do Fofo e a Gizzycera",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "A voz sintética não faz um espirro confiável.",
+      "rule": "Espirro, risada e outros sons do corpo são efeito sonoro, nunca voz; a legenda mostra a onomatopeia.",
+      "why": "A voz sai estranha e cada geração muda.",
+      "check": "Revisão: nenhuma fala cujo texto seja só o som do corpo.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L020",
+      "date": "2026-12-01",
+      "origin": "O Bolo Torto (EP002, G0)",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "acerto",
+      "what": "Uma padaria de verdade com forno quebraria a segurança numa série sem adulto.",
+      "rule": "Nenhum adulto resolve e nenhuma criança fica diante de perigo real: troque a situação (padaria de brincadeira, bolo de bolacha sem forno, sem faca).",
+      "why": "Segurança fica no topo; mudar a cena é melhor que pôr um adulto para resolver.",
+      "check": "Revisão de segurança (portão G3).",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L021",
+      "date": "2026-12-01",
+      "origin": "O Bolo Torto (EP002, G2.5 do Codex)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "A Parte 5 vista sozinha não se entendia: começava com o pedido de desculpa por algo que só a Parte 4 mostrava.",
+      "rule": "Cada parte de vídeo curto se entende sozinha: o que ela resolve ou retoma acontece dentro dela.",
+      "why": "Muita gente vê só uma parte.",
+      "check": "Revisão: primeira leitura de cada parte isolada.",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L022",
+      "date": "2026-12-01",
+      "origin": "O Bolo Torto (EP002, G2.5)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Personagens falavam antes de serem nomeados no começo de várias partes.",
+      "rule": "Nomeie quem fala logo no primeiro plano de cada parte (um cumprimento, uma resposta com o nome).",
+      "why": "Na parte vista sozinha, quem assiste não sabe quem é.",
+      "check": "Medição automática de quem fala antes de ser nomeado.",
+      "checkMode": "auto",
+      "severity": "baixa",
+      "craft": "speaker-introduced",
+      "status": "ativa"
+    },
+    {
+      "id": "L023",
+      "date": "2026-12-01",
+      "origin": "O Bolo Torto (EP002, G2.5 do Codex)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Ações importantes estavam só na direção da fala (o gesto da altura, a pluma indo embora) e não chegavam a quem assiste.",
+      "rule": "Toda ação que quem assiste precisa ver para entender vai numa linha de cena (ou no staging), nunca só na direção.",
+      "why": "A direção orienta a voz; não aparece na tela.",
+      "check": "Revisão: falas que dependem de uma ação não encenada.",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "L024",
+      "date": "2026-12-01",
+      "origin": "O Bolo Torto (EP002, medição)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "A estimativa a 2,5 palavras por segundo dava 85 a 89 s por parte, mas a voz local mede ~2,06: cada parte cresceria 12 a 15 s.",
+      "rule": "Estime as partes com folga (60 a 90 s) e deixe listados os cortes de reserva de cada parte antes das vozes.",
+      "why": "Parte acima de 90 s não serve de vídeo curto.",
+      "check": "Medição automática da duração estimada de cada parte; depois, a medida das vozes.",
+      "checkMode": "auto",
+      "severity": "media",
+      "craft": "part-seconds",
+      "status": "ativa"
+    },
+    {
+      "id": "L025",
+      "date": "2026-12-01",
+      "origin": "Bluey PT-BR (medição) e O Bolo Torto",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "acerto",
+      "what": "O EP002 chegou à frase mediana de 4 palavras e 62% das falas com até 4, como a referência medida (61%).",
+      "rule": "No infantil, frase mediana de ~4 palavras e pelo menos metade das frases com até 4; fala de criança com mais de 12 palavras só com justificativa.",
+      "why": "Fala curta soa como criança e mantém o ritmo.",
+      "check": "Medição automática das palavras por frase e das falas longas.",
+      "checkMode": "auto",
+      "severity": "media",
+      "craft": "sentence-length",
+      "status": "ativa"
+    },
+    {
+      "id": "L026",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (cartões)",
+      "kinds": [
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Cartões de texto de 1 s passavam antes de dar para ler.",
+      "rule": "Todo cartão de texto fica pelo menos 2,5 s na tela.",
+      "why": "Quem não lê o cartão perde a informação.",
+      "check": "Revisão dos cartões e das falas silenciosas que os seguram.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L027",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (animatic)",
+      "kinds": [
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Documentos mostrados na tela não se liam no tamanho do celular.",
+      "rule": "Documento ou tela na história precisa ser legível no celular (tamanho grande) ou a fala diz o essencial.",
+      "why": "O vídeo curto é visto no celular.",
+      "check": "Revisão da folha de contato 9:16.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L028",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (revisão de fatos)",
+      "kinds": [
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Texto inventado em documentos trazia nomes, datas e lugares incoerentes (uma data de 2026 num papel de 1250).",
+      "rule": "Texto inventado em documento, placa ou carta é revisado como fato.",
+      "why": "Um anacronismo derruba a história de época.",
+      "check": "Revisão de fatos dos textos na tela.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L029",
+      "date": "2026-12-01",
+      "origin": "A cópia de 1250 (animatic)",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "erro",
+      "what": "Planos a dois fechados cortavam rostos e a luz fraca deixava o elenco pálido.",
+      "rule": "Na folha de contato, rosto sempre inteiro e livre; luz que mostra as cores do personagem.",
+      "why": "O rosto conta a emoção.",
+      "check": "Revisão da folha de contato.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    },
+    {
+      "id": "L030",
+      "date": "2026-11-30",
+      "origin": "Pesquisa Bluey e O Bolo Torto",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "outcome": "acerto",
+      "what": "O momento sem fala antes da escolha da protagonista deu peso à decisão.",
+      "rule": "Antes da escolha principal, 1 a 3 s sem fala (uma fala silenciosa com performedBy.silence): um olhar, um gesto, a música sozinha.",
+      "why": "A emoção vem do silêncio e do gesto, não da explicação.",
+      "check": "Revisão do clímax.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    },
+    {
+      "id": "L031",
+      "date": "2026-11-19",
+      "origin": "Curso de IA (lição 26)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Personagens trocando de pose a cada fala e com euforia por nada pareciam animados demais.",
+      "rule": "Personagens contidos: gesto forte e expressão forte só no pico de emoção.",
+      "why": "Gesto em toda fala perde o sentido.",
+      "check": "Revisão da encenação.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L032",
+      "date": "2026-11-19",
+      "origin": "Curso de IA (lição 28)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "Sem instrução, a voz local puxava para o português de Portugal.",
+      "rule": "O estilo de voz começa com \"Fale em português do Brasil, com sotaque brasileiro...\" (o setup já faz).",
+      "why": "As vozes locais não são nativas de pt-BR.",
+      "check": "Revisão do voice.style dos personagens novos.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    },
+    {
+      "id": "L033",
+      "date": "2026-11-19",
+      "origin": "Curso de IA (lição 25)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "Gerar cada frase separada deixava entonação de fim de frase no meio da fala.",
+      "rule": "A voz é gerada fala por fala, inteira; a pausa vem da pontuação.",
+      "why": "Colar frases soa picotado.",
+      "check": "Já é o comportamento do motor.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    },
+    {
+      "id": "L034",
+      "date": "2026-11-21",
+      "origin": "Curso de IA (lição 32)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Textos se sobrepunham em gráficos, cartões e terminais.",
+      "rule": "Nenhum texto se sobrepõe a outro em nenhum quadro; texto nunca sobre um rosto.",
+      "why": "Texto sobreposto não se lê.",
+      "check": "gizzy check e revisão da folha de contato.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L035",
+      "date": "2026-11-19",
+      "origin": "Aula 01 (revisão)",
+      "kinds": [
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "Código aparecia sem tempo de leitura.",
+      "rule": "Não narre por cima de código novo; o motor já cria a pausa de leitura e a fala seguinte traz a consequência.",
+      "why": "Ninguém lê e ouve ao mesmo tempo.",
+      "check": "Revisão das falas logo depois de cada código novo.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L036",
+      "date": "2026-11-19",
+      "origin": "Aulas 02 a 04",
+      "kinds": [
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "As aulas ficaram entre 3 e 4 min por falta de profundidade.",
+      "rule": "Aula de 5 a 7 min: 700 a 950 palavras de fala; profundidade é um segundo exemplo, um contraexemplo, um caso de borda, nunca enchimento.",
+      "why": "Aula rasa não ensina.",
+      "check": "Revisão da contagem de palavras e do conteúdo.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L037",
+      "date": "2026-11-19",
+      "origin": "Aulas 01 a 04",
+      "kinds": [
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Todo gancho era um bug ou incidente.",
+      "rule": "Varie o gancho: pergunta polêmica, desafio, número surpreendente, decisão de produto, \"e se\".",
+      "why": "Gancho repetido vira fórmula.",
+      "check": "Revisão contra os ganchos das aulas anteriores.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L038",
+      "date": "2026-11-19",
+      "origin": "Aulas 01 a 04",
+      "kinds": [
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "A mediana medida foi de uma descoberta a cada 8 a 14 s.",
+      "rule": "Uma descoberta a cada 10 a 20 s (troca de cena, revelação, teste falhando ou passando); feche o mistério explicitamente no fim.",
+      "why": "O interesse se renova a cada descoberta.",
+      "check": "Revisão do roteiro.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L039",
+      "date": "2026-11-19",
+      "origin": "Aulas (voz Qwen)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Perguntas de sim ou não saíam com entonação de afirmação.",
+      "rule": "Pergunta curta, com a palavra-chave no fim ou um marcador (\"Será que…?\", \"…, né?\").",
+      "why": "A voz sintética perde a subida do tom.",
+      "check": "gizzy qa pitch e gizzy qa asr.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L040",
+      "date": "2026-11-19",
+      "origin": "Aulas (voz Qwen)",
+      "kinds": [
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Palavras em inglês e grafias fonéticas pioraram a fala (\"chéquiaute\").",
+      "rule": "Prefira o termo em português; grafia fonética só depois de testada no laboratório (gizzy qa lexicon).",
+      "why": "Grafia fonética nem sempre ajuda.",
+      "check": "gizzy qa lexicon e gizzy qa asr.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L041",
+      "date": "2026-11-19",
+      "origin": "Aulas (voz Qwen)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Números em dígitos eram lidos errado e inflavam o erro medido.",
+      "rule": "Números por extenso na fala; dígitos só na tela.",
+      "why": "A voz e o ouvido automático tropeçam em dígitos.",
+      "check": "Revisão das falas com números.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    },
+    {
+      "id": "L042",
+      "date": "2026-11-19",
+      "origin": "Curso de IA (lição 21)",
+      "kinds": [
+        "course"
+      ],
+      "outcome": "erro",
+      "what": "Siglas soltas embolavam (\"Hoje a IA planeja\" virou \"Ouja aí a planeja\").",
+      "rule": "Sigla ganha a forma falada no dicionário de pronúncia; cuidado com sigla que casa com palavra comum (\"IA\" e o verbo \"ia\").",
+      "why": "O dicionário ignora maiúsculas.",
+      "check": "gizzy qa asr.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L043",
+      "date": "2026-11-19",
+      "origin": "Aulas (lição 11)",
+      "kinds": [
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "Saída de terminal inventada não bate com a execução.",
+      "rule": "Tudo que aparece num terminal na tela vem de uma execução real; regra de negócio usada no raciocínio é dita e escrita.",
+      "why": "Quem testa em casa percebe a diferença.",
+      "check": "Revisão das cenas de terminal.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "L044",
+      "date": "2026-11-19",
+      "origin": "Aulas (lição 27)",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "outcome": "acerto",
+      "what": "Quando a primeira fala começava colada no play, a pessoa perdia o começo.",
+      "rule": "O vídeo abre 1,5 s antes da primeira fala (o motor já faz).",
+      "why": "O player leva um instante para começar.",
+      "check": "Já é o comportamento do motor.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    }
+  ]
+}

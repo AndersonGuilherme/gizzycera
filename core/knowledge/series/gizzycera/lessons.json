@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "S001",
+      "date": "2026-12-01",
+      "origin": "Abertura da Gizzycera",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "erro",
+      "what": "A abertura ficou amarela demais.",
+      "rule": "A abertura e os cartões da série são coloridos (a paleta variada do giz de cera), nunca dominados por uma cor só.",
+      "why": "A pessoa responsável pela série pediu uma abertura colorida.",
+      "check": "Revisão dos quadros da abertura e dos cartões.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "S002",
+      "date": "2026-12-01",
+      "origin": "Arte da Stella",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "erro",
+      "what": "O cabelo da Stella parecia uma juba de leão e cobria o pescoço.",
+      "rule": "O cabelo da Stella é de cachos em espiral com a presilha de flor; nunca cobre o rosto nem o pescoço.",
+      "why": "A juba muda quem ela é e esconde a expressão.",
+      "check": "Revisão da folha de contato.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "S003",
+      "date": "2026-12-01",
+      "origin": "Vozes oficiais da Gizzycera",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "erro",
+      "what": "O roteiro do EP002 marcou \"Andy\" como [pron.: Ândi].",
+      "rule": "\"Andy\" se diz \"Éndi\": use [pron.: Éndi] sempre que alguém disser o nome, e a pronúncia do projeto diz o mesmo.",
+      "why": "É a pronúncia decidida pela pessoa responsável pela série.",
+      "check": "Revisão das falas com o nome e gizzy qa asr.",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "S004",
+      "date": "2026-12-01",
+      "origin": "Elenco novo da Gizzycera",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "acerto",
+      "what": "O elenco antigo tinha um robô juiz com \"Bip!\" e um adulto ocasional.",
+      "rule": "A Nini é uma menina artesã, não robô (nada de \"Bip!\"); não há adulto na série; os três são só amigos; quem segura as regras é a Nini ou o Andy.",
+      "why": "É o cânone novo da série.",
+      "check": "Revisão de continuidade (portão G3).",
+      "checkMode": "revisao",
+      "severity": "alta",
+      "status": "ativa"
+    },
+    {
+      "id": "S005",
+      "date": "2026-12-01",
+      "origin": "Formato da Gizzycera (pesquisa B.5)",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "acerto",
+      "what": "O piloto tinha uns 5 min de história; a série passou a ~8 min.",
+      "rule": "Episódio de ~8 min: gancho, abertura e cartão, 5 partes de 75 a 90 s e fecho de 25 a 35 s.",
+      "why": "Cabe uma situação bem desenvolvida e cada parte vira um vídeo curto.",
+      "check": "Medição automática da duração estimada das partes.",
+      "checkMode": "auto",
+      "severity": "media",
+      "craft": "part-seconds",
+      "status": "ativa"
+    },
+    {
+      "id": "S006",
+      "date": "2026-12-01",
+      "origin": "O Bolo Torto (EP002, G0)",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "acerto",
+      "what": "O espirro do Andy apareceu só como quase-espirro e pista falsa.",
+      "rule": "O espirro é característica, não fórmula: a maioria dos episódios não depende dele e nenhum é resolvido por ele.",
+      "why": "Fórmula repetida cansa e o espirro não resolve problema emocional.",
+      "check": "Revisão do G0 contra os episódios anteriores.",
+      "checkMode": "revisao",
+      "severity": "media",
+      "status": "ativa"
+    },
+    {
+      "id": "S007",
+      "date": "2026-12-01",
+      "origin": "O Bolo Torto (EP002, G2)",
+      "kinds": [
+        "kids"
+      ],
+      "outcome": "acerto",
+      "what": "A camada do adulto ficou com uma fala seca da Nini por parte (\"Ontem era outra padaria.\").",
+      "rule": "Pelo menos uma fala por parte funciona para o adulto que assiste, quase sempre na voz seca de quem segura as regras.",
+      "why": "Os pais veem junto.",
+      "check": "Revisão por parte.",
+      "checkMode": "revisao",
+      "severity": "baixa",
+      "status": "ativa"
+    }
+  ]
+}

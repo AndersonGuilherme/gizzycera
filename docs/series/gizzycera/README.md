@@ -27,6 +27,18 @@ Os três são **só amigos**. Detalhes em [characters.md](characters.md).
 | [characters.md](characters.md) | O elenco novo: triângulo, cartões, jeito de falar, o que cada um ama e nunca deve fazer, quem segura as regras |
 | [season-1.md](season-1.md) | Os 12 episódios da temporada com os nomes novos |
 | `episodes/ep002-o-bolo-torto/` | O roteiro do EP002, as notas dos portões e as duas leituras G2.5 |
+| [storytelling-guide.md](storytelling-guide.md) | Os pilares e as batidas com o triângulo: desejo e necessidade, teste da troca, curiosidade |
+| [comedy-guide.md](comedy-guide.md) | O humor de cada um, os tipos que funcionam, as duas camadas e os limites |
+| [emotional-guide.md](emotional-guide.md) | Os sentimentos, mostrar antes de dizer, a progressão emocional e as desculpas |
+| [episode-template.md](episode-template.md) | O modelo de roteiro literário e o que conferir antes e depois |
+
+## A base de conhecimento do app
+
+O que a série e os outros projetos já aprenderam está em `core/knowledge/`, que o app lê ao gerar e revisar roteiros:
+os 15 pilares, a estrutura em batidas, o checklist único de revisão e o livro de lições. As lições próprias da
+Gizzycera ficam em `core/knowledge/series/gizzycera/lessons.json`, e o resumo que o prompt recebe em
+`core/knowledge/series/gizzycera/serie.md`. Depois de cada episódio, a retrospectiva vira lição com `gizzy learn`
+(veja `core/knowledge/README.md`).
 
 ## O que continua valendo da pasta antiga
 

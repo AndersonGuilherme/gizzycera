@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "documents": [
+    { "file": "oficio/historia.md", "kinds": ["kids", "story"] },
+    { "file": "oficio/estrutura.md", "kinds": ["kids", "story"] },
+    { "file": "infantil.md", "kinds": ["kids"] },
+    { "file": "adulto.md", "kinds": ["story"] },
+    { "file": "aulas.md", "kinds": ["course"] },
+    { "file": "oficio/falas-e-ritmo.md", "kinds": ["kids", "story", "course"] }
+  ]
+}

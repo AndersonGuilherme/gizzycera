@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "narrativa-gancho",
+      "area": "Narrativa",
+      "question": "Existe um gancho inicial que cria uma pergunta sem entregar a solução?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "narrativa-objetivo",
+      "area": "Narrativa",
+      "question": "O protagonista tem um objetivo claro (desejo) e algo a descobrir (necessidade)?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "narrativa-conflito",
+      "area": "Narrativa",
+      "question": "Existe um conflito relevante (interno, social, físico, emocional, moral, ambiental ou de expectativa)?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "narrativa-causa",
+      "area": "Narrativa",
+      "question": "Os acontecimentos têm causa e consequência, sem solução por conveniência?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "narrativa-climax",
+      "area": "Narrativa",
+      "question": "O clímax resolve o conflito principal?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "diversao-humor",
+      "area": "Entretenimento",
+      "question": "Há momentos genuinamente engraçados (físico, regra de três, callback), sem humor de gritos?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "diversao-surpresa",
+      "area": "Entretenimento",
+      "question": "Há alguma surpresa ou quebra de expectativa?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "diversao-ritmo",
+      "area": "Entretenimento",
+      "question": "O ritmo alterna energia e calma (brincadeira, conversa, surpresa, silêncio)?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "diversao-imaginacao",
+      "area": "Entretenimento",
+      "question": "A história explora criatividade, imaginação ou brincadeira?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "emocao-identificacao",
+      "area": "Emoção e educação",
+      "question": "Quem assiste se reconhece na situação e no sentimento, mostrado antes de dito?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "emocao-progressao",
+      "area": "Emoção e educação",
+      "question": "Existe uma progressão emocional (o momento mais baixo antes da virada)?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "emocao-autonomia",
+      "area": "Emoção e educação",
+      "question": "O protagonista toma a decisão-chave, sem adulto (ou o mais velho) resolvendo por ele?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "emocao-aprendizado",
+      "area": "Emoção e educação",
+      "question": "O aprendizado acontece naturalmente, sem moral falada nem lição para a câmera?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "emocao-recompensa",
+      "area": "Emoção e educação",
+      "question": "O final oferece uma recompensa emocional e a última fala é piada ou pergunta leve?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "personagens-coerencia",
+      "area": "Personagens e produção",
+      "question": "Os personagens agem de acordo com suas personalidades?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "personagens-troca",
+      "area": "Personagens e produção",
+      "question": "Teste da troca: trocar as falas de dois personagens quebraria a cena? Ninguém é perfeito e ninguém é só o bobo?",
+      "kinds": [
+        "kids",
+        "story"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "personagens-dialogo",
+      "area": "Personagens e produção",
+      "question": "Os diálogos são naturais e adequados à idade, em troca rápida, sem narração que conta?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "producao-imagem",
+      "area": "Personagens e produção",
+      "question": "Teste do som desligado: as imagens também contam a história? Toda ação necessária está numa linha de cena?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "producao-audio",
+      "area": "Personagens e produção",
+      "question": "O áudio contribui para a narrativa (trilha por clima, efeitos, silêncio), sem som em todo momento?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "producao-continuidade",
+      "area": "Personagens e produção",
+      "question": "A continuidade do universo foi respeitada (cânone da série, episódios anteriores)?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "producao-identidade",
+      "area": "Personagens e produção",
+      "question": "O episódio tem identidade própria e não repete conflito, solução ou piada de um episódio recente?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-quem-fala",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Todo personagem é apresentado (nome ou papel) antes de falar como conhecido, também em cada parte vista sozinha?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "auto",
+      "craft": "speaker-introduced"
+    },
+    {
+      "id": "leitura-referencias",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Todo objeto, lugar, plano, termo, profissão e acontecimento citado foi preparado antes?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-motivo",
+      "area": "Primeira leitura (G2.5)",
+      "question": "O motivo de cada ação aparece antes da ação?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-abertura",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Nos primeiros 30 a 40 s, quem assiste sabe quem, onde, quando e qual é a pergunta?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-tempo",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Todo salto no tempo é marcado (cartão ou carimbo de ano)?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-termos",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Termos técnicos ou de época se entendem pelo contexto ou ganham 3 a 5 palavras de explicação?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-traducao",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Toda fala em outra língua tem tradução na legenda?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "auto",
+      "craft": "translation"
+    },
+    {
+      "id": "leitura-plantar",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Toda recompensa foi plantada antes e toda preparação é colhida?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-partes",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Cada parte de vídeo curto se entende sozinha e tem um pequeno arco e uma recompensa?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "leitura-fatos",
+      "area": "Primeira leitura (G2.5)",
+      "question": "Estados que mudam (bateria, dinheiro, horário, quantos, quem está onde) seguem uma linha só?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "seguranca-conduta",
+      "area": "Segurança",
+      "question": "Toda conduta em cena é segura para imitar (espirro no cotovelo, sem fogo, faca, altura ou sair sem avisar)?",
+      "kinds": [
+        "kids"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "seguranca-medo",
+      "area": "Segurança",
+      "question": "Nada assusta: sem perigo real, monstro, escuro opressivo ou música tensa?",
+      "kinds": [
+        "kids"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "seguranca-respeito",
+      "area": "Segurança",
+      "question": "Ninguém ri de alguém; contato só amigável; nada de piada com corpo, aparência ou origem?",
+      "kinds": [
+        "kids"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "seguranca-tela",
+      "area": "Segurança",
+      "question": "Sem flashes nem luz piscando (gizzy qa flashes no vídeo)?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "ritmo-frases",
+      "area": "Ritmo medido",
+      "question": "Palavras por frase no alvo (infantil: mediana ~4 e pelo menos metade com até 4; geral: falas de 3 a 10)?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "auto",
+      "craft": "sentence-length"
+    },
+    {
+      "id": "ritmo-falas-longas",
+      "area": "Ritmo medido",
+      "question": "Fala de criança com mais de 12 palavras só com justificativa?",
+      "kinds": [
+        "kids"
+      ],
+      "mode": "auto",
+      "craft": "long-lines"
+    },
+    {
+      "id": "ritmo-reticencias",
+      "area": "Ritmo medido",
+      "question": "Nenhuma reticência de efeito?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "auto",
+      "craft": "ellipsis"
+    },
+    {
+      "id": "ritmo-partes",
+      "area": "Ritmo medido",
+      "question": "Cada parte estimada entre 60 e 90 s?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "auto",
+      "craft": "part-seconds"
+    },
+    {
+      "id": "ritmo-pausa",
+      "area": "Ritmo medido",
+      "question": "Pausa entre falas de 0,2 a 0,25 s nas trocas rápidas?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "auto",
+      "craft": "line-pause"
+    },
+    {
+      "id": "ritmo-planos",
+      "area": "Ritmo medido",
+      "question": "Nenhum plano parado por mais de ~15 s, e cortes contidos onde não ajudam?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "auto",
+      "craft": "held-shots"
+    },
+    {
+      "id": "ritmo-rotulos",
+      "area": "Ritmo medido",
+      "question": "Texto em objetos é rótulo de verdade e todo cartão fica pelo menos 2,5 s?",
+      "kinds": [
+        "kids",
+        "story",
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "aula-profundidade",
+      "area": "Aulas",
+      "question": "A aula tem de 700 a 950 palavras, com profundidade (segundo exemplo, contraexemplo, caso de borda)?",
+      "kinds": [
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "aula-descobertas",
+      "area": "Aulas",
+      "question": "Há uma descoberta a cada 10 a 20 s e o mistério se fecha no fim?",
+      "kinds": [
+        "course"
+      ],
+      "mode": "revisao"
+    },
+    {
+      "id": "aula-terminal",
+      "area": "Aulas",
+      "question": "Toda saída de terminal vem de uma execução real?",
+      "kinds": [
+        "course"
+      ],
+      "mode": "revisao"
+    }
+  ]
+}
