@@ -39,9 +39,16 @@ function SettingsNav({ current, choose, onClose }: NavProps) {
   );
 }
 
+// Leaving Settings saves a key typed in Accounts and not saved yet, then closes.
+function useClosing(onClose: () => void): () => void {
+  const { accounts } = useSetup();
+  return () => void accounts.savePending().then(onClose);
+}
+
 /** The same panels as the first run, any time: a list on the left, the chosen panel on the right. */
 export function SettingsScreen({ onClose }: Readonly<{ onClose: () => void }>) {
   const translate = useTranslate();
+  const close = useClosing(onClose);
   const [current, choose] = useState(PANELS[0]?.id ?? '');
   const panel = PANELS.find(({ id }) => id === current) ?? PANELS[0];
   const { Component } = panel;
@@ -49,7 +56,7 @@ export function SettingsScreen({ onClose }: Readonly<{ onClose: () => void }>) {
     <>
       <header className="header"><Brand /></header>
       <div className="settings" data-testid={`settings-${panel.id}`}>
-        <SettingsNav current={current} choose={choose} onClose={onClose} />
+        <SettingsNav current={current} choose={choose} onClose={close} />
         <section className="card panel">
           <h2 className="panel-title">{translate(panel.title)}</h2>
           <Component />

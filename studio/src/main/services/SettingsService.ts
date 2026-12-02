@@ -20,7 +20,7 @@ type Dependencies = Readonly<{
 }>;
 
 const firstRun = (language: InterfaceLanguage): AppConfig => ({
-  language, projectsFolder: null, providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, firstRunDone: false, toursSeen: [],
+  language, projectsFolder: null, providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, firstRunDone: false, toursSeen: [], setupStep: 0,
 });
 
 const sharedPatchOf = ({ device, model, remotionLicense }: SettingsPatch): Partial<SharedSettings> =>
@@ -69,6 +69,11 @@ export class SettingsService {
 
   finish(): Promise<Settings> {
     return this.#changeApp((app) => ({ ...app, firstRunDone: true }));
+  }
+
+  /** The wizard step the person moved to: saved at once, so closing the app anywhere resumes there. */
+  setupStep(step: number): Promise<Settings> {
+    return this.#changeApp((app) => ({ ...app, setupStep: step }));
   }
 
   /** A tour finished or skipped: it does not start by itself again. */

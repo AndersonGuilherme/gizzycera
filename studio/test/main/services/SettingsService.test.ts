@@ -22,11 +22,21 @@ function settingsService(picked: string | null = null, delay = 0) {
   return { service, app, shared, grants, made, languages };
 }
 
+// The same machine (folders, picker, grants) for a Studio started again.
+const dependenciesOf = ({ shared, grants }: ReturnType<typeof settingsService>) => ({
+  shared, grants,
+  picker: { pickFolder: async () => null },
+  makeFolder: async () => undefined,
+  defaultProjectsFolder: () => '/home/ana/Gizzycera/projects',
+  systemLanguage: 'en' as const,
+  onLanguage: () => undefined,
+});
+
 test('the first run: no app config yet, the system language, core values from gizzycera.config.json', async () => {
   const { service } = settingsService();
   assert.deepEqual(await service.get(), {
     firstRun: true, language: 'en', projectsFolder: null, defaultProjectsFolder: '/home/ana/Gizzycera/projects',
-    providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, toursSeen: [], ...CORE_DEFAULTS,
+    providers: { text: 'anthropic', image: 'openai', voice: 'qwen' }, toursSeen: [], setupStep: 0, ...CORE_DEFAULTS,
   });
 });
 
@@ -119,4 +129,23 @@ test('a tour seen during the first run keeps the other choices of the app config
   assert.equal(app.config?.language, 'pt-BR');
   assert.equal(app.config?.providers.text, 'gemini');
   assert.deepEqual(app.config?.toursSeen, ['script']);
+});
+
+// The bug report: the wizard was closed at the Accounts step and the next launch started it all over at step 1.
+test('the wizard step is saved: a restart on the same studio.json resumes there, with the choices made so far', async () => {
+  const first = settingsService();
+  await first.service.projectsFolder('default');
+  await first.service.setupStep(4);
+  const restarted = new SettingsService({ ...dependenciesOf(first), app: first.app });
+  const settings = await restarted.restore();
+  assert.equal(settings.firstRun, true);
+  assert.equal(settings.setupStep, 4);
+  assert.equal(settings.projectsFolder, '/home/ana/Gizzycera/projects');
+});
+
+test('a new install starts at step 0; finishing keeps the step that was saved', async () => {
+  const { service } = settingsService();
+  assert.equal((await service.get()).setupStep, 0);
+  await service.setupStep(2);
+  assert.equal((await service.finish()).setupStep, 2);
 });

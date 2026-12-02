@@ -8,6 +8,8 @@ export type AppConfig = Readonly<{
   providers: ProviderChoices;
   firstRunDone: boolean;
   toursSeen: readonly TourId[];
+  /** The first-run wizard's step the person was on: the next launch resumes there (0 before any move). */
+  setupStep: number;
 }>;
 
 export interface AppConfigStore {

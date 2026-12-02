@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { z } from 'zod';
-import { IMAGE_PROVIDERS, INTERFACE_LANGUAGES, TEXT_PROVIDERS, TOURS, VOICE_PROVIDERS } from '../../shared/settings.ts';
+import { IMAGE_PROVIDERS, INTERFACE_LANGUAGES, MAX_SETUP_STEP, TEXT_PROVIDERS, TOURS, VOICE_PROVIDERS } from '../../shared/settings.ts';
 import type { AppConfig, AppConfigStore } from '../ports/SettingsStores.ts';
 
 const SCHEMA = z.object({
@@ -13,6 +13,9 @@ const SCHEMA = z.object({
   // Older files have no tours, a broken field reads as none, and a tour this version does not know is dropped: the
   // tours never throw the whole config away.
   toursSeen: z.array(z.string()).catch([]).transform((tours) => TOURS.filter((tour) => tours.includes(tour))),
+  // A v0.1.0 file has no step (the wizard then restarted from the beginning on every launch): it reads as 0, as does
+  // a broken one, never throwing the config away.
+  setupStep: z.number().int().min(0).max(MAX_SETUP_STEP).catch(0),
 });
 
 /** studio.json in the Studio's userData. A missing or broken file reads as none: the wizard runs again and rewrites it. */

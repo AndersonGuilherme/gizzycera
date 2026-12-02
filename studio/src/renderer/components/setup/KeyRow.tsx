@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import type { ClipboardEvent } from 'react';
 import type { KeyProvider, KeyStorage } from '../../../shared/accounts.ts';
 import { useTranslate } from '../../i18n.ts';
 import { useSetup } from '../../state/SetupContext.ts';
 import type { KeyOutcome } from '../../state/useAccounts.ts';
+import { savesOnPaste } from '../../state/keyDrafts.ts';
 import { SERVICES } from './providers.ts';
 
 const STORAGE_TEXT = { keychain: 'accounts.inKeychain', file: 'accounts.inFile' } as const;
@@ -51,14 +52,20 @@ function KeyActions({ provider, storage }: Readonly<{ provider: KeyProvider; sto
   );
 }
 
+// The typed text lives in the Accounts state: "Continuar", "Pular" or leaving Settings saves it too. A key pasted into
+// an empty field is saved at once.
 function KeyInput({ provider }: Readonly<{ provider: KeyProvider }>) {
   const translate = useTranslate();
   const { accounts } = useSetup();
-  const [key, setKey] = useState('');
-  const save = () => void accounts.save(provider, key).then(() => setKey(''));
+  const key = accounts.drafts[provider] ?? '';
+  const save = () => void accounts.save(provider, key);
+  const onPaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    const pasted = event.clipboardData.getData('text');
+    if (savesOnPaste(key, pasted)) void accounts.save(provider, pasted);
+  };
   return (
     <form className="row" onSubmit={(event) => { event.preventDefault(); save(); }}>
-      <input type="password" className="chalk-input" data-testid={`key-${provider}`} autoComplete="off" spellCheck={false} placeholder={translate('accounts.keyPlaceholder')} value={key} onChange={(event) => setKey(event.target.value)} />
+      <input type="password" className="chalk-input" data-testid={`key-${provider}`} autoComplete="off" spellCheck={false} placeholder={translate('accounts.keyPlaceholder')} value={key} onPaste={onPaste} onChange={(event) => accounts.setDraft(provider, event.target.value)} />
       <button type="submit" className="chalk-button small" disabled={key.trim() === ''}>{translate('accounts.save')}</button>
     </form>
   );

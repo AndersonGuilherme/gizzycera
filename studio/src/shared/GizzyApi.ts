@@ -110,6 +110,8 @@ export type GizzyApi = MediaApi & Readonly<{
     finish(): Reply<Settings>;
     tourSeen(tour: TourId): Reply<Settings>;
     resetTours(): Reply<Settings>;
+    /** The wizard step the person moved to: saved, so the next launch resumes there. */
+    setupStep(step: number): Reply<Settings>;
   }>;
   setup: Readonly<{
     gpu(): Reply<GpuStatus>;

@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { MessageKey } from '../../../shared/i18n/translate.ts';
 import type { Setup } from '../../state/SetupContext.ts';
+import { hasPendingKey } from '../../state/keyDrafts.ts';
 import { AccountsPanel } from './AccountsPanel.tsx';
 import { GpuPanel } from './GpuPanel.tsx';
 import { LanguagePanel } from './LanguagePanel.tsx';
@@ -18,7 +19,8 @@ const always = () => true;
 // The GPU step is done when there is nothing to install, or it is installed.
 const gpuDone = ({ jobs }: Setup) => jobs.gpu !== null && (!jobs.gpu.gpu || !jobs.gpu.supported || jobs.gpu.ready);
 const modelDone = ({ jobs, settings }: Setup) => jobs.models?.voice[settings.model].ready ?? false;
-const accountsDone = ({ accounts }: Setup) => Object.values(accounts.status?.keys ?? {}).some((storage) => storage !== null);
+// A key typed and not saved yet counts: moving on saves it.
+const accountsDone = ({ accounts }: Setup) => Object.values(accounts.status?.keys ?? {}).some((storage) => storage !== null) || hasPendingKey(accounts.drafts);
 
 /** The setup panels, in wizard order; the Settings screen shows the same ones. */
 export const PANELS: readonly Panel[] = [

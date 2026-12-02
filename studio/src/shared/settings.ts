@@ -17,6 +17,8 @@ export const VOICE_PROVIDERS = ['qwen', 'elevenlabs', 'fish', 'gemini'] as const
 /** The guided tours of the screens (the Script tab has one): each is shown by itself only the first time. */
 export const TOURS = ['script'] as const;
 export type TourId = (typeof TOURS)[number];
+/** The highest first-run wizard step a saved config may name (the wizard clamps it to its own panels). */
+export const MAX_SETUP_STEP = 20;
 
 export type ProviderChoices = Readonly<{
   text: (typeof TEXT_PROVIDERS)[number];
@@ -41,6 +43,8 @@ export type Settings = Readonly<{
   remotionLicense: RemotionLicense;
   /** The tours already seen (finished or skipped); Settings can forget them all. */
   toursSeen: readonly TourId[];
+  /** The wizard step the person was on when the app last closed (the first run resumes there). */
+  setupStep: number;
 }>;
 
 /** What `settings.update` may change; folders change only through `settings.projectsFolder` / `settings.modelsFolder`. */

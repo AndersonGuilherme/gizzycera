@@ -107,3 +107,12 @@ test('the setup channels refuse a folder named by the window, an unknown task, a
   assert.equal(REQUEST_SCHEMAS['settings.resetTours'].safeParse({ tours: [] }).success, false);
   assert.equal(REQUEST_SCHEMAS['keys.test'].safeParse({ provider: 'gemini' }).success, true);
 });
+
+test('settings.setupStep takes a whole step from 0 to the highest a config may name, and nothing else', () => {
+  const schema = REQUEST_SCHEMAS['settings.setupStep'];
+  assert.equal(schema.safeParse({ step: 4 }).success, true);
+  assert.equal(schema.safeParse({ step: -1 }).success, false);
+  assert.equal(schema.safeParse({ step: 1.5 }).success, false);
+  assert.equal(schema.safeParse({ step: 99 }).success, false);
+  assert.equal(schema.safeParse({ step: 2, extra: true }).success, false);
+});

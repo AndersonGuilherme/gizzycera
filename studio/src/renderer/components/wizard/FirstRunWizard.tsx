@@ -3,6 +3,7 @@ import { useTranslate } from '../../i18n.ts';
 import { useSetup } from '../../state/SetupContext.ts';
 import { PANELS, type Panel } from '../setup/panels.ts';
 import { Brand } from '../Brand.tsx';
+import { resumeStep } from '../../state/wizardStep.ts';
 import { StepRail } from './StepRail.tsx';
 
 type FooterProps = Readonly<{ step: number; panel: Panel; go: (step: number) => void }>;
@@ -14,7 +15,7 @@ function Forward({ step, panel, go }: FooterProps) {
   const done = panel.done(setup);
   const last = step === PANELS.length - 1;
   if (panel.optional && !done) return <button type="button" className="chalk-button" data-testid="wizard-skip" onClick={() => go(step + 1)}>{translate('app.skip')}</button>;
-  const next = () => (last ? setup.actions.finish() : go(step + 1));
+  const next = () => (last ? void setup.accounts.savePending().then(setup.actions.finish) : go(step + 1));
   return <button type="button" className="chalk-button primary" data-testid="wizard-next" disabled={!done} onClick={next}>{translate(last ? 'app.finish' : 'app.next')}</button>;
 }
 
@@ -40,10 +41,22 @@ function WizardHeader() {
   );
 }
 
-/** The first run: one panel per step, the rail on top, back / skip / continue below. */
+// The step on opening is the one saved when the app last closed; each move is saved at once, after the typed keys
+// (closing the app anywhere in the wizard loses nothing done so far).
+function useWizardStep(): [number, (step: number) => void] {
+  const setup = useSetup();
+  const [step, setStep] = useState(() => resumeStep(setup.settings.setupStep, PANELS.map((panel) => !panel.optional && !panel.done(setup))));
+  const go = (next: number) => {
+    setStep(next);
+    void setup.accounts.savePending().then(() => setup.actions.setupStep(next));
+  };
+  return [step, go];
+}
+
+/** The first run: one panel per step, the rail on top, back / skip / continue below; it resumes where it was left. */
 export function FirstRunWizard() {
   const translate = useTranslate();
-  const [step, go] = useState(0);
+  const [step, go] = useWizardStep();
   const panel = PANELS[step] ?? PANELS[0];
   const { Component } = panel;
   return (

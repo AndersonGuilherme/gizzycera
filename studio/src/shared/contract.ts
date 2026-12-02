@@ -76,6 +76,8 @@ export type Channels = CastChannels & ScenarioChannels & VoiceChannels & VideoCh
   'settings.finish': Channel<Nothing, Settings>;
   /** A guided tour finished or skipped (kept in the Studio's userData, never in a project). */
   'settings.tourSeen': Channel<Readonly<{ tour: TourId }>, Settings>;
+  /** The wizard step the person moved to (the next launch resumes there). */
+  'settings.setupStep': Channel<Readonly<{ step: number }>, Settings>;
   /** "Mostrar tutoriais de novo" in Settings. */
   'settings.resetTours': Channel<Nothing, Settings>;
   'gpu.status': Channel<Nothing, GpuStatus>;
